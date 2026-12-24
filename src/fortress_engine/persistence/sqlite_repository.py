@@ -8,6 +8,7 @@ from __future__ import annotations
 import json
 from collections.abc import Iterator, Sequence
 from contextlib import contextmanager
+from datetime import timezone
 from pathlib import Path
 
 from sqlalchemy import create_engine, select
@@ -21,6 +22,7 @@ from fortress_engine.persistence.repository import (
     CorruptEventError,
     RepositoryError,
     SavedGame,
+    SaveSummary,
     WorldStateRepository,
 )
 
@@ -110,12 +112,27 @@ class SQLiteWorldStateRepository(WorldStateRepository):
             row = session.get(SaveSlot, (world_id, slot))
             if row is None:
                 return None
-            return SavedGame(
-                row.head_id,
-                row.turn_number,
-                row.log_version,
-                row.world_fingerprint,
-            )
+            return _saved_game(row)
+
+    def list_saves(self, world_id: str) -> list[SaveSummary]:
+        if not self._path.exists():
+            return []
+        query = (
+            select(SaveSlot, EventLog.episode_id)
+            .join(EventLog, EventLog.id == SaveSlot.head_id)
+            .where(SaveSlot.world_id == world_id)
+            .order_by(SaveSlot.slot)
+        )
+        with self._transaction() as session:
+            return [
+                SaveSummary(
+                    row.slot,
+                    _saved_game(row),
+                    episode_id,
+                    row.saved_at.replace(tzinfo=timezone.utc),
+                )
+                for row, episode_id in session.execute(query)
+            ]
 
     def get_history(self, head: int) -> list[EngineEvent]:
         chain = select(EventLog).where(EventLog.id == head).cte(recursive=True)
@@ -147,3 +164,9 @@ class SQLiteWorldStateRepository(WorldStateRepository):
                 )
             )
         return history
+
+
+def _saved_game(row: SaveSlot) -> SavedGame:
+    return SavedGame(
+        row.head_id, row.turn_number, row.log_version, row.world_fingerprint
+    )

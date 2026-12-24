@@ -9,6 +9,7 @@ deterministic fallbacks. Unrelated events return None.
 
 from __future__ import annotations
 
+from datetime import datetime
 from typing import TYPE_CHECKING
 
 from fortress_engine.plugins.narrator_interface import NarratorInterface
@@ -79,6 +80,10 @@ DEFAULT_SPANISH_MESSAGES: dict[str, str] = {
     "system_message.turn_undone": "Deshecho: «{command}».",
     "error_output.nothing_to_undo": "No hay nada que deshacer.",
     "error_output.no_hint": "No hay pistas para este momento.",
+    "error_output.no_saves": "No hay partidas guardadas.",
+    "error_output.saves_unreadable": "No se pueden leer las partidas guardadas.",
+    "system_message.save_slot": "Ranura {slot}: {episode_name}, turno {turn_number} ({date}).",
+    "system_message.save_slot_outdated": "Ranura {slot}: de otra versión del mundo, no se puede cargar.",
     "system_message.protagonist_switched": "Ahora controlas a {name}.",
     "system_message.protagonists_listed": "Grupo: {names}.",
 }
@@ -136,6 +141,7 @@ _TEMPLATE_EVENTS: tuple[str, ...] = (
     "game_loaded",
     "turn_undone",
     "hint_given",
+    "saves_listed",
     "protagonist_switched",
     "protagonists_listed",
     "passage_opened",
@@ -380,6 +386,18 @@ class TemplateNarrator(NarratorInterface):
     ) -> str:
         return str(event.payload["text"])
 
+    def _handle_saves_listed(
+        self, event: EngineEvent, view: PerceptionView | None
+    ) -> str:
+        lines = []
+        for save in event.payload["saves"]:
+            when = datetime.fromisoformat(save["saved_at"]).astimezone()
+            code = "save_slot" if save["loadable"] else "save_slot_outdated"
+            lines.append(self._render_system(
+                code, event, {**save, "date": when.strftime("%d/%m/%Y %H:%M")}
+            ))
+        return "\n".join(lines)
+
     def _handle_turn_undone(
         self, event: EngineEvent, view: PerceptionView | None
     ) -> str:
@@ -449,6 +467,7 @@ _DISPATCH: dict[str, str] = {
     "game_loaded": "_handle_game_loaded",
     "turn_undone": "_handle_turn_undone",
     "hint_given": "_handle_hint_given",
+    "saves_listed": "_handle_saves_listed",
     "protagonist_switched": "_handle_protagonist_switched",
     "protagonists_listed": "_handle_protagonists_listed",
     "passage_opened": "_handle_passage_opened",

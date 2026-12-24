@@ -153,6 +153,26 @@ class EventSourcingSaveSystem:
         )
         self._unsaved = []
 
+    def saves(self) -> list[dict[str, Any]]:
+        """Describe the used slots, in order.
+
+        Raises:
+            RepositoryError: If they could not be read.
+        """
+        return [
+            {
+                "slot": save.slot,
+                "episode_id": save.episode_id,
+                "turn_number": save.game.turn_number,
+                "saved_at": save.saved_at.isoformat(),
+                "loadable": (
+                    save.game.log_version == LOG_VERSION
+                    and save.game.world_fingerprint == self._world_fingerprint
+                ),
+            }
+            for save in self._repository.list_saves(self._world_id)
+        ]
+
     def load(
         self, slot: str, state: WorldState
     ) -> DualGraphEngine | None:

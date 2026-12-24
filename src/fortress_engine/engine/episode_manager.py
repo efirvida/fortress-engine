@@ -56,6 +56,11 @@ class EpisodeManager:
         """Tell whether the world offers hints anywhere."""
         return any(episode.hints for episode in self._episodes.values())
 
+    def name_of(self, episode_id: str) -> str:
+        """Return the episode's name, or its id if the world lacks it."""
+        episode = self._episodes.get(episode_id)
+        return episode.name if episode is not None else episode_id
+
     def hints(self, episode_id: str) -> list[Hint]:
         """Return the hints of *episode_id*, in the order to try them."""
         return self._episodes[episode_id].hints

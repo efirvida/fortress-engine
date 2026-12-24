@@ -38,7 +38,7 @@ def test_the_interface_is_abstract():
     with pytest.raises(TypeError):
         WorldStateRepository()
     assert WorldStateRepository.__abstractmethods__ == {
-        "save_game", "find_save", "get_history",
+        "save_game", "find_save", "get_history", "list_saves",
     }
 
 

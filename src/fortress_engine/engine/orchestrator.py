@@ -52,6 +52,7 @@ from fortress_engine.events.event_types import (
     PASSAGE_OPENED,
     PROTAGONISTS_LISTED,
     PROTAGONIST_SWITCHED,
+    SAVES_LISTED,
     TURN_STARTED,
     TURN_ENDED,
     TURN_UNDONE,
@@ -100,6 +101,7 @@ DEFAULT_SYSTEM_COMMANDS: dict[str, list[str]] = {
     "inventory": ["inventario", "inventory"],
     "undo":   ["deshacer", "undo"],
     "hint":   ["pista", "hint"],
+    "saves":  ["partidas", "saves"],
 }
 
 
@@ -1106,6 +1108,23 @@ class TurnOrchestrator:
         self._show_where()
         return True
 
+    def list_saves(self) -> bool:
+        """Tell the player what each slot holds."""
+        if self._save_system is None:
+            return self._saving_failed("no_repository", command="saves")
+        try:
+            saves = self._save_system.saves()
+        except RepositoryError as exc:
+            return self._saving_failed("saves_unreadable", reason=str(exc))
+        if not saves:
+            return self._saving_failed("no_saves")
+        for save in saves:
+            save["episode_name"] = self._episode_manager.name_of(
+                save["episode_id"]
+            )
+        self._emit(SAVES_LISTED, {"saves": saves})
+        return True
+
     def _show_where(self) -> None:
         """Tell the player where they are after a jump in time."""
         state = self._state
@@ -1244,6 +1263,10 @@ class TurnOrchestrator:
 
         if kind == "hint":
             self._give_hint()
+            return
+
+        if kind == "saves":
+            self.list_saves()
             return
 
         if kind == "wait":
