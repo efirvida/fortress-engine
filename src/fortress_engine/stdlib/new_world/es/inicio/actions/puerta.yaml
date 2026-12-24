@@ -1,0 +1,6 @@
+hyper_edge_id: "abrir_puerta"
+name: "Abrir la puerta con la llave"
+clique: {subject: "player", verb: "usar", target: "llave", location: "sala", carries: "llave"}
+operators:
+  - {type: "FLAG", flag: "puerta_abierta", value: true}
+output: "La cerradura cede."

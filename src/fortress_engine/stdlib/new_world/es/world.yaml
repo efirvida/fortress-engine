@@ -1,0 +1,6 @@
+# Lo que vale para todo el mundo. Las claves están en docs/tdd.md, §4.12.
+world_id: "mundo"
+name: "Mundo nuevo"
+language: "es"
+protagonists: ["protagonista"]
+imports: ["std/es"]   # mirar, examinar, tomar y dejar ya vienen hechos

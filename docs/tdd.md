@@ -2535,6 +2535,19 @@ fortress-engine test <world_path> --walkthrough <file> [--episode ID] [--parser 
     - --parser / --narrator: como en `run` (defaults: "classic" / "template").
     - Retorna 0 si el goal del episodio se cumple; 1 si falla.
 
+fortress-engine new <world_path>
+    Crea un mundo pequeño y jugable en una carpeta que no exista.
+
+fortress-engine add entity|passage|action <world_path> <id> [--episode ID] ...
+    Añade una pieza al episodio, en su propio archivo. Si el mundo queda peor de
+    lo que estaba según `validate`, la retira y dice por qué.
+    - entity: --type, --name, [--in], [--description]
+    - passage: --from, --to, --name, [--one-way]
+    - action: --verb, --output, [--target], [--instrument], [--context]
+
+fortress-engine list <world_path> [--episode ID]
+    Entidades por tipo, pasajes y acciones. Los tres retornan 1 si fallan.
+
 fortress-engine audit-graph <world_path> [--episode ID] [--json] [--include-info] [--strict]
     Auditoría estática del grafo macro del episodio (default: primer episodio cargado).
     - --json: reporte JSON determinista.

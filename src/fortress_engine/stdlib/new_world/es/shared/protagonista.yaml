@@ -1,0 +1,5 @@
+# Lo que hay en shared/ existe en todos los episodios.
+entity_id: "protagonista"
+type: "persona"
+name: "Protagonista"
+components: {description: "Eres tú.", max_weight: 20, portable: false}

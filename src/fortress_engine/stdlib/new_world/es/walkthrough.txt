@@ -1,0 +1,4 @@
+# Comandos que ganan el juego.
+tomar llave
+usar llave
+ir puerta

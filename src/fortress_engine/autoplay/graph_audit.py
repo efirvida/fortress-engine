@@ -19,7 +19,7 @@ from collections import deque
 from dataclasses import dataclass, field
 from typing import Any, TYPE_CHECKING
 
-from fortress_engine.engine.conditions import atoms
+from fortress_engine.engine.conditions import ENTITY_PARAMS, PLAYER, atoms
 from fortress_engine.entities.entity import GoalCondition, GoalConditions
 from fortress_engine.entities.loader import EntityLoader
 
@@ -159,6 +159,8 @@ def _goal_value_known(
     known_flags: set[str],
 ) -> bool:
     """Whether a goal reference names known structural data (not judged)."""
+    if parameter in ENTITY_PARAMS and value == PLAYER:
+        return True
     if parameter == "entity":
         return value in entity_ids
     if parameter == "room":
