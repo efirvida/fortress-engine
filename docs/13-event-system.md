@@ -19,7 +19,7 @@ Este principio es la base de la separación de concerns del PRD (sección 9: "Ni
 |----|---------------------|--------|
 | **Terminal (V1)** | Renderiza texto plano en consola | MVP |
 | **Web (V2)** | Misma suscripción, renderiza HTML/CSS | Post-MVP |
-| **Narrador IA (V1.2)** | Decora eventos con prosa generada por LLM | Could Have |
+| **Narrador IA** | Decora eventos con prosa generada por LLM | Supuesto de futuro |
 
 Las tres UIs funcionan con los mismos eventos del motor. Ninguna requiere cambios en el motor.
 
@@ -335,7 +335,7 @@ El motor registra estos suscriptores por defecto al inicializarse. Cada uno es i
 │                                                                   │
 │  ┌─────────────┐  ┌─────────────────┐                            │
 │  │ AI Narrator │  │ Test Harness    │                            │
-│  │ (v1.2)      │  │                 │                            │
+│  │ (supuesto)  │  │                 │                            │
 │  │             │  │ • input_        │                            │
 │  │ • entity_*  │  │   received      │                            │
 │  │ • flag_set  │  │ • action_       │                            │
@@ -647,7 +647,7 @@ class TerminalUI(UIInterface):
 
 ## 7. Integración con Narrador IA
 
-El Narrador IA (v1.2, Could Have) es un suscriptor más del EventBus. No es parte del motor — es un plugin de la capa de interfaz.
+El Narrador IA (supuesto de futuro, PRD 8.4) sería un suscriptor más del EventBus. No es parte del motor — es un plugin de la capa de interfaz.
 
 ### 7.1 Suscripciones del Narrador IA
 
@@ -1053,8 +1053,8 @@ src/
 │   └── web_ui.py              # WebUI (V2, futuro)
 │
 ├── plugins/
-│   ├── ai_narrator.py         # AINarratorPlugin (v1.2)
-│   ├── ai_parser.py           # AIParserPlugin (v1.2)
+│   ├── ai_narrator.py         # AINarratorPlugin (supuesto de futuro)
+│   ├── ai_parser.py           # AIParserPlugin (supuesto de futuro)
 │   └── command_logger.py      # CommandLogger (rastro, v1.1)
 │
 ├── persistence/

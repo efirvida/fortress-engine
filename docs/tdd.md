@@ -2607,7 +2607,7 @@ El comportamiento real vive en `src/fortress_engine/cli/main.py` (`_build_engine
 
 **Decisión**: El motor v1.0 es completamente síncrono y single-threaded. No hay `async/await` en el bucle principal. Los eventos se despachan sincrónicamente en el mismo hilo.
 
-**Razón**: El motor es single-player y por turnos. La concurrencia agregaría complejidad sin beneficio. El AI Narrator (v1.2) correrá en un thread/process separado y se comunicará con el motor vía el EventBus (que se wrappeará con un lock cuando sea necesario). Ver Event System 4.3.
+**Razón**: El motor es single-player y por turnos. La concurrencia agregaría complejidad sin beneficio. Un narrador con IA (supuesto de futuro) correría en un thread/process separado y se comunicaría con el motor vía el EventBus (que se wrappeará con un lock cuando sea necesario). Ver Event System 4.3.
 
 ### 11.3 Event Log como Fuente de Verdad
 
@@ -2721,11 +2721,16 @@ Estado: las fases 1–2 se rastrean en los issues #1–#43 de GitHub (mayoría c
 
 | # | Tarea |
 |---|-------|
+| 42 | Mundos de ejemplo adicionales (tutorial 5 rooms + demo) |
+| 43 | Visualización de grafos (herramienta de debugging) |
+
+### Supuestos de futuro (sin versión, PRD 8.4)
+
+| # | Supuesto |
+|---|----------|
 | 39 | Parser Intencional con IA (V3) — LLM traduce texto libre a tupla |
 | 40 | Narrador Inmersivo con IA (V2) — LLM decora resultados con prosa |
 | 41 | Cerebro generativo de NPCs — LLM selecciona acciones |
-| 42 | Mundos de ejemplo adicionales (tutorial 5 rooms + demo) |
-| 43 | Visualización de grafos (herramienta de debugging) |
 
 ---
 

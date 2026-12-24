@@ -604,14 +604,21 @@ Las acciones se agrupan por verbo en listas YAML (17 archivos, 248 Hiper-Aristas
 | Feature | Detalle |
 |---------|---------|
 | **Parser NLP (spaCy / Spark NLP)** | Plugin opcional `fortress-engine[nlp]`: dependencias, clíticos, múltiples objetos y mapeo de verbos desconocidos con umbral; el parser clásico no se modifica — ver #91 |
+| **Mundos de ejemplo adicionales** | Hechos: `worlds/la_mina/`, corto y comentado para aprender (oscuridad, farol que se gasta, contenedores, contadores y pistas graduales), y `worlds/el_faro/`, con dos protagonistas. |
+| **Visualización de grafos** | Herramienta de debugging para explorar el grafo en tiempo real |
+
+### 8.4 Supuestos de futuro (sin versión)
+
+La IA no es trabajo planificado: es algo que la arquitectura debe permitir sin rediseño (§12). Lo que este documento dice de ella describe cómo encajaría.
+
+| Supuesto | Detalle |
+|----------|---------|
 | **Parser System One (Jev)** | Plugin opcional `fortress-engine[jev]`: decisiones tipadas con probabilidades calibradas (servicio alojado, con respaldo local) — ver #102 |
 | **Parser Intencional con IA (V3)** | LLM traduce texto libre a tupla estructurada |
 | **Narrador Inmersivo con IA (V2)** | LLM decora resultados crudos con prosa atmosférica |
 | **Cerebro generativo de NPCs** | LLM selecciona acciones entre las aristas disponibles |
-| **Mundos de ejemplo adicionales** | Hechos: `worlds/la_mina/`, corto y comentado para aprender (oscuridad, farol que se gasta, contenedores, contadores y pistas graduales), y `worlds/el_faro/`, con dos protagonistas. |
-| **Visualización de grafos** | Herramienta de debugging para explorar el grafo en tiempo real |
 
-### 8.4 Won't Have (v1)
+### 8.5 Won't Have (v1)
 
 | Exclusión | Razón |
 |-----------|-------|
@@ -814,7 +821,7 @@ El motor se comunica con la UI exclusivamente a través de eventos (diseño deta
 | **Validación por grafos más lenta que lógica cableada** | Media | Medio | El pathfinding en grafos de ~100 nodos es trivial. Para mundos masivos, caching de cliques precalculadas |
 | **88 habitaciones + 93 puzles generan archivos YAML numerosos** | Alta | Medio | Herramienta de edición (Should Have) para no editar YAML manualmente. Formato con referencias por UUID en vez de datos duplicados |
 | **Parser clásico para español es complejo** | Alta | Alto | El parser V1 replica exactamente el original (37 verbos, ~180 sustantivos). La complejidad ya está resuelta en el código original y documentada |
-| **Parser de IA podría malinterpretar la intención del jugador** | Media | Alto | El parser de IA es Could Have (v1.2). El parser clásico V1 es determinista y cubre el MVP |
+| **Parser de IA podría malinterpretar la intención del jugador** | Media | Alto | El parser de IA es un supuesto de futuro. El parser clásico V1 es determinista y cubre el MVP |
 | **Sobre-ingeniería: motor genérico para un solo mundo** | Alta | Medio | El motor se valida con Fortaleza pero se diseña para múltiples mundos. El mundo demo de 5 habitaciones (Could Have) prueba la genericidad |
 
 ---
