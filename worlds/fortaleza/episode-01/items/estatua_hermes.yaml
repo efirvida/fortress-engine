@@ -1,7 +1,0 @@
-entity_id: "estatua_hermes"
-type: "item"
-name: "estatua de Hermes"
-components:
-  weight:
-  description: "Desde el techo caen gotas continuamente sobre su cabeza."
-spatial_anchor: "patio_interior"

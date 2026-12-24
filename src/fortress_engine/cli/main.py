@@ -10,42 +10,18 @@ from __future__ import annotations
 import argparse
 import json
 import sys
-from dataclasses import dataclass, field
+from collections.abc import Callable
 from pathlib import Path
 from typing import Any
 
-from fortress_engine.engine.episode_manager import EpisodeManager
-from fortress_engine.engine.goal_evaluator import GoalEvaluator
-from fortress_engine.engine.orchestrator import TurnOrchestrator
-from fortress_engine.engine.state import WorldState
-from fortress_engine.entities.entity import Entity
+from fortress_engine.engine.session import GameSession, build_session
 from fortress_engine.entities.loader import EntityLoader
-from fortress_engine.events.event_bus import EventBus
 from fortress_engine.events.event_types import (
+    EPISODE_COMPLETED,
     GAME_COMPLETED,
     GAME_OVER,
     EngineEvent,
 )
-from fortress_engine.plugins.factory import create_narrator, create_parser
-from fortress_engine.plugins.narrator_interface import NarratorInterface
-
-
-# ---------------------------------------------------------------------------
-# EngineBundle — fully wired engine components
-# ---------------------------------------------------------------------------
-
-
-@dataclass(frozen=True)
-class EngineBundle:
-    """Fully wired engine components for a single world."""
-
-    orchestrator: TurnOrchestrator
-    state: WorldState
-    event_bus: EventBus
-    narrator: NarratorInterface
-    episodes: list[Any]  # Episode dataclass (avoid circular import)
-    episode_manager: EpisodeManager
-    world_config: dict[str, Any]
 
 
 # ---------------------------------------------------------------------------
@@ -55,104 +31,33 @@ class EngineBundle:
 
 def _build_engine(
     world_path: str,
-    parser_name: str = "classic",
-    narrator_name: str = "template",
-) -> EngineBundle:
-    """Build a fully wired engine for the given world.
+    parser_name: str | None = None,
+    narrator_name: str | None = None,
+    episode_id: str | None = None,
+    output: Callable[[str], None] | None = None,
+) -> GameSession:
+    """Validate the world and build its session.
 
     Raises SystemExit(1) on world/config/plugin/episode errors.
     """
     path = Path(world_path)
-
-    # Validate world.yaml exists
     if not (path / "world.yaml").is_file():
         print(f"Error: world.yaml not found at {path / 'world.yaml'}", file=sys.stderr)
         raise SystemExit(1)
 
     try:
-        loader = EntityLoader(str(path))
-
-        # Validate world integrity
-        problems = loader.validate_world()
+        problems = EntityLoader(str(path)).validate_world()
         if problems:
             for problem in problems:
                 print(f"World validation error: {problem}", file=sys.stderr)
             raise SystemExit(1)
-
-        # Load world config and vocabulary
-        world_config = loader.load_world_config()
-        vocabulary = loader.load_vocabulary()
-        episodes = loader.load_episodes()
-
-        # Create event bus
-        bus = EventBus()
-
-        # Create plugins using world language
-        language = world_config.get("language", "es")
-        parser = create_parser(
-            __import__("fortress_engine.plugins.factory", fromlist=["PluginConfig"]).PluginConfig(
-                name=parser_name,
-                options={"vocabulary": vocabulary},
-            ),
-            language,
+        return build_session(
+            path,
+            episode_id,
+            parser_name=parser_name,
+            narrator_name=narrator_name,
+            output=output,
         )
-        narrator = create_narrator(
-            __import__("fortress_engine.plugins.factory", fromlist=["PluginConfig"]).PluginConfig(
-                name=narrator_name
-            ),
-            language,
-        )
-        narrator.initialize(bus)
-
-        # Protagonist from the world definition when present, else default.
-        shared = loader.load_shared_entities("episode-01")
-        player_entities = [e for e in shared if e.type == "player"]
-        if player_entities:
-            hero = player_entities[0]
-        else:
-            hero = Entity("hero", "player", "Hero", {}, None)
-
-        # Create protagonist entity at runtime
-        state = WorldState(
-            entities={"hero": hero},
-            player_controlled_entities=["hero"],
-            active_protagonist_id="hero",
-            current_episode_id="",
-            turn_number=0,
-        )
-
-        # Start episode.
-        ep_mgr = EpisodeManager(episodes, str(path), bus)
-        graph = ep_mgr.start_episode("episode-01", state)
-
-        # Build goal evaluator
-        episode = episodes[0]
-        goal_eval = GoalEvaluator(episode.goal)
-
-        # Build orchestrator
-        orch = TurnOrchestrator(
-            state=state,
-            graph=graph,
-            event_bus=bus,
-            parser=parser,
-            narrator=narrator,
-            goal_evaluator=goal_eval,
-            episode_manager=ep_mgr,
-            vocabulary=vocabulary,
-        )
-
-        return EngineBundle(
-            orchestrator=orch,
-            state=state,
-            event_bus=bus,
-            narrator=narrator,
-            episodes=episodes,
-            episode_manager=ep_mgr,
-            world_config=world_config,
-        )
-
-    except SystemExit:
-        raise
     except Exception as e:
         print(f"Error building engine: {e}", file=sys.stderr)
         raise SystemExit(1) from e
@@ -161,15 +66,6 @@ def _build_engine(
 # ---------------------------------------------------------------------------
 # CLI main
 # ---------------------------------------------------------------------------
-
-
-def _install_narrator_stdout_handler(bundle: EngineBundle) -> None:
-    """Subscribe wildcard handler that prints narrator output to stdout."""
-    def handler(event):
-        text = bundle.narrator.handle_event(event, bundle.state)
-        if text is not None:
-            print(text)
-    bundle.event_bus.subscribe("*", handler)
 
 
 def main() -> None:
@@ -184,8 +80,8 @@ def main() -> None:
     run_parser = subparsers.add_parser("run", help="Run an interactive session")
     run_parser.add_argument("world_path", help="Path to the world directory")
     run_parser.add_argument("--save", metavar="SLOT", help="Save game to slot (deferred)")
-    run_parser.add_argument("--parser", default="classic", help="Parser plugin name")
-    run_parser.add_argument("--narrator", default="template", help="Narrator plugin name")
+    run_parser.add_argument("--parser", default=None, help="Parser plugin (default: the world's)")
+    run_parser.add_argument("--narrator", default=None, help="Narrator plugin (default: the world's)")
 
     # validate subcommand
     validate_parser = subparsers.add_parser("validate", help="Validate world integrity")
@@ -198,9 +94,9 @@ def main() -> None:
     test_parser.add_argument(
         "--walkthrough", required=True, help="Path to walkthrough file"
     )
-    test_parser.add_argument("--episode", default="episode-01", help="Episode to test")
-    test_parser.add_argument("--parser", default="classic", help="Parser plugin name")
-    test_parser.add_argument("--narrator", default="template", help="Narrator plugin name")
+    test_parser.add_argument("--episode", default=None, help="Episode to test (default: first)")
+    test_parser.add_argument("--parser", default=None, help="Parser plugin (default: the world's)")
+    test_parser.add_argument("--narrator", default=None, help="Narrator plugin (default: the world's)")
 
     # audit-graph subcommand
     audit_parser = subparsers.add_parser(
@@ -269,19 +165,15 @@ def main() -> None:
 def cmd_run(args: argparse.Namespace) -> None:
     """Handle the run subcommand.
 
-    Builds the engine, then loops on input("> ") until EOF, Ctrl+C, or quit.
+    Builds the engine, then loops on input("> ") until EOF, Ctrl+C, quit or
+    the end of the game.
     """
-    try:
-        bundle = _build_engine(
-            args.world_path,
-            parser_name=args.parser,
-            narrator_name=args.narrator,
-        )
-    except SystemExit:
-        raise
-
-    # Install narrator output handler
-    _install_narrator_stdout_handler(bundle)
+    bundle = _build_engine(
+        args.world_path,
+        parser_name=args.parser,
+        narrator_name=args.narrator,
+        output=print,
+    )
 
     # Save acknowledgment
     if args.save:
@@ -356,66 +248,39 @@ def cmd_validate(args: argparse.Namespace) -> None:
 def cmd_test(args: argparse.Namespace) -> None:
     """Handle the test subcommand.
 
-    Runs a walkthrough file and evaluates if the goal is achieved.
+    Plays a walkthrough file (one command per line, ``#`` comments).  PASS
+    means the goal of the selected episode was reached.
     """
-    try:
-        bundle = _build_engine(
-            args.world_path,
-            parser_name=args.parser,
-            narrator_name=args.narrator,
-        )
-    except SystemExit:
-        raise
-
-    # Install narrator output handler
-    _install_narrator_stdout_handler(bundle)
-
-    # Check if episode exists
-    episode_id = args.episode
-    episode_exists = any(ep.id == episode_id for ep in bundle.episodes)
-    if not episode_exists:
-        print(f"Error: Episode '{episode_id}' not found", file=sys.stderr)
-        raise SystemExit(1)
-
-    # If different episode, switch to it
-    if bundle.state.current_episode_id != episode_id:
-        bundle.episode_manager.start_episode(episode_id, bundle.state)
-
-    # Read walkthrough file
     walkthrough_path = Path(args.walkthrough)
-    if not walkthrough_path.is_file():
-        print(f"Error: Walkthrough file not found at {walkthrough_path}", file=sys.stderr)
-        raise SystemExit(1)
-
     try:
-        with open(walkthrough_path, "r") as f:
-            lines = f.readlines()
-    except Exception as e:
+        lines = walkthrough_path.read_text(encoding="utf-8").splitlines()
+    except OSError as e:
         print(f"Error reading walkthrough: {e}", file=sys.stderr)
         raise SystemExit(1) from e
 
-    # Execute each command
+    bundle = _build_engine(
+        args.world_path,
+        parser_name=args.parser,
+        narrator_name=args.narrator,
+        episode_id=args.episode,
+        output=print,
+    )
+    episode_id = bundle.state.current_episode_id
+    completed: list[str] = []
+    bundle.event_bus.subscribe(
+        EPISODE_COMPLETED,
+        lambda event: completed.append(event.payload["episode_id"]),
+    )
+
     for line in lines:
-        line = line.strip()
-        # Skip comments and empty lines
-        if not line or line.startswith("#"):
-            continue
+        command = line.strip()
+        if command and not command.startswith("#"):
+            print(f"> {command}")
+            bundle.orchestrator.execute_turn(command)
 
-        bundle.orchestrator.execute_turn(line)
-
-    # Evaluate goal
-    from fortress_engine.engine.goal_evaluator import GoalEvaluator
-
-    episode = next(ep for ep in bundle.episodes if ep.id == episode_id)
-    goal_eval = GoalEvaluator(episode.goal)
-    goal_met = goal_eval.check(bundle.state)
-
-    if goal_met:
-        print("PASS")
-        raise SystemExit(0)
-    else:
-        print("FAIL")
-        raise SystemExit(1)
+    passed = episode_id in completed
+    print("PASS" if passed else "FAIL")
+    raise SystemExit(0 if passed else 1)
 
 
 def cmd_audit_graph(args: argparse.Namespace) -> None:

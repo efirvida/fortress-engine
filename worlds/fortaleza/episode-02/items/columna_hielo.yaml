@@ -1,7 +1,0 @@
-entity_id: "columna_hielo"
-type: "item"
-name: "Columna Hielo"
-components:
-  description: "Es una ancha estructura de hielo pegada a la pared."
-  breakable: true
-spatial_anchor: "piramide_del_hechicero"

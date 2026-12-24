@@ -1,7 +1,7 @@
-entity_id: "piedra_filosofal"
-type: "item"
-name: "piedra filosofal"
+entity_id: piedra_filosofal
+type: item
+name: Piedra filosofal
 components:
+  description: Usted es el primer humano en ver la quinta escencia.
   weight: 10
-  description: "Usted es el primer humano en ver la quinta escencia."
-spatial_anchor: "laboratorio_de_la_bestia"
+spatial_anchor: laboratorio_de_la_bestia

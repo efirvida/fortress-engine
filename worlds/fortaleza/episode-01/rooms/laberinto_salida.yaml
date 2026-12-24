@@ -1,7 +1,5 @@
-entity_id: "laberinto_salida"
-type: "room"
-name: "un pasillo del Laberinto"
+entity_id: laberinto_salida
+type: room
+name: un pasillo del Laberinto
 components:
-  description: "Hay una puerta que le conducirá a la antesala del Laberinto."
-  visited: false
-spatial_anchor: null
+  description: Hay una puerta que le conducirá a la antesala del Laberinto.

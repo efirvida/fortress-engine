@@ -1,7 +1,5 @@
-entity_id: "jardin_falso"
-type: "room"
-name: "el Jardín"
+entity_id: jardin_falso
+type: room
+name: el Jardín
 components:
-  description: "Se podrían construir varias ciudades en su interior."
-  visited: false
-spatial_anchor: null
+  description: Se podrían construir varias ciudades en su interior.

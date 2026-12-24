@@ -1,9 +1,11 @@
-entity_id: "raton"
-type: "npc"
-name: "ratón"
+entity_id: raton
+type: npc
+name: Ratón
 components:
-  description: "Tiene puesto un delantal de alquimista."
-  is_troll: true
-  wants_item: "piedra_filosofal"
-  gift_flag: "raton_happy"
-spatial_anchor: "almacenes"
+  description: Tiene puesto un delantal de alquimista.
+  portable: false
+  alive: true
+  speech: No tengo tiempo para atenderte. Llevo medio siglo buscando la quinta escencia.
+  accepts_gifts: true
+  guard: false
+spatial_anchor: almacenes

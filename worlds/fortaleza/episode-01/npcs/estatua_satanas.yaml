@@ -1,7 +1,0 @@
-entity_id: "estatua_satanas"
-type: "npc"
-name: "estatua de Satanás"
-components:
-  broken: false
-  description: "Es infinitamente negra."
-spatial_anchor: "sala_de_la_arana"

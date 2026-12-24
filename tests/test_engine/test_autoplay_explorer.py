@@ -66,7 +66,7 @@ def test_explorer_records_password_gated_crossing():
     with tempfile.TemporaryDirectory() as tmp:
         base = Path(tmp)
         (base / "world.yaml").write_text(
-            'world_id: "test"\nname: "Test"\nlanguage: "es"\n'
+            'world_id: "test"\nname: "Test"\nlanguage: "es"\nprotagonists: [hero]\n'
         )
         (base / "shared").mkdir()
         (base / "shared" / "vocabulary.yaml").write_text(
@@ -127,6 +127,10 @@ def test_explorer_records_password_gated_crossing():
             '  output: "{description}"\n'
         )
 
+        (base / "shared").mkdir(exist_ok=True)
+        (base / "shared" / "player.yaml").write_text(
+            "entity_id: hero\ntype: player\nname: Hero\n"
+        )
         ex = BlindExplorer(base, "ep")
         discovery, _ = ex.explore()
         # r2 is only reachable through the password-gated "puerta" passage
@@ -201,10 +205,14 @@ def test_explorer_unknown_world_still_builds():
             "components:\n  description: \"Una sala.\"\n"
             "spatial_anchor: null\n"
         )
-        (base / "world.yaml").write_text('world_id: "test"\nname: "Test"\n')
+        (base / "world.yaml").write_text('world_id: "test"\nname: "Test"\nprotagonists: [hero]\n')
+        (base / "shared").mkdir(exist_ok=True)
+        (base / "shared" / "player.yaml").write_text(
+            "entity_id: hero\ntype: player\nname: Hero\n"
+        )
         ex = BlindExplorer(base, "ep-01")
         assert ex.anchor() == "r1"
-        # No player entity → fallback protagonist without a numeric limit.
+        # No max_weight component → no numeric limit.
         assert ex._max_weight() is None
         # Unknown item weight resolves to 0 (defensive fallback).
         assert ex._item_weight("ghost") == 0
@@ -228,7 +236,11 @@ def test_explorer_start_without_anchor_returns_empty():
         )
         (base / "ep-01").mkdir()
         (base / "ep-01" / "rooms").mkdir()
-        (base / "world.yaml").write_text('world_id: "test"\nname: "Test"\n')
+        (base / "world.yaml").write_text('world_id: "test"\nname: "Test"\nprotagonists: [hero]\n')
+        (base / "shared").mkdir(exist_ok=True)
+        (base / "shared" / "player.yaml").write_text(
+            "entity_id: hero\ntype: player\nname: Hero\n"
+        )
         ex = BlindExplorer(base, "ep-01")
         discovery, log = ex.explore()
         # The hero starts at "missing" (not a declared room) — visited but

@@ -1,7 +1,7 @@
-entity_id: "arpa"
-type: "item"
-name: "Arpa"
+entity_id: arpa
+type: item
+name: Arpa
 components:
+  description: Es un arpa de diciocho cuerdas.
   weight: 3
-  description: "Es un arpa de diciocho cuerdas."
-spatial_anchor: "habitacion_de_los_tesoros"
+spatial_anchor: habitacion_de_los_tesoros

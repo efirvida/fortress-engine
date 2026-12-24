@@ -1,7 +1,7 @@
-entity_id: "reloj_de_arena"
-type: "item"
-name: "Reloj de arena"
+entity_id: reloj_de_arena
+type: item
+name: Reloj de arena
 components:
+  description: Usted escucha un callado tic-tac.
   weight: 2
-  description: "Usted escucha un callado tic-tac."
-spatial_anchor: "terrazas"
+spatial_anchor: terrazas

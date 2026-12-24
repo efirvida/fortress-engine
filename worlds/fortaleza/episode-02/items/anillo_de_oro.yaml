@@ -1,7 +1,7 @@
-entity_id: "anillo_de_oro"
-type: "item"
-name: "Anillo de oro"
+entity_id: anillo_de_oro
+type: item
+name: Anillo de oro
 components:
+  description: El anillo es sencillo. Solo un aro, sin ningún tipo de adorno.
   weight: 1
-  description: "El anillo es sencillo. Solo un aro, sin ningún tipo de adorno."
-spatial_anchor: "habitacion_de_los_tesoros"
+spatial_anchor: habitacion_de_los_tesoros

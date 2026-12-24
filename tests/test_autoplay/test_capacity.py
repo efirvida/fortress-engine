@@ -43,18 +43,6 @@ def test_unlimited_capacity_through_real_turns(solver_happy: Path, capacity, ent
     assert len([event for event in events if event.type == TURN_ENDED]) == 1
 
 
-@pytest.mark.parametrize("entry", ["runtime", "explorer", "cli"])
-def test_generated_player_has_no_numeric_capacity(solver_happy: Path, entry):
-    (solver_happy / "shared" / "player.yaml").unlink()
-    if entry == "runtime":
-        state = GameRuntime(solver_happy, "episode-01").state
-    elif entry == "explorer":
-        state = BlindExplorer(solver_happy, "episode-01").state
-    else:
-        state = _build_engine(str(solver_happy)).state
-    assert state.get_entity(state.active_protagonist_id).components == {}
-
-
 @pytest.mark.parametrize("capacity, expected", [(None, None), (False, None), (0, 0), (7, 7)])
 def test_explorer_capacity_interpretation(solver_happy: Path, capacity, expected):
     player = solver_happy / "shared" / "player.yaml"

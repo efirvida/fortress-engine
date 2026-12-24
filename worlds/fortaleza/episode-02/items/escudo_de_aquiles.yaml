@@ -1,7 +1,9 @@
-entity_id: "escudo_de_aquiles"
-type: "item"
-name: "Escudo de Aquiles"
+entity_id: escudo_de_aquiles
+type: item
+name: Escudo de Aquiles
 components:
+  description: |-
+    Usted nunca había visto algo tan hermoso.
+    Este escudo formaba parte de la nueva armadura que Hefestos le hizo a Aquiles cuando la anterior cayó en manos de los troyanos al morir Patroclo.
   weight: 10
-  description: "Usted nunca había visto algo tan hermoso.\nEste escudo formaba parte de la nueva armadura que Hefestos le hizo a Aquiles cuando la anterior cayó en manos de los troyanos al morir Patroclo."
-spatial_anchor: "desierto"
+spatial_anchor: desierto

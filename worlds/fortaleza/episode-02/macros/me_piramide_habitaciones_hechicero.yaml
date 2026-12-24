@@ -1,8 +1,0 @@
-macro_edge_id: "me_piramide_habitaciones_hechicero"
-from_anchor: "piramide_del_hechicero"
-to_anchor: "habitaciones_del_hechicero"
-direction: "bidirectional"
-passage_name: "puerta_roble"
-passage_description: "Usted presiente que el Hechicero se encuentra detrás de esa puerta."
-open: false
-requires_text: "Yo"

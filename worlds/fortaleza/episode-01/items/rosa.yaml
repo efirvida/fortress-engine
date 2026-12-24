@@ -1,7 +1,7 @@
-entity_id: "rosa"
-type: "item"
-name: "rosa"
+entity_id: rosa
+type: item
+name: Rosa
 components:
+  description: Es más hermosa que todas las doncellas que usted no ha visto.
   weight: 1
-  description: "Es más hermosa que todas las doncellas que usted no ha visto."
-spatial_anchor: "jardin"
+spatial_anchor: sala_de_banos

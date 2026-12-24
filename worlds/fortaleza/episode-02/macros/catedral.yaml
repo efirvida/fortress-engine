@@ -1,0 +1,14 @@
+- macro_edge_id: me_catedral_ruta_camellos
+  from_anchor: catedral
+  to_anchor: oasis
+  direction: unidirectional
+  passage_name: Ruta de los camellos
+  passage_description: 'Es la única vía de regresar a las ruinas. '
+  crossing_text: Luego de varios días de camino; usted regresa, más muerto que vivo, al Oasis.
+- macro_edge_id: me_catedral_puerta
+  from_anchor: catedral
+  to_anchor: desierto
+  direction: unidirectional
+  passage_name: Puerta
+  passage_description: Es la salida de la Catedral.
+  crossing_text: Usted sale de la Catedral y el viento seco del desierto le golpea la cara.

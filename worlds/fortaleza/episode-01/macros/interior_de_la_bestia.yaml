@@ -1,0 +1,34 @@
+- macro_edge_id: me_interior_de_la_bestia_garganta
+  from_anchor: interior_de_la_bestia
+  to_anchor: boca_de_la_bestia
+  direction: unidirectional
+  passage_name: Garganta
+  passage_description: Es roja y carnosa.
+  crossing_text: Usted atraviesa por la garganta de la Bestia.
+- macro_edge_id: me_interior_de_la_bestia_traquea
+  from_anchor: interior_de_la_bestia
+  to_anchor: centro_de_los_pulmones
+  direction: unidirectional
+  passage_name: Traquea
+  passage_description: Luce igual que en los libros de biología que había en su escuela.
+  requires_item: talisman_aire
+  death_message: No debió cruzar desprotegido.
+  crossing_text: Usted atraviesa por la tráquea de la Bestia.
+- macro_edge_id: me_interior_de_la_bestia_esofago
+  from_anchor: interior_de_la_bestia
+  to_anchor: centro_del_estomago
+  direction: unidirectional
+  passage_name: Esofago
+  passage_description: Parece un túnel.
+  requires_item: pastel_cerezas
+  death_message: No debió cruzar desprotegido.
+  crossing_text: Usted atraviesa por el esófago de la Bestia.
+- macro_edge_id: me_interior_de_la_bestia_arteria_principal
+  from_anchor: interior_de_la_bestia
+  to_anchor: centro_del_corazon
+  direction: unidirectional
+  passage_name: Arteria principal
+  passage_description: Conduce al corazón seguramente.
+  requires_item: corazon_unicornio
+  death_message: No debió cruzar desprotegido.
+  crossing_text: Usted atraviesa por la arteria principal de la Bestia.

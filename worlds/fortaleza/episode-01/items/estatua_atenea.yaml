@@ -1,7 +1,0 @@
-entity_id: "estatua_atenea"
-type: "item"
-name: "estatua de Atenea"
-components:
-  weight:
-  description: "Fue hecha por Fidias, siete años después de su muerte. Le falta la lanza."
-spatial_anchor: "patio_interior"

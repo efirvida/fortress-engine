@@ -1,7 +1,0 @@
-macro_edge_id: "me_infusiones_pasillo"
-from_anchor: "sala_de_infusiones"
-to_anchor: "pasillo"
-direction: "bidirectional"
-passage_name: "puerta_gris"
-passage_description: "Da al pasillo."
-open: true

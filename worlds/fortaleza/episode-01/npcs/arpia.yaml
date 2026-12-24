@@ -1,8 +1,10 @@
-entity_id: "arpia"
-type: "npc"
-name: "Arpía"
+entity_id: arpia
+type: npc
+name: Arpía
 components:
-  description: "Está desayunando. Usted recuerda a su suegra sin darse cuenta."
-  is_guard: true
-  lethal_weapon: "espada"
-spatial_anchor: "sala_de_infusiones"
+  description: Está desayunando. Usted recuerda a su suegra sin darse cuenta.
+  portable: false
+  alive: true
+  speech: No desea hablar con usted.
+  guard: true
+spatial_anchor: sala_de_infusiones

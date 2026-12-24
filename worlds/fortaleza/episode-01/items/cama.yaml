@@ -1,8 +1,0 @@
-entity_id: "cama"
-type: "item"
-name: "cama"
-components:
-  weight:
-  broken: false
-  description: "Es tan fuerte que solo con un hacha podría romperla."
-spatial_anchor: "cuarto_del_guerrero"

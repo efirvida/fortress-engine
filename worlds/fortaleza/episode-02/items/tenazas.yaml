@@ -1,7 +1,7 @@
-entity_id: "tenazas"
-type: "item"
-name: "Tenazas"
+entity_id: tenazas
+type: item
+name: Tenazas
 components:
+  description: Parecen ser muy fuertes.
   weight: 2
-  description: "Parecen ser muy fuertes."
-spatial_anchor: "campo_cultivado"
+spatial_anchor: campo_cultivado

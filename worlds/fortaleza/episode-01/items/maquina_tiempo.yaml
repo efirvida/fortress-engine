@@ -1,7 +1,7 @@
-entity_id: "maquina_tiempo"
-type: "item"
-name: "máquina del tiempo"
+entity_id: maquina_tiempo
+type: item
+name: Máquina del tiempo
 components:
+  description: Es muy parecida a una máquina de moler carne.
   weight: 3
-  description: "Es muy parecida a una máquina de moler carne."
-spatial_anchor: "laboratorio_de_la_bestia"
+spatial_anchor: laboratorio_de_la_bestia

@@ -47,7 +47,7 @@ Señales que marcan hitos en la vida del mundo: carga, transiciones entre episod
 | Evento | Cuándo se emite | Payload |
 |--------|----------------|---------|
 | `world_loaded` | Al cargar un mundo completo (todos los episodios, entidades, grafos) | `{ world_id, episode_count }` |
-| `episode_started` | Al iniciar un episodio (inicial o por transición) | `{ episode_id, episode_name, start_anchor_id }` |
+| `episode_started` | Al iniciar un episodio (inicial o por transición) | `{ episode_id, episode_name, description, start_anchor_id }`, antes del primer `entity_entered` |
 | `episode_completed` | Al cumplirse la condición de victoria del episodio | `{ episode_id, victory_text, carry_over: { inventory: [], flags: [] } }` |
 | `episode_transition` | Durante la transición entre episodios (antes de cargar el nuevo grafo) | `{ from_episode_id, to_episode_id, carry_over_applied: { inventory: [], flags: [] } }` |
 | `game_completed` | Al completar el último episodio del mundo | `{ world_id, total_turns }` |
@@ -96,7 +96,7 @@ Cada uno de los cinco operadores atómicos emite un evento cuando se ejecuta exi
 | `entity_combined` | COMBINE | `{ input_entity_ids: [str], output_entity_id }` |
 | `flag_set` | FLAG | `{ flag_name, old_value, new_value }` |
 | `entity_teleported` | TELEPORT | `{ entity_id, from_anchor_id, to_anchor_id }` |
-| `passage_opened` | — (cruce con el texto correcto) | `{ passage_name, macro_edge_ids: [str] }` |
+| `passage_opened` | — (decir el texto correcto) | `{ passage_name, macro_edge_ids: [str], crossing: bool }`; `crossing` es `false` si se abrió sin cruzar |
 
 **Estos eventos son producidos por el orquestador desde `OperatorResult.events_payload`** (los operadores son bus-free). Cuando una Hiper-Arista ejecuta `TRANSFER(Antorcha, room_03, player_inventory)`, el orquestador aplica el cambio y emite `entity_transferred`. Esto garantiza que el event log refleje fielmente el estado real — si un TRANSFER falla (peso excedido, contenedor inválido), no se emite el evento.
 
@@ -109,7 +109,7 @@ Estos eventos transportan texto que la UI debe mostrar al jugador. Son producido
 | `entity_entered` | Cuando cualquier entidad cambia de anchor espacial (el protagonista vía TELEPORT o cruce de Arista Macro; otras entidades por TELEPORT o movimiento autónomo) | `{ entity_id, entity_name, from_anchor_id, to_anchor_id, protagonist_id \| None }` |
 | `entity_described` | Cuando el jugador ejecuta un comando explícito de examinar la habitación (LOOK/MIRAR) | `{ entity_id, entity_name, description, protagonist_id }` |
 | `entity_examined` | Cuando el jugador examina un ítem (EXAMINE/EXAMINAR) | `{ entity_id, entity_name, description, protagonist_id }` |
-| `inventory_listed` | Cuando el jugador consulta su inventario (INVENTORY/INVENTARIO) | `{ protagonist_id, items: [{ id, name, weight }], total_weight, capacity }` |
+| `inventory_listed` | Cuando el jugador consulta su inventario (INVENTORY/INVENTARIO) | `{ items: str, entity_ids: [str], weight, weighed_items: str, remaining }`; `remaining` es `null` sin límite de carga |
 | `protagonists_listed` | Cuando el jugador usa el comando GRUPO | `{ protagonists: [{ id, name, location, status }] }` |
 | `action_output` | Texto asociado a la ejecución de una Hiper-Arista (campo `output` en la definición YAML de la acción) | `{ hyper_edge_id, text, protagonist_id }` |
 | `error_output` | Errores de parser, validación de clique, ejecución de operadores | `{ error_code, data, protagonist_id }` (el texto vive en el narrador, keyed por `error_code`) |

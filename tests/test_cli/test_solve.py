@@ -129,7 +129,7 @@ class TestSolveEpisodeSelection:
             _entity_yaml, _write, _actions_yaml, _mirar_action,
         )
         world = tmp_path / "two_eps"
-        _write(world / "world.yaml", 'world_id: "two"\nname: "Two Eps"\n')
+        _write(world / "world.yaml", 'world_id: "two"\nname: "Two Eps"\nprotagonists: [hero]\n')
         _write(world / "episodes" / "episode-01.yaml", _episode_yaml(
             "episode-01", "alpha",
             "    - type: flag_is_set\n      params:\n        flag: done\n",

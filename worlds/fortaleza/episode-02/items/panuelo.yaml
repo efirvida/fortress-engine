@@ -1,7 +1,7 @@
-entity_id: "panuelo"
-type: "item"
-name: "Pañuelo"
+entity_id: panuelo
+type: item
+name: Pañuelo
 components:
+  description: Tiene bordadas una A y una S.
   weight: 1
-  description: "Tiene bordadas una A y una S."
-spatial_anchor: "cuarto_de_la_hija_del_hechicero"
+spatial_anchor: cuarto_de_la_hija_del_hechicero

@@ -1,0 +1,7 @@
+- macro_edge_id: me_habitacion_de_los_tesoros_puerta_amarilla
+  from_anchor: habitacion_de_los_tesoros
+  to_anchor: jardines_del_hechicero
+  direction: unidirectional
+  passage_name: Puerta amarilla
+  passage_description: Conduce al jardín.
+  crossing_text: Usted regresa a los jardines.

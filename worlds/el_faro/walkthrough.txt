@@ -1,0 +1,20 @@
+# Recorrido completo de El faro apagado.
+mirar
+leer cuaderno
+tomar llave
+tomar trapo
+ir puerta
+ir trampilla diciendo marea alta
+cambiar a bruno
+tomar bateria
+usar montacargas
+dejar bateria
+cambiar a nadia
+tomar cable
+ir trampilla
+ir escalera
+dar cable a bruno
+limpiar lente con trapo
+cambiar a bruno
+conectar bateria con cable
+encender lente

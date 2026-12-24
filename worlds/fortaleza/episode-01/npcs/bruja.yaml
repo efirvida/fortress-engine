@@ -1,9 +1,11 @@
-entity_id: "bruja"
-type: "npc"
-name: "bruja"
+entity_id: bruja
+type: npc
+name: Bruja
 components:
-  description: "Parece tener mil años."
-  is_troll: true
-  wants_item: "escoba"
-  gift_flag: "bruja_happy"
-spatial_anchor: "alcoba_de_la_bruja"
+  description: Parece tener mil años.
+  portable: false
+  alive: true
+  speech: Tráeme mi escoba y te daré un consejo.
+  accepts_gifts: true
+  guard: false
+spatial_anchor: alcoba_de_la_bruja

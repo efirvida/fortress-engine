@@ -1,7 +1,6 @@
-entity_id: "desierto"
-type: "room"
-name: "el Desierto"
+entity_id: desierto
+type: room
+name: el Desierto otra vez
 components:
-  description: "El calor lo asfixia. Usted no comprende cómo es posible que el clima varíe tanto de un lugar a otro de la Fortaleza.\n\nUsted ve: Camino, Puerta, Avenida de las flores"
-  visited: false
-spatial_anchor: null
+  description: El calor lo asfixia. Usted no comprende cómo es posible que el clima varíe tanto de
+    un lugar a otro de la Fortaleza.

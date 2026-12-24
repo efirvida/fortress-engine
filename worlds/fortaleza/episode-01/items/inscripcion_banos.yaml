@@ -1,7 +1,7 @@
-entity_id: "inscripcion_banos"
-type: "item"
-name: "inscripción"
+entity_id: inscripcion_banos
+type: item
+name: Inscripción
 components:
-  weight: 2
   description: "Dice: \n¡Mate al Troll!\nY no haga sus necesidades en el suelo."
-spatial_anchor: "sala_de_banos"
+  weight: 2
+spatial_anchor: sala_de_banos

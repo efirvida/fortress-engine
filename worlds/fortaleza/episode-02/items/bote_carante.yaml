@@ -1,7 +1,7 @@
-entity_id: "bote_carante"
-type: "item"
-name: "Bote"
+entity_id: bote_carante
+type: item
+name: Bote
 components:
+  description: Es el célebre bote de Caronte.
   weight: 39
-  description: "Es el célebre bote de Caronte."
-spatial_anchor: "orilla_del_rio_negro"
+spatial_anchor: orilla_del_rio_negro

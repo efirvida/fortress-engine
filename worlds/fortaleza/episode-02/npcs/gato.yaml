@@ -1,9 +1,11 @@
-entity_id: "gato"
-type: "npc"
-name: "gato"
+entity_id: gato
+type: npc
+name: Gato
 components:
-  description: "Está concentrado en sacarle las últimas partículas de carne a una cabeza de pescado."
-  is_troll: true
-  wants_item: "pescado"
-  gift_flag: "gato_happy"
-spatial_anchor: "interior_del_baul"
+  description: Está concentrado en sacarle las últimas partículas de carne a una cabeza de pescado.
+  portable: false
+  alive: true
+  speech: ¡No molestes!
+  accepts_gifts: true
+  guard: false
+spatial_anchor: interior_del_baul

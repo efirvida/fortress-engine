@@ -26,13 +26,10 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Callable, Iterable
 
-from fortress_engine.engine.episode_manager import EpisodeManager
-from fortress_engine.engine.orchestrator import PLAYER_DEAD_FLAG, TurnOrchestrator
+from fortress_engine.engine.session import build_session
 from fortress_engine.engine.state import WorldState
 from fortress_engine.entities.components import inventory_capacity
-from fortress_engine.entities.entity import Entity
 from fortress_engine.entities.loader import EntityLoader
-from fortress_engine.events.event_bus import EventBus
 from fortress_engine.events.event_types import (
     ACTION_OUTPUT,
     ERROR_OUTPUT,
@@ -118,56 +115,19 @@ class BlindExplorer:
     # ------------------------------------------------------------------
 
     def _build_runtime(self) -> None:
-        from fortress_engine.plugins.factory import (
-            PluginConfig,
-            create_narrator,
-            create_parser,
-        )
-
-        world_config = self.loader.load_world_config()
-        language = world_config.get("language", "es")
-        self.parser = create_parser(
-            PluginConfig(
-                name="classic", options={"vocabulary": self.vocabulary}
-            ),
-            language,
-        )
-        self.narrator = create_narrator(PluginConfig(name="template"), language)
-
-        shared = self.loader.load_shared_entities(self.episode_id)
-        players = [e for e in shared if e.type == "player"]
-        if not players:
-            players = [
-                Entity("hero", "player", "Hero", {}, None)
-            ]
-        self.player = players[0]
-
-        self.bus = EventBus()
-        self.narrator.initialize(self.bus)
-        self.state = WorldState(
-            entities={"hero": self.player},
-            player_controlled_entities=["hero"],
-            active_protagonist_id="hero",
-            current_episode_id="",
-            turn_number=0,
-        )
+        session = build_session(self.world_path, self.episode_id)
+        self.state = session.state
+        self.bus = session.event_bus
+        self.narrator = session.narrator
+        self.ep_mgr = session.episode_manager
+        self.orch = session.orchestrator
+        self.graph = self.orch._graph
+        self.parser = self.orch._parser
+        self.goal_eval = self.orch._goal_evaluator
+        self.player_id = self.state.active_protagonist_id
+        self.player = self.state.get_entity(self.player_id)
         self.events: list = []
-        self.bus.subscribe("*", lambda e: self.events.append(e))
-        self.ep_mgr = EpisodeManager(
-            self.episodes, str(self.world_path), self.bus
-        )
-        self.graph = self.ep_mgr.start_episode(self.episode_id, self.state)
-        self.goal_eval = self.ep_mgr.goal_evaluator_for(self.episode_id)
-        self.orch = TurnOrchestrator(
-            state=self.state,
-            graph=self.graph,
-            event_bus=self.bus,
-            parser=self.parser,
-            narrator=self.narrator,
-            goal_evaluator=self.goal_eval,
-            episode_manager=self.ep_mgr,
-            vocabulary=self.vocabulary,
-        )
+        self.bus.subscribe("*", self.events.append)
 
     # ------------------------------------------------------------------
     # Vocabulary knowledge (from world config — the player's own knowledge)
@@ -216,7 +176,7 @@ class BlindExplorer:
     # ------------------------------------------------------------------
 
     def anchor(self) -> str | None:
-        return self.state.get_entity("hero").spatial_anchor
+        return self.state.get_entity(self.player_id).spatial_anchor
 
     def entities_in_anchor(self) -> list[str]:
         """Entity ids currently present in the protagonist's anchor.
@@ -231,12 +191,12 @@ class BlindExplorer:
         return sorted(
             eid
             for eid, ent in self.state.entities.items()
-            if ent.spatial_anchor == anchor and eid != "hero"
+            if ent.spatial_anchor == anchor and eid != self.player_id
         )
 
     def inventory(self) -> list[str]:
         return [
-            e.entity_id for e in self.state.get_player_inventory("hero")
+            e.entity_id for e in self.state.get_player_inventory(self.player_id)
         ]
 
     # ------------------------------------------------------------------
@@ -256,10 +216,10 @@ class BlindExplorer:
         self.orch._state = self.state
 
     def _current_weight(self) -> int:
-        return self.state.get_inventory_weight("hero")
+        return self.state.get_inventory_weight(self.player_id)
 
     def _max_weight(self) -> int | float | None:
-        return inventory_capacity(self.state.get_entity("hero"))
+        return inventory_capacity(self.state.get_entity(self.player_id))
 
     def _item_weight(self, item_id: str) -> int:
         ent = self.state.entities.get(item_id)
@@ -545,7 +505,7 @@ class BlindExplorer:
         if game_over:
             # Defeat is state (tdd.md §4.1, rule T4).  The explorer only
             # records the death; undo it so exploration can continue.
-            self.state.flag_book.pop(PLAYER_DEAD_FLAG, None)
+            self.state.flag_book.pop(self.orch._defeat_flag, None)
 
         return ExplorationEvent(
             anchor=anchor_before,

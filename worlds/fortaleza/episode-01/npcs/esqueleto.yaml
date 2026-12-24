@@ -1,9 +1,11 @@
-entity_id: "esqueleto"
-type: "npc"
-name: "esqueleto"
+entity_id: esqueleto
+type: npc
+name: Esqueleto
 components:
-  description: "Debe tener varios siglos."
-  is_troll: true
-  wants_item: "taza_cafe"
-  gift_flag: "esqueleto_happy"
-spatial_anchor: "calabozos"
+  description: Debe tener varios siglos.
+  portable: false
+  alive: true
+  speech: Dame algo para calentarme la barriga, por favor.
+  accepts_gifts: true
+  guard: false
+spatial_anchor: calabozos

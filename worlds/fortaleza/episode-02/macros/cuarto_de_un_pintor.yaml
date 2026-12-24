@@ -1,0 +1,7 @@
+- macro_edge_id: me_cuarto_de_un_pintor_puerta_azul
+  from_anchor: cuarto_de_un_pintor
+  to_anchor: patio_interior
+  direction: unidirectional
+  passage_name: Puerta azul
+  passage_description: Conduce al patio.
+  crossing_text: Usted sale al patio.

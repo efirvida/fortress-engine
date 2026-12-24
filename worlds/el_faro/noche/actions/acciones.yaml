@@ -1,0 +1,60 @@
+- hyper_edge_id: "mirar"
+  name: "Mirar alrededor"
+  priority: 10
+  clique: {subject: "player", verb: "mirar"}
+  output: "{description}\nVes: {contents}."
+- hyper_edge_id: "examinar"
+  name: "Examinar algo"
+  priority: 10
+  clique: {subject: "player", verb: "examinar", target: "*"}
+  output: "{description}"
+- hyper_edge_id: "tomar"
+  name: "Tomar algo"
+  priority: 10
+  clique: {subject: "player", verb: "tomar", target: "*"}
+  operators:
+    - {type: "TRANSFER", entity: "*", from_container: "@anchor", to_container: "player"}
+  output: "Tomas: {name}."
+- hyper_edge_id: "dejar"
+  name: "Dejar algo"
+  priority: 10
+  clique: {subject: "player", verb: "dejar", target: "*"}
+  operators:
+    - {type: "TRANSFER", entity: "*", from_container: "player", to_container: "@anchor"}
+  output: "Dejas: {name}."
+- hyper_edge_id: "dar_cable"
+  name: "Dar el cable a Bruno"
+  priority: 10
+  clique: {subject: "nadia", verb: "dar", target: "cable", context: "bruno"}
+  operators:
+    - {type: "TRANSFER", entity: "cable", from_container: "nadia", to_container: "bruno"}
+  output: "Bruno coge el cable y asiente."
+- hyper_edge_id: "usar_montacargas"
+  name: "Subir en el montacargas"
+  priority: 10
+  clique: {subject: "player", verb: "usar", target: "montacargas"}
+  operators:
+    - {type: "TELEPORT", entity: "player", from_anchor: "sala_de_maquinas", to_anchor: "linterna"}
+  output: "El montacargas sube a trompicones hasta la linterna."
+- hyper_edge_id: "limpiar_lente"
+  name: "Limpiar la lente"
+  priority: 10
+  clique: {subject: "player", verb: "limpiar", target: "lente", instrument: "trapo", component: {estado: "sucia"}}
+  operators:
+    - {type: "TRANSFORM", entity: "lente", component: "estado", old_value: "sucia", new_value: "limpia"}
+  output: "La lente brilla como nueva."
+- hyper_edge_id: "conectar"
+  name: "Conectar la batería"
+  priority: 10
+  clique: {subject: "bruno", verb: "conectar", target: "bateria", instrument: "cable"}
+  operators:
+    - {type: "COMBINE", input_entities: ["bateria", "cable"], output_entity: "circuito"}
+  output: "Bruno monta el circuito."
+- hyper_edge_id: "encender"
+  name: "Encender el faro"
+  priority: 10
+  clique: {subject: "player", verb: "encender", target: "lente", context: null, component: {estado: "limpia"}}
+  operators:
+    - {type: "TRANSFER", entity: "circuito", from_container: "linterna", to_container: "linterna"}
+    - {type: "FLAG", flag: "faro_encendido", value: true}
+  output: "La lente se enciende."

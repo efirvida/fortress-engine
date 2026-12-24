@@ -1,7 +1,7 @@
-entity_id: "ariete"
-type: "item"
-name: "ariete"
+entity_id: ariete
+type: item
+name: Ariete
 components:
+  description: Demasiado grande y pesado.
   weight: 30
-  description: "Demasiado grande y pesado."
-spatial_anchor: "sala_de_armas"
+spatial_anchor: sala_de_armas

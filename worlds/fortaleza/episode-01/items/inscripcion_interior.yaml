@@ -1,7 +1,7 @@
-entity_id: "inscripcion_interior"
-type: "item"
-name: "inscripción"
+entity_id: inscripcion_interior
+type: item
+name: Inscripción
 components:
+  description: No continúe si no está protegido.
   weight: 10
-  description: "No continúe si no está protegido."
-spatial_anchor: "interior_de_la_bestia"
+spatial_anchor: interior_de_la_bestia

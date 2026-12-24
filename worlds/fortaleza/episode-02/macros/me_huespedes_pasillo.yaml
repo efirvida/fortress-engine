@@ -1,7 +1,0 @@
-macro_edge_id: "me_huespedes_pasillo"
-from_anchor: "habitacion_para_huespedes"
-to_anchor: "pasillo"
-direction: "bidirectional"
-passage_name: "puerta"
-passage_description: "En realidad, lo que usted puede distinguir es el delicado filón de luz que deja escapar la unión de la puerta y el marco."
-open: true

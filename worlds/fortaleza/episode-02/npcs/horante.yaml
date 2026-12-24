@@ -1,9 +1,11 @@
-entity_id: "horante"
-type: "npc"
-name: "horante"
+entity_id: horante
+type: npc
+name: Horante
 components:
-  description: "Es el último de los horantes."
-  is_troll: true
-  wants_item: "muneco_diabolico"
-  gift_flag: "horante_happy"
-spatial_anchor: "ciudad_abandonada"
+  description: Es el último de los horantes.
+  portable: false
+  alive: true
+  speech: El horante trata de articular algo, pero un terrible dolor en su pierna derecha no lo deja.
+  accepts_gifts: true
+  guard: false
+spatial_anchor: null

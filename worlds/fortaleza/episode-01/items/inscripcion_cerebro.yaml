@@ -1,7 +1,7 @@
-entity_id: "inscripcion_cerebro"
-type: "item"
-name: "inscripción"
+entity_id: inscripcion_cerebro
+type: item
+name: Inscripción
 components:
+  description: ¿Mataste al Troll?
   weight: 10
-  description: "¿Mataste al Troll?"
-spatial_anchor: "centro_del_cerebro"
+spatial_anchor: centro_del_cerebro

@@ -1,7 +1,5 @@
-entity_id: "sala_de_la_arana"
-type: "room"
-name: "un puente de mármol"
+entity_id: sala_de_la_arana
+type: room
+name: un puente de mármol
 components:
-  description: "Es muy largo y estrecho."
-  visited: false
-spatial_anchor: null
+  description: Es muy largo y estrecho.

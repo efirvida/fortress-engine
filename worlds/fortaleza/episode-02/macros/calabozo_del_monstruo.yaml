@@ -1,0 +1,9 @@
+- macro_edge_id: me_calabozo_del_monstruo_escalera_caracol
+  from_anchor: calabozo_del_monstruo
+  to_anchor: terrazas
+  direction: unidirectional
+  passage_name: Escalera de caracol
+  passage_description: Conduce a las terrazas
+  crossing_text: |-
+    Su condicionamiento euclidiano le impide comprender cómo es posible que una misma escalera sea origen y destino de tres lugares distintos a la vez.
+    Usted ha subido a las terrazas.

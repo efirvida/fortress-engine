@@ -1,7 +1,9 @@
-entity_id: "carta_aura"
-type: "item"
-name: "Carta"
+entity_id: carta_aura
+type: item
+name: Carta
 components:
+  description: "La carta dice:\n\"¡Dios te salve, mi única esperanza! \nMi padre me ha encerrado en\
+    \ la Torre de Cristal, que está más allá del segundo río. El sabe que solo yo podría mostrarte\
+    \ el camino de salida. Búscame.\""
   weight: 1
-  description: "La carta dice:\n\"¡Dios te salve, mi única esperanza! \nMi padre me ha encerrado en la Torre de Cristal, que está más allá del segundo río. El sabe que solo yo podría mostrarte el camino de salida. Búscame.\""
-spatial_anchor: "cuarto_de_la_hija_del_hechicero"
+spatial_anchor: cuarto_de_la_hija_del_hechicero

@@ -1,0 +1,28 @@
+- macro_edge_id: me_catacumbas_tunel
+  from_anchor: catacumbas
+  to_anchor: subterraneos
+  direction: unidirectional
+  passage_name: Túnel
+  passage_description: Conduce a los subterráneos. Usted recuerda que debe llevar el Escudo de Aquiles.
+  requires_item: escudo_de_aquiles
+  death_message: No debió cruzar desprotegido.
+  crossing_text: Al dar el tercer paso, usted activó un mecanismo que lanzó un dardo envenenado hacia
+    su pecho. Usted sobrevive gracias al escudo de Aquiles.
+- macro_edge_id: me_catacumbas_escalera
+  from_anchor: catacumbas
+  to_anchor: habitaciones_del_juglar
+  direction: unidirectional
+  passage_name: Escalera
+  passage_description: Conduce a una de las habitaciones de la casa del Ogro.
+  requires_item: escudo_de_aquiles
+  death_message: No debió cruzar desprotegido.
+  crossing_text: Casi al llegar al final, los peldaños se abrieron dejando abierto un precipicio lleno
+    de lava. Por suerte, el escudo de Aquiles quedó trabado en un saliente y usted pudo regresar a
+    la superficie.
+- macro_edge_id: me_catacumbas_pasadizo
+  from_anchor: catacumbas
+  to_anchor: comienzo_de_las_cataratas
+  direction: unidirectional
+  passage_name: Pasadizo
+  passage_description: Parece más seguro que la escalera y el túnel.
+  crossing_text: Usted cruza esperando algo terrible, pero no sucede nada.

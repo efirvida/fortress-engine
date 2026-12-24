@@ -1,8 +1,0 @@
-macro_edge_id: "me_desierto_valle"
-from_anchor: "desierto"
-to_anchor: "extenso_valle"
-direction: "bidirectional"
-passage_name: "avenida_flores"
-passage_description: "Toda la avenida está sembrada de flores carnívoras."
-open: false
-requires_item: "piedra_verde"

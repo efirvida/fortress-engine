@@ -1,7 +1,7 @@
-entity_id: "hacha_lenador"
-type: "item"
-name: "Hacha"
+entity_id: hacha_lenador
+type: item
+name: Hacha
 components:
+  description: Está muy mohosa.
   weight: 17
-  description: "Está muy mohosa."
-spatial_anchor: "cuarto_del_lenador"
+spatial_anchor: cuarto_del_lenador

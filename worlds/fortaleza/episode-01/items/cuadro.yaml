@@ -1,7 +1,7 @@
-entity_id: "cuadro"
-type: "item"
-name: "cuadro"
+entity_id: cuadro
+type: item
+name: Cuadro
 components:
+  description: Está completamente pintado de negro.
   weight: 10
-  description: "Está completamente pintado de negro."
-spatial_anchor: "alcoba_de_la_doncella"
+spatial_anchor: alcoba_de_la_doncella

@@ -57,9 +57,7 @@ Cada elemento del mundo —jugador, NPC, puerta, habitación, contenedor, concep
 - **UUID**: identificador único global
 - **Componentes**: diccionarios clave-valor que definen estado (`state: "open"`, `durability: 10`, `mood: "hostile"`, `weight: 39`)
 - **Anclaje Espacial**: referencia a la entidad contenedora ("la mesa está en la cocina", "el jugador está en el bosque")
-- **Protagonistas**: el motor soporta **múltiples protagonistas** controlados por el jugador. Cualquier entidad con el componente `player_controlled: true` es un protagonista. No hay límite en la cantidad de entidades controlables simultáneamente.
-
-  > **Abierto:** hoy el motor no lee el componente `player_controlled`: el CLI toma la primera entidad compartida con `type == "player"` y la registra como `"hero"` (`player_controlled_entities=["hero"]`) — ver #88.
+- **Protagonistas**: el motor soporta **múltiples protagonistas** controlados por el jugador. Son las entidades de `shared/` que el mundo lista en `protagonists` (`world.yaml`); el primero empieza activo. No hay límite en la cantidad de entidades controlables simultáneamente.
   - El **protagonista activo** es la entidad `player_controlled` que actualmente tiene el foco de entrada del jugador.
   - **Cambiar de protagonista** es una acción de primera clase: el jugador transfiere el foco de una entidad controlable a otra con el comando `CAMBIAR A <nombre>`.
   - Cada protagonista mantiene su propio estado, inventario y posición en la escena que habita. Cambiar de protagonista no mueve entidades ni fusiona inventarios.
@@ -139,7 +137,7 @@ components:
 
 El `instrument` de la clique de cada Hiper-Arista de combate nombra directamente el arma (p. ej. `instrument: "maza"`). El componente `lethalweap` es solo documentación para quien diseña el mundo: el motor nunca lo lee y no tiene lógica de combate cableada.
 
-> **Abierto:** el motor tampoco lee `combat_pattern`, `mood`, `hit_points` ni `brain_type`; la derrota depende de la bandera fija `player_dead` y el CLI elige al protagonista por `type == "player"` — ver #88.
+> El motor tampoco lee `combat_pattern`, `mood`, `hit_points` ni `brain_type`. La bandera de derrota la nombra el mundo (`defeat_flag`).
 
 ### 4.4 Cinco Operadores Atómicos Universales
 
@@ -546,7 +544,7 @@ Hiper-Arista: "ritual_final"
 
 ### 7.4 Contrato de Compatibilidad
 
-- La guía de juego documentada en `docs/09-walkthrough.md` debe funcionar comando por comando en el motor
+- La guía de juego documentada en `worlds/fortaleza/walkthrough-1.txt` y `walkthrough-2.txt` debe funcionar comando por comando en el motor
 - El texto original es sagrado — se reproduce exactamente, pero ahora vive en archivos de datos, no en código compilado
 - Las soluciones de puzles, contraseñas, respuestas a acertijos, armas letales, objetos de regalo y secuencias de acciones permanecen idénticas
 - Las condiciones de victoria son exactas: 5 enemigos muertos (Parte I), 7 objetos colocados + 2 enemigos muertos (Parte II)
@@ -618,7 +616,7 @@ Las acciones se agrupan por verbo en listas YAML (17 archivos, 248 Hiper-Aristas
 | **Parser Intencional con IA (V3)** | LLM traduce texto libre a tupla estructurada |
 | **Narrador Inmersivo con IA (V2)** | LLM decora resultados crudos con prosa atmosférica |
 | **Cerebro generativo de NPCs** | LLM selecciona acciones entre las aristas disponibles |
-| **Mundos de ejemplo adicionales** | Un mundo tutorial de 5 habitaciones + un demo pequeño. Propuesta en #99 de promoverlo a Must como prueba de agnosticismo (#54) |
+| **Mundos de ejemplo adicionales** | Un mundo tutorial de 5 habitaciones. El demo pequeño existe: `worlds/el_faro/`, con dos protagonistas, es la prueba de agnosticismo |
 | **Visualización de grafos** | Herramienta de debugging para explorar el grafo en tiempo real |
 
 ### 8.4 Won't Have (v1)
@@ -801,7 +799,7 @@ El motor se comunica con la UI exclusivamente a través de eventos (diseño deta
 
 | Métrica | Criterio de Aceptación |
 |---------|----------------------|
-| **Fortaleza jugable** | El walkthrough documentado en `docs/09-walkthrough.md` se completa comando por comando sin desviaciones |
+| **Fortaleza jugable** | El walkthrough documentado en `worlds/fortaleza/walkthrough-1.txt` y `walkthrough-2.txt` se completa comando por comando sin desviaciones |
 | **Motor agnóstico** | Un nuevo mundo de 5 habitaciones se crea sin modificar una sola línea del código del motor |
 | **Serialización** | El Estado Global se serializa y deserializa en un ciclo completo sin pérdida de datos (round-trip fidelity) |
 | **Parser V1** | Resuelve correctamente el 100% de los comandos documentados de Fortaleza (37 verbos × sintaxis) |

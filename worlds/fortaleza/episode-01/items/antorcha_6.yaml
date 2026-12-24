@@ -1,7 +1,7 @@
-entity_id: "antorcha_6"
-type: "item"
-name: "antorcha 6"
+entity_id: antorcha_6
+type: item
+name: Antorcha 6
 components:
+  description: Está apagada.
   weight: 2
-  description: "Está apagada."
-spatial_anchor: "sala_del_minotauro"
+spatial_anchor: sala_del_minotauro

@@ -1,7 +1,0 @@
-macro_edge_id: "me_oasis_catedral"
-from_anchor: "oasis"
-to_anchor: "catedral"
-direction: "bidirectional"
-passage_name: "ruta_camellos"
-passage_description: "Está formada por miles de pisadas de camellos. Seguramente conduce a algún lugar agradable."
-open: true

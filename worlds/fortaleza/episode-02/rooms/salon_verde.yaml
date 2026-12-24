@@ -1,7 +1,6 @@
-entity_id: "salon_verde"
-type: "room"
-name: "el Salón Verde"
+entity_id: salon_verde
+type: room
+name: el Salón Verde
 components:
-  description: "Es un salón de pruebas tradicional. Este tipo de salón fue usado ampliamente por los horantes para educar a sus hijos.\n\nUsted ve: Puerta Verde, Puerta Azul"
-  visited: false
-spatial_anchor: null
+  description: Es un salón de pruebas tradicional. Este tipo de salón fue usado ampliamente por los
+    horantes para educar a sus hijos.

@@ -1,7 +1,7 @@
-entity_id: "taza_cafe"
-type: "item"
-name: "taza de café"
+entity_id: taza_cafe
+type: item
+name: Taza de café
 components:
+  description: Humea.
   weight: 1
-  description: "Humea."
-spatial_anchor: "sala_de_infusiones"
+spatial_anchor: sala_de_infusiones

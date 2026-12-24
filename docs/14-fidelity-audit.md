@@ -1,5 +1,7 @@
 # Fidelity Audit — fortress-engine vs. Turbo Pascal original (Fortaleza)
 
+> **Histórico.** Esta auditoría describe el mundo anterior, transcrito a mano. El mundo actual se generó desde el Pascal y `tests/original/test_fidelity.py` comprueba que siga siendo igual. Las diferencias que quedan están en `fortaleza-walkthrough-divergences.md`.
+
 **Date:** 2026-08-09
 **Sources:** `docs/original-source/FORT1.PAS` / `FORT2.PAS` (authoritative; CP850→UTF-8 at `/tmp/opencode/FORT1_utf8.pas`, `/tmp/opencode/FORT2_utf8.pas`), `docs/original-source/CASTLES.PAS` (class semantics), `docs/original-source/VOCABL.PAS`, `docs/original-source/PRESENT1.PAS`. YAML world under `worlds/fortaleza/`.
 **Method:** per-item verdicts **FAITHFUL / DIVERGENT / INVENTED / MISSING**. FAITHFUL = YAML text equals Pascal text verbatim (allowing string-literal joins and `#13` newline escapes); DIVERGENT = recognizable Pascal item whose YAML text differs; INVENTED = YAML content with no Pascal counterpart; MISSING = Pascal content absent from YAML. Encoding-only fixes applied to quotes.

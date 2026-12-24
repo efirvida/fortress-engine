@@ -1,7 +1,7 @@
-entity_id: "sonajero"
-type: "item"
-name: "Sonajero"
+entity_id: sonajero
+type: item
+name: Sonajero
 components:
+  description: Es un jugete para recién nacidos.
   weight: 2
-  description: "Es un jugete para recién nacidos."
-spatial_anchor: "cuarto_de_juguetes"
+spatial_anchor: cuarto_de_juguetes

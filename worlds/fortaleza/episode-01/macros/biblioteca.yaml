@@ -1,0 +1,23 @@
+- macro_edge_id: me_biblioteca_puerta_verde
+  from_anchor: biblioteca
+  to_anchor: patio_interior
+  direction: unidirectional
+  passage_name: Puerta verde
+  passage_description: Esta puerta conduce al patio interior.
+  crossing_text: Usted atraviesa la puerta sin dificultades.
+- macro_edge_id: me_biblioteca_libro
+  from_anchor: biblioteca
+  to_anchor: jardin
+  direction: unidirectional
+  passage_name: Libro
+  passage_description: Es un libro normal.
+  crossing_text: ¡Usted ha atravesado el libro!
+- macro_edge_id: me_biblioteca_puerta
+  from_anchor: biblioteca
+  to_anchor: pasillo
+  direction: unidirectional
+  passage_name: Puerta
+  passage_description: Es una puerta para gigantes.
+  requires_text: Nombus Rostomelaris
+  open: false
+  crossing_text: Usted se encuentra del otro lado de la puerta.

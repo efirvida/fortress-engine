@@ -1,7 +1,8 @@
-entity_id: "aguja_plata"
-type: "item"
-name: "Aguja"
+entity_id: aguja_plata
+type: item
+name: Aguja
 components:
+  description: Es una aguja de plata, tan larga que usted se pregunta cómo el sastre puede coser con
+    ella.
   weight: 1
-  description: "Es una aguja de plata, tan larga que usted se pregunta cómo el sastre puede coser con ella."
-spatial_anchor: "sastreria"
+spatial_anchor: sastreria

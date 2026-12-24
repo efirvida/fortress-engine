@@ -1,7 +1,7 @@
-entity_id: "piedra_verde"
-type: "item"
-name: "Piedra verde"
+entity_id: piedra_verde
+type: item
+name: Piedra verde
 components:
+  description: Es increíblemente sólida.
   weight: 9
-  description: "Es increíblemente sólida."
-spatial_anchor: "interior_del_baul"
+spatial_anchor: interior_del_baul

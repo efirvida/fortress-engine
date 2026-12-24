@@ -1,0 +1,42 @@
+- entity_id: "cuaderno"
+  type: "cosa"
+  name: "cuaderno"
+  components:
+    description: "«La trampilla solo escucha a quien le dice lo que anuncia la luna llena: marea alta»."
+    weight: 1
+  spatial_anchor: "playa"
+- entity_id: "llave"
+  type: "cosa"
+  name: "llave"
+  components: {description: "Una llave de latón.", weight: 1}
+  spatial_anchor: "playa"
+- entity_id: "trapo"
+  type: "cosa"
+  name: "trapo"
+  components: {description: "Un trapo casi limpio.", weight: 1}
+  spatial_anchor: "playa"
+- entity_id: "bateria"
+  type: "cosa"
+  name: "batería"
+  components: {description: "Una batería de barco. Pesa treinta kilos.", weight: 30}
+  spatial_anchor: "sala_de_maquinas"
+- entity_id: "cable"
+  type: "cosa"
+  name: "cable"
+  components: {description: "Un cable con pinzas.", weight: 2}
+  spatial_anchor: "sala_de_maquinas"
+- entity_id: "montacargas"
+  type: "mecanismo"
+  name: "montacargas"
+  components: {description: "Un montacargas chirriante.", portable: false}
+  spatial_anchor: "sala_de_maquinas"
+- entity_id: "lente"
+  type: "mecanismo"
+  name: "lente"
+  components: {description: "La lente del faro.", estado: "sucia", portable: false}
+  spatial_anchor: "linterna"
+- entity_id: "circuito"
+  type: "mecanismo"
+  name: "circuito"
+  components: {description: "La batería alimenta la lente.", portable: false}
+  spatial_anchor: null

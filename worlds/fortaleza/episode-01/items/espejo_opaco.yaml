@@ -1,8 +1,0 @@
-entity_id: "espejo_opaco"
-type: "item"
-name: "espejo opaco"
-components:
-  weight:
-  broken: false
-  description: "En realidad, usted no tiene idea de por qué es un espejo. Hay algo muy extraño en él."
-spatial_anchor: "cuarto_de_espejos"

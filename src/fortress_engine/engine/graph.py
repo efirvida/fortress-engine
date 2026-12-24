@@ -16,6 +16,12 @@ if TYPE_CHECKING:
     from fortress_engine.engine.state import WorldState
 
 
+# Special values a clique may declare for a participant.
+NOBODY = "@none"
+EVERYTHING = "@all"
+PASSAGE = "@passage"
+
+
 # ---------------------------------------------------------------------------
 # Clique — participation predicate for a HyperEdge
 # ---------------------------------------------------------------------------
@@ -41,6 +47,14 @@ class Clique:
         flag: Required flag must be ``True``.
         flag_not: Forbidden flag must be ``False`` or absent.
         component: ``{key: value}`` → target entity ``components[key] == value``.
+        location: Anchor the subject must be in.
+        carries: Entity the subject must carry, named or not.
+
+    Special participants: ``"@none"`` (target, context, instrument) requires
+    the command to name nobody in that role, ``"@all"`` (target) matches the
+    vocabulary's "everything" word and ``"@passage"`` (target) matches a
+    passage visible from the subject's anchor.  ``instrument`` together with
+    ``instrument_any`` means that very instrument, carried by the subject.
     """
 
     subject: str | None = None
@@ -53,6 +67,8 @@ class Clique:
     flag: str | None = None
     flag_not: str | None = None
     component: dict[str, Any] | None = None
+    location: str | None = None
+    carries: str | None = None
 
 
 # ---------------------------------------------------------------------------
@@ -101,6 +117,8 @@ class MacroEdge:
     - ``requires_item``/``forbids_item``: item-inventory gates.
     - ``requires_flag``/``forbids_flag``: world-flag gates.
     - ``death_message``: makes a failed gate FATAL instead of blocked.
+    - ``revealed_by``: the passage does not exist for the player (it can be
+      neither named nor listed) until that world flag is ``True``.
 
     A plain edge with no predicate fields is always passable.
 
@@ -124,6 +142,8 @@ class MacroEdge:
             the edge kills instead of blocking.
         open: Whether the passage STARTS open.  Never mutated: passages
             opened during play live in ``WorldState.opened_passages``.
+        crossing_text: Text narrated when the passage is crossed.
+        revealed_by: World flag that makes a hidden passage appear.
     """
 
     macro_edge_id: str
@@ -140,6 +160,8 @@ class MacroEdge:
     forbids_flag: str | None = None
     death_message: str | None = None
     open: bool = True
+    crossing_text: str | None = None
+    revealed_by: str | None = None
 
 
 # ---------------------------------------------------------------------------
@@ -221,10 +243,7 @@ class DualGraphEngine:
         # Duplicate priority check
         target = hyper_edge.clique.target
         for existing in edge_list:
-            if (
-                existing.priority == hyper_edge.priority
-                and existing.clique.target == target
-            ):
+            if same_priority_conflict(existing, hyper_edge):
                 print(
                     f"[DualGraphEngine] Warning: duplicate priority "
                     f"{hyper_edge.priority} for (verb={verb!r}, "
@@ -260,22 +279,50 @@ class DualGraphEngine:
         """Return macro edges originating from *anchor_id*."""
         return list(self._macro_edges.get(anchor_id, []))
 
-    def get_macro_edge_by_passage_name(
-        self, anchor_id: str, passage_name: str
-    ) -> MacroEdge | None:
-        """Find a macro edge by passage name within an anchor.
+    def get_visible_edges(
+        self, anchor_id: str, state: WorldState
+    ) -> list[MacroEdge]:
+        """Return the edges from *anchor_id* the player can perceive."""
+        return [
+            edge
+            for edge in self._macro_edges.get(anchor_id, [])
+            if edge.revealed_by is None or state.get_flag(edge.revealed_by)
+        ]
 
-        The lookup normalizes both sides by collapsing whitespace to a
-        single underscore and lowercasing, so a player can write ``"ir
-        puerta principal"`` (natural Spanish, as in the original game) and
-        resolve the YAML passage ``puerta_principal``.  Returns ``None`` if
-        no matching edge is found.
+    def get_macro_edge_by_passage_name(
+        self,
+        anchor_id: str,
+        passage_name: str,
+        state: WorldState | None = None,
+    ) -> MacroEdge | None:
+        """Find the passage *passage_name* refers to within an anchor.
+
+        Names compare without case, diacritics or underscores.  An exact
+        name wins; otherwise every word said must be part of the passage's
+        name, and the shortest such name wins (``"puerta madera"`` finds
+        ``"Puerta de madera"``).  A tie is ambiguous and returns ``None``.
+
+        With *state*, passages not yet revealed are ignored.
         """
-        normalized = _normalize_passage_name(passage_name)
-        for edge in self._macro_edges.get(anchor_id, []):
-            if _normalize_passage_name(edge.passage_name) == normalized:
+        edges = (
+            self.get_edges_from_anchor(anchor_id)
+            if state is None
+            else self.get_visible_edges(anchor_id, state)
+        )
+        said = _passage_words(passage_name)
+        for edge in edges:
+            if _passage_words(edge.passage_name) == said:
                 return edge
-        return None
+        partial = sorted(
+            (
+                (len(_passage_words(edge.passage_name)), i)
+                for i, edge in enumerate(edges)
+                if said and set(said) <= set(_passage_words(edge.passage_name))
+            ),
+        )
+        if not partial or (len(partial) > 1 and partial[0][0] == partial[1][0]):
+            return None
+        return edges[partial[0][1]]
 
     def _same_passage_ids(self, edge: MacroEdge) -> tuple[str, ...]:
         """Return the ids of *edge* and of its mirrored edges.
@@ -288,7 +335,8 @@ class DualGraphEngine:
             *(
                 other.macro_edge_id
                 for other in self._macro_edges.get(edge.to_anchor, [])
-                if other.passage_name == edge.passage_name
+                if _passage_words(other.passage_name)
+                == _passage_words(edge.passage_name)
                 and other.to_anchor == edge.from_anchor
                 and other is not edge
             ),
@@ -353,6 +401,15 @@ class DualGraphEngine:
         if clique_target is None:
             # No target constraint: a command with or without a target matches.
             pass
+        elif clique_target == NOBODY:
+            if parsed.target is not None:
+                return False
+        elif clique_target == EVERYTHING:
+            if parsed.target != EVERYTHING:
+                return False
+        elif clique_target == PASSAGE:
+            if self.named_passage(parsed, subject.spatial_anchor, state) is None:
+                return False
         elif clique_target == "*":
             # Wildcard: the parsed target must exist and be reachable.
             if parsed.target is None:
@@ -414,6 +471,8 @@ class DualGraphEngine:
             named = carried.get(parsed.instrument or "")
             if named is None or not named.components.get("portable", True):
                 return False
+            if clique.instrument not in (None, "*", named.entity_id):
+                return False
         elif clique.instrument is not None and not self._names_participant(
             clique.instrument, parsed.instrument, subject_id, state
         ):
@@ -424,6 +483,14 @@ class DualGraphEngine:
             clique.instrument_not is not None
             and parsed.instrument == clique.instrument_not
         ):
+            return False
+
+        # --- location / carries -----------------------------------------
+        if clique.location not in (None, subject.spatial_anchor):
+            return False
+        if clique.carries is not None and clique.carries not in {
+            e.entity_id for e in state.get_player_inventory(subject_id)
+        }:
             return False
 
         # --- flag -------------------------------------------------------
@@ -457,7 +524,10 @@ class DualGraphEngine:
         """Return True when the command names the *declared* participant.
 
         The named entity must also exist and be reachable by the subject.
+        ``"@none"`` is satisfied only when the command names nobody.
         """
+        if declared == NOBODY:
+            return named is None
         named_id = self.resolve_special_values(named, state)
         if named_id is None or not state.entity_exists(named_id):
             return False
@@ -467,6 +537,58 @@ class DualGraphEngine:
         anchor_id = state.get_entity(subject_id).spatial_anchor or ""
         return _is_in_anchor_or_inventory(
             named_id, subject_id, anchor_id, state
+        )
+
+    def named_passage(
+        self, parsed: ParsedCommand, anchor_id: str | None, state: WorldState
+    ) -> MacroEdge | None:
+        """Return the visible passage the command's target names, if any."""
+        if parsed.target is None or anchor_id is None:
+            return None
+        return self.get_macro_edge_by_passage_name(
+            anchor_id, parsed.target, state
+        )
+
+    def is_closed(self, edge: MacroEdge, state: WorldState) -> bool:
+        """Return True while *edge* still waits for its text to be said."""
+        return (
+            edge.requires_text is not None
+            and not edge.open
+            and edge.macro_edge_id not in state.opened_passages
+        )
+
+    def try_text(
+        self, edge: MacroEdge, state: WorldState, text: str | None
+    ) -> MacroGateResult:
+        """Evaluate only the text gate of *edge*: can it be opened?
+
+        Pure query: ``opens`` lists the passages the caller must open.
+        """
+        if not self.is_closed(edge, state):
+            return MacroGateResult(
+                True, False, "", {"passage_name": edge.passage_name}
+            )
+        if text is not None and _normalize_text(text) == _normalize_text(
+            str(edge.requires_text)
+        ):
+            return MacroGateResult(
+                True,
+                False,
+                "",
+                {"passage_name": edge.passage_name},
+                self._same_passage_ids(edge),
+            )
+        return MacroGateResult(
+            is_valid=False,
+            is_fatal=edge.death_message is not None,
+            gate_code="text_closed",
+            data=_gate_data(
+                passage_name=edge.passage_name,
+                question=edge.question,
+                required_text=edge.requires_text,
+                said_text=text,
+                death_message=edge.death_message,
+            ),
         )
 
     def validate_macro_edge(
@@ -495,27 +617,9 @@ class DualGraphEngine:
         passage = edge.passage_name
 
         # Text gate: a closed edge unlocks when the player says the right text.
-        opens: tuple[str, ...] = ()
-        if (
-            edge.requires_text is not None
-            and not edge.open
-            and edge.macro_edge_id not in state.opened_passages
-        ):
-            if text is not None and _normalize_text(text) == _normalize_text(
-                edge.requires_text
-            ):
-                opens = self._same_passage_ids(edge)
-            else:
-                return MacroGateResult(
-                    is_valid=False,
-                    is_fatal=is_fatal,
-                    gate_code="text_closed",
-                    data=_gate_data(
-                        passage_name=passage,
-                        required_text=edge.requires_text,
-                        death_message=edge.death_message,
-                    ),
-                )
+        text_gate = self.try_text(edge, state, text)
+        if not text_gate.is_valid:
+            return text_gate
 
         # Item gates.
         if edge.requires_item is not None and edge.requires_item not in inv:
@@ -570,7 +674,7 @@ class DualGraphEngine:
             is_fatal=False,
             gate_code="",
             data={"passage_name": passage},
-            opens=opens,
+            opens=text_gate.opens,
         )
 
     # -------------------------------------------------------------------
@@ -604,7 +708,7 @@ class DualGraphEngine:
         operators (``entity: "*"``) so a generic edge can act on the
         specific item the player named.
         """
-        if clique_target is None:
+        if clique_target in (None, NOBODY, EVERYTHING, PASSAGE):
             return None
         if clique_target == "*":
             if parsed.target is None:
@@ -638,15 +742,29 @@ def _normalize_text(s: str) -> str:
     return "".join(ch for ch in text if not unicodedata.combining(ch))
 
 
-def _normalize_passage_name(s: str) -> str:
-    """Normalize a passage name for lookup.
+def _passage_words(name: str) -> list[str]:
+    """Split a passage name into comparable words (``_`` is a space)."""
+    return _normalize_text(name.replace("_", " ")).split()
 
-    Lowercases and collapses whitespace to a single underscore, so the
-    player's natural ``"puerta principal"`` resolves the YAML passage
-    ``puerta_principal``.  YAML passage names are snake_case by convention;
-    entity names are NOT normalized here (they legitimately contain spaces).
+
+def same_priority_conflict(a: HyperEdge, b: HyperEdge) -> bool:
+    """Return True when nothing decides which of two edges goes first.
+
+    Edges for the same verb and target need different priorities, unless
+    each one demands a different concrete context, instrument or location:
+    then no command can match both.
     """
-    return "_".join(s.strip().lower().split())
+    if a.priority != b.priority or (a.clique.verb, a.clique.target) != (
+        b.clique.verb,
+        b.clique.target,
+    ):
+        return False
+    for field_name in ("context", "instrument", "location"):
+        x = getattr(a.clique, field_name)
+        y = getattr(b.clique, field_name)
+        if None not in (x, y) and "*" not in (x, y) and x != y:
+            return False
+    return True
 
 
 def _is_in_anchor_or_inventory(

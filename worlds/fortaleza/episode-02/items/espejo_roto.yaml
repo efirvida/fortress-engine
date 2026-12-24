@@ -1,7 +1,7 @@
-entity_id: "espejo_roto"
-type: "item"
-name: "Espejo"
+entity_id: espejo_roto
+type: item
+name: Espejo
 components:
+  description: Está roto.
   weight: 1
-  description: "Está roto."
-spatial_anchor: "alcoba_de_la_hija_del_hechicero"
+spatial_anchor: alcoba_de_la_hija_del_hechicero

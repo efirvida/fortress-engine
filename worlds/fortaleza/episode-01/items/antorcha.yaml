@@ -1,7 +1,7 @@
-entity_id: "antorcha"
-type: "item"
-name: "antorcha"
+entity_id: antorcha
+type: item
+name: Antorcha
 components:
+  description: La llama parece bailar en su propia luz.
   weight: 1
-  description: "La llama parece bailar en su propia luz."
-spatial_anchor: "pasillo"
+spatial_anchor: pasillo

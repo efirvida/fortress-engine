@@ -142,8 +142,6 @@ class Entity:
 - No hay herencia de clases para tipos de entidad. El comportamiento se define por componentes y por Hiper-Aristas (ver PRD 4.1 y GDD 2.1).
 - `Entity.type` es un string opaco que pertenece al creador del mundo (p. ej. `"item"`, `"room"`, `"npc"`). El motor nunca lo valida, enumera ni ramifica sobre él.
 
-> **Abierto:** la CLI sí ramifica sobre `type == "player"` para elegir al protagonista (`cli/main.py:103-113`) — ver #88.
-
 ### 3.2 HyperEdge
 
 ```python
@@ -162,6 +160,8 @@ class Clique:
     instrument_any: bool = False  # True = el instrumento NOMBRADO puede ser cualquier ítem portable del inventario
     flag: str | None = None       # requiere bandera activa para formar clique
     flag_not: str | None = None   # requiere bandera inactiva para formar clique
+    location: str | None = None   # anchor en el que debe estar el sujeto (T9)
+    carries: str | None = None    # entidad que el sujeto debe llevar, la nombre o no (T9)
     component: dict[str, str] | None = None  # {component_name: expected_value} — predicado de componente
 
 
@@ -210,6 +210,8 @@ class MacroEdge:
     requires_flag: str | None = None # bandera que debe estar activa (conditional)
     forbids_flag: str | None = None  # bandera que debe estar inactiva/ausente (conditional)
     death_message: str | None = None # fatal si un predicado falla; si no → bloqueado
+    crossing_text: str | None = None # se narra al cruzar (T10)
+    revealed_by: str | None = None   # bandera que hace aparecer el pasaje (T10)
     open: bool = True                # estado INICIAL del pasaje; False = cerrado hasta decir requires_text
 ```
 
@@ -453,6 +455,8 @@ class TurnOrchestrator:
         repository: WorldStateRepository | None = None,
         save_system: EventSourcingSaveSystem | None = None,
         vocabulary: 'Vocabulary | None' = None,
+        world_id: str = "",
+        defeat_flag: str = "player_dead",
     ) -> None:
         """Inicializa el orquestador con todas sus dependencias inyectadas."""
         ...
@@ -533,19 +537,21 @@ class TurnOrchestrator:
 - **T1 — Participantes nombrados.** Una clique que declara `instrument` o `context` solo se forma si el comando nombra esa misma entidad y es alcanzable (inventario o anchor). Llevarla encima sin nombrarla no basta. `"*"` acepta cualquier entidad nombrada y alcanzable. `instrument_any` acepta cualquier ítem portable nombrado que esté en el inventario. `instrument_not` rechaza solo si el comando nombra ese instrumento; llevarlo encima es irrelevante. Si la clique no declara el participante, lo que diga el comando no la restringe.
 - **T2 — Un solo cierre de turno.** Toda acción resuelta, sea Hiper-Arista o movimiento, termina igual: evaluar la meta, comprobar la derrota, avanzar `turn_number` y emitir un único `turn_ended`.
 - **T3 — Atomicidad.** Los operadores de una Hiper-Arista se aplican todos o ninguno. Si uno falla, el estado se revierte, se emite un único `error_output`, no hay eventos de cambio ni `action_output`, y `action_resolved` lleva `operators_executed: []` y `has_effects: false`.
-- **T4 — La derrota es estado.** `player_dead` es la única representación de la derrota. Una gate fatal la activa y emite `flag_set`, igual que un operador `FLAG`. Con la bandera activa, un comando de juego no ejecuta nada: emite `game_over` y cierra el turno. Los comandos de sistema siguen disponibles (p. ej. `CARGAR`).
+- **T4 — La derrota es estado.** La bandera que el mundo declara en `defeat_flag` (`world.yaml`, default `player_dead`) es la única representación de la derrota. Una gate fatal la activa y emite `flag_set`, igual que un operador `FLAG`. Con la bandera activa, un comando de juego no ejecuta nada: emite `game_over` y cierra el turno. Los comandos de sistema siguen disponibles (p. ej. `CARGAR`).
 - **T5 — Meta antes que derrota.** Si la misma acción cumple la meta y mata al protagonista, gana la meta, como en el original (`FORT1.PAS:817-845`).
-- **T6 — Qué consume turno.** Todo comando de juego avanza `turn_number` en 1, incluidos los no entendidos, bloqueados, fallidos y letales. `ESPERAR` también. El resto de comandos de sistema no.
+- **T6 — Qué consume turno.** Todo comando de juego avanza `turn_number` en 1, incluidos los no entendidos, bloqueados, fallidos y letales. `ESPERAR` también. El resto de comandos de sistema (incluido `INVENTARIO`) no.
 - **T7 — Fin de sesión.** La UI termina al recibir `game_over` o `game_completed`; no inspecciona componentes ni banderas.
+- **T8 — Abrir no es cruzar.** Un verbo de `opening_verbs` evalúa solo la gate de texto del pasaje y, si acierta, lo abre sin mover al protagonista. Fallar al abrir nunca mata, aunque el pasaje tenga `death_message`. Un verbo de `movement_verbs` abre y cruza en el mismo turno. La respuesta es el texto hablado o, si no lo hay, lo que se diga tras la preposición de instrumento (`abrir puerta con Agua`).
+- **T9 — Participantes especiales de una clique.** `@none` (target, context, instrument): el comando no nombra a nadie en ese papel. `@all` (target): el comando dice una de las `all_words`; un operador con `entity: "@all"` actúa sobre todo lo que haya en `from_container` (salvo protagonistas) y falla con `nothing_to_move` si no hay nada. `@passage` (target): el comando nombra un pasaje visible; `{name}` y `{description}` se resuelven contra él. `instrument` junto con `instrument_any` exige ese instrumento y que se lleve encima. `location` exige que el sujeto esté en ese anchor y `carries` que lleve esa entidad, la nombre o no.
+- **T10 — Pasajes.** Se nombran en lenguaje natural: sin distinguir mayúsculas, tildes ni `_`; gana el nombre exacto y, si no, el más corto que contenga todas las palabras dichas; un empate no resuelve. Con `revealed_by`, el pasaje no se puede nombrar ni listar hasta que esa bandera esté activa. `crossing_text` se narra al cruzar, antes de `entity_entered`.
 
 **Notas**:
 - `_validate_clique` devuelve solo `bool`: el motivo concreto del fallo no se reporta al jugador ni al narrador.
 
 > **Abierto:** explicar por qué falla una clique — ver #92.
 
-- El paso 13 comprueba la bandera hard-codeada `player_dead` (`orchestrator.py`), y la CLI elige al protagonista por `type == "player"`: convenciones de Fortaleza dentro del motor.
-
-> **Abierto:** componentes reservados por el motor, derrota como dato y convenciones de Fortaleza fuera del motor — ver #88.
+- El motor solo interpreta tres componentes: `weight`, `max_weight` y `portable`. Todo lo demás es del mundo.
+- Dos Hiper-Aristas con el mismo `(verb, target)` necesitan prioridades distintas salvo que exijan un `context`, `instrument` o `location` concreto y distinto: ningún comando casaría con ambas.
 
 **Manejo de comandos de sistema** (PRD 4.6):
 
@@ -1424,6 +1430,9 @@ class Vocabulary:
     messages: dict[str, str] = field(default_factory=dict)
     movement_verbs: list[str] = field(default_factory=list)
     system_commands: dict[str, list[str]] = field(default_factory=dict)
+    opening_verbs: list[str] = field(default_factory=list)        # T8
+    all_words: list[str] = field(default_factory=list)            # T9
+    carried_first_verbs: list[str] = field(default_factory=list)  # entre homónimos, primero lo que se lleva
 
 
 class PluginConfigYAML(BaseModel):
@@ -1436,6 +1445,8 @@ class WorldYAML(BaseModel):
     world_id: str
     name: str
     language: str = "es"                                     # default "es"
+    protagonists: list[str] = []                             # ids de shared/; el primero empieza activo
+    defeat_flag: str = "player_dead"                         # regla T4
     parser: str | PluginConfigYAML = PluginConfigYAML(plugin="classic")
     narrator: str | PluginConfigYAML = PluginConfigYAML(plugin="template")
 
@@ -1863,21 +1874,18 @@ fortress-engine/
 
 ## 6. Flujo de Carga de Mundo
 
-Este flujo describe lo que ocurre cuando el motor carga un mundo (PRD 4.8, GDD 2.5). No existe `TurnOrchestrator.run()`: la secuencia está repartida entre la construcción del motor en `cli/main.py` (`_build_engine`) y `EpisodeManager.start_episode`; el bucle de turnos vive en `cmd_run`.
+Este flujo describe lo que ocurre cuando el motor carga un mundo (PRD 4.8, GDD 2.5). No existe `TurnOrchestrator.run()`: `build_session` (`engine/session.py`) es la única forma de convertir un mundo en partida: la usan la CLI, el solver y el explorador, y se apoya en `EpisodeManager.start_episode`. El bucle de turnos vive en `cmd_run`.
 
 ### Paso a paso
 
 1. **Leer `world.yaml`**
-   - Cargar configuración global: `world_id`, `name`, `language`, `player_defaults`, `parser`, `narrator`. `world.yaml` NO contiene una lista de episodios.
+   - Cargar configuración global: `world_id`, `name`, `language`, `protagonists`, `defeat_flag`, `parser`, `narrator`. `world.yaml` NO contiene una lista de episodios.
    - Validar con Pydantic.
    - Los episodios se cargan aparte (`EntityLoader.load_episodes`, `entities/loader.py`), únicamente desde `episodes/*.yaml` (un archivo por episodio).
 
-2. **Crear entidad del jugador**
-   - Leer las entidades de `shared/` (`shared/player.yaml`).
-   - La CLI toma la primera con `type == "player"` y la guarda con id `"hero"` (`player_controlled_entities=["hero"]`); si no hay ninguna, crea un `Entity("hero", "player", ...)` por defecto.
-   - El motor no lee el componente `player_controlled`.
-
-   > **Abierto:** rama por `type` y protagonista singleton fijados en la CLI — ver #88.
+2. **Crear los protagonistas**
+   - Son las entidades de `shared/` cuyos ids lista `protagonists`, en ese orden; el primero empieza activo.
+   - Sin protagonistas, o con un id que no está en `shared/`, el mundo no es válido. El motor no mira `type` ni crea protagonistas por defecto.
 
 3. **Determinar episodio activo**
    - Si es una partida nueva: el primer episodio con `requires: []`.
@@ -1887,11 +1895,9 @@ Este flujo describe lo que ocurre cuando el motor carga un mundo (PRD 4.8, GDD 2
    - `goal`, `carry_over`, `start_anchor`.
    - Validar con Pydantic.
 
-5. **Cargar rooms** desde `episode-XX/rooms/*.yaml`:
+5. **Cargar entidades** desde cualquier subdirectorio de `episode-XX/` salvo `macros/` y `actions/` (`rooms/`, `items/` y `npcs/` son convenciones, pasos 5 a 7):
    - Cada archivo → una `Entity` (el `type` lo define el YAML del mundo).
    - El loader no valida los componentes `description`, `visited` ni `dark`; el motor no lee `visited` ni `dark` (la oscuridad no está implementada). `description` solo se usa vía placeholders `{description}`.
-
-   > **Abierto:** componentes reservados por el motor y convenciones de Fortaleza fuera del motor — ver #88.
 
 6. **Cargar ítems** desde `episode-XX/items/*.yaml`:
    - Cada archivo → una `Entity` (el `type` lo define el YAML del mundo).
@@ -1899,7 +1905,7 @@ Este flujo describe lo que ocurre cuando el motor carga un mundo (PRD 4.8, GDD 2
 
 7. **Cargar NPCs** desde `episode-XX/npcs/*.yaml`:
    - Cada archivo → una `Entity` (el `type` lo define el YAML del mundo).
-   - El loader no valida los componentes `mood`, `brain_type` ni `hit_points`, y el motor tampoco los lee — ver #88.
+   - El loader no valida los componentes `mood`, `brain_type` ni `hit_points`, y el motor tampoco los lee.
 
 8. **Cargar aristas Macro** desde `episode-XX/macros/*.yaml`:
    - Cada archivo → un `MacroEdge`.
@@ -1925,8 +1931,8 @@ Este flujo describe lo que ocurre cuando el motor carga un mundo (PRD 4.8, GDD 2
 12. **Inicializar WorldState**:
     - `entities`: todas las entidades cargadas.
     - `flag_book`: banderas iniciales desde `world.yaml` (típicamente vacío).
-    - `player_controlled_entities`: [player_id].
-    - `active_protagonist_id`: player_id.
+    - `player_controlled_entities`: los ids de `protagonists`.
+    - `active_protagonist_id`: el primero de ellos.
     - `current_episode_id`: episode.id.
     - `turn_number`: 0.
 
@@ -2171,34 +2177,11 @@ def test_episode_transition():
 
 ### 7.3 Test de Aceptación — Fortaleza Walkthrough
 
-#### `tests/test_integration/test_walkthrough.py`
+Tres pruebas complementarias:
 
-```python
-def test_fortaleza_walkthrough_part1():
-    """
-    Test de aceptación definitivo (PRD 11, GDD 3.4):
-
-    1. Cargar worlds/fortaleza/.
-    2. Iniciar episode-01.
-    3. Leer docs/09-walkthrough.md, extraer todos los comandos de la Parte I.
-    4. Ejecutar cada comando secuencialmente con execute_turn().
-    5. Después del último comando, verificar:
-       - goal_evaluator.check() retorna True.
-       - No se emitieron game_over events.
-    """
-    ...
-
-def test_fortaleza_walkthrough_part2():
-    """
-    Igual que test_fortaleza_walkthrough_part1 pero para Parte II.
-    Verifica la transición automática y la victoria final.
-    """
-    ...
-```
-
-**Nota sobre el walkthrough**: El test no verifica el texto de salida palabra por palabra — eso es responsabilidad de los datos YAML (que deben contener el texto exacto del original). El test verifica que la secuencia de comandos produce el resultado esperado en términos de estado (posiciones de entidades, flags, y finalmente goal cumplido). Hoy ningún test comprueba la fidelidad del texto respecto al original.
-
-> **Abierto:** test automatizado de fidelidad de texto — ver #98.
+- **Fidelidad** (`tests/original/`): `source.py` lee `FORT1.PAS` y `FORT2.PAS` como datos y `test_fidelity.py` los compara con `worlds/fortaleza/`: habitaciones, textos, pesos, pasajes con sus contraseñas y talismanes, criaturas, guardianes, cosas ocultas y metas.
+- **Partida completa** (`tests/test_integration/test_fortaleza_game.py`): juega seguidos `worlds/fortaleza/walkthrough-1.txt` y `walkthrough-2.txt` en una sola sesión, sin inyectar estado y sin un solo `error_output` ni `game_over`, y comprueba los mensajes del original.
+- **Agnosticismo** (`tests/test_integration/test_second_world.py`): `worlds/el_faro/`, con otros tipos, otros directorios, otra bandera de derrota y dos protagonistas, se completa con el mismo motor.
 
 ### 7.4 Fixtures de Test
 
@@ -2466,15 +2449,13 @@ fortress-engine solve <world_path> [--episode ID] [--answers FILE] [--json] [--m
 El comportamiento real vive en `src/fortress_engine/cli/main.py` (`_build_engine` y `cmd_run`); no hay `TurnOrchestrator.run()`. En resumen:
 
 1. `_build_engine` comprueba que exista `world.yaml` y ejecuta `EntityLoader.validate_world()`; ante cualquier error imprime a stderr y sale con código 1.
-2. Carga la configuración del mundo, el vocabulario y los episodios; crea el `EventBus`.
-3. Crea parser y narrador con `plugins/factory.py` (`create_parser`, `create_narrator`) usando el idioma del mundo y los nombres `--parser` / `--narrator`; llama a `narrator.initialize(bus)`.
-4. Crea el protagonista: la primera entidad compartida con `type == "player"` (o un `Entity("hero", "player", ...)` por defecto), guardada con id `"hero"`, y construye el `WorldState` con `player_controlled_entities=["hero"]`.
-5. `EpisodeManager.start_episode("episode-01", state)` carga el episodio y construye el grafo.
+2. Llama a `build_session`, que carga la configuración del mundo, el vocabulario y los episodios y crea el `EventBus`.
+3. Crea parser y narrador con `plugins/factory.py` (`create_parser`, `create_narrator`) usando el idioma y los plugins que declara el mundo, que `--parser` / `--narrator` pueden sustituir; llama a `narrator.initialize(bus)`.
+4. Construye el `WorldState` con los `protagonists` del mundo.
+5. `EpisodeManager.start_episode` con el primer episodio carga el episodio y construye el grafo.
 6. Construye `GoalEvaluator` y `TurnOrchestrator` con las dependencias inyectadas.
-7. `cmd_run` instala un suscriptor `*` que imprime lo que devuelve `narrator.handle_event`, y avisa si se pasó `--save` (persistencia diferida).
+7. Un suscriptor `*`, instalado antes de empezar el episodio, imprime lo que devuelve `narrator.handle_event`; `cmd_run` avisa si se pasó `--save` (persistencia diferida).
 8. Bucle: `input("> ")`; EOF o Ctrl+C terminan; las líneas vacías se ignoran; `quit` / `exit` terminan; el resto va a `orchestrator.execute_turn(line)`. El bucle termina al recibir `game_over` o `game_completed` (T7).
-
-> **Abierto:** la CLI elige al protagonista por `type == "player"` y lo fija como `"hero"` — ver #88.
 
 ### 10.3 Protocolo stdin/stdout
 

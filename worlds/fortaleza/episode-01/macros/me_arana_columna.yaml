@@ -1,9 +1,0 @@
-macro_edge_id: "me_arana_columna"
-from_anchor: "sala_de_la_arana"
-to_anchor: "sala_del_columna"
-direction: "bidirectional"
-passage_name: "puerta"
-passage_description: "Conduce a la antesala del Laberinto."
-forbids_item: "espada"
-death_message: "Usted llevaba un objeto que le impidió cruzar."
-open: true

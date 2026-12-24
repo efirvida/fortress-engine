@@ -1953,12 +1953,16 @@ def test_execute_turn_output_resolves_to_anchor_fallback(tmp_path):
     # Fallback to anchor (room_01) which exists in state: the anchor entity
     # has no description component, so the unknown placeholder is left
     # intact (deterministic).
-    text = orch._resolve_output("{description}", "does_not_exist")
+    text = orch._resolve_output(
+        "{description}", "does_not_exist", ParsedCommand(subject="hero", verb="mirar", target=None)
+    )
     assert text == "{description}"
 
     # No target and no anchor → output untouched.
     state.get_entity("hero").spatial_anchor = None
-    text2 = orch._resolve_output("{description}", None)
+    text2 = orch._resolve_output(
+        "{description}", None, ParsedCommand(subject="hero", verb="mirar", target=None)
+    )
     assert text2 == "{description}"
     """HyperEdge without output text still resolves (covers output=None branch)."""
     from fortress_engine.engine.orchestrator import TurnOrchestrator
@@ -2020,7 +2024,9 @@ def test_resolve_output_contents_placeholder(tmp_path):
         episode_manager=ep_mgr,
     )
 
-    text = orch._resolve_output("Usted ve: {contents}", None)
+    text = orch._resolve_output(
+        "Usted ve: {contents}", None, ParsedCommand(subject="hero", verb="mirar", target=None)
+    )
     # The item is listed and the passage name is humanized (no underscores).
     assert "Rusty Key" in text
     assert "_" not in text

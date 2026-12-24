@@ -40,6 +40,7 @@ def _minimal_world(tmp_path):
         """\
 world_id: "test_world"
 name: "Test World"
+protagonists: ["hero"]
 """,
     )
     _write_yaml(
@@ -82,6 +83,14 @@ type: "room"
 name: "A Dark Cell"
 components:
   visited: false
+""",
+    )
+    _write_yaml(
+        base / "episode-01" / "annex" / "room_02.yaml",
+        """\
+entity_id: "room_02"
+type: "room"
+name: "The Hall"
 """,
     )
     _write_yaml(
@@ -325,7 +334,7 @@ def test_load_shared_entities(tmp_path):
 
     base = _minimal_world(tmp_path)
     loader = EntityLoader(str(base))
-    entities = loader.load_shared_entities("episode-01")
+    entities = loader.load_shared_entities()
 
     assert len(entities) == 1
     hero = entities[0]
@@ -360,7 +369,7 @@ carry_over:
 """,
     )
     loader = EntityLoader(str(base))
-    entities = loader.load_shared_entities("ep-01")
+    entities = loader.load_shared_entities()
     assert entities == []
 
 
@@ -403,7 +412,7 @@ carry_over:
 """,
     )
     loader = EntityLoader(str(base))
-    entities = loader.load_shared_entities("ep-01")
+    entities = loader.load_shared_entities()
     assert [e.entity_id for e in entities] == ["alice", "bob"]
     assert all(e.type == "npc" for e in entities)
 
@@ -740,10 +749,9 @@ def test_load_episode_data(tmp_path):
     episodes = loader.load_episodes()
     data = loader.load_episode_data("episode-01", episodes[0])
 
-    assert set(data.keys()) == {"rooms", "items", "npcs", "macro_edges", "hyper_edges"}
-    assert len(data["rooms"]) == 1
-    assert len(data["items"]) == 1
-    assert len(data["npcs"]) == 1
+    assert set(data.keys()) == {"entities", "macro_edges", "hyper_edges"}
+    assert {e.type for e in data["entities"]} == {"room", "item", "npc"}
+    assert len(data["entities"]) == 4
     assert len(data["macro_edges"]) == 2  # bidirectional forward + reverse
     assert len(data["hyper_edges"]) == 1
 
@@ -769,7 +777,12 @@ def test_validate_world_missing_start_anchor_room(tmp_path):
     from fortress_engine.entities.loader import EntityLoader
 
     base = tmp_path / "bad"
-    _write_yaml(base / "world.yaml", "world_id: test\nname: Test\n")
+    _write_yaml(
+        base / "world.yaml", "world_id: test\nname: Test\nprotagonists: [hero]\n"
+    )
+    _write_yaml(
+        base / "shared" / "hero.yaml", "entity_id: hero\ntype: x\nname: Hero\n"
+    )
     _write_yaml(
         base / "episodes" / "ep-01.yaml",
         """\
@@ -785,7 +798,6 @@ carry_over:
   flags: []
 """,
     )
-    (base / "shared").mkdir(parents=True)
     (base / "ep-01" / "rooms").mkdir(parents=True)
     (base / "ep-01" / "items").mkdir(parents=True)
     (base / "ep-01" / "npcs").mkdir(parents=True)
@@ -796,7 +808,7 @@ carry_over:
     problems = loader.validate_world()
 
     assert problems == [
-        "Episode 'ep-01' start_anchor 'missing_room' does not exist"
+        "Episode 'ep-01': start_anchor 'missing_room' does not exist"
     ]
 
 
@@ -823,7 +835,7 @@ spatial_anchor: "nonexistent_room"
     problems = loader.validate_world()
 
     assert problems == [
-        "Entity 'floating_item' (episode 'episode-01') "
+        "Episode 'episode-01': entity 'floating_item' "
         "has dangling spatial_anchor 'nonexistent_room'"
     ]
 
@@ -856,8 +868,8 @@ def test_validate_world_duplicate_hyper_edge_priority(tmp_path):
     problems = loader.validate_world()
 
     assert problems == [
-        "Duplicate priority 10 for (verb='coger', target='rusty_key') "
-        "in episode 'episode-01': edges 'pick_key' and 'dup_pick'"
+        "Episode 'episode-01': actions 'pick_key' and 'dup_pick' share "
+        "priority 10 for (verb='coger', target='rusty_key')"
     ]
 
 
@@ -1042,8 +1054,12 @@ carry_over:
     ep = episodes[0]
     assert len(ep.goal.conditions) == 2
     # First is composite (and), second is atomic
-    assert isinstance(ep.goal.conditions[0], dict)
-    assert "and" in ep.goal.conditions[0]
+    assert ep.goal.conditions[0] == {
+        "and": [
+            GoalCondition("flag_is_set", {"flag": "door_open"}),
+            GoalCondition("entity_dead", {"entity": "wolf"}),
+        ]
+    }
     assert isinstance(ep.goal.conditions[1], GoalCondition)
 
 
@@ -1122,54 +1138,19 @@ carry_over:
     assert cond.params == {"entity": "hero", "room": "room_01"}
 
 
-def test_load_episodes_with_string_goal_condition(tmp_path):
-    """A bare string entry in goal.conditions is tolerated and skipped.
-
-    ``GoalConditionsYAML.conditions`` allows ``str`` entries (e.g. hand-written
-    comments or placeholders). The conversion loop drops non-dict entries, so
-    the resulting ``GoalConditions`` contains only the dict-derived conditions.
-    """
+def test_load_episodes_rejects_string_goal_condition(tmp_path):
+    """A goal entry that is not a mapping is an authoring error, not a no-op."""
     from fortress_engine.entities.loader import EntityLoader
 
-    base = tmp_path / "string_cond_world"
-    _write_yaml(base / "world.yaml", "world_id: test\nname: Test\n")
-    (base / "episodes").mkdir(parents=True)
-    _write_yaml(
-        base / "episodes" / "ep-01.yaml",
-        """\
-id: "ep-01"
-name: "String Condition"
-order: 1
-start_anchor: "room_01"
-goal:
-  conditions:
-    - "just a string"
-    - type: "flag_is_set"
-      params:
-        flag: "escaped"
-  output: "Win!"
-carry_over:
-  inventory: []
-  flags: []
-""",
-    )
-    (base / "shared").mkdir(parents=True)
-    (base / "ep-01").mkdir(parents=True)
-    for d in ["rooms", "items", "npcs", "macros", "actions"]:
-        (base / "ep-01" / d).mkdir(parents=True)
-    _write_yaml(
-        base / "ep-01" / "rooms" / "room_01.yaml",
-        "entity_id: room_01\ntype: room\nname: Start\n",
+    base = _minimal_world(tmp_path)
+    episode = base / "episodes" / "episode-01.yaml"
+    episode.write_text(
+        episode.read_text().replace(
+            "  conditions:\n", '  conditions:\n    - "just a string"\n'
+        )
     )
 
-    loader = EntityLoader(str(base))
-    episodes = loader.load_episodes()
+    with pytest.raises(ValueError, match="valid dictionary"):
+        EntityLoader(str(base)).load_episodes()
 
-    assert len(episodes) == 1
-    conds = episodes[0].goal.conditions
-    # The bare string was skipped; only the atomic dict condition survives.
-    assert len(conds) == 1
-    assert isinstance(conds[0], GoalCondition)
-    assert conds[0].type == "flag_is_set"
-    assert conds[0].params == {"flag": "escaped"}
-    assert all(isinstance(c, (GoalCondition, dict)) for c in conds)
+

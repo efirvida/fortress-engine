@@ -1,2 +1,3 @@
 world_id: "test_minimal"
 name: "Minimal Test World"
+protagonists: ["hero"]

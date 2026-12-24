@@ -1,7 +1,8 @@
-entity_id: "muneco_diabolico"
-type: "item"
-name: "Muñeco diabólico"
+entity_id: muneco_diabolico
+type: item
+name: Muñeco diabólico
 components:
+  description: Es un artefacto de brujería. Representa a un hombre joven y tiene un alfiler clavado
+    en una pierna.
   weight: 2
-  description: "Es un artefacto de brujería. Representa a un hombre joven y tiene un alfiler clavado en una pierna."
-spatial_anchor: "sastreria"
+spatial_anchor: sastreria

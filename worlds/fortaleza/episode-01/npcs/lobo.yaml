@@ -1,8 +1,10 @@
-entity_id: "lobo"
-type: "npc"
-name: "lobo"
+entity_id: lobo
+type: npc
+name: Lobo
 components:
-  description: "Es del tamaño de un ternero. La única forma de pasar por la puerta de cristal es matándolo."
-  is_guard: true
-  lethal_weapon: "latigo"
-spatial_anchor: "sala_de_lobos"
+  description: Es del tamaño de un ternero. La única forma de pasar por la puerta de cristal es matándolo.
+  portable: false
+  alive: true
+  speech: No desea hablar con usted.
+  guard: true
+spatial_anchor: sala_de_lobos

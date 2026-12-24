@@ -1,0 +1,7 @@
+- macro_edge_id: me_alcoba_del_ogro_puerta_negra
+  from_anchor: alcoba_del_ogro
+  to_anchor: patio_interior
+  direction: unidirectional
+  passage_name: Puerta negra
+  passage_description: Conduce al patio.
+  crossing_text: Usted sale al patio.

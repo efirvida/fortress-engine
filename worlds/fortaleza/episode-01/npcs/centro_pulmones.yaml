@@ -1,8 +1,10 @@
-entity_id: "centro_pulmones"
-type: "npc"
-name: "centro de los pulmones"
+entity_id: centro_pulmones
+type: npc
+name: Centro de los pulmones
 components:
-  description: "De aquí surge la vida de los pulmones."
-  is_guard: true
-  lethal_weapon: "espada"
-spatial_anchor: "centro_de_los_pulmones"
+  description: De aquí surge la vida de los pulmones.
+  portable: false
+  alive: true
+  speech: No desea hablar con usted.
+  guard: true
+spatial_anchor: centro_de_los_pulmones

@@ -1,7 +1,5 @@
-entity_id: "cuarto_de_un_pintor"
-type: "room"
-name: "el cuarto de un pintor"
+entity_id: cuarto_de_un_pintor
+type: room
+name: el cuarto de un pintor
 components:
-  description: "Hay muchos cuadros en las paredes, pero ninguno está terminado.\n\nUsted ve: Puerta azul"
-  visited: false
-spatial_anchor: null
+  description: Hay muchos cuadros en las paredes, pero ninguno está terminado.

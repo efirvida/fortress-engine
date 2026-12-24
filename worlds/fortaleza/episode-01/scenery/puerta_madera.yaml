@@ -1,0 +1,8 @@
+entity_id: puerta_madera
+type: scenery
+name: Puerta de madera
+components:
+  description: Parece muy frágil.
+  portable: false
+  breakable: true
+spatial_anchor: null

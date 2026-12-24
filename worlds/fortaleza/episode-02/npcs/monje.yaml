@@ -1,9 +1,11 @@
-entity_id: "monje"
-type: "npc"
-name: "monje"
+entity_id: monje
+type: npc
+name: Monje
 components:
-  description: "Parece ser bastante joven."
-  is_troll: true
-  wants_item: "rosario"
-  gift_flag: "monje_happy"
-spatial_anchor: "choza_del_monje"
+  description: Parece ser bastante joven.
+  portable: false
+  alive: true
+  speech: El monje no le responde. Está muy ocupado recogiendo las cuentas del suelo.
+  accepts_gifts: true
+  guard: false
+spatial_anchor: choza_del_monje

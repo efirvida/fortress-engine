@@ -1,7 +1,0 @@
-macro_edge_id: "me_pulmones_interior"
-from_anchor: "centro_de_los_pulmones"
-to_anchor: "interior_de_la_bestia"
-direction: "bidirectional"
-passage_name: "traquea"
-passage_description: "Luce igual que en los libros de biología que había en su escuela."
-open: true

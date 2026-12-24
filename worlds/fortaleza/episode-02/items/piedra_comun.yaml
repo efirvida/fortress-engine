@@ -1,7 +1,8 @@
-entity_id: "piedra_comun"
-type: "item"
-name: "Piedra"
+entity_id: piedra_comun
+type: item
+name: Piedra
 components:
+  description: Es una piedra común. Usted se pregunta qué hace en la Fortaleza, donde todo es tan
+    exótico.
   weight: 5
-  description: "Es una piedra común. Usted se pregunta qué hace en la Fortaleza, donde todo es tan exótico."
-spatial_anchor: "jardines_del_hechicero"
+spatial_anchor: jardines_del_hechicero

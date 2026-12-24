@@ -1,7 +1,7 @@
-entity_id: "corta_cristales"
-type: "item"
-name: "Corta-cristales"
+entity_id: corta_cristales
+type: item
+name: Corta-cristales
 components:
+  description: Tiene un diamante en la punta.
   weight: 3
-  description: "Tiene un diamante en la punta."
-spatial_anchor: "cuarto_del_jardinero"
+spatial_anchor: cuarto_del_jardinero

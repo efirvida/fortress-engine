@@ -1,0 +1,18 @@
+- macro_edge_id: me_comedor_puerta_madera
+  from_anchor: comedor
+  to_anchor: jardines_del_hechicero
+  direction: unidirectional
+  passage_name: Puerta de Madera
+  passage_description: Usted distingue algunas manchas de salsa en la puerta. Parece los comensales
+    acostumbran a lanzarse la comida.
+  crossing_text: Usted sale del comedor.
+- macro_edge_id: me_comedor_tunel
+  from_anchor: comedor
+  to_anchor: antesala_de_la_prueba
+  direction: unidirectional
+  passage_name: Túnel
+  passage_description: Usted se pregunta qué hace un túnel en un comedor. ¡No intente cruzar desprotegido!
+  requires_item: arco_inmortal
+  death_message: No debió cruzar desprotegido.
+  crossing_text: Casi a mitad de camino usted es atacado por una bandada de murciélagos gigantes.
+    Gracias al arco, usted logra ahuyentarlos.

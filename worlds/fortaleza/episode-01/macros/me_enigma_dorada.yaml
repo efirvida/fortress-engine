@@ -1,9 +1,0 @@
-macro_edge_id: "me_enigma_dorada"
-from_anchor: "sala_del_enigma"
-to_anchor: "centro_del_cerebro"
-direction: "unidirectional"
-passage_name: "puerta_dorada"
-passage_description: "Es de oro macizo."
-question: "Invente un alfabeto (el mayor que pueda) con el que no pueda crearse a la Bestia."
-requires_text: "cdfghjklmnopqruvwxyz"
-open: false

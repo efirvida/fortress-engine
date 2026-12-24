@@ -1,7 +1,7 @@
-entity_id: "lanza"
-type: "item"
-name: "lanza"
+entity_id: lanza
+type: item
+name: Lanza
 components:
+  description: Está hecha de piedra.
   weight: 10
-  description: "Está hecha de piedra."
-spatial_anchor: "sala_de_armas"
+spatial_anchor: sala_de_armas

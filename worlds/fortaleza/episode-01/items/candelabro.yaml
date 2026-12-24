@@ -1,7 +1,7 @@
-entity_id: "candelabro"
-type: "item"
-name: "candelabro"
+entity_id: candelabro
+type: item
+name: Candelabro
 components:
+  description: La llama en su extremo está inmóvil, como si fuera de cera.
   weight: 1
-  description: "La llama en su extremo está inmóvil, como si fuera de cera."
-spatial_anchor: "biblioteca"
+spatial_anchor: biblioteca

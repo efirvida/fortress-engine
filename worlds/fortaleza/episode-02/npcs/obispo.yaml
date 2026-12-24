@@ -1,9 +1,12 @@
-entity_id: "obispo"
-type: "npc"
-name: "obispo"
+entity_id: obispo
+type: npc
+name: Obispo
 components:
-  description: "Es un anciano de aspecto venerable."
-  is_troll: true
-  wants_item: "silla_terrazas"
-  gift_flag: "obispo_happy"
-spatial_anchor: "catedral"
+  description: Es un anciano de aspecto venerable.
+  portable: false
+  alive: true
+  speech: El Obispo lo mira y fuerza una sonrisa. Está muy cansado para conversar y en toda la Catedral
+    no hay dónde sentarse.
+  accepts_gifts: true
+  guard: false
+spatial_anchor: catedral

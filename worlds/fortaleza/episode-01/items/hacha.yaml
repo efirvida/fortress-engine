@@ -1,7 +1,7 @@
-entity_id: "hacha"
-type: "item"
-name: "hacha"
+entity_id: hacha
+type: item
+name: Hacha
 components:
+  description: Está muy afilada.
   weight: 10
-  description: "Está muy afilada."
-spatial_anchor: "almacenes"
+spatial_anchor: almacenes

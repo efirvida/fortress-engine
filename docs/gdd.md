@@ -79,9 +79,7 @@ Solo estos componentes son leídos por el código del motor. Todo lo demás es d
 
 Los errores de peso se devuelven como códigos (`not_portable`, `too_heavy`); el texto vive en el narrador (`DEFAULT_SPANISH_MESSAGES` de `plugins/template_narrator.py`: «Usted no puede cargar con eso.» / «Sería demasiado peso.»).
 
-> **Nota:** la bandera de derrota `player_dead` está fijada en el orquestador (ver 2.5); no es configurable por el mundo.
->
-> **Abierto:** componentes reservados, derrota como dato y rama por `type == "player"` en el CLI — ver #88.
+> **Nota:** la derrota es una bandera que nombra el mundo (`defeat_flag` en `world.yaml`, default `player_dead`; ver 2.5).
 
 Los componentes `dark`, `visited`, `synonyms`, `combat_pattern`, `mood`, `brain_type`, `hit_points`, `lethalweap`, `likeness`, `dialogue` y `player_controlled` que aparecen en las secciones siguientes son **convenciones del mundo Fortaleza que el motor no lee** (la oscuridad no está implementada, el motor no establece `visited`, el parser clásico solo compara `name`).
 
@@ -222,7 +220,7 @@ Componentes convencionales de Player (el motor solo lee `max_weight`; `player_co
 |------------|------|-------------|
 | `player_controlled` | boolean | `true` para todos los protagonistas controlables. El motor trata esta colección como un conjunto, nunca como singleton. |
 | `max_weight` | integer / null / false | Capacidad máxima de carga definida por el mundo. Ausente, `null` o booleano `false`: ilimitada. `0` numérico: capacidad cero. Sin default numérico en el motor. |
-| `state` | string | Convención del mundo (`"alive"` / `"dead"`). El motor no lo lee: la derrota la decide la bandera `player_dead` (orquestador) — ver #88. |
+| `state` | string | Convención del mundo (`"alive"` / `"dead"`). El motor no lo lee: la derrota la decide la bandera `defeat_flag` del mundo. |
 
 Componentes opcionales:
 
@@ -295,6 +293,8 @@ Cada arista del Grafo Macro es un conjunto de **predicados genéricos** que el m
 | `forbids_item` | Ítem que NO debe estar en el inventario. | Con el ítem, el cruce se bloquea (o mata si hay `death_message`). |
 | `requires_flag` | Bandera que debe estar activa. | Si no lo está, el cruce se bloquea. |
 | `forbids_flag` | Bandera que debe estar inactiva/ausente. | Si está activa, el cruce se bloquea. |
+| `crossing_text` | Texto que se narra al cruzar. | No es un predicado. |
+| `revealed_by` | Bandera que hace aparecer el pasaje. | Sin ella, el pasaje no se puede nombrar ni listar. |
 | `death_message` | Consecuencia fatal de un predicado que falla. | Si un predicado falla Y `death_message` está definido → muerte; si no → cruce bloqueado. |
 
 #### Formato YAML de una arista Macro
@@ -783,8 +783,8 @@ PASO 11: EVALUAR CONDICIONES DE VICTORIA/DERROTA
       RETORNAR
 
   // Verificar derrota
-  // (la bandera "player_dead" está fijada en el orquestador; no es configurable por el mundo — ver #88)
-  SI flag_book["player_dead"] == true:
+  // (el mundo elige la bandera con `defeat_flag`; default "player_dead")
+  SI flag_book[defeat_flag] == true:
     EMITIR game_over({
       reason: "player_died",
       turn_number
@@ -1237,7 +1237,7 @@ El motor debe cumplir tres contratos con la obra original:
 
 #### 1. El walkthrough debe ser ejecutable
 
-Cada comando documentado en `docs/09-walkthrough.md` debe producir el mismo resultado en el motor que en el original. Esto incluye:
+Cada comando documentado en `worlds/fortaleza/walkthrough-1.txt` y `walkthrough-2.txt` debe producir el mismo resultado en el motor que en el original. Esto incluye:
 
 - Moverse entre las 88 habitaciones usando las mismas puertas y contraseñas.
 - Resolver los 93 puzles con las mismas secuencias de acciones.
@@ -1265,7 +1265,7 @@ Cada palabra del texto original —descripciones de habitaciones, diálogos de N
 | **Palabras de texto** | ~11,000 | ~11,000 | ~22,000 |
 | **Episodios** | 1 (episode-01) | 1 (episode-02, secuencial) | 2 |
 
-Nota sobre la estimación de Hiper-Aristas: cada puzzle se descompone en múltiples acciones (dar, interrogar con/sin regalo, matar con/sin arma correcta, romper, tomar, dejar). La estimación original era ~450; el mundo actual tiene 248 (las acciones genéricas con comodín, `target: "*"` y `@anchor`, reducen el número; la cobertura completa de los 93 puzles la verifica el walkthrough, #41).
+Nota sobre la estimación de Hiper-Aristas: cada puzzle se descompone en múltiples acciones (dar, interrogar con/sin regalo, matar con/sin arma correcta, romper, tomar, dejar). La estimación original era ~450; las acciones genéricas con comodín (`target: "*"`, `@anchor`) la reducen mucho. La fidelidad la verifica `tests/original/` y la partida completa, `test_fortaleza_game.py`.
 
 ---
 
@@ -1291,6 +1291,7 @@ version: "1.0"
 language: "es"
 author: "Tu Nombre"
 description: "Una breve descripción de tu mundo."
+protagonists: ["mi-aventura-1-player"]
 
 parser:
   plugin: "classic"
@@ -1300,8 +1301,8 @@ narrator:
   options: {}
 ```
 
-> El cargador (`WorldYAML`) solo lee `world_id`, `name`, `language`, `parser` y
-> `narrator`; las demás claves (`version`, `author`, `description`) son
+> El cargador (`WorldYAML`) solo lee `world_id`, `name`, `language`, `protagonists`,
+> `defeat_flag`, `parser` y `narrator`; las demás claves (`version`, `author`, `description`) son
 > informativas y se ignoran. Los episodios **no** van en `world.yaml`: cada uno
 > vive en `episodes/<id>.yaml` (ver Paso 9). `max_weight` se define en el
 > protagonista (`shared/player.yaml`, Paso 3), no en `world.yaml`.

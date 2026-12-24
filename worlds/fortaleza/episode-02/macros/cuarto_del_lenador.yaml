@@ -1,0 +1,7 @@
+- macro_edge_id: me_cuarto_del_lenador_puerta_espinos
+  from_anchor: cuarto_del_lenador
+  to_anchor: pasillo
+  direction: unidirectional
+  passage_name: Puerta de espinos
+  passage_description: Al igual que del otro lado, está erizada de espinas.
+  crossing_text: Usted sale lentamente, tratando de no rozar la puerta.

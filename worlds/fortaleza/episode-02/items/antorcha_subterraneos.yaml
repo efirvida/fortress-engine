@@ -1,7 +1,7 @@
-entity_id: "antorcha_subterraneos"
-type: "item"
-name: "Antorcha"
+entity_id: antorcha_subterraneos
+type: item
+name: Antorcha
 components:
+  description: Es muy brillante y despide mucho calor.
   weight: 3
-  description: "Es muy brillante y despide mucho calor."
-spatial_anchor: "subterraneos"
+spatial_anchor: subterraneos

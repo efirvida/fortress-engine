@@ -1,7 +1,7 @@
-entity_id: "hilo_ariadna"
-type: "item"
-name: "hilo de Ariadna"
+entity_id: hilo_ariadna
+type: item
+name: Hilo de Ariadna
 components:
+  description: Debe tener varios kilómetros de largo.
   weight: 1
-  description: "Debe tener varios kilómetros de largo."
-spatial_anchor: "sala_de_juegos"
+spatial_anchor: sala_de_juegos

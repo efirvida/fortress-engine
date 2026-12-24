@@ -1,7 +1,7 @@
-entity_id: "botella_de_vino"
-type: "item"
-name: "Botella de vino"
+entity_id: botella_de_vino
+type: item
+name: Botella de vino
 components:
+  description: Parece una botella de agua sucia.
   weight: 3
-  description: "Parece una botella de agua sucia."
-spatial_anchor: "cuarto_del_lenador"
+spatial_anchor: cuarto_del_lenador

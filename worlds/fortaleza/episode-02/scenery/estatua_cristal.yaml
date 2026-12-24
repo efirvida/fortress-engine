@@ -1,0 +1,8 @@
+entity_id: estatua_cristal
+type: scenery
+name: Estatua de Cristal
+components:
+  description: Usted no logra descubrir qué representa.
+  portable: false
+  breakable: true
+spatial_anchor: ciudad_abandonada

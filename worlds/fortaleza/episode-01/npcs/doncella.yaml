@@ -1,9 +1,11 @@
-entity_id: "doncella"
-type: "npc"
-name: "doncella"
+entity_id: doncella
+type: npc
+name: Doncella
 components:
-  description: "Nunca antes había contemplado tanta hermosura. Usted está como hipnotizado."
-  is_troll: true
-  wants_item: "rosa"
-  gift_flag: "doncella_happy"
-spatial_anchor: "alcoba_de_la_doncella"
+  description: Nunca antes había contemplado tanta hermosura. Usted está como hipnotizado.
+  portable: false
+  alive: true
+  speech: ¡Qué brusco! Un caballero debe dirigirse a una dama de otra forma.
+  accepts_gifts: true
+  guard: false
+spatial_anchor: alcoba_de_la_doncella

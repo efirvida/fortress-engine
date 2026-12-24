@@ -1,0 +1,8 @@
+entity_id: espejo_opaco
+type: scenery
+name: Espejo opaco
+components:
+  description: En realidad, usted no tiene idea de por qué es un espejo. Hay algo muy extraño en él.
+  portable: false
+  breakable: true
+spatial_anchor: cuarto_de_espejos

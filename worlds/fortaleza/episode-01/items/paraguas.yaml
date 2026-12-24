@@ -1,7 +1,7 @@
-entity_id: "paraguas"
-type: "item"
-name: "paraguas"
+entity_id: paraguas
+type: item
+name: Paraguas
 components:
+  description: Está cerrado.
   weight: 2
-  description: "Está cerrado."
-spatial_anchor: "calabozos"
+spatial_anchor: calabozos

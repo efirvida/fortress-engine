@@ -1,7 +1,0 @@
-macro_edge_id: "me_laberinto5_laberinto4"
-from_anchor: "laberinto_5"
-to_anchor: "laberinto_4"
-direction: "bidirectional"
-passage_name: "puerta_1"
-passage_description: "Es idéntica a las otras dos."
-open: true

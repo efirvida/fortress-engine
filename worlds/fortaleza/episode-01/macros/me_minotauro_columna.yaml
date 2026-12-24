@@ -1,7 +1,0 @@
-macro_edge_id: "me_minotauro_columna"
-from_anchor: "sala_del_minotauro"
-to_anchor: "laberinto_17"
-direction: "unidirectional"
-passage_name: "puerta"
-passage_description: "Conduce al Laberinto."
-open: true

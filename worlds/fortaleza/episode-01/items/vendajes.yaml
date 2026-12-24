@@ -1,7 +1,7 @@
-entity_id: "vendajes"
-type: "item"
-name: "vendajes"
+entity_id: vendajes
+type: item
+name: Vendajes
 components:
+  description: Están manchados de sangre.
   weight: 3
-  description: "Están manchados de sangre."
-spatial_anchor: "cuarto_del_guerrero"
+spatial_anchor: cuarto_del_guerrero

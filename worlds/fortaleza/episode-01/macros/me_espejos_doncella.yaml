@@ -1,8 +1,0 @@
-macro_edge_id: "me_espejos_doncella"
-from_anchor: "cuarto_de_espejos"
-to_anchor: "alcoba_de_la_doncella"
-direction: "bidirectional"
-passage_name: "puerta_oculta"
-passage_description: "Parece formada por diminutos fragmentos de cristal."
-requires_flag: "espejo_roto"
-open: true

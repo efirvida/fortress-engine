@@ -1,7 +1,0 @@
-macro_edge_id: "me_cuarto_juguetes_ruinas"
-from_anchor: "cuarto_de_juguetes"
-to_anchor: "ruinas"
-direction: "bidirectional"
-passage_name: "puerta_piedra"
-passage_description: "Es muy antigua. Probablemente sea más vieja que el propio cuarto de juguetes. "
-open: true

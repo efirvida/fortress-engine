@@ -1,9 +1,11 @@
-entity_id: "camello"
-type: "npc"
-name: "camello"
+entity_id: camello
+type: npc
+name: Camello
 components:
-  description: "Está muy viejo y maltratado. Tiene las pezuñas llenas de arena."
-  is_troll: true
-  wants_item: "botella_de_vino"
-  gift_flag: "camello_happy"
-spatial_anchor: "extenso_valle"
+  description: Está muy viejo y maltratado. Tiene las pezuñas llenas de arena.
+  portable: false
+  alive: true
+  speech: ¡Dame más!
+  accepts_gifts: true
+  guard: false
+spatial_anchor: extenso_valle

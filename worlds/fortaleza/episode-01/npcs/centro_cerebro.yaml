@@ -1,8 +1,10 @@
-entity_id: "centro_cerebro"
-type: "npc"
-name: "centro del cerebro"
+entity_id: centro_cerebro
+type: npc
+name: Centro del cerebro
 components:
-  description: "¡Usa la antorcha!"
-  is_guard: true
-  lethal_weapon: "antorcha"
-spatial_anchor: "centro_del_cerebro"
+  description: ¡Usa la antorcha!
+  portable: false
+  alive: true
+  speech: No desea hablar con usted.
+  guard: true
+spatial_anchor: centro_del_cerebro

@@ -1,0 +1,14 @@
+- macro_edge_id: me_almacenes_puerta_madera
+  from_anchor: almacenes
+  to_anchor: jardin
+  direction: unidirectional
+  passage_name: Puerta de madera
+  passage_description: Conduce al jardín.
+  crossing_text: Usted sale del almacén.
+- macro_edge_id: me_almacenes_puerta_verde
+  from_anchor: almacenes
+  to_anchor: sala_de_lobos
+  direction: unidirectional
+  passage_name: Puerta verde
+  passage_description: Usted presiente que hay algo muy grande detrás de ella.
+  crossing_text: Usted entra al páramo.

@@ -1,41 +1,104 @@
-language: "es"
-
+language: es
 verbs:
-  ir: ["ir", "atravesar", "cruzar", "pasar"]
-  tomar: ["tomar", "coger"]
-  dejar: ["dejar", "soltar"]
-  abrir: ["abrir"]
-  matar: ["matar", "asesinar", "destrozar"]
-  mirar: ["mirar", "observar"]
-  ver: ["ver", "leer"]
-  romper: ["romper", "forzar"]
-  preguntar: ["preguntar", "interrogar"]
-  dar: ["dar", "regalar"]
-  inventario: ["inventario"]
-  abandonar: ["abandonar", "terminar"]
-  responder: ["responder", "diciendo"]
-  salvar: ["salvar", "guardar", "save"]
-  cargar: ["cargar", "load"]
-  ejecutar: ["ejecutar"]
-  pesar: ["pesar"]
-  mictar: ["miar", "orinar"]
-  limpiar: ["cls"]
-  todo: ["todo"]
-
-stopwords: ["la", "el", "los", "las", "un", "una", "al", "del", "de", "en", "por", "para"]
-
+  ir:
+  - ir
+  - atravesar
+  - cruzar
+  - pasar
+  abrir:
+  - abrir
+  tomar:
+  - tomar
+  - coger
+  dejar:
+  - dejar
+  - soltar
+  mirar:
+  - mirar
+  - observar
+  ver:
+  - ver
+  - leer
+  matar:
+  - matar
+  - asesinar
+  romper:
+  - romper
+  - forzar
+  - destrozar
+  preguntar:
+  - preguntar
+  - interrogar
+  dar:
+  - dar
+  - regalar
+  pesar:
+  - pesar
+  orinar:
+  - orinar
+  - miar
+  cls:
+  - cls
+stopwords:
+- la
+- el
+- los
+- las
+- un
+- una
+- al
+- del
+- de
+- en
+- por
+- para
 prepositions:
-  instrument: ["con"]
-  recipient: ["a"]
-
-speech_markers: ["diciendo", "respondiendo"]
-
-speech_verbs: ["decir", "responder"]
-
-movement_verbs: ["ir", "atravesar", "cruzar", "pasar", "abrir"]
-
+  instrument:
+  - con
+  recipient:
+  - a
+speech_markers:
+- diciendo
+- respondiendo
+speech_verbs: []
+movement_verbs:
+- ir
+opening_verbs:
+- abrir
+carried_first_verbs:
+- dejar
+- dar
+all_words:
+- todo
 system_commands:
-  save: ["salvar", "guardar", "save"]
-  load: ["cargar", "load"]
-
-messages: {}
+  save:
+  - salvar
+  - guardar
+  load:
+  - cargar
+  quit:
+  - terminar
+  - abandonar
+  inventory:
+  - inventario
+messages:
+  error_output.no_action: No le comprendo.
+  error_output.parser_error: No le comprendo.
+  error_output.not_portable: Usted no puede cargar con eso.
+  error_output.too_heavy: Sería demasiado peso.
+  error_output.entity_not_in_container: Eso no está dentro de sus pertenencias.
+  error_output.nothing_to_move: Usted no lleva nada consigo.
+  error_output.text_closed: |-
+    Usted trata de abrir, pero no puede lograrlo.
+    Necesita unas palabras mágicas.
+  error_output.text_rejected: |-
+    Usted trata de abrir, pero no puede lograrlo.
+    "{said_text}" no es la contraseña.
+  error_output.riddle: |-
+    Debe resolver este acertijo:
+    {question}
+  error_output.riddle_rejected: |-
+    Esa no es la respuesta.
+    {question}
+  error_output.already_open: No es necesario.
+  system_message.passage_opened: Ok.

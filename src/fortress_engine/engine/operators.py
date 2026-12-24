@@ -359,6 +359,12 @@ _OP_TO_CLASS: dict[str, type] = {
 }
 
 
+# Fields where the special value "player" is resolved.
+_ENTITY_FIELDS: frozenset[str] = frozenset(
+    {"entity", "from_container", "to_container", "from_anchor", "to_anchor"}
+)
+
+
 def operator_from_dict(data: dict[str, Any]) -> Operator:
     """Convert a plain dict to the corresponding operator dataclass.
 
@@ -415,7 +421,15 @@ def execute_operator(
             data={"op_type": op_type},
         )
 
-    op = operator_from_dict(op_data)
+    # "player" names the active protagonist, as in cliques.
+    op = operator_from_dict(
+        {
+            key: protagonist_id
+            if key in _ENTITY_FIELDS and value == "player"
+            else value
+            for key, value in op_data.items()
+        }
+    )
 
     if isinstance(op, TransferOp):
         return execute_transfer(state, op, protagonist_id)

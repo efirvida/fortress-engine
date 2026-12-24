@@ -1,7 +1,0 @@
-macro_edge_id: "me_columna_arana"
-from_anchor: "sala_del_columna"
-to_anchor: "sala_de_la_arana"
-direction: "bidirectional"
-passage_name: "puerta"
-passage_description: "Conduce al puente."
-open: true

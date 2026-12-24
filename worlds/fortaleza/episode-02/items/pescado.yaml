@@ -1,7 +1,7 @@
-entity_id: "pescado"
-type: "item"
-name: "Pescado"
+entity_id: pescado
+type: item
+name: Pescado
 components:
+  description: ¿Qué tiempo llevará en este lugar?
   weight: 3
-  description: "¿Qué tiempo llevará en este lugar?"
-spatial_anchor: "cocina"
+spatial_anchor: cocina

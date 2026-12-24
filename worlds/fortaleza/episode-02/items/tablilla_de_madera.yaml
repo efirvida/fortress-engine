@@ -1,7 +1,17 @@
-entity_id: "tablilla_de_madera"
-type: "item"
-name: "Tablilla de Madera"
+entity_id: tablilla_de_madera
+type: item
+name: Tablilla de Madera
 components:
+  description: |-
+    Tiene las siguientes palabras grabadas:
+
+     "A acsd o oatssn
+      Oadaat lfnodllg
+      Oed aot nl rlaousa
+      Nocae lcat ehépds
+      Lail lgd ut léao
+      Suod qie nl iddd o oats
+      Seod ahj e ehcr ns uro
+      Edl ne aó efmr"
   weight: 2
-  description: "Tiene las siguientes palabras grabadas:\n\n \"A acsd o oatssn\n  Oadaat lfnodllg\n  Oed aot nl rlaousa\n  Nocae lcat ehépds\n  Lail lgd ut léao\n  Suod qie nl iddd o oats\n  Seod ahj e ehcr ns uro\n  Edl ne aó efmr\""
-spatial_anchor: "punta_de_la_torre_de_cristal"
+spatial_anchor: null

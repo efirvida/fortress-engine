@@ -1,7 +1,7 @@
-entity_id: "cubo_de_agua"
-type: "item"
-name: "Cubo de agua"
+entity_id: cubo_de_agua
+type: item
+name: Cubo de agua
 components:
+  description: Es un balde de madera, lleno de agua hasta el tope.
   weight: 4
-  description: "Es un balde de madera, lleno de agua hasta el tope."
-spatial_anchor: "oasis"
+spatial_anchor: oasis

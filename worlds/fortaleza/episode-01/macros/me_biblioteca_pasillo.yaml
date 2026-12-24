@@ -1,8 +1,0 @@
-macro_edge_id: "me_biblioteca_pasillo"
-from_anchor: "biblioteca"
-to_anchor: "pasillo"
-direction: "bidirectional"
-passage_name: "puerta"
-passage_description: "Es una puerta para gigantes."
-requires_text: "Nombus Rostomelaris"
-open: false

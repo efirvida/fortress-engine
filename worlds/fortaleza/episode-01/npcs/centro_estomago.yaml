@@ -1,8 +1,10 @@
-entity_id: "centro_estomago"
-type: "npc"
-name: "centro del estómago"
+entity_id: centro_estomago
+type: npc
+name: Centro del estomago
 components:
-  description: "De aquí surge la vida del estómago."
-  is_guard: true
-  lethal_weapon: "latigo"
-spatial_anchor: "centro_del_estomago"
+  description: De aquí surge la vida del estómago.
+  portable: false
+  alive: true
+  speech: No desea hablar con usted.
+  guard: true
+spatial_anchor: centro_del_estomago

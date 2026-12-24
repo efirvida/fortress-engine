@@ -1,7 +1,5 @@
-entity_id: "otra_orilla_del_rio_negro"
-type: "room"
-name: "otra orilla del Río Negro"
+entity_id: otra_orilla_del_rio_negro
+type: room
+name: una orillas del Río Negro
 components:
-  description: "La espesa niebla casi no deja ver las terrazas al otro lado.\n\nUsted ve: Río Negro, Avenida de hierro"
-  visited: false
-spatial_anchor: null
+  description: La espesa niebla casi no deja ver las terrazas al otro lado.

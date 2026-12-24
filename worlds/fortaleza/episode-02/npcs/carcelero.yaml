@@ -1,8 +1,10 @@
-entity_id: "carcelero"
-type: "npc"
-name: "carcelero"
+entity_id: carcelero
+type: npc
+name: Carcelero
 components:
-  description: "Parece un hombre rudo y cumplidor de sus deberes."
-  is_guard: true
-  lethal_weapon: "marmidosa"
-spatial_anchor: "calabozos"
+  description: Parece un hombre rudo y cumplidor de sus deberes.
+  portable: false
+  alive: true
+  speech: No desea hablar con usted.
+  guard: true
+spatial_anchor: calabozos

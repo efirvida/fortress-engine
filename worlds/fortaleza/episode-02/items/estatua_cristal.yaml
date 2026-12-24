@@ -1,7 +1,0 @@
-entity_id: "estatua_cristal"
-type: "item"
-name: "Estatua Cristal"
-components:
-  description: "Usted no logra descubrir qué representa."
-  breakable: true
-spatial_anchor: "ruinas"

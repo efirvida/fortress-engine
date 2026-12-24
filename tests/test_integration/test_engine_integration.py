@@ -164,7 +164,7 @@ def _load_episode_data(base):
     episodes = loader.load_episodes()
     assert len(episodes) == 1
     data = loader.load_episode_data("episode-01", episodes[0])
-    data["shared_entities"] = loader.load_shared_entities("episode-01")
+    data["shared_entities"] = loader.load_shared_entities()
     return data
 
 
@@ -176,7 +176,7 @@ def _build_graph(data) -> DualGraphEngine:
     the orchestrator's job of scoping hyper edges to their anchor.
     """
     graph = DualGraphEngine()
-    graph.build_macro_graph(data["rooms"], data["macro_edges"])
+    graph.build_macro_graph(data["entities"], data["macro_edges"])
     for he in data["hyper_edges"]:
         graph.add_hyper_edge(he)
     return graph
@@ -192,7 +192,7 @@ def _build_state(data) -> WorldState:
     entities = {
         e.entity_id: e
         for e in (
-            data["rooms"] + data["items"] + data["shared_entities"]
+            data["entities"] + data["shared_entities"]
         )
     }
     entities["hero"].spatial_anchor = "room_01"

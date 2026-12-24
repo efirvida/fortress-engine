@@ -1,0 +1,7 @@
+- macro_edge_id: me_choza_del_sabio_puerta_hierro
+  from_anchor: choza_del_sabio
+  to_anchor: ciudad_abandonada
+  direction: unidirectional
+  passage_name: Puerta de Hierro
+  passage_description: Conduce a la Ciudad Abandonada.
+  crossing_text: Usted regresa a la Ciudad Abandonada.

@@ -1,7 +1,5 @@
-entity_id: "sala_del_columna"
-type: "room"
-name: "la Antesala del Laberinto"
+entity_id: sala_del_columna
+type: room
+name: la Antesala del Laberinto
 components:
-  description: "Es una habitación muy confortable, pero usted siente algo malvado flotando en el aire."
-  visited: false
-spatial_anchor: null
+  description: Es una habitación muy confortable, pero usted siente algo malvado flotando en el aire.

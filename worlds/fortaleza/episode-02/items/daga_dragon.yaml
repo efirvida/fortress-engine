@@ -1,0 +1,7 @@
+entity_id: daga_dragon
+type: item
+name: Daga
+components:
+  description: La empuñadura tiene forma de dragón.
+  weight: 2
+spatial_anchor: cuarto_del_lenador

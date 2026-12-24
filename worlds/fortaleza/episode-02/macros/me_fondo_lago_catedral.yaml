@@ -1,8 +1,0 @@
-macro_edge_id: "me_fondo_lago_catedral"
-from_anchor: "fondo_del_lago"
-to_anchor: "catedral"
-direction: "bidirectional"
-passage_name: "reja"
-passage_description: "Los barrotes de la reja son muy gruesos. Al otro lado se divisa una escalera."
-open: false
-requires_item: "tenazas"

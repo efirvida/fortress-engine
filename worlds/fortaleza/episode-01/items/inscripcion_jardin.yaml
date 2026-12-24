@@ -1,7 +1,7 @@
-entity_id: "inscripcion_jardin"
-type: "item"
-name: "inscripción"
+entity_id: inscripcion_jardin
+type: item
+name: Inscripción
 components:
+  description: Es un buen lugar para instalar una tienda de campaña ¿no cree?
   weight: 1
-  description: "Es un buen lugar para instalar una tienda de campaña ¿no cree?"
-spatial_anchor: "jardin"
+spatial_anchor: jardin

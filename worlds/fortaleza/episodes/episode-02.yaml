@@ -1,46 +1,74 @@
-id: "episode-02"
-name: "La venganza de la Bestia"
+id: episode-02
+name: La venganza de la Bestia
 order: 2
-description: "La Bestia ha muerto, pero su espíritu se vengará. Debes escapar de la Fortaleza colocando 7 objetos sagrados."
-requires: ["episode-01"]
-start_anchor: "habitacion_para_huespedes"
+description: |-
+  Bien, esta es la primera secuela de La Fortaleza. Pudiéramos llamarla "El regreso de la Fortaleza" por ser una segunda parte (¿nunca fueron buenas?) y porque su misión no es otra que regresar al mundo exterior.
+
+  Ante todo haremos un pequeño resumen de la primera parte, para que los que no tuvieron la buena (o mala) fortuna de adentrarse en ella:
+
+  Usted, un pobre terrícola sumido en el anonimato, fue elegido para eliminar a la Bestia, una de las criaturas más horribles y temidas del universo. La Bestia habitaba la Fortaleza de una forma muy singular. Estaba embotada en la Fortaleza misma, en cada pared, en cada habitación, en el aire y en la luz. Su misión era eliminar a la Bestia.
+
+  Hasta aquí el resumen. Veamos que tiene que hacer ahora.
+
+  Si bien en la primera parte usted debía acabar con una vida, ahora está obligado a salvar otra: la suya.
+
+  La Bestia había planeado una venganza terrible. En el mismo instante en que usted la destruyó, ella echó a andar su diabólico plan. Usted quedó profundamente dormido mientras la Fortaleza cambiaba. Cada cosa se descompuso en un caudal único y luego, a partir de esa masa gigantesca, reapareció la Fortaleza.
+
+  Usted despierta en un cuarto, habiendo perdido toda noción de tiempo y espacio, y debe tratar de salir. La Bestia ha dejado una persona (si se le puede llamar así) encargada de que usted perezca irremediablemente.
+
+  Mantenga la mente abierta.
+requires:
+- episode-01
+start_anchor: habitacion_para_huespedes
 goal:
   conditions:
-    - type: "entity_in_room"
-      params:
-        entity: "antorcha_subterraneos"
-        room: "habitacion_para_huespedes"
-    - type: "entity_in_room"
-      params:
-        entity: "pendulo"
-        room: "salon_de_fumar"
-    - type: "entity_in_room"
-      params:
-        entity: "espejo_roto"
-        room: "cuarto_de_la_hija_del_hechicero"
-    - type: "entity_in_room"
-      params:
-        entity: "bote_carante"
-        room: "otra_orilla_del_rio_negro"
-    - type: "entity_in_room"
-      params:
-        entity: "rosa_diamante"
-        room: "fondo_del_lago"
-    - type: "entity_in_room"
-      params:
-        entity: "escudo_de_aquiles"
-        room: "ciudad_abandonada"
-    - type: "entity_in_room"
-      params:
-        entity: "cinta_de_moebius"
-        room: "exterior_de_la_torre_de_cristal"
-    - type: "flag_is_set"
-      params:
-        flag: "monstruo_muerto"
-    - type: "flag_is_set"
-      params:
-        flag: "hija_muerta"
-  output: "¡Has completado el ritual! Los siete objetos sagrados están en su lugar. El espíritu de la Bestia se desvanece. ¡Has escapado!"
+  - type: entity_in_room
+    params:
+      entity: rosa_diamante
+      room: fondo_del_lago
+  - type: entity_in_room
+    params:
+      entity: bote_carante
+      room: otra_orilla_del_rio_negro
+  - type: entity_in_room
+    params:
+      entity: antorcha_subterraneos
+      room: habitacion_para_huespedes
+  - type: entity_in_room
+    params:
+      entity: cinta_de_moebius
+      room: exterior_de_la_torre_de_cristal
+  - type: entity_in_room
+    params:
+      entity: escudo_de_aquiles
+      room: ciudad_abandonada
+  - type: entity_in_room
+    params:
+      entity: espejo_roto
+      room: cuarto_de_la_hija_del_hechicero
+  - type: entity_in_room
+    params:
+      entity: pendulo
+      room: salon_de_fumar
+  - type: entity_dead
+    params:
+      entity: hija_del_hechicero
+  - type: entity_dead
+    params:
+      entity: monstruo
+  output: "De repente las paredes comienzan a desvanecerse.\nUsted no quiere dar crédito a sus ojos:\
+    \ \n¡Ha logrado salir de la Fortaleza!\nEPILOGO\n\nUsted mira al cielo agradecido y besa la tierra.\n\
+    Después de que la emoción del primer momento hubo pasado usted se sienta sobre una piedra al borde\
+    \ de la carretera (recuerde que ha regresado a la civilización) y comienza a pensar. \"¿Para qué\
+    \ salí?\", se pregunta, \"si el exterior nunca me gustó tanto\".\nUsted recuerda a la Doncella\
+    \ del Lago, y piensa en la vida que hubiera podido llevar junto a ella.\nPiensa también en el\
+    \ Hechicero, un poderoso amigo, y en la remota y hermosa posibilidad de hacer renacer la civilización\
+    \ de los horantes. Ahora, sin la Bestia y sin la Hija del Hechicero, la Fortaleza podría ser convertida\
+    \ en un verdadero paraíso.\n\n¿Quién está al otro extremo de los hilos que manejan al hombre?\n\
+    ¿Quién nos hace confundir lo que somos y lo que queremos ser?\n¿Quién es el responsable de nuestros\
+    \ errores?\n¿Quién sino nosotros mismos?\n\nUsted vuelve la cabeza hacia el lugar que ocupó la\
+    \ Fortaleza. Ahora lo comprende todo claramente, esta era la venganza de la Bestia: dejarlo vivir,\
+    \ pero fuera de la Fortaleza.\n\n¿Quería un final feliz? Espere la próxima versión.\n\nM. Cepero"
   side_effects: []
 carry_over:
   inventory: []

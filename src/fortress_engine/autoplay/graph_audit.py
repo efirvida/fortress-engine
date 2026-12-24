@@ -118,9 +118,7 @@ def _walk_goal_conditions(goal: GoalConditions):
     """Yield ``(path, condition)`` for every atomic goal condition.
 
     Composite ``and``/``or`` dicts are traversed recursively; the path is the
-    index trail, e.g. ``conditions[0].or[1].flag``.  Atomic conditions nested
-    inside composites arrive as raw dicts (the loader only converts the
-    top level), so they are normalized before yielding.
+    index trail, e.g. ``conditions[0].or[1].flag``.
     """
     for index, item in enumerate(goal.conditions):
         yield from _walk_goal_item(item, f"conditions[{index}]")
@@ -129,29 +127,11 @@ def _walk_goal_conditions(goal: GoalConditions):
 def _walk_goal_item(item: GoalCondition | dict[str, Any], path: str):
     """Yield atomic conditions under *item*, extending *path*."""
     if isinstance(item, dict):
-        if "and" in item or "or" in item:
-            for key, children in item.items():
-                if key not in ("and", "or"):
-                    continue
-                for index, child in enumerate(children):
-                    yield from _walk_goal_item(
-                        child, f"{path}.{key}[{index}]"
-                    )
-        else:
-            yield path, _as_goal_condition(item)
+        for key, children in item.items():
+            for index, child in enumerate(children):
+                yield from _walk_goal_item(child, f"{path}.{key}[{index}]")
     else:
         yield path, item
-
-
-def _as_goal_condition(item: dict[str, Any]) -> GoalCondition:
-    """Normalize an atomic condition dict (flat or nested params)."""
-    params = item.get("params")
-    if isinstance(params, dict):
-        return GoalCondition(type=item.get("type", ""), params=dict(params))
-    return GoalCondition(
-        type=item.get("type", ""),
-        params={k: v for k, v in item.items() if k != "type"},
-    )
 
 
 def _goal_references(condition: "GoalCondition"):
@@ -210,7 +190,7 @@ class GraphAudit:
         rooms = self.loader.load_rooms(episode_id)
         items = self.loader.load_items(episode_id)
         npcs = self.loader.load_npcs(episode_id)
-        shared = self.loader.load_shared_entities(episode_id)
+        shared = self.loader.load_shared_entities()
         edges = self.loader.load_macro_edges(episode_id)
         hyper_edges = self.loader.load_hyper_edges(episode_id)
 
@@ -572,7 +552,7 @@ class GraphAudit:
         """Flag names from FLAG operators and macro gate predicates only."""
         flags: set[str] = set()
         for edge in edges:
-            for name in (edge.requires_flag, edge.forbids_flag):
+            for name in (edge.requires_flag, edge.forbids_flag, edge.revealed_by):
                 if name is not None:
                     flags.add(name)
         for hyper_edge in hyper_edges:

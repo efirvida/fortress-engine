@@ -1,7 +1,7 @@
-entity_id: "cigarro"
-type: "item"
-name: "cigarro"
+entity_id: cigarro
+type: item
+name: Cigarro
 components:
+  description: Está encendido.
   weight: 1
-  description: "Está encendido."
-spatial_anchor: "sala_de_infusiones"
+spatial_anchor: sala_de_infusiones

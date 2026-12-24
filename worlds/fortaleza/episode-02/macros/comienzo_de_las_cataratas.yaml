@@ -1,0 +1,15 @@
+- macro_edge_id: me_comienzo_de_las_cataratas_pasadizo
+  from_anchor: comienzo_de_las_cataratas
+  to_anchor: catacumbas
+  direction: unidirectional
+  passage_name: Pasadizo
+  passage_description: Conduce a las Catacumbas.
+  crossing_text: Usted regresa a las Catacumbas sin mayores contratiempos.
+- macro_edge_id: me_comienzo_de_las_cataratas_catarata
+  from_anchor: comienzo_de_las_cataratas
+  to_anchor: fondo_del_lago
+  direction: unidirectional
+  passage_name: Catarata
+  passage_description: Usted siente mareos de tan solo pensar en ella.
+  crossing_text: Usted hace un acopio de valor, cierra los ojos y se lanza al abismo. Al cabo de varias
+    horas, usted cae en un profundo lago.

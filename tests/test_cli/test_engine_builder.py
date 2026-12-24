@@ -48,45 +48,6 @@ def _ensure_broken_world(tmp_path: Path) -> Path:
     return broken
 
 
-class TestEngineBundle:
-    """EngineBundle dataclass contract tests."""
-
-    def test_bundle_is_frozen_dataclass(self):
-        """EngineBundle must be a frozen dataclass."""
-        from fortress_engine.cli.main import EngineBundle
-        import dataclasses
-
-        assert dataclasses.is_dataclass(EngineBundle)
-        fields = {f.name for f in dataclasses.fields(EngineBundle)}
-        expected = {
-            "orchestrator",
-            "state",
-            "event_bus",
-            "narrator",
-            "episodes",
-            "episode_manager",
-            "world_config",
-        }
-        assert fields == expected
-
-    def test_bundle_is_immutable(self):
-        """EngineBundle fields cannot be reassigned after creation."""
-        from fortress_engine.cli.main import EngineBundle
-
-        # We'll construct a minimal bundle to test immutability
-        bundle = EngineBundle(
-            orchestrator=None,
-            state=None,
-            event_bus=None,
-            narrator=None,
-            episodes=[],
-            episode_manager=None,
-            world_config={},
-        )
-        with pytest.raises(AttributeError):
-            bundle.orchestrator = "changed"  # type: ignore[misc]
-
-
 class TestBuildEngine:
     """_build_engine() contract tests."""
 
@@ -183,7 +144,11 @@ class TestBuildEngine:
         # Create a world with no escape edges
         world_dir = tmp_path / "no_escape"
         world_dir.mkdir()
-        (world_dir / "world.yaml").write_text("world_id: no_escape\nname: No Escape\n")
+        (world_dir / "world.yaml").write_text("world_id: no_escape\nname: No Escape\nprotagonists: [hero]\n")
+        (world_dir / "shared").mkdir()
+        (world_dir / "shared" / "hero.yaml").write_text(
+            "entity_id: hero\ntype: x\nname: Hero\n"
+        )
         episodes_dir = world_dir / "episodes"
         episodes_dir.mkdir()
         (episodes_dir / "episode-01.yaml").write_text(

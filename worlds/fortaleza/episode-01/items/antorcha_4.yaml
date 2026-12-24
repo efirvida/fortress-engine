@@ -1,7 +1,7 @@
-entity_id: "antorcha_4"
-type: "item"
-name: "antorcha 4"
+entity_id: antorcha_4
+type: item
+name: Antorcha 4
 components:
+  description: Es muy brillante.
   weight: 2
-  description: "Es muy brillante."
-spatial_anchor: "sala_del_minotauro"
+spatial_anchor: sala_del_minotauro

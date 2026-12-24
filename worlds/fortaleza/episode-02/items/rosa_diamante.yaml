@@ -1,7 +1,7 @@
-entity_id: "rosa_diamante"
-type: "item"
-name: "Rosa diamante"
+entity_id: rosa_diamante
+type: item
+name: Rosa diamante
 components:
+  description: Es increíblemete hermosa.
   weight: 3
-  description: "Es increíblemete hermosa."
-spatial_anchor: "habitacion_de_los_tesoros"
+spatial_anchor: habitacion_de_los_tesoros

@@ -1,0 +1,9 @@
+entity_id: ventana
+type: scenery
+name: Ventana
+components:
+  description: Es de un cristal muy grueso. Usted trata de ver al otro lado, pero la ventana es tan
+    opaca que solo puede divisar algunas sombras moviéndose.
+  portable: false
+  breakable: true
+spatial_anchor: casa_de_munecas

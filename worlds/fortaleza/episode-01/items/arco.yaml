@@ -1,7 +1,7 @@
-entity_id: "arco"
-type: "item"
-name: "arco"
+entity_id: arco
+type: item
+name: Arco
 components:
+  description: Es el arco de Odiseo.
   weight: 5
-  description: "Es el arco de Odiseo."
-spatial_anchor: "sala_de_armas"
+spatial_anchor: sala_de_armas

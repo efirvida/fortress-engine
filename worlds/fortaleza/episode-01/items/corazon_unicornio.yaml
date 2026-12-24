@@ -1,7 +1,7 @@
-entity_id: "corazon_unicornio"
-type: "item"
-name: "corazón de unicornio"
+entity_id: corazon_unicornio
+type: item
+name: Corazón de unicornio
 components:
+  description: Aún late.
   weight: 1
-  description: "Aún late."
-spatial_anchor: "alcoba_de_la_doncella"
+spatial_anchor: alcoba_de_la_doncella

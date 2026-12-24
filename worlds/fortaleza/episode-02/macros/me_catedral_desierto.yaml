@@ -1,7 +1,0 @@
-macro_edge_id: "me_catedral_desierto"
-from_anchor: "catedral"
-to_anchor: "desierto"
-direction: "bidirectional"
-passage_name: "puerta"
-passage_description: "Es la salida de la Catedral."
-open: true

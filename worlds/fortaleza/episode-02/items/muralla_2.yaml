@@ -1,7 +1,0 @@
-entity_id: "muralla_2"
-type: "item"
-name: "Muralla 2"
-components:
-  description: "Es algo más pequeña que la muralla anterior."
-  breakable: true
-spatial_anchor: "extenso_valle"

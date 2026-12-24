@@ -1,7 +1,8 @@
-entity_id: "grabado_pintor"
-type: "item"
-name: "Grabado"
+entity_id: grabado_pintor
+type: item
+name: Grabado
 components:
+  description: En el grabado aparece usted cruzando un puente con el propio grabado en la mano. Una
+    estructura en abismo interesante.
   weight: 2
-  description: "En el grabado aparece usted cruzando un puente con el propio grabado en la mano. Una estructura en abismo interesante."
-spatial_anchor: "cuarto_de_un_pintor"
+spatial_anchor: cuarto_de_un_pintor

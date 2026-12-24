@@ -1,9 +1,11 @@
-entity_id: "trebol"
-type: "npc"
-name: "trébol"
+entity_id: trebol
+type: npc
+name: Trebol
 components:
-  description: "Tiene cinco hojas."
-  is_troll: true
-  wants_item: "vaso_agua"
-  gift_flag: "trebol_happy"
-spatial_anchor: "salon_de_recepciones"
+  description: Tiene cinco hojas.
+  portable: false
+  alive: true
+  speech: Dame agua, por favor...
+  accepts_gifts: true
+  guard: false
+spatial_anchor: null

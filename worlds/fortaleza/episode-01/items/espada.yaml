@@ -1,7 +1,7 @@
-entity_id: "espada"
-type: "item"
-name: "espada"
+entity_id: espada
+type: item
+name: Espada
 components:
+  description: Es muy brillante.
   weight: 5
-  description: "Es muy brillante."
-spatial_anchor: "sala_de_armas"
+spatial_anchor: sala_de_armas

@@ -1,7 +1,5 @@
-entity_id: "orilla_del_lago"
-type: "room"
-name: "la orilla del Lago"
+entity_id: orilla_del_lago
+type: room
+name: la orilla del Lago
 components:
-  description: "Frente a usted se extiende el Lago, de aguas claras y tranquilas.\n\nUsted ve: Sendero dorado, Camino"
-  visited: false
-spatial_anchor: null
+  description: Frente a usted se extiende el Lago, de aguas claras y tranquilas.

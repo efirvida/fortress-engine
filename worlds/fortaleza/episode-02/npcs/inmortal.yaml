@@ -1,8 +1,11 @@
-entity_id: "inmortal"
-type: "npc"
-name: "inmortal"
+entity_id: inmortal
+type: npc
+name: Inmortal
 components:
-  description: "No parece tener ninguna edad en específico. Hay mucho cansancio en la expresión de su rostro."
-  is_guard: true
-  lethal_weapon: "arco_inmortal"
-spatial_anchor: "cuarto_del_inmortal"
+  description: No parece tener ninguna edad en específico. Hay mucho cansancio en la expresión de
+    su rostro.
+  portable: false
+  alive: true
+  speech: No desea hablar con usted.
+  guard: true
+spatial_anchor: cuarto_del_inmortal

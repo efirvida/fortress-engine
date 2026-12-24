@@ -1,0 +1,17 @@
+- macro_edge_id: me_campo_cultivado_ladera
+  from_anchor: campo_cultivado
+  to_anchor: cima_del_pico_negro
+  direction: unidirectional
+  passage_name: Ladera
+  passage_description: Es por dónde único se puede subir al Pico Negro de este lado de la cordillera.
+  crossing_text: Usted asciende el Pico Negro.
+- macro_edge_id: me_campo_cultivado_rio
+  from_anchor: campo_cultivado
+  to_anchor: exterior_de_la_torre_de_cristal
+  direction: unidirectional
+  passage_name: Río
+  passage_description: La corriente es tan fuerte que arrastraría hasta la embarcación más pesada.
+  requires_item: cuerda
+  death_message: No debió cruzar desprotegido.
+  crossing_text: Usted lanza la soga con el garfio hasta la otra orilla y forma una especie de cuerda
+    floja. Luego cruza el río haciendo una impresionante demostración de equilibrio.

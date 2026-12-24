@@ -1,0 +1,17 @@
+- macro_edge_id: me_alcoba_de_la_bruja_puerta_vieja
+  from_anchor: alcoba_de_la_bruja
+  to_anchor: pasillo
+  direction: unidirectional
+  passage_name: Puerta vieja
+  passage_description: Da al pasillo.
+  crossing_text: Usted ha salido.
+- macro_edge_id: me_alcoba_de_la_bruja_escaparate
+  from_anchor: alcoba_de_la_bruja
+  to_anchor: alcoba_de_la_doncella
+  direction: unidirectional
+  passage_name: Escaparate
+  passage_description: Tiene las puertas llenas de arañazos.
+  requires_item: candelabro
+  death_message: No debió cruzar desprotegido.
+  crossing_text: 'Usted cae durante varios minutos y, gracias al candelabro, cuando toca el suelo
+    no se hace daño. Oye una voz que dice: "Sea gentil con la doncella, regálele una flor."'

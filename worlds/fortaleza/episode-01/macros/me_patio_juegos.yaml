@@ -1,7 +1,0 @@
-macro_edge_id: "me_patio_juegos"
-from_anchor: "patio_interior"
-to_anchor: "sala_de_juegos"
-direction: "bidirectional"
-passage_name: "puerta_azul"
-passage_description: "Esta puerta conduce a la sala de juegos."
-open: true

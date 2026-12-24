@@ -1,7 +1,0 @@
-macro_edge_id: "me_corazon_interior"
-from_anchor: "centro_del_corazon"
-to_anchor: "interior_de_la_bestia"
-direction: "bidirectional"
-passage_name: "arteria_principal"
-passage_description: "Conduce al corazón seguramente."
-open: true

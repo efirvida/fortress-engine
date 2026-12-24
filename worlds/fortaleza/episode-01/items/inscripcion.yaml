@@ -1,7 +1,8 @@
-entity_id: "inscripcion"
-type: "item"
-name: "inscripción"
+entity_id: inscripcion
+type: item
+name: Inscripción
 components:
+  description: 'Dice: "Cuando hayas llegado casi al final, tendrás que regresar, a no ser que hayas
+    hablado con el murciélago.'
   weight: 10
-  description: "Dice: \"Cuando hayas llegado casi al final, tendrás que regresar, a no ser que hayas hablado con el murciélago."
-spatial_anchor: "sala_de_juegos"
+spatial_anchor: sala_de_juegos

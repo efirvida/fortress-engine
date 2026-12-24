@@ -474,7 +474,7 @@ class TestSolverWalk:
             _write,
         )
         world = tmp_path / "same_room_key"
-        _write(world / "world.yaml", 'world_id: "same_room_key"\nname: "Same"\n')
+        _write(world / "world.yaml", 'world_id: "same_room_key"\nname: "Same"\nprotagonists: [hero]\n')
         _write(
             world / "episodes" / "episode-01.yaml",
             _episode_yaml(

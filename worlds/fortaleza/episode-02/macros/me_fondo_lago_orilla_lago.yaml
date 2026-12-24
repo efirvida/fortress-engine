@@ -1,9 +1,0 @@
-macro_edge_id: "me_fondo_lago_orilla_lago"
-from_anchor: "fondo_del_lago"
-to_anchor: "orilla_del_lago"
-direction: "bidirectional"
-passage_name: "sendero_dorado"
-passage_description: "Es muy hermoso."
-open: false
-forbids_item: "marmidosa"
-death_message: "Marmidosa brilla con luz propia y el lago te rechaza. El agua te ahoga por llevar la espada prohibida."

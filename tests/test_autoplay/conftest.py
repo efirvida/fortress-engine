@@ -180,7 +180,7 @@ def build_audit_happy(tmp_path: Path) -> Path:
     ``quest_done`` is set by a FLAG operator), so no goal finding fires.
     """
     world = tmp_path / "audit_happy"
-    _write(world / "world.yaml", 'world_id: "happy"\nname: "Happy World"\n')
+    _write(world / "world.yaml", 'world_id: "happy"\nname: "Happy World"\nprotagonists: [hero]\n')
     _write(
         world / "episodes" / "episode-01.yaml",
         _episode_yaml(
@@ -244,7 +244,7 @@ def build_audit_broken(tmp_path: Path) -> Path:
     unknown entity/room/flag values.
     """
     world = tmp_path / "audit_broken"
-    _write(world / "world.yaml", 'world_id: "broken"\nname: "Broken World"\n')
+    _write(world / "world.yaml", 'world_id: "broken"\nname: "Broken World"\nprotagonists: [hero]\n')
     _write(
         world / "episodes" / "episode-01.yaml",
         _episode_yaml(
@@ -296,7 +296,7 @@ def build_audit_disconnected(tmp_path: Path) -> Path:
     ``unreachable_room`` and ``isolated_room``.
     """
     world = tmp_path / "audit_disconnected"
-    _write(world / "world.yaml", 'world_id: "disconnected"\nname: "Disconnected World"\n')
+    _write(world / "world.yaml", 'world_id: "disconnected"\nname: "Disconnected World"\nprotagonists: [hero]\n')
     _write(
         world / "episodes" / "episode-01.yaml",
         _episode_yaml(
@@ -354,7 +354,7 @@ def build_audit_limbo(tmp_path: Path) -> Path:
     dangling.
     """
     world = tmp_path / "audit_limbo"
-    _write(world / "world.yaml", 'world_id: "limbo"\nname: "Limbo World"\n')
+    _write(world / "world.yaml", 'world_id: "limbo"\nname: "Limbo World"\nprotagonists: [hero]\n')
     _write(
         world / "episodes" / "episode-01.yaml",
         _episode_yaml("episode-01", "alpha", ""),
@@ -363,6 +363,10 @@ def build_audit_limbo(tmp_path: Path) -> Path:
     _write(
         world / "episode-01" / "items" / "lost_ring.yaml",
         _entity_yaml("lost_ring", "item", "Lost Ring", None),
+    )
+    _write(
+        world / "shared" / "hero.yaml",
+        _entity_yaml("hero", "player", "Hero", None),
     )
     return world
 
@@ -424,7 +428,7 @@ def build_solver_happy(tmp_path: Path) -> Path:
     go south -> finish.
     """
     world = tmp_path / "solver_happy"
-    _write(world / "world.yaml", 'world_id: "solver_happy"\nname: "Happy"\n')
+    _write(world / "world.yaml", 'world_id: "solver_happy"\nname: "Happy"\nprotagonists: [hero]\n')
     _write(
         world / "episodes" / "episode-01.yaml",
         _episode_yaml(
@@ -532,7 +536,7 @@ def build_solver_kb(tmp_path: Path) -> Path:
     speech marker ``hablando`` (not the hardcoded literal) opens the gate.
     """
     world = tmp_path / "solver_kb"
-    _write(world / "world.yaml", 'world_id: "solver_kb"\nname: "KB"\n')
+    _write(world / "world.yaml", 'world_id: "solver_kb"\nname: "KB"\nprotagonists: [hero]\n')
     _write(
         world / "episodes" / "episode-01.yaml",
         _episode_yaml(
@@ -610,7 +614,7 @@ def build_solver_retrieve(tmp_path: Path) -> Path:
     the key-retrieval backtracking fires because gamma sorts BEFORE zeta
     in the BFS queue (key room visited AFTER the gate room)."""
     world = tmp_path / "solver_retrieve"
-    _write(world / "world.yaml", 'world_id: "solver_retrieve"\nname: "Retrieve"\n')
+    _write(world / "world.yaml", 'world_id: "solver_retrieve"\nname: "Retrieve"\nprotagonists: [hero]\n')
     _write(
         world / "episodes" / "episode-01.yaml",
         _episode_yaml(
@@ -721,7 +725,7 @@ def build_solver_unsolvable(tmp_path: Path) -> Path:
     ``item_unreachable`` + ``flag_never_set``.
     """
     world = tmp_path / "solver_unsolvable"
-    _write(world / "world.yaml", 'world_id: "solver_unsolvable"\nname: "Unsolvable"\n')
+    _write(world / "world.yaml", 'world_id: "solver_unsolvable"\nname: "Unsolvable"\nprotagonists: [hero]\n')
     _write(
         world / "episodes" / "episode-01.yaml",
         _episode_yaml(

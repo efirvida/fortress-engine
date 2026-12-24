@@ -1,7 +1,7 @@
-entity_id: "grabado"
-type: "item"
-name: "grabado"
+entity_id: grabado
+type: item
+name: Grabado
 components:
+  description: En el grabado está usted, hablando con una muchacha.
   weight: 3
-  description: "En el grabado está usted, hablando con una muchacha."
-spatial_anchor: "cuarto_del_guerrero"
+spatial_anchor: cuarto_del_guerrero

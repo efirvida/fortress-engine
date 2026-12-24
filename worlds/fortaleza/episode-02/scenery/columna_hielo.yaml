@@ -1,0 +1,8 @@
+entity_id: columna_hielo
+type: scenery
+name: Columna de Hielo
+components:
+  description: Es una ancha estructura de hielo pegada a la pared.
+  portable: false
+  breakable: true
+spatial_anchor: piramide_del_hechicero

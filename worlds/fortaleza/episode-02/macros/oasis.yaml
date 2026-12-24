@@ -1,0 +1,19 @@
+- macro_edge_id: me_oasis_desierto
+  from_anchor: oasis
+  to_anchor: ruinas
+  direction: unidirectional
+  passage_name: Desierto
+  passage_description: Usted se estremece al recordar la última vez que atravesó el desierto.
+  crossing_text: |-
+    Usted camina duarante muchos días. El sol y el roce de la arena llagan todo su cuerpo. Por las noches, el viento helado del desierto no lo deja dormir. La sed invade su cuerpo y su mente.
+    Pero al final logra regresar a las ruinas.
+- macro_edge_id: me_oasis_ruta_camellos
+  from_anchor: oasis
+  to_anchor: catedral
+  direction: unidirectional
+  passage_name: Ruta de los camellos
+  passage_description: Está formada por miles de pisadas de camellos. Seguramente conduce a algún
+    lugar agradable.
+  crossing_text: |-
+    Usted avanza siguiendo las huellas que oscilan de un lado a otro y hasta describen círculos. Todo parece indicar que los camellos estaban ebrios.
+    Usted arriba a la Catedral.

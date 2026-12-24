@@ -1,0 +1,8 @@
+entity_id: estatua_satanas
+type: scenery
+name: Estatua de Satanás
+components:
+  description: Es infinitamente negra.
+  portable: false
+  breakable: true
+spatial_anchor: sala_de_la_arana

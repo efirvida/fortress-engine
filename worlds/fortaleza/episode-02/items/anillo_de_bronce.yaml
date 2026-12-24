@@ -1,7 +1,7 @@
-entity_id: "anillo_de_bronce"
-type: "item"
-name: "Anillo de bronce"
+entity_id: anillo_de_bronce
+type: item
+name: Anillo de bronce
 components:
+  description: Es más pesado que los demás anillos.
   weight: 2
-  description: "Es más pesado que los demás anillos."
-spatial_anchor: "salon_de_recepciones"
+spatial_anchor: salon_de_recepciones

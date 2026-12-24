@@ -1,8 +1,0 @@
-macro_edge_id: "me_columna_madera"
-from_anchor: "sala_del_columna"
-to_anchor: "jardin_falso"
-direction: "unidirectional"
-passage_name: "puerta_negra"
-passage_description: "Conduce al Jardín"
-requires_flag: "madera_rota"
-open: true

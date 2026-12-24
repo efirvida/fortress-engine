@@ -1,7 +1,7 @@
-entity_id: "talisman_aire"
-type: "item"
-name: "talismán de aire"
+entity_id: talisman_aire
+type: item
+name: Talismán de aire
 components:
+  description: Está hecho de cinco vientos amarrados con un cordón negro.
   weight: 1
-  description: "Está hecho de cinco vientos amarrados con un cordón negro."
-spatial_anchor: "calabozos"
+spatial_anchor: calabozos

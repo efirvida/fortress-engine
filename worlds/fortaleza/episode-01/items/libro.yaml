@@ -1,7 +1,0 @@
-entity_id: "libro"
-type: "item"
-name: "libro"
-components:
-  weight:
-  description: "Es un libro normal."
-spatial_anchor: "biblioteca"

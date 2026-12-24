@@ -1,7 +1,7 @@
-entity_id: "martillo"
-type: "item"
-name: "martillo"
+entity_id: martillo
+type: item
+name: Martillo
 components:
+  description: Tiene dos mangos y tres cabezas.
   weight: 2
-  description: "Tiene dos mangos y tres cabezas."
-spatial_anchor: "sala_de_la_arana"
+spatial_anchor: sala_de_la_arana

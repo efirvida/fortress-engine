@@ -1,0 +1,23 @@
+- entity_id: "playa"
+  type: "lugar"
+  name: "la playa"
+  components:
+    description: "Arena negra y olas furiosas. El faro se alza sobre ti."
+- entity_id: "vestibulo"
+  type: "lugar"
+  name: "el vestíbulo del faro"
+  components:
+    description: "Huele a salitre. Una escalera sube hacia la linterna y una trampilla baja a las máquinas."
+- entity_id: "sala_de_maquinas"
+  type: "lugar"
+  name: "la sala de máquinas"
+  components:
+    description: "Un cuarto sin ventanas. La única salida para una persona es la trampilla del techo; un montacargas sube hasta la linterna."
+- entity_id: "linterna"
+  type: "lugar"
+  name: "la linterna del faro"
+  components:
+    description: "La gran lente ocupa el centro. Abajo, el mar ruge."
+- entity_id: "mar"
+  type: "lugar"
+  name: "el mar"

@@ -1,7 +1,9 @@
-entity_id: "inscripcion_terrazas"
-type: "item"
-name: "Inscripción de las Terrazas"
+entity_id: inscripcion_terrazas
+type: item
+name: Inscripción
 components:
+  description: |-
+    La inscripción dice:
+    "No todos los dragones merecen la muerte."
   weight: 1
-  description: "No todos los dragones merecen la muerte."
-spatial_anchor: "terrazas"
+spatial_anchor: terrazas

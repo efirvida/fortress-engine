@@ -15,9 +15,18 @@ import re
 from typing import TYPE_CHECKING
 
 from fortress_engine.entities.entity import Entity, ParsedCommand
-from fortress_engine.engine.graph import Clique, HyperEdge, MacroEdge
-from fortress_engine.engine.operators import execute_operator_sequence
+from fortress_engine.engine.graph import (
+    EVERYTHING,
+    HyperEdge,
+    MacroEdge,
+    MacroGateResult,
+)
+from fortress_engine.engine.operators import (
+    OperatorResult,
+    execute_operator_sequence,
+)
 from fortress_engine.engine.state import WorldState
+from fortress_engine.entities.components import WEIGHT, inventory_capacity
 from fortress_engine.events.event_bus import EventBus
 from fortress_engine.events.event_types import (
     ACTION_ATTEMPTED,
@@ -33,6 +42,7 @@ from fortress_engine.events.event_types import (
     GAME_OVER,
     GAME_SAVED,
     INPUT_RECEIVED,
+    INVENTORY_LISTED,
     PASSAGE_OPENED,
     PROTAGONISTS_LISTED,
     PROTAGONIST_SWITCHED,
@@ -71,9 +81,6 @@ _OP_PAYLOAD_TO_EVENT: dict[str, str] = {
 # System command patterns (case-insensitive, stripped)
 # ---------------------------------------------------------------------------
 
-# The single representation of defeat (tdd.md §4.1, rule T4).
-PLAYER_DEAD_FLAG: str = "player_dead"
-
 DEFAULT_MOVEMENT_VERBS: frozenset[str] = frozenset({"ir", "abrir"})
 DEFAULT_SYSTEM_COMMANDS: dict[str, list[str]] = {
     "save":   ["guardar", "save"],
@@ -82,6 +89,7 @@ DEFAULT_SYSTEM_COMMANDS: dict[str, list[str]] = {
     "wait":   ["esperar", "wait"],
     "group":  ["grupo", "group"],
     "switch": ["cambiar a"],   # prefix command
+    "inventory": ["inventario", "inventory"],
 }
 
 
@@ -129,6 +137,8 @@ class TurnOrchestrator:
         repository: WorldStateRepository | None = None,
         save_system: EventSourcingSaveSystem | None = None,
         vocabulary: "Vocabulary | None" = None,
+        world_id: str = "",
+        defeat_flag: str = "player_dead",
     ) -> None:
         self._state = state
         self._graph = graph
@@ -140,6 +150,9 @@ class TurnOrchestrator:
         self._repository = repository
         self._save_system = save_system
         self._vocabulary = vocabulary
+        self._world_id = world_id
+        # The single representation of defeat (tdd.md §4.1, rule T4).
+        self._defeat_flag = defeat_flag
 
     # ------------------------------------------------------------------
     # Vocabulary accessors
@@ -150,6 +163,12 @@ class TurnOrchestrator:
         if self._vocabulary is None or not self._vocabulary.movement_verbs:
             return DEFAULT_MOVEMENT_VERBS
         return frozenset(self._vocabulary.movement_verbs)
+
+    def _opening_verbs(self) -> frozenset[str]:
+        """Return the verbs that open a passage without crossing it."""
+        if self._vocabulary is None:
+            return frozenset()
+        return frozenset(self._vocabulary.opening_verbs)
 
     def _system_commands(self) -> dict[str, list[str]]:
         """Return system command surface map from vocabulary or default."""
@@ -188,7 +207,7 @@ class TurnOrchestrator:
             return
 
         # Defeat is terminal: a dead protagonist's commands do nothing.
-        if state.get_flag(PLAYER_DEAD_FLAG):
+        if state.get_flag(self._defeat_flag):
             self._emit_player_death()
             self._end_turn(actions_resolved=0)
             return
@@ -228,13 +247,22 @@ class TurnOrchestrator:
         if anchor_id is None:  # pragma: no cover
             anchor_id = ""
 
-        # Check for movement: verb "ir"/"abrir" with a target that matches a
+        # The answer to a closed passage is spoken text or, when the player
+        # says "open X with Y", whatever Y is.
+        said = parsed.text if parsed.text is not None else parsed.instrument
+        if parsed.verb in self._opening_verbs():
+            passage = self._graph.named_passage(parsed, anchor_id, state)
+            if passage is not None:
+                self._handle_opening(passage, protagonist_id, said)
+                return
+
+        # Check for movement: a movement verb whose target matches a
         # passage name.
         movement_edge = self._resolve_movement(parsed, anchor_id)
         if movement_edge is not None:
             # _handle_movement closes the turn itself on every path.
             self._handle_movement(
-                movement_edge, protagonist_id, anchor_id, parsed.text
+                movement_edge, protagonist_id, anchor_id, said
             )
             return
 
@@ -294,7 +322,7 @@ class TurnOrchestrator:
                 {
                     "hyper_edge_id": selected.hyper_edge_id,
                     "text": self._resolve_output(
-                        selected.output, resolved_target
+                        selected.output, resolved_target, parsed
                     ),
                     "protagonist_id": protagonist_id,
                 },
@@ -344,13 +372,23 @@ class TurnOrchestrator:
         so a generic edge (e.g. ``dejar <item>``) acts on the specific entity
         the player named.
         """
-        bound_ops = [
-            self._bind_wildcard_operator(op, resolved_target_id)
-            for op in operators
-        ]
-        results = execute_operator_sequence(
-            self._state, bound_ops, protagonist_id, self._graph
-        )
+        bound_ops: list[dict[str, object]] = []
+        nothing_to_move = False
+        for op in operators:
+            if op.get("entity") == EVERYTHING:
+                expanded = self._expand_everything(op, protagonist_id)
+                nothing_to_move = nothing_to_move or not expanded
+                bound_ops.extend(expanded)
+            else:
+                bound_ops.append(
+                    self._bind_wildcard_operator(op, resolved_target_id)
+                )
+        if nothing_to_move:
+            results = [OperatorResult(success=False, code="nothing_to_move")]
+        else:
+            results = execute_operator_sequence(
+                self._state, bound_ops, protagonist_id, self._graph
+            )
 
         if results and not results[0].success:
             failure = results[0]
@@ -374,6 +412,25 @@ class TurnOrchestrator:
             ops_executed.append(op_type)
         return ops_executed
 
+    def _expand_everything(
+        self, op_data: dict[str, object], protagonist_id: str
+    ) -> list[dict[str, object]]:
+        """Return one operator per entity held by ``from_container``.
+
+        ``entity: "@all"`` acts on everything in that container; the
+        protagonists themselves are never part of it.
+        """
+        container = op_data.get("from_container")
+        if container == "player":
+            container = protagonist_id
+        elif container == "@anchor":
+            container = self._state.get_entity(protagonist_id).spatial_anchor
+        return [
+            {**op_data, "entity": entity.entity_id}
+            for entity in self._state.get_entities_in_container(str(container))
+            if entity.entity_id not in self._state.player_controlled_entities
+        ]
+
     def _bind_wildcard_operator(
         self,
         op_data: dict[str, object],
@@ -395,7 +452,10 @@ class TurnOrchestrator:
         return bound
 
     def _resolve_output(
-        self, output: str, resolved_target_id: str | None
+        self,
+        output: str,
+        resolved_target_id: str | None,
+        parsed: ParsedCommand,
     ) -> str:
         """Resolve ``{placeholder}`` tokens in an edge's output text.
 
@@ -405,7 +465,10 @@ class TurnOrchestrator:
         When the edge matched no target (e.g. a ``mirar``/look command with
         no object), placeholders resolve against the protagonist's current
         anchor (the room the player is standing in), so ``{description}``
-        describes the room.  Unknown placeholders are left untouched.
+        describes the room.  A target that names a passage resolves
+        ``{name}`` and ``{description}`` against it.  ``{said_target}`` is
+        the target as the player said it.  Unknown placeholders are left
+        untouched.
 
         This is a GENERIC mechanism — the engine does not know what ``mirar``
         or ``ver`` mean; it merely substitutes component values that the
@@ -455,13 +518,21 @@ class TurnOrchestrator:
                     and eid != anchor_id
                 ):
                     visible_names.append(str(ent.name))
-            for edge in self._graph.get_edges_from_anchor(anchor_id):
+            for edge in self._graph.get_visible_edges(anchor_id, self._state):
                 # Passage names are snake_case; display them humanized.
                 display = edge.passage_name.replace("_", " ")
                 display = display[0].upper() + display[1:] if display else display  # pragma: no branch — names are non-empty
                 if display not in visible_names:
                     visible_names.append(display)
             values["contents"] = ", ".join(visible_names)
+            if resolved_target_id is None:
+                passage = self._graph.named_passage(
+                    parsed, anchor_id, self._state
+                )
+                if passage is not None:
+                    values["name"] = passage.passage_name.replace("_", " ")
+                    values["description"] = passage.passage_description
+        values["said_target"] = parsed.target or ""
 
         def _replace(match: re.Match[str]) -> str:
             name = match.group(1)
@@ -485,6 +556,9 @@ class TurnOrchestrator:
             return False
 
         goal = self._goal_evaluator._conditions
+        self._execute_operators(
+            goal.side_effects, self._state.active_protagonist_id
+        )
 
         # Emit episode_completed.
         self._emit(
@@ -513,7 +587,7 @@ class TurnOrchestrator:
             self._emit(
                 GAME_COMPLETED,
                 {
-                    "world_id": "",
+                    "world_id": self._world_id,
                     "total_turns": self._state.turn_number,
                 },
             )
@@ -543,7 +617,77 @@ class TurnOrchestrator:
             return None
         if anchor_id == "":  # pragma: no cover — unreachable (see above)
             return None
-        return self._graph.get_macro_edge_by_passage_name(anchor_id, parsed.target)
+        return self._graph.named_passage(parsed, anchor_id, self._state)
+
+    def _handle_opening(
+        self, edge: MacroEdge, protagonist_id: str, text: str | None
+    ) -> None:
+        """Open a passage without crossing it (only its text gate counts)."""
+        self._emit(
+            ACTION_ATTEMPTED,
+            {
+                "hyper_edge_id": edge.macro_edge_id,
+                "clique": {
+                    "subject": protagonist_id,
+                    "verb": "abrir",
+                    "target": edge.passage_name,
+                },
+                "protagonist_id": protagonist_id,
+            },
+        )
+        gate = self._graph.try_text(edge, self._state, text)
+        if not gate.is_valid:
+            # Failing to open is never fatal: nobody has crossed anything.
+            self._emit_blocked(gate, protagonist_id)
+            self._end_turn(actions_resolved=0)
+            return
+        if not gate.opens:
+            self._emit(
+                ERROR_OUTPUT,
+                {
+                    "error_code": "already_open",
+                    "data": gate.data,
+                    "protagonist_id": protagonist_id,
+                },
+            )
+            self._end_turn(actions_resolved=0)
+            return
+        self._open_passages(edge, gate.opens, crossing=False)
+        self._emit(
+            ACTION_RESOLVED,
+            {
+                "hyper_edge_id": edge.macro_edge_id,
+                "operators_executed": [],
+                "has_effects": True,
+                "protagonist_id": protagonist_id,
+            },
+        )
+        self._finish_action()
+
+    def _open_passages(
+        self, edge: MacroEdge, opened: tuple[str, ...], crossing: bool
+    ) -> None:
+        """Record *opened* passages in the state and announce them."""
+        self._state.opened_passages.update(opened)
+        self._emit(
+            PASSAGE_OPENED,
+            {
+                "passage_name": edge.passage_name,
+                "macro_edge_ids": list(opened),
+                "crossing": crossing,
+            },
+        )
+
+    def _emit_blocked(self, gate: MacroGateResult, protagonist_id: str) -> None:
+        """Report a passage that does not let the protagonist through."""
+        self._emit(
+            ERROR_OUTPUT,
+            {
+                "error_code": "blocked",
+                "data": {**gate.data, "gate_code": gate.gate_code},
+                "protagonist_id": protagonist_id,
+            },
+        )
 
     def _handle_movement(
         self,
@@ -583,11 +727,11 @@ class TurnOrchestrator:
                 # change.  The world-authored death_message flows through
                 # gate.data so a narrator can render it (structured + data,
                 # never a string constructed by the engine).
-                self._state.set_flag(PLAYER_DEAD_FLAG, True)
+                self._state.set_flag(self._defeat_flag, True)
                 self._emit(
                     FLAG_SET,
                     {
-                        "flag_name": PLAYER_DEAD_FLAG,
+                        "flag_name": self._defeat_flag,
                         "old_value": False,
                         "new_value": True,
                         "hyper_edge_id": None,
@@ -596,28 +740,19 @@ class TurnOrchestrator:
                 self._emit_player_death(gate.data)
             else:
                 # Non-fatal block → error_output with full gate data.
-                blocked_data: dict[str, object] = {
-                    **gate.data,
-                    "gate_code": gate.gate_code,
-                }
-                self._emit(
-                    ERROR_OUTPUT,
-                    {
-                        "error_code": "blocked",
-                        "data": blocked_data,
-                        "protagonist_id": protagonist_id,
-                    },
-                )
+                self._emit_blocked(gate, protagonist_id)
             self._end_turn(actions_resolved=0)
             return
 
         if gate.opens:
-            self._state.opened_passages.update(gate.opens)
+            self._open_passages(edge, gate.opens, crossing=True)
+        if edge.crossing_text:
             self._emit(
-                PASSAGE_OPENED,
+                ACTION_OUTPUT,
                 {
-                    "passage_name": edge.passage_name,
-                    "macro_edge_ids": list(gate.opens),
+                    "hyper_edge_id": edge.macro_edge_id,
+                    "text": edge.crossing_text,
+                    "protagonist_id": protagonist_id,
                 },
             )
 
@@ -884,6 +1019,25 @@ class TurnOrchestrator:
             self._end_turn(actions_resolved=0)
             return
 
+        if kind == "inventory":
+            carried = state.get_player_inventory(protagonist_id)
+            weight = state.get_inventory_weight(protagonist_id)
+            capacity = inventory_capacity(state.get_entity(protagonist_id))
+            self._emit(
+                INVENTORY_LISTED,
+                {
+                    "items": ", ".join(e.name for e in carried),
+                    "entity_ids": [e.entity_id for e in carried],
+                    "weight": weight,
+                    "weighed_items": ", ".join(
+                        f"{e.name} ({e.components.get(WEIGHT) or 0})"
+                        for e in carried
+                    ),
+                    "remaining": None if capacity is None else capacity - weight,
+                },
+            )
+            return
+
         if kind == "group":
             # List all protagonists.
             prots: list[dict[str, object]] = []
@@ -912,7 +1066,7 @@ class TurnOrchestrator:
         The goal wins over a defeat caused by the same action (rule T5).
         """
         if not self._evaluate_goal() and self._state.get_flag(
-            PLAYER_DEAD_FLAG
+            self._defeat_flag
         ):
             self._emit_player_death()
         self._end_turn(actions_resolved=1)

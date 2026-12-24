@@ -59,6 +59,8 @@ def test_protagonist_id_comes_from_world(solver_happy: Path, tmp_path: Path):
     world = _copy_world(solver_happy, tmp_path / "w")
     player = world / "shared" / "player.yaml"
     player.write_text(player.read_text().replace('"hero"', '"avatar"'))
+    config = world / "world.yaml"
+    config.write_text(config.read_text().replace("[hero]", "[avatar]"))
     actions = world / "episode-01" / "actions" / "actions.yaml"
     actions.write_text(actions.read_text().replace('"hero"', '"avatar"'))
     r = GameRuntime(world, "episode-01")
@@ -70,22 +72,17 @@ def test_protagonist_id_comes_from_world(solver_happy: Path, tmp_path: Path):
     assert r.state.get_entity("rusty_key").spatial_anchor == "avatar"
 
 
-def test_fallback_protagonist_when_world_has_no_player(
-    solver_happy: Path, tmp_path: Path
-):
+def test_undefined_protagonist_is_rejected(solver_happy: Path, tmp_path: Path):
     world = _copy_world(solver_happy, tmp_path / "w")
     (world / "shared" / "player.yaml").unlink()
-    r = GameRuntime(world, "episode-01")
-    assert r.protagonist_id == "hero"
-    hero = r.state.get_entity("hero")
-    assert hero.type == "player"
-    assert hero.name == "Hero"
-    assert hero.components == {}
-    assert r.anchor() == "alpha"
+    with pytest.raises(
+        ValueError, match=r"^protagonists not defined in shared/: \['hero'\]$"
+    ):
+        GameRuntime(world, "episode-01")
 
 
 def test_episode_id_is_honoured(solver_happy: Path):
-    with pytest.raises(KeyError):
+    with pytest.raises(ValueError, match=r"^Episode 'episode-99' not found$"):
         GameRuntime(solver_happy, "episode-99")
 
 

@@ -1,0 +1,21 @@
+language: "es"
+verbs:
+  ir: ["ir", "cruzar", "subir", "bajar"]
+  tomar: ["tomar", "coger"]
+  dejar: ["dejar", "soltar"]
+  mirar: ["mirar", "observar"]
+  examinar: ["examinar", "ver", "leer"]
+  dar: ["dar", "entregar"]
+  usar: ["usar"]
+  limpiar: ["limpiar", "frotar"]
+  conectar: ["conectar", "unir"]
+  encender: ["encender", "prender"]
+stopwords: ["el", "la", "los", "las", "un", "una", "por", "de"]
+prepositions:
+  instrument: ["con"]
+  recipient: ["a"]
+speech_markers: ["diciendo"]
+speech_verbs: ["decir"]
+movement_verbs: ["ir"]
+messages:
+  error_output.no_action: "No se te ocurre cómo hacer eso."

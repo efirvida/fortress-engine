@@ -1,0 +1,7 @@
+- macro_edge_id: me_centro_de_los_pulmones_traquea
+  from_anchor: centro_de_los_pulmones
+  to_anchor: interior_de_la_bestia
+  direction: unidirectional
+  passage_name: Tráquea
+  passage_description: Luce igual que en los libros de biología que había en su escuela.
+  crossing_text: Usted atraviesa por la tráquea de la Bestia.

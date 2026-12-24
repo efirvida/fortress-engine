@@ -1,0 +1,8 @@
+entity_id: reja
+type: scenery
+name: Reja
+components:
+  description: Los barrotes de la reja son muy gruesos. Al otro lado se divisa una escalera.
+  portable: false
+  breakable: true
+spatial_anchor: fondo_del_lago

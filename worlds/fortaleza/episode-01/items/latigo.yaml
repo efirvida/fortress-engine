@@ -1,7 +1,7 @@
-entity_id: "latigo"
-type: "item"
-name: "látigo"
+entity_id: latigo
+type: item
+name: Látigo
 components:
+  description: Parece una culebra.
   weight: 2
-  description: "Parece una culebra."
-spatial_anchor: "sala_de_armas"
+spatial_anchor: sala_de_armas

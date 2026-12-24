@@ -1,8 +1,10 @@
-entity_id: "ogro"
-type: "npc"
-name: "ogro"
+entity_id: ogro
+type: npc
+name: Ogro
 components:
-  description: "Es una repugnante mezcla de hombre, cerdo y buitre. Parece dormido."
-  is_guard: true
-  lethal_weapon: "cubo_de_agua"
-spatial_anchor: "alcoba_del_ogro"
+  description: Es una repugnante mezcla de hombre, cerdo y buitre. Parece dormido.
+  portable: false
+  alive: true
+  speech: No desea hablar con usted.
+  guard: true
+spatial_anchor: alcoba_del_ogro

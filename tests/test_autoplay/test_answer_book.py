@@ -43,7 +43,7 @@ def _episode_yaml() -> str:
 def _two_text_world(tmp_path: Path) -> Path:
     """World with two text-gated passages differing only in case."""
     world = tmp_path / "two_text"
-    _write(world / "world.yaml", 'world_id: "two"\nname: "Two"\n')
+    _write(world / "world.yaml", 'world_id: "two"\nname: "Two"\nprotagonists: [hero]\n')
     _write(world / "episodes" / "episode-01.yaml", _episode_yaml())
     _write(world / "episode-01" / "rooms" / "alpha.yaml", 'entity_id: "alpha"\ntype: "room"\nname: "Alpha"\n')
     _write(world / "episode-01" / "rooms" / "beta.yaml", 'entity_id: "beta"\ntype: "room"\nname: "Beta"\n')

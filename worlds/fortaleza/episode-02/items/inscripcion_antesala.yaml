@@ -1,7 +1,9 @@
-entity_id: "inscripcion_antesala"
-type: "item"
-name: "Inscripción de la Antesala de la Prueba"
+entity_id: inscripcion_antesala
+type: item
+name: Inscripción
 components:
+  description: |-
+    Dice:
+    "En este punto comienza la prueba de los anillos. Continúa con el que hayas elegido y deja los demás."
   weight: 1
-  description: "En este punto comienza la prueba de los anillos. Continúa con el que hayas elegido y deja los demás."
-spatial_anchor: "antesala_de_la_prueba"
+spatial_anchor: antesala_de_la_prueba

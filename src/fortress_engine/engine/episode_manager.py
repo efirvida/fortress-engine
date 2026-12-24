@@ -75,20 +75,20 @@ class EpisodeManager:
 
         # Load episode data from disk.
         data = loader.load_episode_data(episode_id, episode)
-        shared = loader.load_shared_entities(episode_id)
+        shared = loader.load_shared_entities()
 
         # An episode inherits nothing implicitly: ids may repeat between
         # episodes and must not leak from one into the next.
         kept = self._protagonists_and_belongings(state)
         state.entities.clear()
-        for ent in shared + data["rooms"] + data["items"] + data["npcs"]:
+        for ent in shared + data["entities"]:
             state.entities[ent.entity_id] = ent
         state.entities.update(kept)
         state.opened_passages.clear()
 
         # Build macro graph.
         graph = DualGraphEngine()
-        graph.build_macro_graph(data["rooms"], data["macro_edges"])
+        graph.build_macro_graph(data["entities"], data["macro_edges"])
 
         for he in data["hyper_edges"]:
             graph.add_hyper_edge(he)
@@ -108,6 +108,22 @@ class EpisodeManager:
         state.current_episode_id = episode_id
         state.turn_number = 0
 
+        # Emit episode_started.
+        self._event_bus.emit(
+            EngineEvent.create(
+                EPISODE_STARTED,
+                turn_number=state.turn_number,
+                payload={
+                    "episode_id": episode_id,
+                    "episode_name": episode.name,
+                    "description": episode.description or "",
+                    "start_anchor_id": episode.start_anchor,
+                },
+                protagonist_id=state.active_protagonist_id,
+                episode_id=episode_id,
+            )
+        )
+
         # Emit entity_entered for the player arriving at start_anchor.
         from fortress_engine.events.event_types import ENTITY_ENTERED
         try:
@@ -124,21 +140,6 @@ class EpisodeManager:
                     "from_anchor_id": from_anchor,
                     "to_anchor_id": episode.start_anchor,
                     "protagonist_id": state.active_protagonist_id,
-                },
-                protagonist_id=state.active_protagonist_id,
-                episode_id=episode_id,
-            )
-        )
-
-        # Emit episode_started.
-        self._event_bus.emit(
-            EngineEvent.create(
-                EPISODE_STARTED,
-                turn_number=state.turn_number,
-                payload={
-                    "episode_id": episode_id,
-                    "episode_name": episode.name,
-                    "start_anchor_id": episode.start_anchor,
                 },
                 protagonist_id=state.active_protagonist_id,
                 episode_id=episode_id,
