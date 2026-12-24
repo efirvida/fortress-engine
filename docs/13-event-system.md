@@ -110,7 +110,7 @@ Estos eventos transportan texto que la UI debe mostrar al jugador. Son producido
 | `entity_described` | Cuando el jugador ejecuta un comando explícito de examinar la habitación (LOOK/MIRAR) | `{ entity_id, entity_name, description, protagonist_id }` |
 | `entity_examined` | Cuando el jugador examina un ítem (EXAMINE/EXAMINAR) | `{ entity_id, entity_name, description, protagonist_id }` |
 | `inventory_listed` | Cuando el jugador consulta su inventario (INVENTORY/INVENTARIO) | `{ items: str, entity_ids: [str], weight, weighed_items: str, remaining }`; `remaining` es `null` sin límite de carga |
-| `protagonists_listed` | Cuando el jugador usa el comando GRUPO | `{ protagonists: [{ id, name, location, status }] }` |
+| `protagonists_listed` | Cuando el jugador usa el comando GRUPO | `{ protagonists: [{ id, name, location, location_name, status }] }` |
 | `action_output` | Texto asociado a la ejecución de una Hiper-Arista (campo `output` en la definición YAML de la acción) | `{ hyper_edge_id, text, protagonist_id }` |
 | `error_output` | Errores de parser, validación de clique, ejecución de operadores | `{ error_code, data, protagonist_id }` (el texto vive en el narrador, keyed por `error_code`) |
 | `system_message` | Mensajes del motor que no pertenecen a una acción específica (ej: feedback de guardado) | `{ code, data }` |

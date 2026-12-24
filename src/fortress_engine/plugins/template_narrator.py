@@ -85,7 +85,9 @@ DEFAULT_SPANISH_MESSAGES: dict[str, str] = {
     "system_message.save_slot": "Ranura {slot}: {episode_name}, turno {turn_number} ({date}).",
     "system_message.save_slot_outdated": "Ranura {slot}: de otra versión del mundo, no se puede cargar.",
     "system_message.protagonist_switched": "Ahora controlas a {name}.",
-    "system_message.protagonists_listed": "Grupo: {names}.",
+    "system_message.protagonists_listed": "Grupo: {names}.\n{places}",
+    "system_message.party_active": "Controlas a {name}, en {location_name}.",
+    "system_message.party_member": "{name} está en {location_name}.",
 }
 
 # ---------------------------------------------------------------------------
@@ -426,11 +428,20 @@ class TemplateNarrator(NarratorInterface):
         names = ", ".join(
             str(p.get("name", "")) for p in prots if p.get("name")
         )
-        payload = {**event.payload, "names": names}
+        places = "\n".join(
+            self._render_system(
+                "party_active" if p.get("status") == "active" else "party_member",
+                event,
+                p,
+            )
+            for p in prots
+            if p.get("location_name")
+        )
+        payload = {**event.payload, "names": names, "places": places}
         key = "system_message.protagonists_listed"
         template = self._messages.get(key) or _FALLBACK_TEXT["system_message"]
         try:
-            return template.format(**payload)
+            return template.format(**payload).rstrip()
         except (KeyError, IndexError, ValueError):
             return template  # deterministic fallback, no crash
 

@@ -637,7 +637,7 @@ El orquestador intercepta los siguientes comandos antes del parseo normal. Las p
 - `"PISTA"` → emite `hint_given` (§3.8).
 - `"PARTIDAS"` → emite `saves_listed`: episodio, turno y fecha de cada ranura usada, y si aún se puede cargar (P6).
 - `"DESHACER"` → vuelve a antes del último turno que cambió algo y emite `turn_undone` (T12).
-- `"GRUPO"` → emite `protagonists_listed`.
+- `"GRUPO"` → emite `protagonists_listed`: quiénes son, dónde está cada uno y a quién se controla.
 
 **Output y binding genéricos (T1c)**:
 

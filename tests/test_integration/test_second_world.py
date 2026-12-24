@@ -187,3 +187,31 @@ def test_plugin_override_by_name_beats_the_world():
 
 def test_episode_without_directory_has_no_entities():
     assert EntityLoader(str(_WORLD)).load_entities("nada") == []
+
+
+def test_the_party_says_who_is_where():
+    texts: list[str] = []
+    session = build_session(
+        Path(__file__).resolve().parents[2] / "worlds" / "el_faro",
+        output=texts.append,
+    )
+    events = []
+    session.event_bus.subscribe("protagonists_listed", events.append)
+
+    def ask() -> str:
+        session.orchestrator.execute_turn("grupo")
+        return texts[-1]
+
+    assert ask() == (
+        "Grupo: Nadia, Bruno.\nControlas a Nadia, en la playa.\n"
+        "Bruno está en la sala de máquinas."
+    )
+    session.orchestrator.execute_turn("cambiar a bruno")
+    session.state.get_entity("nadia").spatial_anchor = None
+    assert ask() == (
+        "Grupo: Nadia, Bruno.\nControlas a Bruno, en la sala de máquinas."
+    )
+    assert events[-1].payload["protagonists"][0] == {
+        "id": "nadia", "name": "Nadia", "location": None,
+        "location_name": None, "status": "inactive",
+    }
