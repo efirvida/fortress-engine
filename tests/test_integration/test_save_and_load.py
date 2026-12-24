@@ -215,16 +215,32 @@ def test_a_save_of_another_log_version_is_refused(db):
     connection.close()
     before = copy.deepcopy(game.state.to_dict())
     text = game.say("cargar")
-    assert text == "No se pudo cargar la partida: log version 99, expected 1"
-    assert game.error()["error_code"] == "load_failed"
+    assert text == "Esa partida se guardó con otra versión del juego."
+    assert game.error()["error_code"] == "save_incompatible"
+    assert game.error()["data"] == {
+        "slot": "1", "reason": "log version 99, expected 1",
+    }
     assert game.state.to_dict() == before
 
 
-def test_a_save_that_no_longer_fits_the_world_leaves_the_game_alone(tmp_path, db):
-    """The saved episode was renamed after the game was saved."""
+def test_a_save_is_refused_after_the_world_changes(tmp_path, db):
+    """Replaying over another map could go wrong without anyone noticing."""
     world = tmp_path / "world"
     shutil.copytree(FARO, world)
+    Game(world, db).say("guardar")
+    assert Game(world, db).say("cargar").startswith("Partida cargada")
+
+    with (world / "world.yaml").open("a", encoding="utf-8") as file:
+        file.write("# edited\n")
     game = Game(world, db)
+    before = copy.deepcopy(game.state.to_dict())
+    game.say("cargar")
+    assert game.error()["error_code"] == "save_incompatible"
+    assert game.state.to_dict() == before
+
+
+def test_a_corrupt_event_leaves_the_game_alone(db):
+    game = Game(FARO, db)
     game.say(*commands(FARO, "walkthrough.txt")[:3], "guardar")
     with sqlite3.connect(db) as connection:
         connection.execute(

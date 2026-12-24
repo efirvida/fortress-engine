@@ -1161,6 +1161,7 @@ class SavedGame:
     head: int          # posición del último evento de la partida
     turn_number: int   # los turnos sin efectos no dejan evento
     log_version: int
+    world_fingerprint: str
 
 
 class WorldStateRepository(ABC):
@@ -1168,6 +1169,7 @@ class WorldStateRepository(ABC):
     def save_game(
         self, world_id: str, slot: str, events: Sequence[EngineEvent],
         after: int | None, turn_number: int, log_version: int,
+        world_fingerprint: str,
     ) -> int:
         """Apende `events` tras la posición `after`, hace que `slot` apunte al
         último y retorna su posición. Todo o nada."""
@@ -1196,8 +1198,8 @@ Errores: `RepositoryError` y sus subclases `CorruptEventError(event_id, cause)` 
 - **P2 — El log solo crece y es una cadena.** Cada evento apunta al anterior y una ranura apunta al último. Cargar una partida antigua y seguir jugando abre una rama; las demás ranuras no cambian.
 - **P3 — Se escribe al guardar.** Los eventos esperan en memoria hasta `GUARDAR`, que los escribe junto con la ranura en una sola transacción. Lo no guardado se pierde al salir.
 - **P4 — Cargar es reproducir.** El replay parte de un mundo recién leído, no emite nada por el bus y usa el mismo código que el juego para entrar y salir de episodios. Al terminar se cambian a la vez estado, grafo y meta. No hay snapshots: reproducir cuesta lo que cuesta leer los YAML.
-- **P5 — Los fallos se dicen.** Guardar y cargar son llamadas directas, no handlers del bus: un error emite `error_output` (`save_failed`, `load_failed`, `missing_slot`, `invalid_slot`, `no_repository`), la partida en curso queda como estaba y se puede volver a guardar.
-- **P6 — Versión.** `LOG_VERSION` sube cuando cambia el significado o el payload de un evento persistido. Una partida de otra versión se rechaza. Si el mundo cambió y un evento ya no encaja, la carga falla con `CorruptEventError`.
+- **P5 — Los fallos se dicen.** Guardar y cargar son llamadas directas, no handlers del bus: un error emite `error_output` (`save_failed`, `load_failed`, `save_incompatible`, `missing_slot`, `invalid_slot`, `no_repository`), la partida en curso queda como estaba y se puede volver a guardar.
+- **P6 — Versión.** `LOG_VERSION` sube cuando cambia el significado o el payload de un evento persistido. La ranura guarda además una huella (SHA-256) de todos los YAML del mundo. Una partida de otra versión del log o del mundo se rechaza con `save_incompatible`, aunque el cambio sea solo de texto. Un evento ilegible o que no encaja falla con `CorruptEventError`.
 
 ### 4.12 `entities/loader.py` — Cargador YAML de Entidades
 
@@ -1689,7 +1691,7 @@ Definidos en `persistence/models.py`:
 |---|---|
 | `world_id`, `slot` | Clave primaria; `slot` es `"1"`, `"2"` o `"3"` |
 | `head_id` | Último evento de la partida |
-| `turn_number`, `log_version`, `saved_at` | |
+| `turn_number`, `log_version`, `world_fingerprint`, `saved_at` | |
 
 ### 5.2 Índices
 

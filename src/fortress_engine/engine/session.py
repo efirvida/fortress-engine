@@ -150,7 +150,12 @@ def build_session(
         )
 
         save_system = EventSourcingSaveSystem(
-            bus, repository, manager, new_state, world_config["world_id"]
+            bus,
+            repository,
+            manager,
+            new_state,
+            world_config["world_id"],
+            loader.fingerprint(),
         )
     graph = manager.start_episode(episode_id, state)
     orchestrator = TurnOrchestrator(

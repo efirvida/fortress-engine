@@ -47,6 +47,7 @@ class SaveSlot(Base):
     head_id = Column(Integer, ForeignKey("event_log.id"), nullable=False)
     turn_number = Column(Integer, nullable=False)
     log_version = Column(Integer, nullable=False)
+    world_fingerprint = Column(String(64), nullable=False)
     saved_at = Column(
         DateTime, nullable=False, server_default=func.now(), onupdate=func.now()
     )

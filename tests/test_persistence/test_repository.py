@@ -31,7 +31,7 @@ def repo(tmp_path):
 
 
 def save(repo, events, after=None, slot="1", world="w", turn=1):
-    return repo.save_game(world, slot, events, after, turn, 1)
+    return repo.save_game(world, slot, events, after, turn, 1, "f")
 
 
 def test_the_interface_is_abstract():
@@ -46,8 +46,8 @@ def test_errors_say_what_happened():
     corrupt = CorruptEventError("e-1", "bad payload")
     assert (corrupt.event_id, corrupt.cause) == ("e-1", "bad payload")
     assert str(corrupt) == "e-1: bad payload"
-    old = IncompatibleSaveError(1, 2)
-    assert (old.found, old.expected) == (1, 2)
+    old = IncompatibleSaveError("log version", 1, 2)
+    assert (old.what, old.found, old.expected) == ("log version", 1, 2)
     assert str(old) == "log version 1, expected 2"
     assert isinstance(corrupt, RepositoryError) and isinstance(old, RepositoryError)
 
@@ -55,7 +55,7 @@ def test_errors_say_what_happened():
 def test_events_come_back_exactly_as_they_were(repo):
     events = [event("a"), event("ñandú", 2)]
     head = save(repo, events, turn=7)
-    assert repo.find_save("w", "1") == SavedGame(head, 7, 1)
+    assert repo.find_save("w", "1") == SavedGame(head, 7, 1, "f")
     assert repo.get_history(head) == events
 
 
@@ -71,7 +71,7 @@ def test_saving_again_only_appends_the_new_events(repo):
     assert repo.get_history(second) == [a, b]
     assert repo.get_history(first) == [a]
     assert save(repo, [], after=second, turn=9) == second
-    assert repo.find_save("w", "1") == SavedGame(second, 9, 1)
+    assert repo.find_save("w", "1") == SavedGame(second, 9, 1, "f")
 
 
 def test_branches_do_not_mix(repo):
@@ -96,7 +96,7 @@ def test_a_failed_save_changes_nothing(repo):
     head = save(repo, [a])
     with pytest.raises(RepositoryError):
         save(repo, [b, a], after=head)  # `a` is already stored
-    assert repo.find_save("w", "1") == SavedGame(head, 1, 1)
+    assert repo.find_save("w", "1") == SavedGame(head, 1, 1, "f")
     # `b` was not left behind either: it can still be stored.
     assert repo.get_history(save(repo, [b], after=head)) == [a, b]
 

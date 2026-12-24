@@ -727,7 +727,7 @@ La fuente de verdad del guardado es un **log de eventos** que solo crece; no hay
 
 ```
 WorldStateRepository (ABC)
-├── save_game(world_id, slot, events, after, turn_number, log_version) → int
+├── save_game(world_id, slot, events, after, turn_number, log_version, world_fingerprint) → int
 ├── find_save(world_id, slot) → SavedGame | None
 └── get_history(head) → list[event]
 ```

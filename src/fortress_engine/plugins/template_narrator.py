@@ -31,6 +31,9 @@ DEFAULT_SPANISH_MESSAGES: dict[str, str] = {
     "error_output.no_repository": "Guardar no está disponible.",
     "error_output.invalid_slot": "Ranura inválida. Usá 1, 2, o 3.",
     "error_output.save_failed": "No se pudo guardar la partida: {reason}",
+    "error_output.save_incompatible": (
+        "Esa partida se guardó con otra versión del juego."
+    ),
     "error_output.load_failed": "No se pudo cargar la partida: {reason}",
     "error_output.missing_slot": "No hay partida guardada en la ranura {slot}.",
     "error_output.invalid_protagonist": "No se encuentra a '{name}'.",

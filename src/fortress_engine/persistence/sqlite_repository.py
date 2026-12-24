@@ -52,6 +52,7 @@ class SQLiteWorldStateRepository(WorldStateRepository):
         after: int | None,
         turn_number: int,
         log_version: int,
+        world_fingerprint: str,
     ) -> int:
         try:
             self._path.parent.mkdir(parents=True, exist_ok=True)
@@ -84,6 +85,7 @@ class SQLiteWorldStateRepository(WorldStateRepository):
                     head_id=head,
                     turn_number=turn_number,
                     log_version=log_version,
+                    world_fingerprint=world_fingerprint,
                 )
             )
         return head
@@ -95,7 +97,12 @@ class SQLiteWorldStateRepository(WorldStateRepository):
             row = session.get(SaveSlot, (world_id, slot))
             if row is None:
                 return None
-            return SavedGame(row.head_id, row.turn_number, row.log_version)
+            return SavedGame(
+                row.head_id,
+                row.turn_number,
+                row.log_version,
+                row.world_fingerprint,
+            )
 
     def get_history(self, head: int) -> list[EngineEvent]:
         chain = select(EventLog).where(EventLog.id == head).cte(recursive=True)

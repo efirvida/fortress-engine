@@ -8,6 +8,7 @@ Pydantic is used ONLY at load time — runtime objects are plain dataclasses.
 
 from __future__ import annotations
 
+import hashlib
 import re
 from dataclasses import dataclass, field as dc_field, replace as dc_replace
 from pathlib import Path
@@ -421,6 +422,16 @@ class EntityLoader:
     # -------------------------------------------------------------------
     # World config
     # -------------------------------------------------------------------
+
+    def fingerprint(self) -> str:
+        """Hash every YAML file of the world, to tell one version from another."""
+        digest = hashlib.sha256()
+        for path in sorted(self._world_path.rglob("*.yaml")):
+            name = path.relative_to(self._world_path).as_posix()
+            content = path.read_bytes()
+            digest.update(f"{name}\0{len(content)}\0".encode())
+            digest.update(content)
+        return digest.hexdigest()
 
     def load_world_config(self) -> dict[str, Any]:
         """Load and validate ``world.yaml``, returning a plain dict."""

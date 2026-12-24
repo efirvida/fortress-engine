@@ -50,7 +50,10 @@ from fortress_engine.events.event_types import (
     TURN_ENDED,
     EngineEvent,
 )
-from fortress_engine.persistence.repository import RepositoryError
+from fortress_engine.persistence.repository import (
+    IncompatibleSaveError,
+    RepositoryError,
+)
 
 if TYPE_CHECKING:
     from fortress_engine.engine.goal_evaluator import GoalEvaluator
@@ -876,6 +879,10 @@ class TurnOrchestrator:
         state = self._state
         try:
             graph = self._save_system.load(slot, state)
+        except IncompatibleSaveError as exc:
+            return self._saving_failed(
+                "save_incompatible", slot=slot, reason=str(exc)
+            )
         except RepositoryError as exc:
             return self._saving_failed(
                 "load_failed", slot=slot, reason=str(exc)

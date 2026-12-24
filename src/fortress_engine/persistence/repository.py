@@ -33,12 +33,13 @@ class CorruptEventError(RepositoryError):
 
 
 class IncompatibleSaveError(RepositoryError):
-    """The save was written with another version of the event contract."""
+    """The save belongs to another version of the event contract or the world."""
 
-    def __init__(self, found: int, expected: int) -> None:
+    def __init__(self, what: str, found: object, expected: object) -> None:
+        self.what = what
         self.found = found
         self.expected = expected
-        super().__init__(f"log version {found}, expected {expected}")
+        super().__init__(f"{what} {found}, expected {expected}")
 
 
 @dataclass(frozen=True)
@@ -50,11 +51,13 @@ class SavedGame:
         turn_number: Turn of the episode when it was saved.  Turns without
             effects leave no event, so the log alone cannot tell it.
         log_version: Version of the event contract the game was written with.
+        world_fingerprint: Hash of the world data the game was played on.
     """
 
     head: int
     turn_number: int
     log_version: int
+    world_fingerprint: str
 
 
 class WorldStateRepository(ABC):
@@ -74,6 +77,7 @@ class WorldStateRepository(ABC):
         after: int | None,
         turn_number: int,
         log_version: int,
+        world_fingerprint: str,
     ) -> int:
         """Append *events* after position *after* and point *slot* at the last.
 

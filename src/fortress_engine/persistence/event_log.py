@@ -110,12 +110,14 @@ class EventSourcingSaveSystem:
         episode_manager: EpisodeManager,
         new_state: Callable[[], WorldState],
         world_id: str,
+        world_fingerprint: str,
     ) -> None:
         self._event_bus = event_bus
         self._repository = repository
         self._episode_manager = episode_manager
         self._new_state = new_state
         self._world_id = world_id
+        self._world_fingerprint = world_fingerprint
         self._unsaved: list[EngineEvent] = []
         self._head: int | None = None
         event_bus.subscribe("*", self._on_event)
@@ -138,6 +140,7 @@ class EventSourcingSaveSystem:
             self._head,
             turn_number,
             LOG_VERSION,
+            self._world_fingerprint,
         )
         self._unsaved = []
 
@@ -157,7 +160,13 @@ class EventSourcingSaveSystem:
         if saved is None:
             return None
         if saved.log_version != LOG_VERSION:
-            raise IncompatibleSaveError(saved.log_version, LOG_VERSION)
+            raise IncompatibleSaveError(
+                "log version", saved.log_version, LOG_VERSION
+            )
+        if saved.world_fingerprint != self._world_fingerprint:
+            raise IncompatibleSaveError(
+                "world", saved.world_fingerprint, self._world_fingerprint
+            )
 
         self._announce(SAVE_REPLAY_STARTED, slot, state.turn_number)
         try:
