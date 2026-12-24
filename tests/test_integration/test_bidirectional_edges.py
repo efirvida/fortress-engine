@@ -21,6 +21,7 @@ def test_loaded_passage_round_trip(tmp_path, locked, start, capsys):
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(yaml.safe_dump(data), encoding="utf-8")
 
+    write("world.yaml", {"world_id": "w", "name": "W"})
     write("episodes/episode-01.yaml", dict(
         id="episode-01", name="Test", order=1, start_anchor=start,
         goal={"conditions": [{"type": "flag_is_set", "flag": "finished"}]},

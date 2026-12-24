@@ -1,0 +1,77 @@
+# Acciones básicas en español. Un mundo las recibe con esto en su world.yaml:
+#
+#   imports: ["std/es"]
+#
+# Su prioridad es -1: cualquier acción del mundo que encaje va antes.
+# Para sustituir una del todo, el mundo define otra con el mismo hyper_edge_id.
+# Usan los verbos canónicos mirar, examinar, tomar y dejar del vocabulario.
+
+- hyper_edge_id: std_mirar
+  name: Mirar alrededor
+  priority: -1
+  clique: {subject: player, verb: mirar, target: "@none"}
+  output: "{description}\nVes: {contents}."
+- hyper_edge_id: std_mirar_algo
+  name: Mirar algo
+  priority: -1
+  clique: {subject: player, verb: mirar, target: "*"}
+  output: "{description}"
+- hyper_edge_id: std_mirar_pasaje
+  name: Mirar un pasaje
+  priority: -1
+  clique: {subject: player, verb: mirar, target: "@passage"}
+  output: "{description}"
+
+- hyper_edge_id: std_examinar
+  name: Examinar sin decir qué
+  priority: -1
+  clique: {subject: player, verb: examinar, target: "@none"}
+  output: "¿Qué quieres examinar?"
+- hyper_edge_id: std_examinar_algo
+  name: Examinar algo
+  priority: -1
+  clique: {subject: player, verb: examinar, target: "*"}
+  output: "{description}"
+- hyper_edge_id: std_examinar_pasaje
+  name: Examinar un pasaje
+  priority: -1
+  clique: {subject: player, verb: examinar, target: "@passage"}
+  output: "{description}"
+
+- hyper_edge_id: std_tomar
+  name: Tomar sin decir qué
+  priority: -1
+  clique: {subject: player, verb: tomar, target: "@none"}
+  output: "¿Qué quieres tomar?"
+- hyper_edge_id: std_tomar_algo
+  name: Tomar algo
+  priority: -1
+  clique: {subject: player, verb: tomar, target: "*"}
+  operators:
+    - {type: TRANSFER, entity: "*", from_container: "@anchor", to_container: player}
+  output: "Tomas: {name}."
+- hyper_edge_id: std_tomar_todo
+  name: Tomarlo todo
+  priority: -1
+  clique: {subject: player, verb: tomar, target: "@all"}
+  output: "Mejor toma las cosas de una en una."
+
+- hyper_edge_id: std_dejar
+  name: Dejar sin decir qué
+  priority: -1
+  clique: {subject: player, verb: dejar, target: "@none"}
+  output: "¿Qué quieres dejar?"
+- hyper_edge_id: std_dejar_algo
+  name: Dejar algo
+  priority: -1
+  clique: {subject: player, verb: dejar, target: "*"}
+  operators:
+    - {type: TRANSFER, entity: "*", from_container: player, to_container: "@anchor"}
+  output: "Dejas: {name}."
+- hyper_edge_id: std_dejar_todo
+  name: Dejarlo todo
+  priority: -1
+  clique: {subject: player, verb: dejar, target: "@all"}
+  operators:
+    - {type: TRANSFER, entity: "@all", from_container: player, to_container: "@anchor"}
+  output: "Dejas todo lo que llevas."

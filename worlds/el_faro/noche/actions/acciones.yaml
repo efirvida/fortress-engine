@@ -1,27 +1,3 @@
-- hyper_edge_id: "mirar"
-  name: "Mirar alrededor"
-  priority: 10
-  clique: {subject: "player", verb: "mirar"}
-  output: "{description}\nVes: {contents}."
-- hyper_edge_id: "examinar"
-  name: "Examinar algo"
-  priority: 10
-  clique: {subject: "player", verb: "examinar", target: "*"}
-  output: "{description}"
-- hyper_edge_id: "tomar"
-  name: "Tomar algo"
-  priority: 10
-  clique: {subject: "player", verb: "tomar", target: "*"}
-  operators:
-    - {type: "TRANSFER", entity: "*", from_container: "@anchor", to_container: "player"}
-  output: "Tomas: {name}."
-- hyper_edge_id: "dejar"
-  name: "Dejar algo"
-  priority: 10
-  clique: {subject: "player", verb: "dejar", target: "*"}
-  operators:
-    - {type: "TRANSFER", entity: "*", from_container: "player", to_container: "@anchor"}
-  output: "Dejas: {name}."
 - hyper_edge_id: "dar_cable"
   name: "Dar el cable a Bruno"
   priority: 10
