@@ -330,10 +330,11 @@ def test_equal_priority_is_fine_only_when_nothing_matches_both(world):
             action("a", target="*", context="vela"),
             action("b", target="*", context="pala"),
             action("c", target="*", context="*"),
+            action("d", target="*", context="*"),
         ],
     )
     assert world.problems() == [
-        "Episode 'episode-01': actions 'a' and 'c' share priority 1 for "
+        "Episode 'episode-01': actions 'c' and 'd' share priority 1 for "
         "(verb='usar', target='*')"
     ]
 

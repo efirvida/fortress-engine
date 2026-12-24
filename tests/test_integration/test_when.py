@@ -142,3 +142,21 @@ def test_the_audit_knows_the_flags_passages_ask_for(tmp_path):
         assert [
             f.category for f in report.findings if f.location.startswith("goal:")
         ] == expected
+
+
+def test_priority_may_be_left_out(tmp_path):
+    root = build(tmp_path)
+    clique = {"subject": "player", "verb": "soplar"}
+    (root / "episode-01/actions/actions.yaml").write_text(yaml.safe_dump([
+        {"hyper_edge_id": "any", "name": "Any", "clique": {**clique, "target": "*"},
+         "output": "Nada."},
+        {"hyper_edge_id": "lamp", "name": "Lamp", "clique": {**clique, "target": "lamp"},
+         "output": "Se apaga."},
+    ]), encoding="utf-8")
+    assert EntityLoader(str(root)).validate_world() == []
+    session, events = play(root)
+    session.orchestrator.execute_turn("soplar lamp")
+    session.orchestrator.execute_turn("soplar rope")
+    assert [e.payload["text"] for e in events if e.type == "action_output"] == [
+        "Se apaga.", "Nada.",
+    ]

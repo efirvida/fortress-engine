@@ -171,7 +171,7 @@ class HyperEdge:
     """Hiper-Arista: acción reificada en el Grafo Micro (PRD 4.3, GDD 2.3)."""
     hyper_edge_id: str
     name: str                     # nombre descriptivo humano (debugging)
-    priority: int                 # mayor = se evalúa primero
+    priority: int                 # mayor = se evalúa primero; en YAML es opcional (0)
     clique: Clique                # Clique de Participación requerida
     operators: list[dict[str, Any]]  # secuencia de operadores atómicos (dicts, se castean a tipos concretos al ejecutar)
     output: str | None            # texto emitido como action_output al ejecutarse
@@ -182,7 +182,7 @@ class HyperEdge:
 - `subject == "player"` es un valor especial: el motor lo resuelve al `active_protagonist_id` en tiempo de validación. Cualquier otro valor se interpreta como un `entity_id` literal.
 - `target == "*"` e `instrument == "*"` son comodines: matchean cualquier entidad del tipo esperado en la room o inventario.
 - **Binding wildcard de operadores**: un operador con `entity: "*"` en una Hiper-Arista cuyo clique matcheó por wildcard se une al `entity_id` concreto que el jugador nombró. Ejemplo: el edge genérico `dejar <item>` con `target: "*"` y operador `TRANSFER entity: "*" from_container: "hero" to_container: "@anchor"` mueve el item exacto que el jugador dijo. Si no hay target resuelto, el operador queda sin cambios y falla con `entity_not_found` (nunca crashea).
-- La evaluación de prioridad es descendente (mayor primero). El PRD 4.3 establece que esto reemplaza la lógica `if/else` — basta con definir múltiples Hiper-Aristas con el mismo par `(verb, target)` y distintas prioridades.
+- El orden lo decide la regla E5 (§4.2): primero `priority`, después lo específica que es cada regla. Esto reemplaza la lógica `if/else` (PRD 4.3): basta con definir varias Hiper-Aristas con el mismo par `(verb, target)`.
 - `operators` se almacena como `list[dict]` en el dataclass porque los datos vienen de YAML. El motor los convierte a los tipos concretos (`TransferOp`, `TransformOp`, etc.) al ejecutarlos.
 
 ### 3.3 MacroEdge
@@ -569,7 +569,7 @@ class TurnOrchestrator:
 > **Abierto:** explicar por qué falla una clique — ver #92.
 
 - El motor solo interpreta tres componentes: `weight`, `max_weight` y `portable`. Todo lo demás es del mundo.
-- Dos Hiper-Aristas con el mismo `(verb, target)` necesitan prioridades distintas salvo que exijan un `context`, `instrument` o `location` concreto y distinto: ningún comando casaría con ambas.
+- Dos Hiper-Aristas que podrían responder al mismo comando no deben empatar en el orden de E5 (§4.2).
 
 **Manejo de comandos de sistema** (PRD 4.6):
 
@@ -678,7 +678,7 @@ class DualGraphEngine:
     def get_hyper_edges_for_verb(self, verb: str) -> list[HyperEdge]:
         """
         Retorna las Hiper-Aristas del episodio que matchean el verbo,
-        ordenadas por prioridad descendente.
+        en el orden de E5.
         """
         ...
 
@@ -738,8 +738,16 @@ class DualGraphEngine:
 
 **Notas de implementación**:
 - Las Hiper-Aristas se indexan por `verb` para búsqueda O(1); el filtrado por escena ocurre en `validate_clique` (regla E2).
-- El ordenamiento por prioridad descendente ocurre al insertar o al consultar. Si se hace al insertar, se usa `bisect` para mantener la lista ordenada.
-- El motor valida que no existan dos Hiper-Aristas con el mismo `(verb, target, priority)` en el mismo episodio. Si las hay, emite una advertencia (PRD 4.8).
+- **E5 — Qué regla va primero.** Las Hiper-Aristas de un verbo se ordenan al insertarlas, comparando en este orden:
+  1. `priority`, la mayor primero. Es opcional y vale 0.
+  2. El objetivo: concreto, después `@none`/`@all`/`@passage`, después `*`, después ninguno.
+  3. El instrumento, con la misma escala; `instrument_any` e `instrument_not` cuentan como `*`.
+  4. El contexto, con la misma escala.
+  5. Cuántas condiciones tiene, sumando campos cortos y `when`.
+  6. El orden de inserción.
+
+  Así una regla concreta va antes que su caso general sin numerarlas; `priority` queda para cuando el autor quiere otro orden.
+- Hay advertencia (y problema en `validate`) si dos Hiper-Aristas con el mismo `(verb, target)` empatan en los puntos 1–5 y un mismo comando podría casar con ambas. No es el caso si exigen un `context`, `instrument` o `location` concreto distinto, o una pide activa la bandera que la otra pide inactiva.
 
 ### 4.3 `engine/operators.py` — Operadores Atómicos
 
@@ -1327,7 +1335,7 @@ class EntityLoader:
         """
         Valida la integridad del mundo:
         - Sin referencias colgantes (toda entidad referenciada existe).
-        - Sin prioridades duplicadas para (verb, target) en la misma anchor.
+        - Sin empates de orden entre Hiper-Aristas que casan con lo mismo (E5).
         - Todas las banderas en predicados flag/flag_not declaradas.
         - Todas las start_anchor existen.
         - carry_over: ítems y banderas existen en el episodio origen.
@@ -1391,7 +1399,7 @@ class EntityYAML(BaseModel):
 class HyperEdgeYAML(BaseModel):
     hyper_edge_id: str
     name: str
-    priority: int
+    priority: int = 0
     clique: CliqueYAML
     operators: list[dict[str, Any]] = []
     output: str | None = None
@@ -1941,7 +1949,7 @@ Este flujo describe lo que ocurre cuando el motor carga un mundo (PRD 4.8, GDD 2
 
 11. **Validar integridad del grafo**:
     - Sin referencias colgantes: toda entidad referenciada en cliques, predicados y operadores existe en `entities`.
-    - Sin prioridades duplicadas: si dos Hiper-Aristas en la misma room comparten `(verb, target, priority)`, emitir advertencia (no bloquear).
+    - Sin empates de orden (E5): emitir advertencia (no bloquear).
     - Todas las banderas en predicados `flag`/`flag_not` están declaradas en `world.yaml` o en el episodio.
     - `start_anchor` existe en las rooms cargadas.
     - Validación de `carry_over`: los ítems y banderas referenciados existen.

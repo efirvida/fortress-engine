@@ -19,7 +19,7 @@ from fortress_engine.engine.graph import (
     EVERYTHING,
     NOBODY,
     PASSAGE,
-    same_priority_conflict,
+    order_conflict,
 )
 from fortress_engine.engine.operators import operator_from_dict
 from fortress_engine.entities.entity import Episode
@@ -137,7 +137,7 @@ def _episode_problems(
     for he in loader.load_hyper_edges(ep.id):
         rivals = seen.setdefault((he.clique.verb, he.clique.target), [])
         for rival in rivals:
-            if same_priority_conflict(rival, he):
+            if order_conflict(rival, he):
                 yield (
                     f"actions '{rival.hyper_edge_id}' and "
                     f"'{he.hyper_edge_id}' share priority {he.priority} for "

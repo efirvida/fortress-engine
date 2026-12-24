@@ -153,7 +153,7 @@ class HyperEdgeYAML(BaseModel):
 
     hyper_edge_id: str
     name: str
-    priority: int
+    priority: int = 0
     clique: CliqueYAML
     operators: list[dict[str, Any]] = []
     output: str | None = None

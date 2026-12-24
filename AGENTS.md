@@ -60,7 +60,7 @@ These are hard design constraints. Do NOT violate them:
 - **No entity type inheritance.** Entity behavior comes from components + HyperEdges, not class hierarchy. The engine is **entity-agnostic**: `Entity.type` is an opaque string owned by the world creator (e.g. `"item"`, `"room"`, `"npc"`). The engine MUST NOT validate, enumerate, or branch on entity types. World-type names like `"room"`/`"item"`/`"npc"` never appear in engine contracts — the engine's spatial vocabulary is `spatial_anchor`/`anchor` (see `add_anchor`, `from_anchor`/`to_anchor`, `start_anchor`).
 - `spatial_anchor == None` means "destroyed" or "in limbo" (see Limbo Room pattern, PRD 4.3).
 - Special clique values: `subject == "player"` resolves to `active_protagonist_id` at runtime. `target == "*"` and `instrument == "*"` are wildcards matching any entity of the expected type in the current anchor or inventory.
-- HyperEdges with the same `(verb, target)` pair get different priorities — higher priority evaluated first. This replaces `if/else` logic entirely.
+- HyperEdges are tried in order of `priority` (optional, default 0) and, within the same priority, the more specific one first (tdd.md §4.2, rule E5). This replaces `if/else` logic entirely.
 
 ## Dependencies
 
