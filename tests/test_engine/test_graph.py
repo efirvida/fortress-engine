@@ -2001,3 +2001,165 @@ def test_right_text_opens_nothing_when_another_gate_fails():
     assert (result.is_valid, result.gate_code) == (False, "requires_item")
     assert result.opens == ()
     assert state.opened_passages == set()
+
+
+@pytest.mark.parametrize("direction", ["bidirectional", "unidirectional"])
+@pytest.mark.parametrize("start_reverse", [False, True])
+def test_locked_passage_opens_its_other_side_and_no_other_door(direction, start_reverse, capsys):
+    from dataclasses import replace
+
+    state = _minimal_state()
+    engine = DualGraphEngine()
+    forward = MacroEdge("door", "a", "b", direction, "Puerta",
+                        requires_text="ábrete", open=False)
+    reverse = replace(forward, macro_edge_id="authored", from_anchor="b", to_anchor="a")
+    unrelated = [replace(reverse, macro_edge_id="door_reverse", from_anchor="elsewhere"),
+                 replace(reverse, macro_edge_id="other", passage_name="Otra"),
+                 replace(reverse, macro_edge_id="wrong_target", to_anchor="c")]
+    engine.build_macro_graph([], unrelated + [forward, reverse])
+    first, mirror = (reverse, forward) if start_reverse else (forward, reverse)
+    before = state.to_dict()
+    opens = (first.macro_edge_id, mirror.macro_edge_id)
+    assert engine.validate_macro_edge(first, state, " ABRETE ") == MacroGateResult(
+        True, False, "", {"passage_name": "Puerta"}, opens=opens)
+    # What is open is state, not graph (tdd.md §3.5).
+    assert [e.open for e in engine.iter_macro_edges()] == [False] * 5
+    assert state.to_dict() == before
+    captured = capsys.readouterr()
+    assert (captured.out, captured.err) == ("", "")
+
+
+@pytest.mark.parametrize("gate,value,code,data_key", [
+    ("requires_item", "key", "requires_item", "required_item"),
+    ("forbids_item", "sword", "forbids_item", "forbids_item"),
+    ("requires_flag", "ready", "requires_flag", "required_flag"),
+    ("forbids_flag", "curse", "forbids_flag", "forbids_flag"),
+])
+@pytest.mark.parametrize("fatal", [False, True])
+def test_text_unlock_waits_for_all_gates(gate, value, code, data_key, fatal, capsys):
+    from dataclasses import asdict, replace
+
+    engine = DualGraphEngine()
+    state = _minimal_state()
+    state.entities["sword"] = _make_entity("sword", spatial_anchor="hero")
+    state.set_flag("curse", True)
+    edge = MacroEdge("door", "a", "b", "bidirectional", "Puerta",
+                     requires_text="secret", open=False,
+                     death_message="Has muerto." if fatal else None, **{gate: value})
+    reverse = replace(edge, macro_edge_id="door_reverse", from_anchor="b", to_anchor="a")
+    engine.build_macro_graph([], [edge, reverse])
+    before = (state.to_dict(), [asdict(e) for e in engine.iter_macro_edges()])
+    data = {"passage_name": "Puerta", data_key: value}
+    if fatal:
+        data["death_message"] = "Has muerto."
+    assert engine.validate_macro_edge(edge, state, "secret") == MacroGateResult(
+        False, fatal, code, data)
+    assert (state.to_dict(), [asdict(e) for e in engine.iter_macro_edges()]) == before
+    captured = capsys.readouterr()
+    assert (captured.out, captured.err) == ("", "")
+
+
+@pytest.mark.parametrize("anchor_ids", [[], ["unused"]])
+def test_iter_macro_edges_empty(anchor_ids, capsys):
+    """Empty graphs and anchors without edges yield nothing, repeatedly."""
+    engine = DualGraphEngine()
+    for anchor_id in anchor_ids:
+        engine.add_anchor(_make_entity(anchor_id))
+
+    assert list(engine.iter_macro_edges()) == []
+    assert list(engine.iter_macro_edges()) == []
+    assert engine.get_edges_from_anchor("unused") == []
+    assert engine.get_macro_edge_by_passage_name("unused", "north") is None
+    captured = capsys.readouterr()
+    assert (captured.out, captured.err) == ("", "")
+
+
+def test_iter_macro_edges_preserves_group_order_and_references(capsys):
+    """Traversal groups by first source insertion, not anchor or global order."""
+    from dataclasses import asdict
+
+    engine = DualGraphEngine()
+    for anchor_id in ["a", "empty", "z"]:
+        engine.add_anchor(_make_entity(anchor_id))
+    first = MacroEdge("first", "z", "a", "bidirectional", "north",
+                      requires_text="secret", open=False)
+    second = MacroEdge("second", "a", "z", "unidirectional", "south")
+    third = MacroEdge("third", "z", "empty", "unidirectional", "east")
+    engine.build_macro_graph([], [first, second, third])
+    before = [asdict(edge) for edge in [first, second, third]]
+
+    for _ in range(2):
+        result = list(engine.iter_macro_edges())
+        assert len(result) == 3
+        assert all(actual is expected for actual, expected in
+                   zip(result, [first, third, second], strict=True))
+    assert [asdict(edge) for edge in [first, second, third]] == before
+    assert engine.get_edges_from_anchor("z") == [first, third]
+    assert engine.get_edges_from_anchor("a") == [second]
+    assert engine.get_edges_from_anchor("empty") == []
+    assert engine.get_macro_edge_by_passage_name("z", "north") is first
+    assert engine.get_macro_edge_by_passage_name("a", "south") is second
+    assert engine.get_macro_edge_by_passage_name("a", "north") is None
+    captured = capsys.readouterr()
+    assert (captured.out, captured.err) == ("", "")
+
+
+def test_clique_context_resolving_to_none_never_forms():
+    """Nobody can take part in the context of an unset protagonist."""
+    from fortress_engine.engine.graph import Clique
+
+    state = _make_detached_state()
+
+    clique = Clique(subject="hero", verb="mirar", context="player")
+    engine, he = _build_engine_and_edge(clique, None)
+    parsed = ParsedCommand(subject="hero", verb="mirar", target=None)
+
+    assert engine.validate_clique(he, parsed, state) is False
+
+
+def test_clique_instrument_not_resolving_to_none_is_skipped():
+    """instrument_not that resolves to None is skipped, not a failure.
+
+    ``"player"`` resolves to ``state.active_protagonist_id``; with an unset
+    protagonist the resolution is ``None``, so the forbidden check is
+    vacuous and the clique must pass.
+    """
+    from fortress_engine.engine.graph import Clique
+
+    state = _make_detached_state()  # active_protagonist_id=None
+
+    clique = Clique(subject="hero", verb="mirar", instrument_not="player")
+    engine, he = _build_engine_and_edge(clique, None)
+    parsed = ParsedCommand(subject="hero", verb="mirar", target=None)
+
+    assert engine.validate_clique(he, parsed, state) is True
+
+
+def test_resolve_target_id_preserves_authored_resolution_rules():
+    """Resolution reports the clique match; validation remains separate."""
+    engine = DualGraphEngine()
+    state = WorldState(active_protagonist_id="pilot")
+    before = state.to_dict()
+    cases = [
+        (None, "token", None), ("*", None, None),
+        ("*", "token", "token"), ("*", "player", "pilot"),
+        ("player", "token", "pilot"), ("literal", "token", "literal"),
+    ]
+    for target, parsed_target, expected in cases:
+        parsed = ParsedCommand(subject="pilot", verb="examinar", target=parsed_target)
+        assert engine.resolve_target_id(target, parsed, state) == expected
+    assert state.to_dict() == before
+
+
+def test_iter_hyper_edges_groups_by_verb_then_priority():
+    from fortress_engine.engine.graph import Clique, HyperEdge
+
+    engine = DualGraphEngine()
+    assert list(engine.iter_hyper_edges()) == []
+    low, look, high = (
+        HyperEdge(i, i, priority, Clique(verb=verb, target="t"))
+        for i, verb, priority in (("low", "take", 0), ("look", "look", 5), ("high", "take", 9))
+    )
+    for edge in (low, look, high):
+        engine.add_hyper_edge(edge)
+    assert [e.hyper_edge_id for e in engine.iter_hyper_edges()] == ["high", "low", "look"]

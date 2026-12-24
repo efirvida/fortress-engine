@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import sys
 import unicodedata
+from collections.abc import Iterator
 from dataclasses import dataclass, field
 from typing import Any, TYPE_CHECKING
 
@@ -341,6 +342,16 @@ class DualGraphEngine:
                 and other is not edge
             ),
         )
+
+    def iter_macro_edges(self) -> Iterator[MacroEdge]:
+        """Yield every passage, grouped by origin in insertion order."""
+        for edges in self._macro_edges.values():
+            yield from edges
+
+    def iter_hyper_edges(self) -> Iterator[HyperEdge]:
+        """Yield every action, grouped by verb and then by priority."""
+        for edges in self._hyper_edges.values():
+            yield from edges
 
     def get_hyper_edges_for_verb(self, verb: str) -> list[HyperEdge]:
         """Return the episode's HyperEdges for *verb*, priority-descending."""

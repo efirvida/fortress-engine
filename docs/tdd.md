@@ -562,6 +562,27 @@ El orquestador intercepta los siguientes comandos antes del parseo normal. Las p
 - `"ESPERAR"` → no-op que consume un turno (T6).
 - `"GRUPO"` → emite `protagonists_listed`.
 
+**Output y binding genéricos (T1c)**:
+
+- Tras validar la clique, `resolve_target_id(clique_target, parsed, state)` conserva
+  `None` para cliques sin target (aunque el comando nombre uno), usa el target
+  parseado para `"*"` y el valor declarado para targets concretos. Todos usan
+  `resolve_special_values`, incluido `"player"` → protagonista activo. Esta
+  consulta no valida presencia ni cambia estado.
+- Solo `entity: "*"` en un operador se sustituye por ese target resuelto, en una
+  copia del diccionario. Sin target se conserva el operador y su validación
+  habitual; otros campos y las plantillas almacenadas no se modifican.
+- Después de los operadores, `output` sustituye una sola vez tokens `{clave}`
+  (claves `\w+`) con `str(valor)`: `name`, `entity_id`, `type` y componentes del
+  target. Los componentes prevalecen sobre claves de identidad. Sin target, o
+  si ya no existe, se consulta el anchor **actual del protagonista activo**.
+  Sin anchor existente se conserva el texto. Tokens desconocidos, llaves no
+  reconocidas y texto literal quedan intactos; output vacío/None no emite evento.
+- `{contents}` enumera lo que hay en el lugar y `{said_target}` lo que escribió
+  el jugador. Con target `@passage`, `{name}` y `{description}` son los del pasaje.
+- Los operadores son atómicos: si uno falla se revierten los anteriores, se emite
+  `error_output` y no se narra el `output`.
+
 ### 4.2 `engine/graph.py` — Motor de Grafo Dual
 
 **Responsabilidad**: Construye y consulta el Grafo Dual (Macro y Micro). Almacena las estructuras de grafo en memoria y provee métodos para búsqueda de aristas, validación de cliques y pathfinding.
@@ -604,6 +625,23 @@ class DualGraphEngine:
     def get_edges_from_anchor(self, anchor_id: str) -> list[MacroEdge]:
         """Retorna las aristas Macro que salen de una anchor."""
         return self._macro_edges.get(anchor_id, [])
+
+    def iter_macro_edges(self) -> Iterator[MacroEdge]:
+        """Itera referencias a las aristas registradas sin modificar el grafo.
+
+        Orden: grupos de anchor origen según su primera inserción de arista;
+        dentro de cada grupo, orden de inserción de aristas. Sin aristas,
+        no produce valores. No crea aristas inversas ni ordena los datos.
+        """
+        ...
+
+    def iter_hyper_edges(self) -> Iterator[HyperEdge]:
+        """Itera referencias a las Hiper-Aristas registradas sin modificar el grafo.
+
+        Orden: grupos de verbo según su primera inserción, luego prioridad
+        descendente. Sin Hiper-Aristas, no produce valores.
+        """
+        ...
 
     def get_macro_edge_by_passage_name(
         self, anchor_id: str, passage_name: str
@@ -649,7 +687,7 @@ class DualGraphEngine:
         ...
 
     def validate_macro_edge(
-        self, edge: MacroEdge, state: WorldState
+        self, edge: MacroEdge, state: WorldState, text: str | None = None
     ) -> 'MacroGateResult':
         """
         Evalúa los predicados de una arista Macro (GDD 2.2).
@@ -992,6 +1030,15 @@ class EpisodeManager:
         """Retorna los episodios disponibles para iniciar."""
         ...
 
+    def goal_evaluator_for(self, episode_id: str) -> GoalEvaluator:
+        """Retorna un GoalEvaluator nuevo ligado al goal del episodio indicado.
+
+        No inicia episodios ni cambia estado, disponibilidad o eventos; también
+        permite consultar episodios no disponibles. ID desconocido: KeyError
+        con args == (episode_id,).
+        """
+        ...
+
     def unload_graph(self, graph: DualGraphEngine) -> None:
         """Libera la memoria del grafo actual."""
         ...
@@ -1225,7 +1272,10 @@ class EntityLoader:
         ...
 
     def load_episodes(self) -> list['Episode']:
-        """Carga todos los episodios desde episodes/*.yaml."""
+        """Carga todos los episodios desde episodes/*.yaml.
+
+        Omite exactamente el archivo `answers.yaml` (ver §4.20).
+        """
         ...
 
     def load_shared_entities(self, episode_id: str) -> list[Entity]:
@@ -1256,7 +1306,7 @@ class EntityLoader:
         ...
 
     def load_macro_edges(self, episode_id: str) -> list['MacroEdge']:
-        """Carga todas las aristas Macro desde episode-XX/macros/*.yaml."""
+        """Carga aristas Macro y expande las bidireccionales según §3.3."""
         ...
 
     def load_hyper_edges(self, episode_id: str) -> list['HyperEdge']:
@@ -1672,6 +1722,124 @@ def main() -> None:
 - Los eventos del motor son consumidos internamente por los suscriptores (narrador, save system). La UI de terminal simplemente imprime el texto producido por el narrador.
 - El código de salida es 0 si el juego terminó normalmente, 1 si hubo error.
 
+### 4.18 `autoplay/runtime.py` — GameRuntime (herramienta de desarrollo)
+
+**Responsabilidad**: Cablea un motor completo para `(world_path, episode_id)`, ejecuta un turno por paso y captura/restaura el estado mutable de forma barata. Es la base de herramientas de exploración y resolución; el motor real sigue siendo la función de transición y el runtime no añade lógica de mundo.
+
+**Dependencias**: `build_session` (`engine/session.py`) con `single_episode=True`. No importa ningún otro módulo de `autoplay`.
+
+**Interfaz pública** (`fortress_engine.autoplay` exporta `GameRuntime`, `StepResult`, `Checkpoint`):
+
+```python
+@dataclass(frozen=True)
+class StepResult:
+    command: str
+    ok: bool                        # sin error_output y sin game_over
+    error_code: str | None = None   # payload.error_code del primer error_output
+    gate_code: str | None = None    # payload.data.gate_code de ese error
+    game_over: bool = False
+    goal_reached: bool = False      # hubo episode_completed en este paso
+    output: str = ""                # action_output del paso, unidos por espacio
+
+@dataclass
+class Checkpoint:
+    entities: dict[str, tuple[str | None, dict]]  # solo difieren del baseline
+    flags: dict[str, bool]                        # copia completa
+    opened_passages: frozenset[str]               # pasajes abiertos durante el juego
+    turn_number: int
+
+class GameRuntime:
+    def __init__(self, world_path: str | Path, episode_id: str) -> None: ...
+    def anchor(self) -> str | None: ...                  # spatial_anchor del protagonista
+    def parse(self, command: str) -> ParsedCommand: ...  # puro, no toca el estado
+    def step(self, command: str) -> StepResult: ...      # exactamente un turno
+    def checkpoint(self) -> Checkpoint: ...
+    def restore(self, cp: Checkpoint) -> None: ...
+    def state_key(self, cp: Checkpoint | None = None) -> Hashable: ...
+```
+
+**Contrato**:
+
+| Tema | Decisión |
+|------|----------|
+| Protagonista | El primero que declara `protagonists` en `world.yaml`. |
+| Episodio | Se construye un `EpisodeManager` con **solo** el episodio elegido (`KeyError` si no existe). Completar el objetivo emite `episode_completed` pero no descarga el grafo ni cambia el conjunto de entidades, aunque el mundo tenga episodios sucesores. |
+| Baseline | Estado tras `start_episode`; los checkpoints son diffs contra él. |
+| `step` | Cuenta un turno en `turns`; una excepción del motor se devuelve como `StepResult(ok=False, error_code="exception")` y nunca se propaga. Los eventos no se acumulan entre pasos. |
+| `restore` | Muta **en el sitio** (mismos objetos `WorldState`, `Entity`, `components`, `flag_book` y `opened_passages`); restablece al baseline y aplica el diff con copias profundas. |
+| `state_key` | Clave hashable y canónica (entidades, banderas verdaderas, pasajes abiertos); excluye `turn_number` y banderas falsas. |
+| Capacidad | El runtime no define ningún `max_weight` por defecto: ausente, `null` o `false` es ilimitada y un valor numérico (incluido `0`) es un límite explícito, tal como lo decide el motor (PRD 4.4). |
+
+### 4.19 `autoplay/domain.py` — Dominio de acciones (herramienta de desarrollo)
+
+**Responsabilidad**: Convierte lo que el mundo define (aristas Macro, Hiper-Aristas, cliques, operadores) en comandos candidatos verificados por el parser real, y ofrece una heurística **solo consultiva**. No hace búsqueda ni emite veredictos. El motor real, vía `GameRuntime`, sigue siendo la función de transición.
+
+**Dependencias**: `GameRuntime` y `DualGraphEngine.iter_macro_edges()` / `iter_hyper_edges()`. No importa el motor de reglas ni `Entity.type`.
+
+**Interfaz pública** (`fortress_engine.autoplay` exporta `ActionDomain`, `CandidateSet`, `CommandSpec`, `RAction`, `Rejected`, `candidates`):
+
+```python
+@dataclass(frozen=True)
+class CommandSpec:   # kind "move"|"act", verb, target, context, instrument, passage, speech, edge_id
+@dataclass(frozen=True)
+class RAction:       # spec, pre: frozenset[Fact], add: frozenset[Fact], command: str | None
+@dataclass(frozen=True)
+class CandidateSet:  # actions, unrenderable: tuple[Rejected, ...], skipped: tuple[Rejected, ...]
+
+class ActionDomain:
+    def __init__(self, runtime: GameRuntime) -> None: ...
+    actions: tuple[RAction, ...]                    # modelo relajado estático (command=None)
+    def candidates(self) -> CandidateSet: ...
+    def facts(self) -> frozenset[Fact]: ...
+    def h(self, facts) -> float: ...                # puro, consultivo, siempre finito
+    def rank(self, candidates, facts) -> CandidateSet: ...
+
+def candidates(runtime: GameRuntime) -> CandidateSet: ...
+```
+
+**Contrato**:
+
+| Tema | Decisión |
+|------|----------|
+| Movimiento | Una acción por arista Macro que sale del anchor actual (`iter_macro_edges`). Texto: `"{movement_verbs[0]} {passage}"`; si la arista tiene `requires_text` y sigue cerrada se añade `"{speech_markers[0]} {texto}"`. Las palabras salen del `Vocabulary`, nunca de literales. |
+| Hiper-Aristas | Todas las del episodio; las que exigen otro `location` y las de target `@all` o `@passage` salen en `skipped`. Los comodines `target`/`instrument` `"*"` se concretan sobre las entidades presentes (anchor + inventario, sin el protagonista). El comando usa `Entity.name` y las preposiciones `recipient[0]` (context) e `instrument[0]` del vocabulario. |
+| Verificación | Todo comando se pasa por `runtime.parse()`; solo entra en `actions` si verbo, target, context, instrument (y texto hablado) se resuelven a lo previsto. |
+| Nada se pierde | `unrenderable`: el parser no reproduce la acción (o falta vocabulario), con razón. `skipped`: faltan participantes concretos o no hay entidades para un comodín, con razón. Los predicados de clique (flags, instrumento, capacidad) **no** filtran: los valida el motor. |
+| Protagonista | `runtime.protagonist_id`; sin literales ni consulta de `Entity.type`. Las salas son los extremos de las aristas Macro. |
+| Modelo relajado | Hechos `at`, `loc`, `gone`, `flag`, `comp` y el derivado `here`. Solo suma efectos positivos (FLAG `false` y borrados no aportan); las precondiciones negativas y los `forbids_*` se ignoran. Sirve únicamente para ordenar. |
+| `h` / `rank` | `h` es h-add sobre el cierre sin borrados contra el goal del episodio (átomos negativos cuestan 0); un átomo no derivable cuesta `UNREACHED_COST` (100), nunca infinito: el modelo subestima al motor, por lo que no prueba imposibilidad. `rank` devuelve una permutación de las mismas acciones (habilitadas primero, luego menor `h` tras la acción, luego orden original); no elimina ninguna y es determinista. |
+| No-objetivos | Búsqueda, veredictos `unreachable`, AnswerBook y límites numéricos de capacidad (la capacidad la decide el motor, ver `inventory_capacity`). |
+
+### 4.20 `autoplay/answers.py` — AnswerBook (herramienta de desarrollo)
+
+**Responsabilidad**: base de conocimiento de respuestas que un solucionador puede pronunciar en pasajes con `requires_text`. Es un módulo independiente: solo importa `unicodedata`, `dataclasses`, `pathlib`, `typing`, `yaml` y `EntityLoader`.
+
+**Interfaz pública** (`fortress_engine.autoplay` exporta `AnswerBook` y `normalize_answer`):
+
+```python
+def normalize_answer(text: str) -> str: ...      # NFKD + minúsculas + sin marcas combinantes
+
+@dataclass(frozen=True)
+class AnswerBook:
+    episode_id: str
+    world_path: Path | str
+    answers_path: Path | str | None = None       # reemplaza SOLO el archivo curado
+    @property
+    def answers(self) -> list[str]: ...
+```
+
+**Contrato**:
+
+| Tema | Decisión |
+|------|----------|
+| Derivadas | Todo `requires_text` de las aristas Macro del episodio elegido (`EntityLoader.load_macro_edges`), tal como fueron escritas. |
+| Curadas | `episodes/answers.yaml`: mapa `episode_id -> {passwords: [...], riddle_answers: [...]}`. Se leen `passwords` y luego `riddle_answers`; un valor que no es lista o un ítem que no es `str` se descarta. Archivo ausente, raíz que no es mapa o episodio sin entrada: lista vacía, sin error. |
+| `answers_path` | Reemplaza únicamente el archivo curado; las derivadas siguen aplicando. |
+| Fusión | Primero derivadas y luego curadas. Se deduplica por `normalize_answer` conservando la primera grafía; las claves vacías se descartan. La salida se ordena por esa clave. |
+| Errores propagados | Un YAML inválido (`yaml.YAMLError`) o un `world_path` inexistente (`FileNotFoundError` del loader) no se capturan. |
+
+**Regla del loader**: `load_episodes` omite el nombre de archivo exacto `answers.yaml` en `episodes/`, porque no es un episodio y fallaría la validación `EpisodeYAML`. Cualquier otro nombre (`answers.yml`, `Answers.yaml`, `mis-answers.yaml`) se sigue validando como episodio; los subdirectorios quedan fuera del glob no recursivo.
+
 ---
 
 ## 5. Esquema SQLite (SQLAlchemy)
@@ -1756,7 +1924,7 @@ Este flujo describe lo que ocurre cuando el motor carga un mundo (PRD 4.8, GDD 2
    - El loader no valida los componentes `mood`, `brain_type` ni `hit_points`, y el motor tampoco los lee.
 
 8. **Cargar aristas Macro** desde `episode-XX/macros/*.yaml`:
-   - Cada archivo → un `MacroEdge`.
+   - Cada declaración → un `MacroEdge`; luego se agregan las inversas bidireccionales faltantes según §3.3. La inserción en el grafo no vuelve a expandirlas.
    - Validar que no contengan campos legados (`connection_type`, `password`, `answer`): `MacroEdgeYAML` usa `extra="forbid"` y falla ruidosamente ante ellos.
 
 9. **Cargar Hiper-Aristas** desde `episode-XX/actions/*.yaml`:

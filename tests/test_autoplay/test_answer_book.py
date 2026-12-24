@@ -1,21 +1,25 @@
-"""AnswerBook — the solver's curated knowledge base (explorer-solver 2.1).
-
-RED phase: references ``fortress_engine.autoplay.solver.AnswerBook`` and
-``normalize_answer`` which do not exist yet.
+"""AnswerBook — knowledge base of answers for text-gated passages.
 
 Contract: every selected-episode macro-edge ``requires_text`` (derived) is
-merged with the curated ``passwords``/``riddle_answers`` from
-``episodes/answers.yaml`` (per-episode mapping), deduped on the
-NFKD-strip-lowercase key, and exposed sorted by that key in as-authored form.
-An ``answers_path`` override REPLACES the default curated file (derivation
-still applies).
+merged with the curated ``passwords``/``riddle_answers`` of
+``episodes/answers.yaml`` (episode_id -> mapping), deduped on the
+NFKD-lowercase-no-marks key, and exposed sorted by that key in as-authored
+form. ``answers_path`` REPLACES only the curated file; derivation still
+applies.
 """
 
 from __future__ import annotations
 
+import ast
+import dataclasses
 from pathlib import Path
 
-from fortress_engine.autoplay.solver import AnswerBook, normalize_answer
+import pytest
+
+import fortress_engine.autoplay as autoplay
+from fortress_engine.autoplay import answers as answers_module
+from fortress_engine.autoplay.answers import AnswerBook, normalize_answer
+from fortress_engine.entities.loader import EntityLoader
 
 
 def _write(path: Path, content: str) -> None:
@@ -23,9 +27,9 @@ def _write(path: Path, content: str) -> None:
     path.write_text(content, encoding="utf-8")
 
 
-def _episode_yaml() -> str:
+def _episode_yaml(episode_id: str) -> str:
     return (
-        "id: episode-01\n"
+        f"id: {episode_id}\n"
         "name: Episode\n"
         "order: 1\n"
         "requires: []\n"
@@ -40,119 +44,329 @@ def _episode_yaml() -> str:
     )
 
 
-def _two_text_world(tmp_path: Path) -> Path:
-    """World with two text-gated passages differing only in case."""
-    world = tmp_path / "two_text"
-    _write(world / "world.yaml", 'world_id: "two"\nname: "Two"\nprotagonists: [hero]\n')
-    _write(world / "episodes" / "episode-01.yaml", _episode_yaml())
-    _write(world / "episode-01" / "rooms" / "alpha.yaml", 'entity_id: "alpha"\ntype: "room"\nname: "Alpha"\n')
-    _write(world / "episode-01" / "rooms" / "beta.yaml", 'entity_id: "beta"\ntype: "room"\nname: "Beta"\n')
-    _write(world / "episode-01" / "rooms" / "gamma.yaml", 'entity_id: "gamma"\ntype: "room"\nname: "Gamma"\n')
-    _write(
-        world / "episode-01" / "macros" / "macros.yaml",
-        '- macro_edge_id: "north"\n'
+def _edge(index: int, requires_text: str | None) -> str:
+    text = f'  requires_text: "{requires_text}"\n  open: false\n' if requires_text else ""
+    return (
+        f'- macro_edge_id: "edge{index}"\n'
         '  from_anchor: "alpha"\n'
-        '  to_anchor: "beta"\n'
-        '  direction: "bidirectional"\n'
-        '  passage_name: "north"\n'
-        '  requires_text: "Open Sesame"\n'
-        '  open: false\n'
-        '- macro_edge_id: "east"\n'
-        '  from_anchor: "alpha"\n'
-        '  to_anchor: "gamma"\n'
-        '  direction: "bidirectional"\n'
-        '  passage_name: "east"\n'
-        '  requires_text: "OPEN SESAME"\n'
-        '  open: false\n',
+        f'  to_anchor: "room{index}"\n'
+        '  direction: "unidirectional"\n'
+        f'  passage_name: "door{index}"\n'
+        f"{text}"
     )
+
+
+def _world(
+    tmp_path: Path,
+    *,
+    derived: dict[str, list[str | None]] | None = None,
+    answers: str | None = None,
+    name: str = "world",
+) -> Path:
+    """World with one macros file per episode and an optional answers.yaml."""
+    world = tmp_path / name
+    _write(world / "world.yaml", 'world_id: "w"\nname: "W"\n')
+    for episode_id, texts in (derived or {}).items():
+        _write(world / "episodes" / f"{episode_id}.yaml", _episode_yaml(episode_id))
+        if texts:
+            _write(
+                world / episode_id / "macros" / "macros.yaml",
+                "".join(_edge(i, text) for i, text in enumerate(texts)),
+            )
+    if answers is not None:
+        _write(world / "episodes" / "answers.yaml", answers)
     return world
 
 
 class TestNormalize:
-    """normalize_answer — the NFKD-strip-lowercase dedup identity."""
-
     def test_strips_marks_and_lowercases(self) -> None:
         assert normalize_answer("Ábrete Sésamo") == "abrete sesamo"
 
-    def test_upper_and_accented_case_are_equal_keys(self) -> None:
+    def test_upper_and_lower_are_equal_keys(self) -> None:
         assert normalize_answer("OPEN SESAME") == normalize_answer("open sesame")
 
     def test_combining_diacritics_normalized(self) -> None:
         assert normalize_answer("e\u0301l sol") == "el sol"
 
+    def test_precomposed_and_decomposed_are_equal_keys(self) -> None:
+        assert normalize_answer("\u00f1and\u00fa") == normalize_answer("n\u0303andu\u0301") == "nandu"
 
-class TestDerivation:
-    """Macro-edge requires_text is the derived source."""
+    def test_compatibility_forms_fold(self) -> None:
+        assert normalize_answer("ＡＢＣ①") == "abc1"
 
-    def test_derives_requires_text_from_macro_edges(self, solver_happy: Path) -> None:
-        book = AnswerBook(episode_id="episode-01", world_path=solver_happy)
-        assert "open sesame" in book.answers
-
-    def test_no_macro_edges_yields_empty_answers(self, audit_limbo: Path) -> None:
-        book = AnswerBook(episode_id="episode-01", world_path=audit_limbo)
-        assert book.answers == []
+    def test_empty_stays_empty_and_whitespace_is_kept(self) -> None:
+        assert normalize_answer("") == ""
+        assert normalize_answer("  X ") == "  x "
 
 
-class TestMerge:
-    """Curated passwords/riddle_answers merge with the derived set."""
+class TestDerived:
+    def test_every_requires_text_in_authored_form_sorted(self, tmp_path: Path) -> None:
+        world = _world(tmp_path, derived={"episode-01": ["Zorro", "Ábrete Sésamo", None, "mu"]})
+        assert AnswerBook("episode-01", world).answers == ["Ábrete Sésamo", "mu", "Zorro"]
 
-    def test_curated_passwords_and_riddle_answers_merged(
-        self, solver_kb: Path
-    ) -> None:
-        book = AnswerBook(episode_id="episode-01", world_path=solver_kb)
-        answers = book.answers
-        assert "open sesame" in answers
-        assert "el enigma del guardian" in answers
+    def test_no_macros_directory_yields_empty(self, tmp_path: Path) -> None:
+        world = _world(tmp_path, derived={"episode-01": []})
+        assert AnswerBook("episode-01", world).answers == []
 
-    def test_override_replaces_default_file_not_derivation(
-        self, solver_kb: Path, tmp_path: Path
-    ) -> None:
-        alt = tmp_path / "alt-answers.yaml"
-        alt.write_text(
-            "episode-01:\n  passwords:\n    - \"only override\"\n",
-            encoding="utf-8",
+    def test_edges_without_requires_text_contribute_nothing(self, tmp_path: Path) -> None:
+        world = _world(tmp_path, derived={"episode-01": [None, None]})
+        assert AnswerBook("episode-01", world).answers == []
+
+    def test_only_selected_episode_is_derived(self, tmp_path: Path) -> None:
+        world = _world(
+            tmp_path, derived={"episode-01": ["uno"], "episode-02": ["dos"]}
         )
-        book = AnswerBook("episode-01", solver_kb, answers_path=alt)
-        answers = book.answers
-        assert "only override" in answers
-        assert "open sesame" in answers
-        assert "el enigma del guardian" not in answers
+        assert AnswerBook("episode-01", world).answers == ["uno"]
+        assert AnswerBook("episode-02", world).answers == ["dos"]
 
-    def test_non_mapping_answers_file_yields_derived_only(
-        self, solver_kb: Path, tmp_path: Path
-    ) -> None:
-        alt = tmp_path / "list-answers.yaml"
-        alt.write_text("- just\n- a list\n", encoding="utf-8")
-        book = AnswerBook("episode-01", solver_kb, answers_path=alt)
-        assert book.answers == ["open sesame"]
+    def test_bidirectional_reverse_does_not_duplicate(self, tmp_path: Path) -> None:
+        world = _world(tmp_path, derived={"episode-01": []})
+        _write(
+            world / "episode-01" / "macros" / "macros.yaml",
+            '- macro_edge_id: "e"\n  from_anchor: "a"\n  to_anchor: "b"\n'
+            '  direction: "bidirectional"\n  passage_name: "p"\n'
+            '  requires_text: "clave"\n  open: false\n',
+        )
+        assert AnswerBook("episode-01", world).answers == ["clave"]
 
-    def test_non_mapping_episode_entry_yields_derived_only(
-        self, solver_kb: Path, tmp_path: Path
-    ) -> None:
-        alt = tmp_path / "scalar-answers.yaml"
-        alt.write_text("episode-01: not-a-mapping\n", encoding="utf-8")
-        book = AnswerBook("episode-01", solver_kb, answers_path=alt)
-        assert book.answers == ["open sesame"]
+    def test_accepts_str_world_path(self, tmp_path: Path) -> None:
+        world = _world(tmp_path, derived={"episode-01": ["x"]})
+        assert AnswerBook("episode-01", str(world)).answers == ["x"]
 
 
-class TestDedup:
-    """Dedup on the normalized key; first as-authored form is displayed."""
+class TestCurated:
+    def test_passwords_then_riddle_answers_sorted(self, tmp_path: Path) -> None:
+        world = _world(
+            tmp_path,
+            answers=(
+                "episode-01:\n"
+                "  passwords: [Zeta, beta]\n"
+                "  riddle_answers: ['Álamo']\n"
+            ),
+        )
+        assert AnswerBook("episode-01", world).answers == ["Álamo", "beta", "Zeta"]
 
-    def test_case_only_variants_dedup_to_first(self, tmp_path: Path) -> None:
-        world = _two_text_world(tmp_path)
+    def test_only_selected_episode_entry_is_used(self, tmp_path: Path) -> None:
+        world = _world(
+            tmp_path,
+            answers=(
+                "episode-01:\n  passwords: [uno]\n"
+                "episode-02:\n  passwords: [dos]\n"
+            ),
+        )
+        assert AnswerBook("episode-02", world).answers == ["dos"]
+
+    def test_unknown_episode_id_is_empty_not_error(self, tmp_path: Path) -> None:
+        world = _world(
+            tmp_path,
+            derived={"episode-01": ["uno"]},
+            answers="episode-01:\n  passwords: [uno]\n",
+        )
+        assert AnswerBook("episode-99", world).answers == []
+        assert AnswerBook("nonsense", world).answers == []
+
+    def test_key_with_only_one_list_is_enough(self, tmp_path: Path) -> None:
+        world = _world(tmp_path, answers="episode-01:\n  riddle_answers: [solo]\n")
+        assert AnswerBook("episode-01", world).answers == ["solo"]
+
+    def test_other_keys_in_entry_are_ignored(self, tmp_path: Path) -> None:
+        world = _world(
+            tmp_path,
+            answers="episode-01:\n  hints: [nope]\n  passwords: [si]\n",
+        )
+        assert AnswerBook("episode-01", world).answers == ["si"]
+
+
+class TestMalformed:
+    def test_non_list_values_are_dropped(self, tmp_path: Path) -> None:
+        world = _world(
+            tmp_path,
+            answers=(
+                "episode-01:\n"
+                "  passwords: just-a-string\n"
+                "  riddle_answers: {a: b}\n"
+            ),
+        )
+        assert AnswerBook("episode-01", world).answers == []
+
+    def test_non_string_items_are_dropped_strings_kept(self, tmp_path: Path) -> None:
+        world = _world(
+            tmp_path,
+            answers=(
+                "episode-01:\n"
+                "  passwords: [42, ok, null, true, [nested], {k: v}, 1.5]\n"
+                "  riddle_answers: [yes2]\n"
+            ),
+        )
+        assert AnswerBook("episode-01", world).answers == ["ok", "yes2"]
+
+    def test_empty_string_items_are_dropped(self, tmp_path: Path) -> None:
+        world = _world(tmp_path, answers="episode-01:\n  passwords: ['', real]\n")
+        assert AnswerBook("episode-01", world).answers == ["real"]
+
+    @pytest.mark.parametrize(
+        "content",
+        ["- a\n- b\n", "just text\n", "", "episode-01: scalar\n", "episode-01: [x]\n",
+         "episode-01:\n"],
+    )
+    def test_non_mapping_shapes_yield_derived_only(self, tmp_path: Path, content: str) -> None:
+        world = _world(tmp_path, derived={"episode-01": ["base"]}, answers=content)
+        assert AnswerBook("episode-01", world).answers == ["base"]
+
+    def test_invalid_yaml_propagates_yaml_error(self, tmp_path: Path) -> None:
+        # Kept as-is from the original (not swallowed); reported, not fixed.
+        import yaml
+
+        world = _world(tmp_path, answers="episode-01: [unclosed\n")
+        with pytest.raises(yaml.YAMLError):
+            AnswerBook("episode-01", world).answers
+
+
+class TestAbsentFile:
+    def test_absent_default_file_is_empty_curated(self, tmp_path: Path) -> None:
+        world = _world(tmp_path, derived={"episode-01": ["solo derivada"]})
+        assert not (world / "episodes" / "answers.yaml").exists()
+        assert AnswerBook("episode-01", world).answers == ["solo derivada"]
+
+    def test_absent_override_file_is_empty_curated(self, tmp_path: Path) -> None:
+        world = _world(
+            tmp_path,
+            derived={"episode-01": ["derivada"]},
+            answers="episode-01:\n  passwords: [default]\n",
+        )
+        missing = tmp_path / "nope.yaml"
+        assert AnswerBook("episode-01", world, answers_path=missing).answers == ["derivada"]
+
+    def test_directory_as_answers_path_is_empty_curated(self, tmp_path: Path) -> None:
+        world = _world(tmp_path, derived={"episode-01": ["derivada"]})
+        book = AnswerBook("episode-01", world, answers_path=tmp_path)
+        assert book.answers == ["derivada"]
+
+    def test_missing_world_directory_propagates_loader_error(self, tmp_path: Path) -> None:
+        # Kept as-is from the original (derivation runs first); reported.
+        ghost = tmp_path / "ghost"
+        with pytest.raises(FileNotFoundError) as excinfo:
+            AnswerBook("episode-01", ghost).answers
+        assert str(excinfo.value) == f"World path not found: {ghost.resolve()}"
+
+
+class TestMergeDedupSort:
+    def test_derived_first_wins_spelling_over_curated(self, tmp_path: Path) -> None:
+        world = _world(
+            tmp_path,
+            derived={"episode-01": ["Ábrete Sésamo"]},
+            answers="episode-01:\n  passwords: ['ABRETE sesamo', otra]\n",
+        )
+        assert AnswerBook("episode-01", world).answers == ["Ábrete Sésamo", "otra"]
+
+    def test_case_only_variants_among_derived_keep_first(self, tmp_path: Path) -> None:
+        world = _world(tmp_path, derived={"episode-01": ["Open Sesame", "OPEN SESAME"]})
+        assert AnswerBook("episode-01", world).answers == ["Open Sesame"]
+
+    def test_curated_duplicates_keep_first_in_file_order(self, tmp_path: Path) -> None:
+        world = _world(
+            tmp_path,
+            answers=(
+                "episode-01:\n  passwords: [Sol, sól]\n  riddle_answers: [SOL, luna]\n"
+            ),
+        )
+        assert AnswerBook("episode-01", world).answers == ["luna", "Sol"]
+
+    def test_merged_output_sorted_by_normalized_key_not_raw(self, tmp_path: Path) -> None:
+        # Raw order would be ['Zeta', 'beta', 'álamo']; key order differs.
+        world = _world(
+            tmp_path,
+            derived={"episode-01": ["Zeta", "álamo"]},
+            answers="episode-01:\n  passwords: [beta]\n",
+        )
         book = AnswerBook("episode-01", world)
-        assert book.answers == ["Open Sesame"]
+        assert book.answers == ["álamo", "beta", "Zeta"]
+        keys = [normalize_answer(a) for a in book.answers]
+        assert keys == ["alamo", "beta", "zeta"]
 
-    def test_derived_and_curated_same_key_dedup(self, solver_kb: Path) -> None:
-        book = AnswerBook("episode-01", solver_kb)
-        assert book.answers.count("open sesame") == 1
+    def test_sort_is_stable_regardless_of_source_order(self, tmp_path: Path) -> None:
+        a = _world(tmp_path, derived={"episode-01": ["b", "a"]}, name="a")
+        b = _world(tmp_path, derived={"episode-01": ["a", "b"]}, name="b")
+        assert AnswerBook("episode-01", a).answers == AnswerBook("episode-01", b).answers == ["a", "b"]
 
 
-class TestSort:
-    """Answers are sorted by their normalized key (deterministic order)."""
+class TestOverride:
+    def _world(self, tmp_path: Path) -> Path:
+        return _world(
+            tmp_path,
+            derived={"episode-01": ["derivada"]},
+            answers="episode-01:\n  passwords: [por defecto]\n",
+        )
 
-    def test_answers_sorted_by_normalized_key(self, solver_kb: Path) -> None:
-        book = AnswerBook("episode-01", solver_kb)
-        answers = book.answers
-        keys = [normalize_answer(a) for a in answers]
-        assert keys == sorted(keys)
+    def test_override_replaces_curated_but_not_derived(self, tmp_path: Path) -> None:
+        world = self._world(tmp_path)
+        alt = tmp_path / "alt.yaml"
+        alt.write_text("episode-01:\n  passwords: [override]\n", encoding="utf-8")
+        assert AnswerBook("episode-01", world, answers_path=alt).answers == [
+            "derivada",
+            "override",
+        ]
+
+    def test_default_file_is_used_without_override(self, tmp_path: Path) -> None:
+        world = self._world(tmp_path)
+        assert AnswerBook("episode-01", world).answers == ["derivada", "por defecto"]
+
+    def test_override_accepts_str_path(self, tmp_path: Path) -> None:
+        world = self._world(tmp_path)
+        alt = tmp_path / "alt.yaml"
+        alt.write_text("episode-01:\n  riddle_answers: [r]\n", encoding="utf-8")
+        assert AnswerBook("episode-01", world, answers_path=str(alt)).answers == ["derivada", "r"]
+
+    def test_override_without_this_episode_leaves_only_derived(self, tmp_path: Path) -> None:
+        world = self._world(tmp_path)
+        alt = tmp_path / "alt.yaml"
+        alt.write_text("episode-02:\n  passwords: [x]\n", encoding="utf-8")
+        assert AnswerBook("episode-01", world, answers_path=alt).answers == ["derivada"]
+
+
+class TestDataclassAndWiring:
+    def test_frozen_with_declared_fields(self, tmp_path: Path) -> None:
+        book = AnswerBook("episode-01", tmp_path)
+        assert [f.name for f in dataclasses.fields(book)] == [
+            "episode_id",
+            "world_path",
+            "answers_path",
+        ]
+        assert book.answers_path is None
+        with pytest.raises(dataclasses.FrozenInstanceError):
+            book.episode_id = "x"  # type: ignore[misc]
+
+    def test_package_exports_same_objects(self) -> None:
+        assert autoplay.AnswerBook is AnswerBook
+        assert autoplay.normalize_answer is normalize_answer
+        # Existing exports are preserved.
+        for name in ("ActionDomain", "GameRuntime", "StepResult", "Checkpoint", "candidates"):
+            assert hasattr(autoplay, name)
+
+    def test_module_imports_only_allowed_dependencies(self) -> None:
+        tree = ast.parse(Path(answers_module.__file__).read_text(encoding="utf-8"))
+        imported: set[str] = set()
+        for node in ast.walk(tree):
+            if isinstance(node, ast.Import):
+                imported.update(alias.name for alias in node.names)
+            elif isinstance(node, ast.ImportFrom):
+                imported.add(node.module or "")
+        assert imported == {
+            "__future__",
+            "unicodedata",
+            "dataclasses",
+            "pathlib",
+            "typing",
+            "yaml",
+            "fortress_engine.entities.loader",
+        }
+
+    def test_answers_yaml_coexists_with_episode_loading(self, tmp_path: Path) -> None:
+        world = _world(
+            tmp_path,
+            derived={"episode-01": ["clave"]},
+            answers="episode-01:\n  passwords: [otra]\n",
+        )
+        episodes = EntityLoader(str(world)).load_episodes()
+        assert [e.id for e in episodes] == ["episode-01"]
+        assert AnswerBook("episode-01", world).answers == ["clave", "otra"]

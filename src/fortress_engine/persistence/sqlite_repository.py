@@ -13,6 +13,7 @@ from pathlib import Path
 from sqlalchemy import create_engine, select
 from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session, aliased
+from sqlalchemy.pool import NullPool
 
 from fortress_engine.events.event_types import EngineEvent, event_from_dict
 from fortress_engine.persistence.models import Base, EventLog, SaveSlot
@@ -33,7 +34,10 @@ class SQLiteWorldStateRepository(WorldStateRepository):
 
     def __init__(self, db_path: str | Path) -> None:
         self._path = Path(db_path)
-        self._engine = create_engine(f"sqlite:///{self._path}")
+        # No pool: the file is only open while it is being read or written.
+        self._engine = create_engine(
+            f"sqlite:///{self._path}", poolclass=NullPool
+        )
 
     @contextmanager
     def _transaction(self) -> Iterator[Session]:
