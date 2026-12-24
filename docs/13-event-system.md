@@ -93,7 +93,7 @@ Cada uno de los cinco operadores atómicos emite un evento cuando se ejecuta exi
 |--------|----------|---------|
 | `entity_transferred` | TRANSFER | `{ entity_id, from_container_id, to_container_id }` |
 | `entity_transformed` | TRANSFORM | `{ entity_id, component_key, old_value, new_value }` |
-| `entity_combined` | COMBINE | `{ input_entity_ids: [str], output_entity_id }` |
+| `entity_combined` | COMBINE | `{ input_entity_ids: [str], output_entity_id, anchor_id }` |
 | `flag_set` | FLAG | `{ flag_name, old_value, new_value }` |
 | `entity_teleported` | TELEPORT | `{ entity_id, from_anchor_id, to_anchor_id }` |
 | `passage_opened` | — (decir el texto correcto) | `{ passage_name, macro_edge_ids: [str], crossing: bool }`; `crossing` es `false` si se abrió sin cruzar |
@@ -135,13 +135,11 @@ Señales que no afectan la simulación pero son relevantes para la experiencia d
 
 | Evento | Cuándo se emite | Payload |
 |--------|----------------|---------|
-| `game_saved` | Al completar una operación de guardado | `{ save_slot_id, turn_number, action_log_position }` |
-| `game_loaded` | Al restaurar un estado desde guardado | `{ save_slot_id, turn_number }` |
+| `game_saved` | Al completar una operación de guardado | `{ save_slot, turn_number }` |
+| `game_loaded` | Al restaurar un estado desde guardado | `{ save_slot, turn_number }` |
 | `protagonist_switched` | Cuando el jugador ejecuta `CAMBIAR A <nombre>` | `{ from_protagonist_id, to_protagonist_id }` |
-| `save_replay_started` | Al iniciar la reproducción de un event log (load por event sourcing) | `{ save_slot_id, total_actions }` |
-| `save_replay_ended` | Al finalizar la reproducción del event log | `{ save_slot_id, turn_number }` |
-
-**Nota sobre `game_saved`**: El `action_log_position` es el índice en el event log donde se tomó el snapshot. Esto permite que el save/load por event sourcing sepa exactamente hasta qué punto re-ejecutar el log (ver sección 8).
+| `save_replay_started` | Al iniciar la reproducción de un event log (load por event sourcing) | `{ save_slot, turn_number }` |
+| `save_replay_ended` | Al finalizar la reproducción del event log | `{ save_slot, turn_number }` |
 
 ---
 
@@ -737,124 +735,13 @@ Esto es lo que el PRD llama "Decorador Semántico" (sección 4.7).
 
 ---
 
-## 8. Save/Load via Event Sourcing
+## 8. Guardado y carga
 
-El PRD define persistencia del Estado Global, pero el sistema de eventos permite un enfoque más potente: **event sourcing**. En lugar de guardar snapshots del estado completo, guardamos el log de eventos y reconstruimos el estado reproduciéndolo.
+Las reglas (P1–P6) están en `tdd.md` §4.11. En cuanto a eventos:
 
-### 8.1 Dos Estrategias de Persistencia
+- `GUARDAR` escribe la partida y **después** emite `game_saved`. Si falla, emite `error_output` con `save_failed` y no `game_saved`.
+- `CARGAR` emite `save_replay_started` y `save_replay_ended`; entre ambos no se emite nada, porque el replay aplica los eventos directamente al estado. Después emite `game_loaded` y un `entity_entered` con `from_anchor_id: null` que muestra dónde se quedó el jugador.
 
-| Estrategia | Qué guarda | Ventaja | Desventaja |
-|-----------|-----------|---------|-----------|
-| **Snapshot** | Estado Global completo (dict de entidades + flags) | Carga instantánea | Archivos grandes, sin historial de acciones |
-| **Event Sourcing** | Log de eventos desde el inicio + snapshots periódicos | Historial completo, replay, debug | Carga más lenta (replay necesario) |
-
-El motor implementa **ambas**. El event log es la fuente de verdad; los snapshots son cachés de rendimiento.
-
-```
-Save slot #1:
-  ├── event_log.jsonl       ← Cada línea es un EngineEvent serializado
-  └── snapshot_turn_42.json  ← Snapshot del estado en el turno 42
-```
-
-### 8.2 Save System como Suscriptor
-
-El Save System se suscribe a `*` (todos los eventos) y los apende al event log:
-
-```python
-class EventSourcingSaveSystem:
-    def initialize(self, event_bus: EventBus, log_path: str) -> None:
-        self.event_bus = event_bus
-        self.log_path = log_path
-        self.action_count = 0
-
-        # Se suscribe a todos los eventos
-        event_bus.subscribe("*", self._append_to_log)
-
-        # Se suscribe a game_saved para tomar snapshots
-        event_bus.subscribe("game_saved", self._take_snapshot)
-
-    def _append_to_log(self, event: EngineEvent) -> None:
-        """Apende el evento al event log."""
-        with open(self.log_path, "a") as f:
-            f.write(json.dumps(event_to_dict(event)) + "\n")
-        self.action_count += 1
-```
-
-### 8.3 Flujo de Guardado
-
-```
-1. Jugador ejecuta comando de guardado (ej: "GUARDAR 1")
-2. Motor pausa el ciclo de turno
-3. Motor emite:
-   game_saved({
-       save_slot_id: "slot_1",
-       turn_number: 42,
-       action_log_position: 847,  // línea actual del event log
-   })
-4. Save System recibe game_saved y toma un snapshot del State Container
-5. Motor resume el ciclo de turno
-```
-
-### 8.4 Flujo de Carga
-
-```
-1. Jugador ejecuta comando de carga (ej: "CARGAR 1")
-2. Motor pausa el ciclo de turno
-3. Motor carga el snapshot más reciente del slot (si existe)
-4. Motor reproduce el event log desde action_log_position + 1 hasta EOF
-   - Durante el replay, los eventos se emiten normalmente
-   - La UI puede suscribirse a save_replay_started/save_replay_ended
-     para suprimir la renderización durante el replay
-5. Motor emite:
-   game_loaded({
-       save_slot_id: "slot_1",
-       turn_number: 42,
-   })
-6. Motor reanuda el ciclo de turno en el turno 43
-```
-
-### 8.5 Replay Silencioso
-
-Durante el replay de carga, la UI puede elegir no renderizar:
-
-```python
-class TerminalUI(UIInterface):
-    def __init__(self):
-        self._replaying = False
-
-    def initialize(self, event_bus: EventBus) -> None:
-        event_bus.subscribe("save_replay_started", self._on_replay_started)
-        event_bus.subscribe("save_replay_ended", self._on_replay_ended)
-        # ... resto de suscripciones
-
-    def _on_replay_started(self, event: EngineEvent) -> None:
-        self._replaying = True
-
-    def _on_replay_ended(self, event: EngineEvent) -> None:
-        self._replaying = False
-
-    def _on_action_output(self, event: EngineEvent) -> None:
-        if self._replaying:
-            return  # No mostrar nada durante el replay
-        print(event.payload["text"])
-```
-
-### 8.6 Event Log como Herramienta de Debug
-
-El event log en formato JSONL es directamente útil para debugging:
-
-```bash
-# Ver los últimos 20 eventos
-$ tail -20 saves/slot_1/event_log.jsonl | jq '.type'
-
-# Buscar todas las muertes del jugador
-$ rg '"game_over"' saves/slot_1/event_log.jsonl
-
-# Reconstruir la secuencia de comandos del jugador
-$ rg '"input_received"' saves/slot_1/event_log.jsonl | jq '.payload.raw_text'
-```
-
----
 
 ## 9. Ejemplos Concretos
 
@@ -1259,7 +1146,7 @@ Para un turno típico de Fortaleza (~5-15 eventos), el overhead del EventBus es 
 - Con 3-5 suscriptores típicos (UI, save system, debug), cada `emit()` son 3-5 llamadas a función
 - Un turno con 10 eventos = ~30-50 llamadas a función — microsegundos
 
-Para event sourcing con mundos largos (1000+ turnos), el replay desde event log puede tardar. La estrategia de snapshots periódicos (cada N turnos) reduce el replay a O(turnos desde el último snapshot).
+Cargar una partida cuesta casi solo lo que cuesta leer los YAML de sus episodios; aplicar los eventos es despreciable.
 
 ---
 
@@ -1276,7 +1163,6 @@ Para event sourcing con mundos largos (1000+ turnos), el replay desde event log 
 - [ ] EpisodeManager emite eventos episódicos
 - [ ] GoalEvaluator emite `episode_completed`
 - [ ] `EventSourcingSaveSystem` como suscriptor `*`
-- [ ] Snapshot periódico integrado con `game_saved`
 - [ ] Replay desde event log con supresión de renderizado
 - [ ] Tests unitarios del EventBus
 - [ ] Tests de integración del ciclo de turno completo

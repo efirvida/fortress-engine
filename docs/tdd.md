@@ -330,7 +330,7 @@ class WorldState:
 
 **Notas de implementación**:
 - `from_dict()` acepta estados sin `opened_passages` (se interpreta como vacío).
-- `to_dict()` y `from_dict()` son necesarios para snapshots de estado (persistencia) y para exponer el estado a plugins. Ver PRD 4.5.
+- `to_dict()` y `from_dict()` son necesarios para comparar estados y para exponer el estado a plugins. Ver PRD 4.5.
 - `player_controlled_entities` es siempre una lista, incluso con un solo protagonista. El motor itera sobre esta colección sin asumir singleton (restricción #8 del PRD).
 - Las entidades se almacenan en un diccionario plano por `entity_id`. No hay jerarquía de contenedores — el anclaje espacial es un campo de la entidad.
 
@@ -452,7 +452,6 @@ class TurnOrchestrator:
         narrator: NarratorInterface,
         goal_evaluator: GoalEvaluator,
         episode_manager: EpisodeManager,
-        repository: WorldStateRepository | None = None,
         save_system: EventSourcingSaveSystem | None = None,
         vocabulary: 'Vocabulary | None' = None,
         world_id: str = "",
@@ -556,8 +555,8 @@ class TurnOrchestrator:
 **Manejo de comandos de sistema** (PRD 4.6):
 
 El orquestador intercepta los siguientes comandos antes del parseo normal. Las palabras de reconocimiento vienen del `Vocabulary` del mundo (`system_commands` en `shared/vocabulary.yaml`); las palabras listadas aquí son los defaults en código (`DEFAULT_SYSTEM_COMMANDS`) cuando el mundo no las declara. Lo mismo aplica a los verbos de movimiento (`movement_verbs`, default `{"ir", "abrir"}`):
-- `"GUARDAR <slot>"` → el orquestador emite `game_saved({ save_slot })`. La persistencia del snapshot la hace `EventSourcingSaveSystem._on_game_saved` vía su `state_provider`.
-- `"CARGAR <slot>"` → delega en `repository.load_latest_snapshot()` + replay de event log + emite `game_loaded`.
+- `"GUARDAR <slot>"` → `save_game(slot)`: guarda y después emite `game_saved({ save_slot, turn_number })`. Ranuras 1 a 3; sin número, la 1; cualquier otra cosa es `invalid_slot`.
+- `"CARGAR <slot>"` → `load_game(slot)`: reproduce la partida, emite `game_loaded` y un `entity_entered` que muestra dónde se quedó. Ver §4.11.
 - `"TERMINAR"` → emite `game_over({ reason: "player_quit" })`.
 - `"CAMBIAR A <nombre>"` → busca entidad `player_controlled` con ese nombre, actualiza `active_protagonist_id`, emite `protagonist_switched` (comando prefijo — se recorta la surface).
 - `"ESPERAR"` → no-op que consume un turno (T6).
@@ -810,7 +809,7 @@ def execute_operator(
 
 ### 4.4 `engine/state.py` — Contenedor de Estado
 
-**Responsabilidad**: `WorldState` es el contenedor mutable del estado global. Provee métodos de acceso y mutación para entidades y banderas. También incluye serialización/deserialización para snapshots.
+**Responsabilidad**: `WorldState` es el contenedor mutable del estado global. Provee métodos de acceso y mutación para entidades y banderas. También incluye serialización y deserialización.
 
 **Dependencias**:
 - `entities/entity.py` — `Entity`
@@ -1154,168 +1153,51 @@ def event_from_dict(data: dict[str, Any]) -> EngineEvent:
 
 ### 4.9 `persistence/repository.py` — Interfaz de Persistencia
 
-**Responsabilidad**: Clase base abstracta que define el contrato de persistencia. Todo acceso a almacenamiento en el motor debe pasar por esta interfaz (restricción #7 del PRD).
-
-**Interfaz pública**:
+**Responsabilidad**: Clase base abstracta que define el contrato de persistencia. Todo acceso a almacenamiento en el motor pasa por ella (restricción #7 del PRD).
 
 ```python
-from abc import ABC, abstractmethod
-from fortress_engine.events.event_types import EngineEvent
-from fortress_engine.engine.state import WorldState
+@dataclass(frozen=True)
+class SavedGame:
+    head: int          # posición del último evento de la partida
+    turn_number: int   # los turnos sin efectos no dejan evento
+    log_version: int
 
 
 class WorldStateRepository(ABC):
-    """Interfaz de persistencia para el motor (PRD 10, GDD 2.6)."""
+    @abstractmethod
+    def save_game(
+        self, world_id: str, slot: str, events: Sequence[EngineEvent],
+        after: int | None, turn_number: int, log_version: int,
+    ) -> int:
+        """Apende `events` tras la posición `after`, hace que `slot` apunte al
+        último y retorna su posición. Todo o nada."""
 
     @abstractmethod
-    def append_event(self, event: EngineEvent) -> None:
-        """Apende un evento al log inmutable de eventos (event sourcing)."""
-        ...
+    def find_save(self, world_id: str, slot: str) -> SavedGame | None: ...
 
     @abstractmethod
-    def get_event_log(self, since_turn: int = 0) -> list[EngineEvent]:
-        """Retorna eventos desde un turno específico. since_turn=0 retorna todos."""
-        ...
-
-    @abstractmethod
-    def get_latest_turn(self) -> int:
-        """Retorna el número de turno más alto registrado. 0 si el log está vacío."""
-        ...
-
-    @abstractmethod
-    def save_snapshot(
-        self, state: WorldState, turn: int, save_slot: str
-    ) -> None:
-        """Guarda un snapshot del estado completo como caché de rendimiento."""
-        ...
-
-    @abstractmethod
-    def load_latest_snapshot(
-        self, save_slot: str
-    ) -> tuple[WorldState, int] | None:
-        """
-        Carga el snapshot más reciente del slot.
-        Retorna (WorldState, turn_number) o None si el slot nunca se guardó.
-        """
-        ...
+    def get_history(self, head: int) -> list[EngineEvent]:
+        """La cadena de eventos que termina en `head`, en orden."""
 ```
 
-El módulo también define la jerarquía de errores `RepositoryError` y sus subclases `NonPersistableEventError`, `CorruptEventError`, `CorruptSnapshotError` e `InvalidSlotError`.
+Errores: `RepositoryError` y sus subclases `CorruptEventError(event_id, cause)` e `IncompatibleSaveError(found, expected)`.
 
 ### 4.10 `persistence/sqlite_repository.py` — Implementación SQLite
 
-**Responsabilidad**: Implementación concreta de `WorldStateRepository` usando SQLAlchemy sobre SQLite. Gestiona tanto el event log como los snapshots.
+`SQLiteWorldStateRepository(db_path)` implementa la interfaz con SQLAlchemy sobre un único archivo, que puede guardar partidas de varios mundos. El archivo y su carpeta se crean al guardar por primera vez (`Base.metadata.create_all`; Alembic no está inicializado). Cualquier fallo de almacenamiento sale como `RepositoryError`.
 
-**Clases principales**:
+### 4.11 `persistence/event_log.py` — Partidas guardadas (Event Sourcing)
 
-- `SQLiteWorldStateRepository` — implementa todos los métodos del ABC usando SQLAlchemy.
+**Responsabilidad**: `EventSourcingSaveSystem` recuerda los eventos de la partida en curso, los guarda y reconstruye partidas a partir de ellos. `build_session(..., repository=...)` lo crea antes de empezar el primer episodio.
 
-**Dependencias**:
-- `persistence/repository.py` — `WorldStateRepository`
-- `persistence/models.py` — `EventLog`, `SaveSnapshot` (ORM models)
-- `sqlalchemy` — ORM y engine
+**Reglas** (normativas, probadas en `tests/test_integration/test_save_and_load.py`):
 
-**Interfaz pública**:
-
-```python
-class SQLiteWorldStateRepository(WorldStateRepository):
-    def __init__(self, db_path: str) -> None:
-        """
-        Inicializa la conexión a SQLite.
-        Crea las tablas si no existen (Base.metadata.create_all; Alembic NO está inicializado).
-        db_path: ruta al archivo .db (ej: "saves/slot_1/fortaleza.db") o ":memory:".
-        """
-        ...
-
-    def append_event(self, event: EngineEvent) -> None:
-        """Inserta una fila en event_log. Solo eventos persistibles; otros lanzan NonPersistableEventError."""
-        ...
-
-    def get_event_log(self, since_turn: int = 0) -> list[EngineEvent]:
-        """Consulta event_log WHERE turn_number > since_turn ORDER BY turn_number, id."""
-        ...
-
-    def get_latest_turn(self) -> int:
-        """SELECT MAX(turn_number) FROM event_log."""
-        ...
-
-    def save_snapshot(
-        self, state: WorldState, turn: int, save_slot: str
-    ) -> None:
-        """Upsert de una fila en save_snapshots para (save_slot, turn)."""
-        ...
-
-    def load_latest_snapshot(
-        self, save_slot: str
-    ) -> tuple[WorldState, int] | None:
-        """
-        SELECT * FROM save_snapshots WHERE save_slot = ? ORDER BY turn_number DESC LIMIT 1.
-        Lanza CorruptSnapshotError si world_state_json no deserializa.
-        """
-        ...
-```
-
-### 4.11 `persistence/event_log.py` — Log de Eventos (Event Sourcing)
-
-**Responsabilidad**: Suscriptor del EventBus que persiste todos los eventos en el log. Implementa el patrón Event Sourcing descrito en GDD 2.6 y Event System 8.
-
-**Clases principales**:
-
-- `EventSourcingSaveSystem` — suscriptor `*` del EventBus que apende al repositorio los eventos persistibles, y guarda un snapshot al recibir `game_saved`.
-
-**Interfaz pública**:
-
-```python
-class EventSourcingSaveSystem:
-    def __init__(
-        self,
-        event_bus: EventBus,
-        repository: WorldStateRepository,
-        state_provider: Callable[[], WorldState] | None = None,
-    ) -> None:
-        """
-        Se suscribe a '*' (persiste los eventos persistibles) y a 'game_saved'
-        (snapshot del estado devuelto por state_provider; sin provider es no-op).
-        """
-        ...
-
-    def _on_event(self, event: EngineEvent) -> None:
-        """Handler '*': apende el evento al repositorio si es persistible."""
-        ...
-
-    def _on_game_saved(self, event: EngineEvent) -> None:
-        """Handler game_saved: guarda un snapshot en payload['save_slot'] (default 'slot_1')."""
-        ...
-
-    def replay_state(
-        self,
-        state: WorldState,
-        save_slot: str,
-        graph: object | None = None,
-    ) -> WorldState:
-        """
-        Carga el snapshot más reciente de save_slot en `state` (o parte de `state`
-        tal cual si no hay snapshot) y aplica directamente los eventos de cambio
-        de estado posteriores al snapshot. Muta y retorna el mismo `state`.
-
-        Durante el replay:
-        - Se emiten solo save_replay_started/save_replay_ended (la UI suprime renderización).
-        - No se re-emite ningún evento por el EventBus.
-        - Los eventos de cambio de estado se aplican directamente; action_resolved se omite.
-        - Un tipo de evento desconocido en el log lanza CorruptEventError.
-        """
-        ...
-```
-
-**Notas de implementación**:
-- Se persisten los 6 eventos de cambio de estado (`entity_transferred`, `entity_transformed`, `entity_combined`, `flag_set`, `entity_teleported`, `passage_opened`) más `action_resolved` solo cuando `has_effects` es verdadero (este último es únicamente de auditoría). Eventos de narración (`action_output`, `entity_entered`) no se persisten porque son derivables del estado.
-- El replay carga el snapshot más reciente del slot y aplica solo los eventos de cambio de estado posteriores a ese snapshot; `action_resolved` se omite. Si no hay snapshot, reproduce todo el log sobre el estado recibido.
-- El snapshot se guarda al recibir `game_saved`; es una caché de rendimiento, no la fuente de verdad.
-- Los errores de los handlers del bus (incluidos los fallos de guardado) se tragan en `EventBus.emit` (`events/event_bus.py`).
-
-> **Abierto:** contrato del log de eventos y versionado de los guardados — ver #81.
-
-> **Abierto:** los fallos de guardado se tragan silenciosamente en los handlers del bus — ver #82.
+- **P1 — Una partida es una lista de eventos.** Empieza por `episode_started` y contiene todo lo que cambia el `WorldState`: los 6 eventos de cambio de estado, `episode_started`, `episode_transition` y `protagonist_switched`. `action_resolved` con efectos se guarda como auditoría y el replay lo omite. Un cambio de estado sin evento es un defecto.
+- **P2 — El log solo crece y es una cadena.** Cada evento apunta al anterior y una ranura apunta al último. Cargar una partida antigua y seguir jugando abre una rama; las demás ranuras no cambian.
+- **P3 — Se escribe al guardar.** Los eventos esperan en memoria hasta `GUARDAR`, que los escribe junto con la ranura en una sola transacción. Lo no guardado se pierde al salir.
+- **P4 — Cargar es reproducir.** El replay parte de un mundo recién leído, no emite nada por el bus y usa el mismo código que el juego para entrar y salir de episodios. Al terminar se cambian a la vez estado, grafo y meta. No hay snapshots: reproducir cuesta lo que cuesta leer los YAML.
+- **P5 — Los fallos se dicen.** Guardar y cargar son llamadas directas, no handlers del bus: un error emite `error_output` (`save_failed`, `load_failed`, `missing_slot`, `invalid_slot`, `no_repository`), la partida en curso queda como estaba y se puede volver a guardar.
+- **P6 — Versión.** `LOG_VERSION` sube cuando cambia el significado o el payload de un evento persistido. Una partida de otra versión se rechaza. Si el mundo cambió y un evento ya no encaja, la carga falla con `CorruptEventError`.
 
 ### 4.12 `entities/loader.py` — Cargador YAML de Entidades
 
@@ -1769,7 +1651,7 @@ def main() -> None:
     Punto de entrada CLI.
 
     Comandos:
-      fortress-engine run <world_path> [--save SLOT]
+      fortress-engine run <world_path> [--load SLOT] [--saves FILE]
           Inicia el juego. Lee comandos de stdin, escribe salida a stdout.
 
       fortress-engine validate <world_path>
@@ -1796,58 +1678,22 @@ def main() -> None:
 
 Definidos en `persistence/models.py`:
 
-```python
-from datetime import datetime
-from sqlalchemy import Column, Integer, String, Float, Text, DateTime, Index
-from sqlalchemy.orm import DeclarativeBase
+| Tabla `event_log` | |
+|---|---|
+| `id` | Posición en el log |
+| `parent_id` | Evento anterior de la partida; nulo en el primero |
+| `event_id` | UUID4, único |
+| `event_type`, `turn_number`, `timestamp`, `payload` (JSON), `protagonist_id`, `episode_id` | El `EngineEvent` |
 
-
-class Base(DeclarativeBase):
-    pass
-
-
-class EventLog(Base):
-    """Tabla inmutable de eventos ejecutados (event sourcing)."""
-    __tablename__ = "event_log"
-
-    id: int = Column(Integer, primary_key=True, autoincrement=True)
-    event_id: str = Column(String(36), nullable=False, unique=True)     # UUID4
-    event_type: str = Column(String(50), nullable=False)                # "action_resolved"
-    turn_number: int = Column(Integer, nullable=False)
-    timestamp: float = Column(Float, nullable=False)                    # time.monotonic()
-    payload: str = Column(Text, nullable=False)                        # JSON string
-    protagonist_id: str | None = Column(String(100), nullable=True)
-    episode_id: str | None = Column(String(50), nullable=True)
-    save_slot: str = Column(String(20), nullable=False, default="auto") # "auto", "slot_1", "slot_2", "slot_3"
-    created_at: datetime = Column(DateTime, nullable=False, default=datetime.utcnow)
-
-
-class SaveSnapshot(Base):
-    """Snapshots periódicos del estado global (caché de rendimiento)."""
-    __tablename__ = "save_snapshots"
-
-    id: int = Column(Integer, primary_key=True, autoincrement=True)
-    save_slot: str = Column(String(20), nullable=False)                 # "slot_1", "slot_2", "slot_3"
-    turn_number: int = Column(Integer, nullable=False)
-    world_state_json: str = Column(Text, nullable=False)                # WorldState.to_dict() → JSON
-    created_at: datetime = Column(DateTime, nullable=False, default=datetime.utcnow)
-```
+| Tabla `save_slots` | |
+|---|---|
+| `world_id`, `slot` | Clave primaria; `slot` es `"1"`, `"2"` o `"3"` |
+| `head_id` | Último evento de la partida |
+| `turn_number`, `log_version`, `saved_at` | |
 
 ### 5.2 Índices
 
-```python
-# Búsqueda por turno (replay incremental)
-Index("idx_event_log_turn", EventLog.turn_number)
-
-# Búsqueda por tipo de evento (debugging)
-Index("idx_event_log_type", EventLog.event_type)
-
-# Búsqueda por save slot (múltiples slots de guardado)
-Index("idx_event_log_slot", EventLog.save_slot)
-
-# Búsqueda de snapshot más reciente por slot
-Index("idx_snapshot_slot_turn", SaveSnapshot.save_slot, SaveSnapshot.turn_number.desc())
-```
+Bastan las claves primarias: la cadena se recorre por `id` con una consulta recursiva.
 
 ### 5.3 Estrategia de Migraciones
 
@@ -1889,7 +1735,7 @@ Este flujo describe lo que ocurre cuando el motor carga un mundo (PRD 4.8, GDD 2
 
 3. **Determinar episodio activo**
    - Si es una partida nueva: el primer episodio con `requires: []`.
-   - Si es carga desde save slot: restaurar `current_episode_id` desde snapshot.
+   - Si es carga desde save slot: reproducir su historia (§4.11), que incluye en qué episodio está.
 
 4. **Cargar datos del episodio** desde `episodes/<id>.yaml`:
    - `goal`, `carry_over`, `start_anchor`.
@@ -2126,31 +1972,11 @@ def test_validate_world_detects_duplicate_priorities():
 
 ### 7.2 Tests de Integración
 
-#### `tests/test_persistence/test_event_sourcing.py`
+#### `tests/test_integration/test_save_and_load.py`
 
-```python
-def test_event_sourcing_round_trip():
-    """
-    Event sourcing round-trip:
-    1. Crear WorldState inicial con 2 rooms, 1 ítem.
-    2. Ejecutar 3 acciones (tomar ítem, mover a otra room, soltar ítem).
-    3. Guardar snapshot + event log.
-    4. Cargar desde snapshot → verificar estado == estado guardado.
-    """
-    ...
-
-def test_replay_from_empty_log():
-    """
-    Replay desde log vacío → estado inicial sin cambios.
-    """
-    ...
-
-def test_replay_reconstructs_state():
-    """
-    Replay de 50 acciones → estado reconstruido es idéntico al original.
-    """
-    ...
-```
+- El log de una partida completa de Fortaleza (dos partes) y de El Faro (dos protagonistas) reconstruye un estado idéntico al jugado.
+- Se puede guardar tras cualquier comando, cerrar, cargar en otra sesión y ganar.
+- Ramas, ranura vacía o inválida, disco lleno, otra versión y mundo cambiado.
 
 #### `tests/test_integration/` (adicionales)
 
@@ -2411,10 +2237,11 @@ def execute_turn(self, raw_text: str) -> None:
 ### 10.1 Comandos
 
 ```
-fortress-engine run <world_path> [--save SLOT] [--parser NAME] [--narrator NAME]
+fortress-engine run <world_path> [--load SLOT] [--saves FILE] [--parser NAME] [--narrator NAME]
     Inicia el juego interactivo.
     - world_path: ruta al directorio del mundo (ej: "worlds/fortaleza/")
-    - --save SLOT: reservado; hoy solo imprime un aviso ("persistence deferred")
+    - --load SLOT: continúa la partida de esa ranura (1 a 3)
+    - --saves FILE: archivo de partidas (default: saves/games.db)
     - --parser NAME: parser a usar (default: "classic")
     - --narrator NAME: narrador a usar (default: "template")
 
@@ -2441,6 +2268,9 @@ fortress-engine solve <world_path> [--episode ID] [--answers FILE] [--json] [--m
     - --answers FILE: YAML con respuestas curadas (override).
     - --json: veredicto JSON determinista.
     - --max-turns N: presupuesto de turnos (default: 50000).
+    - Es una exploración ciega: NOT SOLVABLE significa que no encontró una solución,
+      no que no exista. Fortaleza no la resuelve; que se completa lo prueban sus
+      walkthroughs con `fortress-engine test`.
     - Retorna 0 si es completable, 1 si no (con diagnóstico), 2 por uso/mundo ausente o mal formado/episodio desconocido.
 ```
 
@@ -2454,7 +2284,7 @@ El comportamiento real vive en `src/fortress_engine/cli/main.py` (`_build_engine
 4. Construye el `WorldState` con los `protagonists` del mundo.
 5. `EpisodeManager.start_episode` con el primer episodio carga el episodio y construye el grafo.
 6. Construye `GoalEvaluator` y `TurnOrchestrator` con las dependencias inyectadas.
-7. Un suscriptor `*`, instalado antes de empezar el episodio, imprime lo que devuelve `narrator.handle_event`; `cmd_run` avisa si se pasó `--save` (persistencia diferida).
+7. Un suscriptor `*`, instalado antes de empezar el episodio, imprime lo que devuelve `narrator.handle_event`. Con `--load`, `cmd_run` continúa esa partida sin mostrar la introducción, o sale con código 1 si no puede.
 8. Bucle: `input("> ")`; EOF o Ctrl+C terminan; las líneas vacías se ignoran; `quit` / `exit` terminan; el resto va a `orchestrator.execute_turn(line)`. El bucle termina al recibir `game_over` o `game_completed` (T7).
 
 ### 10.3 Protocolo stdin/stdout
@@ -2485,14 +2315,14 @@ El comportamiento real vive en `src/fortress_engine/cli/main.py` (`_build_engine
 
 ### 11.3 Event Log como Fuente de Verdad
 
-**Decisión**: La persistencia usa Event Sourcing (GDD 2.6). El event log en SQLite es la fuente de verdad. Los snapshots son cachés de rendimiento, no la fuente autoritativa.
+**Decisión**: La persistencia usa Event Sourcing (GDD 2.6). El event log en SQLite es la fuente de verdad. No se guardan snapshots (§4.11, P4).
 
 **Razón**:
 - El log de eventos es inmutable y auditable.
 - Permite debugging determinístico (replay para reproducir bugs).
 - Compatible con el sistema de "rastro" del Fortaleza original.
 - Facilita la integración con IA: el log es contexto estructurado sin ambigüedad.
-- Si hay conflicto entre snapshot y event log, el event log gana.
+- Sin snapshots no puede haber conflicto entre dos versiones de la misma partida.
 
 ### 11.4 Datos del Mundo Inmutables Después de la Carga
 
@@ -2501,12 +2331,12 @@ El comportamiento real vive en `src/fortress_engine/cli/main.py` (`_build_engine
 **Razón**:
 - Los archivos YAML son la definición estática del mundo (source of truth para diseñadores).
 - El estado mutable vive en `WorldState` y se persiste vía Event Sourcing.
-- Separación clara entre "diseño del mundo" (YAML) y "estado de la partida" (event log + snapshots).
+- Separación clara entre "diseño del mundo" (YAML) y "estado de la partida" (event log).
 - Permite que múltiples jugadores compartan los mismos archivos YAML con distintos save slots.
 
 ### 11.5 Sin ORM para Datos del Mundo
 
-**Decisión**: SQLAlchemy se usa SOLO para la persistencia del estado de partida (event log, snapshots). Los datos del mundo (rooms, ítems, NPCs, Hiper-Aristas) viven en archivos YAML y se cargan en memoria como objetos Python.
+**Decisión**: SQLAlchemy se usa SOLO para la persistencia del estado de partida (event log y ranuras). Los datos del mundo (rooms, ítems, NPCs, Hiper-Aristas) viven en archivos YAML y se cargan en memoria como objetos Python.
 
 **Razón**:
 - Los datos del mundo son estáticos durante una partida. No necesitan queries complejas ni joins.

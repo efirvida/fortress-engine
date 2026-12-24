@@ -1,19 +1,19 @@
-"""SQLAlchemy ORM models for the event log and snapshot cache.
+"""SQLAlchemy ORM models for the event log and the save slots.
 
-TDD §5.1-5.2 — ``EventLog`` is the authoritative event-sourcing source of
-truth; ``SaveSnapshot`` is a per-slot performance cache.
-
-.. note::
-
-   The event log is **append-only** by contract.  Concrete repositories
-   must not expose update/delete methods, and this module does not define
-   any ``UPDATE`` / ``DELETE`` helper functions.
+TDD §5 — the log is **append-only** by contract: nothing in this package
+updates or deletes its rows.
 """
 
-from datetime import datetime
-
-from sqlalchemy import Column, DateTime, Float, Index, Integer, String, Text
-from sqlalchemy import UniqueConstraint
+from sqlalchemy import (
+    Column,
+    DateTime,
+    Float,
+    ForeignKey,
+    Integer,
+    String,
+    Text,
+    func,
+)
 from sqlalchemy.orm import DeclarativeBase
 
 
@@ -22,52 +22,31 @@ class Base(DeclarativeBase):
 
 
 class EventLog(Base):
-    """Immutable event log — the authoritative source of truth for all
-    state-changing events.
-
-    TDD §5.1.
-    """
+    """An event of some game, linked to the event before it."""
 
     __tablename__ = "event_log"
 
-    id: int = Column(Integer, primary_key=True, autoincrement=True)
-    event_id: str = Column(String(36), nullable=False, unique=True)
-    event_type: str = Column(String(50), nullable=False)
-    turn_number: int = Column(Integer, nullable=False)
-    timestamp: float = Column(Float, nullable=False)
-    payload: str = Column(Text, nullable=False)
-    protagonist_id: str | None = Column(String(100), nullable=True)
-    episode_id: str | None = Column(String(50), nullable=True)
-    save_slot: str = Column(String(20), nullable=False, default="auto")
-    created_at: datetime = Column(
-        DateTime, nullable=False, default=datetime.utcnow
-    )
-
-    # TDD §5.2 indexes
-    __table_args__ = (
-        Index("idx_event_log_turn", "turn_number"),
-        Index("idx_event_log_type", "event_type"),
-        Index("idx_event_log_slot", "save_slot"),
-    )
+    id = Column(Integer, primary_key=True, autoincrement=True)
+    parent_id = Column(Integer, ForeignKey("event_log.id"), nullable=True)
+    event_id = Column(String(36), nullable=False, unique=True)
+    event_type = Column(String(50), nullable=False)
+    turn_number = Column(Integer, nullable=False)
+    timestamp = Column(Float, nullable=False)
+    payload = Column(Text, nullable=False)
+    protagonist_id = Column(String(100), nullable=True)
+    episode_id = Column(String(50), nullable=True)
 
 
-class SaveSnapshot(Base):
-    """Per-slot performance cache of full WorldState JSON.
+class SaveSlot(Base):
+    """A named pointer to the last event of a game."""
 
-    TDD §5.1-5.2.
-    """
+    __tablename__ = "save_slots"
 
-    __tablename__ = "save_snapshots"
-
-    id: int = Column(Integer, primary_key=True, autoincrement=True)
-    save_slot: str = Column(String(20), nullable=False)
-    turn_number: int = Column(Integer, nullable=False)
-    world_state_json: str = Column(Text, nullable=False)
-    created_at: datetime = Column(
-        DateTime, nullable=False, default=datetime.utcnow
-    )
-
-    __table_args__ = (
-        UniqueConstraint("save_slot", "turn_number"),
-        Index("idx_snapshot_slot_turn", "save_slot", "turn_number"),
+    world_id = Column(String(100), primary_key=True)
+    slot = Column(String(20), primary_key=True)
+    head_id = Column(Integer, ForeignKey("event_log.id"), nullable=False)
+    turn_number = Column(Integer, nullable=False)
+    log_version = Column(Integer, nullable=False)
+    saved_at = Column(
+        DateTime, nullable=False, server_default=func.now(), onupdate=func.now()
     )

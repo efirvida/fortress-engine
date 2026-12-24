@@ -170,12 +170,7 @@ Un único contenedor de estado mutable:
 
 - **Diccionario de Entidades**: todos los nodos del grafo con sus componentes actualizados
 - **Libro de Banderas**: variables globales que actúan como "memoria del mundo" — cualquier condición de acceso en una arista puede consultar este libro
-- **100% serializable** a JSON/BSON. Aunque el estado completo es 100% serializable, la estrategia de persistencia canónica es **Event Sourcing** (ver sección 10). Los eventos persistidos son los 5 eventos de cambio de estado (`entity_transferred`, `entity_transformed`, `entity_combined`, `flag_set`, `entity_teleported`), más `action_resolved` solo cuando tiene `has_effects` (únicamente como auditoría). La reconstrucción carga el último snapshot del slot y aplica los eventos de cambio de estado posteriores a él; `action_resolved` se omite y un tipo de evento desconocido lanza `CorruptEventError`. Los snapshots son cachés de rendimiento; la fuente de verdad es el log de eventos.
-
-> **Estado actual:** la capa de persistencia está implementada y probada, pero el CLI aún no la conecta (`run --save` solo imprime «persistence deferred»).
-
-> **Abierto:** el contrato del log de eventos y el versionado de guardados no están definidos — ver #81. Los fallos de guardado dentro de los manejadores del bus se tragan en silencio — ver #82.
-
+- **100% serializable** a JSON/BSON. Aunque el estado completo es 100% serializable, la estrategia de persistencia canónica es **Event Sourcing** (ver sección 10). Una partida guardada es la lista de los eventos que cambiaron el estado, y cargarla es reproducirlos sobre el mundo recién leído (TDD §4.11).
 
 ### 4.6 Orquestador de Turnos
 
@@ -589,7 +584,7 @@ Las acciones se agrupan por verbo en listas YAML (17 archivos, 248 Hiper-Aristas
 | **Narrador por Plantillas V1** | Salida de texto directa desde datos del mundo |
 | **Sistema de Turnos con arquitectura multi-protagonista** | La colección `player_controlled_entities` es siempre una lista, incluso con 1 elemento; el loop itera sobre ella |
 | **Formato de Mundo YAML** | Esquema de definición de mundos con validación |
-| **Guardado/Carga vía Event Sourcing** | Log de eventos de cambio de estado, con snapshot caché |
+| **Guardado/Carga vía Event Sourcing** | Log de eventos de cambio de estado, sin snapshots |
 | **Mundo Fortaleza** | Datos de grafo completos para ambas partes (88 habitaciones, ~120 objetos, ~50 NPCs, 93 puzles) |
 | **Mundo Fortaleza jugable** | El walkthrough documentado funciona comando por comando |
 | **Texto en español preservado** | Las ~22,000 palabras del original reproducidas exactamente |
@@ -722,30 +717,22 @@ Las acciones se agrupan por verbo en listas YAML (17 archivos, 248 Hiper-Aristas
 
 ### Sistema de Guardado/Carga: Event Sourcing
 
-La fuente de verdad del guardado es un **log de eventos de cambio de estado**, no snapshots. Los eventos persistidos son los 5 eventos de cambio de estado (`entity_transferred`, `entity_transformed`, `entity_combined`, `flag_set`, `entity_teleported`), más `action_resolved` solo cuando tiene `has_effects` (únicamente como auditoría). Los eventos narrativos (`action_output`, `entity_entered`) no se registran. Reconstruir el estado (`EventSourcingSaveSystem.replay_state`) carga el último snapshot del slot y aplica directamente los eventos de cambio de estado posteriores a él; `action_resolved` se omite y un tipo de evento desconocido lanza `CorruptEventError`. El snapshot se toma al emitirse `game_saved`.
+La fuente de verdad del guardado es un **log de eventos** que solo crece; no hay snapshots. Contiene todo lo que cambia el estado y nada de narración. Las reglas están en el TDD §4.11.
 
-- El log y los snapshots se persisten en SQLite vía SQLAlchemy (tablas `event_log` y `save_snapshots`, creadas con `Base.metadata.create_all`; Alembic aún no está inicializado — ver #22)
-- Ventajas: historial completo de cambios de estado, debugging determinístico, posibilidad de "deshacer" rebobinando el log, tamaño de archivo mínimo
-- Compatible con el sistema de "rastro" original de Fortaleza (que guardaba comandos relevantes en texto)
-
-> **Abierto:** contrato del log y versionado de guardados — ver #81; fallos de guardado tragados por el bus — ver #82; decisión JSON vs SQLite — ver #97.
+- Se persiste en SQLite vía SQLAlchemy (tablas `event_log` y `save_slots`; Alembic aún no está inicializado — ver #22)
+- Ventajas: historial completo, debugging determinístico, ramas entre ranuras y archivos pequeños
+- Compatible en espíritu con el "rastro" original de Fortaleza (que guardaba comandos en texto)
 
 ### Interfaz de Persistencia (Repository)
 
-Una interfaz limpia `WorldStateRepository` (clase base abstracta) que encapsula todas las operaciones de estado:
-
 ```
 WorldStateRepository (ABC)
-├── append_event(event) → void
-├── get_event_log(since_turn: int = 0) → list[event]
-├── get_latest_turn() → int
-├── save_snapshot(state: WorldState, turn: int, save_slot: str) → void   # caché
-└── load_latest_snapshot(save_slot: str) → (WorldState, int) | None      # caché
+├── save_game(world_id, slot, events, after, turn_number, log_version) → int
+├── find_save(world_id, slot) → SavedGame | None
+└── get_history(head) → list[event]
 ```
 
-La interfaz incluye métodos de snapshot como caché para acelerar la carga. La fuente de verdad es siempre el log de eventos.
-
-Esta interfaz permite intercambiar SQLite por PostgreSQL, Redis o DynamoDB en el futuro sin tocar el código del motor. Implementación inicial: **SQLAlchemy sobre SQLite** (`persistence/sqlite_repository.py`). Futuro: backend web-capable.
+Esta interfaz permite cambiar SQLite por otro almacenamiento sin tocar el motor.
 
 ### Formato de Datos del Mundo
 

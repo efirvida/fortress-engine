@@ -10,7 +10,7 @@ from __future__ import annotations
 from collections.abc import Callable
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
 from fortress_engine.engine.episode_manager import EpisodeManager
 from fortress_engine.engine.orchestrator import TurnOrchestrator
@@ -24,6 +24,9 @@ from fortress_engine.plugins.factory import (
     create_parser,
 )
 from fortress_engine.plugins.narrator_interface import NarratorInterface
+
+if TYPE_CHECKING:
+    from fortress_engine.persistence.repository import WorldStateRepository
 
 
 @dataclass(frozen=True)
@@ -72,6 +75,7 @@ def build_session(
     narrator_name: str | None = None,
     single_episode: bool = False,
     output: Callable[[str], None] | None = None,
+    repository: WorldStateRepository | None = None,
 ) -> GameSession:
     """Load the world at *world_path* and start *episode_id*.
 
@@ -82,6 +86,7 @@ def build_session(
             the game instead of moving on.
         output: Receives every text the narrator produces, including the ones
             emitted while the episode starts.
+        repository: Where games are saved; without it saving is unavailable.
     """
     loader = EntityLoader(str(world_path))
     world_config = loader.load_world_config()
@@ -111,13 +116,16 @@ def build_session(
         language,
     )
 
-    protagonists = _load_protagonists(loader, world_config)
-    protagonist_ids = [p.entity_id for p in protagonists]
-    state = WorldState(
-        entities={p.entity_id: p for p in protagonists},
-        player_controlled_entities=protagonist_ids,
-        active_protagonist_id=protagonist_ids[0],
-    )
+    def new_state() -> WorldState:
+        protagonists = _load_protagonists(loader, world_config)
+        ids = [p.entity_id for p in protagonists]
+        return WorldState(
+            entities={p.entity_id: p for p in protagonists},
+            player_controlled_entities=ids,
+            active_protagonist_id=ids[0],
+        )
+
+    state = new_state()
 
     bus = EventBus()
     narrator.initialize(bus)
@@ -135,6 +143,15 @@ def build_session(
         str(world_path),
         bus,
     )
+    save_system = None
+    if repository is not None:
+        from fortress_engine.persistence.event_log import (
+            EventSourcingSaveSystem,
+        )
+
+        save_system = EventSourcingSaveSystem(
+            bus, repository, manager, new_state, world_config["world_id"]
+        )
     graph = manager.start_episode(episode_id, state)
     orchestrator = TurnOrchestrator(
         state=state,
@@ -144,6 +161,7 @@ def build_session(
         narrator=narrator,
         goal_evaluator=manager.goal_evaluator_for(episode_id),
         episode_manager=manager,
+        save_system=save_system,
         vocabulary=vocabulary,
         world_id=world_config["world_id"],
         defeat_flag=world_config["defeat_flag"],

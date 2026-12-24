@@ -1234,7 +1234,6 @@ def test_execute_turn_guardar_without_repository_emits_error(tmp_path):
         narrator=narrator,
         goal_evaluator=goal_eval,
         episode_manager=ep_mgr,
-        repository=None,  # no persistence layer
     )
 
     orch.execute_turn("GUARDAR 1")
@@ -1267,7 +1266,6 @@ def test_execute_turn_cargar_without_repository_emits_error(tmp_path):
         narrator=narrator,
         goal_evaluator=goal_eval,
         episode_manager=ep_mgr,
-        repository=None,
     )
 
     orch.execute_turn("CARGAR 1")
@@ -1305,7 +1303,6 @@ def test_execute_turn_guardar_bare_without_repository(tmp_path):
         narrator=narrator,
         goal_evaluator=goal_eval,
         episode_manager=ep_mgr,
-        repository=None,
     )
 
     orch.execute_turn("guardar")
@@ -1337,7 +1334,6 @@ def test_execute_turn_cargar_bare_without_repository(tmp_path):
         narrator=narrator,
         goal_evaluator=goal_eval,
         episode_manager=ep_mgr,
-        repository=None,
     )
 
     orch.execute_turn("cargar")
@@ -2108,108 +2104,6 @@ def test_execute_turn_grupo_with_ghost_entities(tmp_path):
 
 
 # ===================================================================
-# Repository present (GUARDAR/CARGAR without error)
-# ===================================================================
-
-
-class _MockRepository:
-    """Minimal mock repository that does nothing."""
-
-
-def test_execute_turn_guardar_with_repository(tmp_path):
-    """GUARDAR with repository and save_system emits game_saved."""
-    from fortress_engine.engine.orchestrator import TurnOrchestrator
-
-    state, graph, bus, ep_mgr, goal_eval = _setup_orchestrator(tmp_path)
-
-    received: list[EngineEvent] = []
-    bus.subscribe("*", lambda e: received.append(e))
-    narrator = _StubNarrator()
-
-    parser = _StubParser(ParsedCommand(subject="hero", verb="mirar", target=None))
-
-    repo = _MockRepository()
-    # A minimal save_system stub that satisfies the type check.
-    class _StubSaveSystem:
-        pass
-    save_sys = _StubSaveSystem()
-
-    orch = TurnOrchestrator(
-        state=state,
-        graph=graph,
-        event_bus=bus,
-        parser=parser,
-        narrator=narrator,
-        goal_evaluator=goal_eval,
-        episode_manager=ep_mgr,
-        repository=repo,
-        save_system=save_sys,
-    )
-
-    orch.execute_turn("GUARDAR 1")
-
-    # No error when both repository and save_system are present.
-    error_events = [e for e in received if e.type == ERROR_OUTPUT]
-    assert len(error_events) == 0
-
-    # game_saved emitted.
-    saved_events = [e for e in received if e.type == "game_saved"]
-    assert len(saved_events) == 1
-    assert saved_events[0].payload["save_slot"] == "slot_1"
-
-
-def test_execute_turn_cargar_with_repository(tmp_path):
-    """CARGAR with repository, save_system, and a snapshot emits game_loaded."""
-    from fortress_engine.engine.orchestrator import TurnOrchestrator
-
-    state, graph, bus, ep_mgr, goal_eval = _setup_orchestrator(tmp_path)
-
-    received: list[EngineEvent] = []
-    bus.subscribe("*", lambda e: received.append(e))
-    narrator = _StubNarrator()
-
-    parser = _StubParser(ParsedCommand(subject="hero", verb="mirar", target=None))
-
-    # A mock repo that has a snapshot so the slot "exists".
-    class _MockRepoWithSnapshot:
-        def load_latest_snapshot(self, save_slot):
-            return (WorldState(turn_number=3), 3)
-        def get_event_log(self, since_turn=0):
-            return []
-
-    repo = _MockRepoWithSnapshot()
-
-    class _StubSaveSystem:
-        def replay_state(self, st, slot, graph=None):
-            return st
-
-    save_sys = _StubSaveSystem()
-
-    orch = TurnOrchestrator(
-        state=state,
-        graph=graph,
-        event_bus=bus,
-        parser=parser,
-        narrator=narrator,
-        goal_evaluator=goal_eval,
-        episode_manager=ep_mgr,
-        repository=repo,
-        save_system=save_sys,
-    )
-
-    orch.execute_turn("CARGAR 1")
-
-    # No error when both are present and snapshot exists.
-    error_events = [e for e in received if e.type == ERROR_OUTPUT]
-    assert len(error_events) == 0
-
-    # game_loaded emitted.
-    loaded_events = [e for e in received if e.type == "game_loaded"]
-    assert len(loaded_events) == 1
-    assert loaded_events[0].payload["save_slot"] == "slot_1"
-
-
-# ===================================================================
 # Priority fallback — loop back-edge (orchestrator.py 159->158)
 # ===================================================================
 
@@ -2741,17 +2635,17 @@ def test_parse_save_slot_strips_vocabulary_surface(tmp_path):
     from fortress_engine.engine.orchestrator import _parse_save_slot
 
     # With default (no surfaces arg) — uses hardcoded Spanish/English defaults
-    assert _parse_save_slot("guardar 2") == "slot_2"
+    assert _parse_save_slot("guardar 2") == "2"
 
     # With custom surfaces (English only)
-    assert _parse_save_slot("save 3", surfaces={"save", "load"}) == "slot_3"
-    assert _parse_save_slot("load 2", surfaces={"save", "load"}) == "slot_2"
-    assert _parse_save_slot("save", surfaces={"save", "load"}) == "slot_1"
-    assert _parse_save_slot("guardar 1", surfaces={"save", "load"}) == "slot_1"  # unrecognized → slot_1
+    assert _parse_save_slot("save 3", surfaces={"save", "load"}) == "3"
+    assert _parse_save_slot("load 2", surfaces={"save", "load"}) == "2"
+    assert _parse_save_slot("save", surfaces={"save", "load"}) == "1"
+    assert _parse_save_slot("guardar 1", surfaces={"save", "load"}) == "1"  # unrecognized → slot_1
     assert _parse_save_slot("save 99", surfaces={"save", "load"}) is None  # out of range
 
     # Non-numeric suffix with custom surfaces
-    assert _parse_save_slot("save xyz", surfaces={"save", "load"}) == "slot_1"
+    assert _parse_save_slot("save xyz", surfaces={"save", "load"}) is None
 
 
 def test_episode_completed_constant_import(tmp_path):
@@ -2817,7 +2711,7 @@ def test_error_output_no_message_in_save_load_paths(tmp_path):
         state=state, graph=graph, event_bus=bus,
         parser=parser, narrator=narrator,
         goal_evaluator=goal_eval, episode_manager=ep_mgr,
-        repository=None, save_system=None,
+        save_system=None,
     )
 
     orch.execute_turn("guardar")

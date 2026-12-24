@@ -50,63 +50,17 @@ class EpisodeManager:
     # ------------------------------------------------------------------
 
     def start_episode(self, episode_id: str, state: WorldState) -> DualGraphEngine:
-        """Load the episode from disk, populate *state*, and return the graph.
+        """Enter the episode and announce it.
 
-        Actions performed:
-        1. Load episode data (rooms, items, NPCs, macro/hyper edges) via
-           :class:`~fortress_engine.entities.loader.EntityLoader`.
-        2. Replace the entities in *state*: only the protagonists and what
-           they carry survive (tdd.md §3.5, rules E3 and E4).
-        3. Build a fresh :class:`~fortress_engine.engine.graph.DualGraphEngine`
-           from rooms and macro edges.
-        4. Register the episode's hyper edges.
-        5. Teleport the active protagonist to ``start_anchor``.
-        6. Emit ``episode_started``.
+        Emits ``episode_started`` and then ``entity_entered`` for the active
+        protagonist.
 
         Returns:
-            The constructed ``DualGraphEngine``.
+            The graph of the episode.
         """
-        from fortress_engine.entities.loader import EntityLoader
-        from fortress_engine.engine.graph import DualGraphEngine
-
         episode = self._episodes[episode_id]
-
-        loader = EntityLoader(self._world_path)
-
-        # Load episode data from disk.
-        data = loader.load_episode_data(episode_id, episode)
-        shared = loader.load_shared_entities()
-
-        # An episode inherits nothing implicitly: ids may repeat between
-        # episodes and must not leak from one into the next.
-        kept = self._protagonists_and_belongings(state)
-        state.entities.clear()
-        for ent in shared + data["entities"]:
-            state.entities[ent.entity_id] = ent
-        state.entities.update(kept)
-        state.opened_passages.clear()
-
-        # Build macro graph.
-        graph = DualGraphEngine()
-        graph.build_macro_graph(data["entities"], data["macro_edges"])
-
-        for he in data["hyper_edges"]:
-            graph.add_hyper_edge(he)
-
-        # Teleport the active protagonist to the episode start_anchor.
-        protagonist = state.get_entity(state.active_protagonist_id)
-        from_anchor = protagonist.spatial_anchor
-        protagonist.spatial_anchor = episode.start_anchor
-
-        # Idle protagonists keep their anchor only if this episode has it.
-        for p_id in state.player_controlled_entities:
-            idle = state.get_entity(p_id)
-            if idle.spatial_anchor not in state.entities:
-                idle.spatial_anchor = episode.start_anchor
-
-        # Update state metadata.
-        state.current_episode_id = episode_id
-        state.turn_number = 0
+        from_anchor = state.get_entity(state.active_protagonist_id).spatial_anchor
+        graph = self.enter_episode(episode_id, state)
 
         # Emit episode_started.
         self._event_bus.emit(
@@ -146,7 +100,70 @@ class EpisodeManager:
             )
         )
 
-        return graph  # type: ignore[return-value]
+        return graph
+
+    def enter_episode(
+        self, episode_id: str, state: WorldState
+    ) -> DualGraphEngine:
+        """Load the episode from disk, populate *state*, and return the graph.
+
+        Silent, so replaying a saved game can use it too.
+
+        Actions performed:
+        1. Load episode data (rooms, items, NPCs, macro/hyper edges) via
+           :class:`~fortress_engine.entities.loader.EntityLoader`.
+        2. Replace the entities in *state*: only the protagonists and what
+           they carry survive (tdd.md §3.5, rules E3 and E4).
+        3. Build a fresh :class:`~fortress_engine.engine.graph.DualGraphEngine`
+           from rooms and macro edges.
+        4. Register the episode's hyper edges.
+        5. Teleport the active protagonist to ``start_anchor``.
+
+        Returns:
+            The constructed ``DualGraphEngine``.
+        """
+        from fortress_engine.entities.loader import EntityLoader
+        from fortress_engine.engine.graph import DualGraphEngine
+
+        episode = self._episodes[episode_id]
+
+        loader = EntityLoader(self._world_path)
+
+        # Load episode data from disk.
+        data = loader.load_episode_data(episode_id, episode)
+        shared = loader.load_shared_entities()
+
+        # An episode inherits nothing implicitly: ids may repeat between
+        # episodes and must not leak from one into the next.
+        kept = self._protagonists_and_belongings(state)
+        state.entities.clear()
+        for ent in shared + data["entities"]:
+            state.entities[ent.entity_id] = ent
+        state.entities.update(kept)
+        state.opened_passages.clear()
+
+        # Build macro graph.
+        graph = DualGraphEngine()
+        graph.build_macro_graph(data["entities"], data["macro_edges"])
+
+        for he in data["hyper_edges"]:
+            graph.add_hyper_edge(he)
+
+        # Teleport the active protagonist to the episode start_anchor.
+        protagonist = state.get_entity(state.active_protagonist_id)
+        protagonist.spatial_anchor = episode.start_anchor
+
+        # Idle protagonists keep their anchor only if this episode has it.
+        for p_id in state.player_controlled_entities:
+            idle = state.get_entity(p_id)
+            if idle.spatial_anchor not in state.entities:
+                idle.spatial_anchor = episode.start_anchor
+
+        # Update state metadata.
+        state.current_episode_id = episode_id
+        state.turn_number = 0
+
+        return graph
 
     def transition_to_next(
         self,
@@ -172,18 +189,13 @@ class EpisodeManager:
 
         next_id = next_ep.id
 
-        # 1. Apply carry_over from the current episode definition.
-        #    This drops unwanted items and clears unwanted flags.
-        self.apply_carry_over(current.carry_over, state)
+        # 1. Apply the current episode's carry_over.
+        self.leave_episode(current_episode_id, state)
 
-        # 2. Every protagonist arrives at the next episode's start_anchor.
-        for p_id in state.player_controlled_entities:
-            state.get_entity(p_id).spatial_anchor = None
-
-        # 3. Unload the current graph.
+        # 2. Unload the current graph.
         self.unload_graph(current_graph)
 
-        # 4. Emit episode_transition (before loading the new episode).
+        # 3. Emit episode_transition (before loading the new episode).
         self._event_bus.emit(
             EngineEvent.create(
                 EPISODE_TRANSITION,
@@ -201,8 +213,17 @@ class EpisodeManager:
             )
         )
 
-        # 5. Load the next episode.
+        # 4. Load the next episode.
         return self.start_episode(next_id, state)
+
+    def leave_episode(self, episode_id: str, state: WorldState) -> None:
+        """Apply the episode's carry-over and take the protagonists out of it.
+
+        They all arrive together at the next episode's ``start_anchor``.
+        """
+        self.apply_carry_over(self._episodes[episode_id].carry_over, state)
+        for p_id in state.player_controlled_entities:
+            state.get_entity(p_id).spatial_anchor = None
 
     @staticmethod
     def _protagonists_and_belongings(state: WorldState) -> dict[str, Entity]:

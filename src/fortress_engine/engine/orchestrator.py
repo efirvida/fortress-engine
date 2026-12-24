@@ -46,12 +46,11 @@ from fortress_engine.events.event_types import (
     PASSAGE_OPENED,
     PROTAGONISTS_LISTED,
     PROTAGONIST_SWITCHED,
-    SAVE_REPLAY_ENDED,
-    SAVE_REPLAY_STARTED,
     TURN_STARTED,
     TURN_ENDED,
     EngineEvent,
 )
+from fortress_engine.persistence.repository import RepositoryError
 
 if TYPE_CHECKING:
     from fortress_engine.engine.goal_evaluator import GoalEvaluator
@@ -59,7 +58,6 @@ if TYPE_CHECKING:
     from fortress_engine.engine.episode_manager import EpisodeManager
     from fortress_engine.plugins.parser_interface import ParserInterface
     from fortress_engine.plugins.narrator_interface import NarratorInterface
-    from fortress_engine.persistence.repository import WorldStateRepository
     from fortress_engine.persistence.event_log import EventSourcingSaveSystem
     from fortress_engine.entities.loader import Vocabulary
 
@@ -100,8 +98,8 @@ def _parse_save_slot(
     """Extract a valid save-slot name from a lowercased command string.
 
     Returns:
-        ``"slot_1"``, ``"slot_2"``, ``"slot_3"`` for valid slots,
-        or ``None`` for invalid slot numbers.
+        ``"1"`` (also when no slot is named), ``"2"`` or
+        ``"3"``; ``None`` for anything else.
     """
     # Build the set of prefix surfaces to try.
     prefixes = surfaces or {"guardar", "cargar", "save", "load"}
@@ -111,15 +109,15 @@ def _parse_save_slot(
         if raw_lower.startswith(prefix):
             rest = raw_lower[len(prefix):].strip()
             if not rest:
-                return "slot_1"  # bare command → default slot
+                return "1"  # bare command → default slot
             try:
                 num = int(rest)
             except ValueError:
-                return "slot_1"  # non-numeric suffix → treat as slot_1
+                return None
             if 1 <= num <= 3:
-                return f"slot_{num}"
+                return str(num)
             return None  # out of range
-    return "slot_1"  # pragma: no cover — only called for save/load commands
+    return "1"  # pragma: no cover — only called for save/load commands
 
 
 class TurnOrchestrator:
@@ -134,7 +132,6 @@ class TurnOrchestrator:
         narrator: NarratorInterface,
         goal_evaluator: GoalEvaluator,
         episode_manager: EpisodeManager,
-        repository: WorldStateRepository | None = None,
         save_system: EventSourcingSaveSystem | None = None,
         vocabulary: "Vocabulary | None" = None,
         world_id: str = "",
@@ -147,7 +144,6 @@ class TurnOrchestrator:
         self._narrator = narrator
         self._goal_evaluator = goal_evaluator
         self._episode_manager = episode_manager
-        self._repository = repository
         self._save_system = save_system
         self._vocabulary = vocabulary
         self._world_id = world_id
@@ -859,6 +855,67 @@ class TurnOrchestrator:
                 surfaces.add(s.lower())
         return surfaces
 
+    def save_game(self, slot: str) -> bool:
+        """Store the game in *slot*; tell the player and the caller how it went."""
+        if self._save_system is None:
+            return self._saving_failed("no_repository", command="save")
+        turn_number = self._state.turn_number
+        try:
+            self._save_system.save(slot, turn_number)
+        except RepositoryError as exc:
+            return self._saving_failed(
+                "save_failed", slot=slot, reason=str(exc)
+            )
+        self._emit(GAME_SAVED, {"save_slot": slot, "turn_number": turn_number})
+        return True
+
+    def load_game(self, slot: str) -> bool:
+        """Continue the game in *slot*; if it fails, the current one goes on."""
+        if self._save_system is None:
+            return self._saving_failed("no_repository", command="load")
+        state = self._state
+        try:
+            graph = self._save_system.load(slot, state)
+        except RepositoryError as exc:
+            return self._saving_failed(
+                "load_failed", slot=slot, reason=str(exc)
+            )
+        if graph is None:
+            return self._saving_failed("missing_slot", slot=slot)
+
+        self._graph = graph
+        self._goal_evaluator = self._episode_manager.goal_evaluator_for(
+            state.current_episode_id
+        )
+        self._emit(
+            GAME_LOADED, {"save_slot": slot, "turn_number": state.turn_number}
+        )
+        # Show the player where the game was left.
+        anchor = state.get_entity(state.active_protagonist_id).spatial_anchor
+        if anchor is not None and state.entity_exists(anchor):
+            self._emit(
+                ENTITY_ENTERED,
+                {
+                    "entity_id": state.active_protagonist_id,
+                    "entity_name": state.get_entity(anchor).name,
+                    "from_anchor_id": None,
+                    "to_anchor_id": anchor,
+                    "protagonist_id": state.active_protagonist_id,
+                },
+            )
+        return True
+
+    def _saving_failed(self, error_code: str, **data: Any) -> bool:
+        self._emit(
+            ERROR_OUTPUT,
+            {
+                "error_code": error_code,
+                "data": data,
+                "protagonist_id": self._state.active_protagonist_id,
+            },
+        )
+        return False
+
     def _handle_system_command(
         self, raw_text: str, kind: str, protagonist_id: str
     ) -> None:
@@ -880,91 +937,14 @@ class TurnOrchestrator:
             )
             return
 
-        if kind == "save":
-            if self._repository is None or self._save_system is None:
-                self._emit(
-                    ERROR_OUTPUT,
-                    {
-                        "error_code": "no_repository",
-                        "data": {"command": "save"},
-                        "protagonist_id": protagonist_id,
-                    },
-                )
-                return
-
+        if kind in ("save", "load"):
             slot = _parse_save_slot(lower, surfaces=self._get_save_surfaces())
-            if slot is None:
-                self._emit(
-                    ERROR_OUTPUT,
-                    {
-                        "error_code": "invalid_slot",
-                        "data": {"slot": lower},
-                        "protagonist_id": protagonist_id,
-                    },
-                )
-                return
-
-            self._emit(
-                GAME_SAVED,
-                {
-                    "save_slot": slot,
-                    "turn_number": state.turn_number,
-                },
-            )
-            return
-
-        if kind == "load":
-            if self._repository is None or self._save_system is None:
-                self._emit(
-                    ERROR_OUTPUT,
-                    {
-                        "error_code": "no_repository",
-                        "data": {"command": "load"},
-                        "protagonist_id": protagonist_id,
-                    },
-                )
-                return
-
-            slot = _parse_save_slot(lower, surfaces=self._get_save_surfaces())
-            if slot is None:
-                self._emit(
-                    ERROR_OUTPUT,
-                    {
-                        "error_code": "invalid_slot",
-                        "data": {"slot": lower},
-                        "protagonist_id": protagonist_id,
-                    },
-                )
-                return
-
-            # Reject missing slot — no snapshot AND no events.
-            snapshot = self._repository.load_latest_snapshot(slot)
-            if snapshot is None:
-                events = self._repository.get_event_log(since_turn=0)
-                if not events:
-                    self._emit(
-                        ERROR_OUTPUT,
-                        {
-                            "error_code": "missing_slot",
-                            "data": {"slot": slot},
-                            "protagonist_id": protagonist_id,
-                        },
-                    )
-                    return
-
-            # Replay state — the save system emits SAVE_REPLAY_STARTED/ENDED
-            # and mutates state in place.
-            self._state = self._save_system.replay_state(
-                self._state, slot, self._graph
-            )
-
-            self._emit(
-                GAME_LOADED,
-                {
-                    "save_slot": slot,
-                    "turn_number": state.turn_number,
-                },
-            )
+            if self._save_system is not None and slot is None:
+                self._saving_failed("invalid_slot", slot=lower)
+            elif kind == "save":
+                self.save_game(slot or "")
+            else:
+                self.load_game(slot or "")
             return
 
         if kind == "switch":

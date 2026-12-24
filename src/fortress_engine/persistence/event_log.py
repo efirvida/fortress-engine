@@ -1,254 +1,216 @@
-"""EventSourcingSaveSystem — EventBus subscriber that persists state-change events
-and provides snapshot-first replay.
+"""EventSourcingSaveSystem — a game is the list of the events that changed it.
 
-TDD §4.11 — the save system bridges the EventBus and the WorldStateRepository,
-filtering persistable events and coordinating snapshot-on-save.
+TDD §4.11.  Saving stores the events since the last save; loading replays the
+whole list, in silence, over a world freshly read from disk.
 """
 
 from __future__ import annotations
 
-from typing import Callable, TYPE_CHECKING
+from collections.abc import Callable
+from typing import TYPE_CHECKING
 
 from fortress_engine.events.event_types import (
-    ENTITY_TRANSFERRED,
-    ENTITY_TRANSFORMED,
+    ACTION_RESOLVED,
     ENTITY_COMBINED,
     ENTITY_TELEPORTED,
+    ENTITY_TRANSFERRED,
+    ENTITY_TRANSFORMED,
+    EPISODE_STARTED,
+    EPISODE_TRANSITION,
     EVENT_CATEGORIES,
     FLAG_SET,
-    GAME_SAVED,
     PASSAGE_OPENED,
+    PROTAGONIST_SWITCHED,
     SAVE_REPLAY_ENDED,
     SAVE_REPLAY_STARTED,
     EngineEvent,
 )
+from fortress_engine.persistence.repository import (
+    CorruptEventError,
+    IncompatibleSaveError,
+    WorldStateRepository,
+)
 
 if TYPE_CHECKING:
+    from fortress_engine.engine.episode_manager import EpisodeManager
+    from fortress_engine.engine.graph import DualGraphEngine
     from fortress_engine.engine.state import WorldState
     from fortress_engine.events.event_bus import EventBus
-    from fortress_engine.persistence.repository import WorldStateRepository
 
+#: Bump it whenever the meaning or payload of a persisted event changes.
+LOG_VERSION: int = 1
 
-# ---------------------------------------------------------------------------
-# Persistable filter — same logic as sqlite_repository._is_persistable
-# ---------------------------------------------------------------------------
-
-# State-change events are always persistable.
-_STATE_CHANGE_TYPES: frozenset[str] = frozenset(
-    EVENT_CATEGORIES["state_change"]
+#: Everything that changes the WorldState.
+REPLAYED_TYPES: frozenset[str] = frozenset(
+    [
+        *EVENT_CATEGORIES["state_change"],
+        EPISODE_STARTED,
+        EPISODE_TRANSITION,
+        PROTAGONIST_SWITCHED,
+    ]
 )
 
 
-def _is_persistable(event: EngineEvent) -> bool:
-    """Return True if *event* should be recorded in the event log."""
-    etype: str = event.type
+def is_persistable(event: EngineEvent) -> bool:
+    """Tell whether *event* belongs in the log.
 
-    if etype in _STATE_CHANGE_TYPES:
-        return True
-
-    if etype == "action_resolved":
-        return bool(event.payload.get("has_effects"))
-
-    return False
-
-
-# ---------------------------------------------------------------------------
-# Replay helpers — apply state-change events directly to state
-# ---------------------------------------------------------------------------
-
-
-def _apply_state_change(
-    state: WorldState, event: EngineEvent, graph: object | None = None
-) -> None:
-    """Apply a single state-change event to *state* in place.
-
-    This mutates state WITHOUT emitting through EventBus.  Only the
-    canonical state-change event types are handled; unknown types raise
-    ValueError.
+    Resolved actions with effects are kept for auditing; replay skips them.
     """
-    etype = event.type
+    if event.type == ACTION_RESOLVED:
+        return bool(event.payload.get("has_effects"))
+    return event.type in REPLAYED_TYPES
+
+
+def apply_event(state: WorldState, event: EngineEvent) -> None:
+    """Apply an event that happens within an episode to *state*.
+
+    Raises:
+        ValueError: If *event* is not one of them.
+    """
     payload = event.payload
 
-    if etype == ENTITY_TRANSFERRED:
+    if event.type == ENTITY_TRANSFERRED:
         entity = state.get_entity(payload["entity_id"])
         entity.spatial_anchor = payload["to_container_id"]
-
-    elif etype == ENTITY_TRANSFORMED:
+    elif event.type == ENTITY_TRANSFORMED:
         entity = state.get_entity(payload["entity_id"])
         entity.components[payload["component_key"]] = payload["new_value"]
-
-    elif etype == ENTITY_COMBINED:
-        # Infer anchor from first input entity's current location.
-        input_ids: list[str] = payload["input_entity_ids"]
-        if input_ids:
-            first_input = state.get_entity(input_ids[0])
-            anchor = first_input.spatial_anchor
-        else:
-            anchor = None  # pragma: no cover — unreachable for valid events
-
-        # Destroy inputs (send to limbo).
-        for eid in input_ids:
-            state.get_entity(eid).spatial_anchor = None
-
-        # Anchor output.
+    elif event.type == ENTITY_COMBINED:
+        for entity_id in payload["input_entity_ids"]:
+            state.get_entity(entity_id).spatial_anchor = None
         output = state.get_entity(payload["output_entity_id"])
-        output.spatial_anchor = anchor
-
-    elif etype == FLAG_SET:
+        output.spatial_anchor = payload["anchor_id"]
+    elif event.type == FLAG_SET:
         state.set_flag(payload["flag_name"], payload["new_value"])
-
-    elif etype == ENTITY_TELEPORTED:
+    elif event.type == ENTITY_TELEPORTED:
         entity = state.get_entity(payload["entity_id"])
         entity.spatial_anchor = payload["to_anchor_id"]
-
-    elif etype == PASSAGE_OPENED:
+    elif event.type == PASSAGE_OPENED:
         state.opened_passages.update(payload["macro_edge_ids"])
-
-    else:  # pragma: no cover — dispatch covers all _STATE_CHANGE_TYPES
-        raise ValueError(f"Unknown state-change event type: {etype}")
-
-
-# ---------------------------------------------------------------------------
-# EventSourcingSaveSystem
-# ---------------------------------------------------------------------------
+    elif event.type == PROTAGONIST_SWITCHED:
+        state.active_protagonist_id = payload["to_protagonist_id"]
+    else:
+        raise ValueError(f"unknown event type '{event.type}'")
 
 
 class EventSourcingSaveSystem:
-    """Subscribes to EventBus to persist state-change events and snapshot on save.
+    """Remembers the current game and stores or recovers it on demand.
+
+    Must be created before the first episode starts: its ``episode_started``
+    is the first event of every game.
 
     Parameters:
-        event_bus: The bus to subscribe to.
-        repository: Where events and snapshots are stored.
-        state_provider: Optional callable returning the current WorldState.
-            Required for snapshot-on-save (the ``game_saved`` handler needs it).
-            When absent, ``game_saved`` is a no-op.
+        new_state: Returns the WorldState a new game starts from.
     """
 
     def __init__(
         self,
         event_bus: EventBus,
         repository: WorldStateRepository,
-        state_provider: Callable[[], WorldState] | None = None,
+        episode_manager: EpisodeManager,
+        new_state: Callable[[], WorldState],
+        world_id: str,
     ) -> None:
         self._event_bus = event_bus
         self._repository = repository
-        self._state_provider = state_provider
-
-        # Subscribe to all events — persist persistable ones.
+        self._episode_manager = episode_manager
+        self._new_state = new_state
+        self._world_id = world_id
+        self._unsaved: list[EngineEvent] = []
+        self._head: int | None = None
         event_bus.subscribe("*", self._on_event)
-        # Subscribe to game_saved — snapshot on save.
-        event_bus.subscribe(GAME_SAVED, self._on_game_saved)
-
-    # ------------------------------------------------------------------
-    # Subscribers
-    # ------------------------------------------------------------------
 
     def _on_event(self, event: EngineEvent) -> None:
-        """Wildcard handler: persist persistable events to the event log."""
-        if _is_persistable(event):
-            self._repository.append_event(event)
+        if is_persistable(event):
+            self._unsaved.append(event)
 
-    def _on_game_saved(self, event: EngineEvent) -> None:
-        """game_saved handler: snapshot current state.
+    def save(self, slot: str, turn_number: int) -> None:
+        """Store the current game in *slot*.
 
-        The *event* payload carries ``save_slot`` (default ``"slot_1"``).
-        The actual state is obtained from ``self._state_provider``.
+        Raises:
+            RepositoryError: If it could not be stored.  The game goes on and
+                a later save stores everything.
         """
-        if self._state_provider is None:
-            return
+        self._head = self._repository.save_game(
+            self._world_id,
+            slot,
+            self._unsaved,
+            self._head,
+            turn_number,
+            LOG_VERSION,
+        )
+        self._unsaved = []
 
-        state = self._state_provider()
-        save_slot = event.payload.get("save_slot", "slot_1")
-        self._repository.save_snapshot(state, state.turn_number, save_slot)
-
-    # ------------------------------------------------------------------
-    # Replay
-    # ------------------------------------------------------------------
-
-    def replay_state(
-        self, state: WorldState, save_slot: str, graph: object | None = None
-    ) -> WorldState:
-        """Load *save_slot* and replay events into *state*.
-
-        Algorithm (design §Replay owner):
-          1. Emit ``SAVE_REPLAY_STARTED``.
-          2. Load the latest snapshot for *save_slot*.
-          3. If a snapshot exists, copy its fields into *state* and set
-             ``since_turn`` to the snapshot turn.
-          4. Otherwise, start from the current (presumably fresh) state and
-             ``since_turn=0``.
-          5. Fetch events with ``turn_number > since_turn`` from the log.
-          6. Apply each state-change event directly to *state* — **no**
-             EventBus re-emission.
-          7. Emit ``SAVE_REPLAY_ENDED``.
-
-        Only ``SAVE_REPLAY_STARTED`` and ``SAVE_REPLAY_ENDED`` are emitted
-        during replay.  No state-change, narration, or action events are
-        re-emitted.
+    def load(
+        self, slot: str, state: WorldState
+    ) -> DualGraphEngine | None:
+        """Turn *state* into the game saved in *slot*.
 
         Returns:
-            The mutated *state* (same object).
+            The graph of the saved episode, or ``None`` if the slot is empty.
+
+        Raises:
+            RepositoryError: If the save cannot be recovered; *state* is left
+                as it was.
         """
-        # 1. Boundary start.
+        saved = self._repository.find_save(self._world_id, slot)
+        if saved is None:
+            return None
+        if saved.log_version != LOG_VERSION:
+            raise IncompatibleSaveError(saved.log_version, LOG_VERSION)
+
+        self._announce(SAVE_REPLAY_STARTED, slot, state.turn_number)
+        try:
+            restored, graph = self.replay(
+                self._repository.get_history(saved.head)
+            )
+            restored.turn_number = saved.turn_number
+            state.replace_with(restored)
+        finally:
+            self._announce(SAVE_REPLAY_ENDED, slot, state.turn_number)
+
+        self._head = saved.head
+        self._unsaved = []
+        return graph
+
+    def replay(
+        self, history: list[EngineEvent]
+    ) -> tuple[WorldState, DualGraphEngine]:
+        """Rebuild the state and the graph that *history* leads to.
+
+        Nothing goes through the EventBus.
+
+        Raises:
+            CorruptEventError: If an event does not fit the world, e.g.
+                because the world changed after the game was saved.
+        """
+        state = self._new_state()
+        graph: DualGraphEngine | None = None
+        for event in history:
+            try:
+                if event.type == ACTION_RESOLVED:
+                    continue
+                if event.type == EPISODE_TRANSITION:
+                    self._episode_manager.leave_episode(
+                        event.payload["from_episode_id"], state
+                    )
+                elif event.type == EPISODE_STARTED:
+                    graph = self._episode_manager.enter_episode(
+                        event.payload["episode_id"], state
+                    )
+                else:
+                    apply_event(state, event)
+            except (KeyError, TypeError, ValueError) as exc:
+                raise CorruptEventError(str(event.event_id), str(exc)) from exc
+        if graph is None:
+            raise CorruptEventError("-", "the history starts no episode")
+        return state, graph
+
+    def _announce(self, event_type: str, slot: str, turn_number: int) -> None:
         self._event_bus.emit(
             EngineEvent.create(
-                SAVE_REPLAY_STARTED,
-                state.turn_number,
-                {"save_slot": save_slot},
+                event_type,
+                turn_number,
+                {"save_slot": slot, "turn_number": turn_number},
             )
         )
-
-        # 2. Load snapshot.
-        snapshot = self._repository.load_latest_snapshot(save_slot)
-
-        if snapshot is not None:
-            saved_state, snapshot_turn = snapshot
-            # Copy snapshot fields into the existing state object.
-            state.entities = saved_state.entities
-            state.flag_book = saved_state.flag_book
-            state.player_controlled_entities = list(
-                saved_state.player_controlled_entities
-            )
-            state.active_protagonist_id = saved_state.active_protagonist_id
-            state.current_episode_id = saved_state.current_episode_id
-            state.turn_number = saved_state.turn_number
-            state.opened_passages = saved_state.opened_passages
-            since_turn = snapshot_turn
-        else:
-            since_turn = 0
-
-        # 3. Replay tail events (direct mutation, no EventBus).
-        events = self._repository.get_event_log(since_turn)
-        for event in events:
-            if event.type in _STATE_CHANGE_TYPES:
-                _apply_state_change(state, event, graph)
-            elif event.type == "action_resolved":
-                # action_resolved is persistable but has no state effect
-                # during replay — skip it.
-                pass
-            else:
-                # Unknown event type in log — corruption.
-                from fortress_engine.persistence.repository import (
-                    CorruptEventError,
-                )
-                raise CorruptEventError(
-                    str(event.event_id),
-                    f"unknown event type '{event.type}' in event log",
-                )
-            # Update turn_number to track progress.
-            if event.turn_number > state.turn_number:
-                state.turn_number = event.turn_number
-
-        # 4. Boundary end.
-        self._event_bus.emit(
-            EngineEvent.create(
-                SAVE_REPLAY_ENDED,
-                state.turn_number,
-                {
-                    "save_slot": save_slot,
-                    "turn_number": state.turn_number,
-                },
-            )
-        )
-
-        return state

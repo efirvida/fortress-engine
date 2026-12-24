@@ -217,10 +217,10 @@ class TestAuditGraphOutput:
         code, captured = _run_cli(["audit-graph", str(world)], capsys)
         assert code == 1
         lines = captured.out.splitlines()
-        assert lines[0] == "ERROR (2)"
-        assert lines[1].startswith("  [isolated_room] ")
-        assert lines[2].startswith("  [start_anchor_missing] ")
-        assert lines[3] == "WARN (1)"
+        assert lines[0] == "ERROR (1)"
+        assert lines[1].startswith("  [start_anchor_missing] ")
+        assert lines[2] == "WARN (2)"
+        assert lines[3].startswith("  [isolated_room] ")
         assert lines[4].startswith("  [unreachable_room] ")
 
     def test_info_hidden_without_include_info(self, tmp_path, capsys):

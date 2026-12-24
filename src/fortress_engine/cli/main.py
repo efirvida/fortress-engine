@@ -16,6 +16,7 @@ from typing import Any
 
 from fortress_engine.engine.session import GameSession, build_session
 from fortress_engine.entities.loader import EntityLoader
+from fortress_engine.persistence import SQLiteWorldStateRepository
 from fortress_engine.events.event_types import (
     EPISODE_COMPLETED,
     GAME_COMPLETED,
@@ -35,6 +36,7 @@ def _build_engine(
     narrator_name: str | None = None,
     episode_id: str | None = None,
     output: Callable[[str], None] | None = None,
+    saves: Path | None = None,
 ) -> GameSession:
     """Validate the world and build its session.
 
@@ -57,6 +59,7 @@ def _build_engine(
             parser_name=parser_name,
             narrator_name=narrator_name,
             output=output,
+            repository=SQLiteWorldStateRepository(saves) if saves else None,
         )
     except Exception as e:
         print(f"Error building engine: {e}", file=sys.stderr)
@@ -79,7 +82,14 @@ def main() -> None:
     # run subcommand
     run_parser = subparsers.add_parser("run", help="Run an interactive session")
     run_parser.add_argument("world_path", help="Path to the world directory")
-    run_parser.add_argument("--save", metavar="SLOT", help="Save game to slot (deferred)")
+    run_parser.add_argument(
+        "--load", metavar="SLOT", type=int, choices=(1, 2, 3),
+        help="Continue the game saved in SLOT (1-3)",
+    )
+    run_parser.add_argument(
+        "--saves", metavar="FILE", default="saves/games.db",
+        help="Where games are saved (default: saves/games.db)",
+    )
     run_parser.add_argument("--parser", default=None, help="Parser plugin (default: the world's)")
     run_parser.add_argument("--narrator", default=None, help="Narrator plugin (default: the world's)")
 
@@ -168,16 +178,24 @@ def cmd_run(args: argparse.Namespace) -> None:
     Builds the engine, then loops on input("> ") until EOF, Ctrl+C, quit or
     the end of the game.
     """
+    # A continued game must not begin with the introduction of a new one.
+    muted = args.load is not None
+
+    def show(text: str) -> None:
+        if not muted:
+            print(text)
+
     bundle = _build_engine(
         args.world_path,
         parser_name=args.parser,
         narrator_name=args.narrator,
-        output=print,
+        output=show,
+        saves=Path(args.saves),
     )
-
-    # Save acknowledgment
-    if args.save:
-        print(f"Saving to slot '{args.save}'... (persistence deferred)")
+    if args.load is not None:
+        muted = False
+        if not bundle.orchestrator.load_game(str(args.load)):
+            raise SystemExit(1)
 
     # The session ends when the engine says so (tdd.md §4.1, rule T7).
     ending_events: list[EngineEvent] = []

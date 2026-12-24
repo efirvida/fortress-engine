@@ -249,12 +249,12 @@ class TestFindingCatalog:
             ("ERROR", "dangling_edge_endpoint", "edge:m_loop.from"),
             ("ERROR", "dangling_edge_endpoint", "edge:m_loop.to"),
             ("ERROR", "dangling_spatial_anchor", "entity:trinket.spatial_anchor"),
-            ("ERROR", "isolated_room", "room:isolated"),
             ("ERROR", "start_anchor_missing", "episode:episode-01.start_anchor"),
             ("WARN", "duplicate_passage", "passage:alpha->sink:duplicate_pass"),
             ("WARN", "goal_unknown_entity", "goal:conditions[0].entity"),
             ("WARN", "goal_unknown_entity", "goal:conditions[0].room"),
             ("WARN", "goal_unknown_entity", "goal:conditions[1].flag"),
+            ("WARN", "isolated_room", "room:isolated"),
             ("WARN", "orphan_room", "room:orphan"),
             ("WARN", "self_loop_edge", "edge:m_loop"),
             ("WARN", "unreachable_room", "room:isolated"),
@@ -313,7 +313,7 @@ class TestFindingCatalog:
         report = _run_audit(audit_broken)
         isolated = next(f for f in report.findings if f.category == "isolated_room")
         orphan = next(f for f in report.findings if f.category == "orphan_room")
-        assert isolated.severity == "ERROR"
+        assert isolated.severity == "WARN"
         assert isolated.location == "room:isolated"
         assert isolated.message == "Room 'isolated' has no incoming or outgoing edges"
         assert isolated.data == {"room": "isolated"}
@@ -557,11 +557,11 @@ class TestFindingCatalog:
     ) -> None:
         report = _run_audit(audit_disconnected)
         assert [(f.severity, f.category, f.location) for f in report.findings] == [
-            ("ERROR", "isolated_room", "room:gamma"),
             ("WARN", "entity_in_unreachable_room", "entity:gamma_coin.spatial_anchor"),
+            ("WARN", "isolated_room", "room:gamma"),
             ("WARN", "unreachable_room", "room:gamma"),
         ]
-        placed = report.findings[1]
+        placed = report.findings[0]
         assert (
             placed.message
             == "Entity 'gamma_coin' is placed in unreachable room 'gamma'"

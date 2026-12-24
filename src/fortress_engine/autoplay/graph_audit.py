@@ -406,7 +406,7 @@ class GraphAudit:
         reachable: set[str],
         start: str,
     ) -> list[Finding]:
-        """isolated (ERROR) / orphan (WARN) / unreachable (WARN) per room."""
+        """isolated (WARN) / orphan (WARN) / unreachable (WARN) per room."""
         incoming: dict[str, int] = {}
         outgoing: dict[str, list[str]] = {}
         for edge in edges:
@@ -421,7 +421,7 @@ class GraphAudit:
                 if not has_in and not out_ids:
                     findings.append(
                         Finding(
-                            severity="ERROR",
+                            severity="WARN",
                             category="isolated_room",
                             location=f"room:{room}",
                             message=(

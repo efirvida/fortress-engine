@@ -287,6 +287,7 @@ def execute_combine(
         events_payload={
             "input_entity_ids": list(op.input_entities),
             "output_entity_id": op.output_entity,
+            "anchor_id": anchor_id,
         },
     )
 

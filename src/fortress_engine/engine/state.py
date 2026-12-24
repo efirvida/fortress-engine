@@ -5,7 +5,7 @@ Follows world-state spec §4.4.
 
 from __future__ import annotations
 
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, fields
 from typing import Any, TYPE_CHECKING
 
 from fortress_engine.entities.components import WEIGHT
@@ -95,6 +95,11 @@ class WorldState:
             e.components.get(WEIGHT) or 0
             for e in self.get_entities_in_container(protagonist_id)
         )
+
+    def replace_with(self, other: WorldState) -> None:
+        """Become *other*, keeping the identity everyone holds a reference to."""
+        for f in fields(self):
+            setattr(self, f.name, getattr(other, f.name))
 
     # -------------------------------------------------------------------
     # Serialization

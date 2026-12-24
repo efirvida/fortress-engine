@@ -953,6 +953,7 @@ def test_execute_operator_combine_uses_protagonist_anchor():
     assert result.events_payload == {
         "input_entity_ids": ["flour"],
         "output_entity_id": "dough",
+        "anchor_id": "room_01",
     }
 
 

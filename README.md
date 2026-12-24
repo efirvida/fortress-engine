@@ -58,57 +58,50 @@ which action." The engine figures out the rest.
 
 ## Quick example
 
-A room, defined in YAML:
+A room and a passage:
 
 ```yaml
-# worlds/fortaleza/rooms/library.yaml
-entity_id: "room-06"
-type: room
-name: "Biblioteca"
+# episode-01/rooms/library.yaml
+entity_id: library
+type: room            # yours: the engine never looks at it
+name: "la biblioteca"
 components:
-  description: |
-    Estás en una inmensa biblioteca. Estantes de
-    madera oscura se alzan hasta el techo abovedado.
-    Un cíclope enorme bloquea la salida norte.
-  exits:
-    south: room-05
-    north: { room: room-07, requires_flag: "ciclope_muerto" }
-```
-
-A puzzle as a hyper-edge. Two hyper-edges share the same verb + target; the
-engine evaluates them by priority — the first with a valid participation clique
-wins:
-
-```yaml
-# worlds/fortaleza/actions/kill-cyclops-mace.yaml
-action_id: "matar-ciclope-maza"
-verb: "matar"
-target: "ciclope-01"
-priority: 10
-participation_clique:
-  subject: player
-  instrument: "maza"
-output: "El cíclope cae con un rugido ensordecedor."
-operators:
-  - type: TRANSFER
-    entity: ciclope-01
-    destination: null
-  - type: FLAG
-    flag: ciclope_muerto
-    value: true
+  description: "Estantes de madera oscura se alzan hasta el techo."
 ```
 
 ```yaml
-# worlds/fortaleza/actions/kill-cyclops-fallback.yaml
-action_id: "matar-ciclope-fallback"
-verb: "matar"
-target: "ciclope-01"
-priority: 0
-participation_clique:
-  subject: player
-  instrument_any: true
-output: "¡Tus golpes rebotan inútilmente en su piel pétrea!"
-operators: []
+# episode-01/macros/library.yaml
+- macro_edge_id: library_to_tower
+  from_anchor: library
+  to_anchor: tower
+  direction: unidirectional
+  passage_name: "Puerta de roble"
+  open: false
+  requires_text: "Aura"            # ir roble diciendo Aura
+  forbids_item: sword
+  death_message: "La puerta detesta el acero. Usted ha muerto."
+```
+
+A puzzle as hyper-edges. Edges with the same verb and target are evaluated by
+priority; the first whose participation clique forms wins:
+
+```yaml
+# episode-01/actions/kill.yaml
+- hyper_edge_id: kill_cyclops_with_mace
+  name: "Matar al cíclope"
+  priority: 10
+  clique: { subject: player, verb: matar, target: cyclops, instrument: mace }
+  operators:
+    - { type: TRANSFER, entity: cyclops, to_container: null }
+    - { type: FLAG, flag: cyclops_dead, value: true }
+  output: "El cíclope cae con un rugido ensordecedor."
+
+- hyper_edge_id: kill_cyclops_with_anything
+  name: "Golpear al cíclope"
+  priority: 0
+  clique: { subject: player, verb: matar, target: cyclops, instrument_any: true }
+  operators: []
+  output: "¡Tus golpes rebotan inútilmente en su piel pétrea!"
 ```
 
 ## Features
@@ -130,7 +123,7 @@ operators: []
   conditions, carry-over rules between parts.
 - **Multi-protagonist support** — the engine treats playable characters as a
   collection from day one. Puzzle cliques can require multiple protagonists.
-- **Event sourcing persistence** — saves are logs of executed hyper-edges, not
+- **Event sourcing persistence** — saves are logs of what changed in the world, not
   snapshots. Fully replayable, fully debuggable.
 - **World validation** — the loader checks for dangling references, duplicate
   priorities, undeclared flags, and unreachable rooms.
@@ -140,29 +133,25 @@ operators: []
 **Requirements:** Python 3.11+
 
 ```bash
-pip install fortress-engine
+pip install -e .
+fortress-engine run worlds/fortaleza
 ```
 
-Run the Fortaleza example world:
+This plays the whole of Fortaleza, Part I and then Part II, with the original
+Spanish text. Inside the game, `guardar 1` saves and `cargar 1` loads; from the
+terminal, `--load 1` continues that game:
 
 ```bash
-fortress-engine run fortaleza
+fortress-engine run worlds/fortaleza --load 1
 ```
 
-Play through the first episode — the classic 33-room adventure — with the
-original Spanish text preserved word-for-word.
-
-To create your own world:
+To create your own world, copy `worlds/el_faro/` (a complete game with two
+protagonists), edit its YAML files and check it:
 
 ```bash
-fortress-engine init my-world
-```
-
-This scaffolds a directory with the expected structure. Edit the YAML files, add
-rooms, items, and actions, then:
-
-```bash
+fortress-engine validate my-world
 fortress-engine run my-world
+fortress-engine test my-world --walkthrough my-world/walkthrough.txt
 ```
 
 ## Project structure
@@ -177,7 +166,8 @@ fortress-engine/
 │   ├── persistence/       # event sourcing + repository interface
 │   └── plugins/           # parser and narrator plugin interfaces
 ├── worlds/
-│   └── fortaleza/         # first example world (88 rooms, 93 puzzles)
+│   ├── fortaleza/         # the original game, Parts I and II
+│   └── el_faro/           # a small world with two protagonists
 ├── tests/                 # pytest suite
 ├── docs/                  # design documents (PRD, GDD, TDD) + original source
 ├── pyproject.toml
@@ -217,9 +207,11 @@ The original Fortaleza game — source code and creative content — is copyrigh
 
 ## Status
 
-**Early development — MVP in progress.** The engine architecture is designed and
-the Fortaleza world data is being authored. The v1.0 milestone is a playable
-Fortaleza Part I that runs the documented walkthrough command-for-command.
+**Playable.** Both example worlds can be completed from start to end, and games
+can be saved and continued. Fortaleza is generated from the original Pascal
+source and a test compares every piece with it; the few remaining differences
+are listed in
+[`fortaleza-walkthrough-divergences.md`](docs/fortaleza-walkthrough-divergences.md).
 
 Roadmap highlights:
 

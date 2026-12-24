@@ -53,16 +53,34 @@ class TestRunCommand:
                     main()
         assert exc_info.value.code == 0
 
-    def test_run_save_acknowledgment(self, capsys):
-        """--save SLOT must print acknowledgment without persistence."""
+    def _play(self, saves, lines, *options):
+        argv = ["fortress-engine", "run", str(_WORLD_PATH), "--saves", str(saves), *options]
         with pytest.raises(SystemExit) as exc_info:
-            with patch("sys.argv", ["fortress-engine", "run", str(_WORLD_PATH), "--save", "1"]):
-                with patch("builtins.input", side_effect=EOFError):
+            with patch("sys.argv", argv):
+                with patch("builtins.input", side_effect=[*lines, EOFError]):
                     main()
-        assert exc_info.value.code == 0
-        captured = capsys.readouterr()
-        assert "Saving to slot '1'" in captured.out
-        assert "persistence deferred" in captured.out.lower()
+        return exc_info.value.code
+
+    def test_a_game_continues_in_another_session(self, tmp_path, capsys):
+        """--load goes on where the game was saved, without the introduction."""
+        saves = tmp_path / "saves" / "games.db"
+        assert self._play(saves, ["guardar 2"]) == 0
+        first = capsys.readouterr().out
+        assert first.endswith("Partida guardada en la ranura 2.\n")
+
+        assert self._play(saves, [], "--load", "2") == 0
+        continued = capsys.readouterr().out
+        assert continued.startswith("Partida cargada de la ranura 2.\n")
+
+    def test_loading_an_empty_slot_ends_the_session(self, tmp_path, capsys):
+        saves = tmp_path / "games.db"
+        assert self._play(saves, [], "--load", "3") == 1
+        assert capsys.readouterr().out == "No hay partida guardada en la ranura 3.\n"
+
+    def test_playing_without_saving_leaves_no_file(self, tmp_path):
+        saves = tmp_path / "saves" / "games.db"
+        assert self._play(saves, ["mirar"]) == 0
+        assert not saves.parent.exists()
 
     def test_run_quit_command_exits_0(self, capsys):
         """'quit' command must exit 0."""

@@ -809,59 +809,18 @@ El narrador V1 (plantillas) simplemente emite el texto tal cual está definido e
 
 ### 2.6 Sistema de Guardado/Carga (Event Sourcing)
 
-El motor implementa persistencia mediante event sourcing: cada cambio de estado se registra como un evento en un log, y el estado del mundo se reconstruye reproduciendo ese log. Los snapshots son solo una caché de rendimiento, nunca la fuente de verdad.
-
-#### Principio
+Una partida guardada es la lista de los eventos que cambiaron el mundo desde el principio. Cargarla es volver a leer el mundo y reproducir esa lista en silencio. No hay snapshots.
 
 ```
-Estado(t) = reproducir(eventos_de_cambio_de_estado[snapshot..t], snapshot)
+Estado(partida) = reproducir(eventos[1..último], mundo recién leído)
 ```
 
-Donde `snapshot` es el último snapshot del slot (o el estado inicial del mundo recién cargado si el slot no tiene ninguno).
+- Se guardan los eventos con efectos sobre el estado, incluidos el inicio de cada episodio, las transiciones y los cambios de protagonista. Mirar, el inventario y los textos no se guardan: no cambian nada.
+- `GUARDAR [1-3]` escribe la partida; no hay autoguardado. `CARGAR [1-3]` la recupera, en el episodio y lugar en que quedó. Desde la terminal, `fortress-engine run <mundo> --load 1`.
+- Cargar una partida antigua y seguir por otro camino no afecta a las demás ranuras.
+- Si guardar o cargar falla, el jugador lo lee y la partida en curso sigue igual.
 
-#### Almacenamiento
-
-La persistencia pasa por el `WorldStateRepository` (`persistence/repository.py`), implementado con SQLAlchemy sobre SQLite (`persistence/sqlite_repository.py`). No hay archivos JSONL ni `snapshot_turn_N.json`. Tablas:
-
-- `event_log`: eventos persistidos, con número de turno y slot.
-- `save_snapshots`: snapshots completos del estado por slot y turno.
-
-El esquema exacto (columnas, índices, migraciones) está en el TDD §5; este documento no lo duplica. Alembic no está inicializado: el MVP usa `Base.metadata.create_all` (#22).
-
-> **Abierto:** formato de serialización de los eventos y versionado de los saves — ver #81. Decisión JSON vs SQLite — ver #97.
-
-#### Qué eventos se persisten
-
-Solo se persisten eventos con efectos sobre el estado:
-
-- Los cinco eventos de cambio de estado: `entity_transferred`, `entity_transformed`, `entity_combined`, `flag_set`, `entity_teleported`.
-- `action_resolved`, únicamente cuando la Hiper-Arista tiene `has_effects` (solo con fines de auditoría; el replay lo ignora).
-
-Los eventos narrativos (`action_output`, `entity_entered`, `error_output`, …) y las acciones de solo lectura (MIRAR, INVENTARIO, Hiper-Aristas con `operators: []`) **no** se registran: son derivables del estado.
-
-#### Flujo de guardado
-
-> **Estado actual:** la capa de persistencia (repositorio, `EventSourcingSaveSystem`, replay) está implementada y probada de forma aislada, pero el CLI **no la conecta**: `fortress-engine run --save` solo imprime «persistence deferred» y no se crea ningún sistema de guardado (`cli/main.py:287`). El flujo siguiente describe el diseño que se activará al conectarla.
-
-1. El jugador ejecuta `GUARDAR <slot>` (no hay autoguardado: `game_saved` solo se emite desde ese comando).
-2. Se emite `game_saved`.
-3. `EventSourcingSaveSystem` (`persistence/event_log.py`), suscrito al `EventBus`, toma un snapshot del estado vía `state_provider` y lo guarda con `save_snapshot(state, turn, save_slot)`.
-
-Los eventos de cambio de estado se van añadiendo al log (`append_event`) a medida que ocurren durante la partida.
-
-> **Abierto:** los errores de guardado dentro de los handlers del bus se tragan (`events/event_bus.py`), por lo que un fallo de persistencia no interrumpe el turno ni se notifica al jugador — ver #82.
-
-#### Algoritmo de replay (carga)
-
-`EventSourcingSaveSystem.replay_state(state, save_slot, graph=None)`:
-
-1. Emite `save_replay_started`.
-2. Carga el snapshot más reciente del slot (`load_latest_snapshot`) y lo aplica al estado.
-3. Lee los eventos posteriores al snapshot (`get_event_log(since_turn=...)`) y aplica cada evento de cambio de estado **directamente** sobre el estado, sin re-emitirlo por el bus.
-4. Omite `action_resolved`; ante un tipo de evento desconocido lanza `CorruptEventError`.
-5. Emite `save_replay_ended`; el motor reanuda el ciclo de turnos.
-
-Los pasajes abiertos forman parte del `WorldState` (`opened_passages`) y del log (`passage_opened`).
+Las reglas exactas (P1–P6) están en el TDD §4.11 y el esquema SQLite en el §5. Las migraciones siguen pendientes (#22).
 
 **Ventajas del event sourcing para IA**: El log estructurado de acciones es el contexto perfecto para un LLM. Cada acción ejecutada es un dato inequívoco — no hay ambigüedad sobre qué hizo el jugador, en qué orden, con qué resultado. Un futuro narrador IA puede consumir este log para generar resúmenes de sesión, pistas contextuales, o narración adaptativa.
 
@@ -1027,7 +986,7 @@ Cada concepto del código original (Turbo Pascal 7, `CASTLES.PAS`) se traduce a 
 | `TDaugther.Die()` | `CASTLES.PAS` | Patrón TDaugther en Hiper-Aristas de combate | `actions/*.yaml` |
 | `Suitcase` / `Heaviness` | `CASTLES.PAS:66` | Validación de peso en TRANSFER al inventario | Motor |
 | `Goal()` | `FORT1.PAS` / `FORT2.PAS` | Evaluador de goal del episodio | `episodes/*.yaml` |
-| `SaveTrack()` / `ExecTrack()` | `CASTLES.PAS:1171` | Event Sourcing (event log + snapshot) | Motor |
+| `SaveTrack()` / `ExecTrack()` | `CASTLES.PAS:1171` | Event Sourcing (event log) | Motor |
 | Banderas globales | Variables globales en Pascal | Libro de Banderas (diccionario clave-valor) | Motor (State Container) |
 | `SetData()` | `FORT1.PAS` / `FORT2.PAS` | Carga de archivos YAML por directorio | Motor (World Loader) |
 
@@ -1496,7 +1455,7 @@ El TDD ya existe (`tdd.md`) y resolvió la mayoría de las decisiones que este G
 | Estructura de clases Python | Resuelto — TDD §3–4 |
 | Esquema SQLite | Resuelto — TDD §5 (migraciones: Alembic sin inicializar, #22) |
 | API REST | No planificada |
-| Serialización y versionado de eventos | Abierto — #81 (decisión JSON vs SQLite: #97) |
+| Serialización y versionado de eventos | Resuelto — TDD §4.11 (SQLite) |
 | Parser V1 | Resuelto — TDD §4.15 |
 | Parser NLP | Abierto — #91 (el parser clásico se mantiene como réplica fiel del original) |
 | Narrador V1 (plantillas) | Resuelto — TDD §4.16 |
