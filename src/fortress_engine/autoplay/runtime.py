@@ -47,6 +47,7 @@ class Checkpoint:
         flags: full copy of the flag book.
         opened_passages: ids of the macro edges opened during play.
         turn_number: engine turn counter at capture time.
+        active_protagonist_id: who the player controls.
     """
 
     entities: dict[str, tuple[str | None, dict[str, Any]]] = field(
@@ -55,6 +56,7 @@ class Checkpoint:
     flags: dict[str, FlagValue] = field(default_factory=dict)
     opened_passages: frozenset[str] = frozenset()
     turn_number: int = 0
+    active_protagonist_id: str = ""
 
 
 def _freeze(value: Any) -> Hashable:
@@ -92,7 +94,6 @@ class GameRuntime:
         self.narrator = session.narrator
         self.vocabulary = self.orchestrator._vocabulary
         self.goal_evaluator = self.orchestrator._goal_evaluator
-        self.protagonist_id = self.state.active_protagonist_id
 
         self._events: list = []
         self.bus.subscribe("*", self._events.append)
@@ -101,10 +102,16 @@ class GameRuntime:
             for eid, e in self.state.entities.items()
         }
         self._baseline_flags = dict(self.state.flag_book)
+        self._first_protagonist = self.state.active_protagonist_id
 
     # ------------------------------------------------------------------
     # Queries
     # ------------------------------------------------------------------
+
+    @property
+    def protagonist_id(self) -> str:
+        """The active protagonist."""
+        return self.state.active_protagonist_id
 
     def anchor(self) -> str | None:
         """Return the protagonist's ``spatial_anchor``."""
@@ -173,6 +180,7 @@ class GameRuntime:
             flags=dict(self.state.flag_book),
             opened_passages=frozenset(self.state.opened_passages),
             turn_number=self.state.turn_number,
+            active_protagonist_id=self.state.active_protagonist_id,
         )
 
     def restore(self, cp: Checkpoint) -> None:
@@ -189,6 +197,9 @@ class GameRuntime:
         self.state.opened_passages.clear()
         self.state.opened_passages.update(cp.opened_passages)
         self.state.turn_number = cp.turn_number
+        self.state.active_protagonist_id = (
+            cp.active_protagonist_id or self._first_protagonist
+        )
 
     def state_key(self, cp: Checkpoint | None = None) -> Hashable:
         """Canonical gameplay-relevant key (excludes ``turn_number``)."""
@@ -201,4 +212,5 @@ class GameRuntime:
             ),
             tuple(sorted((f, repr(v)) for f, v in cp.flags.items() if v)),
             tuple(sorted(cp.opened_passages)),
+            cp.active_protagonist_id,
         )

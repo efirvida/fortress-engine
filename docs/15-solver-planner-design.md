@@ -1,5 +1,12 @@
 # Solver — definition-driven planner (design)
 
+> **Implemented** in `autoplay/runtime.py`, `domain.py`, `search.py` and `solver.py`; the
+> code and `docs/tdd.md` win over this draft. What changed: candidates come from
+> `available_actions` (rule E7), so only commands possible now are offered; states that show
+> a new fact, or pair of facts, go first (novelty), then fewer goals left, then the estimate;
+> the relaxed model understands `when`, counters and the whole party; the search switches
+> protagonist and waits when the world has `@tick` rules. `BlindExplorer` stays only as a test tool.
+
 Dev tool under `src/fortress_engine/autoplay/`. Replaces the blind, brute-force
 `Solver` (which drove `BlindExplorer`). Goal: prove an episode **completable**
 for ANY world, using only what the world *defines* (macro edges, hyper edges +

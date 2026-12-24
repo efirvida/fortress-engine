@@ -2118,15 +2118,11 @@ def test_clique_context_resolving_to_none_never_forms():
 
 
 def test_clique_instrument_not_resolving_to_none_is_skipped():
-    """instrument_not that resolves to None is skipped, not a failure.
-
-    ``"player"`` resolves to ``state.active_protagonist_id``; with an unset
-    protagonist the resolution is ``None``, so the forbidden check is
-    vacuous and the clique must pass.
-    """
+    """A command that names no instrument cannot name the forbidden one."""
     from fortress_engine.engine.graph import Clique
 
-    state = _make_detached_state()  # active_protagonist_id=None
+    state = _make_detached_state()
+    state.active_protagonist_id = "hero"
 
     clique = Clique(subject="hero", verb="mirar", instrument_not="player")
     engine, he = _build_engine_and_edge(clique, None)

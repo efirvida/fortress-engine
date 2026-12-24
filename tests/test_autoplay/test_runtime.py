@@ -51,7 +51,8 @@ def test_wiring_and_baseline(rt: GameRuntime):
     assert rt.orchestrator._state is rt.state
     assert rt._events == []
     assert rt.checkpoint() == Checkpoint(
-        entities={}, flags={}, opened_passages=frozenset(), turn_number=rt.state.turn_number
+        entities={}, flags={}, opened_passages=frozenset(), turn_number=rt.state.turn_number,
+        active_protagonist_id="hero",
     )
 
 
@@ -346,14 +347,14 @@ def test_state_key_excludes_turn_number_and_false_flags(rt: GameRuntime):
     rt.state.set_flag("one", True)
     key = rt.state_key()
     assert key != base
-    assert key == ((), (("one", "True"),), ())
+    assert key == ((), (("one", "True"),), (), "hero")
     hash(key)
 
 
 def test_state_key_exact_value_and_cp_argument(rt: GameRuntime):
     rt.step("coger rusty key")
     cp = rt.checkpoint()
-    expected = ((("rusty_key", "hero", ()),), (), ())
+    expected = ((("rusty_key", "hero", ()),), (), (), "hero")
     assert rt.state_key(cp) == expected
     assert rt.state_key() == expected
     rt.step("ir north")
