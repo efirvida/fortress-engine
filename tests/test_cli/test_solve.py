@@ -117,7 +117,7 @@ class TestSolveEpisodeSelection:
     def test_explicit_episode_is_selected(self, tmp_path, capsys):
         world = build_solver_happy(tmp_path)
         code, captured = _run_cli(
-            ["solve", str(world), "--episode", "episode-01", "--json"], capsys
+            ["solve", str(world), "--episode", "episode-01", "--json", "--max-turns", "1000"], capsys
         )
         assert code == 0
         payload = json.loads(captured.out)
@@ -153,7 +153,7 @@ class TestSolveEpisodeSelection:
         _write(world / "shared" / "player.yaml", _entity_yaml("hero", "player", "Hero", None))
         _write(world / "shared" / "vocabulary.yaml", _vocabulary_yaml(["mirar", "set", "ir"]))
         code, captured = _run_cli(
-            ["solve", str(world), "--episode", "episode-02", "--json"], capsys
+            ["solve", str(world), "--episode", "episode-02", "--json", "--max-turns", "1000"], capsys
         )
         assert code == 0
         payload = json.loads(captured.out)
@@ -211,12 +211,12 @@ class TestSolveOutput:
         assert payload["completable"] is False
         assert len(payload["unsatisfiable_gates"]) > 0
 
-    def test_json_has_exactly_eight_top_level_keys(self, tmp_path, capsys):
+    def test_json_has_exactly_nine_top_level_keys(self, tmp_path, capsys):
         world = build_solver_happy(tmp_path)
         _, captured = _run_cli(["solve", str(world), "--json"], capsys)
         payload = json.loads(captured.out)
         assert list(payload.keys()) == sorted(payload.keys())
-        assert len(payload) == 8
+        assert len(payload) == 9
 
 
 # ===================================================================
@@ -233,7 +233,7 @@ class TestSolveMaxTurns:
             ["solve", str(world), "--max-turns", "1"], capsys
         )
         assert code == 1
-        assert "NOT SOLVABLE" in captured.out
+        assert "Verdict: NOT SOLVED (1 turns; there was more to try)" in captured.out
 
     def test_max_turns_low_yields_stuck_rooms(self, tmp_path, capsys):
         world = build_solver_happy(tmp_path)
@@ -317,7 +317,7 @@ class TestSolveIntegration:
 
 class TestSolveFortalezaSmoke:
     """Solve the real worlds/fortaleza episodes — no crash, structured output.
-    These are SLOW tests that exercise the full fortaleza world (~10 min each)."""
+    A small budget is enough to exercise the real world."""
 
     @pytest.mark.slow
     def test_fortaleza_episode_01_no_crash(self, capsys):
@@ -325,7 +325,7 @@ class TestSolveFortalezaSmoke:
         if not (world / "world.yaml").is_file():
             pytest.skip("worlds/fortaleza not available")
         code, captured = _run_cli(
-            ["solve", str(world), "--episode", "episode-01", "--json"], capsys
+            ["solve", str(world), "--episode", "episode-01", "--json", "--max-turns", "1000"], capsys
         )
         assert code in (0, 1)
         payload = json.loads(captured.out)
@@ -343,7 +343,7 @@ class TestSolveFortalezaSmoke:
         if not (world / "world.yaml").is_file():
             pytest.skip("worlds/fortaleza not available")
         code, captured = _run_cli(
-            ["solve", str(world), "--episode", "episode-02", "--json"], capsys
+            ["solve", str(world), "--episode", "episode-02", "--json", "--max-turns", "1000"], capsys
         )
         assert code in (0, 1)
         payload = json.loads(captured.out)

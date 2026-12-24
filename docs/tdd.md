@@ -722,7 +722,7 @@ class DualGraphEngine:
         con el estado actual del mundo (PRD 4.3, GDD 2.3).
 
         Reglas de validación (GDD 2.3):
-        - subject: debe ser el protagonista activo o estar en la misma anchor que target.
+        - subject: debe ser el protagonista activo; en una regla @tick, cualquier entidad (T11).
         - verb: debe coincidir exactamente.
         - target: debe estar en la misma anchor que subject, o en el inventario de subject.
           "*" = any entity in anchor or inventory.
@@ -792,6 +792,11 @@ class DualGraphEngine:
   - Nunca se dice qué objeto o condición faltaba: sería dar la solución. Quien quiera una pista escribe una acción de menor `priority`.
   - Un problema del parser (§3.7) se explica antes que esto.
   - Un mundo con su propio `error_output.no_action` lo sigue usando para todos (§3.7).
+- **E7 — Qué se puede hacer ahora.** `DualGraphEngine.available_actions(state)` devuelve un `Affordance(hyper_edge_id, verb, target, context, instrument)` por cada comando del protagonista activo que dispararía una acción, con los comodines ya concretados en lo que hay a su alcance. Cada comando aparece una vez, con la acción que lo contestaría según E5.
+  - Solo lee: ni cambia el estado ni emite eventos.
+  - No comprueba si los operadores saldrían bien (por ejemplo, el peso).
+  - No incluye los pasajes que cruzar (`get_visible_edges`) ni las reglas `@tick`.
+- **E8 — Cada uno hace lo suyo.** El jugador solo mueve al protagonista activo: una acción con `subject: bruno` no la dispara nadie más, ni estando Bruno delante. Para usarla se cambia de protagonista.
 
 ### 4.3 `engine/operators.py` — Operadores Atómicos
 
@@ -2496,13 +2501,17 @@ fortress-engine audit-graph <world_path> [--episode ID] [--json] [--include-info
     - Retorna 0 sin hallazgos ERROR, 1 con al menos uno, 2 por uso/mundo ausente o mal formado/episodio desconocido.
 
 fortress-engine solve <world_path> [--episode ID] [--answers FILE] [--json] [--max-turns N]
-    Verifica que el episodio sea completable (auditoría estática + búsqueda BFS a ciegas).
+    Verifica que el episodio sea completable (auditoría estática + búsqueda jugando con el motor real).
     - --answers FILE: YAML con respuestas curadas (override).
     - --json: veredicto JSON determinista.
-    - --max-turns N: presupuesto de turnos (default: 50000).
-    - Es una exploración ciega: NOT SOLVABLE significa que no encontró una solución,
-      no que no exista. Fortaleza no la resuelve; que se completa lo prueban sus
-      walkthroughs con `fortress-engine test`.
+    - --max-turns N: presupuesto de turnos (default: 10000).
+    - Prueba primero lo que lleva a situaciones nuevas y acerca a la meta; sabe
+      cambiar de protagonista y esperar si hay reglas @tick.
+    - SOLVABLE trae un recorrido que gana. NOT SOLVABLE es una prueba: no quedó
+      nada por probar (`exhausted`). NOT SOLVED solo dice que se acabó el
+      presupuesto o que algún comando no se puede escribir.
+    - Resuelve El Faro y La mina. Fortaleza es demasiado grande; que se completa
+      lo prueban sus walkthroughs con `fortress-engine test`.
     - Retorna 0 si es completable, 1 si no (con diagnóstico), 2 por uso/mundo ausente o mal formado/episodio desconocido.
 ```
 

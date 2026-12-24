@@ -1,36 +1,25 @@
-"""Autoplay solver — Stage B completability verifier (development tool).
+"""Autoplay solver — can this episode be completed? (development tool)
 
-Chunk 1 (this module) implements ``AnswerBook``, the solver's curated
-knowledge base: every selected-episode macro-edge ``requires_text`` (derived)
-merged with the ``passwords``/``riddle_answers`` curated in
-``episodes/answers.yaml`` (per-episode mapping) or a ``--answers`` override.
-
-Chunk 2a (this module) adds the typed verdict dataclasses (``GateDiagnosis``,
-``SolveVerdict``) and the audit precondition on the ``Solver`` driver: any
-``GraphAudit`` ERROR finding yields a typed negative verdict WITHOUT ever
-constructing runtime engine objects.
-
-Chunk 2b (this module) adds the BFS walk via ``Solver.solve()``: compose a
-``BlindExplorer``, install a commit hook that records every kept command
-and checks the goal after each one, and drive the explorer through
-audit-reachable rooms in a deterministic BFS with max-turns guard.
-
-Chunk 2c (this module) adds key-retrieval backtracking, stuck diagnosis, and
-guard-exhaustion handling.
+The static audit goes first: with an ERROR finding no game is even built.
+Then :mod:`~fortress_engine.autoplay.search` plays the real engine looking
+for the goal, and a failed search is explained by the passages that never let
+anyone through.
 """
 
 from __future__ import annotations
 
-import unicodedata
-from collections import deque
 from dataclasses import dataclass
-from pathlib import Path
 from typing import Any, Literal, TYPE_CHECKING
 
-import yaml
-
-from fortress_engine.autoplay.explorer import BlindExplorer, Discovery, ExplorationEvent
-from fortress_engine.autoplay.graph_audit import Finding, GraphAudit, PassageRecord
+from fortress_engine.autoplay.explorer import Discovery
+from fortress_engine.autoplay.graph_audit import (
+    Finding,
+    GraphAudit,
+    PassageRecord,
+    split_rooms,
+)
+from fortress_engine.autoplay.runtime import GameRuntime
+from fortress_engine.autoplay.search import search
 from fortress_engine.autoplay.answers import AnswerBook, normalize_answer
 from fortress_engine.entities.loader import EntityLoader
 
@@ -82,9 +71,11 @@ class SolveVerdict:
     stuck_rooms: list[str]
     unsatisfiable_gates: list[GateDiagnosis]
     static_errors: list[Finding]
+    # Nothing was left to try: a negative verdict is then a proof.
+    exhausted: bool = False
 
     def to_dict(self) -> dict[str, Any]:
-        """JSON-safe serialization with exactly these 8 fields, keys sorted."""
+        """JSON-safe serialization with exactly these 9 fields, keys sorted."""
         return {
             key: value
             for key, value in sorted(
@@ -99,6 +90,7 @@ class SolveVerdict:
                         g.to_dict() for g in self.unsatisfiable_gates
                     ],
                     "static_errors": [f.to_dict() for f in self.static_errors],
+                    "exhausted": self.exhausted,
                 }.items()
             )
         }
@@ -289,276 +281,42 @@ class Solver:
             static_errors=errors,
         )
 
-    def solve(self, max_turns: int = 50_000) -> SolveVerdict:
-        """Compose a ``BlindExplorer`` and drive it through the audit-
-        reachable rooms with the answer-book passwords and a commit hook
-        that records every kept command and checks the goal.
+    def solve(self, max_turns: int = 10_000) -> SolveVerdict:
+        """Look for a way to reach the goal in at most *max_turns* turns.
 
-        ``max_turns`` guards the turn budget (checked between sub-methods).
-        Returns a typed ``SolveVerdict`` with the walkthrough ledger,
-        turn count, completeness flag, and diagnosis (chunk 2c).
+        A negative verdict proves the episode impossible only when it is
+        ``exhausted``; otherwise the search stopped looking.
         """
-        blocked = self._run_audit_precondition()
-        if blocked is not None:
-            return blocked
+        rejected = self._run_audit_precondition()
+        if rejected is not None:
+            return rejected
 
-        audit = GraphAudit(self.loader, self.episode)
-        report = audit.run()
-        reachable = report.reachable_rooms
-
-        kb = AnswerBook(
-            episode_id=self.episode.id,
-            world_path=str(self.loader._world_path),
-        )
-
-        explorer = BlindExplorer(str(self.loader._world_path), self.episode.id)
-        explorer.passwords = set(kb.answers)
-
-        ledger: list[str] = []
-
-        def _hook(cmd: str) -> bool:
-            ledger.append(cmd)
-            if explorer.goal_eval.check(explorer.state):
-                return False
-            return True
-
-        explorer.commit_hook = _hook
-
-        start = explorer.anchor()
-        if start is None:
-            return SolveVerdict(
-                completable=False,
-                episode=self.episode.id,
-                walkthrough=[],
-                total_turns=0,
-                probe_count=0,
-                stuck_rooms=[],
-                unsatisfiable_gates=[],
-                static_errors=[],
+        report = GraphAudit(self.loader, self.episode).run()
+        world_path = str(self.loader._world_path)
+        found = search(GameRuntime(world_path, self.episode.id), max_turns)
+        blocked = {r: names for r, names in found.blocked.items() if names}
+        diagnosis: list[GateDiagnosis] = []
+        if found.walkthrough is None and found.turns < max_turns:
+            others = split_rooms(self.loader, self.episode)[1]
+            diagnosis = self._diagnose(
+                blocked,
+                report.passages,
+                {e.entity_id: e for e in others},
+                Discovery(found_items=found.found),
+                report.reachable_rooms,
+                AnswerBook(self.episode.id, world_path).answers,
             )
-
-        discovery = Discovery()
-        log: list[ExplorationEvent] = []
-
-        queue: deque[str] = deque()
-        visited: set[str] = set()
-        in_queue: set[str] = set()
-
-        if start in reachable:
-            queue.append(start)
-            in_queue.add(start)
-            visited.add(start)
-        for room in sorted(reachable - {start}):
-            queue.append(room)
-            in_queue.add(room)
-
-        blocked_rooms: dict[str, set[str]] = {}
-        room_sig: dict[str, tuple] = {}
-        revisit: dict[str, int] = {}
-        _MAX_REVISITS = 8
-        probed_cmds: dict[str, set[str]] = {}
-        probed_sets: dict[str, tuple[set[str], set[str]]] = {}
-
-        all_items = self.loader.load_items(self.episode.id)
-        all_items_by_id: dict[str, Any] = {e.entity_id: e for e in all_items}
-
-        _MAX_RETRIEVALS_PER_GATE = 8
-        key_retrievals: dict[str, int] = {}
-        passage_index: dict[tuple[str, str], PassageRecord] = {}
-        for p in report.passages:
-            passage_index[(p.from_anchor, p.passage_name)] = p
-
-        def _exceeded() -> bool:
-            return explorer.turn_counter >= max_turns
-
-        def _requeue(room: str) -> None:
-            if room not in in_queue:
-                queue.append(room)
-                in_queue.add(room)
-
-        def _retrieve_key(token: str, anchor: str) -> bool:
-            """Navigate to item room, take item, return, re-run move pass."""
-            precord = passage_index.get((anchor, token))
-            if precord is None or not precord.requires_item:  # pragma: no branch
-                return False  # defensive only — call site guarantees both
-            item_id = precord.requires_item
-            item_room = Solver._locate_item_room(
-                item_id, discovery, all_items_by_id,
-            )
-            if item_room is None:
-                return False
-            if item_room == anchor:
-                return False
-            if item_room not in reachable:
-                return False
-
-            # Already at max retrievals for this gate
-            gate_key = f"{anchor}:{token}"
-            count = key_retrievals.get(gate_key, 0)
-            if count >= _MAX_RETRIEVALS_PER_GATE:
-                return False
-
-            snap = explorer.snapshot()
-            ledger_len = len(ledger)
-
-            key_retrievals[gate_key] = count + 1
-
-            if not explorer._navigate_to(item_room, discovery, log):
-                explorer.restore(snap)
-                del ledger[ledger_len:]
-                return False
-
-            if not explorer._take_if_present(item_id):
-                explorer.restore(snap)
-                del ledger[ledger_len:]
-                discovery.found_items[item_id] = item_room
-                return False
-
-            discovery.found_items[item_id] = item_room
-
-            if not explorer._navigate_to(anchor, discovery, log):
-                explorer.restore(snap)
-                del ledger[ledger_len:]
-                return False
-
-            explorer._movement_pass(
-                anchor,
-                {token} | blocked_rooms.get(anchor, set()),
-                discovery,
-                log,
-                visited,
-                queue,
-                in_queue,
-                blocked_rooms,
-                room_snap,
-            )
-            return not (token in blocked_rooms.get(anchor, set()))
-
-        while queue and not explorer.solved and not _exceeded():
-            anchor = queue.popleft()
-            in_queue.discard(anchor)
-
-            if _exceeded():  # pragma: no branch — no _turn() between while check
-                break
-
-            if anchor != explorer.anchor():
-                if not explorer._navigate_to(anchor, discovery, log):
-                    revisit[anchor] = revisit.get(anchor, 0) + 1
-                    if revisit[anchor] <= _MAX_REVISITS:
-                        _requeue(anchor)
-                    continue
-
-            if _exceeded():
-                break
-
-            room_tokens = explorer._collect_room_tokens(anchor, discovery, log)
-            room_snap = explorer.snapshot()
-
-            explorer._take_present_items(anchor, discovery)
-
-            if _exceeded():
-                break
-
-            before_blocked = set(blocked_rooms.get(anchor, set()))
-            explorer._movement_pass(
-                anchor,
-                room_tokens | blocked_rooms.get(anchor, set()),
-                discovery,
-                log,
-                visited,
-                queue,
-                in_queue,
-                blocked_rooms,
-                room_snap,
-            )
-
-            if _exceeded():
-                break
-
-            # Key-retrieval for newly blocked requires_item gates
-            new_blocked = blocked_rooms.get(anchor, set()) - before_blocked
-            for token in sorted(new_blocked):
-                if _exceeded():
-                    break
-                precord = passage_index.get((anchor, token))
-                if precord and precord.requires_item:
-                    _retrieve_key(token, anchor)
-
-            if _exceeded():
-                break
-
-            explorer._probe_actions(
-                anchor, discovery, log, probed_cmds, probed_sets,
-            )
-
-            if _exceeded():
-                break
-
-            explorer._movement_pass(
-                anchor,
-                blocked_rooms.get(anchor, set()),
-                discovery,
-                log,
-                visited,
-                queue,
-                in_queue,
-                blocked_rooms,
-                room_snap,
-            )
-
-            sig_now = explorer._progress_sig()
-            for room in list(blocked_rooms):
-                if room in visited and room_sig.get(room) != sig_now:
-                    if revisit.get(room, 0) < _MAX_REVISITS:
-                        revisit[room] = revisit.get(room, 0) + 1
-                        _requeue(room)
-            room_sig[anchor] = sig_now
-
-        guard_exhausted = _exceeded()
-        if explorer.solved:
-            return SolveVerdict(
-                completable=True,
-                episode=self.episode.id,
-                walkthrough=list(ledger),
-                total_turns=explorer.turn_counter,
-                probe_count=0,
-                stuck_rooms=[],
-                unsatisfiable_gates=[],
-                static_errors=[],
-            )
-
-        stuck = sorted(
-            set(reachable - visited) | set(blocked_rooms.keys())
-        )
-
-        if guard_exhausted:
-            return SolveVerdict(
-                completable=False,
-                episode=self.episode.id,
-                walkthrough=list(ledger),
-                total_turns=explorer.turn_counter,
-                probe_count=0,
-                stuck_rooms=stuck,
-                unsatisfiable_gates=[],
-                static_errors=[],
-            )
-
-        diagnosis = self._diagnose(
-            blocked_rooms,
-            report.passages,
-            all_items_by_id,
-            discovery,
-            reachable,
-            kb.answers,
-        )
-
+        solved = found.walkthrough is not None
         return SolveVerdict(
-            completable=False,
+            completable=solved,
             episode=self.episode.id,
-            walkthrough=list(ledger),
-            total_turns=explorer.turn_counter,
+            walkthrough=found.walkthrough or [],
+            total_turns=found.turns,
             probe_count=0,
-            stuck_rooms=stuck,
+            stuck_rooms=[] if solved else sorted(
+                (report.reachable_rooms - found.visited) | set(blocked)
+            ),
             unsatisfiable_gates=diagnosis,
             static_errors=[],
+            exhausted=found.exhausted,
         )

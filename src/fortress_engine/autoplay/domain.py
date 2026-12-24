@@ -22,13 +22,25 @@ world's ``Vocabulary``, the protagonist from ``runtime.protagonist_id``, and
 
 from __future__ import annotations
 
+import heapq
 import itertools
 import unicodedata
 from collections.abc import Iterator
 from dataclasses import dataclass, replace
 from typing import TYPE_CHECKING, Any
 
+from fortress_engine.engine.conditions import (
+    ANCHOR,
+    ENTITY_PARAMS,
+    PLAYER,
+    TARGET,
+    Condition,
+    holds,
+)
 from fortress_engine.engine.graph import EVERYTHING, NOBODY, PASSAGE, TICK
+from fortress_engine.engine.state import WorldState
+from fortress_engine.entities.components import as_number
+from fortress_engine.entities.entity import GoalCondition
 
 if TYPE_CHECKING:
     from fortress_engine.autoplay.runtime import GameRuntime
@@ -88,7 +100,6 @@ class CandidateSet:
 
     actions: tuple[RAction, ...] = ()
     unrenderable: tuple[Rejected, ...] = ()
-    skipped: tuple[Rejected, ...] = ()
 
     def commands(self) -> tuple[str, ...]:
         """Distinct rendered commands in order (several edges may share one)."""
@@ -142,13 +153,33 @@ def _goal_facts(item: Any, protagonist: str) -> Iterator[Fact]:
             yield fact
 
 
-def _goal_cost(item: Any, cost: dict[Fact, float], protagonist: str) -> float:
+def _goal_cost(
+    item: Any, cost: dict[Fact, float], protagonist: str, state: WorldState
+) -> float:
     kind, body = _split(item)
     if kind in ("and", "or"):
-        parts = [_goal_cost(child, cost, protagonist) for child in body]
+        parts = [_goal_cost(child, cost, protagonist, state) for child in body]
         return sum(parts) if kind == "and" else min(parts, default=0.0)
+    if kind == "flag_compare":
+        return _goal_steps(item, state) * cost.get(
+            ("count", body["flag"]), UNREACHED_COST
+        )
     fact = _goal_fact(kind, body, protagonist)
     return 0.0 if fact is None else cost.get(fact, UNREACHED_COST)
+
+
+def _goal_steps(item: Any, state: WorldState) -> float:
+    """How far *item* is from holding: 1 per condition or counter step."""
+    kind, body = _split(item)
+    if kind in ("and", "or"):
+        parts = [_goal_steps(child, state) for child in body]
+        return sum(parts) if kind == "and" else min(parts, default=0.0)
+    if holds(GoalCondition(kind, body), state):
+        return 0.0
+    wanted = as_number(body.get("value"))
+    if kind != "flag_compare" or wanted is None:
+        return 1.0
+    return max(abs(wanted - (as_number(state.get_flag(body["flag"])) or 0)), 1.0)
 
 
 class ActionDomain:
@@ -156,11 +187,15 @@ class ActionDomain:
 
     def __init__(self, runtime: GameRuntime) -> None:
         self._rt = runtime
+        # The relaxed model takes the whole party for one: whoever is
+        # somewhere, or holds something, counts for all.
         self._pid = runtime.protagonist_id
+        self._party = set(runtime.state.player_controlled_entities)
         voc = runtime.vocabulary
         self._prepositions = voc.prepositions if voc else {}
         self._movement = list(voc.movement_verbs) if voc else []
         self._markers = list(voc.speech_markers) if voc else []
+        self._all_words = list(voc.all_words) if voc else []
 
         graph = runtime.graph
         self._macro = tuple(graph.iter_macro_edges())
@@ -169,15 +204,24 @@ class ActionDomain:
         self._hyper = tuple(
             e for e in graph.iter_hyper_edges() if e.clique.verb != TICK
         )
-        self._verbs = tuple(dict.fromkeys(e.clique.verb for e in self._hyper))
+        self._by_id = {e.hyper_edge_id: e for e in self._hyper}
+        self._held_at_start: dict[str | None, list[str]] = {}
+        for eid, entity in runtime.state.entities.items():
+            self._held_at_start.setdefault(entity.spatial_anchor, []).append(eid)
 
         universe = sorted(
             eid for eid in runtime.state.entities
-            if eid != self._pid and eid not in self._endpoints
+            if eid not in self._party and eid not in self._endpoints
         )
         self.actions: tuple[RAction, ...] = tuple(
             self._move(edge) for edge in self._macro
         ) + tuple(a for edge in self._hyper for a in self._ground(edge, universe))
+
+        self._free = [i for i, a in enumerate(self.actions) if not a.pre]
+        self._needing: dict[Fact, list[int]] = {}
+        for index, action in enumerate(self.actions):
+            for fact in action.pre:
+                self._needing.setdefault(fact, []).append(index)
 
         episode = next(
             e for e in runtime.loader.load_episodes() if e.id == runtime.episode_id
@@ -194,60 +238,38 @@ class ActionDomain:
     # Candidates
     # ------------------------------------------------------------------
 
-    def candidates(self) -> CandidateSet:
-        """Rendered, parser-verified commands for the current state."""
+    def candidates(self, changing: bool = False) -> CandidateSet:
+        """Rendered, parser-verified commands for the current state.
+
+        With *changing*, actions without operators are left out: by
+        themselves they alter nothing.
+        """
         rt, here = self._rt, self._rt.anchor()
         if here is None:
             return CandidateSet()
-        present = {
-            eid for eid, e in rt.state.entities.items()
-            if eid != self._pid and e.spatial_anchor in (here, self._pid)
-        }
-        universe = sorted(present)
         actions: list[RAction] = []
         unrenderable: list[Rejected] = []
-        skipped: list[Rejected] = []
 
-        def render(action: RAction) -> None:
+        def offer(action: RAction) -> None:
             command, reason = self._render(action.spec)
             if command is None:
                 unrenderable.append(Rejected(action.spec, reason))
             else:
                 actions.append(replace(action, command=command))
 
-        for edge in self._macro:
-            if edge.from_anchor == here:
-                render(self._move(edge))
-        for verb in self._verbs:
-            for edge in rt.graph.get_hyper_edges_for_verb(verb):
-                c = edge.clique
-                slots = (("target", c.target), ("context", c.context),
-                         ("instrument", c.instrument))
-                absent = next(
-                    (f"{slot} {ref!r} not present" for slot, ref in slots
-                     if ref not in (None, NOBODY, EVERYTHING, PASSAGE,
-                                    "*", "player", self._pid)
-                     and ref not in present),
-                    None,
-                )
-                if absent is None and c.location not in (None, here):
-                    absent = f"only possible at {c.location!r}"
-                if absent is None and c.target in _COLLECTIVE:
-                    absent = f"target {c.target!r} is not a single entity"
-                wildcard = next(
-                    (slot for slot in ("target", "instrument")
-                     if getattr(c, slot) == "*"),
-                    None,
-                )
-                if absent is None and wildcard is not None and not universe:
-                    absent = f"no entity present for {wildcard} wildcard"
-                if absent is not None:
-                    spec = self._spec(edge, c.target, c.context, c.instrument)
-                    skipped.append(Rejected(spec, absent))
-                    continue
-                for action in self._ground(edge, universe):
-                    render(action)
-        return CandidateSet(tuple(actions), tuple(unrenderable), tuple(skipped))
+        for edge in rt.graph.get_visible_edges(here, rt.state):
+            offer(self._move(edge))
+        for a in rt.graph.available_actions(rt.state):
+            edge = self._by_id[a.hyper_edge_id]
+            if changing and not edge.operators:
+                continue
+            spec = CommandSpec(
+                "act", a.verb, a.target, a.context, a.instrument,
+                edge_id=a.hyper_edge_id,
+            )
+            pre, add = self._effects(edge, spec)
+            offer(RAction(spec, frozenset(pre), frozenset(add)))
+        return CandidateSet(tuple(actions), tuple(unrenderable))
 
     # ------------------------------------------------------------------
     # Grounding
@@ -260,10 +282,8 @@ class ActionDomain:
         )
         speech = None if opened else edge.requires_text
         pre = {("at", edge.from_anchor)}
-        if edge.requires_item is not None:
-            pre.add(("loc", edge.requires_item, self._pid))
-        if edge.requires_flag is not None:
-            pre.add(("flag", edge.requires_flag))
+        for _, _, condition in edge.gates():
+            pre.update(self._needed(condition, None))
         if edge.revealed_by is not None:
             pre.add(("flag", edge.revealed_by))
         spec = CommandSpec(
@@ -287,7 +307,8 @@ class ActionDomain:
         """One action per grounding of the target/instrument wildcards.
 
         Actions on everything at once or on a passage have no single target
-        and stay out of the relaxed model.
+        and stay out of the relaxed model; a wildcard context is left out of
+        the preconditions.
         """
         c = edge.clique
         if c.target in _COLLECTIVE:
@@ -295,7 +316,8 @@ class ActionDomain:
         targets = universe if c.target == "*" else [c.target]
         instruments = universe if c.instrument == "*" else [c.instrument]
         for target, instrument in itertools.product(targets, instruments):
-            spec = self._spec(edge, target, c.context, instrument)
+            context = None if c.context == "*" else c.context
+            spec = self._spec(edge, target, context, instrument)
             pre, add = self._effects(edge, spec)
             yield RAction(spec, frozenset(pre), frozenset(add))
 
@@ -306,21 +328,23 @@ class ActionDomain:
             ("here", ref) for ref in (spec.target, spec.context, spec.instrument)
             if ref is not None and ref != self._pid
         }
-        if c.flag is not None:
-            pre.add(("flag", c.flag))
-        if c.location is not None:
-            pre.add(("at", c.location))
-        if c.carries is not None:
-            pre.add(("loc", c.carries, self._pid))
-        if c.component and target is not None:
-            pre.update(("comp", target, k, repr(v)) for k, v in c.component.items())
+        for condition in (*c.conditions(self._pid), *edge.when):
+            pre.update(self._needed(condition, target))
         add: set[Fact] = set()
         for op in edge.operators:
             kind = op.get("type")
             entity = target if op.get("entity") == "*" else op.get("entity")
+            if entity == "player":
+                entity = self._pid
             if kind == "TRANSFER" and entity is not None:
-                to = op.get("to_container")
-                add.add(("gone", entity) if to is None else ("loc", entity, to))
+                moved = (
+                    self._held_at_start.get(op.get("from_container"), [])
+                    if entity == EVERYTHING else [entity]
+                )
+                add.update(self._placed(e, op.get("to_container")) for e in moved)
+                source = op.get("from_container")
+                if source is not None and entity != EVERYTHING:
+                    pre.add(self._placed(entity, source))
             elif kind == "TRANSFORM" and entity is not None and "add" not in op:
                 key = op.get("component")
                 if op.get("old_value") is not None:
@@ -333,10 +357,41 @@ class ActionDomain:
                 add.add(("here", op.get("output_entity")))
             elif kind == "FLAG" and (op.get("value") or op.get("add")):
                 add.add(("flag", op.get("flag")))
+                if op.get("add"):
+                    add.add(("count", op.get("flag")))
             elif kind == "TELEPORT" and entity is not None:
                 to = op.get("to_anchor")
-                add.add(("at", to) if entity == self._pid else ("loc", entity, to))
+                add.add(("at", to) if entity == self._pid else self._placed(entity, to))
         return pre, add
+
+    def _placed(self, entity: str, container: str | None) -> Fact:
+        """The fact that *entity* ends up in *container*."""
+        if container is None:
+            return ("gone", entity)
+        if container == ANCHOR:
+            return ("here", entity)
+        return ("loc", entity, self._pid if container == PLAYER else container)
+
+    def _needed(self, condition: Condition, target: str | None) -> Iterator[Fact]:
+        """Yield the facts *condition* asks for; alternatives are left out."""
+        if isinstance(condition, dict):
+            for child in condition.get("and", ()):
+                yield from self._needed(child, target)
+            return
+        roles = {PLAYER: self._pid, TARGET: target}
+        params = {
+            name: roles.get(value, value) if name in ENTITY_PARAMS else value
+            for name, value in condition.params.items()
+        }
+        if condition.type == "flag_compare":
+            if not holds(condition, WorldState()):
+                yield ("flag", params["flag"])
+            return
+        if ANCHOR in params.values() or None in params.values():
+            return
+        fact = _goal_fact(condition.type, params, self._pid)
+        if fact is not None:
+            yield fact
 
     # ------------------------------------------------------------------
     # Rendering (verified by the real parser)
@@ -360,7 +415,7 @@ class ActionDomain:
                     f"parser resolved verb {parsed.verb!r}, "
                     f"expected one of {self._movement!r}"
                 )
-            if parsed.target != spec.passage:
+            if not self._names_passage(parsed.target, spec.passage):
                 return None, (
                     f"parser resolved target {parsed.target!r}, "
                     f"expected {spec.passage!r}"
@@ -373,8 +428,13 @@ class ActionDomain:
 
         names = rt.state.entities
         words = [spec.verb]
-        if spec.target is not None:
-            words.append(names[spec.target].name)
+        if spec.target == EVERYTHING:
+            if not self._all_words:
+                return None, "no word for everything in vocabulary"
+            words.append(self._all_words[0])
+        elif spec.target is not None:
+            named = names.get(spec.target)  # else a passage
+            words.append(named.name if named else spec.target)
         for role, preposition_kind, ref in (
             ("context", "recipient", spec.context),
             ("instrument", "instrument", spec.instrument),
@@ -392,9 +452,18 @@ class ActionDomain:
             ("context", spec.context), ("instrument", spec.instrument),
         ):
             got = getattr(parsed, role)
-            if got != want:
+            if got != want and not (
+                role == "target" and self._names_passage(got, want)
+            ):
                 return None, f"parser resolved {role} {got!r}, expected {want!r}"
         return command, ""
+
+    def _names_passage(self, said: str | None, name: str | None) -> bool:
+        """Tell whether the engine takes *said* for the passage *name*."""
+        found = self._rt.graph.get_macro_edge_by_passage_name(
+            self._rt.anchor() or "", said or "", self._rt.state
+        )
+        return found is not None and found.passage_name == name
 
     # ------------------------------------------------------------------
     # Advisory delete-free heuristic
@@ -404,14 +473,17 @@ class ActionDomain:
         """Relaxed facts of the runtime's current state."""
         state, facts = self._rt.state, set()
         for eid, entity in state.entities.items():
-            if eid == self._pid:
+            if eid in self._party:
                 if entity.spatial_anchor is not None:
                     facts.add(("at", entity.spatial_anchor))
             elif eid not in self._endpoints:
                 if entity.spatial_anchor is None:
                     facts.add(("gone", eid))
                 else:
-                    facts.add(("loc", eid, entity.spatial_anchor))
+                    held = entity.spatial_anchor in self._party
+                    facts.add(
+                        ("loc", eid, self._pid if held else entity.spatial_anchor)
+                    )
                 for key in self._tracked.get(eid, ()):
                     if key in entity.components:
                         facts.add(("comp", eid, key, repr(entity.components[key])))
@@ -419,36 +491,59 @@ class ActionDomain:
         return frozenset(facts)
 
     def _costs(self, facts: frozenset[Fact]) -> dict[Fact, float]:
-        """h-add cost of every fact reachable in the delete-free closure."""
-        cost: dict[Fact, float] = {fact: 0.0 for fact in facts}
-        changed = True
-        while changed:
-            changed = False
-            for action in self.actions:
-                pre = [cost.get(p) for p in action.pre]
-                if None in pre:
-                    continue
-                total = 1.0 + sum(pre)
-                for fact in action.add:
-                    if total < cost.get(fact, float("inf")):
-                        cost[fact] = total
-                        changed = True
+        """h-add cost of every fact reachable in the delete-free closure.
+
+        Dijkstra over facts: an action fires once all its preconditions are
+        settled and costs one more than all of them together.
+        """
+        cost: dict[Fact, float] = {}
+        order = itertools.count()
+        queue = [(0.0, next(order), fact) for fact in facts]
+        waiting = [len(action.pre) for action in self.actions]
+        spent = [1.0] * len(self.actions)
+        placed: dict[str, list[tuple[str, float]]] = {}  # by container
+
+        def reach(fact: Fact, total: float) -> None:
+            if fact not in cost:
+                heapq.heappush(queue, (total, next(order), fact))
+
+        for index in self._free:
+            for fact in self.actions[index].add:
+                reach(fact, 1.0)
+        while queue:
+            total, _, fact = heapq.heappop(queue)
+            if fact in cost:
+                continue
+            cost[fact] = total
+            for index in self._needing.get(fact, ()):
+                waiting[index] -= 1
+                spent[index] += total
+                if waiting[index] == 0:
+                    for added in self.actions[index].add:
+                        reach(added, spent[index])
             # ("here", e): e is carried, or shares the room the protagonist is at.
-            for fact in [f for f in cost if f[0] == "loc"]:
+            if fact[0] == "loc":
                 _, entity, container = fact
                 if container == self._pid:
-                    reach = cost[fact]
+                    reach(("here", entity), total)
                 elif ("at", container) in cost:
-                    reach = cost[fact] + cost[("at", container)]
+                    reach(("here", entity), total + cost[("at", container)])
                 else:
-                    continue
-                if reach < cost.get(("here", entity), float("inf")):
-                    cost[("here", entity)] = reach
-                    changed = True
+                    placed.setdefault(container, []).append((entity, total))
+            elif fact[0] == "at":
+                for entity, there in placed.get(fact[1], ()):
+                    reach(("here", entity), total + there)
         return cost
 
     def _total(self, cost: dict[Fact, float]) -> float:
-        return sum(_goal_cost(item, cost, self._pid) for item in self._goal)
+        return sum(
+            _goal_cost(item, cost, self._pid, self._rt.state)
+            for item in self._goal
+        )
+
+    def goals_left(self) -> float:
+        """How many goal conditions, or counter steps, are missing now."""
+        return sum(_goal_steps(item, self._rt.state) for item in self._goal)
 
     def h(self, facts: frozenset[Fact]) -> float:
         """Advisory estimate of the remaining effort; finite and pure."""

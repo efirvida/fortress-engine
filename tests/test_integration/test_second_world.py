@@ -97,7 +97,7 @@ def test_action_reserved_to_one_protagonist(game):
     _play(session, "conectar bateria con cable")
 
     assert events[-2].type == "error_output"
-    assert events[-2].payload["error_code"] == "wrong_target"
+    assert events[-2].payload["error_code"] == "no_action"
     assert _where(session, "circuito") is None
 
 

@@ -1,8 +1,7 @@
-"""Unit tests for solver verdict dataclasses, audit precondition, BFS walk,
-key-retrieval, stuck diagnosis, and the full diagnosis matrix (2a-2d).
+"""Solver verdicts: audit precondition, search outcome and diagnosis.
 
 Contract (spec: Typed solve verdicts + Audit is a precondition):
-- ``SolveVerdict`` exposes exactly the 8 declared fields and a JSON-safe
+- ``SolveVerdict`` exposes exactly the 9 declared fields and a JSON-safe
   sorted-key ``to_dict()``; nested ``GateDiagnosis`` serializes as
   ``{passage, predicate, required, reason}``.
 - ``GateDiagnosis.reason`` is a Literal over exactly the 5 documented values.
@@ -25,6 +24,7 @@ import pytest
 from fortress_engine.autoplay import GateDiagnosis, SolveVerdict
 from fortress_engine.autoplay.explorer import Discovery
 from fortress_engine.autoplay.graph_audit import Finding, PassageRecord
+from fortress_engine.autoplay.runtime import GameRuntime
 from fortress_engine.autoplay.solver import GateReason, Solver
 from fortress_engine.engine.state import WorldState
 from fortress_engine.entities.loader import EntityLoader
@@ -39,6 +39,7 @@ _VERDICT_FIELDS = (
     "stuck_rooms",
     "unsatisfiable_gates",
     "static_errors",
+    "exhausted",
 )
 
 _ALLOWED_REASONS = (
@@ -90,7 +91,7 @@ def _precondition(world: Path) -> SolveVerdict | None:
 
 
 class TestSolveVerdictShape:
-    """The verdict exposes exactly the 8 declared fields with typed values."""
+    """The verdict exposes exactly the 9 declared fields with typed values."""
 
     def test_all_declared_fields_populated(self) -> None:
         verdict = _verdict()
@@ -104,7 +105,7 @@ class TestSolveVerdictShape:
         assert verdict.static_errors[0].severity == "ERROR"
         assert verdict.static_errors[0].category == "dangling_edge_endpoint"
 
-    def test_to_dict_has_exactly_the_eight_sorted_keys(self) -> None:
+    def test_to_dict_has_exactly_the_nine_sorted_keys(self) -> None:
         keys = list(_verdict().to_dict().keys())
         assert keys == sorted(_VERDICT_FIELDS)
 
@@ -190,377 +191,56 @@ class TestAuditPrecondition:
         assert _precondition(solver_unsolvable) is None
 
 
-# ===================================================================
-# BFS walk tests (sub-chunk 2b) — RED phase
-# ===================================================================
+def _solve(world: Path, **options) -> SolveVerdict:
+    loader = EntityLoader(str(world))
+    return Solver(loader, loader.load_episodes()[0]).solve(**options)
 
 
-class TestSolverWalk:
-    """Solver BFS walk with commit hook — composed BlindExplorer driven by
-    audit reachable rooms, KB passwords, and max_turns guard."""
+class TestSolve:
+    """The verdict of a whole search, and why a failed one failed."""
 
-    def test_solve_returns_completable_for_happy(self, solver_happy: Path) -> None:
-        loader = EntityLoader(str(solver_happy))
-        episode = loader.load_episodes()[0]
-        verdict = Solver(loader, episode).solve()
-        assert verdict.completable is True
-        assert len(verdict.walkthrough) > 0
-        assert verdict.episode == "episode-01"
-
-    def test_solve_walkthrough_is_deterministic(self, solver_happy: Path) -> None:
-        loader1 = EntityLoader(str(solver_happy))
-        v1 = Solver(loader1, loader1.load_episodes()[0]).solve()
-        loader2 = EntityLoader(str(solver_happy))
-        v2 = Solver(loader2, loader2.load_episodes()[0]).solve()
-        assert v1.walkthrough == v2.walkthrough
-        assert v1.completable == v2.completable
-        assert v1.total_turns == v2.total_turns
-
-    def test_solve_kb_answer_opens_gate(self, solver_kb: Path) -> None:
-        loader = EntityLoader(str(solver_kb))
-        episode = loader.load_episodes()[0]
-        verdict = Solver(loader, episode).solve()
-        assert verdict.completable is True
-        assert any("hablando" in cmd for cmd in verdict.walkthrough)
-
-    def test_solve_low_turns_not_completable(self, solver_happy: Path) -> None:
-        loader = EntityLoader(str(solver_happy))
-        episode = loader.load_episodes()[0]
-        verdict = Solver(loader, episode).solve(max_turns=1)
-        assert verdict.completable is False
-        assert len(verdict.walkthrough) <= 1
-
-    # ---------------------------------------------------------------
-    # Sub-chunk 2c: key-retrieval + stuck diagnosis + guard exhaustion
-    # ---------------------------------------------------------------
-
-    def test_solve_retrieve_key_from_far_room(
-        self, solver_retrieve: Path,
-    ) -> None:
-        """Key in epsilon, gate at gamma — solver retrieves and crosses."""
-        loader = EntityLoader(str(solver_retrieve))
-        episode = loader.load_episodes()[0]
-        verdict = Solver(loader, episode).solve()
+    def test_happy_world(self, solver_happy: Path) -> None:
+        verdict = _solve(solver_happy)
         assert verdict.completable is True
         assert verdict.episode == "episode-01"
-
-    def test_solve_diagnoses_unsolvable_reasons(
-        self, solver_unsolvable: Path,
-    ) -> None:
-        """Gold ingot in unreachable vault → item_unreachable.
-        never_flag never set → flag_never_set."""
-        loader = EntityLoader(str(solver_unsolvable))
-        episode = loader.load_episodes()[0]
-        verdict = Solver(loader, episode).solve()
-        assert verdict.completable is False
-        assert len(verdict.static_errors) == 0
-        gates = verdict.unsatisfiable_gates
-        assert len(gates) == 2
-
-        reasons = {g.reason for g in gates}
-        assert reasons == {"item_unreachable", "flag_never_set"}
-
-        item_gate = next(g for g in gates if g.reason == "item_unreachable")
-        assert item_gate.passage == "south"
-        assert item_gate.predicate == "requires_item"
-        assert item_gate.required == "gold_ingot"
-
-        flag_gate = next(g for g in gates if g.reason == "flag_never_set")
-        assert flag_gate.passage == "west"
-        assert flag_gate.predicate == "requires_flag"
-        assert flag_gate.required == "never_flag"
-
-    def test_solve_guard_exhaustion_populates_stuck_rooms(
-        self, solver_happy: Path,
-    ) -> None:
-        """Guard exhaustion → completable=False, stuck_rooms populated,
-        unsatisfiable_gates empty."""
-        loader = EntityLoader(str(solver_happy))
-        episode = loader.load_episodes()[0]
-        verdict = Solver(loader, episode).solve(max_turns=1)
-        assert verdict.completable is False
-        assert len(verdict.stuck_rooms) > 0
+        assert verdict.stuck_rooms == []
         assert verdict.unsatisfiable_gates == []
+        # The walkthrough is real: a fresh game completes with it.
+        game = GameRuntime(solver_happy, "episode-01")
+        steps = [game.step(command) for command in verdict.walkthrough]
+        assert all(step.ok for step in steps)
+        assert [step.goal_reached for step in steps].index(True) == len(steps) - 1
 
-    def test_solve_ledger_truncation_on_retrieval_failure(
-        self, solver_unsolvable: Path,
-    ) -> None:
-        """Gold ingot in unreachable vault: retrieval fails, ledger stays
-        clean."""
-        loader = EntityLoader(str(solver_unsolvable))
-        episode = loader.load_episodes()[0]
-        verdict = Solver(loader, episode).solve()
+    def test_same_world_same_verdict(self, solver_happy: Path) -> None:
+        assert _solve(solver_happy) == _solve(solver_happy)
+
+    def test_text_gate_is_spoken(self, solver_kb: Path) -> None:
+        verdict = _solve(solver_kb)
+        assert verdict.completable is True
+        assert any("hablando open sesame" in cmd for cmd in verdict.walkthrough)
+
+    def test_key_in_a_far_room(self, solver_retrieve: Path) -> None:
+        assert _solve(solver_retrieve).completable is True
+
+    def test_impossible_world_is_explained(self, solver_unsolvable: Path) -> None:
+        verdict = _solve(solver_unsolvable)
         assert verdict.completable is False
-        assert len(verdict.walkthrough) > 0
-        for cmd in verdict.walkthrough:
-            assert "gold_ingot" not in cmd
+        assert verdict.exhausted is True
+        assert verdict.walkthrough == []
+        assert verdict.static_errors == []
+        assert verdict.unsatisfiable_gates == [
+            GateDiagnosis("south", "requires_item", "gold_ingot", "item_unreachable"),
+            GateDiagnosis("west", "requires_flag", "never_flag", "flag_never_set"),
+        ]
 
-    def test_ledger_excludes_restored_probes(
-        self, solver_happy: Path,
-    ) -> None:
-        """Walkthrough never contains probe commands (probing restores)."""
-        loader = EntityLoader(str(solver_happy))
-        episode = loader.load_episodes()[0]
-        verdict = Solver(loader, episode).solve()
-        COMMITTED_VERBS = {"ir", "coger", "mirar", "lever", "finish"}
-        for cmd in verdict.walkthrough:
-            verb = cmd.split()[0]
-            assert verb in COMMITTED_VERBS, f"unexpected verb in walkthrough: {cmd}"
-
-    def test_start_anchor_none_is_defensive(self, solver_happy: Path, monkeypatch) -> None:
-        """When explorer.anchor() returns None, solve() returns negative verdict."""
-        from fortress_engine.autoplay.explorer import BlindExplorer
-
-        original = BlindExplorer.anchor
-
-        def _none_anchor(self):
-            return None
-
-        monkeypatch.setattr(BlindExplorer, "anchor", _none_anchor)
-        try:
-            loader = EntityLoader(str(solver_happy))
-            episode = loader.load_episodes()[0]
-            verdict = Solver(loader, episode).solve()
-            assert verdict.completable is False
-            assert verdict.walkthrough == []
-            assert verdict.total_turns == 0
-        finally:
-            monkeypatch.setattr(BlindExplorer, "anchor", original)
-
-    def test_solve_max_turns_0(self, solver_happy: Path) -> None:
-        loader = EntityLoader(str(solver_happy))
-        episode = loader.load_episodes()[0]
-        verdict = Solver(loader, episode).solve(max_turns=0)
+    @pytest.mark.parametrize("budget", [0, 1, 3])
+    def test_budget_is_respected(self, solver_happy: Path, budget: int) -> None:
+        verdict = _solve(solver_happy, max_turns=budget)
         assert verdict.completable is False
-
-    def test_solve_max_turns_3(self, solver_happy: Path) -> None:
-        loader = EntityLoader(str(solver_happy))
-        episode = loader.load_episodes()[0]
-        verdict = Solver(loader, episode).solve(max_turns=3)
-        assert verdict.completable is False
-
-    def test_solve_max_turns_7(self, solver_happy: Path) -> None:
-        loader = EntityLoader(str(solver_happy))
-        episode = loader.load_episodes()[0]
-        verdict = Solver(loader, episode).solve(max_turns=7)
-        assert verdict.completable is False
-
-    def test_solve_max_turns_12(self, solver_happy: Path) -> None:
-        loader = EntityLoader(str(solver_happy))
-        episode = loader.load_episodes()[0]
-        verdict = Solver(loader, episode).solve(max_turns=12)
-        assert verdict.completable is False
-
-    def test_solve_max_turns_4(self, solver_happy: Path) -> None:
-        loader = EntityLoader(str(solver_happy))
-        episode = loader.load_episodes()[0]
-        verdict = Solver(loader, episode).solve(max_turns=4)
-        assert verdict.completable is False
-
-    def test_solve_max_turns_5(self, solver_happy: Path) -> None:
-        loader = EntityLoader(str(solver_happy))
-        episode = loader.load_episodes()[0]
-        verdict = Solver(loader, episode).solve(max_turns=5)
-        assert verdict.completable is False
-
-    def test_solve_max_turns_6(self, solver_happy: Path) -> None:
-        loader = EntityLoader(str(solver_happy))
-        episode = loader.load_episodes()[0]
-        verdict = Solver(loader, episode).solve(max_turns=6)
-        assert verdict.completable is False
-
-    def test_solve_max_turns_10(self, solver_happy: Path) -> None:
-        loader = EntityLoader(str(solver_happy))
-        episode = loader.load_episodes()[0]
-        verdict = Solver(loader, episode).solve(max_turns=10)
-        assert verdict.completable is False
-
-    def test_solve_max_turns_2(self, solver_happy: Path) -> None:
-        loader = EntityLoader(str(solver_happy))
-        episode = loader.load_episodes()[0]
-        verdict = Solver(loader, episode).solve(max_turns=2)
-        assert verdict.completable is False
-
-    def test_solve_max_turns_8(self, solver_happy: Path) -> None:
-        loader = EntityLoader(str(solver_happy))
-        episode = loader.load_episodes()[0]
-        verdict = Solver(loader, episode).solve(max_turns=8)
-        assert verdict.completable is False
-
-    def test_solve_max_turns_9(self, solver_happy: Path) -> None:
-        loader = EntityLoader(str(solver_happy))
-        episode = loader.load_episodes()[0]
-        verdict = Solver(loader, episode).solve(max_turns=9)
-        assert verdict.completable is False
-
-    def test_solve_max_turns_11(self, solver_happy: Path) -> None:
-        loader = EntityLoader(str(solver_happy))
-        episode = loader.load_episodes()[0]
-        verdict = Solver(loader, episode).solve(max_turns=11)
-        assert verdict.completable is False
-
-    def test_solve_max_turns_13(self, solver_happy: Path) -> None:
-        loader = EntityLoader(str(solver_happy))
-        episode = loader.load_episodes()[0]
-        verdict = Solver(loader, episode).solve(max_turns=13)
-        assert verdict.completable is False
-
-    def test_solve_max_turns_14(self, solver_happy: Path) -> None:
-        loader = EntityLoader(str(solver_happy))
-        episode = loader.load_episodes()[0]
-        verdict = Solver(loader, episode).solve(max_turns=14)
-        assert verdict.completable is False
-
-    def test_solve_max_turns_16(self, solver_happy: Path) -> None:
-        loader = EntityLoader(str(solver_happy))
-        episode = loader.load_episodes()[0]
-        verdict = Solver(loader, episode).solve(max_turns=16)
-        assert verdict.completable is False
-
-    # --- Key-retrieval edge branches ---
-
-    def test_retrieve_navigate_to_item_fails(
-        self, solver_retrieve: Path, monkeypatch,
-    ) -> None:
-        """Monkeypatch _navigate_to to fail → covers restore path at 490-492."""
-        from fortress_engine.autoplay.explorer import BlindExplorer
-
-        orig = BlindExplorer._navigate_to
-
-        def _fail(self, target, *args, **kwargs):
-            if target == "zeta":
-                return False
-            return orig(self, target, *args, **kwargs)
-
-        monkeypatch.setattr(BlindExplorer, "_navigate_to", _fail)
-        loader = EntityLoader(str(solver_retrieve))
-        episode = loader.load_episodes()[0]
-        verdict = Solver(loader, episode).solve()
-        assert verdict.completable is False
-
-    def test_retrieve_navigate_back_fails(
-        self, solver_retrieve: Path, monkeypatch,
-    ) -> None:
-        """Monkeypatch _navigate_to to fail on return from zeta → covers 503-505."""
-        from fortress_engine.autoplay.explorer import BlindExplorer
-
-        orig = BlindExplorer._navigate_to
-
-        def _fail_navigate_back(self, target, *args, **kwargs):
-            if self.anchor() == "zeta" and target == "gamma":
-                return False
-            return orig(self, target, *args, **kwargs)
-
-        monkeypatch.setattr(BlindExplorer, "_navigate_to", _fail_navigate_back)
-        loader = EntityLoader(str(solver_retrieve))
-        episode = loader.load_episodes()[0]
-        verdict = Solver(loader, episode).solve()
-        assert isinstance(verdict.completable, bool)
-
-    def test_retrieve_item_in_same_room(
-        self, tmp_path: Path,
-    ) -> None:
-        """Key in same room as gate → _retrieve_key returns False
-        (item_room == anchor branch).  The solver handles the edge case
-        without crashing."""
-        from tests.test_autoplay.conftest import (
-            _actions_yaml,
-            _entity_yaml,
-            _episode_yaml,
-            _macro_edges_yaml,
-            _mirar_action,
-            _room_yaml,
-            _vocabulary_yaml,
-            _write,
-        )
-        world = tmp_path / "same_room_key"
-        _write(world / "world.yaml", 'world_id: "same_room_key"\nname: "Same"\nprotagonists: [hero]\n')
-        _write(
-            world / "episodes" / "episode-01.yaml",
-            _episode_yaml(
-                "episode-01",
-                "alpha",
-                "    - type: flag_is_set\n"
-                "      params:\n"
-                "        flag: quest_done\n",
-            ),
-        )
-        _write(world / "episode-01" / "rooms" / "alpha.yaml", _room_yaml("alpha", "Alpha"))
-        _write(world / "episode-01" / "rooms" / "beta.yaml", _room_yaml("beta", "Beta"))
-        _write(world / "episode-01" / "macros" / "macros.yaml", _macro_edges_yaml([
-            {"id": "a_to_b", "from": "alpha", "to": "beta",
-             "direction": "bidirectional", "passage": "north",
-             "requires_item": "token"},
-        ]))
-        _write(world / "episode-01" / "items" / "token.yaml",
-               _entity_yaml("token", "item", "Token", "alpha"))
-        _write(world / "episode-01" / "npcs" / "goal_shrine.yaml",
-               _entity_yaml("goal_shrine", "npc", "Goal Shrine", "beta"))
-        _write(world / "episode-01" / "actions" / "actions.yaml", _actions_yaml([
-            _mirar_action(),
-            {"id": "he_take_token", "name": "Tomar token", "verb": "tomar",
-             "target": "token", "operators": [
-                 {"type": "TRANSFER", "entity": "token",
-                  "from_container": "alpha", "to_container": "hero"}
-             ], "output": "Tomas la ficha."},
-            {"id": "he_finish", "name": "Finish", "verb": "finish",
-             "target": "goal_shrine", "operators": [
-                 {"type": "FLAG", "flag": "quest_done", "value": True}
-             ], "output": "Listo."},
-        ]))
-        _write(world / "shared" / "player.yaml",
-               _entity_yaml("hero", "player", "Hero", None))
-        _write(world / "shared" / "vocabulary.yaml",
-               _vocabulary_yaml(["mirar", "tomar", "finish", "ir"]))
-        loader = EntityLoader(str(world))
-        episode = loader.load_episodes()[0]
-        verdict = Solver(loader, episode).solve()
-        assert isinstance(verdict.completable, bool)
-
-    def test_retrieve_take_item_fails(
-        self, solver_retrieve: Path, monkeypatch,
-    ) -> None:
-        """Monkeypatch _take_if_present to fail → covers 495-498."""
-        from fortress_engine.autoplay.explorer import BlindExplorer
-
-        orig = BlindExplorer._take_if_present
-
-        def _fail_take(self, item_id):
-            if item_id == "master_key":
-                return False
-            return orig(self, item_id)
-
-        monkeypatch.setattr(BlindExplorer, "_take_if_present", _fail_take)
-        loader = EntityLoader(str(solver_retrieve))
-        episode = loader.load_episodes()[0]
-        verdict = Solver(loader, episode).solve()
-        assert isinstance(verdict.completable, bool)
-
-    def test_retrieve_max_turns_8(self, solver_retrieve: Path) -> None:
-        """Low turn budget during key retrieval → guard exhaustion."""
-        loader = EntityLoader(str(solver_retrieve))
-        episode = loader.load_episodes()[0]
-        verdict = Solver(loader, episode).solve(max_turns=8)
-        assert isinstance(verdict.completable, bool)
-
-    def test_start_not_in_reachable(
-        self, solver_happy: Path, monkeypatch,
-    ) -> None:
-        """Monkeypatch audit reachable_rooms → covers 430->434."""
-        from fortress_engine.autoplay.graph_audit import GraphAudit
-
-        orig_run = GraphAudit.run
-
-        def _patched(self, *args, **kwargs):
-            report = orig_run(self, *args, **kwargs)
-            report.reachable_rooms = set()
-            return report
-
-        monkeypatch.setattr(GraphAudit, "run", _patched)
-        loader = EntityLoader(str(solver_happy))
-        episode = loader.load_episodes()[0]
-        verdict = Solver(loader, episode).solve()
-        assert verdict.completable is False
+        assert verdict.exhausted is False
+        assert verdict.total_turns == budget
+        assert verdict.stuck_rooms != []
+        assert verdict.unsatisfiable_gates == []
 
 
 # ===================================================================

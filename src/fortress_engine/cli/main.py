@@ -125,7 +125,7 @@ def main() -> None:
 
     # solve subcommand
     solve_parser = subparsers.add_parser(
-        "solve", help="Verify episode completability via blind exploration"
+        "solve", help="Verify episode completability by playing it"
     )
     solve_parser.add_argument("world_path", help="Path to the world directory")
     solve_parser.add_argument(
@@ -141,8 +141,8 @@ def main() -> None:
         help="Emit deterministic JSON verdict",
     )
     solve_parser.add_argument(
-        "--max-turns", type=int, default=50_000,
-        help="Maximum turn budget (default: 50000)",
+        "--max-turns", type=int, default=10_000,
+        help="Maximum turn budget (default: 10000)",
     )
 
     args = parser.parse_args()
@@ -361,7 +361,7 @@ def cmd_audit_graph(args: argparse.Namespace) -> None:
 def cmd_solve(args: argparse.Namespace) -> None:
     """Handle the solve subcommand.
 
-    Runs the static graph audit and BFS solver for the selected episode.
+    Runs the static graph audit and the solver for the selected episode.
     Exit codes: 0 = completable, 1 = not completable (diagnosis),
     2 = usage / missing or malformed world / unknown episode.
     """
@@ -419,8 +419,13 @@ def _print_solve_human(verdict) -> None:
     """Print human-readable solve result: verdict line, walkthrough, diagnosis."""
     if verdict.completable:
         print(f"Verdict: SOLVABLE ({verdict.total_turns} turns)")
-    else:
+    elif verdict.exhausted or verdict.static_errors:
         print(f"Verdict: NOT SOLVABLE ({verdict.total_turns} turns)")
+    else:
+        print(
+            f"Verdict: NOT SOLVED ({verdict.total_turns} turns; "
+            "there was more to try)"
+        )
 
     if verdict.static_errors:
         print("\nStatic Errors:")

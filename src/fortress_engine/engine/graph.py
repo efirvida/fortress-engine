@@ -6,6 +6,7 @@ Entity-agnostic: no entity type constants, no type validation.
 
 from __future__ import annotations
 
+import itertools
 import sys
 import unicodedata
 from collections.abc import Iterable, Iterator
@@ -26,9 +27,10 @@ from fortress_engine.engine.conditions import (
     is_in,
     is_not_in,
 )
+from fortress_engine.entities.entity import ParsedCommand
 
 if TYPE_CHECKING:
-    from fortress_engine.entities.entity import Entity, ParsedCommand
+    from fortress_engine.entities.entity import Entity
     from fortress_engine.engine.state import WorldState
 
 
@@ -101,6 +103,21 @@ class Clique:
             yield flag_is_not_set(self.flag_not)
         for key, value in (self.component or {}).items():
             yield has_component(TARGET, key, value)
+
+
+@dataclass(frozen=True)
+class Affordance:
+    """Something the active protagonist could do now (tdd.md §4.2, E7).
+
+    The participants are the ones a command must name, or ``None``: entity
+    ids, ``"@all"``, or the name of a passage when the action takes one.
+    """
+
+    hyper_edge_id: str
+    verb: str
+    target: str | None = None
+    context: str | None = None
+    instrument: str | None = None
 
 
 # What a command can fail, in the order it is checked (tdd.md §4.2).
@@ -507,8 +524,11 @@ class DualGraphEngine:
             subject = state.get_entity(subject_id)
         except KeyError:
             return "subject"
-        if clique.verb == TICK and subject.spatial_anchor is None:
-            return "subject"  # nobody acts once destroyed
+        if clique.verb == TICK:
+            if subject.spatial_anchor is None:
+                return "subject"  # nobody acts once destroyed
+        elif subject_id != state.active_protagonist_id:
+            return "subject"  # the player only moves the active protagonist
 
         # --- target -----------------------------------------------------
         # resolved_target_id is the entity the clique matched; the component
@@ -533,11 +553,7 @@ class DualGraphEngine:
             if parsed.target is None:
                 return _unmet("target", parsed.target)
             wildcard_id = self.resolve_special_values(parsed.target, state)
-            if wildcard_id is None:
-                return _unmet("target", parsed.target)
-            try:
-                state.get_entity(wildcard_id)
-            except KeyError:
+            if wildcard_id is None or not state.entity_exists(wildcard_id):
                 return _unmet("target", parsed.target)
             if not _is_in_anchor_or_inventory(
                 wildcard_id,
@@ -551,14 +567,8 @@ class DualGraphEngine:
             # Concrete target: both clique.target and parsed.target must
             # resolve to the same entity, which must be reachable.
             expected_id = self.resolve_special_values(clique_target, state)
-            if expected_id is None:
-                return _unmet("target", parsed.target)
-            if parsed.target is None:
-                return _unmet("target", parsed.target)
             parsed_id = self.resolve_special_values(parsed.target, state)
-            if parsed_id is None:
-                return _unmet("target", parsed.target)
-            if parsed_id != expected_id:
+            if parsed_id is None or parsed_id != expected_id:
                 return _unmet("target", parsed.target)
             try:
                 state.get_entity(parsed_id)
@@ -610,6 +620,68 @@ class DualGraphEngine:
         ):
             return "not_now"
         return None
+
+    def available_actions(self, state: WorldState) -> list[Affordance]:
+        """Return every action a command of the active protagonist would fire.
+
+        Read-only.  Each combination of participants appears once, with the
+        action that answers it; whether its operators then succeed is not
+        checked.  Passages to cross are not actions: see
+        :meth:`get_visible_edges`.
+        """
+        hero = state.entities.get(state.active_protagonist_id)
+        if hero is None or hero.spatial_anchor is None:
+            return []
+        found: dict[tuple[str | None, ...], Affordance] = {}
+        for verb in sorted(self._hyper_edges):
+            if verb == TICK:
+                continue
+            edges = self.get_hyper_edges_for_verb(verb)
+            for index, edge in enumerate(edges):
+                for named in self._bindings(edge.clique, hero, state):
+                    key = (verb, *named)
+                    command = ParsedCommand(hero.entity_id, verb, *named)
+                    if key in found or not self.validate_clique(
+                        edge, command, state
+                    ):
+                        continue
+                    # One that goes first may accept the same command.
+                    answers = next(
+                        first for first in edges[:index + 1]
+                        if self.validate_clique(first, command, state)
+                    )
+                    found[key] = Affordance(answers.hyper_edge_id, verb, *named)
+        return list(found.values())
+
+    def _bindings(
+        self, clique: Clique, hero: Entity, state: WorldState
+    ) -> Iterator[tuple[str | None, str | None, str | None]]:
+        """Yield the target, context and instrument that could fill *clique*."""
+        held = sorted(
+            e.entity_id for e in state.get_player_inventory(hero.entity_id)
+        )
+        around = sorted(
+            e.entity_id
+            for e in state.get_entities_in_container(hero.spatial_anchor or "")
+            if e.entity_id != hero.entity_id
+        )
+
+        def options(declared: str | None) -> list[str | None]:
+            if declared is None or declared == NOBODY:
+                return [None]
+            if declared == "*":
+                return [*around, *held]
+            if declared == PASSAGE:
+                visible = self.get_visible_edges(hero.spatial_anchor or "", state)
+                return sorted({edge.passage_name for edge in visible})
+            return [self.resolve_special_values(declared, state)]
+
+        instrument = clique.instrument
+        if clique.instrument_any and instrument is None:
+            instrument = "*"
+        return itertools.product(
+            options(clique.target), options(clique.context), options(instrument)
+        )
 
     def closest_failure(
         self,

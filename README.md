@@ -151,6 +151,7 @@ fills up. `worlds/el_faro/` shows two protagonists. Copy one, edit it and check 
 
 ```bash
 fortress-engine validate my-world
+fortress-engine solve my-world      # can it be completed? shows how
 fortress-engine run my-world
 fortress-engine test my-world --walkthrough my-world/walkthrough.txt
 ```

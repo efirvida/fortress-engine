@@ -173,6 +173,29 @@ def _goal_value_known(
 # ---------------------------------------------------------------------------
 
 
+def split_rooms(
+    loader: EntityLoader, episode: "Episode"
+) -> tuple[list["Entity"], list["Entity"]]:
+    """Split the episode's entities into rooms and everything else.
+
+    Rooms are the entities under ``rooms/``.  A world that names its
+    directories otherwise has as rooms the ends of its passages, the start,
+    and whatever shares its type with them.
+    """
+    entities = loader.load_entities(episode.id)
+    rooms = {e.entity_id for e in loader.load_rooms(episode.id)}
+    if not rooms:
+        ends = {episode.start_anchor}
+        for edge in loader.load_macro_edges(episode.id):
+            ends |= {edge.from_anchor, edge.to_anchor}
+        kinds = {e.type for e in entities if e.entity_id in ends}
+        rooms = {e.entity_id for e in entities if e.type in kinds}
+    return (
+        [e for e in entities if e.entity_id in rooms],
+        [e for e in entities if e.entity_id not in rooms],
+    )
+
+
 @dataclass
 class GraphAudit:
     """Static macro-graph audit over loader data for a single episode.
@@ -188,15 +211,13 @@ class GraphAudit:
     def run(self) -> AuditReport:
         """Audit the episode and return the typed report."""
         episode_id = self.episode.id
-        rooms = self.loader.load_rooms(episode_id)
-        items = self.loader.load_items(episode_id)
-        npcs = self.loader.load_npcs(episode_id)
+        rooms, others = split_rooms(self.loader, self.episode)
         shared = self.loader.load_shared_entities()
         edges = self.loader.load_macro_edges(episode_id)
         hyper_edges = self.loader.load_hyper_edges(episode_id)
 
         room_ids = {e.entity_id for e in rooms}
-        entity_ids = {e.entity_id for e in rooms + items + npcs + shared}
+        entity_ids = {e.entity_id for e in rooms + others + shared}
 
         reachable = self._bfs(self.episode.start_anchor, room_ids, edges)
         passages = self._passage_records(edges)
@@ -206,7 +227,7 @@ class GraphAudit:
         findings.extend(self._scan_dangling_edges(edges, room_ids))
         findings.extend(
             self._scan_placed_entities(
-                items + npcs, entity_ids, room_ids, reachable, episode_id
+                others, entity_ids, room_ids, reachable, episode_id
             )
         )
         findings.extend(

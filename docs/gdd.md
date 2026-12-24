@@ -1427,12 +1427,12 @@ El CLI `fortress-engine` ya incluye tres herramientas de verificación:
 ```bash
 fortress-engine validate worlds/mi-aventura/ [--verbose]      # integridad del mundo (referencias colgantes, etc.)
 fortress-engine audit-graph worlds/mi-aventura/ [--episode ID] [--json] [--include-info]   # auditoría estática del grafo Macro
-fortress-engine solve worlds/mi-aventura/ [--episode ID] [--answers FILE] [--json] [--max-turns N]   # completabilidad por exploración ciega
+fortress-engine solve worlds/mi-aventura/ [--episode ID] [--answers FILE] [--json] [--max-turns N]   # ¿se puede completar?
 ```
 
 - `validate` carga el mundo y devuelve los problemas de integridad (código de salida distinto de 0 si hay alguno).
 - `audit-graph` audita la integridad del grafo Macro de un episodio.
-- `solve` verifica que el episodio sea completable explorando a ciegas dentro de un presupuesto de turnos.
+- `solve` verifica que el episodio sea completable jugando con el motor real dentro de un presupuesto de turnos.
 
 > **Abierto:** el alcance del validador (más allá de lo anterior) — ver #46.
 

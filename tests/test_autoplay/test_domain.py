@@ -216,30 +216,23 @@ def test_start_state_candidate_set_is_exact(rt: GameRuntime):
             "ir north",
         ),
         RAction(
+            CommandSpec("act", "coger", target="rusty_key", edge_id="he_take_key"),
+            frozenset({("here", "rusty_key"), ("loc", "rusty_key", "alpha")}),
+            frozenset({("loc", "rusty_key", "hero")}),
+            "coger Rusty Key",
+        ),
+        RAction(
             CommandSpec("act", "mirar", edge_id="he_mirar"),
             frozenset(),
             frozenset(),
             "mirar",
         ),
-        RAction(
-            CommandSpec("act", "coger", target="rusty_key", edge_id="he_take_key"),
-            frozenset({("here", "rusty_key")}),
-            frozenset({("loc", "rusty_key", "hero")}),
-            "coger Rusty Key",
-        ),
     )
     assert cs.unrenderable == ()
-    assert cs.skipped == (
-        Rejected(
-            CommandSpec("act", "lever", target="lever_obj", edge_id="he_lever"),
-            "target 'lever_obj' not present",
-        ),
-        Rejected(
-            CommandSpec("act", "finish", target="goal_shrine", edge_id="he_finish"),
-            "target 'goal_shrine' not present",
-        ),
+    assert cs.commands() == ("ir north", "coger Rusty Key", "mirar")
+    assert ActionDomain(rt).candidates(changing=True).commands() == (
+        "ir north", "coger Rusty Key",
     )
-    assert cs.commands() == ("ir north", "mirar", "coger Rusty Key")
 
 
 def test_every_walkthrough_step_is_a_candidate_where_legal(rt: GameRuntime):
@@ -268,10 +261,10 @@ def test_text_gate_is_spoken_with_vocabulary_words_only_while_closed(rt: GameRun
 def test_already_true_additions_stay_candidates(rt: GameRuntime):
     rt.step("coger rusty key")
     # The key is already carried, yet the take action is still a candidate.
-    assert candidates(rt).commands() == ("ir north", "mirar", "coger Rusty Key")
+    assert candidates(rt).commands() == ("ir north", "coger Rusty Key", "mirar")
     rt.step("ir north")
     assert candidates(rt).commands() == (
-        "ir east diciendo open sesame", "ir north", "mirar", "coger Rusty Key",
+        "ir east diciendo open sesame", "ir north", "coger Rusty Key", "mirar",
     )
 
 
@@ -313,7 +306,7 @@ def test_rank_orders_enabled_helpful_first_and_never_drops(rt: GameRuntime):
     assert ranked.commands() == ("coger Rusty Key", "mirar", "ir north")
     assert Counter(ranked.actions) == Counter(cs.actions)
     assert len(ranked.actions) == len(cs.actions)
-    assert (ranked.unrenderable, ranked.skipped) == (cs.unrenderable, cs.skipped)
+    assert ranked.unrenderable == cs.unrenderable
     assert domain.rank(cs, domain.facts()) == ranked  # deterministic
 
 
@@ -328,37 +321,26 @@ def test_forge_candidates_use_world_vocabulary_and_names(forge: GameRuntime):
     assert cs.commands() == (
         "go gate saying xyzzy",
         "go stairs",
+        "go Big Door",
+        "burn Gem",
+        "clean Gem using Hammer",
+        "douse Gem",
         "give Chest onto Chest",
         "give Gem onto Chest",
-        "give Hammer onto Chest",
         "give Twin onto Chest",
-        "smash Chest using Hammer",
-        "clean Gem using Chest",
-        "clean Gem using Gem",
-        "clean Gem using Hammer",
-        "clean Gem using Twin",
+        "give Hammer onto Chest",
         "look",
-        "douse Gem",
-        "forge Gem",
-        "burn Gem",
         "pick Chest",
         "pick Gem",
-        "pick Hammer",
         "pick Twin",
+        "pick Hammer",
+        "smash Chest using Hammer",
     )
-    assert [(r.spec.edge_id, r.reason) for r in cs.skipped] == [
-        ("e_far", "target 'ghost' not present"),
-        ("e_aid", "instrument 'ghost' not present"),
-    ]
 
 
 def test_forge_unrenderable_actions_are_recorded_with_reasons(forge: GameRuntime):
     cs = candidates(forge)
     assert [(r.spec, r.reason) for r in cs.unrenderable] == [
-        (
-            CommandSpec("move", "go", passage="Big Door", edge_id="m_big"),
-            "parser resolved target 'big door', expected 'Big Door'",
-        ),
         (
             CommandSpec("move", "go", passage="hatch", speech="open  sesame", edge_id="m_hatch"),
             "parser resolved text 'open sesame', expected 'open  sesame'",
@@ -368,16 +350,12 @@ def test_forge_unrenderable_actions_are_recorded_with_reasons(forge: GameRuntime
             "parser resolved target 'twin_a', expected 'twin_b'",
         ),
         (
-            CommandSpec("act", "clean", target="gem", instrument="twin_b", edge_id="e_clean"),
-            "parser resolved instrument 'twin_a', expected 'twin_b'",
-        ),
-        (
             CommandSpec("act", "pick", target="twin_b", edge_id="e_pick"),
             "parser resolved target 'twin_a', expected 'twin_b'",
         ),
     ]
     rendered = {a.spec.edge_id for a in cs.actions}
-    assert not rendered & {"m_big", "m_hatch"}
+    assert "m_big" in rendered and "m_hatch" not in rendered
 
 
 def test_negative_only_and_drop_actions_stay_candidates(forge: GameRuntime):
@@ -399,7 +377,7 @@ def test_rank_is_a_deterministic_permutation(forge: GameRuntime):
     first = domain.rank(cs, facts)
     assert first.actions != cs.actions  # order is advisory, not identity
     assert Counter(first.actions) == Counter(cs.actions)
-    assert len(first.actions) == len(cs.actions) == 19
+    assert len(first.actions) == len(cs.actions) == 16
     assert domain.rank(cs, facts) == first == ActionDomain(forge).rank(cs, facts)
 
 
@@ -529,21 +507,18 @@ def test_world_without_vocabulary_records_every_move_and_preposition_use(tmp_pat
     }
     # Acts that need no vocabulary word still render; the rest are recorded.
     assert cs.commands() == (
-        "look", "douse Gem", "forge Gem", "burn Gem",
-        "pick Chest", "pick Gem", "pick Hammer", "pick Twin",
+        "burn Gem", "douse Gem", "look",
+        "pick Chest", "pick Gem", "pick Twin", "pick Hammer",
     )
     assert {r.spec.edge_id for r in cs.unrenderable if r.spec.kind == "act"} == {
         "e_give", "e_smash", "e_clean", "e_pick",  # e_pick: only the twin clash
     }
 
 
-def test_wildcard_with_nothing_present_is_skipped_not_dropped(forge: GameRuntime):
+def test_only_what_is_possible_here_is_a_candidate(forge: GameRuntime):
     forge.state.get_entity("hammer").spatial_anchor = "vault"
     forge.state.get_entity("avatar").spatial_anchor = "cellar"
-    skipped = {r.spec.edge_id: r.reason for r in candidates(forge).skipped}
-    assert skipped["e_pick"] == "no entity present for target wildcard"
-    assert skipped["e_give"] == "context 'chest' not present"
-    assert skipped["e_clean"] == "target 'gem' not present"
+    assert candidates(forge).commands() == ("look",)
 
 
 def test_protagonist_in_limbo_has_no_candidates(forge: GameRuntime):
@@ -596,20 +571,82 @@ def _forge_with(tmp_path: Path, *actions: dict, **gates) -> GameRuntime:
     return GameRuntime(world, "episode-01")
 
 
-def test_actions_without_a_single_target_are_skipped_with_a_reason(tmp_path: Path):
+def test_everything_and_passages_are_named_by_the_world(tmp_path: Path):
     rt = _forge_with(
         tmp_path, _he("e_all", "pick", "@all"), _he("e_door", "look", "@passage"),
         _he("e_far", "burn", "gem", location="vault"),
     )
     cs = candidates(rt)
-    assert cs.commands() == ("go gate",)
-    assert [(r.spec.edge_id, r.reason) for r in cs.skipped] == [
-        ("e_all", "target '@all' is not a single entity"),
-        ("e_door", "target '@passage' is not a single entity"),
-        ("e_far", "only possible at 'vault'"),
+    assert cs.commands() == ("go gate", "look gate")
+    assert [(r.spec.edge_id, r.reason) for r in cs.unrenderable] == [
+        ("e_all", "no word for everything in vocabulary"),
     ]
     domain = ActionDomain(rt)
     assert _by_edge(domain, "e_all") == _by_edge(domain, "e_door") == []
+
+    path = rt.world_path / "shared" / "vocabulary.yaml"
+    path.write_text(path.read_text() + 'all_words: ["lot"]\n')
+    assert candidates(GameRuntime(rt.world_path, "episode-01")).commands() == (
+        "go gate", "look gate", "pick lot",
+    )
+
+
+def test_roles_conditions_and_contents_reach_the_relaxed_model(tmp_path: Path):
+    flag = {"type": "flag_compare", "flag": "n"}
+    rt = _forge_with(
+        tmp_path,
+        _he("e_any", "give", "gem", [
+            {"type": "TRANSFER", "entity": "player", "to_container": "cellar"},
+            {"type": "FLAG", "flag": "n", "add": 1},
+        ], context="*"),
+        _he("e_empty", "pick", "chest", [
+            {"type": "TRANSFER", "entity": "@all", "from_container": "hall",
+             "to_container": "player"},
+        ]),
+        _he("e_drop", "burn", "gem", [
+            {"type": "TRANSFER", "entity": "gem", "from_container": "player",
+             "to_container": "@anchor"},
+        ]) | {"when": [
+            {**flag, "op": "gte", "value": 2}, {**flag, "op": "lt", "value": 9},
+            {"and": [{"type": "entity_has_component", "entity": "@target",
+                      "component": "c", "value": 1}]},
+            {"or": [{"type": "flag_is_set", "flag": "ignored"}]},
+            {"type": "entity_in_room", "entity": "chest", "room": "@anchor"},
+            {"type": "entity_not_in_room", "entity": "chest", "room": "vault"},
+        ]},
+    )
+    domain = ActionDomain(rt)
+    [gave] = _by_edge(domain, "e_any")
+    assert gave.pre == {("here", "gem")}
+    assert gave.add == {("loc", "avatar", "cellar"), ("flag", "n"), ("count", "n")}
+    [took] = _by_edge(domain, "e_empty")
+    assert took.add == {
+        ("loc", e, "avatar") for e in ("gem", "chest", "twin_a", "twin_b", "avatar")
+    }
+    [dropped] = _by_edge(domain, "e_drop")
+    assert dropped.pre == {
+        ("here", "gem"), ("loc", "gem", "avatar"), ("flag", "n"), ("comp", "gem", "c", "1"),
+    }
+    assert dropped.add == {("here", "gem")}
+
+
+def test_goals_left_counts_conditions_and_steps(tmp_path: Path):
+    goal = """\
+    - {type: flag_compare, flag: n, op: gte, value: 3}
+    - {type: flag_compare, flag: word, op: eq, value: yes sir}
+    - or:
+        - {type: flag_is_set, flag: a}
+        - and: [{type: flag_is_set, flag: b}, {type: flag_is_set, flag: c}]"""
+    rt = GameRuntime(build_forge(tmp_path, goal=goal), "episode-01")
+    domain = ActionDomain(rt)
+    assert domain.goals_left() == 5.0
+    assert domain.h(domain.facts()) == 5 * UNREACHED_COST
+    rt.state.set_flag("n", 2)
+    rt.state.set_flag("word", "yes sir")
+    assert domain.goals_left() == 2.0
+    rt.state.set_flag("n", 4)
+    rt.state.set_flag("a", True)
+    assert domain.goals_left() == domain.h(domain.facts()) == 0.0
 
 
 def test_nobody_is_not_named_in_the_command(tmp_path: Path):
@@ -627,3 +664,15 @@ def test_place_belongings_and_hidden_passages_are_preconditions(tmp_path: Path):
     assert burn.pre == {("here", "gem"), ("at", "hall"), ("loc", "hammer", "avatar")}
     (move,) = _by_edge(domain, "m")
     assert move.pre == {("at", "hall"), ("flag", "lit")}
+
+
+def test_a_passage_the_parser_cannot_name_is_recorded(tmp_path: Path):
+    rt = GameRuntime(build_forge(tmp_path), "episode-01")
+    macros = rt.world_path / "episode-01" / "macros" / "macros.yaml"
+    macros.write_text(json.dumps([
+        _edge("m", "vault", "gate using rope"), _edge("n", "vault", "gate"),
+    ]))
+    cs = candidates(GameRuntime(rt.world_path, "episode-01"))
+    assert [r.reason for r in cs.unrenderable if r.spec.kind == "move"] == [
+        "parser resolved target 'gate', expected 'gate using rope'",
+    ]
