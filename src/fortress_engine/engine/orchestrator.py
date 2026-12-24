@@ -1299,10 +1299,12 @@ class TurnOrchestrator:
             for p_id in state.player_controlled_entities:
                 if p_id in state.entities:
                     ent = state.get_entity(p_id)
+                    place = state.entities.get(ent.spatial_anchor or "")
                     prots.append({
                         "id": p_id,
                         "name": ent.name,
                         "location": ent.spatial_anchor,
+                        "location_name": place.name if place else None,
                         "status": "active" if p_id == protagonist_id else "inactive",
                     })
             self._emit(
