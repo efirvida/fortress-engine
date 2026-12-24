@@ -46,6 +46,10 @@ _OPERATOR_REFS: tuple[str, ...] = (
 def validate_world(loader: EntityLoader) -> list[str]:
     """Return a message per problem found in the world."""
     config = loader.load_world_config()
+    try:
+        loader.imported_dirs()
+    except FileNotFoundError as exc:
+        return [str(exc)]  # no episode can be read without them
     episodes = loader.load_episodes()
     shared = loader.load_shared_entities()
     shared_ids = {e.entity_id for e in shared}

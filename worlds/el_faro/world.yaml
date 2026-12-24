@@ -4,5 +4,6 @@ language: "es"
 description: "Mundo de ejemplo: dos protagonistas que solo juntos pueden encender el faro."
 protagonists: ["nadia", "bruno"]
 defeat_flag: "naufragio"
+imports: ["std/es"]
 parser: "classic"
 narrator: "template"

@@ -154,6 +154,9 @@ fortress-engine run my-world
 fortress-engine test my-world --walkthrough my-world/walkthrough.txt
 ```
 
+`imports: ["std/es"]` in `world.yaml` gives a world the basic Spanish actions
+(look, examine, take, drop). Anything the world defines itself goes first.
+
 ## Project structure
 
 ```
@@ -164,7 +167,8 @@ fortress-engine/
 │   ├── entities/          # entity system (UUID, components, anchors)
 │   ├── events/            # event bus (engine ↔ UI communication)
 │   ├── persistence/       # event sourcing + repository interface
-│   └── plugins/           # parser and narrator plugin interfaces
+│   ├── plugins/           # parser and narrator plugin interfaces
+│   └── stdlib/            # ready-made actions a world can import (data)
 ├── worlds/
 │   ├── fortaleza/         # the original game, Parts I and II
 │   └── el_faro/           # a small world with two protagonists

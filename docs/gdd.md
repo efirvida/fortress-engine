@@ -1251,6 +1251,7 @@ language: "es"
 author: "Tu Nombre"
 description: "Una breve descripción de tu mundo."
 protagonists: ["mi-aventura-1-player"]
+imports: ["std/es"]              # mirar, examinar, tomar y dejar ya hechos
 
 parser:
   plugin: "classic"
@@ -1261,7 +1262,7 @@ narrator:
 ```
 
 > El cargador (`WorldYAML`) solo lee `world_id`, `name`, `language`, `protagonists`,
-> `defeat_flag`, `parser` y `narrator`; las demás claves (`version`, `author`, `description`) son
+> `defeat_flag`, `imports`, `parser` y `narrator`; las demás claves (`version`, `author`, `description`) son
 > informativas y se ignoran. Los episodios **no** van en `world.yaml`: cada uno
 > vive en `episodes/<id>.yaml` (ver Paso 9). `max_weight` se define en el
 > protagonista (`shared/player.yaml`, Paso 3), no en `world.yaml`.

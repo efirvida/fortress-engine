@@ -185,6 +185,12 @@ class HyperEdge:
 - El orden lo decide la regla E5 (§4.2): primero `priority`, después lo específica que es cada regla. Esto reemplaza la lógica `if/else` (PRD 4.3): basta con definir varias Hiper-Aristas con el mismo par `(verb, target)`.
 - `operators` se almacena como `list[dict]` en el dataclass porque los datos vienen de YAML. El motor los convierte a los tipos concretos (`TransferOp`, `TransformOp`, etc.) al ejecutarlos.
 
+**Bibliotecas de acciones.** `imports` en `world.yaml` añade a todos los episodios las Hiper-Aristas de otras carpetas, para no reescribir lo básico en cada mundo:
+
+- `std/<nombre>` es una biblioteca que viene con el motor (`src/fortress_engine/stdlib/`). Son datos y nadie está obligado a usarlos. `std/es` trae mirar, examinar, tomar y dejar. Cualquier otro nombre es una ruta relativa al mundo.
+- Las acciones de `std` tienen prioridad −1: cualquiera del mundo que encaje va antes (E5, §4.2). Para sustituir una del todo se define otra con el mismo `hyper_edge_id`; entre bibliotecas gana la primera.
+- Lo importado forma parte del mundo: `validate` lo comprueba y cuenta en su huella, así que si cambia, las partidas guardadas antes no se cargan (§4.11).
+
 ### 3.3 MacroEdge
 
 ```python
@@ -1384,6 +1390,7 @@ class WorldYAML(BaseModel):
     language: str = "es"                                     # default "es"
     protagonists: list[str] = []                             # ids de shared/; el primero empieza activo
     defeat_flag: str = "player_dead"                         # regla T4
+    imports: list[str] = []                                  # bibliotecas de acciones (§3.2)
     parser: str | PluginConfigYAML = PluginConfigYAML(plugin="classic")
     narrator: str | PluginConfigYAML = PluginConfigYAML(plugin="template")
 
@@ -1906,7 +1913,7 @@ Este flujo describe lo que ocurre cuando el motor carga un mundo (PRD 4.8, GDD 2
 ### Paso a paso
 
 1. **Leer `world.yaml`**
-   - Cargar configuración global: `world_id`, `name`, `language`, `protagonists`, `defeat_flag`, `parser`, `narrator`. `world.yaml` NO contiene una lista de episodios.
+   - Cargar configuración global: `world_id`, `name`, `language`, `protagonists`, `defeat_flag`, `imports`, `parser`, `narrator`. `world.yaml` NO contiene una lista de episodios.
    - Validar con Pydantic.
    - Los episodios se cargan aparte (`EntityLoader.load_episodes`, `entities/loader.py`), únicamente desde `episodes/*.yaml` (un archivo por episodio).
 

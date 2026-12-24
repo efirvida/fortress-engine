@@ -17,6 +17,7 @@ prepositions:
 speech_markers: ["diciendo"]
 speech_verbs: ["decir"]
 movement_verbs: ["ir"]
+all_words: ["todo"]
 messages:
   error_output.no_action: "No se te ocurre cómo hacer eso."
   error_output.empty: "¿Qué quieres hacer?"

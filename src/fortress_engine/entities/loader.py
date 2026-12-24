@@ -42,6 +42,10 @@ _EPISODE_DIR_RE = re.compile(r"episode-(\d+)")
 # ---------------------------------------------------------------------------
 
 
+# Action libraries that come with the engine: data, never required.
+_STDLIB_DIR = Path(__file__).resolve().parents[1] / "stdlib"
+
+
 class CarryOverYAML(BaseModel):
     """Pydantic model for carry_over rules in episode YAML."""
     inventory: list[str] = []
@@ -91,13 +95,15 @@ class WorldYAML(BaseModel):
 
     ``protagonists`` lists the ids of the player-controlled entities, defined
     in ``shared/``; the first one starts active.  ``defeat_flag`` names the
-    flag that means the game is lost (tdd.md §4.1, rule T4).
+    flag that means the game is lost (tdd.md §4.1, rule T4).  ``imports``
+    lists action libraries to add to every episode (tdd.md §3.2).
     """
     world_id: str
     name: str
     language: str = "es"
     protagonists: list[str] = []
     defeat_flag: str = "player_dead"
+    imports: list[str] = []
     parser: str | PluginConfigYAML = PluginConfigYAML(plugin="classic")  # type: ignore[assignment]
     narrator: str | PluginConfigYAML = PluginConfigYAML(plugin="template")  # type: ignore[assignment]
 
@@ -430,14 +436,39 @@ class EntityLoader:
     # -------------------------------------------------------------------
 
     def fingerprint(self) -> str:
-        """Hash every YAML file of the world, to tell one version from another."""
+        """Hash every YAML file the world is made of, imports included.
+
+        Tells one version of the world from another.
+        """
         digest = hashlib.sha256()
-        for path in sorted(self._world_path.rglob("*.yaml")):
-            name = path.relative_to(self._world_path).as_posix()
-            content = path.read_bytes()
-            digest.update(f"{name}\0{len(content)}\0".encode())
-            digest.update(content)
+        for root in (self._world_path, *self.imported_dirs()):
+            for path in sorted(root.rglob("*.yaml")):
+                name = path.relative_to(root).as_posix()
+                content = path.read_bytes()
+                digest.update(f"{name}\0{len(content)}\0".encode())
+                digest.update(content)
         return digest.hexdigest()
+
+    def imported_dirs(self) -> list[Path]:
+        """Return the folders ``world.yaml`` imports actions from.
+
+        ``std/<name>`` is a library that comes with the engine; anything else
+        is a path relative to the world.
+        """
+        result: list[Path] = []
+        for name in self.load_world_config()["imports"]:
+            library = name.removeprefix("std/")
+            directory = (
+                self._world_path / name
+                if library == name
+                else _STDLIB_DIR / library
+            ).resolve()
+            if not directory.is_dir():
+                raise FileNotFoundError(
+                    f"world.yaml imports '{name}', which does not exist"
+                )
+            result.append(directory)
+        return result
 
     def load_world_config(self) -> dict[str, Any]:
         """Load and validate ``world.yaml``, returning a plain dict."""
@@ -632,11 +663,26 @@ class EntityLoader:
         return expanded
 
     def load_hyper_edges(self, episode_id: str) -> list[HyperEdge]:
-        """Load HyperEdges from ``episode-XX/actions/*.yaml`` (recursive)."""
-        actions_dir = self._episode_dir(episode_id) / "actions"
+        """Load the actions of an episode, then the ones the world imports.
 
+        An imported action whose id is already taken is left out: that is how
+        a world, or an earlier import, replaces it.
+        """
+        result = self._load_actions(self._episode_dir(episode_id) / "actions")
+        for directory in self.imported_dirs():
+            taken = {he.hyper_edge_id for he in result}
+            result.extend(
+                he
+                for he in self._load_actions(directory)
+                if he.hyper_edge_id not in taken
+            )
+        return result
+
+    @staticmethod
+    def _load_actions(directory: Path) -> list[HyperEdge]:
+        """Load every HyperEdge under *directory* (recursive)."""
         result: list[HyperEdge] = []
-        for path in _glob_yaml_recursive(actions_dir):
+        for path in _glob_yaml_recursive(directory):
             raw = _load_yaml(path)
             models = _validate_pydantic(
                 HyperEdgeYAML, raw, path, "hyper edge"

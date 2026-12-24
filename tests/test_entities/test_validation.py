@@ -83,21 +83,21 @@ def _goal(*conditions):
             "does not exist",
         ),
         (
-            _action(4, lambda a: a["clique"].update(context="eva")),
+            _action(0, lambda a: a["clique"].update(context="eva")),
             "Episode 'noche': action 'dar_cable' context 'eva' does not exist",
         ),
         (
-            _action(8, lambda a: a.update(operators=[{"type": "EXPLODE"}])),
+            _action(4, lambda a: a.update(operators=[{"type": "EXPLODE"}])),
             "Episode 'noche': action 'encender': "
             "Unknown operator type: 'EXPLODE'",
         ),
         (
-            _action(4, lambda a: a["operators"][0].update(to_container="eva")),
+            _action(0, lambda a: a["operators"][0].update(to_container="eva")),
             "Episode 'noche': action 'dar_cable': TRANSFER to_container 'eva' "
             "does not exist",
         ),
         (
-            _action(7, lambda a: a["operators"][0]["input_entities"].append("oro")),
+            _action(3, lambda a: a["operators"][0]["input_entities"].append("oro")),
             "Episode 'noche': action 'conectar': COMBINE input_entities 'oro' "
             "does not exist",
         ),
