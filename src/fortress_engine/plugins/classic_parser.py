@@ -11,10 +11,11 @@ The parser is entity-agnostic — Entity.type is never validated or branched on.
 from __future__ import annotations
 
 import unicodedata
+from collections.abc import Mapping
 from typing import TYPE_CHECKING
 
 from fortress_engine.engine.graph import EVERYTHING
-from fortress_engine.entities.entity import ParsedCommand
+from fortress_engine.entities.entity import ParsedCommand, ParseProblem
 from fortress_engine.entities.loader import Vocabulary
 from fortress_engine.plugins.parser_interface import ParserInterface
 
@@ -211,9 +212,13 @@ class ClassicParser(ParserInterface):
                 subject=world_state.active_protagonist_id,
                 verb="",
                 target=None,
+                problems=(ParseProblem("empty", "verb"),),
             )
 
+        problems: list[ParseProblem] = []
         verb = self._verb_map.get(tokens[0], tokens[0])
+        if verb not in self._verb_map and verb not in self._speech_verbs:
+            problems.append(ParseProblem("unknown_verb", "verb", verb))
         rest = tokens[1:]
 
         # --- Speech extraction ------------------------------------------
@@ -246,14 +251,22 @@ class ClassicParser(ParserInterface):
             target = EVERYTHING
         else:
             target = self._resolve_phrase(
+                "target",
                 target_tokens,
                 world_state,
+                problems,
                 carried_first=verb in self._carried_first_verbs,
             )
         instrument = self._resolve_phrase(
-            instrument_tokens, world_state, carried_first=True
+            "instrument",
+            instrument_tokens,
+            world_state,
+            problems,
+            carried_first=True,
         )
-        context = self._resolve_phrase(context_tokens, world_state)
+        context = self._resolve_phrase(
+            "context", context_tokens, world_state, problems
+        )
 
         return ParsedCommand(
             subject=world_state.active_protagonist_id,
@@ -262,7 +275,18 @@ class ClassicParser(ParserInterface):
             context=context,
             instrument=instrument,
             text=spoken_text,
+            problems=tuple(problems),
         )
+
+    def choose(self, raw_text: str, names: Mapping[str, str]) -> str | None:
+        """Return the key of the only name that fits *raw_text*."""
+        tokens = self._strip_stopwords(_normalize(raw_text).split())
+        if not tokens:
+            return None
+        matches = _best_matches(
+            tokens, {_normalize(name): key for key, name in names.items()}
+        )
+        return matches[0] if len(matches) == 1 else None
 
     # -------------------------------------------------------------------
     # Internal helpers
@@ -321,8 +345,10 @@ class ClassicParser(ParserInterface):
 
     def _resolve_phrase(
         self,
+        role: str,
         tokens: list[str],
         world_state: WorldState,
+        problems: list[ParseProblem],
         carried_first: bool = False,
     ) -> str | None:
         """Resolve a token phrase to an entity_id.
@@ -334,6 +360,8 @@ class ClassicParser(ParserInterface):
             - ``entity_id`` if exactly one entity matches.
             - Raw phrase (joined tokens) if no match or ambiguous.
             - ``None`` if *tokens* is empty.
+
+        A phrase left unresolved is noted in *problems*.
         """
         if not tokens:
             return None
@@ -359,35 +387,38 @@ class ClassicParser(ParserInterface):
             {**around, **carried} if carried_first else {**carried, **around}
         )
 
-        # --- Exact match ---
-        if phrase in candidates:
-            return candidates[phrase]
+        matches = _best_matches(tokens, candidates)
+        if len(matches) == 1:
+            return matches[0]
+        problems.append(
+            ParseProblem("ambiguous", role, phrase, tuple(matches))
+            if matches
+            else ParseProblem("not_in_scope", role, phrase)
+        )
+        return phrase
 
-        # --- Partial match (Equals algorithm from original Fortaleza) ---
-        input_words = set(tokens)
-        partials: list[tuple[int, str]] = []  # (word_count, entity_id)
 
-        for norm_name, eid in candidates.items():
-            entity_words = set(norm_name.split())
-            if input_words.issubset(entity_words):
-                word_count = len(entity_words)
-                partials.append((word_count, eid))
+# ---------------------------------------------------------------------------
+# Name matching (the Equals algorithm of the original Fortaleza)
+# ---------------------------------------------------------------------------
 
-        if not partials:
-            # No match at all → return raw phrase
-            return phrase
 
-        # Shortest name wins
-        partials.sort(key=lambda x: x[0])
-        shortest = partials[0]
+def _best_matches(tokens: list[str], names: dict[str, str]) -> list[str]:
+    """Return the ids whose name fits *tokens* best; several when tied.
 
-        # Check for ties at the shortest length
-        ties = [p for p in partials if p[0] == shortest[0]]
-        if len(ties) > 1:
-            # Ambiguous → return raw phrase unresolved
-            return phrase
-
-        return shortest[1]
+    *names* maps normalized names to ids.  The exact name wins; otherwise
+    the shortest of the names that contain every word.
+    """
+    exact = names.get(" ".join(tokens))
+    if exact is not None:
+        return [exact]
+    lengths = {
+        eid: len(set(name.split()))
+        for name, eid in names.items()
+        if set(tokens) <= set(name.split())
+    }
+    shortest = min(lengths.values(), default=0)
+    return [eid for eid, length in lengths.items() if length == shortest]
 
 
 # ---------------------------------------------------------------------------

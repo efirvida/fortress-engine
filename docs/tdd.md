@@ -375,7 +375,23 @@ class ParsedCommand:
     context: str | None = None      # entity_id contextual
     instrument: str | None = None   # entity_id del instrumento
     text: str | None = None         # texto hablado (DICIENDO/RESPONDIENDO)
+    problems: tuple[ParseProblem, ...] = ()  # lo que no se entendió, lo más importante primero
 ```
+
+**Lo que no se entendió.** Cada `ParseProblem(code, role, phrase, candidates)` dice qué papel del comando falló, con qué palabras y por qué:
+
+| `code` | Significado |
+|---|---|
+| `empty` | No se escribió nada |
+| `unknown_verb` | La primera palabra no es un verbo del vocabulario |
+| `not_in_scope` | Nada de lo que hay a mano se llama así |
+| `ambiguous` | Varias cosas encajan igual de bien; `candidates` lleva sus ids |
+
+- Son **orientativos**: el parser deja en el campo las palabras del jugador (pueden nombrar un pasaje, que él no conoce) y el motor solo los lee cuando ninguna acción ni pasaje responde al comando. El `error_output` lleva entonces ese `code`, con `phrase` y, si hay varias opciones, sus nombres en `candidates`; sin problemas, el código es `no_action`.
+- `not_in_scope` no distingue lo que está en otra parte de lo que no existe: hacerlo revelaría el mundo.
+- El motor añade los pasajes: si uno solo encaja no hay problema, y si varios encajan es `ambiguous`.
+- **La respuesta.** Tras un `ambiguous`, la entrada siguiente puede ser solo un nombre («la roja»): si no empieza por un verbo conocido, el motor pide al parser que elija (`choose`) y completa el comando anterior. Cualquier otra entrada, también un comando del sistema, descarta la pregunta. La pregunta no se guarda con la partida.
+- Si el mundo define su propio `error_output.no_action` pero no estos mensajes, el narrador usa el suyo para todos.
 
 ### 3.8 Episode y GoalConditions
 
@@ -1430,9 +1446,16 @@ class ParserInterface(ABC):
             ParsedCommand con subject, verb, target, context, instrument resueltos.
         """
         ...
+
+    def choose(self, raw_text: str, names: Mapping[str, str]) -> str | None:
+        """Clave del nombre que elige el texto tras un comando ambiguo (§3.7).
+
+        None si no elige ninguno o siguen encajando varios. Opcional.
+        """
+        return None
 ```
 
-> **Abierto:** el parser devuelve hoy un `ParsedCommand` plano; se propone un `ParseResult` estructurado (con errores/ambigüedades) — ver #90.
+Lo que el parser no entiende va en `ParsedCommand.problems` (§3.7).
 
 > **Abierto:** el parser recibe el `WorldState` completo; se propone una vista de percepción acotada para plugins — ver #95.
 

@@ -8,9 +8,10 @@ from __future__ import annotations
 
 import unicodedata
 from abc import ABC, abstractmethod
+from collections.abc import Mapping
 from typing import TYPE_CHECKING
 
-from fortress_engine.entities.entity import ParsedCommand
+from fortress_engine.entities.entity import ParsedCommand, ParseProblem
 
 if TYPE_CHECKING:
     from fortress_engine.engine.state import WorldState
@@ -68,8 +69,20 @@ class ParserInterface(ABC):
 
     @abstractmethod
     def parse(self, raw_text: str, world_state: WorldState) -> ParsedCommand:
-        """Parse *raw_text* into a structured command."""
+        """Parse *raw_text* into a structured command.
+
+        Whatever is not understood goes in ``ParsedCommand.problems``; the
+        player's words stay in the field, since they may name a passage.
+        """
         ...
+
+    def choose(self, raw_text: str, names: Mapping[str, str]) -> str | None:
+        """Return the key of the name *raw_text* picks among *names*.
+
+        Asked after an ambiguous command.  ``None`` when the text picks none
+        or still fits several; a parser may leave it at that.
+        """
+        return None
 
 
 class MinimalParser(ParserInterface):
@@ -106,6 +119,7 @@ class MinimalParser(ParserInterface):
                 subject=world_state.active_protagonist_id,
                 verb="",
                 target=None,
+                problems=(ParseProblem("empty", "verb"),),
             )
 
         normalized = [_normalize(t) for t in tokens]

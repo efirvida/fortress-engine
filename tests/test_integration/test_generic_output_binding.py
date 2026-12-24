@@ -147,8 +147,8 @@ def test_rejected_wildcard_preserves_existing_turn_semantics(capsys):
     assert [(e.type, e.payload) for e in events] == [
         ("turn_started", {"turn_number": 0, "active_protagonist_id": "pilot"}),
         ("input_received", {"raw_text": "examinar Token", "protagonist_id": "pilot"}),
-        ("error_output", {"error_code": "no_action", "data": {
-            "verb": "examinar", "protagonist_id": "pilot"}, "protagonist_id": "pilot"}),
+        ("error_output", {"error_code": "not_in_scope", "data": {
+            "verb": "examinar", "protagonist_id": "pilot", "phrase": "token"}, "protagonist_id": "pilot"}),
         ("turn_ended", {"turn_number": 1, "actions_resolved": 0}),
     ]
     before["turn_number"] = 1  # rejection already consumes a micro-action turn

@@ -12,6 +12,7 @@ always a list — no singleton assumptions.
 from __future__ import annotations
 
 import re
+from dataclasses import replace
 from typing import TYPE_CHECKING
 
 from fortress_engine.entities.entity import Entity, ParsedCommand
@@ -152,6 +153,9 @@ class TurnOrchestrator:
         self._world_id = world_id
         # The single representation of defeat (tdd.md §4.1, rule T4).
         self._defeat_flag = defeat_flag
+        # The ambiguous command the next input may clear up (tdd.md §3.7).
+        # With the names to choose from, by the value each one stands for.
+        self._question: tuple[ParsedCommand, dict[str, str]] | None = None
 
     # ------------------------------------------------------------------
     # Vocabulary accessors
@@ -189,6 +193,7 @@ class TurnOrchestrator:
         state = self._state
         protagonists = state.player_controlled_entities
         protagonist_id = state.active_protagonist_id
+        question, self._question = self._question, None
 
         # 1. Emit turn_started.
         self._emit(
@@ -216,7 +221,7 @@ class TurnOrchestrator:
         # take down the engine.  The failure is surfaced as a structured
         # error_output; the traceback goes to stderr in debug mode only.
         try:
-            parsed = self._parser.parse(raw_text, state)
+            parsed = self._parse(raw_text, question)
         except Exception:
             self._emit(
                 ERROR_OUTPUT,
@@ -276,14 +281,7 @@ class TurnOrchestrator:
 
         # 7. No clique → error_output.
         if selected is None:
-            self._emit(
-                ERROR_OUTPUT,
-                {
-                    "error_code": "no_action",
-                    "data": {"verb": parsed.verb, "protagonist_id": protagonist_id},
-                    "protagonist_id": protagonist_id,
-                },
-            )
+            self._explain_no_action(parsed, protagonist_id, anchor_id)
             self._end_turn(actions_resolved=0)
             return
 
@@ -802,6 +800,71 @@ class TurnOrchestrator:
     # ------------------------------------------------------------------
     # Private: system commands (vocabulary-driven)
     # ------------------------------------------------------------------
+
+    def _parse(
+        self,
+        raw_text: str,
+        question: tuple[ParsedCommand, dict[str, str]] | None,
+    ) -> ParsedCommand:
+        """Parse *raw_text*, which may answer the pending *question*.
+
+        A command always wins: the input counts as an answer only when it
+        starts with no known verb.
+        """
+        parsed = self._parser.parse(raw_text, self._state)
+        if question is None or "unknown_verb" not in {
+            problem.code for problem in parsed.problems
+        }:
+            return parsed
+        asked, names = question
+        chosen = self._parser.choose(raw_text, names)
+        if chosen is None:
+            return parsed
+        role = asked.problems[0].role
+        return replace(asked, **{role: chosen}, problems=asked.problems[1:])
+
+    def _explain_no_action(
+        self, parsed: ParsedCommand, protagonist_id: str, anchor_id: str
+    ) -> None:
+        """Say why nothing answered *parsed*, as far as it is known."""
+        code = "no_action"
+        data: dict[str, object] = {
+            "verb": parsed.verb,
+            "protagonist_id": protagonist_id,
+        }
+        for index, problem in enumerate(parsed.problems):
+            names = {
+                eid: self._state.get_entity(eid).name
+                for eid in problem.candidates
+            }
+            if problem.role == "target":
+                # The parser knows nothing about passages.
+                passages = self._graph.passages_named(
+                    anchor_id, problem.phrase, self._state
+                )
+                names |= {
+                    edge.passage_name: edge.passage_name.replace("_", " ")
+                    for edge in passages
+                }
+            if len(names) == 1:
+                continue  # understood after all
+            code = "ambiguous" if names else problem.code
+            data["phrase"] = problem.phrase
+            if names:
+                data["candidates"] = list(names.values())
+                self._question = (
+                    replace(parsed, problems=parsed.problems[index:]),
+                    names,
+                )
+            break
+        self._emit(
+            ERROR_OUTPUT,
+            {
+                "error_code": code,
+                "data": data,
+                "protagonist_id": protagonist_id,
+            },
+        )
 
     def _detect_system_command(self, raw_text: str) -> str | None:
         """Return the canonical system command kind, or None.

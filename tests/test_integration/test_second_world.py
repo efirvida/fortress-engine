@@ -146,6 +146,8 @@ def test_inventory_of_the_active_protagonist(game):
 def test_world_messages_reach_the_narrator(game):
     session, _, said = game
     _play(session, "bailar")
+    assert said[-1] == "No conoces la palabra «bailar»."
+    _play(session, "usar")
     assert said[-1] == "No se te ocurre cómo hacer eso."
 
 

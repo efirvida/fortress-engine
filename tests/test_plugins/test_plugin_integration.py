@@ -440,6 +440,5 @@ def test_factory_orchestrator_unknown_command(tmp_path):
 
     # TemplateNarrator dispatches by error_code against DEFAULT_SPANISH_MESSAGES
     payload = error_events[0].payload
-    assert payload["error_code"] == "no_action"
-    assert "No entiendes cómo hacer" in narration
-    assert "xyzzy" in narration
+    assert payload["error_code"] == "unknown_verb"
+    assert narration == "No conozco la palabra «xyzzy»."

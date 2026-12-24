@@ -32,6 +32,24 @@ class Entity:
     spatial_anchor: str | None
 
 
+@dataclass(frozen=True)
+class ParseProblem:
+    """Something the parser did not understand (tdd.md §3.7).
+
+    Attributes:
+        code: ``"empty"``, ``"unknown_verb"``, ``"not_in_scope"`` or
+            ``"ambiguous"``.
+        role: The :class:`ParsedCommand` field it is about.
+        phrase: The player's words for that field.
+        candidates: Entity_ids that fit equally well, when ambiguous.
+    """
+
+    code: str
+    role: str
+    phrase: str = ""
+    candidates: tuple[str, ...] = ()
+
+
 @dataclass
 class ParsedCommand:
     """Structured parse result from the parser plugin.
@@ -44,6 +62,8 @@ class ParsedCommand:
         instrument: Entity_id of the instrument (None when absent).
         text: Free text spoken by the player (e.g. password or riddle
               answer after DICIENDO/RESPONDIENDO).
+        problems: What was not understood, most important first.  Advisory:
+              the engine reads it only when nothing answers the command.
     """
 
     subject: str | None
@@ -52,6 +72,7 @@ class ParsedCommand:
     context: str | None = None
     instrument: str | None = None
     text: str | None = None
+    problems: tuple[ParseProblem, ...] = ()
 
 
 @dataclass

@@ -27,6 +27,10 @@ DEFAULT_SPANISH_MESSAGES: dict[str, str] = {
     # --- error_output codes ---
     "error_output.parser_error": "No entiendo ese comando.",
     "error_output.no_action": "No entiendes cómo hacer '{verb}' aquí.",
+    "error_output.empty": "¿Qué quieres hacer?",
+    "error_output.unknown_verb": "No conozco la palabra «{phrase}».",
+    "error_output.not_in_scope": "No ves «{phrase}» por aquí.",
+    "error_output.ambiguous": "¿A cuál te refieres: {candidates}?",
     "error_output.blocked": "No puedes ir por ahí.",
     "error_output.no_repository": "Guardar no está disponible.",
     "error_output.invalid_slot": "Ranura inválida. Usá 1, 2, o 3.",
@@ -124,6 +128,12 @@ _TEMPLATE_EVENTS: tuple[str, ...] = (
 )
 
 
+# What a parser may report (tdd.md §3.7).
+_PARSE_PROBLEMS: tuple[str, ...] = (
+    "empty", "unknown_verb", "not_in_scope", "ambiguous",
+)
+
+
 class TemplateNarrator(NarratorInterface):
     """Data-driven narrator that uses templates for nine event types.
 
@@ -148,6 +158,13 @@ class TemplateNarrator(NarratorInterface):
         self._messages = dict(DEFAULT_SPANISH_MESSAGES)
         if messages:
             self._messages.update(messages)
+            # A world with its own "I don't understand" keeps saying it until
+            # it writes the more precise messages too.
+            own = messages.get("error_output.no_action")
+            for code in _PARSE_PROBLEMS:
+                key = f"error_output.{code}"
+                if own and key not in messages:
+                    self._messages[key] = own
         self._initialized = False
 
     # ------------------------------------------------------------------
@@ -240,6 +257,8 @@ class TemplateNarrator(NarratorInterface):
                 **data,
                 "passage_name": str(data["passage_name"]).replace("_", " "),
             }
+        if "candidates" in data:
+            data = {**data, "candidates": ", ".join(data["candidates"])}
         key = f"error_output.{code}"
         template = self._messages.get(key) or _FALLBACK_TEXT["error_output"]
         try:

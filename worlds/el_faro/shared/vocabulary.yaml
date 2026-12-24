@@ -19,3 +19,7 @@ speech_verbs: ["decir"]
 movement_verbs: ["ir"]
 messages:
   error_output.no_action: "No se te ocurre cómo hacer eso."
+  error_output.empty: "¿Qué quieres hacer?"
+  error_output.unknown_verb: "No conoces la palabra «{phrase}»."
+  error_output.not_in_scope: "No ves «{phrase}» por aquí."
+  error_output.ambiguous: "¿A cuál te refieres: {candidates}?"

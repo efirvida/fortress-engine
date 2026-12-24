@@ -900,6 +900,10 @@ def test_system_message_unknown_code_no_crash_format():
 _ALL_ENGINE_ERROR_CODES: list[str] = [
     "parser_error",
     "no_action",
+    "empty",
+    "unknown_verb",
+    "not_in_scope",
+    "ambiguous",
     "blocked",
     "text_closed",
     "requires_item",
