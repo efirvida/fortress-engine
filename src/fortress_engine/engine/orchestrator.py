@@ -286,7 +286,9 @@ class TurnOrchestrator:
 
         # 7. No clique → error_output.
         if selected is None:
-            self._explain_no_action(parsed, protagonist_id, anchor_id)
+            self._explain_no_action(
+                parsed, candidates, protagonist_id, anchor_id
+            )
             self._end_turn(actions_resolved=0)
             return
 
@@ -835,7 +837,11 @@ class TurnOrchestrator:
         return replace(asked, **{role: chosen}, problems=asked.problems[1:])
 
     def _explain_no_action(
-        self, parsed: ParsedCommand, protagonist_id: str, anchor_id: str
+        self,
+        parsed: ParsedCommand,
+        candidates: list[HyperEdge],
+        protagonist_id: str,
+        anchor_id: str,
     ) -> None:
         """Say why nothing answered *parsed*, as far as it is known."""
         code = "no_action"
@@ -868,6 +874,16 @@ class TurnOrchestrator:
                     names,
                 )
             break
+        else:
+            failed = self._graph.closest_failure(
+                candidates, parsed, self._state
+            )
+            if failed is not None and failed != "subject":
+                named = self._name_participants(parsed, anchor_id)
+                role = failed.removeprefix("wrong_")
+                if role == failed or role in named:
+                    code = failed
+                    data |= named
         self._emit(
             ERROR_OUTPUT,
             {
@@ -876,6 +892,21 @@ class TurnOrchestrator:
                 "protagonist_id": protagonist_id,
             },
         )
+
+    def _name_participants(
+        self, parsed: ParsedCommand, anchor_id: str
+    ) -> dict[str, str]:
+        """Return the display name of whoever the command named, by role."""
+        named = {
+            role: self._state.get_entity(entity_id).name
+            for role in ("target", "context", "instrument")
+            if (entity_id := getattr(parsed, role)) is not None
+            and self._state.entity_exists(entity_id)
+        }
+        passage = self._graph.named_passage(parsed, anchor_id, self._state)
+        if passage is not None:
+            named["target"] = passage.passage_name.replace("_", " ")
+        return named
 
     def _detect_system_command(self, raw_text: str) -> str | None:
         """Return the canonical system command kind, or None.

@@ -403,7 +403,7 @@ class ParsedCommand:
 | `not_in_scope` | Nada de lo que hay a mano se llama así |
 | `ambiguous` | Varias cosas encajan igual de bien; `candidates` lleva sus ids |
 
-- Son **orientativos**: el parser deja en el campo las palabras del jugador (pueden nombrar un pasaje, que él no conoce) y el motor solo los lee cuando ninguna acción ni pasaje responde al comando. El `error_output` lleva entonces ese `code`, con `phrase` y, si hay varias opciones, sus nombres en `candidates`; sin problemas, el código es `no_action`.
+- Son **orientativos**: el parser deja en el campo las palabras del jugador (pueden nombrar un pasaje, que él no conoce) y el motor solo los lee cuando ninguna acción ni pasaje responde al comando. El `error_output` lleva entonces ese `code`, con `phrase` y, si hay varias opciones, sus nombres en `candidates`; sin problemas, el código es el de E6 (§4.2).
 - `not_in_scope` no distingue lo que está en otra parte de lo que no existe: hacerlo revelaría el mundo.
 - El motor añade los pasajes: si uno solo encaja no hay problema, y si varios encajan es `ambiguous`.
 - **La respuesta.** Tras un `ambiguous`, la entrada siguiente puede ser solo un nombre («la roja»): si no empieza por un verbo conocido, el motor pide al parser que elija (`choose`) y completa el comando anterior. Cualquier otra entrada, también un comando del sistema, descarta la pregunta. La pregunta no se guarda con la partida.
@@ -598,9 +598,7 @@ class TurnOrchestrator:
 ```
 
 **Notas**:
-- `_validate_clique` devuelve solo `bool`: el motivo concreto del fallo no se reporta al jugador ni al narrador.
-
-> **Abierto:** explicar por qué falla una clique — ver #92.
+- Si ninguna Hiper-Arista responde, el `error_output` dice qué le faltó a la que más cerca estuvo (E6, §4.2).
 
 - El motor solo interpreta tres componentes: `weight`, `max_weight` y `portable`. Todo lo demás es del mundo.
 - Dos Hiper-Aristas que podrían responder al mismo comando no deben empatar en el orden de E5 (§4.2).
@@ -782,6 +780,18 @@ class DualGraphEngine:
 
   Así una regla concreta va antes que su caso general sin numerarlas; `priority` queda para cuando el autor quiere otro orden.
 - Hay advertencia (y problema en `validate`) si dos Hiper-Aristas con el mismo `(verb, target)` empatan en los puntos 1–5 y un mismo comando podría casar con ambas. No es el caso si exigen un `context`, `instrument` o `location` concreto distinto, o una tiene una condición que excluye otra de la otra: la misma bandera activa e inactiva, el mismo contador a 0 y a 1, el mismo componente con dos valores.
+- **E6 — Por qué no ha pasado nada.** Cada Hiper-Arista se comprueba en este orden: verbo, sujeto, objetivo, contexto, instrumento y estado. Si ninguna responde, se explica el primer fallo de la que llegó más lejos (a igualdad, da igual cuál: el fallo es el mismo tipo):
+
+  | Código | Qué pasó |
+  |---|---|
+  | `needs_target`, `needs_context`, `needs_instrument` | La acción pide a alguien en ese papel y el comando no nombra a nadie |
+  | `wrong_target`, `wrong_context`, `wrong_instrument` | El comando nombra a otro; `target`, `context` e `instrument` llevan los nombres de lo nombrado |
+  | `not_now` | Los participantes encajan, pero no el estado (campos cortos o `when`) |
+  | `no_action` | No hay nada que decir: ninguna acción usa el verbo, o el texto no nombra nada conocido |
+
+  - Nunca se dice qué objeto o condición faltaba: sería dar la solución. Quien quiera una pista escribe una acción de menor `priority`.
+  - Un problema del parser (§3.7) se explica antes que esto.
+  - Un mundo con su propio `error_output.no_action` lo sigue usando para todos (§3.7).
 
 ### 4.3 `engine/operators.py` — Operadores Atómicos
 

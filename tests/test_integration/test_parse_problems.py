@@ -11,7 +11,7 @@ from fortress_engine.entities.loader import EntityLoader
 from fortress_engine.events.event_types import EngineEvent
 from fortress_engine.plugins.classic_parser import ClassicParser
 from fortress_engine.plugins.parser_interface import MinimalParser
-from fortress_engine.plugins.template_narrator import TemplateNarrator
+from fortress_engine.plugins.template_narrator import _NO_ACTION_REASONS, TemplateNarrator
 from tests.test_integration.test_roles_and_passages import (  # noqa: F401
     VOCABULARY,
     action,
@@ -50,7 +50,7 @@ def test_each_problem_has_its_own_words(keys):
         "No ves «dragon» por aquí.",
         "¿A cuál te refieres: Llave roja, Llave azul?",
         "¿A cuál te refieres: Puerta verde, Puerta negra?",
-        "No entiendes cómo hacer 'usar' aquí.",
+        "No puedes hacer eso con Cofre viejo.",
     ]
     assert errors(keys)[2] == ("ambiguous", {
         "verb": "usar", "protagonist_id": "ana", "phrase": "llave",
@@ -76,7 +76,7 @@ def test_an_answer_may_pick_a_passage(keys):
 
 
 @pytest.mark.parametrize("between,reads", [
-    ("usar cofre viejo", "No entiendes cómo hacer 'usar' aquí."),
+    ("usar cofre viejo", "No puedes hacer eso con Cofre viejo."),
     ("esperar", None),
 ])
 def test_any_other_command_drops_the_question(keys, between, reads):
@@ -139,7 +139,7 @@ def test_a_terse_world_stays_terse():
         return TemplateNarrator(messages=messages).handle_event(event, None)
 
     terse = {"error_output.no_action": "¿Eh?"}
-    for code in ("empty", "unknown_verb", "not_in_scope", "ambiguous"):
+    for code in _NO_ACTION_REASONS:
         assert say(terse, code) == "¿Eh?"
     precise = {**terse, "error_output.ambiguous": "¿{candidates}?"}
     assert say(precise, "ambiguous") == "¿A, B?"
@@ -152,7 +152,7 @@ def test_fortaleza_never_says_more_than_the_original():
     narrator = TemplateNarrator(messages=messages)
     assert {
         narrator._messages[f"error_output.{code}"]
-        for code in ("empty", "unknown_verb", "not_in_scope", "ambiguous", "no_action")
+        for code in ("no_action", *_NO_ACTION_REASONS)
     } == {"No le comprendo."}
 
 

@@ -699,7 +699,8 @@ PASO 5: VALIDACIÓN DE CLIQUES
       ROMPER
 
   SI ninguna clique se formó:
-    EMITIR error_output({ error_code: "no_action", data: { verb, protagonist_id } })
+    // Qué le faltó a la más cercana: tdd.md §4.2, E6
+    EMITIR error_output({ error_code: motivo, data: { verb, protagonist_id, nombres } })
     IR A PASO 10
 
 PASO 6: EJECUCIÓN DE OPERADORES
