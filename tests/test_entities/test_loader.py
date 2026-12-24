@@ -40,6 +40,7 @@ def _minimal_world(tmp_path):
         """\
 world_id: "test_world"
 name: "Test World"
+protagonists: ["hero"]
 """,
     )
     _write_yaml(
@@ -82,6 +83,14 @@ type: "room"
 name: "A Dark Cell"
 components:
   visited: false
+""",
+    )
+    _write_yaml(
+        base / "episode-01" / "annex" / "room_02.yaml",
+        """\
+entity_id: "room_02"
+type: "room"
+name: "The Hall"
 """,
     )
     _write_yaml(
@@ -240,6 +249,80 @@ carry_over:
         loader.load_episodes()
 
 
+def test_load_episodes_skips_answers_yaml(tmp_path):
+    """episodes/answers.yaml (curated per-episode mapping) is exempted from
+    EpisodeYAML validation by filename: the real episode still loads and the
+    mapping file never raises (solver KB file, explorer-solver change 2.1).
+    """
+    from fortress_engine.entities.loader import EntityLoader
+
+    base = tmp_path / "answers_skip"
+    _write_yaml(base / "world.yaml", "world_id: test\nname: Test\n")
+    (base / "episodes").mkdir(parents=True)
+    _write_yaml(
+        base / "episodes" / "episode-01.yaml",
+        """\
+id: "episode-01"
+name: "Ep"
+order: 1
+start_anchor: "r1"
+goal:
+  conditions: []
+  output: "Win!"
+carry_over:
+  inventory: []
+  flags: []
+""",
+    )
+    _write_yaml(
+        base / "episodes" / "answers.yaml",
+        """\
+episode-01:
+  passwords:
+    - "abrete sesamo"
+  riddle_answers:
+    - "el sol"
+""",
+    )
+    loader = EntityLoader(str(base))
+    episodes = loader.load_episodes()
+
+    assert [e.id for e in episodes] == ["episode-01"]
+
+
+def test_load_episodes_answers_skip_is_filename_exact(tmp_path):
+    """The exemption is filename-exact: episodes/notes.yaml is still
+    validated as an EpisodeYAML and raises on an invalid shape.
+    """
+    from fortress_engine.entities.loader import EntityLoader
+
+    base = tmp_path / "notes_still_validated"
+    _write_yaml(base / "world.yaml", "world_id: test\nname: Test\n")
+    (base / "episodes").mkdir(parents=True)
+    _write_yaml(
+        base / "episodes" / "episode-01.yaml",
+        """\
+id: "episode-01"
+name: "Ep"
+order: 1
+start_anchor: "r1"
+goal:
+  conditions: []
+  output: "Win!"
+carry_over:
+  inventory: []
+  flags: []
+""",
+    )
+    _write_yaml(
+        base / "episodes" / "notes.yaml",
+        "just: notes\nnot: an episode\n",
+    )
+    loader = EntityLoader(str(base))
+    with pytest.raises(ValueError, match="Invalid episode in"):
+        loader.load_episodes()
+
+
 # ===================================================================
 # load_shared_entities
 # ===================================================================
@@ -251,7 +334,7 @@ def test_load_shared_entities(tmp_path):
 
     base = _minimal_world(tmp_path)
     loader = EntityLoader(str(base))
-    entities = loader.load_shared_entities("episode-01")
+    entities = loader.load_shared_entities()
 
     assert len(entities) == 1
     hero = entities[0]
@@ -286,7 +369,7 @@ carry_over:
 """,
     )
     loader = EntityLoader(str(base))
-    entities = loader.load_shared_entities("ep-01")
+    entities = loader.load_shared_entities()
     assert entities == []
 
 
@@ -329,7 +412,7 @@ carry_over:
 """,
     )
     loader = EntityLoader(str(base))
-    entities = loader.load_shared_entities("ep-01")
+    entities = loader.load_shared_entities()
     assert [e.entity_id for e in entities] == ["alice", "bob"]
     assert all(e.type == "npc" for e in entities)
 
@@ -424,7 +507,7 @@ name: "Bad Item"
 
 
 def test_load_macro_edges(tmp_path):
-    """load_macro_edges returns MacroEdge objects."""
+    """load_macro_edges returns MacroEdge objects (bidirectional expands)."""
     from fortress_engine.entities.loader import EntityLoader
     from fortress_engine.engine.graph import MacroEdge
 
@@ -432,13 +515,16 @@ def test_load_macro_edges(tmp_path):
     loader = EntityLoader(str(base))
     edges = loader.load_macro_edges("episode-01")
 
-    assert len(edges) == 2  # bidirectional declaration plus generated reverse
-    edge = edges[0]
+    # door_to_hall is bidirectional -> forward + reverse.
+    assert len(edges) == 2
+    edge = next(e for e in edges if e.macro_edge_id == "door_to_hall")
     assert isinstance(edge, MacroEdge)
-    assert edge.macro_edge_id == "door_to_hall"
     assert edge.requires_text is None
     assert edge.from_anchor == "room_01"
     assert edge.to_anchor == "room_02"
+    reverse = next(e for e in edges if e.macro_edge_id == "door_to_hall_reverse")
+    assert reverse.from_anchor == "room_02"
+    assert reverse.to_anchor == "room_01"
 
 
 def test_load_macro_edges_rejects_legacy_connection_type(tmp_path):
@@ -505,50 +591,96 @@ def test_load_macro_edges_maps_generic_predicates(tmp_path):
     assert edge.open is False
 
 
-
-
-
-@pytest.mark.parametrize("declared_reverse", [False, True])
-def test_bidirectional_loading_copies_fields_and_preserves_authored_edges(tmp_path, declared_reverse, capsys):
-    from dataclasses import asdict
-    import yaml
+def test_load_macro_edges_expands_bidirectional(tmp_path):
+    """A bidirectional edge yields a reverse copy with swapped anchors and
+    copied predicates/outcomes (TDD:198 / GDD:261 semantics)."""
     from fortress_engine.entities.loader import EntityLoader
 
-    forward = dict(
-        macro_edge_id="door", from_anchor="a", to_anchor="b",
-        direction="bidirectional", passage_name="Puerta", passage_description="Piedra.",
-        question="¿Quién?", requires_text="ábrete", requires_item="key",
-        forbids_item="sword", requires_flag="ready", forbids_flag="curse",
-        death_message="Has muerto.", open=False,
+    base = _minimal_world(tmp_path)
+    _write_yaml(
+        base / "episode-01" / "macros" / "bi_door.yaml",
+        """\
+- macro_edge_id: "bi_door"
+  from_anchor: "room_01"
+  to_anchor: "room_02"
+  direction: "bidirectional"
+  passage_name: "pasillo"
+  requires_text: "el sol"
+  open: false
+""",
     )
-    reverse = {**forward, "macro_edge_id": "authored", "from_anchor": "b",
-               "to_anchor": "a", "passage_description": "Otro lado."}
-    # Separate files ensure deduplication considers all declarations, not just
-    # the file currently being read. Directed edges and self-loops stay intact.
-    _write_yaml(tmp_path / "ep/macros/a.yaml", yaml.safe_dump(forward))
-    others = [dict(macro_edge_id="loop", from_anchor="a", to_anchor="a",
-                   direction="bidirectional", passage_name="loop"),
-              dict(macro_edge_id="exit", from_anchor="a", to_anchor="b",
-                   direction="unidirectional", passage_name="exit")]
-    if declared_reverse:
-        others.append(reverse)
-    _write_yaml(tmp_path / "ep/macros/z.yml", yaml.safe_dump(others))
-    loader = EntityLoader(str(tmp_path))
-    edges = loader.load_macro_edges("ep")
-    assert [e.macro_edge_id for e in edges] == (
-        ["door", "loop", "exit", "authored"] if declared_reverse
-        else ["door", "loop", "exit", "door_reverse"]
+    loader = EntityLoader(str(base))
+    edges = loader.load_macro_edges("episode-01")
+
+    forward = [e for e in edges if e.macro_edge_id == "bi_door"]
+    reverse = [e for e in edges if e.macro_edge_id == "bi_door_reverse"]
+    assert len(forward) == 1
+    assert len(reverse) == 1
+
+    fwd = forward[0]
+    rev = reverse[0]
+    assert rev.from_anchor == fwd.to_anchor
+    assert rev.to_anchor == fwd.from_anchor
+    assert rev.passage_name == fwd.passage_name
+    # Predicates/outcomes copied.
+    assert rev.requires_text == fwd.requires_text
+    assert rev.open == fwd.open
+    assert rev.direction == "bidirectional"
+
+
+def test_load_macro_edges_keeps_unidirectional_single_sided(tmp_path):
+    """A unidirectional edge does NOT gain a reverse route."""
+    from fortress_engine.entities.loader import EntityLoader
+
+    base = _minimal_world(tmp_path)
+    _write_yaml(
+        base / "episode-01" / "macros" / "one_way.yaml",
+        """\
+- macro_edge_id: "one_way"
+  from_anchor: "room_01"
+  to_anchor: "room_02"
+  direction: "unidirectional"
+  passage_name: "salida"
+  open: true
+""",
     )
-    assert asdict(edges[0]) == forward
-    expected = reverse if declared_reverse else {
-        **forward, "macro_edge_id": "door_reverse", "from_anchor": "b", "to_anchor": "a"
-    }
-    assert asdict(edges[-1]) == expected
-    edges[-1].open = True
-    assert edges[0].open is False
-    assert [asdict(e) for e in loader.load_macro_edges("ep")][-1] == expected
-    captured = capsys.readouterr()
-    assert (captured.out, captured.err) == ("", "")
+    loader = EntityLoader(str(base))
+    edges = loader.load_macro_edges("episode-01")
+
+    one_way = [e for e in edges if e.macro_edge_id == "one_way"]
+    assert len(one_way) == 1
+    assert len([e for e in edges if e.macro_edge_id == "one_way_reverse"]) == 0
+
+
+def test_load_macro_edges_skips_existing_reverse(tmp_path):
+    """When a reverse declaration already exists, no duplicate is created."""
+    from fortress_engine.entities.loader import EntityLoader
+
+    base = _minimal_world(tmp_path)
+    _write_yaml(
+        base / "episode-01" / "macros" / "bi_pair.yaml",
+        """\
+- macro_edge_id: "bi_a"
+  from_anchor: "room_01"
+  to_anchor: "room_02"
+  direction: "bidirectional"
+  passage_name: "pasillo"
+  open: true
+- macro_edge_id: "bi_b"
+  from_anchor: "room_02"
+  to_anchor: "room_01"
+  direction: "bidirectional"
+  passage_name: "pasillo"
+  open: true
+""",
+    )
+    loader = EntityLoader(str(base))
+    edges = loader.load_macro_edges("episode-01")
+
+    # The minimal world also provides door_to_hall + its reverse; the pair
+    # bi_a/bi_b is kept as declared with NO auto-generated third copy.
+    bi_ids = {e.macro_edge_id for e in edges if e.macro_edge_id.startswith("bi_")}
+    assert bi_ids == {"bi_a", "bi_b"}
 
 
 # ===================================================================
@@ -617,11 +749,10 @@ def test_load_episode_data(tmp_path):
     episodes = loader.load_episodes()
     data = loader.load_episode_data("episode-01", episodes[0])
 
-    assert set(data.keys()) == {"rooms", "items", "npcs", "macro_edges", "hyper_edges"}
-    assert len(data["rooms"]) == 1
-    assert len(data["items"]) == 1
-    assert len(data["npcs"]) == 1
-    assert len(data["macro_edges"]) == 2  # forward and generated reverse
+    assert set(data.keys()) == {"entities", "macro_edges", "hyper_edges"}
+    assert {e.type for e in data["entities"]} == {"room", "item", "npc"}
+    assert len(data["entities"]) == 4
+    assert len(data["macro_edges"]) == 2  # bidirectional forward + reverse
     assert len(data["hyper_edges"]) == 1
 
 
@@ -646,7 +777,12 @@ def test_validate_world_missing_start_anchor_room(tmp_path):
     from fortress_engine.entities.loader import EntityLoader
 
     base = tmp_path / "bad"
-    _write_yaml(base / "world.yaml", "world_id: test\nname: Test\n")
+    _write_yaml(
+        base / "world.yaml", "world_id: test\nname: Test\nprotagonists: [hero]\n"
+    )
+    _write_yaml(
+        base / "shared" / "hero.yaml", "entity_id: hero\ntype: x\nname: Hero\n"
+    )
     _write_yaml(
         base / "episodes" / "ep-01.yaml",
         """\
@@ -662,7 +798,6 @@ carry_over:
   flags: []
 """,
     )
-    (base / "shared").mkdir(parents=True)
     (base / "ep-01" / "rooms").mkdir(parents=True)
     (base / "ep-01" / "items").mkdir(parents=True)
     (base / "ep-01" / "npcs").mkdir(parents=True)
@@ -673,7 +808,7 @@ carry_over:
     problems = loader.validate_world()
 
     assert problems == [
-        "Episode 'ep-01' start_anchor 'missing_room' does not exist"
+        "Episode 'ep-01': start_anchor 'missing_room' does not exist"
     ]
 
 
@@ -700,7 +835,7 @@ spatial_anchor: "nonexistent_room"
     problems = loader.validate_world()
 
     assert problems == [
-        "Entity 'floating_item' (episode 'episode-01') "
+        "Episode 'episode-01': entity 'floating_item' "
         "has dangling spatial_anchor 'nonexistent_room'"
     ]
 
@@ -733,8 +868,8 @@ def test_validate_world_duplicate_hyper_edge_priority(tmp_path):
     problems = loader.validate_world()
 
     assert problems == [
-        "Duplicate priority 10 for (verb='coger', target='rusty_key') "
-        "in episode 'episode-01': edges 'pick_key' and 'dup_pick'"
+        "Episode 'episode-01': actions 'pick_key' and 'dup_pick' share "
+        "priority 10 for (verb='coger', target='rusty_key')"
     ]
 
 
@@ -813,7 +948,8 @@ passage_name: "up"
     loader = EntityLoader(str(base))
     edges = loader.load_macro_edges("episode-01")
 
-    assert len(edges) == 3  # bidirectional list entry expands; directed dict does not
+    # door_to_hall (bidirectional -> 2) + single_door (unidirectional -> 1).
+    assert len(edges) == 3
     single = [e for e in edges if e.macro_edge_id == "single_door"]
     assert len(single) == 1
     assert single[0].to_anchor == "room_03"
@@ -918,8 +1054,12 @@ carry_over:
     ep = episodes[0]
     assert len(ep.goal.conditions) == 2
     # First is composite (and), second is atomic
-    assert isinstance(ep.goal.conditions[0], dict)
-    assert "and" in ep.goal.conditions[0]
+    assert ep.goal.conditions[0] == {
+        "and": [
+            GoalCondition("flag_is_set", {"flag": "door_open"}),
+            GoalCondition("entity_dead", {"entity": "wolf"}),
+        ]
+    }
     assert isinstance(ep.goal.conditions[1], GoalCondition)
 
 
@@ -998,62 +1138,65 @@ carry_over:
     assert cond.params == {"entity": "hero", "room": "room_01"}
 
 
-def test_load_episodes_with_string_goal_condition(tmp_path):
-    """A bare string entry in goal.conditions is tolerated and skipped.
-
-    ``GoalConditionsYAML.conditions`` allows ``str`` entries (e.g. hand-written
-    comments or placeholders). The conversion loop drops non-dict entries, so
-    the resulting ``GoalConditions`` contains only the dict-derived conditions.
-    """
+def test_load_episodes_rejects_string_goal_condition(tmp_path):
+    """A goal entry that is not a mapping is an authoring error, not a no-op."""
     from fortress_engine.entities.loader import EntityLoader
 
-    base = tmp_path / "string_cond_world"
-    _write_yaml(base / "world.yaml", "world_id: test\nname: Test\n")
-    (base / "episodes").mkdir(parents=True)
-    _write_yaml(
-        base / "episodes" / "ep-01.yaml",
-        """\
-id: "ep-01"
-name: "String Condition"
-order: 1
-start_anchor: "room_01"
-goal:
-  conditions:
-    - "just a string"
-    - type: "flag_is_set"
-      params:
-        flag: "escaped"
-  output: "Win!"
-carry_over:
-  inventory: []
-  flags: []
-""",
-    )
-    (base / "shared").mkdir(parents=True)
-    (base / "ep-01").mkdir(parents=True)
-    for d in ["rooms", "items", "npcs", "macros", "actions"]:
-        (base / "ep-01" / d).mkdir(parents=True)
-    _write_yaml(
-        base / "ep-01" / "rooms" / "room_01.yaml",
-        "entity_id: room_01\ntype: room\nname: Start\n",
+    base = _minimal_world(tmp_path)
+    episode = base / "episodes" / "episode-01.yaml"
+    episode.write_text(
+        episode.read_text().replace(
+            "  conditions:\n", '  conditions:\n    - "just a string"\n'
+        )
     )
 
-    loader = EntityLoader(str(base))
-    episodes = loader.load_episodes()
-
-    assert len(episodes) == 1
-    conds = episodes[0].goal.conditions
-    # The bare string was skipped; only the atomic dict condition survives.
-    assert len(conds) == 1
-    assert isinstance(conds[0], GoalCondition)
-    assert conds[0].type == "flag_is_set"
-    assert conds[0].params == {"flag": "escaped"}
-    assert all(isinstance(c, (GoalCondition, dict)) for c in conds)
+    with pytest.raises(ValueError, match="valid dictionary"):
+        EntityLoader(str(base)).load_episodes()
 
 
-# ===================================================================
-# load_episodes — exact-name ``answers.yaml`` exemption
-# ===================================================================
+@pytest.mark.parametrize("declared_reverse", [False, True])
+def test_bidirectional_loading_copies_fields_and_preserves_authored_edges(tmp_path, declared_reverse, capsys):
+    from dataclasses import asdict
+    import yaml
+    from fortress_engine.entities.loader import EntityLoader
+
+    forward = dict(
+        macro_edge_id="door", from_anchor="a", to_anchor="b",
+        direction="bidirectional", passage_name="Puerta", crossing_text="Cruje.", revealed_by="hallada",
+        passage_description="Piedra.",
+        question="¿Quién?", requires_text="ábrete", requires_item="key",
+        forbids_item="sword", requires_flag="ready", forbids_flag="curse",
+        death_message="Has muerto.", open=False,
+    )
+    reverse = {**forward, "macro_edge_id": "authored", "from_anchor": "b",
+               "to_anchor": "a", "passage_description": "Otro lado."}
+    # Separate files ensure deduplication considers all declarations, not just
+    # the file currently being read. Directed edges and self-loops stay intact.
+    _write_yaml(tmp_path / "ep/macros/a.yaml", yaml.safe_dump(forward))
+    others = [dict(macro_edge_id="loop", from_anchor="a", to_anchor="a",
+                   direction="bidirectional", passage_name="loop"),
+              dict(macro_edge_id="exit", from_anchor="a", to_anchor="b",
+                   direction="unidirectional", passage_name="exit")]
+    if declared_reverse:
+        others.append(reverse)
+    _write_yaml(tmp_path / "ep/macros/z.yml", yaml.safe_dump(others))
+    loader = EntityLoader(str(tmp_path))
+    edges = loader.load_macro_edges("ep")
+    assert [e.macro_edge_id for e in edges] == (
+        ["door", "loop", "exit", "authored"] if declared_reverse
+        else ["door", "loop", "exit", "door_reverse"]
+    )
+    assert asdict(edges[0]) == forward
+    expected = reverse if declared_reverse else {
+        **forward, "macro_edge_id": "door_reverse", "from_anchor": "b", "to_anchor": "a"
+    }
+    assert asdict(edges[-1]) == expected
+    edges[-1].open = True
+    assert edges[0].open is False
+    assert [asdict(e) for e in loader.load_macro_edges("ep")][-1] == expected
+    captured = capsys.readouterr()
+    assert (captured.out, captured.err) == ("", "")
+
 
 _ANSWERS_YAML = (
     "episode-01:\n"

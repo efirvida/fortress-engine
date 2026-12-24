@@ -1,10 +1,23 @@
-world_id: "fortaleza"
-name: "La Fortaleza"
-language: "es"
-description: "Aventura conversacional original de Miguel Enrique Cepero (1995). Dos partes: En las entrañas de la Bestia y La venganza de la Bestia."
+world_id: fortaleza
+name: La Fortaleza
+language: es
+description: 'Aventura conversacional original de Miguel Enrique Cepero (1995). Dos partes: En las
+  entrañas de la Bestia y La venganza de la Bestia.'
 parser:
-  plugin: "classic"
+  plugin: classic
   options: {}
 narrator:
-  plugin: "template"
-  options: {}
+  plugin: template
+  options:
+    templates:
+      entity_entered: Usted está en {entity_name}.
+      inventory_listed: |-
+        Sus pertenencias son: {weighed_items}.
+        Usted podría cargar {remaining} bolsas más.
+      inventory_empty: Usted no lleva nada consigo.
+      game_over: |-
+        Lamento informarle que usted está muerto.
+        Su entierro se efectuará el próximo domingo a las 3:00 am. Está invitado.
+      game_completed: FIN
+protagonists:
+- hero

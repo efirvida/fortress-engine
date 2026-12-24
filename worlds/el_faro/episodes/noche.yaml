@@ -1,0 +1,18 @@
+id: "noche"
+name: "La noche sin luz"
+order: 1
+description: "Un carguero se acerca a las rocas y el faro está apagado. Nadia está en la playa; Bruno, encerrado en la sala de máquinas."
+start_anchor: "playa"
+goal:
+  conditions:
+    - and:
+        - type: "flag_is_set"
+          flag: "faro_encendido"
+        - type: "entity_has_component"
+          entity: "lente"
+          component: "estado"
+          value: "limpia"
+  output: "El haz de luz barre la noche. El carguero vira a tiempo: lo habéis conseguido, juntos."
+carry_over:
+  inventory: []
+  flags: []

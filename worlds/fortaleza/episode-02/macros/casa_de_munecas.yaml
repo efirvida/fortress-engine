@@ -1,0 +1,25 @@
+- macro_edge_id: me_casa_de_munecas_agujero
+  from_anchor: casa_de_munecas
+  to_anchor: cuarto_de_la_hija_del_hechicero
+  direction: unidirectional
+  passage_name: Agujero
+  passage_description: Es la salida de la casa de muñecas.
+  crossing_text: Usted regresa a la alcoba.
+- macro_edge_id: me_casa_de_munecas_pasadizo
+  from_anchor: casa_de_munecas
+  to_anchor: jardines_del_hechicero
+  direction: unidirectional
+  passage_name: Pasadizo
+  passage_description: ¿A dónde conducirá?
+  crossing_text: 'Usted oye una voz que le dice: "Usa tu equilibrio para vencer la corriente". Al
+    cabo de varios minutos encuentra la salida.'
+  revealed_by: ventana_roto
+- macro_edge_id: me_casa_de_munecas_puerta_baul
+  from_anchor: casa_de_munecas
+  to_anchor: interior_del_baul
+  direction: unidirectional
+  passage_name: Puerta del baúl
+  passage_description: Parece muy antigua. Usted está seguro de que ahí hay "gato encerrado".
+  requires_text: MIAU
+  open: false
+  crossing_text: ¡Usted ha caído dentro del baúl!

@@ -13,6 +13,17 @@ if TYPE_CHECKING:
     from fortress_engine.engine.state import WorldState
 
 
+# Atomic condition types and the parameters each one needs.
+CONDITION_PARAMS: dict[str, tuple[str, ...]] = {
+    "entity_in_room": ("entity", "room"),
+    "entity_not_in_room": ("entity", "room"),
+    "entity_dead": ("entity",),
+    "flag_is_set": ("flag",),
+    "flag_is_not_set": ("flag",),
+    "entity_has_component": ("entity", "component", "value"),
+}
+
+
 class GoalEvaluator:
     """Evaluate victory conditions without world-specific logic.
 

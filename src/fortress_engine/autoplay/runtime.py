@@ -2,11 +2,8 @@
 
 Dev tooling for the definition-driven solver (docs/15-solver-planner-design.md).
 The real engine stays the transition function; this module only wires it
-(mirroring ``cli/main.py::_build_engine``), runs single steps and snapshots the
+(through ``engine/session.py``), runs single steps and snapshots the
 mutable state as a compact diff against the post-``start_episode`` baseline.
-
-No world-specific logic: the protagonist is chosen from the world's own shared
-entities (see :func:`select_protagonist`), never by ``Entity.type``.
 """
 
 from __future__ import annotations
@@ -16,12 +13,9 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Hashable
 
-from fortress_engine.engine.episode_manager import EpisodeManager
-from fortress_engine.engine.orchestrator import TurnOrchestrator
-from fortress_engine.engine.state import WorldState
-from fortress_engine.entities.entity import Entity, ParsedCommand
+from fortress_engine.engine.session import build_session
+from fortress_engine.entities.entity import ParsedCommand
 from fortress_engine.entities.loader import EntityLoader
-from fortress_engine.events.event_bus import EventBus
 from fortress_engine.events.event_types import (
     EPISODE_COMPLETED,
     ERROR_OUTPUT,
@@ -50,7 +44,7 @@ class Checkpoint:
         entities: entity_id → (spatial_anchor, components) for entities that
             differ from baseline only.
         flags: full copy of the flag book.
-        edges: macro_edge_id → ``open`` for edges that differ from baseline.
+        opened_passages: ids of the macro edges opened during play.
         turn_number: engine turn counter at capture time.
     """
 
@@ -58,48 +52,8 @@ class Checkpoint:
         default_factory=dict
     )
     flags: dict[str, bool] = field(default_factory=dict)
-    edges: dict[str, bool] = field(default_factory=dict)
+    opened_passages: frozenset[str] = frozenset()
     turn_number: int = 0
-
-
-# Same stand-in the CLI builds when a world authors no shared entity at all
-# (``cli/main.py::_build_engine``); kept only so such worlds stay runnable.
-_FALLBACK_PROTAGONIST = ("hero", "player", "Hero")
-
-
-def select_protagonist(
-    shared: list[Entity], protagonist_id: str | None = None
-) -> Entity:
-    """Choose the protagonist from the world's shared entities.
-
-    ``Entity.type`` is an opaque world-owned string, so it is never consulted.
-    Order: an explicit *protagonist_id*; the shared entity whose
-    ``player_controlled`` component is ``True`` (PRD 4.1); the only shared entity
-    when there is exactly one; otherwise the CLI's stand-in when there are none.
-
-    Raises:
-        KeyError: *protagonist_id* names no shared entity.
-        ValueError: several candidates and nothing to disambiguate them.
-    """
-    if protagonist_id is not None:
-        for entity in shared:
-            if entity.entity_id == protagonist_id:
-                return entity
-        raise KeyError(protagonist_id)
-    marked = [e for e in shared if e.components.get("player_controlled") is True]
-    if len(marked) == 1:
-        return marked[0]
-    candidates = marked or shared
-    if len(candidates) == 1:
-        return candidates[0]
-    if candidates:
-        ids = sorted(e.entity_id for e in candidates)
-        raise ValueError(
-            f"ambiguous protagonist among {ids}: mark one with "
-            "player_controlled: true or pass protagonist_id"
-        )
-    entity_id, entity_type, name = _FALLBACK_PROTAGONIST
-    return Entity(entity_id, entity_type, name, {}, None)
 
 
 def _freeze(value: Any) -> Hashable:
@@ -118,79 +72,34 @@ def _freeze(value: Any) -> Hashable:
 class GameRuntime:
     """Wired engine for ``(world_path, episode_id)`` with checkpoint/restore."""
 
-    def __init__(
-        self,
-        world_path: str | Path,
-        episode_id: str,
-        protagonist_id: str | None = None,
-    ):
-        from fortress_engine.plugins.factory import (
-            PluginConfig,
-            create_narrator,
-            create_parser,
-        )
-
+    def __init__(self, world_path: str | Path, episode_id: str):
         self.world_path = Path(world_path)
         self.episode_id = episode_id
         self.turns = 0
 
         self.loader = EntityLoader(str(self.world_path))
-        self.vocabulary = self.loader.load_vocabulary()
-        episodes = self.loader.load_episodes()
-        language = self.loader.load_world_config().get("language", "es")
-
-        self.parser = create_parser(
-            PluginConfig(name="classic", options={"vocabulary": self.vocabulary}),
-            language,
+        # Search is scoped to one episode: completing the goal must not replace
+        # this graph and these entities with a successor's.
+        session = build_session(
+            self.world_path, episode_id, single_episode=True
         )
-        self.narrator = create_narrator(PluginConfig(name="template"), language)
+        self.state = session.state
+        self.bus = session.event_bus
+        self.orchestrator = session.orchestrator
+        self.graph = self.orchestrator._graph
+        self.parser = self.orchestrator._parser
+        self.narrator = session.narrator
+        self.vocabulary = self.orchestrator._vocabulary
+        self.goal_evaluator = self.orchestrator._goal_evaluator
+        self.protagonist_id = self.state.active_protagonist_id
 
-        player = select_protagonist(
-            self.loader.load_shared_entities(episode_id), protagonist_id
-        )
-        self.protagonist_id = player.entity_id
-
-        self.bus = EventBus()
-        self.narrator.initialize(self.bus)
-        self.state = WorldState(
-            entities={player.entity_id: player},
-            player_controlled_entities=[player.entity_id],
-            active_protagonist_id=player.entity_id,
-            current_episode_id="",
-            turn_number=0,
-        )
         self._events: list = []
         self.bus.subscribe("*", self._events.append)
-
-        # Search is scoped to one episode. Do not let goal completion unload
-        # this graph and replace the entity set with a successor episode.
-        selected = {episode.id: episode for episode in episodes}[episode_id]
-        episode_manager = EpisodeManager([selected], str(self.world_path), self.bus)
-        self.graph = episode_manager.start_episode(episode_id, self.state)
-        episode_manager.distribute_hyper_edges_to_anchors(
-            self.graph, self.state, episode_id
-        )
-        self.goal_evaluator = episode_manager.goal_evaluator_for(episode_id)
-        self.orchestrator = TurnOrchestrator(
-            state=self.state,
-            graph=self.graph,
-            event_bus=self.bus,
-            parser=self.parser,
-            narrator=self.narrator,
-            goal_evaluator=self.goal_evaluator,
-            episode_manager=episode_manager,
-            vocabulary=self.vocabulary,
-        )
-
-        self._events.clear()
         self._baseline_entities = {
             eid: (e.spatial_anchor, copy.deepcopy(e.components))
             for eid, e in self.state.entities.items()
         }
         self._baseline_flags = dict(self.state.flag_book)
-        self._baseline_edges = {
-            e.macro_edge_id: e.open for e in self.graph.iter_macro_edges()
-        }
 
     # ------------------------------------------------------------------
     # Queries
@@ -258,15 +167,10 @@ class GameRuntime:
                     entity.spatial_anchor,
                     copy.deepcopy(entity.components),
                 )
-        edges = {
-            e.macro_edge_id: e.open
-            for e in self.graph.iter_macro_edges()
-            if e.open != self._baseline_edges[e.macro_edge_id]
-        }
         return Checkpoint(
             entities=entities,
             flags=dict(self.state.flag_book),
-            edges=edges,
+            opened_passages=frozenset(self.state.opened_passages),
             turn_number=self.state.turn_number,
         )
 
@@ -281,10 +185,8 @@ class GameRuntime:
             entity.components.update(copy.deepcopy(components))
         self.state.flag_book.clear()
         self.state.flag_book.update(cp.flags)
-        for edge in self.graph.iter_macro_edges():
-            edge.open = cp.edges.get(
-                edge.macro_edge_id, self._baseline_edges[edge.macro_edge_id]
-            )
+        self.state.opened_passages.clear()
+        self.state.opened_passages.update(cp.opened_passages)
         self.state.turn_number = cp.turn_number
 
     def state_key(self, cp: Checkpoint | None = None) -> Hashable:
@@ -297,5 +199,5 @@ class GameRuntime:
                 for eid, (anchor, components) in sorted(cp.entities.items())
             ),
             tuple(sorted(f for f, v in cp.flags.items() if v)),
-            tuple(sorted(cp.edges.items())),
+            tuple(sorted(cp.opened_passages)),
         )

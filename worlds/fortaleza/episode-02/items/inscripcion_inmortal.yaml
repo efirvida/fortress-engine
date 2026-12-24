@@ -1,7 +1,7 @@
-entity_id: "inscripcion_inmortal"
-type: "item"
-name: "Inscripción del Inmortal"
+entity_id: inscripcion_inmortal
+type: item
+name: Inscripción
 components:
+  description: ¿Quién quiere vivir para siempre?
   weight: 1
-  description: "¿Quién quiere vivir para siempre?"
-spatial_anchor: "cuarto_del_inmortal"
+spatial_anchor: cuarto_del_inmortal

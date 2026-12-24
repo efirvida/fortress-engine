@@ -1,7 +1,7 @@
-entity_id: "pocion_crecer"
-type: "item"
-name: "poción para crecer"
+entity_id: pocion_crecer
+type: item
+name: Poción para crecer
 components:
-  weight: 2
-  description: "Un frasco con un líquido verdoso. La etiqueta dice: \"Beber para crecer\"."
-spatial_anchor: "alcoba_de_la_bruja"
+  description: Tiene un olor muy repugnante.
+  weight: 5
+spatial_anchor: alcoba_de_la_bruja

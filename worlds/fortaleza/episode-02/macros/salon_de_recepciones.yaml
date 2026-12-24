@@ -1,0 +1,14 @@
+- macro_edge_id: me_salon_de_recepciones_puerta_hierro
+  from_anchor: salon_de_recepciones
+  to_anchor: ruinas
+  direction: unidirectional
+  passage_name: Puerta de hierro
+  passage_description: Usted no comprende cómo puede estar tan sucia. Conduce a las ruinas.
+  crossing_text: Usted regresa a las ruinas.
+- macro_edge_id: me_salon_de_recepciones_puerta_gris
+  from_anchor: salon_de_recepciones
+  to_anchor: patio_interior
+  direction: unidirectional
+  passage_name: Puerta gris
+  passage_description: Conduce al patio.
+  crossing_text: Usted sale al patio.

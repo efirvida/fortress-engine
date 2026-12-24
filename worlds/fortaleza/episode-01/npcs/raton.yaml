@@ -1,9 +1,11 @@
-entity_id: "raton"
-type: "npc"
-name: "ratón"
+entity_id: raton
+type: npc
+name: Ratón
 components:
-  description: "Un ratón de laboratorio con gafas diminutas. Tiembla de frío y añora el calor de la piedra filosofal."
-  is_troll: true
-  wants_item: "piedra_filosofal"
-  gift_flag: "raton_happy"
-spatial_anchor: "cuarto_de_los_vendajes"
+  description: Tiene puesto un delantal de alquimista.
+  portable: false
+  alive: true
+  speech: No tengo tiempo para atenderte. Llevo medio siglo buscando la quinta escencia.
+  accepts_gifts: true
+  guard: false
+spatial_anchor: almacenes

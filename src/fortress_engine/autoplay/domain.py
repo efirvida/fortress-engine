@@ -28,6 +28,8 @@ from collections.abc import Iterator
 from dataclasses import dataclass, replace
 from typing import TYPE_CHECKING, Any
 
+from fortress_engine.engine.graph import EVERYTHING, NOBODY, PASSAGE
+
 if TYPE_CHECKING:
     from fortress_engine.autoplay.runtime import GameRuntime
     from fortress_engine.engine.graph import HyperEdge, MacroEdge
@@ -39,6 +41,9 @@ Fact = tuple[Any, ...]
 
 # Advisory stand-in for "the relaxed model cannot derive this goal atom".
 UNREACHED_COST = 100.0
+
+# Targets that name no single entity.
+_COLLECTIVE = (EVERYTHING, PASSAGE)
 
 
 @dataclass(frozen=True)
@@ -161,8 +166,7 @@ class ActionDomain:
         self._macro = tuple(graph.iter_macro_edges())
         # Rooms are whatever the macro graph connects — never found by type.
         self._endpoints = {a for e in self._macro for a in (e.from_anchor, e.to_anchor)}
-        # An edge registered under several anchors is one edge.
-        self._hyper = tuple({id(e): e for e in graph.iter_hyper_edges()}.values())
+        self._hyper = tuple(graph.iter_hyper_edges())
         self._verbs = tuple(dict.fromkeys(e.clique.verb for e in self._hyper))
 
         universe = sorted(
@@ -213,16 +217,21 @@ class ActionDomain:
             if edge.from_anchor == here:
                 render(self._move(edge))
         for verb in self._verbs:
-            for edge in rt.graph.get_hyper_edges_for_verb(here, verb):
+            for edge in rt.graph.get_hyper_edges_for_verb(verb):
                 c = edge.clique
                 slots = (("target", c.target), ("context", c.context),
                          ("instrument", c.instrument))
                 absent = next(
                     (f"{slot} {ref!r} not present" for slot, ref in slots
-                     if ref not in (None, "*", "player", self._pid)
+                     if ref not in (None, NOBODY, EVERYTHING, PASSAGE,
+                                    "*", "player", self._pid)
                      and ref not in present),
                     None,
                 )
+                if absent is None and c.location not in (None, here):
+                    absent = f"only possible at {c.location!r}"
+                if absent is None and c.target in _COLLECTIVE:
+                    absent = f"target {c.target!r} is not a single entity"
                 wildcard = next(
                     (slot for slot in ("target", "instrument")
                      if getattr(c, slot) == "*"),
@@ -244,12 +253,17 @@ class ActionDomain:
 
     def _move(self, edge: MacroEdge) -> RAction:
         # A closed text gate is opened by speaking its text; an open one is not.
-        speech = edge.requires_text if not edge.open else None
+        opened = edge.open or (
+            edge.macro_edge_id in self._rt.state.opened_passages
+        )
+        speech = None if opened else edge.requires_text
         pre = {("at", edge.from_anchor)}
         if edge.requires_item is not None:
             pre.add(("loc", edge.requires_item, self._pid))
         if edge.requires_flag is not None:
             pre.add(("flag", edge.requires_flag))
+        if edge.revealed_by is not None:
+            pre.add(("flag", edge.revealed_by))
         spec = CommandSpec(
             "move", self._movement[0] if self._movement else "",
             passage=edge.passage_name, speech=speech, edge_id=edge.macro_edge_id,
@@ -258,6 +272,8 @@ class ActionDomain:
 
     def _spec(self, edge: HyperEdge, target, context, instrument) -> CommandSpec:
         def resolve(ref: str | None) -> str | None:
+            if ref == NOBODY:
+                return None
             return self._pid if ref == "player" else ref
 
         return CommandSpec(
@@ -266,8 +282,14 @@ class ActionDomain:
         )
 
     def _ground(self, edge: HyperEdge, universe: list[str]) -> Iterator[RAction]:
-        """One action per grounding of the target/instrument wildcards."""
+        """One action per grounding of the target/instrument wildcards.
+
+        Actions on everything at once or on a passage have no single target
+        and stay out of the relaxed model.
+        """
         c = edge.clique
+        if c.target in _COLLECTIVE:
+            return
         targets = universe if c.target == "*" else [c.target]
         instruments = universe if c.instrument == "*" else [c.instrument]
         for target, instrument in itertools.product(targets, instruments):
@@ -284,6 +306,10 @@ class ActionDomain:
         }
         if c.flag is not None:
             pre.add(("flag", c.flag))
+        if c.location is not None:
+            pre.add(("at", c.location))
+        if c.carries is not None:
+            pre.add(("loc", c.carries, self._pid))
         if c.component and target is not None:
             pre.update(("comp", target, k, repr(v)) for k, v in c.component.items())
         add: set[Fact] = set()

@@ -1,29 +1,47 @@
-id: "episode-01"
-name: "En las entrañas de la Bestia"
+id: episode-01
+name: En las entrañas de la Bestia
 order: 1
-description: "Has entrado en la Fortaleza. Tu misión: matar a los cuatro centros vitales de la Bestia."
+description: |-
+  Usted es un hombre común, sumergido en una vida rutinaria y mediocre. Día tras día espera que algo interesante aparezca en su camino. Una mañana, luego de haber leído el periódico, encuentra una carta junto a la puerta. Desde la sala se acerca un ruido de tacones. Usted rompe el sobre y guarda nerviosamente la carta en un bolsillo. Su mujer acaba de pasar. Ahora está solo. Usted despliega el papel y comienza a leer.
+
+  "Estimado señor: Tengo el alto honor de comunicarle que usted ha sido designado para cumplir una de las misiones más importantes de la historia del hombre: Eliminar a la Bestia.
+
+  Usted levanta los ojos y se pregunta "¿Quién será la Bestia esa? Debe ser algún presidiario que ha escapado, o un narcotraficante". Usted continúa leyendo.
+
+  "La Bestia es una de las criaturas más temidas y misteriosas del universo. Según varios informes que nos han llegado últimamente, habita un lugar llamado la Fortaleza, aunque hay quienes dicen que la Bestia y la Fortaleza son una misma cosa. Nadie ha visto a la Bestia (quienes lo hicieron no pudieron contarlo nunca). Solo sabemos que la Fortaleza aparece todos los martes 24 de abril en los años bisiestos, o sea, casi nunca. Su misión es: adentrarse en la Fortaleza y matar a la Bestia. Nada más.
+
+  Tenga preparada una muda de ropa (ropa de trabajo preferiblemente) para cuando vayamos a buscarlo.
+
+  General X Jefe de la Oficina de Casualidades"
+
+  Usted guarda el papel lentamente. No puede creer lo que está ocurriendo. ¿Por qué yo?, se pregunta. Hay que ver las vueltas que da la vida. Varios minutos antes usted estaba ansioso de que ocurriese algo especial. Debía estar satisfecho. Uno no sabe con cuál se gana y con cuál se pierde.
 requires: []
-start_anchor: "el_exterior_de_la_fortaleza"
+start_anchor: el_exterior_de_la_fortaleza
 goal:
   conditions:
-    - type: "and"
-      conditions:
-        - type: "flag_is_set"
-          params:
-            flag: "centro_cerebro_dead"
-        - type: "flag_is_set"
-          params:
-            flag: "centro_corazon_dead"
-        - type: "flag_is_set"
-          params:
-            flag: "centro_pulmones_dead"
-        - type: "flag_is_set"
-          params:
-            flag: "centro_estomago_dead"
-        - type: "flag_is_set"
-          params:
-            flag: "troll_muerto"
-  output: "¡Has destruido a la Bestia! Sus centros vitales han caído y el troll también. La Fortaleza tiembla..."
+  - type: entity_dead
+    params:
+      entity: centro_cerebro
+  - type: entity_dead
+    params:
+      entity: centro_corazon
+  - type: entity_dead
+    params:
+      entity: centro_estomago
+  - type: entity_dead
+    params:
+      entity: centro_pulmones
+  - type: entity_dead
+    params:
+      entity: troll
+  output: |-
+    Usted ha vencido a la Bestia.
+    Parece ser una persona persistente y eso es un mérito muy grande.
+    La persistencia es indispensable para los que luchan por el bien, sobre todo porque los que luchan por el mal son muy persistentes también.
+    Veremos si en la próxima versión de La Fortaleza tiene igual suerte.
+
+    Un servidor:
+    M. Cepero
   side_effects: []
 carry_over:
   inventory: []

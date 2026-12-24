@@ -4,6 +4,7 @@
 **Tipo**: Technical Design Document
 **Idioma**: Español
 **Depende de**: PRD v2.0, GDD v1.0, Event System #13
+**Última limpieza**: 2026-10-21 — contradicciones entre PRD/GDD/TDD resueltas contra el código. Decisiones de diseño abiertas: ver epic #99 (https://github.com/efirvida/fortress-engine/issues/99).
 
 ---
 
@@ -130,7 +131,7 @@ from typing import Any
 @dataclass
 class Entity:
     entity_id: str
-    type: str                      # "item" | "room" | "npc" | "player" | "container" | "door"
+    type: str                      # string opaco definido por el creador del mundo (el motor no lo valida)
     name: str
     components: dict[str, Any]     # key-value component dictionary
     spatial_anchor: str | None     # entity_id of container, or None (null = destroyed/limbo)
@@ -139,7 +140,7 @@ class Entity:
 **Notas de implementación**:
 - `spatial_anchor == None` es el estado "destruido" o "en limbo" (ver patrón Limbo Room, PRD 4.3).
 - No hay herencia de clases para tipos de entidad. El comportamiento se define por componentes y por Hiper-Aristas (ver PRD 4.1 y GDD 2.1).
-- Los nombres de tipos están en inglés (`"item"`, `"room"`, `"npc"`, `"player"`, `"container"`, `"door"`) para consistencia con el código Python.
+- `Entity.type` es un string opaco que pertenece al creador del mundo (p. ej. `"item"`, `"room"`, `"npc"`). El motor nunca lo valida, enumera ni ramifica sobre él.
 
 ### 3.2 HyperEdge
 
@@ -153,12 +154,14 @@ class Clique:
     subject: str | None           # entity_id del ejecutor; "player" = protagonista activo
     verb: str                     # verbo que dispara esta Hiper-Arista
     target: str | None            # entity_id del objetivo; "*" = any
-    instrument: str | None        # entity_id del instrumento requerido; "*" = any; None = ninguno
-    context: str | None           # entity_id contextual (ej: segundo protagonista)
-    instrument_not: str | None    # el instrumento NO debe ser este entity_id
-    instrument_any: bool = False  # True = cualquier ítem portable es válido como instrumento
+    instrument: str | None        # instrumento que el comando debe NOMBRAR; "*" = cualquiera; None = sin restricción
+    context: str | None           # entidad contextual que el comando debe NOMBRAR (ej: destinatario); "*" = cualquiera
+    instrument_not: str | None    # el instrumento NOMBRADO no debe ser este entity_id
+    instrument_any: bool = False  # True = el instrumento NOMBRADO puede ser cualquier ítem portable del inventario
     flag: str | None = None       # requiere bandera activa para formar clique
     flag_not: str | None = None   # requiere bandera inactiva para formar clique
+    location: str | None = None   # anchor en el que debe estar el sujeto (T9)
+    carries: str | None = None    # entidad que el sujeto debe llevar, la nombre o no (T9)
     component: dict[str, str] | None = None  # {component_name: expected_value} — predicado de componente
 
 
@@ -176,6 +179,7 @@ class HyperEdge:
 **Notas de implementación**:
 - `subject == "player"` es un valor especial: el motor lo resuelve al `active_protagonist_id` en tiempo de validación. Cualquier otro valor se interpreta como un `entity_id` literal.
 - `target == "*"` e `instrument == "*"` son comodines: matchean cualquier entidad del tipo esperado en la room o inventario.
+- **Binding wildcard de operadores**: un operador con `entity: "*"` en una Hiper-Arista cuyo clique matcheó por wildcard se une al `entity_id` concreto que el jugador nombró. Ejemplo: el edge genérico `dejar <item>` con `target: "*"` y operador `TRANSFER entity: "*" from_container: "hero" to_container: "@anchor"` mueve el item exacto que el jugador dijo. Si no hay target resuelto, el operador queda sin cambios y falla con `entity_not_found` (nunca crashea).
 - La evaluación de prioridad es descendente (mayor primero). El PRD 4.3 establece que esto reemplaza la lógica `if/else` — basta con definir múltiples Hiper-Aristas con el mismo par `(verb, target)` y distintas prioridades.
 - `operators` se almacena como `list[dict]` en el dataclass porque los datos vienen de YAML. El motor los convierte a los tipos concretos (`TransferOp`, `TransformOp`, etc.) al ejecutarlos.
 
@@ -206,15 +210,16 @@ class MacroEdge:
     requires_flag: str | None = None # bandera que debe estar activa (conditional)
     forbids_flag: str | None = None  # bandera que debe estar inactiva/ausente (conditional)
     death_message: str | None = None # fatal si un predicado falla; si no → bloqueado
-    open: bool = True                # estado actual del pasaje; False = cerrado (texto no resuelto)
+    crossing_text: str | None = None # se narra al cruzar (T10)
+    revealed_by: str | None = None   # bandera que hace aparecer el pasaje (T10)
+    open: bool = True                # estado INICIAL del pasaje; False = cerrado hasta decir requires_text
 ```
 
 **Notas de implementación**:
-- Las aristas con `requires_text` arrancan con `open: False`. Se abren cuando el jugador dice el texto correcto (coincidencia insensible a mayúsculas y tildes).
+- Las aristas con `requires_text` arrancan con `open: False`. Se abren cuando el jugador dice el texto correcto y el resto de predicados se cumple (regla E1, §3.5) (coincidencia insensible a mayúsculas y tildes).
 - Una arista sin predicados tiene `open: True` siempre.
-- El campo `open` es mutable — se modifica durante el juego (a diferencia del resto de campos que son inmutables después de la carga).
-- El loader expande `direction: bidirectional`: conserva primero todas las declaraciones en su orden de carga y agrega una copia inversa con ID `<id>_reverse`, anchors intercambiadas y los demás campos intactos. No agrega copia si ya existe la combinación inversa `(from_anchor, to_anchor, passage_name)` exacta; las declaraciones explícitas, los self-loops y las aristas dirigidas se conservan. Sin aristas, retorna `[]`.
-- Desbloquear por texto solo modifica `open` después de aprobar **todos** los predicados. Un rechazo conserva ambas aristas y el estado del mundo, sin cambiar códigos de error ni eventos/turnos. Al aprobar, abre también las aristas bidireccionales registradas con anchors inversas y el mismo `passage_name` exacto, incluso si fueron declaradas explícitamente o se desbloquea desde la copia inversa. Las aristas unidireccionales son independientes; sus demás predicados no se omiten.
+- La arista es inmutable después de la carga. Los pasajes abiertos durante la partida viven en `WorldState.opened_passages`.
+- **Propagación bidireccional**: el loader expande cada arista `bidirectional` en una copia `<id>_reverse` (dirección opuesta, misma `passage_name`). Es la MISMA puerta vista desde ambos lados: abrir un lado abre también toda arista con el mismo `passage_name` en sentido opuesto.
 - `death_message` es el único discriminador entre fatal y bloqueado; el motor nunca interpreta nombres de tipos de conexión.
 
 ### 3.4 Operators
@@ -273,8 +278,10 @@ Operator = Union[TransferOp, TransformOp, CombineOp, FlagOp, TeleportOp]
 **Notas de implementación**:
 - Los operadores se construyen a partir de los `dicts` en `HyperEdge.operators`. El loader YAML produce dicts; el motor los convierte usando una factory function `operator_from_dict(data: dict) -> Operator`.
 - La validación de peso en `TransferOp` se aplica solo cuando `to_container` es el `entity_id` del protagonista activo (ver PRD 4.4).
+- Los valores especiales `"@anchor"` en `from_container` y `to_container` se resuelven al `spatial_anchor` actual del protagonista en tiempo de ejecución. Esto permite edges genéricos de `dejar <item>` / `tomar <item>` que operan sobre el anchor donde está el jugador, sin hardcodear un contenedor (ver GDD 2.4).
 - `CombineOp.output_entity` debe ser una entidad que existe en el grafo, típicamente con `spatial_anchor: "_limbo"` (ver patrón Limbo Room, GDD 2.4).
-- El orden de ejecución es secuencial y transaccional: si un operador falla, los anteriores no se revierten porque el grafo aún no mutó. Pero sí se detiene la secuencia — los operadores posteriores no se ejecutan.
+- `operator_from_dict` rechaza claves desconocidas con `ValueError`. En `TRANSFER` las claves son `from_container` / `to_container` (`from` / `to` no son válidas).
+- Los operadores se ejecutan en secuencia (`TurnOrchestrator._execute_operators`) y la secuencia es atómica (regla T3, §4.1): si un operador falla, el `WorldState` queda como antes del primero y no se emite ningún evento de cambio de estado (#80).
 
 ### 3.5 WorldState
 
@@ -290,6 +297,7 @@ class WorldState:
     active_protagonist_id: str                            # protagonista con foco de entrada actual
     current_episode_id: str                               # episodio activo
     turn_number: int = 0                                  # turno actual
+    opened_passages: set[str] = field(default_factory=set)  # macro_edge_ids abiertos durante la partida
 
     def get_entity(self, entity_id: str) -> 'Entity':
         """Retorna la entidad por ID. Lanza KeyError si no existe."""
@@ -313,8 +321,16 @@ class WorldState:
         ...
 ```
 
+**Reglas de estado (normativas)**. Si el código las contradice, el error está en el código:
+
+- **E1 — El grafo es definición; lo mutable es `WorldState`.** Nada que cambie durante la partida vive en el grafo. Un pasaje está abierto si la arista lo declara (`open: True`) o si su id está en `opened_passages`. `validate_macro_edge` es una consulta pura: indica qué pasajes se abrirían y el orquestador aplica el cambio y emite `passage_opened`, solo si el cruce es válido. Decir el texto correcto sin cumplir los demás predicados no abre nada.
+- **E2 — Las Hiper-Aristas son del episodio.** Se registran una vez, indexadas por verbo. La escena la delimita la clique: target, contexto e instrumento deben ser alcanzables. Una acción sin participantes vale en cualquier anchor.
+- **E3 — Un episodio no hereda nada implícito.** Al iniciarlo, `entities` contiene solo lo que define ese episodio (más `shared/`), los protagonistas y lo que estos llevan encima tras `carry_over`. Un id repetido entre episodios designa entidades distintas; la única excepción es un ítem transferido, que prevalece sobre el homónimo del episodio nuevo. `opened_passages` se vacía.
+- **E4 — Protagonistas.** `carry_over.inventory` se aplica al inventario de todos los protagonistas. Al transicionar, todos aparecen en `start_anchor`. Al iniciar una partida, un protagonista inactivo conserva su anchor si existe en el episodio; si no, aparece en `start_anchor`.
+
 **Notas de implementación**:
-- `to_dict()` y `from_dict()` son necesarios para snapshots de estado (persistencia) y para exponer el estado a plugins. Ver PRD 4.5.
+- `from_dict()` acepta estados sin `opened_passages` (se interpreta como vacío).
+- `to_dict()` y `from_dict()` son necesarios para comparar estados y para exponer el estado a plugins. Ver PRD 4.5.
 - `player_controlled_entities` es siempre una lista, incluso con un solo protagonista. El motor itera sobre esta colección sin asumir singleton (restricción #8 del PRD).
 - Las entidades se almacenan en un diccionario plano por `entity_id`. No hay jerarquía de contenedores — el anclaje espacial es un campo de la entidad.
 
@@ -370,6 +386,7 @@ class GoalCondition:
     type: str                       # "entity_in_room" | "entity_not_in_room" | "entity_dead"
                                     # | "flag_is_set" | "flag_is_not_set" | "entity_has_component"
     params: dict[str, Any]          # parámetros según el tipo (entity, room, flag, component, value)
+                                    # en YAML: planos (`flag: x`) o anidados bajo `params:`
 
 
 @dataclass
@@ -435,9 +452,10 @@ class TurnOrchestrator:
         narrator: NarratorInterface,
         goal_evaluator: GoalEvaluator,
         episode_manager: EpisodeManager,
-        repository: WorldStateRepository | None = None,
         save_system: EventSourcingSaveSystem | None = None,
         vocabulary: 'Vocabulary | None' = None,
+        world_id: str = "",
+        defeat_flag: str = "player_dead",
     ) -> None:
         """Inicializa el orquestador con todas sus dependencias inyectadas."""
         ...
@@ -450,18 +468,46 @@ class TurnOrchestrator:
           2. parser.parse(raw_text, world_state) → ParsedCommand
           3. Comandos de sistema: guardar, cargar, terminar, cambiar protagonista
           4. emit input_received
-          5. graph.get_hyper_edges_for_verb(room, verb) → candidates (ordenados por prioridad)
+          5. graph.get_hyper_edges_for_verb(verb) → candidates (ordenados por prioridad)
           6. Para cada candidate: _validate_clique() → si OK, break
-          7. Si ninguna clique: emit error_output, retornar
+          7. Si ninguna clique: emit error_output y cerrar el turno
           8. emit action_attempted
-          9. _execute_operators(selected.operators) → cada op exitoso emite su evento de cambio
-          10. emit action_output (si selected.output no vacío)
+          9. _execute_operators(selected.operators) → atómico; si todos tienen éxito emite sus eventos de cambio
+          10. emit action_output (solo si no hubo fallo y selected.output no vacío; placeholders resueltos, ver abajo)
           11. emit action_resolved
           12. _evaluate_goal() → si goal cumplido: transición de episodio o game_completed
-          13. Verificar player_dead → game_over
-          14. emit turn_ended
+          13. Verificar player_dead → game_over  (bandera hard-codeada, ver nota abajo)
+          14. avanzar turn_number y emit turn_ended
+        El movimiento por una MacroEdge sustituye los pasos 5-11 y comparte
+        los pasos 12-14 con las Hiper-Aristas (ver "Reglas del turno").
         """
         ...
+
+    # ------------------------------------------------------------------
+    # Placeholders en action_output (mecanismo genérico)
+    # ------------------------------------------------------------------
+
+    El texto de `HyperEdge.output` puede contener placeholders `{nombre}`
+    que el motor resuelve contra los COMPONENTES de la entidad target del
+    clique (el objeto/NPC/room que el jugador nombró). Se resuelven también
+    los nombres especiales `{name}`, `{entity_id}`, `{type}`.
+
+    - Si el clique matcheó una entidad (target concreto o wildcard), los
+      placeholders se resuelven contra esa entidad.
+    - Si el clique no tiene target (p.ej. `mirar` la habitación), los
+      placeholders se resuelven contra el `spatial_anchor` actual del
+      protagonista (la room donde está).
+    - Los placeholders desconocidos se dejan INTACTOS (comportamiento
+      determinista, no rompe el output).
+
+    Ejemplo: un edge `he_mirar_habitacion` con `target: null` y
+    `output: "{description}"` describe la room actual; un edge
+    `he_ver_maza` con `target: "maza"` y `output: "Pesa {weight}."`
+    resuelve el peso de la maza.
+
+    Es un mecanismo GENÉRICO: el motor no conoce los verbos `mirar`/`ver`;
+    solo sustituye los valores de componentes que el autor del mundo
+    referencia. El narrador decora el texto final.
 
     # Private methods
     def _validate_clique(
@@ -474,9 +520,9 @@ class TurnOrchestrator:
         self, operators: list[dict], state: WorldState
     ) -> list[str]:
         """
-        Ejecuta la secuencia de operadores atómicos transaccionalmente.
-        Retorna la lista de tipos de operadores ejecutados exitosamente.
-        Si un operador falla, detiene la secuencia y emite error_output.
+        Ejecuta la secuencia de operadores en orden, todo o nada (regla T3).
+        Retorna los tipos de operadores ejecutados, o None si alguno falló:
+        en ese caso revierte el estado y emite un único error_output.
         """
         ...
 
@@ -485,14 +531,35 @@ class TurnOrchestrator:
         ...
 ```
 
+**Reglas del turno (normativas)**. Si el código las contradice, el error está en el código:
+
+- **T1 — Participantes nombrados.** Una clique que declara `instrument` o `context` solo se forma si el comando nombra esa misma entidad y es alcanzable (inventario o anchor). Llevarla encima sin nombrarla no basta. `"*"` acepta cualquier entidad nombrada y alcanzable. `instrument_any` acepta cualquier ítem portable nombrado que esté en el inventario. `instrument_not` rechaza solo si el comando nombra ese instrumento; llevarlo encima es irrelevante. Si la clique no declara el participante, lo que diga el comando no la restringe.
+- **T2 — Un solo cierre de turno.** Toda acción resuelta, sea Hiper-Arista o movimiento, termina igual: evaluar la meta, comprobar la derrota, avanzar `turn_number` y emitir un único `turn_ended`.
+- **T3 — Atomicidad.** Los operadores de una Hiper-Arista se aplican todos o ninguno. Si uno falla, el estado se revierte, se emite un único `error_output`, no hay eventos de cambio ni `action_output`, y `action_resolved` lleva `operators_executed: []` y `has_effects: false`.
+- **T4 — La derrota es estado.** La bandera que el mundo declara en `defeat_flag` (`world.yaml`, default `player_dead`) es la única representación de la derrota. Una gate fatal la activa y emite `flag_set`, igual que un operador `FLAG`. Con la bandera activa, un comando de juego no ejecuta nada: emite `game_over` y cierra el turno. Los comandos de sistema siguen disponibles (p. ej. `CARGAR`).
+- **T5 — Meta antes que derrota.** Si la misma acción cumple la meta y mata al protagonista, gana la meta, como en el original (`FORT1.PAS:817-845`).
+- **T6 — Qué consume turno.** Todo comando de juego avanza `turn_number` en 1, incluidos los no entendidos, bloqueados, fallidos y letales. `ESPERAR` también. El resto de comandos de sistema (incluido `INVENTARIO`) no.
+- **T7 — Fin de sesión.** La UI termina al recibir `game_over` o `game_completed`; no inspecciona componentes ni banderas.
+- **T8 — Abrir no es cruzar.** Un verbo de `opening_verbs` evalúa solo la gate de texto del pasaje y, si acierta, lo abre sin mover al protagonista. Fallar al abrir nunca mata, aunque el pasaje tenga `death_message`. Un verbo de `movement_verbs` abre y cruza en el mismo turno. La respuesta es el texto hablado o, si no lo hay, lo que se diga tras la preposición de instrumento (`abrir puerta con Agua`).
+- **T9 — Participantes especiales de una clique.** `@none` (target, context, instrument): el comando no nombra a nadie en ese papel. `@all` (target): el comando dice una de las `all_words`; un operador con `entity: "@all"` actúa sobre todo lo que haya en `from_container` (salvo protagonistas) y falla con `nothing_to_move` si no hay nada. `@passage` (target): el comando nombra un pasaje visible; `{name}` y `{description}` se resuelven contra él. `instrument` junto con `instrument_any` exige ese instrumento y que se lleve encima. `location` exige que el sujeto esté en ese anchor y `carries` que lleve esa entidad, la nombre o no.
+- **T10 — Pasajes.** Se nombran en lenguaje natural: sin distinguir mayúsculas, tildes ni `_`; gana el nombre exacto y, si no, el más corto que contenga todas las palabras dichas; un empate no resuelve. Con `revealed_by`, el pasaje no se puede nombrar ni listar hasta que esa bandera esté activa. `crossing_text` se narra al cruzar, antes de `entity_entered`.
+
+**Notas**:
+- `_validate_clique` devuelve solo `bool`: el motivo concreto del fallo no se reporta al jugador ni al narrador.
+
+> **Abierto:** explicar por qué falla una clique — ver #92.
+
+- El motor solo interpreta tres componentes: `weight`, `max_weight` y `portable`. Todo lo demás es del mundo.
+- Dos Hiper-Aristas con el mismo `(verb, target)` necesitan prioridades distintas salvo que exijan un `context`, `instrument` o `location` concreto y distinto: ningún comando casaría con ambas.
+
 **Manejo de comandos de sistema** (PRD 4.6):
 
 El orquestador intercepta los siguientes comandos antes del parseo normal. Las palabras de reconocimiento vienen del `Vocabulary` del mundo (`system_commands` en `shared/vocabulary.yaml`); las palabras listadas aquí son los defaults en código (`DEFAULT_SYSTEM_COMMANDS`) cuando el mundo no las declara. Lo mismo aplica a los verbos de movimiento (`movement_verbs`, default `{"ir", "abrir"}`):
-- `"GUARDAR <slot>"` → el orquestador emite `game_saved({ save_slot })`. La persistencia del snapshot la hace `EventSourcingSaveSystem._on_game_saved` vía su `state_provider`.
-- `"CARGAR <slot>"` → delega en `repository.load_latest_snapshot()` + replay de event log + emite `game_loaded`.
+- `"GUARDAR <slot>"` → `save_game(slot)`: guarda y después emite `game_saved({ save_slot, turn_number })`. Ranuras 1 a 3; sin número, la 1; cualquier otra cosa es `invalid_slot`.
+- `"CARGAR <slot>"` → `load_game(slot)`: reproduce la partida, emite `game_loaded` y un `entity_entered` que muestra dónde se quedó. Ver §4.11.
 - `"TERMINAR"` → emite `game_over({ reason: "player_quit" })`.
 - `"CAMBIAR A <nombre>"` → busca entidad `player_controlled` con ese nombre, actualiza `active_protagonist_id`, emite `protagonist_switched` (comando prefijo — se recorta la surface).
-- `"ESPERAR"` → no-op (pasa el turno).
+- `"ESPERAR"` → no-op que consume un turno (T6).
 - `"GRUPO"` → emite `protagonists_listed`.
 
 **Output y binding genéricos (T1c)**:
@@ -511,12 +578,10 @@ El orquestador intercepta los siguientes comandos antes del parseo normal. Las p
   si ya no existe, se consulta el anchor **actual del protagonista activo**.
   Sin anchor existente se conserva el texto. Tokens desconocidos, llaves no
   reconocidas y texto literal quedan intactos; output vacío/None no emite evento.
-- No hay semántica especial de `{contents}`, humanización de pasajes ni binding
-  de instrumentos. Un componente llamado `contents` sigue siendo un componente
-  ordinario. Tampoco se añaden placeholders de contenedores como `@anchor`.
-- Los eventos mantienen su orden y payloads previos salvo el texto solicitado y
-  el efecto del target ligado. Fallos de microacciones conservan su semántica
-  previa de contador de turno; no se introduce rollback de operadores anteriores.
+- `{contents}` enumera lo que hay en el lugar y `{said_target}` lo que escribió
+  el jugador. Con target `@passage`, `{name}` y `{description}` son los del pasaje.
+- Los operadores son atómicos: si uno falla se revierten los anteriores, se emite
+  `error_output` y no se narra el `output`.
 
 ### 4.2 `engine/graph.py` — Motor de Grafo Dual
 
@@ -547,8 +612,8 @@ class DualGraphEngine:
         """Registra una arista del Grafo Macro."""
         ...
 
-    def add_hyper_edge(self, anchor_id: str, hyper_edge: HyperEdge) -> None:
-        """Registra una Hiper-Arista en el Grafo Micro de una anchor."""
+    def add_hyper_edge(self, hyper_edge: HyperEdge) -> None:
+        """Registra una Hiper-Arista del episodio (regla E2)."""
         ...
 
     def build_macro_graph(
@@ -573,24 +638,27 @@ class DualGraphEngine:
     def iter_hyper_edges(self) -> Iterator[HyperEdge]:
         """Itera referencias a las Hiper-Aristas registradas sin modificar el grafo.
 
-        Orden: grupos de anchor según su primera inserción, luego grupos de
-        verbo, luego prioridad descendente. Una arista registrada en varias
-        anchors se produce una vez por anchor (es el mismo objeto). Sin
-        Hiper-Aristas, no produce valores.
+        Orden: grupos de verbo según su primera inserción, luego prioridad
+        descendente. Sin Hiper-Aristas, no produce valores.
         """
         ...
 
     def get_macro_edge_by_passage_name(
         self, anchor_id: str, passage_name: str
     ) -> MacroEdge | None:
-        """Busca una arista Macro por nombre de pasaje en una anchor."""
+        """Busca una arista Macro por nombre de pasaje en una anchor.
+
+        La búsqueda NORMALIZA ambos lados: espacios→guion bajo y
+        minúsculas. Así, el jugador escribe ``"ir puerta principal"``
+        (español natural) y resuelve el pasaje YAML ``puerta_principal``.
+        Los nombres de ENTIDAD no se normalizan (legítimamente contienen
+        espacios: "pastel de cerezas").
+        """
         ...
 
-    def get_hyper_edges_for_verb(
-        self, anchor_id: str, verb: str
-    ) -> list[HyperEdge]:
+    def get_hyper_edges_for_verb(self, verb: str) -> list[HyperEdge]:
         """
-        Retorna Hiper-Aristas del Grafo Micro de la anchor que matchean el verbo,
+        Retorna las Hiper-Aristas del episodio que matchean el verbo,
         ordenadas por prioridad descendente.
         """
         ...
@@ -607,11 +675,11 @@ class DualGraphEngine:
         - verb: debe coincidir exactamente.
         - target: debe estar en la misma anchor que subject, o en el inventario de subject.
           "*" = any entity in anchor or inventory.
-        - instrument: si se especifica, debe estar en inventario de subject o en la anchor.
-          "*" = cualquier ítem portable.
+        - instrument: el comando debe nombrarlo, y debe estar en inventario de subject o en la anchor.
+          "*" = cualquier instrumento nombrado y alcanzable.
         - context: misma regla que target.
-        - instrument_not: el instrumento NO debe ser este. Si lo es, clique no se forma.
-        - instrument_any: True = cualquier ítem portable en inventario satisface instrument.
+        - instrument_not: el instrumento nombrado NO debe ser este. Si lo es, clique no se forma.
+        - instrument_any: True = el instrumento nombrado es un ítem portable del inventario.
         - flag: la bandera debe estar activa (True).
         - flag_not: la bandera debe estar inactiva (False o inexistente).
         - component: {key: value} → entity.components[key] == value.
@@ -630,6 +698,8 @@ class DualGraphEngine:
           (`text_closed`, `requires_item`, `forbids_item`, `requires_flag`,
           `forbids_flag`); cadena vacía si es válido.
         - data: siempre incluye `passage_name` + el predicado que falló.
+        - opens: ids de las aristas que este cruce abre (vacío si ya estaba
+          abierto o si el cruce no es válido). No muta nada (regla E1).
         El orquestador enruta muerte-vs-bloqueo vía `is_fatal` (sin comparación
         de strings).
         """
@@ -648,9 +718,9 @@ class DualGraphEngine:
 ```
 
 **Notas de implementación**:
-- Las Hiper-Aristas se indexan por `(anchor_id, verb)` para búsqueda O(1).
+- Las Hiper-Aristas se indexan por `verb` para búsqueda O(1); el filtrado por escena ocurre en `validate_clique` (regla E2).
 - El ordenamiento por prioridad descendente ocurre al insertar o al consultar. Si se hace al insertar, se usa `bisect` para mantener la lista ordenada.
-- El motor valida que no existan dos Hiper-Aristas con el mismo `(verb, target, priority)` en la misma anchor. Si las hay, emite una advertencia (PRD 4.8).
+- El motor valida que no existan dos Hiper-Aristas con el mismo `(verb, target, priority)` en el mismo episodio. Si las hay, emite una advertencia (PRD 4.8).
 
 ### 4.3 `engine/operators.py` — Operadores Atómicos
 
@@ -756,8 +826,6 @@ def execute_teleport(
 
     Postcondiciones:
     - entity.spatial_anchor = to_anchor.
-    - Si la entidad es una room (no aplica para TELEPORT, pero por completitud):
-      - Marca room.visited = True.
     """
     ...
 
@@ -779,7 +847,7 @@ def execute_operator(
 
 ### 4.4 `engine/state.py` — Contenedor de Estado
 
-**Responsabilidad**: `WorldState` es el contenedor mutable del estado global. Provee métodos de acceso y mutación para entidades y banderas. También incluye serialización/deserialización para snapshots.
+**Responsabilidad**: `WorldState` es el contenedor mutable del estado global. Provee métodos de acceso y mutación para entidades y banderas. También incluye serialización y deserialización.
 
 **Dependencias**:
 - `entities/entity.py` — `Entity`
@@ -926,6 +994,7 @@ class EpisodeManager:
         """
         Carga el grafo del episodio desde archivos YAML.
         - Carga rooms, items, npcs, actions, macros del directorio del episodio.
+        - Sustituye las entidades del estado (reglas E3 y E4, §3.5).
         - TELEPORT del protagonista a start_anchor.
         - Emite episode_started.
         - Retorna el DualGraphEngine construido.
@@ -976,7 +1045,7 @@ class EpisodeManager:
 ```
 
 **Notas de implementación**:
-- La gestión de memoria es explícita: el grafo del episodio completado se descarta completamente antes de cargar el siguiente. Esto evita conflictos de `entity_id` entre episodios (PRD 4.9).
+- La gestión de memoria es explícita: el grafo y las entidades del episodio completado se descartan antes de cargar el siguiente (regla E3). Esto evita conflictos de `entity_id` entre episodios (PRD 4.9).
 - El `carry_over` de Fortaleza es `{inventory: [], flags: []}` — no se transfiere nada entre Parte I y Parte II. El motor soporta transferencia total (`"*"`) o selectiva para mundos futuros.
 - La carga de archivos YAML por episodio se delega en `EntityLoader`.
 
@@ -1131,137 +1200,53 @@ def event_from_dict(data: dict[str, Any]) -> EngineEvent:
 
 ### 4.9 `persistence/repository.py` — Interfaz de Persistencia
 
-**Responsabilidad**: Clase base abstracta que define el contrato de persistencia. Todo acceso a almacenamiento en el motor debe pasar por esta interfaz (restricción #7 del PRD).
-
-**Interfaz pública**:
+**Responsabilidad**: Clase base abstracta que define el contrato de persistencia. Todo acceso a almacenamiento en el motor pasa por ella (restricción #7 del PRD).
 
 ```python
-from abc import ABC, abstractmethod
-from fortress_engine.events.event_types import EngineEvent
-from fortress_engine.engine.state import WorldState
+@dataclass(frozen=True)
+class SavedGame:
+    head: int          # posición del último evento de la partida
+    turn_number: int   # los turnos sin efectos no dejan evento
+    log_version: int
+    world_fingerprint: str
 
 
 class WorldStateRepository(ABC):
-    """Interfaz de persistencia para el motor (PRD 10, GDD 2.6)."""
+    @abstractmethod
+    def save_game(
+        self, world_id: str, slot: str, events: Sequence[EngineEvent],
+        after: int | None, turn_number: int, log_version: int,
+        world_fingerprint: str,
+    ) -> int:
+        """Apende `events` tras la posición `after`, hace que `slot` apunte al
+        último y retorna su posición. Todo o nada."""
 
     @abstractmethod
-    def append_event(self, event: EngineEvent) -> None:
-        """Apende un evento al log inmutable de eventos (event sourcing)."""
-        ...
+    def find_save(self, world_id: str, slot: str) -> SavedGame | None: ...
 
     @abstractmethod
-    def get_event_log(self, since_turn: int = 0) -> list[EngineEvent]:
-        """Retorna eventos desde un turno específico. since_turn=0 retorna todos."""
-        ...
-
-    @abstractmethod
-    def get_latest_turn(self) -> int:
-        """Retorna el número de turno más alto registrado. 0 si el log está vacío."""
-        ...
-
-    @abstractmethod
-    def save_snapshot(self, state: WorldState, turn: int, save_slot: str) -> None:
-        """Guarda un snapshot del estado completo como caché opcional."""
-        ...
-
-    @abstractmethod
-    def load_latest_snapshot(self, save_slot: str) -> tuple[WorldState, int] | None:
-        """
-        Carga el snapshot más reciente del slot.
-        Retorna (WorldState, turn_number) o None si no hay snapshot.
-        """
-        ...
+    def get_history(self, head: int) -> list[EngineEvent]:
+        """La cadena de eventos que termina en `head`, en orden."""
 ```
+
+Errores: `RepositoryError` y sus subclases `CorruptEventError(event_id, cause)` e `IncompatibleSaveError(found, expected)`.
 
 ### 4.10 `persistence/sqlite_repository.py` — Implementación SQLite
 
-**Responsabilidad**: Implementación concreta de `WorldStateRepository` usando SQLAlchemy sobre SQLite. Gestiona tanto el event log como los snapshots.
+`SQLiteWorldStateRepository(db_path)` implementa la interfaz con SQLAlchemy sobre un único archivo, que puede guardar partidas de varios mundos. El archivo y su carpeta se crean al guardar por primera vez (`Base.metadata.create_all`; Alembic no está inicializado). Cualquier fallo de almacenamiento sale como `RepositoryError`.
 
-**Clases principales**:
+### 4.11 `persistence/event_log.py` — Partidas guardadas (Event Sourcing)
 
-- `SQLiteWorldStateRepository` — implementa todos los métodos del ABC usando SQLAlchemy.
+**Responsabilidad**: `EventSourcingSaveSystem` recuerda los eventos de la partida en curso, los guarda y reconstruye partidas a partir de ellos. `build_session(..., repository=...)` lo crea antes de empezar el primer episodio.
 
-**Dependencias**:
-- `persistence/repository.py` — `WorldStateRepository`
-- `persistence/models.py` — `EventLog`, `SaveSnapshot` (ORM models)
-- `sqlalchemy` — ORM y engine
+**Reglas** (normativas, probadas en `tests/test_integration/test_save_and_load.py`):
 
-**Interfaz pública**:
-
-```python
-class SQLiteWorldStateRepository(WorldStateRepository):
-    def __init__(self, db_path: str) -> None:
-        """
-        Inicializa la conexión a SQLite.
-        Crea las tablas si no existen (create_all).
-        db_path: ruta al archivo .db (ej: "saves/slot_1/fortaleza.db").
-        """
-        ...
-
-    def append_event(self, event: EngineEvent) -> None:
-        """Inserta una fila en event_log."""
-        ...
-
-    def get_event_log(self, since_turn: int = 0) -> list[EngineEvent]:
-        """Consulta event_log WHERE turn_number > since_turn ORDER BY turn_number, id."""
-        ...
-
-    def get_latest_turn(self) -> int:
-        """SELECT MAX(turn_number) FROM event_log."""
-        ...
-
-    def save_snapshot(self, state: WorldState, turn: int, save_slot: str) -> None:
-        """Inserta (o actualiza) una fila en save_snapshots."""
-        ...
-
-    def load_latest_snapshot(self, save_slot: str) -> tuple[WorldState, int] | None:
-        """SELECT * FROM save_snapshots WHERE save_slot = ? ORDER BY turn_number DESC LIMIT 1."""
-        ...
-```
-
-### 4.11 `persistence/event_log.py` — Log de Eventos (Event Sourcing)
-
-**Responsabilidad**: Suscriptor del EventBus que persiste todos los eventos en el log. Implementa el patrón Event Sourcing descrito en GDD 2.6 y Event System 8.
-
-**Clases principales**:
-
-- `EventSourcingSaveSystem` — suscriptor `*` del EventBus que apende eventos al repositorio.
-
-**Interfaz pública**:
-
-```python
-class EventSourcingSaveSystem:
-    def __init__(self, event_bus: EventBus, repository: WorldStateRepository) -> None:
-        """
-        Se suscribe a '*' en el EventBus.
-        Cada evento emitido se apende automáticamente al repository.
-        """
-        ...
-
-    def _append_to_log(self, event: EngineEvent) -> None:
-        """Handler que apende el evento al repositorio."""
-        ...
-
-    def replay_state(
-        self,
-        initial_state: WorldState,
-        graph: 'DualGraphEngine',
-        since_turn: int = 0,
-    ) -> tuple[WorldState, int]:
-        """
-        Reconstruye el estado reproduciendo el event log desde since_turn.
-        Retorna (estado_final, último_turno).
-
-        Durante el replay:
-        - Se emiten save_replay_started/save_replay_ended para que la UI suprima renderización.
-        - Solo se reproducen eventos de tipo action_resolved (los que modifican estado).
-        """
-        ...
-```
-
-**Notas de implementación**:
-- Solo se persisten eventos que modifican estado (`action_resolved` con `has_effects: true`). Eventos de narración (`action_output`, `entity_entered`) no se persisten porque son derivables del estado.
-- El replay carga el snapshot más reciente y reproduce solo los eventos posteriores a ese snapshot. Si no hay snapshot, reproduce todo el log desde el estado inicial.
+- **P1 — Una partida es una lista de eventos.** Empieza por `episode_started` y contiene todo lo que cambia el `WorldState`: los 6 eventos de cambio de estado, `episode_started`, `episode_transition` y `protagonist_switched`. `action_resolved` con efectos se guarda como auditoría y el replay lo omite. Un cambio de estado sin evento es un defecto.
+- **P2 — El log solo crece y es una cadena.** Cada evento apunta al anterior y una ranura apunta al último. Cargar una partida antigua y seguir jugando abre una rama; las demás ranuras no cambian.
+- **P3 — Se escribe al guardar.** Los eventos esperan en memoria hasta `GUARDAR`, que los escribe junto con la ranura en una sola transacción. Lo no guardado se pierde al salir.
+- **P4 — Cargar es reproducir.** El replay parte de un mundo recién leído, no emite nada por el bus y usa el mismo código que el juego para entrar y salir de episodios. Al terminar se cambian a la vez estado, grafo y meta. No hay snapshots: reproducir cuesta lo que cuesta leer los YAML.
+- **P5 — Los fallos se dicen.** Guardar y cargar son llamadas directas, no handlers del bus: un error emite `error_output` (`save_failed`, `load_failed`, `save_incompatible`, `missing_slot`, `invalid_slot`, `no_repository`), la partida en curso queda como estaba y se puede volver a guardar.
+- **P6 — Versión.** `LOG_VERSION` sube cuando cambia el significado o el payload de un evento persistido. La ranura guarda además una huella (SHA-256) de todos los YAML del mundo. Una partida de otra versión del log o del mundo se rechaza con `save_incompatible`, aunque el cambio sea solo de texto. Un evento ilegible o que no encaja falla con `CorruptEventError`.
 
 ### 4.12 `entities/loader.py` — Cargador YAML de Entidades
 
@@ -1379,6 +1364,9 @@ class Vocabulary:
     messages: dict[str, str] = field(default_factory=dict)
     movement_verbs: list[str] = field(default_factory=list)
     system_commands: dict[str, list[str]] = field(default_factory=dict)
+    opening_verbs: list[str] = field(default_factory=list)        # T8
+    all_words: list[str] = field(default_factory=list)            # T9
+    carried_first_verbs: list[str] = field(default_factory=list)  # entre homónimos, primero lo que se lleva
 
 
 class PluginConfigYAML(BaseModel):
@@ -1391,6 +1379,8 @@ class WorldYAML(BaseModel):
     world_id: str
     name: str
     language: str = "es"                                     # default "es"
+    protagonists: list[str] = []                             # ids de shared/; el primero empieza activo
+    defeat_flag: str = "player_dead"                         # regla T4
     parser: str | PluginConfigYAML = PluginConfigYAML(plugin="classic")
     narrator: str | PluginConfigYAML = PluginConfigYAML(plugin="template")
 
@@ -1427,7 +1417,7 @@ class CliqueYAML(BaseModel):
 
 ### 4.13 `plugins/parser_interface.py` — Interfaz de Parser
 
-**Responsabilidad**: Define el contrato que todo parser debe implementar (PRD 5). Es una clase abstracta con un único método.
+**Responsabilidad**: Define el contrato que todo parser debe implementar (PRD 5). Es una clase abstracta con la propiedad `language` y un único método de parseo.
 
 **Interfaz pública**:
 
@@ -1437,6 +1427,15 @@ from abc import ABC, abstractmethod
 
 class ParserInterface(ABC):
     """Interfaz que todo parser debe implementar (PRD 5, GDD 2.5)."""
+
+    def __init__(self, language: str = "es") -> None:
+        self._language = language
+
+    @property
+    @abstractmethod
+    def language(self) -> str:
+        """Código de idioma en el que opera el parser (p. ej. 'es', 'en')."""
+        ...
 
     @abstractmethod
     def parse(self, raw_text: str, world_state: 'WorldState') -> 'ParsedCommand':
@@ -1453,6 +1452,10 @@ class ParserInterface(ABC):
         ...
 ```
 
+> **Abierto:** el parser devuelve hoy un `ParsedCommand` plano; se propone un `ParseResult` estructurado (con errores/ambigüedades) — ver #90.
+
+> **Abierto:** el parser recibe el `WorldState` completo; se propone una vista de percepción acotada para plugins — ver #95.
+
 ### 4.14 `plugins/narrator_interface.py` — Interfaz de Narrador
 
 **Responsabilidad**: Define el contrato que todo narrador debe implementar (PRD 6). El narrador se suscribe al EventBus y produce texto para el jugador.
@@ -1465,6 +1468,15 @@ from abc import ABC, abstractmethod
 
 class NarratorInterface(ABC):
     """Interfaz que todo narrador debe implementar (PRD 6, GDD 2.5)."""
+
+    def __init__(self, language: str = "es") -> None:
+        self._language = language
+
+    @property
+    @abstractmethod
+    def language(self) -> str:
+        """Código de idioma en el que opera el narrador (p. ej. 'es', 'en')."""
+        ...
 
     @abstractmethod
     def initialize(self, event_bus: 'EventBus') -> None:
@@ -1491,6 +1503,8 @@ class NarratorInterface(ABC):
         ...
 ```
 
+> **Abierto:** el narrador recibe el `WorldState` completo; se propone una vista de percepción acotada para plugins — ver #95.
+
 ### 4.15 `plugins/classic_parser.py` — Parser Clásico V1
 
 **Responsabilidad**: Implementación del parser clásico que replica el comportamiento del parser original de Fortaleza (Turbo Pascal 7). Reconoce 37 verbos (canónicos + grupos de sinónimos, según `docs/07-vocabulary.md`), ~180 sustantivos, con matching parcial, normalización de tildes y filtrado de stopwords V2.
@@ -1514,6 +1528,11 @@ class ClassicParser(ParserInterface):
     - Normalización de tildes: áéíóúüñ → aeiouun.
     - Stopwords V2: LA, EL, LOS, LAS, UN, UNA, AL, DEL, POR.
     - Sintaxis: VERBO [SUSTANTIVO] [PREPOSICIÓN SUSTANTIVO].
+
+    V1 es una réplica fiel e intencional del parser original de Fortaleza y se
+    mantiene simple (el matching de sustantivos usa solo `entity.name`). El
+    español más rico (clíticos, multi-objeto, mapeo inteligente de verbos) se
+    delega al plugin NLP basado en spaCy planificado — ver #91.
     """
 
     # Stopwords V2 (PRD 5). Desviación documentada del V1 sugerido en
@@ -1684,7 +1703,7 @@ def main() -> None:
     Punto de entrada CLI.
 
     Comandos:
-      fortress-engine run <world_path> [--save SLOT]
+      fortress-engine run <world_path> [--load SLOT] [--saves FILE]
           Inicia el juego. Lee comandos de stdin, escribe salida a stdout.
 
       fortress-engine validate <world_path>
@@ -1707,7 +1726,7 @@ def main() -> None:
 
 **Responsabilidad**: Cablea un motor completo para `(world_path, episode_id)`, ejecuta un turno por paso y captura/restaura el estado mutable de forma barata. Es la base de herramientas de exploración y resolución; el motor real sigue siendo la función de transición y el runtime no añade lógica de mundo.
 
-**Dependencias**: `EpisodeManager`, `TurnOrchestrator`, `WorldState`, `EntityLoader`, `EventBus` y las plugins `classic`/`template` vía `plugins.factory`. No importa ningún otro módulo de `autoplay`.
+**Dependencias**: `build_session` (`engine/session.py`) con `single_episode=True`. No importa ningún otro módulo de `autoplay`.
 
 **Interfaz pública** (`fortress_engine.autoplay` exporta `GameRuntime`, `StepResult`, `Checkpoint`):
 
@@ -1726,14 +1745,11 @@ class StepResult:
 class Checkpoint:
     entities: dict[str, tuple[str | None, dict]]  # solo difieren del baseline
     flags: dict[str, bool]                        # copia completa
-    edges: dict[str, bool]                        # macro_edge_id -> open, solo diferencias
+    opened_passages: frozenset[str]               # pasajes abiertos durante el juego
     turn_number: int
 
 class GameRuntime:
-    def __init__(
-        self, world_path: str | Path, episode_id: str,
-        protagonist_id: str | None = None,
-    ) -> None: ...
+    def __init__(self, world_path: str | Path, episode_id: str) -> None: ...
     def anchor(self) -> str | None: ...                  # spatial_anchor del protagonista
     def parse(self, command: str) -> ParsedCommand: ...  # puro, no toca el estado
     def step(self, command: str) -> StepResult: ...      # exactamente un turno
@@ -1746,12 +1762,12 @@ class GameRuntime:
 
 | Tema | Decisión |
 |------|----------|
-| Protagonista | `select_protagonist` elige entre las entidades compartidas del mundo **sin consultar `Entity.type`** (cadena opaca del autor): `protagonist_id` explícito (`KeyError(id)` si no existe); si no, la que declare el componente `player_controlled: true` (PRD 4.1); si no, la única entidad compartida; varias sin desambiguar → `ValueError` explícito. Sin entidades compartidas se crea el mismo sustituto vacío `hero` que usa el CLI (`_build_engine`), conservado solo para que esos mundos sigan ejecutables. `player_controlled_entities` es una lista de un elemento. |
+| Protagonista | El primero que declara `protagonists` en `world.yaml`. |
 | Episodio | Se construye un `EpisodeManager` con **solo** el episodio elegido (`KeyError` si no existe). Completar el objetivo emite `episode_completed` pero no descarga el grafo ni cambia el conjunto de entidades, aunque el mundo tenga episodios sucesores. |
-| Baseline | Estado tras `start_episode` + distribución de hiper-aristas; los checkpoints son diffs contra él. |
+| Baseline | Estado tras `start_episode`; los checkpoints son diffs contra él. |
 | `step` | Cuenta un turno en `turns`; una excepción del motor se devuelve como `StepResult(ok=False, error_code="exception")` y nunca se propaga. Los eventos no se acumulan entre pasos. |
-| `restore` | Muta **en el sitio** (mismos objetos `WorldState`, `Entity`, `components`, `flag_book` y aristas); restablece al baseline y aplica el diff con copias profundas. |
-| `state_key` | Clave hashable y canónica (entidades, banderas verdaderas, aristas); excluye `turn_number` y banderas falsas. |
+| `restore` | Muta **en el sitio** (mismos objetos `WorldState`, `Entity`, `components`, `flag_book` y `opened_passages`); restablece al baseline y aplica el diff con copias profundas. |
+| `state_key` | Clave hashable y canónica (entidades, banderas verdaderas, pasajes abiertos); excluye `turn_number` y banderas falsas. |
 | Capacidad | El runtime no define ningún `max_weight` por defecto: ausente, `null` o `false` es ilimitada y un valor numérico (incluido `0`) es un límite explícito, tal como lo decide el motor (PRD 4.4). |
 
 ### 4.19 `autoplay/domain.py` — Dominio de acciones (herramienta de desarrollo)
@@ -1786,7 +1802,7 @@ def candidates(runtime: GameRuntime) -> CandidateSet: ...
 | Tema | Decisión |
 |------|----------|
 | Movimiento | Una acción por arista Macro que sale del anchor actual (`iter_macro_edges`). Texto: `"{movement_verbs[0]} {passage}"`; si la arista tiene `requires_text` y sigue cerrada se añade `"{speech_markers[0]} {texto}"`. Las palabras salen del `Vocabulary`, nunca de literales. |
-| Hiper-Aristas | Las registradas en el anchor actual. Los comodines `target`/`instrument` `"*"` se concretan sobre las entidades presentes (anchor + inventario, sin el protagonista). El comando usa `Entity.name` y las preposiciones `recipient[0]` (context) e `instrument[0]` del vocabulario. |
+| Hiper-Aristas | Todas las del episodio; las que exigen otro `location` y las de target `@all` o `@passage` salen en `skipped`. Los comodines `target`/`instrument` `"*"` se concretan sobre las entidades presentes (anchor + inventario, sin el protagonista). El comando usa `Entity.name` y las preposiciones `recipient[0]` (context) e `instrument[0]` del vocabulario. |
 | Verificación | Todo comando se pasa por `runtime.parse()`; solo entra en `actions` si verbo, target, context, instrument (y texto hablado) se resuelven a lo previsto. |
 | Nada se pierde | `unrenderable`: el parser no reproduce la acción (o falta vocabulario), con razón. `skipped`: faltan participantes concretos o no hay entidades para un comodín, con razón. Los predicados de clique (flags, instrumento, capacidad) **no** filtran: los valida el motor. |
 | Protagonista | `runtime.protagonist_id`; sin literales ni consulta de `Entity.type`. Las salas son los extremos de las aristas Macro. |
@@ -1832,62 +1848,30 @@ class AnswerBook:
 
 Definidos en `persistence/models.py`:
 
-```python
-from datetime import datetime
-from sqlalchemy import Column, Integer, String, Float, Text, DateTime, Index
-from sqlalchemy.orm import DeclarativeBase
+| Tabla `event_log` | |
+|---|---|
+| `id` | Posición en el log |
+| `parent_id` | Evento anterior de la partida; nulo en el primero |
+| `event_id` | UUID4, único |
+| `event_type`, `turn_number`, `timestamp`, `payload` (JSON), `protagonist_id`, `episode_id` | El `EngineEvent` |
 
-
-class Base(DeclarativeBase):
-    pass
-
-
-class EventLog(Base):
-    """Tabla inmutable de eventos ejecutados (event sourcing)."""
-    __tablename__ = "event_log"
-
-    id: int = Column(Integer, primary_key=True, autoincrement=True)
-    event_id: str = Column(String(36), nullable=False, unique=True)     # UUID4
-    event_type: str = Column(String(50), nullable=False)                # "action_resolved"
-    turn_number: int = Column(Integer, nullable=False)
-    timestamp: float = Column(Float, nullable=False)                    # time.monotonic()
-    payload: str = Column(Text, nullable=False)                        # JSON string
-    protagonist_id: str | None = Column(String(100), nullable=True)
-    episode_id: str | None = Column(String(50), nullable=True)
-    save_slot: str = Column(String(20), nullable=False, default="auto") # "auto", "slot_1", "slot_2", "slot_3"
-    created_at: datetime = Column(DateTime, nullable=False, default=datetime.utcnow)
-
-
-class SaveSnapshot(Base):
-    """Snapshots periódicos del estado global (caché de rendimiento)."""
-    __tablename__ = "save_snapshots"
-
-    id: int = Column(Integer, primary_key=True, autoincrement=True)
-    save_slot: str = Column(String(20), nullable=False)                 # "slot_1", "slot_2", "slot_3"
-    turn_number: int = Column(Integer, nullable=False)
-    world_state_json: str = Column(Text, nullable=False)                # WorldState.to_dict() → JSON
-    created_at: datetime = Column(DateTime, nullable=False, default=datetime.utcnow)
-```
+| Tabla `save_slots` | |
+|---|---|
+| `world_id`, `slot` | Clave primaria; `slot` es `"1"`, `"2"` o `"3"` |
+| `head_id` | Último evento de la partida |
+| `turn_number`, `log_version`, `world_fingerprint`, `saved_at` | |
 
 ### 5.2 Índices
 
-```python
-# Búsqueda por turno (replay incremental)
-Index("idx_event_log_turn", EventLog.turn_number)
-
-# Búsqueda por tipo de evento (debugging)
-Index("idx_event_log_type", EventLog.event_type)
-
-# Búsqueda por save slot (múltiples slots de guardado)
-Index("idx_event_log_slot", EventLog.save_slot)
-
-# Búsqueda de snapshot más reciente por slot
-Index("idx_snapshot_slot_turn", SaveSnapshot.save_slot, SaveSnapshot.turn_number.desc())
-```
+Bastan las claves primarias: la cadena se recorre por `id` con una consulta recursiva.
 
 ### 5.3 Estrategia de Migraciones
 
-Se recomienda **Alembic** para gestionar migraciones de esquema:
+> **Estado actual:** Alembic está instalado como dependencia de desarrollo pero **NO está inicializado** (no existe el directorio `alembic/`). `SQLiteWorldStateRepository.__init__` crea el esquema con `Base.metadata.create_all`.
+
+> **Abierto:** inicializar Alembic y definir la estrategia de migraciones — ver #97 / #22.
+
+**Futuro** — se recomienda **Alembic** para gestionar migraciones de esquema:
 
 ```
 fortress-engine/
@@ -1898,59 +1882,59 @@ fortress-engine/
 │   └── alembic.ini
 ```
 
-El comando `alembic upgrade head` se ejecuta automáticamente al inicializar el repositorio (`SQLiteWorldStateRepository.__init__`). Si la base de datos no existe, se crea con el esquema actual. Si existe, se aplican las migraciones pendientes.
+**Futuro (aspiracional)**: ejecutar `alembic upgrade head` automáticamente al inicializar el repositorio (si la base de datos no existe, se crea con el esquema actual; si existe, se aplican las migraciones pendientes). Hoy esto NO ocurre.
 
-**Alternativa para MVP**: `Base.metadata.create_all(engine)` al iniciar. Simple y suficiente para v1.0. Alembic se agrega en v1.1 cuando el esquema evolucione.
+**Comportamiento actual (MVP)**: `Base.metadata.create_all(engine)` al iniciar. Simple y suficiente para v1.0; Alembic se agrega cuando el esquema evolucione.
 
 ---
 
 ## 6. Flujo de Carga de Mundo
 
-Este flujo describe lo que ocurre cuando el motor carga un mundo (PRD 4.8, GDD 2.5). Es la secuencia exacta de pasos que ejecuta `TurnOrchestrator.run()`.
+Este flujo describe lo que ocurre cuando el motor carga un mundo (PRD 4.8, GDD 2.5). No existe `TurnOrchestrator.run()`: `build_session` (`engine/session.py`) es la única forma de convertir un mundo en partida: la usan la CLI, el solver y el explorador, y se apoya en `EpisodeManager.start_episode`. El bucle de turnos vive en `cmd_run`.
 
 ### Paso a paso
 
 1. **Leer `world.yaml`**
-   - Cargar configuración global: `world_id`, `name`, `language`, `player_defaults`, lista de episodios.
+   - Cargar configuración global: `world_id`, `name`, `language`, `protagonists`, `defeat_flag`, `parser`, `narrator`. `world.yaml` NO contiene una lista de episodios.
    - Validar con Pydantic.
+   - Los episodios se cargan aparte (`EntityLoader.load_episodes`, `entities/loader.py`), únicamente desde `episodes/*.yaml` (un archivo por episodio).
 
-2. **Crear entidad del jugador**
-   - Leer `shared/player.yaml`.
-   - Crear `Entity(type="player", ...)`.
-   - Validar componente `player_controlled: true`.
+2. **Crear los protagonistas**
+   - Son las entidades de `shared/` cuyos ids lista `protagonists`, en ese orden; el primero empieza activo.
+   - Sin protagonistas, o con un id que no está en `shared/`, el mundo no es válido. El motor no mira `type` ni crea protagonistas por defecto.
 
 3. **Determinar episodio activo**
    - Si es una partida nueva: el primer episodio con `requires: []`.
-   - Si es carga desde save slot: restaurar `current_episode_id` desde snapshot.
+   - Si es carga desde save slot: reproducir su historia (§4.11), que incluye en qué episodio está.
 
 4. **Cargar datos del episodio** desde `episodes/<id>.yaml`:
    - `goal`, `carry_over`, `start_anchor`.
    - Validar con Pydantic.
 
-5. **Cargar rooms** desde `episode-XX/rooms/*.yaml`:
-   - Cada archivo → una `Entity(type="room")`.
-   - Validar componentes `description`, `visited`, `dark`.
+5. **Cargar entidades** desde cualquier subdirectorio de `episode-XX/` salvo `macros/` y `actions/` (`rooms/`, `items/` y `npcs/` son convenciones, pasos 5 a 7):
+   - Cada archivo → una `Entity` (el `type` lo define el YAML del mundo).
+   - El loader no valida los componentes `description`, `visited` ni `dark`; el motor no lee `visited` ni `dark` (la oscuridad no está implementada). `description` solo se usa vía placeholders `{description}`.
 
 6. **Cargar ítems** desde `episode-XX/items/*.yaml`:
-   - Cada archivo → una `Entity(type="item")`.
+   - Cada archivo → una `Entity` (el `type` lo define el YAML del mundo).
    - Asignar `spatial_anchor` según el campo YAML (room donde aparece inicialmente).
 
 7. **Cargar NPCs** desde `episode-XX/npcs/*.yaml`:
-   - Cada archivo → una `Entity(type="npc")`.
-   - Validar componentes `mood`, `brain_type`, `hit_points`.
+   - Cada archivo → una `Entity` (el `type` lo define el YAML del mundo).
+   - El loader no valida los componentes `mood`, `brain_type` ni `hit_points`, y el motor tampoco los lee.
 
 8. **Cargar aristas Macro** desde `episode-XX/macros/*.yaml`:
    - Cada declaración → un `MacroEdge`; luego se agregan las inversas bidireccionales faltantes según §3.3. La inserción en el grafo no vuelve a expandirlas.
    - Validar que no contengan campos legados (`connection_type`, `password`, `answer`): `MacroEdgeYAML` usa `extra="forbid"` y falla ruidosamente ante ellos.
 
 9. **Cargar Hiper-Aristas** desde `episode-XX/actions/*.yaml`:
-   - Cada archivo → un `HyperEdge`.
+   - Cada archivo → una lista de `HyperEdge` (agrupadas por verbo, p. ej. `he_matar.yaml`; el loader acepta una lista por archivo).
    - Validar estructura de `clique` y `operators`.
 
 10. **Construir el Grafo Dual**:
     - `DualGraphEngine.add_anchor()` para cada room.
     - `DualGraphEngine.add_macro_edge()` para cada arista Macro.
-    - `DualGraphEngine.add_hyper_edge()` para cada Hiper-Arista (indexada por anchor y verbo).
+    - `DualGraphEngine.add_hyper_edge()` para cada Hiper-Arista (indexada por verbo, regla E2).
 
 11. **Validar integridad del grafo**:
     - Sin referencias colgantes: toda entidad referenciada en cliques, predicados y operadores existe en `entities`.
@@ -1963,8 +1947,8 @@ Este flujo describe lo que ocurre cuando el motor carga un mundo (PRD 4.8, GDD 2
 12. **Inicializar WorldState**:
     - `entities`: todas las entidades cargadas.
     - `flag_book`: banderas iniciales desde `world.yaml` (típicamente vacío).
-    - `player_controlled_entities`: [player_id].
-    - `active_protagonist_id`: player_id.
+    - `player_controlled_entities`: los ids de `protagonists`.
+    - `active_protagonist_id`: el primero de ellos.
     - `current_episode_id`: episode.id.
     - `turn_number`: 0.
 
@@ -2072,15 +2056,15 @@ def test_clique_validation_subject_verb_target():
     ...
 
 def test_clique_validation_instrument_required():
-    """Clique con instrument específico → solo se forma si el ítem está en inventario."""
+    """Clique con instrument específico → solo se forma si el comando lo nombra y es alcanzable."""
     ...
 
 def test_clique_validation_instrument_not():
-    """Clique con instrument_not → no se forma si el jugador tiene ese ítem."""
+    """Clique con instrument_not → no se forma si el comando nombra ese ítem."""
     ...
 
 def test_clique_validation_instrument_any():
-    """Clique con instrument_any → se forma con cualquier ítem portable."""
+    """Clique con instrument_any → se forma con cualquier ítem portable nombrado."""
     ...
 
 def test_clique_validation_flag_required():
@@ -2158,31 +2142,11 @@ def test_validate_world_detects_duplicate_priorities():
 
 ### 7.2 Tests de Integración
 
-#### `tests/test_persistence/test_event_sourcing.py`
+#### `tests/test_integration/test_save_and_load.py`
 
-```python
-def test_event_sourcing_round_trip():
-    """
-    Event sourcing round-trip:
-    1. Crear WorldState inicial con 2 rooms, 1 ítem.
-    2. Ejecutar 3 acciones (tomar ítem, mover a otra room, soltar ítem).
-    3. Guardar snapshot + event log.
-    4. Cargar desde snapshot → verificar estado == estado guardado.
-    """
-    ...
-
-def test_replay_from_empty_log():
-    """
-    Replay desde log vacío → estado inicial sin cambios.
-    """
-    ...
-
-def test_replay_reconstructs_state():
-    """
-    Replay de 50 acciones → estado reconstruido es idéntico al original.
-    """
-    ...
-```
+- El log de una partida completa de Fortaleza (dos partes) y de El Faro (dos protagonistas) reconstruye un estado idéntico al jugado.
+- Se puede guardar tras cualquier comando, cerrar, cargar en otra sesión y ganar.
+- Ramas, ranura vacía o inválida, disco lleno, otra versión y mundo cambiado.
 
 #### `tests/test_integration/` (adicionales)
 
@@ -2209,32 +2173,11 @@ def test_episode_transition():
 
 ### 7.3 Test de Aceptación — Fortaleza Walkthrough
 
-#### `tests/test_integration/test_walkthrough.py`
+Tres pruebas complementarias:
 
-```python
-def test_fortaleza_walkthrough_part1():
-    """
-    Test de aceptación definitivo (PRD 11, GDD 3.4):
-
-    1. Cargar worlds/fortaleza/.
-    2. Iniciar episode-01.
-    3. Leer docs/09-walkthrough.md, extraer todos los comandos de la Parte I.
-    4. Ejecutar cada comando secuencialmente con execute_turn().
-    5. Después del último comando, verificar:
-       - goal_evaluator.check() retorna True.
-       - No se emitieron game_over events.
-    """
-    ...
-
-def test_fortaleza_walkthrough_part2():
-    """
-    Igual que test_fortaleza_walkthrough_part1 pero para Parte II.
-    Verifica la transición automática y la victoria final.
-    """
-    ...
-```
-
-**Nota sobre el walkthrough**: El test no verifica el texto de salida palabra por palabra — eso es responsabilidad de los datos YAML (que deben contener el texto exacto del original). El test verifica que la secuencia de comandos produce el resultado esperado en términos de estado (posiciones de entidades, flags, y finalmente goal cumplido).
+- **Fidelidad** (`tests/original/`): `source.py` lee `FORT1.PAS` y `FORT2.PAS` como datos y `test_fidelity.py` los compara con `worlds/fortaleza/`: habitaciones, textos, pesos, pasajes con sus contraseñas y talismanes, criaturas, guardianes, cosas ocultas y metas.
+- **Partida completa** (`tests/test_integration/test_fortaleza_game.py`): juega seguidos `worlds/fortaleza/walkthrough-1.txt` y `walkthrough-2.txt` en una sola sesión, sin inyectar estado y sin un solo `error_output` ni `game_over`, y comprueba los mensajes del original.
+- **Agnosticismo** (`tests/test_integration/test_second_world.py`): `worlds/el_faro/`, con otros tipos, otros directorios, otra bandera de derrota y dos protagonistas, se completa con el mismo motor.
 
 ### 7.4 Fixtures de Test
 
@@ -2248,21 +2191,25 @@ world_id: "test-minimal"
 name: "Test Minimal World"
 player_defaults:
   max_weight: 40
-
-episodes:
-  - id: "ep-1"
-    name: "Test Episode"
-    requires: []
-    start_anchor: "test-room-01"
-    goal:
-      conditions:
-        - type: flag_is_set
-          flag: "puzzle_solved"
-      output: "Victoria!"
-    carry_over:
-      inventory: []
-      flags: []
 ```
+
+```yaml
+# episodes/ep-1.yaml
+id: "ep-1"
+name: "Test Episode"
+requires: []
+start_anchor: "test-room-01"
+goal:
+  conditions:
+    - type: flag_is_set
+      flag: "puzzle_solved"
+  output: "Victoria!"
+carry_over:
+  inventory: []
+  flags: []
+```
+
+> **Nota:** el loader real lee los episodios únicamente de `episodes/*.yaml` (un archivo por episodio); `world.yaml` no admite una clave `episodes:`. Las condiciones de `goal` aceptan parámetros planos (`flag: ...`) o anidados bajo `params:` (`_goal_condition_from_dict`, `entities/loader.py`); el mundo Fortaleza usa la forma anidada.
 
 **Fixture: WorldState pre-construido**
 
@@ -2352,49 +2299,7 @@ python_files = "test_*.py"
 
 Los plugins son componentes intercambiables que implementan interfaces ABC. El motor nunca conoce la implementación concreta — solo la interfaz (PRD 5, PRD 6).
 
-```python
-from abc import ABC, abstractmethod
-from fortress_engine.events.event_types import EngineEvent
-from fortress_engine.engine.state import WorldState
-from fortress_engine.entities.entity import Entity
-
-
-class ParserInterface(ABC):
-    """Contrato para parsers (PRD 5)."""
-
-    @abstractmethod
-    def parse(self, raw_text: str, world_state: WorldState) -> 'ParsedCommand':
-        """
-        Traduce texto crudo a comando estructurado.
-
-        Args:
-            raw_text: texto ingresado por el jugador.
-            world_state: estado actual del mundo (entidades, flags, protagonista activo).
-
-        Returns:
-            ParsedCommand con entity_ids resueltos.
-        """
-        ...
-
-
-class NarratorInterface(ABC):
-    """Contrato para narradores (PRD 6)."""
-
-    @abstractmethod
-    def initialize(self, event_bus: 'EventBus') -> None:
-        """Se suscribe a eventos del motor que producen texto para el jugador."""
-        ...
-
-    @abstractmethod
-    def handle_event(
-        self, event: EngineEvent, world_state: WorldState
-    ) -> str | None:
-        """
-        Procesa un evento del motor y produce texto para el jugador.
-        Retorna None si el evento no produce texto visible.
-        """
-        ...
-```
+Ver §4.13 (`ParserInterface`) y §4.14 (`NarratorInterface`).
 
 ### 9.2 Carga de Plugins
 
@@ -2502,154 +2407,61 @@ def execute_turn(self, raw_text: str) -> None:
 ### 10.1 Comandos
 
 ```
-fortress-engine run <world_path> [--save SLOT] [--parser NAME] [--narrator NAME]
+fortress-engine run <world_path> [--load SLOT] [--saves FILE] [--parser NAME] [--narrator NAME]
     Inicia el juego interactivo.
     - world_path: ruta al directorio del mundo (ej: "worlds/fortaleza/")
-    - --save SLOT: carga desde un slot de guardado (1, 2, 3, o "auto")
+    - --load SLOT: continúa la partida de esa ranura (1 a 3)
+    - --saves FILE: archivo de partidas (default: saves/games.db)
     - --parser NAME: parser a usar (default: "classic")
     - --narrator NAME: narrador a usar (default: "template")
 
-fortress-engine validate <world_path>
-    Valida la integridad de los datos del mundo.
-    - Retorna 0 y "World is valid." si no hay errores.
-    - Retorna 1 y lista de errores si los hay.
-    - Opciones: --verbose (muestra warnings también)
+fortress-engine validate <world_path> [--verbose]
+    Valida la integridad de los datos del mundo (EntityLoader.validate_world).
+    - Retorna 0 e imprime "World validation passed." si no hay errores.
+    - Retorna 1 y lista los errores por stderr si los hay.
 
-fortress-engine test <world_path> --walkthrough <file> [--episode ID]
+fortress-engine test <world_path> --walkthrough <file> [--episode ID] [--parser NAME] [--narrator NAME]
     Ejecuta un walkthrough en modo no interactivo.
-    - Lee comandos del archivo (uno por línea).
-    - Ejecuta cada comando secuencialmente.
-    - Al finalizar, verifica que el goal del episodio se cumple.
-    - Retorna 0 si el walkthrough completa exitosamente.
-    - Retorna 1 si el walkthrough falla.
-    - --episode ID: episodio a ejecutar (default: primer episodio disponible)
+    - --walkthrough FILE (obligatorio): comandos del archivo, uno por línea.
+    - --episode ID: episodio a ejecutar (default: "episode-01").
+    - --parser / --narrator: como en `run` (defaults: "classic" / "template").
+    - Retorna 0 si el goal del episodio se cumple; 1 si falla.
+
+fortress-engine audit-graph <world_path> [--episode ID] [--json] [--include-info]
+    Auditoría estática del grafo macro del episodio (default: primer episodio cargado).
+    - --json: reporte JSON determinista.
+    - --include-info: incluye hallazgos INFO.
+    - Retorna 0 sin hallazgos ERROR, 1 con al menos uno, 2 por uso/mundo ausente o mal formado/episodio desconocido.
+
+fortress-engine solve <world_path> [--episode ID] [--answers FILE] [--json] [--max-turns N]
+    Verifica que el episodio sea completable (auditoría estática + búsqueda BFS a ciegas).
+    - --answers FILE: YAML con respuestas curadas (override).
+    - --json: veredicto JSON determinista.
+    - --max-turns N: presupuesto de turnos (default: 50000).
+    - Es una exploración ciega: NOT SOLVABLE significa que no encontró una solución,
+      no que no exista. Fortaleza no la resuelve; que se completa lo prueban sus
+      walkthroughs con `fortress-engine test`.
+    - Retorna 0 si es completable, 1 si no (con diagnóstico), 2 por uso/mundo ausente o mal formado/episodio desconocido.
 ```
 
 ### 10.2 Implementación del comando `run`
 
-```python
-import argparse
-import sys
+El comportamiento real vive en `src/fortress_engine/cli/main.py` (`_build_engine` y `cmd_run`); no hay `TurnOrchestrator.run()`. En resumen:
 
-def cmd_run(args: argparse.Namespace) -> int:
-    """Ejecuta el juego en modo interactivo."""
-
-    # 1. Cargar mundo
-    loader = EntityLoader(args.world_path)
-    world_config = loader.load_world_config()
-    episodes = loader.load_episodes()
-
-    # 2. Determinar parser, narrador y vocabulario (via plugin factory)
-    vocabulary = loader.load_vocabulary()  # worlds/<name>/shared/vocabulary.yaml o None
-    parser_cfg = world_config.get("parser", {"plugin": "classic", "options": {}})
-    narrator_cfg = world_config.get("narrator", {"plugin": "template", "options": {}})
-    if isinstance(parser_cfg, str):
-        parser_cfg = {"plugin": parser_cfg, "options": {}}
-    if isinstance(narrator_cfg, str):
-        narrator_cfg = {"plugin": narrator_cfg, "options": {}}
-    language = world_config.get("language", "es")
-    parser = create_parser(PluginConfig(**parser_cfg), language)
-    narrator = create_narrator(PluginConfig(**narrator_cfg), language)
-
-    # 3. Inicializar estado, grafo, event bus
-    state = WorldState()
-    event_bus = EventBus()
-    narrator.initialize(event_bus)
-
-    # 4. Inicializar persistencia (si --save)
-    repository = None
-    if args.save:
-        db_path = f"saves/slot_{args.save}/fortaleza.db"
-        repository = SQLiteWorldStateRepository(db_path)
-        save_system = EventSourcingSaveSystem(event_bus, repository, state_provider=lambda: state)
-        event_bus.subscribe("game_saved", save_system._on_game_saved)
-
-    # 5. Cargar episodio inicial
-    episode_manager = EpisodeManager(episodes, args.world_path, event_bus)
-    active_episode = episode_manager.get_available_episodes()[0]
-    episode_data = loader.load_episode_data(active_episode.id, active_episode)
-
-    # 6. Construir grafo
-    graph = DualGraphEngine()
-    graph.build_macro_graph(episode_data["rooms"], episode_data["macro_edges"])
-    for he in episode_data["hyper_edges"]:
-        # Determinar anchor: buscar target/spatial_anchor
-        graph.add_hyper_edge(anchor_id, he)
-
-    # 7. Inicializar WorldState
-    for entity in episode_data["rooms"] + episode_data["items"] + episode_data["npcs"]:
-        state.entities[entity.entity_id] = entity
-    player = loader.load_shared_entities(active_episode.id)[0]
-    state.entities[player.entity_id] = player
-    state.player_controlled_entities = [player.entity_id]
-    state.active_protagonist_id = player.entity_id
-    state.current_episode_id = active_episode.id
-
-    # TELEPORT a start_anchor
-    state.get_entity(player.entity_id).spatial_anchor = active_episode.start_anchor
-
-    # 8. Inicializar orquestador
-    goal_evaluator = GoalEvaluator(active_episode.goal)
-    orchestrator = TurnOrchestrator(
-        state=state,
-        graph=graph,
-        event_bus=event_bus,
-        parser=parser,
-        narrator=narrator,
-        goal_evaluator=goal_evaluator,
-        episode_manager=episode_manager,
-        repository=repository,
-        save_system=save_system if args.save else None,
-        vocabulary=vocabulary,
-    )
-
-    # 9. Emitir eventos de inicio
-    event_bus.emit(EngineEvent.create(
-        event_type="world_loaded",
-        turn_number=0,
-        payload={"world_id": world_config["world_id"], "episode_count": len(episodes)},
-    ))
-    event_bus.emit(EngineEvent.create(
-        event_type="episode_started",
-        turn_number=0,
-        payload={
-            "episode_id": active_episode.id,
-            "episode_name": active_episode.name,
-            "start_anchor_id": active_episode.start_anchor,
-        },
-    ))
-
-    # 10. Bucle principal
-    running = True
-    while running:
-        try:
-            raw_text = input("> ")
-        except (EOFError, KeyboardInterrupt):
-            event_bus.emit(EngineEvent.create(
-                event_type="game_over",
-                turn_number=state.turn_number,
-                payload={"reason": "player_quit"},
-            ))
-            break
-
-        if not raw_text.strip():
-            continue
-
-        orchestrator.execute_turn(raw_text.strip())
-
-        # Verificar si el juego terminó
-        if state.get_flag("player_dead"):
-            running = False
-        # (game_completed también detiene — manejado dentro de execute_turn)
-
-    return 0
-```
+1. `_build_engine` comprueba que exista `world.yaml` y ejecuta `EntityLoader.validate_world()`; ante cualquier error imprime a stderr y sale con código 1.
+2. Llama a `build_session`, que carga la configuración del mundo, el vocabulario y los episodios y crea el `EventBus`.
+3. Crea parser y narrador con `plugins/factory.py` (`create_parser`, `create_narrator`) usando el idioma y los plugins que declara el mundo, que `--parser` / `--narrator` pueden sustituir; llama a `narrator.initialize(bus)`.
+4. Construye el `WorldState` con los `protagonists` del mundo.
+5. `EpisodeManager.start_episode` con el primer episodio carga el episodio y construye el grafo.
+6. Construye `GoalEvaluator` y `TurnOrchestrator` con las dependencias inyectadas.
+7. Un suscriptor `*`, instalado antes de empezar el episodio, imprime lo que devuelve `narrator.handle_event`. Con `--load`, `cmd_run` continúa esa partida sin mostrar la introducción, o sale con código 1 si no puede.
+8. Bucle: `input("> ")`; EOF o Ctrl+C terminan; las líneas vacías se ignoran; `quit` / `exit` terminan; el resto va a `orchestrator.execute_turn(line)`. El bucle termina al recibir `game_over` o `game_completed` (T7).
 
 ### 10.3 Protocolo stdin/stdout
 
 - El motor lee **una línea por turno** de stdin.
 - La salida se escribe a stdout **a través del narrador**, que es un suscriptor del EventBus.
-- El narrador V1 escribe directamente con `print()`. El narrador V2 (IA) podría escribir a stdout o a un callback.
+- La CLI instala un suscriptor `*` que imprime con `print()` el texto que devuelve `narrator.handle_event`. Un narrador futuro (IA) podría escribir a stdout o a un callback.
 - Los errores del motor (no del juego) se escriben a stderr.
 - El código de salida: 0 = juego terminado normalmente, 1 = error de carga/validación.
 
@@ -2673,14 +2485,14 @@ def cmd_run(args: argparse.Namespace) -> int:
 
 ### 11.3 Event Log como Fuente de Verdad
 
-**Decisión**: La persistencia usa Event Sourcing (GDD 2.6). El event log en SQLite es la fuente de verdad. Los snapshots son cachés de rendimiento, no la fuente autoritativa.
+**Decisión**: La persistencia usa Event Sourcing (GDD 2.6). El event log en SQLite es la fuente de verdad. No se guardan snapshots (§4.11, P4).
 
 **Razón**:
 - El log de eventos es inmutable y auditable.
 - Permite debugging determinístico (replay para reproducir bugs).
 - Compatible con el sistema de "rastro" del Fortaleza original.
 - Facilita la integración con IA: el log es contexto estructurado sin ambigüedad.
-- Si hay conflicto entre snapshot y event log, el event log gana.
+- Sin snapshots no puede haber conflicto entre dos versiones de la misma partida.
 
 ### 11.4 Datos del Mundo Inmutables Después de la Carga
 
@@ -2689,12 +2501,12 @@ def cmd_run(args: argparse.Namespace) -> int:
 **Razón**:
 - Los archivos YAML son la definición estática del mundo (source of truth para diseñadores).
 - El estado mutable vive en `WorldState` y se persiste vía Event Sourcing.
-- Separación clara entre "diseño del mundo" (YAML) y "estado de la partida" (event log + snapshots).
+- Separación clara entre "diseño del mundo" (YAML) y "estado de la partida" (event log).
 - Permite que múltiples jugadores compartan los mismos archivos YAML con distintos save slots.
 
 ### 11.5 Sin ORM para Datos del Mundo
 
-**Decisión**: SQLAlchemy se usa SOLO para la persistencia del estado de partida (event log, snapshots). Los datos del mundo (rooms, ítems, NPCs, Hiper-Aristas) viven en archivos YAML y se cargan en memoria como objetos Python.
+**Decisión**: SQLAlchemy se usa SOLO para la persistencia del estado de partida (event log y ranuras). Los datos del mundo (rooms, ítems, NPCs, Hiper-Aristas) viven en archivos YAML y se cargan en memoria como objetos Python.
 
 **Razón**:
 - Los datos del mundo son estáticos durante una partida. No necesitan queries complejas ni joins.
@@ -2724,6 +2536,8 @@ def cmd_run(args: argparse.Namespace) -> int:
 
 Orden de implementación alineado con las prioridades MoSCoW del PRD sección 8.
 
+Estado: las fases 1–2 se rastrean en los issues #1–#43 de GitHub (mayoría cerrados); la revisión de diseño de 2026-10 se rastrea en #99.
+
 ### Fase 1 — Núcleo del Motor (MVP — Must Have)
 
 | # | Tarea | Módulo(s) | Depende de |
@@ -2745,7 +2559,7 @@ Orden de implementación alineado con las prioridades MoSCoW del PRD sección 8.
 | 15 | `Episode` + `EpisodeManager` | `engine/episode_manager.py` | 3, 8 |
 | 16 | `TurnOrchestrator` (bucle principal) | `engine/orchestrator.py` | 6, 8, 9, 10, 13, 14, 15 |
 | 17 | CLI — comando `run` | `cli/main.py` | 16, 4, 11 |
-| 18 | Datos del mundo Fortaleza en YAML | `worlds/fortaleza/` (88 rooms, ~120 ítems, ~50 NPCs, ~450 Hiper-Aristas, ~100 aristas Macro) | 3 |
+| 18 | Datos del mundo Fortaleza en YAML | `worlds/fortaleza/` (88 rooms, ~120 ítems, ~50 NPCs, 248 Hiper-Aristas en 17 archivos, ~100 aristas Macro) | 3 |
 
 ### Fase 2 — Validación (MVP — Must Have)
 

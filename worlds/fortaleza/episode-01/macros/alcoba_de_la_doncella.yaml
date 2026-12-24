@@ -1,0 +1,21 @@
+- macro_edge_id: me_alcoba_de_la_doncella_puerta_azul
+  from_anchor: alcoba_de_la_doncella
+  to_anchor: jardin
+  direction: unidirectional
+  passage_name: Puerta azul
+  passage_description: Debe haber algo hermoso detrás de esta puerta.
+  crossing_text: Usted sale al jardín.
+- macro_edge_id: me_alcoba_de_la_doncella_puerta_oculta
+  from_anchor: alcoba_de_la_doncella
+  to_anchor: cuarto_de_espejos
+  direction: unidirectional
+  passage_name: Puerta oculta
+  passage_description: Parece formada por diminutos fragmentos de cristal.
+  crossing_text: Su imagen regresa al atravesar la puerta.
+- macro_edge_id: me_alcoba_de_la_doncella_escaparate
+  from_anchor: alcoba_de_la_doncella
+  to_anchor: alcoba_de_la_bruja
+  direction: unidirectional
+  passage_name: Escaparate
+  passage_description: Las puertas son doradas.
+  crossing_text: Usted sube durante varios minutos hasta llegar al escaparate de la bruja.

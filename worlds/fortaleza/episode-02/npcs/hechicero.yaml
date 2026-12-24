@@ -1,9 +1,12 @@
-entity_id: "hechicero"
-type: "npc"
-name: "hechicero"
+entity_id: hechicero
+type: npc
+name: Hechicero
 components:
-  description: "Un hombre inmenso, de barba blanca y túnica negra, que sostiene una vara con una carabela en la punta. Guarda un silencio impenetrable."
-  is_troll: true
-  wants_item: "marmidosa"
-  gift_flag: "hechicero_happy"
-spatial_anchor: "habitaciones_del_hechicero"
+  description: Es un hombre inmenso, de barba blanca. Viste una túnica negra y sostiene una vara con
+    una caravela en su mano.
+  portable: false
+  alive: true
+  speech: No desea hablar con usted.
+  accepts_gifts: true
+  guard: false
+spatial_anchor: habitaciones_del_hechicero

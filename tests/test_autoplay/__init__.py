@@ -1,1 +1,1 @@
-"""Autoplay runtime test package."""
+"""Autoplay graph-audit test package."""

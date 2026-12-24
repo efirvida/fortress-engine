@@ -1,7 +1,7 @@
-entity_id: "antorcha"
-type: "item"
-name: "antorcha"
+entity_id: antorcha
+type: item
+name: Antorcha
 components:
-  weight: 2
-  description: "Una antorcha encendida que arde con una llama firme y anaranjada."
-spatial_anchor: "pasillo"
+  description: La llama parece bailar en su propia luz.
+  weight: 1
+spatial_anchor: pasillo

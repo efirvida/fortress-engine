@@ -8,8 +8,9 @@ Pydantic is used ONLY at load time — runtime objects are plain dataclasses.
 
 from __future__ import annotations
 
+import hashlib
 import re
-from dataclasses import dataclass, field as dc_field, replace
+from dataclasses import dataclass, field as dc_field, replace as dc_replace
 from pathlib import Path
 from typing import Any, cast
 
@@ -30,6 +31,9 @@ from fortress_engine.engine.graph import (
 )
 
 # Regex to extract episode directory component from a path.
+# Episode directories that hold graph edges instead of entities.
+_EDGE_DIRS: frozenset[str] = frozenset({"macros", "actions"})
+
 _EPISODE_DIR_RE = re.compile(r"episode-(\d+)")
 
 
@@ -52,7 +56,7 @@ class GoalConditionYAML(BaseModel):
 
 class GoalConditionsYAML(BaseModel):
     """Pydantic model for the goal conditions block."""
-    conditions: list[dict[str, Any] | str] = []
+    conditions: list[dict[str, Any]] = []
     output: str = ""
     side_effects: list[dict[str, Any]] = []
 
@@ -83,10 +87,17 @@ class PluginConfigYAML(BaseModel):
 
 
 class WorldYAML(BaseModel):
-    """Pydantic model for world.yaml."""
+    """Pydantic model for world.yaml.
+
+    ``protagonists`` lists the ids of the player-controlled entities, defined
+    in ``shared/``; the first one starts active.  ``defeat_flag`` names the
+    flag that means the game is lost (tdd.md §4.1, rule T4).
+    """
     world_id: str
     name: str
     language: str = "es"
+    protagonists: list[str] = []
+    defeat_flag: str = "player_dead"
     parser: str | PluginConfigYAML = PluginConfigYAML(plugin="classic")  # type: ignore[assignment]
     narrator: str | PluginConfigYAML = PluginConfigYAML(plugin="template")  # type: ignore[assignment]
 
@@ -120,6 +131,8 @@ class EntityYAML(BaseModel):
 
 class CliqueYAML(BaseModel):
     """Pydantic model for the clique block inside a hyper edge YAML."""
+    model_config = ConfigDict(extra="forbid")
+
     subject: str | None = None
     verb: str = ""
     target: str | None = None
@@ -130,6 +143,8 @@ class CliqueYAML(BaseModel):
     flag: str | None = None
     flag_not: str | None = None
     component: dict[str, Any] | None = None
+    location: str | None = None
+    carries: str | None = None
 
 
 class HyperEdgeYAML(BaseModel):
@@ -166,6 +181,8 @@ class MacroEdgeYAML(BaseModel):
     forbids_flag: str | None = None
     death_message: str | None = None
     open: bool = True
+    crossing_text: str | None = None
+    revealed_by: str | None = None
 
 
 class VocabularyYAML(BaseModel):
@@ -173,7 +190,10 @@ class VocabularyYAML(BaseModel):
 
     Defines per-world vocabulary: verb synonyms, stopwords, routing
     prepositions, speech markers, speech verbs, narrator messages,
-    movement verbs, and system command surfaces.
+    movement verbs, and system command surfaces.  ``opening_verbs`` open a
+    passage without crossing it; ``all_words`` mean "everything";
+    ``carried_first_verbs`` look for their object in the inventory before
+    looking around.
     """
     model_config = ConfigDict(extra="forbid")
 
@@ -186,6 +206,9 @@ class VocabularyYAML(BaseModel):
     messages: dict[str, str] = {}
     movement_verbs: list[str] = []
     system_commands: dict[str, list[str]] = {}
+    opening_verbs: list[str] = []
+    all_words: list[str] = []
+    carried_first_verbs: list[str] = []
 
 
 # ---------------------------------------------------------------------------
@@ -210,6 +233,9 @@ class Vocabulary:
     messages: dict[str, str]
     movement_verbs: list[str]
     system_commands: dict[str, list[str]]
+    opening_verbs: list[str] = dc_field(default_factory=list)
+    all_words: list[str] = dc_field(default_factory=list)
+    carried_first_verbs: list[str] = dc_field(default_factory=list)
 
 
 # ---------------------------------------------------------------------------
@@ -235,22 +261,23 @@ def _goal_condition_from_dict(d: dict[str, Any]) -> GoalCondition:
     )
 
 
+def _goal_item_from_dict(item: dict[str, Any]) -> GoalCondition | dict[str, Any]:
+    """Convert a goal entry, recursing into ``and`` / ``or`` nodes."""
+    if "and" in item or "or" in item:
+        return {
+            key: [_goal_item_from_dict(child) for child in children]
+            for key, children in item.items()
+            if key in ("and", "or")
+        }
+    return _goal_condition_from_dict(item)
+
+
 def _goal_conditions_from_model(m: GoalConditionsYAML) -> GoalConditions:
     """Convert GoalConditionsYAML → GoalConditions dataclass.
 
-    Each entry in conditions may be an atomic dict (kicked into a
-    GoalCondition) or a composite dict (``{"and": [...]}``, ``{"or":
-    [...]}``).  Both are left as-is for the GoalEvaluator to handle.
+    Each entry is an atomic condition or an ``and`` / ``or`` node.
     """
-    converted: list[GoalCondition | dict[str, Any]] = []
-    for item in m.conditions:
-        if isinstance(item, dict):
-            if "and" in item or "or" in item:
-                # Composite — keep as dict for recursive evaluation
-                converted.append(item)
-            else:
-                # Atomic — convert to GoalCondition
-                converted.append(_goal_condition_from_dict(item))
+    converted = [_goal_item_from_dict(item) for item in m.conditions]
     return GoalConditions(
         conditions=converted,
         output=m.output,
@@ -293,6 +320,8 @@ def _clique_from_model(m: CliqueYAML) -> Clique:
         flag=m.flag,
         flag_not=m.flag_not,
         component=dict(m.component) if m.component is not None else None,
+        location=m.location,
+        carries=m.carries,
     )
 
 
@@ -323,6 +352,8 @@ def _macro_edge_from_model(m: MacroEdgeYAML) -> MacroEdge:
         forbids_flag=m.forbids_flag,
         death_message=m.death_message,
         open=m.open,
+        crossing_text=m.crossing_text,
+        revealed_by=m.revealed_by,
     )
 
 
@@ -392,6 +423,16 @@ class EntityLoader:
     # World config
     # -------------------------------------------------------------------
 
+    def fingerprint(self) -> str:
+        """Hash every YAML file of the world, to tell one version from another."""
+        digest = hashlib.sha256()
+        for path in sorted(self._world_path.rglob("*.yaml")):
+            name = path.relative_to(self._world_path).as_posix()
+            content = path.read_bytes()
+            digest.update(f"{name}\0{len(content)}\0".encode())
+            digest.update(content)
+        return digest.hexdigest()
+
     def load_world_config(self) -> dict[str, Any]:
         """Load and validate ``world.yaml``, returning a plain dict."""
         path = self._world_path / "world.yaml"
@@ -439,6 +480,9 @@ class EntityLoader:
             messages=dict(v.messages),
             movement_verbs=list(v.movement_verbs),
             system_commands={k: list(w) for k, w in v.system_commands.items()},
+            opening_verbs=list(v.opening_verbs),
+            all_words=list(v.all_words),
+            carried_first_verbs=list(v.carried_first_verbs),
         )
 
     # -------------------------------------------------------------------
@@ -446,7 +490,7 @@ class EntityLoader:
     # -------------------------------------------------------------------
 
     def load_episodes(self) -> list[Episode]:
-        """Load all episodes from ``episodes/*.yaml``."""
+        """Load all episodes from ``episodes/*.yaml``, sorted by order."""
         episodes_dir = self._world_path / "episodes"
         if not episodes_dir.is_dir():
             return []
@@ -461,13 +505,13 @@ class EntityLoader:
             raw = _load_yaml(path)
             model = _validate_pydantic(EpisodeYAML, raw, path, "episode")
             result.append(_episode_from_model(cast(EpisodeYAML, model)))
-        return result
+        return sorted(result, key=lambda episode: episode.order)
 
     # -------------------------------------------------------------------
     # Shared entities
     # -------------------------------------------------------------------
 
-    def load_shared_entities(self, episode_id: str) -> list[Entity]:
+    def load_shared_entities(self) -> list[Entity]:
         """Load entities from ``shared/`` (player, vocabulary, etc.).
 
         Skips ``vocabulary.yaml`` — it's loaded separately by
@@ -493,6 +537,21 @@ class EntityLoader:
     # Rooms / items / NPCs
     # -------------------------------------------------------------------
 
+    def load_entities(self, episode_id: str) -> list[Entity]:
+        """Load every entity of the episode.
+
+        Any directory other than ``macros/`` and ``actions/`` holds entities:
+        its name is a convention of the world, not of the engine.
+        """
+        episode_dir = self._episode_dir(episode_id)
+        if not episode_dir.is_dir():
+            return []
+        result: list[Entity] = []
+        for directory in sorted(episode_dir.iterdir()):
+            if directory.is_dir() and directory.name not in _EDGE_DIRS:
+                result.extend(self._load_entities_from_dir(directory))
+        return result
+
     def load_rooms(self, episode_id: str) -> list[Entity]:
         """Load room entities from ``episode-XX/rooms/*.yaml``."""
         return self._load_entities_from_episode_subdir(episode_id, "rooms")
@@ -510,10 +569,15 @@ class EntityLoader:
     # -------------------------------------------------------------------
 
     def load_macro_edges(self, episode_id: str) -> list[MacroEdge]:
-        """Load declared edges, then append missing bidirectional reverses.
+        """Load MacroEdges from ``episode-XX/macros/*.yaml``.
 
-        Reverse identity is swapped anchors plus exact passage name. Authored
-        reverses (including self-loops) are preserved without duplication.
+        Edges declared ``direction == "bidirectional"`` are expanded into a
+        reverse copy (swapped anchors, generated ID, copied predicates,
+        outcomes, and ``open`` state) so the macro graph is traversable in
+        both directions — completing the semantics specified in
+        ``docs/tdd.md:198`` and ``docs/gdd.md:261``.  A reverse edge that
+        already exists (same passage in the opposite direction) is NOT
+        duplicated.  ``unidirectional`` edges stay single-sided.
         """
         macro_dir = self._episode_dir(episode_id) / "macros"
 
@@ -527,25 +591,37 @@ class EntityLoader:
                 )
             else:
                 result.append(_macro_edge_from_model(models))
+
         return self._expand_bidirectional(result)
 
     @staticmethod
     def _expand_bidirectional(edges: list[MacroEdge]) -> list[MacroEdge]:
-        """Append reverse copies, preserving declaration order and all fields."""
-        expanded = list(edges)
-        existing = {(e.from_anchor, e.to_anchor, e.passage_name) for e in edges}
+        """Return declared edges plus reverse copies for bidirectional ones.
+
+        A reverse copy swaps ``from_anchor``/``to_anchor``, keeps the same
+        ``passage_name`` and predicate/outcome fields, copies the mutable
+        ``open`` value, and uses ``<id>_reverse`` as its ID.  If an edge in
+        the opposite direction with the same passage name already exists in
+        *edges*, no reverse copy is created.
+        """
+        expanded: list[MacroEdge] = list(edges)
+        existing: set[tuple[str, str, str]] = {
+            (e.from_anchor, e.to_anchor, e.passage_name) for e in edges
+        }
         for edge in edges:
             if edge.direction != "bidirectional":
                 continue
             reverse_key = (edge.to_anchor, edge.from_anchor, edge.passage_name)
             if reverse_key in existing:
+                # A reverse declaration already exists — do not duplicate.
                 continue
-            expanded.append(replace(
+            reverse = dc_replace(
                 edge,
                 macro_edge_id=f"{edge.macro_edge_id}_reverse",
                 from_anchor=edge.to_anchor,
                 to_anchor=edge.from_anchor,
-            ))
+            )
+            expanded.append(reverse)
             existing.add(reverse_key)
         return expanded
 
@@ -576,9 +652,7 @@ class EntityLoader:
     ) -> dict[str, Any]:
         """Load all episode data into a dict of entity and edge lists."""
         return {
-            "rooms": self.load_rooms(episode_id),
-            "items": self.load_items(episode_id),
-            "npcs": self.load_npcs(episode_id),
+            "entities": self.load_entities(episode_id),
             "macro_edges": self.load_macro_edges(episode_id),
             "hyper_edges": self.load_hyper_edges(episode_id),
         }
@@ -588,81 +662,15 @@ class EntityLoader:
     # -------------------------------------------------------------------
 
     def validate_world(self) -> list[str]:
-        """Validate world integrity across all episodes.
+        """Return every integrity problem of the world (empty = valid).
 
-        Checks performed:
-        - Every ``start_anchor`` exists as a loaded room entity.
-        - No dangling ``spatial_anchor`` references.
-        - No duplicate ``(verb, target, priority)`` hyper edges in the
-          same anchor (warning-level).
-
-        Returns a list of problem messages.  Empty list = valid world.
+        Every reference an episode makes must point to something that exists
+        IN that episode: its own entities, ``shared/`` and whatever earlier
+        episodes carry over.  See ``entities/validation.py``.
         """
-        problems: list[str] = []
+        from fortress_engine.entities.validation import validate_world
 
-        episodes = self.load_episodes()
-
-        # Collect all known entity IDs across all episodes' rooms/items/NPCs
-        # and shared entities.
-        all_entity_ids: set[str] = set()
-
-        for ep in episodes:
-            eid = ep.id
-            shared = self.load_shared_entities(eid)
-            rooms = self.load_rooms(eid)
-            items = self.load_items(eid)
-            npcs = self.load_npcs(eid)
-
-            for ent in shared + rooms + items + npcs:
-                all_entity_ids.add(ent.entity_id)
-
-        # --- start_anchor existence -----------------------------------
-        for ep in episodes:
-            if ep.start_anchor not in all_entity_ids:
-                problems.append(
-                    f"Episode '{ep.id}' start_anchor "
-                    f"'{ep.start_anchor}' does not exist"
-                )
-
-        # --- dangling spatial_anchor references -----------------------
-        for ep in episodes:
-            eid = ep.id
-            shared = self.load_shared_entities(eid)
-            rooms = self.load_rooms(eid)
-            items = self.load_items(eid)
-            npcs = self.load_npcs(eid)
-
-            for ent in shared + rooms + items + npcs:
-                anchor = ent.spatial_anchor
-                if anchor is not None and anchor not in all_entity_ids:
-                    problems.append(
-                        f"Entity '{ent.entity_id}' (episode '{eid}') "
-                        f"has dangling spatial_anchor '{anchor}'"
-                    )
-
-        # --- duplicate (verb, target, priority) hyper edges -----------
-        for ep in episodes:
-            eid = ep.id
-            hyper_edges = self.load_hyper_edges(eid)
-
-            # Group by (verb, target, priority) — same anchor is
-            # irrelevant for world-level validation; same episode-wide
-            # triplet is flagged.
-            seen: dict[tuple[str, str | None, int], str] = {}
-            for he in hyper_edges:
-                key = (he.clique.verb, he.clique.target, he.priority)
-                if key in seen:
-                    prev_id = seen[key]
-                    problems.append(
-                        f"Duplicate priority {he.priority} for "
-                        f"(verb='{he.clique.verb}', "
-                        f"target={he.clique.target!r}) in episode '{eid}': "
-                        f"edges '{prev_id}' and '{he.hyper_edge_id}'"
-                    )
-                else:
-                    seen[key] = he.hyper_edge_id
-
-        return problems
+        return validate_world(self)
 
     # -------------------------------------------------------------------
     # Internal helpers

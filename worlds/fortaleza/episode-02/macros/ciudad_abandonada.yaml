@@ -1,0 +1,21 @@
+- macro_edge_id: me_ciudad_abandonada_tunel
+  from_anchor: ciudad_abandonada
+  to_anchor: ruinas
+  direction: unidirectional
+  passage_name: Túnel
+  passage_description: Conduce a las ruinas.
+  crossing_text: Usted camina hasta regresar a las ruinas.
+- macro_edge_id: me_ciudad_abandonada_escalera
+  from_anchor: ciudad_abandonada
+  to_anchor: extenso_valle
+  direction: unidirectional
+  passage_name: Escalera
+  passage_description: Usted se pregunta a dónde conducirá.
+  crossing_text: Usted sube hasta regresar al Valle.
+- macro_edge_id: me_ciudad_abandonada_puerta_hierro
+  from_anchor: ciudad_abandonada
+  to_anchor: choza_del_sabio
+  direction: unidirectional
+  passage_name: Puerta de Hierro
+  passage_description: Es la entrada de la casa del sabio.
+  crossing_text: Usted ha entrado a la casa del sabio.

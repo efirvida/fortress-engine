@@ -1,7 +1,6 @@
-entity_id: "centro_del_cerebro"
-type: "room"
-name: "el centro del cerebro"
+entity_id: centro_del_cerebro
+type: room
+name: el Cerebro de la Bestia
 components:
-  description: "El centro vital del cerebro de la Bestia."
-  visited: false
-spatial_anchor: null
+  description: Es como un tarjetero gigante. Cada idea está escrita en una tarjeta y, cuando es necesario,
+    la tarjeta es sacada por una mano invisible y leída al resto de la Bestia.

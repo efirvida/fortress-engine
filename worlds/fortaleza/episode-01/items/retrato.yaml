@@ -1,7 +1,8 @@
-entity_id: "retrato"
-type: "item"
-name: "retrato"
+entity_id: retrato
+type: item
+name: Retrato
 components:
-  weight: 2
-  description: "Un retrato de Alfred Hitchcock. Su mirada le sigue por toda la sala."
-spatial_anchor: "salon_de_recepciones"
+  description: 'Es de Hitchcock (un anacronismo). Usted recuerda instintivamente algunas películas
+    que le erizaron la piel: Psicosis, Vértigo y Los treinta y nueve escalones.'
+  weight: 1
+spatial_anchor: salon_de_recepciones

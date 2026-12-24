@@ -1,0 +1,8 @@
+entity_id: cedro_jardin_falso
+type: item
+name: Cedro
+components:
+  description: Le faltan algunas ramas. Al parecer, alguien las cortó para hacerse una cama.
+  weight: 41
+  portable: false
+spatial_anchor: jardin_falso

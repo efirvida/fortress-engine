@@ -141,9 +141,8 @@ def test_initialize_subscribes_to_bus():
     assert after > initial
 
 
-def test_initialize_subscribes_to_thirteen_events():
-    """initialize() subscribes to the 13 supported event types (9 template
-    events + 4 system-command feedback events)."""
+def test_initialize_subscribes_to_every_supported_event():
+    """One subscription per event type the narrator can render."""
     bus = EventBus()
     narrator = TemplateNarrator()
 
@@ -153,7 +152,7 @@ def test_initialize_subscribes_to_thirteen_events():
     specific_handlers = sum(
         len(v) for k, v in bus._subscribers.items() if k != "*"
     )
-    assert specific_handlers == 13
+    assert specific_handlers == 16
 
 
 def test_initialize_idempotent():

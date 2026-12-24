@@ -1,7 +1,7 @@
-entity_id: "sombrero_jardinero"
-type: "item"
-name: "Sombrero"
+entity_id: sombrero_jardinero
+type: item
+name: Sombrero
 components:
+  description: Es muy grande. Al jardinero no debe servirle.
   weight: 2
-  description: "Muy grande. Útil para dar al Guardián en los Límites de la Fortaleza."
-spatial_anchor: "cuarto_del_jardinero"
+spatial_anchor: cuarto_del_jardinero

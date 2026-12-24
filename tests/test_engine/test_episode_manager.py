@@ -201,83 +201,6 @@ def test_constructor_stores_episodes(tmp_path):
     assert mgr is not None
 
 
-def test_goal_evaluator_for_is_fresh_and_bound_without_mutation(tmp_path, capsys):
-    from dataclasses import asdict
-    from fortress_engine.engine.episode_manager import EpisodeManager
-    from fortress_engine.engine.goal_evaluator import GoalEvaluator
-    from fortress_engine.entities.loader import EntityLoader
-
-    world = _make_two_episode_world(tmp_path)
-    episodes = EntityLoader(str(world)).load_episodes()
-    definitions_before = [asdict(ep) for ep in episodes]
-    bus = EventBus()
-    received = []
-    bus.subscribe("*", received.append)
-    mgr = EpisodeManager(episodes, str(world), bus)
-    available_before = mgr.get_available_episodes()
-    state = WorldState(current_episode_id="episode-01", turn_number=7)
-    state.set_flag("won_ep1", True)
-    state_before = state.to_dict()
-
-    first = mgr.goal_evaluator_for("episode-01")
-    again = mgr.goal_evaluator_for("episode-01")
-    second = mgr.goal_evaluator_for("episode-02")
-    assert isinstance(first, GoalEvaluator)
-    assert isinstance(again, GoalEvaluator)
-    assert isinstance(second, GoalEvaluator)
-    assert first is not again
-    assert first is not second
-    assert again is not second
-    assert first.output == again.output == "You completed Part One!"
-    assert second.output == "You completed Part Two!"
-    assert first.side_effects == again.side_effects == second.side_effects == []
-    assert first.check(state) is True
-    assert again.check(state) is True
-    assert second.check(state) is False
-    assert state.to_dict() == state_before
-
-    state.set_flag("won_ep1", False)
-    state.set_flag("won_ep2", True)
-    updated_before = state.to_dict()
-    assert first.check(state) is False
-    assert again.check(state) is False
-    assert second.check(state) is True
-    assert state.to_dict() == updated_before
-    assert [asdict(ep) for ep in episodes] == definitions_before
-    assert mgr.get_available_episodes() == available_before
-    assert len(available_before) == 1
-    assert available_before[0] is next(ep for ep in episodes if ep.id == "episode-01")
-    assert received == []
-    captured = capsys.readouterr()
-    assert (captured.out, captured.err) == ("", "")
-
-
-@pytest.mark.parametrize("unknown_id", ["missing-episode", ""])
-def test_goal_evaluator_for_unknown_id_is_exact_and_nonmutating(tmp_path, capsys, unknown_id):
-    from dataclasses import asdict
-    from fortress_engine.engine.episode_manager import EpisodeManager
-    from fortress_engine.entities.loader import EntityLoader
-
-    world = _make_two_episode_world(tmp_path)
-    episodes = EntityLoader(str(world)).load_episodes()
-    before = [asdict(ep) for ep in episodes]
-    bus = EventBus()
-    received = []
-    bus.subscribe("*", received.append)
-    mgr = EpisodeManager(episodes, str(world), bus)
-    available = mgr.get_available_episodes()
-
-    with pytest.raises(KeyError) as error:
-        mgr.goal_evaluator_for(unknown_id)
-
-    assert error.value.args == (unknown_id,)
-    assert [asdict(ep) for ep in episodes] == before
-    assert mgr.get_available_episodes() == available
-    assert received == []
-    captured = capsys.readouterr()
-    assert (captured.out, captured.err) == ("", "")
-
-
 def test_get_available_episodes(tmp_path):
     """Available episodes are those with empty requires list."""
     from fortress_engine.engine.episode_manager import EpisodeManager
@@ -617,4 +540,183 @@ def test_unload_graph_clears_internals(tmp_path):
     # After unload, graph internals are empty
     assert graph.get_edges_from_anchor("room_a") == []
     # Hyper edges also gone
-    assert graph.get_hyper_edges_for_verb("room_a", "coger") == []
+    assert graph.get_hyper_edges_for_verb("coger") == []
+
+
+# ===================================================================
+# Episode isolation (tdd.md §3.5, rules E3 and E4)
+# ===================================================================
+
+
+def _started(tmp_path, *, carry, entities=()):
+    """Start episode-01 with two protagonists; return (mgr, state, graph)."""
+    from fortress_engine.engine.episode_manager import EpisodeManager
+    from fortress_engine.entities.loader import EntityLoader
+
+    world = _make_two_episode_world(tmp_path)
+    # episode-02 reuses two ids from episode-01 for different entities.
+    for kind, eid, name, anchor in (
+        ("rooms", "room_a", "Another A", "null"),
+        ("items", "rusty_key", "Another Key", "room_b"),
+    ):
+        _write_yaml(
+            world / "episode-02" / kind / f"{eid}.yaml",
+            f'entity_id: {eid}\ntype: x\nname: "{name}"\n'
+            f"components: {{}}\nspatial_anchor: {anchor}\n",
+        )
+    episodes = EntityLoader(str(world)).load_episodes()
+    episodes[0].carry_over = carry
+    mgr = EpisodeManager(episodes, str(world), EventBus())
+    state = WorldState(
+        entities={
+            "hero": Entity("hero", "player", "Hero", {}, None),
+            "ally": Entity("ally", "player", "Ally", {}, "room_a"),
+        },
+        player_controlled_entities=["hero", "ally"],
+        active_protagonist_id="hero",
+    )
+    graph = mgr.start_episode("episode-01", state)
+    return mgr, state, graph
+
+
+def test_transition_inherits_nothing_implicitly(tmp_path):
+    mgr, state, graph = _started(tmp_path, carry=CarryOver([], []))
+    state.entities["leftover"] = Entity("leftover", "item", "Left", {}, "room_a")
+    state.get_entity("rusty_key").spatial_anchor = "hero"
+    state.opened_passages.add("some_door")
+
+    mgr.transition_to_next("episode-01", state, graph)
+
+    assert set(state.entities) == {"hero", "ally", "room_a", "room_b", "rusty_key", "magic_blade"}
+    assert state.get_entity("room_a").name == "Another A"
+    assert state.get_entity("rusty_key").name == "Another Key"
+    assert state.get_entity("rusty_key").spatial_anchor == "room_b"
+    assert state.opened_passages == set()
+
+
+def test_carried_item_wins_over_homonym_and_keeps_its_contents(tmp_path):
+    mgr, state, graph = _started(tmp_path, carry=CarryOver(["rusty_key"], []))
+    state.get_entity("rusty_key").spatial_anchor = "ally"
+    state.entities["tag"] = Entity("tag", "item", "Tag", {}, "rusty_key")
+
+    mgr.transition_to_next("episode-01", state, graph)
+
+    assert state.get_entity("rusty_key").name == "Rusty Key"
+    assert state.get_entity("rusty_key").spatial_anchor == "ally"
+    assert state.get_entity("tag").spatial_anchor == "rusty_key"
+
+
+def test_carry_over_applies_to_every_protagonist(tmp_path):
+    mgr, state, graph = _started(tmp_path, carry=CarryOver([], []))
+    state.entities["coin"] = Entity("coin", "item", "Coin", {}, "ally")
+
+    mgr.transition_to_next("episode-01", state, graph)
+
+    assert "coin" not in state.entities
+
+
+def test_all_protagonists_arrive_at_the_next_start_anchor(tmp_path):
+    """Even if their old anchor id also exists in the next episode."""
+    mgr, state, graph = _started(tmp_path, carry=CarryOver([], []))
+
+    mgr.transition_to_next("episode-01", state, graph)
+
+    assert state.get_entity("hero").spatial_anchor == "room_b"
+    assert state.get_entity("ally").spatial_anchor == "room_b"
+
+
+def test_idle_protagonist_keeps_a_valid_anchor_on_first_start(tmp_path):
+    mgr, state, _ = _started(tmp_path, carry=CarryOver([], []))
+    state.get_entity("ally").spatial_anchor = "room_a"
+
+    mgr.start_episode("episode-02", state)
+
+    assert state.get_entity("hero").spatial_anchor == "room_b"
+    assert state.get_entity("ally").spatial_anchor == "room_a"
+
+
+def test_entity_reached_twice_is_kept_once(tmp_path):
+    """A protagonist carried by another protagonist does not loop."""
+    mgr, state, _ = _started(tmp_path, carry=CarryOver([], []))
+    state.get_entity("ally").spatial_anchor = "hero"
+
+    mgr.start_episode("episode-02", state)
+
+    assert state.get_entity("ally").spatial_anchor == "hero"
+
+
+def test_goal_evaluator_for_is_fresh_and_bound_without_mutation(tmp_path, capsys):
+    from dataclasses import asdict
+    from fortress_engine.engine.episode_manager import EpisodeManager
+    from fortress_engine.engine.goal_evaluator import GoalEvaluator
+    from fortress_engine.entities.loader import EntityLoader
+
+    world = _make_two_episode_world(tmp_path)
+    episodes = EntityLoader(str(world)).load_episodes()
+    definitions_before = [asdict(ep) for ep in episodes]
+    bus = EventBus()
+    received = []
+    bus.subscribe("*", received.append)
+    mgr = EpisodeManager(episodes, str(world), bus)
+    available_before = mgr.get_available_episodes()
+    state = WorldState(current_episode_id="episode-01", turn_number=7)
+    state.set_flag("won_ep1", True)
+    state_before = state.to_dict()
+
+    first = mgr.goal_evaluator_for("episode-01")
+    again = mgr.goal_evaluator_for("episode-01")
+    second = mgr.goal_evaluator_for("episode-02")
+    assert isinstance(first, GoalEvaluator)
+    assert isinstance(again, GoalEvaluator)
+    assert isinstance(second, GoalEvaluator)
+    assert first is not again
+    assert first is not second
+    assert again is not second
+    assert first.output == again.output == "You completed Part One!"
+    assert second.output == "You completed Part Two!"
+    assert first.side_effects == again.side_effects == second.side_effects == []
+    assert first.check(state) is True
+    assert again.check(state) is True
+    assert second.check(state) is False
+    assert state.to_dict() == state_before
+
+    state.set_flag("won_ep1", False)
+    state.set_flag("won_ep2", True)
+    updated_before = state.to_dict()
+    assert first.check(state) is False
+    assert again.check(state) is False
+    assert second.check(state) is True
+    assert state.to_dict() == updated_before
+    assert [asdict(ep) for ep in episodes] == definitions_before
+    assert mgr.get_available_episodes() == available_before
+    assert len(available_before) == 1
+    assert available_before[0] is next(ep for ep in episodes if ep.id == "episode-01")
+    assert received == []
+    captured = capsys.readouterr()
+    assert (captured.out, captured.err) == ("", "")
+
+
+@pytest.mark.parametrize("unknown_id", ["missing-episode", ""])
+def test_goal_evaluator_for_unknown_id_is_exact_and_nonmutating(tmp_path, capsys, unknown_id):
+    from dataclasses import asdict
+    from fortress_engine.engine.episode_manager import EpisodeManager
+    from fortress_engine.entities.loader import EntityLoader
+
+    world = _make_two_episode_world(tmp_path)
+    episodes = EntityLoader(str(world)).load_episodes()
+    before = [asdict(ep) for ep in episodes]
+    bus = EventBus()
+    received = []
+    bus.subscribe("*", received.append)
+    mgr = EpisodeManager(episodes, str(world), bus)
+    available = mgr.get_available_episodes()
+
+    with pytest.raises(KeyError) as error:
+        mgr.goal_evaluator_for(unknown_id)
+
+    assert error.value.args == (unknown_id,)
+    assert [asdict(ep) for ep in episodes] == before
+    assert mgr.get_available_episodes() == available
+    assert received == []
+    captured = capsys.readouterr()
+    assert (captured.out, captured.err) == ("", "")

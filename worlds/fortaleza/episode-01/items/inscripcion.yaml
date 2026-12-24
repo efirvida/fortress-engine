@@ -1,7 +1,8 @@
-entity_id: "inscripcion"
-type: "item"
-name: "inscripción"
+entity_id: inscripcion
+type: item
+name: Inscripción
 components:
-  weight: 0
-  description: "Una inscripción tallada en la pared: \"Cuando hayas llegado casi al final, tendrás que regresar...\""
-spatial_anchor: "sala_de_juegos"
+  description: 'Dice: "Cuando hayas llegado casi al final, tendrás que regresar, a no ser que hayas
+    hablado con el murciélago.'
+  weight: 10
+spatial_anchor: sala_de_juegos

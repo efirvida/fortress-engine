@@ -1,0 +1,100 @@
+# Parte I: En las entrañas de la Bestia. Del exterior al cerebro, sin atajos.
+tomar pastel de cerezas
+ir túnel
+ir puerta verde
+# La biblioteca: la puerta del pasillo tiene contraseña
+abrir puerta con Nombus Rostomelaris
+ir puerta
+tomar antorcha
+ir puerta gris
+ir puerta amarilla
+# Talismanes para entrar en los órganos
+ir puerta azul
+tomar corazón de unicornio
+ir puerta azul
+ir puerta de hierro
+tomar talismán de aire
+ir puerta de hierro
+ir puerta de madera
+tomar hacha
+ir puerta de madera
+# El hacha rompe la cama del guerrero: detrás está la sala de armas
+ir puerta amarilla
+ir puerta gris
+ir puerta roja
+romper cama con hacha
+dejar hacha
+ir puerta
+tomar espada
+tomar látigo
+tomar daga
+ir puerta
+ir puerta roja
+ir puerta gris
+ir puerta amarilla
+ir puerta verde
+matar troll con espada
+ir puerta verde
+ir puerta de madera
+ir puerta verde
+matar lobo con látigo
+ir puerta de cristal diciendo Agua
+abrir puerta triangular respondiendo Rumpelstinskin
+ir puerta triangular
+ir garganta
+ir tráquea
+matar centro de los pulmones con espada
+ir tráquea
+ir arteria principal
+matar centro del corazón con daga
+ir arteria principal
+ir esófago
+matar centro del estómago con látigo
+ir esófago
+ir garganta
+ir puerta triangular
+ir puerta de cristal
+ir pozo
+# El ariete pesa 30: se deja lo demás y se vuelve a por él
+dejar todo
+ir túnel
+ir puerta verde
+ir puerta
+ir puerta roja
+ir puerta
+tomar ariete
+ir puerta
+ir puerta roja
+ir puerta
+ir puerta verde
+ir puerta azul
+ir puerta negra
+abrir puerta principal diciendo Abrete Sesamo
+ir puerta principal
+romper pared solitaria con ariete
+dejar ariete
+tomar antorcha
+ir puerta secreta
+tomar martillo
+# La espada no puede cruzar esta puerta: se quedó fuera
+ir puerta
+# El laberinto, hasta la cueva del minotauro
+ir puerta verde
+ir puerta 1
+ir puerta 2
+ir puerta 3
+ir puerta 1
+ir puerta 2
+ir puerta 3
+ir puerta 1
+tomar antorcha 3
+ir puerta
+ir puerta 3
+ir puerta 2
+ir salida
+romper columna de cristal con antorcha 3
+romper puerta de madera con martillo
+ir puerta negra
+ir puerta de hierro respondiendo Seis
+ir puerta dorada respondiendo cdfghjklmnopqruvwxyz
+matar centro del cerebro con antorcha

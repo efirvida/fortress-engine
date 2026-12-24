@@ -51,7 +51,7 @@ def test_wiring_and_baseline(rt: GameRuntime):
     assert rt.orchestrator._state is rt.state
     assert rt._events == []
     assert rt.checkpoint() == Checkpoint(
-        entities={}, flags={}, edges={}, turn_number=rt.state.turn_number
+        entities={}, flags={}, opened_passages=frozenset(), turn_number=rt.state.turn_number
     )
 
 
@@ -59,6 +59,8 @@ def test_protagonist_id_comes_from_world(solver_happy: Path, tmp_path: Path):
     world = _copy_world(solver_happy, tmp_path / "w")
     player = world / "shared" / "player.yaml"
     player.write_text(player.read_text().replace('"hero"', '"avatar"'))
+    config = world / "world.yaml"
+    config.write_text(config.read_text().replace("[hero]", "[avatar]"))
     actions = world / "episode-01" / "actions" / "actions.yaml"
     actions.write_text(actions.read_text().replace('"hero"', '"avatar"'))
     r = GameRuntime(world, "episode-01")
@@ -70,90 +72,17 @@ def test_protagonist_id_comes_from_world(solver_happy: Path, tmp_path: Path):
     assert r.state.get_entity("rusty_key").spatial_anchor == "avatar"
 
 
-def test_fallback_protagonist_when_world_has_no_player(
-    solver_happy: Path, tmp_path: Path
-):
+def test_undefined_protagonist_is_rejected(solver_happy: Path, tmp_path: Path):
     world = _copy_world(solver_happy, tmp_path / "w")
     (world / "shared" / "player.yaml").unlink()
-    r = GameRuntime(world, "episode-01")
-    assert r.protagonist_id == "hero"
-    hero = r.state.get_entity("hero")
-    assert hero.type == "player"
-    assert hero.name == "Hero"
-    assert hero.components == {}
-    assert r.anchor() == "alpha"
-
-
-def _add_shared(world: Path, name: str, entity_type: str, marked: bool | None):
-    components = (
-        "components:\n  player_controlled: true\n" if marked else ""
-    )
-    (world / "shared" / f"{name}.yaml").write_text(
-        f'entity_id: "{name}"\ntype: "{entity_type}"\nname: "{name}"\n'
-        f"{components}spatial_anchor: null\n"
-    )
-
-
-def test_protagonist_selection_never_consults_entity_type(
-    solver_happy: Path, tmp_path: Path
-):
-    world = _copy_world(solver_happy, tmp_path / "w")
-    (world / "shared" / "player.yaml").unlink()
-    _add_shared(world, "avatar", "opaque-kind", None)
-    r = GameRuntime(world, "episode-01")
-    assert r.protagonist_id == "avatar"
-    assert r.state.get_entity("avatar").type == "opaque-kind"
-    assert r.state.player_controlled_entities == ["avatar"]
-
-
-def test_player_controlled_marker_beats_a_type_named_player(
-    solver_happy: Path, tmp_path: Path
-):
-    world = _copy_world(solver_happy, tmp_path / "w")
-    _add_shared(world, "pilot", "crew", True)
-    r = GameRuntime(world, "episode-01")
-    assert r.protagonist_id == "pilot"
-    assert r.state.active_protagonist_id == "pilot"
-    assert r.state.player_controlled_entities == ["pilot"]
-
-
-def test_explicit_protagonist_id_overrides_marker(
-    solver_happy: Path, tmp_path: Path
-):
-    world = _copy_world(solver_happy, tmp_path / "w")
-    _add_shared(world, "pilot", "crew", True)
-    r = GameRuntime(world, "episode-01", protagonist_id="hero")
-    assert r.protagonist_id == "hero"
-    assert r.state.player_controlled_entities == ["hero"]
-
-
-def test_unknown_explicit_protagonist_id_is_rejected(solver_happy: Path):
-    with pytest.raises(KeyError) as error:
-        GameRuntime(solver_happy, "episode-01", protagonist_id="ghost")
-    assert error.value.args == ("ghost",)
-
-
-@pytest.mark.parametrize("marked", [None, True])
-def test_ambiguous_protagonist_is_an_explicit_error(
-    solver_happy: Path, tmp_path: Path, marked
-):
-    world = _copy_world(solver_happy, tmp_path / "w")
-    _add_shared(world, "second", "crew", marked)
-    if marked:
-        _add_shared(world, "first", "crew", True)
-        expected = ["first", "second"]
-    else:
-        expected = ["hero", "second"]
-    with pytest.raises(ValueError) as error:
+    with pytest.raises(
+        ValueError, match=r"^protagonists not defined in shared/: \['hero'\]$"
+    ):
         GameRuntime(world, "episode-01")
-    assert str(error.value) == (
-        f"ambiguous protagonist among {expected}: mark one with "
-        "player_controlled: true or pass protagonist_id"
-    )
 
 
 def test_episode_id_is_honoured(solver_happy: Path):
-    with pytest.raises(KeyError):
+    with pytest.raises(ValueError, match=r"^Episode 'episode-99' not found$"):
         GameRuntime(solver_happy, "episode-99")
 
 
@@ -315,7 +244,7 @@ def test_checkpoint_is_a_compact_diff(rt: GameRuntime):
     cp = rt.checkpoint()
     assert cp.entities == {"hero": ("gamma", {}), "rusty_key": ("hero", {})}
     assert cp.flags == {}
-    assert cp.edges == {"beta_to_gamma": True, "beta_to_gamma_reverse": True}
+    assert cp.opened_passages == {"beta_to_gamma", "beta_to_gamma_reverse"}
     assert cp.turn_number == rt.state.turn_number
     assert cp.turn_number > 0
 
@@ -375,9 +304,7 @@ def test_restore_baseline_checkpoint_resets_everything(rt: GameRuntime):
     assert rt.state.get_entity("rusty_key").spatial_anchor == "alpha"
     assert rt.state.flag_book == {}
     assert rt.state_key() == root_key
-    assert {e.macro_edge_id: e.open for e in rt.graph.iter_macro_edges()} == (
-        rt._baseline_edges
-    )
+    assert rt.state.opened_passages == set()
 
 
 def test_restore_resets_component_changes_in_place(rt: GameRuntime):
@@ -439,7 +366,7 @@ def test_state_key_includes_edges(rt: GameRuntime):
     for c in WALKTHROUGH[:3]:
         rt.step(c)
     key = rt.state_key()
-    assert key[2] == (("beta_to_gamma", True), ("beta_to_gamma_reverse", True))
+    assert key[2] == ("beta_to_gamma", "beta_to_gamma_reverse")
 
 
 def test_state_key_is_hashable_with_nested_components(rt: GameRuntime):
@@ -464,47 +391,3 @@ def test_freeze_scalar_dict_order_independent():
     assert _freeze({"b": 1, "a": 2}) == _freeze({"a": 2, "b": 1})
     assert _freeze([1, 2]) == (1, 2)
     assert _freeze(frozenset({1})) == frozenset({1})
-
-
-# ----------------------------------------------------------------------
-# Capacity: the runtime adds no numeric default of its own
-# ----------------------------------------------------------------------
-
-
-def _world_with_capacity(src: Path, dst: Path, max_weight: str | None) -> Path:
-    """Copy *src* with a weighted key and the protagonist's ``max_weight``."""
-    world = _copy_world(src, dst)
-    key = world / "episode-01" / "items" / "rusty_key.yaml"
-    key.write_text(key.read_text() + "components:\n  weight: 1000\n")
-    if max_weight is not None:
-        player = world / "shared" / "player.yaml"
-        player.write_text(
-            player.read_text() + f"components:\n  max_weight: {max_weight}\n"
-        )
-    return world
-
-
-@pytest.mark.parametrize("max_weight", [None, "null", "false"])
-def test_absent_null_or_false_capacity_is_unlimited(
-    solver_happy: Path, tmp_path: Path, max_weight: str | None
-):
-    world = _world_with_capacity(solver_happy, tmp_path / "w", max_weight)
-    r = GameRuntime(world, "episode-01")
-    res = r.step("coger rusty key")
-    assert res.ok is True
-    assert res.error_code is None
-    assert res.output == "Tomas la llave."
-    assert r.state.get_entity("rusty_key").spatial_anchor == "hero"
-
-
-def test_numeric_zero_capacity_is_an_explicit_limit(
-    solver_happy: Path, tmp_path: Path
-):
-    world = _world_with_capacity(solver_happy, tmp_path / "w", "0")
-    r = GameRuntime(world, "episode-01")
-    before = r.state_key()
-    res = r.step("coger rusty key")
-    assert res.ok is False
-    assert res.error_code == "operator_failed"
-    assert r.state.get_entity("rusty_key").spatial_anchor == "alpha"
-    assert r.state_key() == before

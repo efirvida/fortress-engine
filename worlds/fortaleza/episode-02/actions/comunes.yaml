@@ -1,0 +1,352 @@
+- hyper_edge_id: he_dejar_panuelo_cocina
+  name: Quitarse el pañuelo en la cocina
+  priority: 30
+  clique:
+    subject: player
+    verb: dejar
+    target: panuelo
+    location: cocina
+  operators:
+  - type: TRANSFER
+    entity: panuelo
+    from_container: player
+    to_container: '@anchor'
+  - type: FLAG
+    flag: player_dead
+    value: true
+  output: Ok.
+- hyper_edge_id: he_dejar_todo_cocina
+  name: Dejarlo todo en la cocina, pañuelo incluido
+  priority: 30
+  clique:
+    subject: player
+    verb: dejar
+    target: '@all'
+    location: cocina
+    carries: panuelo
+  operators:
+  - type: TRANSFER
+    entity: '@all'
+    from_container: player
+    to_container: '@anchor'
+  - type: FLAG
+    flag: player_dead
+    value: true
+  output: Usted deja todas sus pertencias en el suelo.
+- hyper_edge_id: he_tomar_todo
+  name: Tomarlo todo
+  priority: 10
+  clique:
+    subject: player
+    verb: tomar
+    target: '@all'
+  operators: []
+  output: Mejor tome las cosas una a una.
+- hyper_edge_id: he_tomar_objeto
+  name: Tomar un objeto
+  priority: 7
+  clique:
+    subject: player
+    verb: tomar
+    target: '*'
+  operators:
+  - type: TRANSFER
+    entity: '*'
+    from_container: '@anchor'
+    to_container: player
+  output: Ok.
+- hyper_edge_id: he_tomar_pasaje
+  name: Tomar una puerta
+  priority: 6
+  clique:
+    subject: player
+    verb: tomar
+    target: '@passage'
+  operators: []
+  output: Usted no puede cargar con eso.
+- hyper_edge_id: he_tomar_nada
+  name: Tomar sin decir qué
+  priority: 5
+  clique:
+    subject: player
+    verb: tomar
+    target: '@none'
+  operators: []
+  output: Complete la oración. No sea ambiguo.
+- hyper_edge_id: he_tomar_ausente
+  name: Tomar lo que no está
+  priority: 0
+  clique:
+    subject: player
+    verb: tomar
+  operators: []
+  output: No existe "{said_target}" en este lugar.
+- hyper_edge_id: he_dejar_todo
+  name: Dejarlo todo
+  priority: 10
+  clique:
+    subject: player
+    verb: dejar
+    target: '@all'
+  operators:
+  - type: TRANSFER
+    entity: '@all'
+    from_container: player
+    to_container: '@anchor'
+  output: Usted deja todas sus pertencias en el suelo.
+- hyper_edge_id: he_dejar_objeto
+  name: Dejar un objeto
+  priority: 7
+  clique:
+    subject: player
+    verb: dejar
+    target: '*'
+  operators:
+  - type: TRANSFER
+    entity: '*'
+    from_container: player
+    to_container: '@anchor'
+  output: Ok.
+- hyper_edge_id: he_dejar_nada
+  name: Dejar sin decir qué
+  priority: 5
+  clique:
+    subject: player
+    verb: dejar
+    target: '@none'
+  operators: []
+  output: Complete la oración. No sea ambiguo.
+- hyper_edge_id: he_dejar_ausente
+  name: Dejar lo que no se tiene
+  priority: 0
+  clique:
+    subject: player
+    verb: dejar
+  operators: []
+  output: '"{said_target}" no está dentro de sus pertenencias.'
+- hyper_edge_id: he_mirar_objeto
+  name: Mirar un objeto
+  priority: 7
+  clique:
+    subject: player
+    verb: mirar
+    target: '*'
+  operators: []
+  output: '{description}'
+- hyper_edge_id: he_mirar_pasaje
+  name: Mirar una puerta
+  priority: 6
+  clique:
+    subject: player
+    verb: mirar
+    target: '@passage'
+  operators: []
+  output: '{description}'
+- hyper_edge_id: he_mirar_alrededor
+  name: Mirar alrededor
+  priority: 5
+  clique:
+    subject: player
+    verb: mirar
+    target: '@none'
+  operators: []
+  output: |-
+    Usted se encuentra en {name}.
+    {description}
+    Usted ve: {contents}
+- hyper_edge_id: he_mirar_ausente
+  name: Mirar lo que no está
+  priority: 0
+  clique:
+    subject: player
+    verb: mirar
+  operators: []
+  output: No existe "{said_target}" en este lugar. Entre sus pertenencias tampoco.
+- hyper_edge_id: he_ver_objeto
+  name: Ver un objeto
+  priority: 7
+  clique:
+    subject: player
+    verb: ver
+    target: '*'
+  operators: []
+  output: '{description}'
+- hyper_edge_id: he_ver_pasaje
+  name: Ver una puerta
+  priority: 6
+  clique:
+    subject: player
+    verb: ver
+    target: '@passage'
+  operators: []
+  output: '{description}'
+- hyper_edge_id: he_ver_nada
+  name: Ver sin decir qué
+  priority: 5
+  clique:
+    subject: player
+    verb: ver
+    target: '@none'
+  operators: []
+  output: ¿Ver qué?
+- hyper_edge_id: he_ver_ausente
+  name: Ver lo que no está
+  priority: 0
+  clique:
+    subject: player
+    verb: ver
+  operators: []
+  output: No existe "{said_target}" en este lugar. Entre sus pertenencias tampoco.
+- hyper_edge_id: he_ir_imposible
+  name: Entrar en algo que no es un pasaje
+  priority: 7
+  clique:
+    subject: player
+    verb: ir
+    target: '*'
+  operators: []
+  output: Imposible de abrir.
+- hyper_edge_id: he_ir_nada
+  name: Ir sin decir a dónde
+  priority: 5
+  clique:
+    subject: player
+    verb: ir
+    target: '@none'
+  operators: []
+  output: Complete la oración. No sea ambiguo.
+- hyper_edge_id: he_ir_ausente
+  name: Ir a donde no se puede
+  priority: 0
+  clique:
+    subject: player
+    verb: ir
+  operators: []
+  output: No existe "{said_target}" en este lugar.
+- hyper_edge_id: he_abrir_imposible
+  name: Abrir algo que no se abre
+  priority: 7
+  clique:
+    subject: player
+    verb: abrir
+    target: '*'
+  operators: []
+  output: No puede hacer eso.
+- hyper_edge_id: he_abrir_nada
+  name: Abrir sin decir qué
+  priority: 5
+  clique:
+    subject: player
+    verb: abrir
+    target: '@none'
+  operators: []
+  output: Complete la oración. No sea ambiguo.
+- hyper_edge_id: he_abrir_ausente
+  name: Abrir lo que no está
+  priority: 0
+  clique:
+    subject: player
+    verb: abrir
+  operators: []
+  output: No puede hacer eso. No existe "{said_target}" en este lugar.
+- hyper_edge_id: he_pesar_balanza
+  name: Pesar la balanza
+  priority: 12
+  clique:
+    subject: player
+    verb: pesar
+    target: balanza
+    carries: balanza
+  operators: []
+  output: Usted trata infructuosamente de colocar la balanza sobre ella misma.
+- hyper_edge_id: he_pesar_no_portatil
+  name: Pesar algo que no se puede cargar
+  priority: 11
+  clique:
+    subject: player
+    verb: pesar
+    target: '*'
+    carries: balanza
+    component:
+      portable: false
+  operators: []
+  output: ¡Se ha vuelto loco! ¿Cómo va a pesar eso?
+- hyper_edge_id: he_pesar_una_bolsa
+  name: Pesar algo ligero
+  priority: 10
+  clique:
+    subject: player
+    verb: pesar
+    target: '*'
+    carries: balanza
+    component:
+      weight: 1
+  operators: []
+  output: |-
+    Usted coloca el objeto en el plato de la balanza.
+    La aguja indica {weight} bolsa.
+- hyper_edge_id: he_pesar_objeto
+  name: Pesar un objeto
+  priority: 9
+  clique:
+    subject: player
+    verb: pesar
+    target: '*'
+    carries: balanza
+  operators: []
+  output: |-
+    Usted coloca el objeto en el plato de la balanza.
+    La aguja indica {weight} bolsas.
+- hyper_edge_id: he_pesar_pasaje
+  name: Pesar una puerta
+  priority: 8
+  clique:
+    subject: player
+    verb: pesar
+    target: '@passage'
+    carries: balanza
+  operators: []
+  output: ¡Se ha vuelto loco! ¿Cómo va a pesar eso?
+- hyper_edge_id: he_pesar_nada
+  name: Pesar sin decir qué
+  priority: 7
+  clique:
+    subject: player
+    verb: pesar
+    target: '@none'
+    carries: balanza
+  operators: []
+  output: Complete la oración. No sea ambiguo.
+- hyper_edge_id: he_pesar_ausente
+  name: Pesar lo que no está
+  priority: 6
+  clique:
+    subject: player
+    verb: pesar
+    carries: balanza
+  operators: []
+  output: No hay "{said_target}" en este lugar. Ni en sus pertenencias tampoco.
+- hyper_edge_id: he_pesar_sin_balanza
+  name: Pesar sin balanza
+  priority: 0
+  clique:
+    subject: player
+    verb: pesar
+  operators: []
+  output: Usted no trae la balanza.
+- hyper_edge_id: he_orinar_aqui
+  name: Orinar
+  priority: 0
+  clique:
+    subject: player
+    verb: orinar
+  operators: []
+  output: Usted se asegura de que nadie está mirando y... Ah, ¡qué alivio!
+- hyper_edge_id: he_cls_aqui
+  name: Limpiar la pantalla
+  priority: 0
+  clique:
+    subject: player
+    verb: cls
+  operators: []
+  output: Recuerde que se encuentra dentro de La Fortaleza, y no en el sistema operativo.

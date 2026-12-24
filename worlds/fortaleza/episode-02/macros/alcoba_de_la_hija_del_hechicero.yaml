@@ -1,0 +1,18 @@
+- macro_edge_id: me_alcoba_de_la_hija_del_hechicero_puerta_cristal
+  from_anchor: alcoba_de_la_hija_del_hechicero
+  to_anchor: punta_de_la_torre_de_cristal
+  direction: unidirectional
+  passage_name: Puerta de Cristal
+  passage_description: Es la salida de la alcoba.
+  crossing_text: Usted sale de la alcoba.
+- macro_edge_id: me_alcoba_de_la_hija_del_hechicero_puerta_secreta
+  from_anchor: alcoba_de_la_hija_del_hechicero
+  to_anchor: alcoba_secreta
+  direction: unidirectional
+  passage_name: Puerta Secreta
+  passage_description: Es muy negra y tiene una tela de araña dibujada. Está abierta.
+  requires_item: lienzo
+  death_message: No debió cruzar desprotegido.
+  crossing_text: Usted atraviesa la puerta lentamente. Los pelos de la nuca se le erizan sin poder
+    evitarlo.
+  revealed_by: carta_alcoba_roto

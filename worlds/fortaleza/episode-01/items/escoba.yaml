@@ -1,7 +1,7 @@
-entity_id: "escoba"
-type: "item"
-name: "escoba"
+entity_id: escoba
+type: item
+name: Escoba
 components:
-  weight: 3
-  description: "Una escoba de madera vieja que flota unos centímetros sobre el suelo."
-spatial_anchor: "sala_de_juegos"
+  description: Es una escoba voladora.
+  weight: 1
+spatial_anchor: sala_de_juegos

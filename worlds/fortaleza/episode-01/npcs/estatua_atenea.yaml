@@ -1,0 +1,11 @@
+entity_id: estatua_atenea
+type: npc
+name: Estatua de Atenea
+components:
+  description: Fue hecha por Fidias, siete años después de su muerte. Le falta la lanza.
+  portable: false
+  alive: true
+  speech: ¡Sal de mi presencia, estúpido mortal!
+  accepts_gifts: true
+  guard: false
+spatial_anchor: patio_interior

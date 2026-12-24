@@ -1,0 +1,8 @@
+entity_id: cama
+type: scenery
+name: Cama
+components:
+  description: Es tan fuerte que solo con un hacha podría romperla.
+  portable: false
+  breakable: true
+spatial_anchor: cuarto_del_guerrero

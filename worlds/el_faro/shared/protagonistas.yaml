@@ -1,0 +1,16 @@
+- entity_id: "nadia"
+  type: "persona"
+  name: "Nadia"
+  components:
+    description: "Nadia, la farera. Ágil, pero no puede con cosas pesadas."
+    max_weight: 10
+    portable: false
+  spatial_anchor: "playa"
+- entity_id: "bruno"
+  type: "persona"
+  name: "Bruno"
+  components:
+    description: "Bruno, el mecánico. Fuerte como un buey."
+    max_weight: 50
+    portable: false
+  spatial_anchor: "sala_de_maquinas"

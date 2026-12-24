@@ -15,9 +15,18 @@ import re
 from typing import TYPE_CHECKING
 
 from fortress_engine.entities.entity import Entity, ParsedCommand
-from fortress_engine.engine.graph import Clique, HyperEdge, MacroEdge
-from fortress_engine.engine.operators import execute_operator
+from fortress_engine.engine.graph import (
+    EVERYTHING,
+    HyperEdge,
+    MacroEdge,
+    MacroGateResult,
+)
+from fortress_engine.engine.operators import (
+    OperatorResult,
+    execute_operator_sequence,
+)
 from fortress_engine.engine.state import WorldState
+from fortress_engine.entities.components import WEIGHT, inventory_capacity
 from fortress_engine.events.event_bus import EventBus
 from fortress_engine.events.event_types import (
     ACTION_ATTEMPTED,
@@ -27,18 +36,23 @@ from fortress_engine.events.event_types import (
     ENTITY_TELEPORTED,
     EPISODE_COMPLETED,
     ERROR_OUTPUT,
+    FLAG_SET,
     GAME_COMPLETED,
     GAME_LOADED,
     GAME_OVER,
     GAME_SAVED,
     INPUT_RECEIVED,
+    INVENTORY_LISTED,
+    PASSAGE_OPENED,
     PROTAGONISTS_LISTED,
     PROTAGONIST_SWITCHED,
-    SAVE_REPLAY_ENDED,
-    SAVE_REPLAY_STARTED,
     TURN_STARTED,
     TURN_ENDED,
     EngineEvent,
+)
+from fortress_engine.persistence.repository import (
+    IncompatibleSaveError,
+    RepositoryError,
 )
 
 if TYPE_CHECKING:
@@ -47,7 +61,6 @@ if TYPE_CHECKING:
     from fortress_engine.engine.episode_manager import EpisodeManager
     from fortress_engine.plugins.parser_interface import ParserInterface
     from fortress_engine.plugins.narrator_interface import NarratorInterface
-    from fortress_engine.persistence.repository import WorldStateRepository
     from fortress_engine.persistence.event_log import EventSourcingSaveSystem
     from fortress_engine.entities.loader import Vocabulary
 
@@ -64,17 +77,6 @@ _OP_PAYLOAD_TO_EVENT: dict[str, str] = {
     "TELEPORT": "entity_teleported",
 }
 
-# Canonical keys in events_payload — used to detect operator types from
-# the payload shape (fallback when op_data["type"] is not available at
-# emit time).
-_PAYLOAD_KEY_TO_EVENT: dict[tuple[str, ...], str] = {
-    ("entity_id", "from_container_id", "to_container_id"): "entity_transferred",
-    ("entity_id", "component_key", "old_value", "new_value"): "entity_transformed",
-    ("input_entity_ids", "output_entity_id"): "entity_combined",
-    ("flag_name", "old_value", "new_value"): "flag_set",
-    ("entity_id", "from_anchor_id", "to_anchor_id"): "entity_teleported",
-}
-
 
 # ---------------------------------------------------------------------------
 # System command patterns (case-insensitive, stripped)
@@ -88,6 +90,7 @@ DEFAULT_SYSTEM_COMMANDS: dict[str, list[str]] = {
     "wait":   ["esperar", "wait"],
     "group":  ["grupo", "group"],
     "switch": ["cambiar a"],   # prefix command
+    "inventory": ["inventario", "inventory"],
 }
 
 
@@ -98,8 +101,8 @@ def _parse_save_slot(
     """Extract a valid save-slot name from a lowercased command string.
 
     Returns:
-        ``"slot_1"``, ``"slot_2"``, ``"slot_3"`` for valid slots,
-        or ``None`` for invalid slot numbers.
+        ``"1"`` (also when no slot is named), ``"2"`` or
+        ``"3"``; ``None`` for anything else.
     """
     # Build the set of prefix surfaces to try.
     prefixes = surfaces or {"guardar", "cargar", "save", "load"}
@@ -109,15 +112,15 @@ def _parse_save_slot(
         if raw_lower.startswith(prefix):
             rest = raw_lower[len(prefix):].strip()
             if not rest:
-                return "slot_1"  # bare command → default slot
+                return "1"  # bare command → default slot
             try:
                 num = int(rest)
             except ValueError:
-                return "slot_1"  # non-numeric suffix → treat as slot_1
+                return None
             if 1 <= num <= 3:
-                return f"slot_{num}"
+                return str(num)
             return None  # out of range
-    return "slot_1"  # pragma: no cover — only called for save/load commands
+    return "1"  # pragma: no cover — only called for save/load commands
 
 
 class TurnOrchestrator:
@@ -132,9 +135,10 @@ class TurnOrchestrator:
         narrator: NarratorInterface,
         goal_evaluator: GoalEvaluator,
         episode_manager: EpisodeManager,
-        repository: WorldStateRepository | None = None,
         save_system: EventSourcingSaveSystem | None = None,
         vocabulary: "Vocabulary | None" = None,
+        world_id: str = "",
+        defeat_flag: str = "player_dead",
     ) -> None:
         self._state = state
         self._graph = graph
@@ -143,9 +147,11 @@ class TurnOrchestrator:
         self._narrator = narrator
         self._goal_evaluator = goal_evaluator
         self._episode_manager = episode_manager
-        self._repository = repository
         self._save_system = save_system
         self._vocabulary = vocabulary
+        self._world_id = world_id
+        # The single representation of defeat (tdd.md §4.1, rule T4).
+        self._defeat_flag = defeat_flag
 
     # ------------------------------------------------------------------
     # Vocabulary accessors
@@ -156,6 +162,12 @@ class TurnOrchestrator:
         if self._vocabulary is None or not self._vocabulary.movement_verbs:
             return DEFAULT_MOVEMENT_VERBS
         return frozenset(self._vocabulary.movement_verbs)
+
+    def _opening_verbs(self) -> frozenset[str]:
+        """Return the verbs that open a passage without crossing it."""
+        if self._vocabulary is None:
+            return frozenset()
+        return frozenset(self._vocabulary.opening_verbs)
 
     def _system_commands(self) -> dict[str, list[str]]:
         """Return system command surface map from vocabulary or default."""
@@ -191,7 +203,12 @@ class TurnOrchestrator:
         system_kind = self._detect_system_command(raw_text)
         if system_kind is not None:
             self._handle_system_command(raw_text, system_kind, protagonist_id)
-            # System commands do NOT count as turns and do NOT emit turn_ended.
+            return
+
+        # Defeat is terminal: a dead protagonist's commands do nothing.
+        if state.get_flag(self._defeat_flag):
+            self._emit_player_death()
+            self._end_turn(actions_resolved=0)
             return
 
         # 3. Parse input.
@@ -213,11 +230,7 @@ class TurnOrchestrator:
                 import traceback
 
                 traceback.print_exc()
-            state.turn_number += 1
-            self._emit(
-                TURN_ENDED,
-                {"turn_number": state.turn_number, "actions_resolved": 0},
-            )
+            self._end_turn(actions_resolved=0)
             return
 
         # 4. Emit input_received.
@@ -226,26 +239,33 @@ class TurnOrchestrator:
             {"raw_text": raw_text, "protagonist_id": protagonist_id},
         )
 
-        # 5. Get candidate hyper edges for the verb in the current anchor.
+        # 5. Get the episode's candidate hyper edges for the verb.
         anchor_id = state.get_entity(protagonist_id).spatial_anchor
         # Unreachable in normal gameplay — protagonist always has a
         # spatial_anchor after episode loading.
         if anchor_id is None:  # pragma: no cover
             anchor_id = ""
 
-        # Check for movement: verb "ir"/"abrir" with a target that matches a
+        # The answer to a closed passage is spoken text or, when the player
+        # says "open X with Y", whatever Y is.
+        said = parsed.text if parsed.text is not None else parsed.instrument
+        if parsed.verb in self._opening_verbs():
+            passage = self._graph.named_passage(parsed, anchor_id, state)
+            if passage is not None:
+                self._handle_opening(passage, protagonist_id, said)
+                return
+
+        # Check for movement: a movement verb whose target matches a
         # passage name.
         movement_edge = self._resolve_movement(parsed, anchor_id)
         if movement_edge is not None:
-            # _handle_movement already runs _post_action_checks on every
-            # path (valid move, danger death, blocked door) and emits the
-            # single turn_ended for this turn.
+            # _handle_movement closes the turn itself on every path.
             self._handle_movement(
-                movement_edge, protagonist_id, anchor_id, parsed.text
+                movement_edge, protagonist_id, anchor_id, said
             )
             return
 
-        candidates = self._graph.get_hyper_edges_for_verb(anchor_id, parsed.verb)
+        candidates = self._graph.get_hyper_edges_for_verb(parsed.verb)
 
         # 6. Validate clique for each candidate (priority desc).
         selected: HyperEdge | None = None
@@ -256,7 +276,6 @@ class TurnOrchestrator:
 
         # 7. No clique → error_output.
         if selected is None:
-            state.turn_number += 1
             self._emit(
                 ERROR_OUTPUT,
                 {
@@ -265,10 +284,7 @@ class TurnOrchestrator:
                     "protagonist_id": protagonist_id,
                 },
             )
-            self._emit(
-                TURN_ENDED,
-                {"turn_number": state.turn_number, "actions_resolved": 0},
-            )
+            self._end_turn(actions_resolved=0)
             return
 
         # 8. Emit action_attempted.
@@ -287,24 +303,26 @@ class TurnOrchestrator:
             },
         )
 
-        # 9. Bind generic entity operators to the validated target, never
-        # modifying the stored authoring templates.
+        # 9. Execute operators.  Bind wildcard operators to the resolved
+        # target so generic edges (e.g. ``dejar <item>``) act on the
+        # specific item the player named.
         resolved_target = self._graph.resolve_target_id(
-            selected.clique.target, parsed, state
+            selected.clique.target, parsed, self._state
         )
         ops_executed = self._execute_operators(
             selected.operators, protagonist_id, resolved_target
         )
 
-        has_effects = len(ops_executed) > 0
-
-        # 10. Emit action_output if the edge has output text.
-        if selected.output:
+        # 10. Emit action_output if the edge has output text.  A failed action
+        # was already reported as an error: never narrate it as a success.
+        if ops_executed is not None and selected.output:
             self._emit(
                 ACTION_OUTPUT,
                 {
                     "hyper_edge_id": selected.hyper_edge_id,
-                    "text": self._resolve_output(selected.output, resolved_target),
+                    "text": self._resolve_output(
+                        selected.output, resolved_target, parsed
+                    ),
                     "protagonist_id": protagonist_id,
                 },
             )
@@ -314,43 +332,14 @@ class TurnOrchestrator:
             ACTION_RESOLVED,
             {
                 "hyper_edge_id": selected.hyper_edge_id,
-                "operators_executed": ops_executed,
-                "has_effects": has_effects,
+                "operators_executed": ops_executed or [],
+                "has_effects": bool(ops_executed),
                 "protagonist_id": protagonist_id,
             },
         )
 
-        # 12. Evaluate goal.
-        if self._evaluate_goal():
-            # Goal met.  The _evaluate_goal method handles episode
-            # transition or game_completed internally.  Skip the
-            # post-action checks (goal was already handled, and we
-            # must not double-emit).
-            state.turn_number += 1
-            self._emit(
-                TURN_ENDED,
-                {"turn_number": state.turn_number, "actions_resolved": 1},
-            )
-            return
-
-        # 13. Check player_dead.
-        if state.get_flag("player_dead"):
-            self._emit(
-                GAME_OVER,
-                {"reason": "player_death", "turn_number": state.turn_number},
-            )
-            self._emit(
-                TURN_ENDED,
-                {"turn_number": state.turn_number, "actions_resolved": 1},
-            )
-            return
-
-        # 14. Emit turn_ended.
-        state.turn_number += 1
-        self._emit(
-            TURN_ENDED,
-            {"turn_number": state.turn_number, "actions_resolved": 1},
-        )
+        # 12-14. Goal, defeat, turn_ended.
+        self._finish_action()
 
     # ------------------------------------------------------------------
     # Private: validation
@@ -371,96 +360,184 @@ class TurnOrchestrator:
         operators: list[dict[str, object]],
         protagonist_id: str,
         resolved_target_id: str | None = None,
-    ) -> list[str]:
-        """Execute a list of operator dicts sequentially.
+    ) -> list[str] | None:
+        """Execute a list of operator dicts, all or nothing.
 
-        Each successful operator emits its state-change event.  On failure,
-        emits error_output and stops (no rollback of prior operators).
+        On success emits one state-change event per operator and returns the
+        executed operator types.  On failure the state is left untouched, a
+        single error_output is emitted and ``None`` is returned.
 
-        Returns the list of operator type strings that executed successfully.
+        A wildcard operator (``entity: "*"``) is bound to *resolved_target_id*
+        so a generic edge (e.g. ``dejar <item>``) acts on the specific entity
+        the player named.
         """
-        ops_executed: list[str] = []
-        for op_data in operators:
-            op_data = self._bind_wildcard_operator(op_data, resolved_target_id)
-            result = execute_operator(
-                self._state, op_data, protagonist_id, self._graph
-            )
-            op_type = op_data.get("type", "")
-
-            if result.success and result.events_payload is not None:
-                # Emit the state-change event for this operator.
-                event_type = _OP_PAYLOAD_TO_EVENT.get(op_type)
-                if event_type is None:  # pragma: no cover — unreachable for canonical operators
-                    # Fallback: detect from payload keys.  Unreachable for
-                    # the 5 canonical operators (all have entries above);
-                    # kept as a safety net for custom operators.
-                    payload_keys = tuple(sorted(result.events_payload.keys()))  # noqa
-                    event_type = _PAYLOAD_KEY_TO_EVENT.get(payload_keys)  # type: ignore[assignment]
-                if event_type:  # pragma: no branch — always truthy for canonical operators
-                    self._emit(
-                        event_type,
-                        {
-                            **result.events_payload,
-                            "hyper_edge_id": None,
-                        },
-                    )
-                ops_executed.append(op_type)
+        bound_ops: list[dict[str, object]] = []
+        nothing_to_move = False
+        for op in operators:
+            if op.get("entity") == EVERYTHING:
+                expanded = self._expand_everything(op, protagonist_id)
+                nothing_to_move = nothing_to_move or not expanded
+                bound_ops.extend(expanded)
             else:
-                # Operator failed → emit error and stop.
-                op_code = result.code
-                op_data = result.data
-                self._emit(
-                    ERROR_OUTPUT,
-                    {
-                        "error_code": "operator_failed",
-                        "data": (
-                            {"op_code": op_code, **op_data}
-                            if op_code
-                            else {}
-                        ),
-                        "protagonist_id": protagonist_id,
-                    },
+                bound_ops.append(
+                    self._bind_wildcard_operator(op, resolved_target_id)
                 )
-                return ops_executed
+        if nothing_to_move:
+            results = [OperatorResult(success=False, code="nothing_to_move")]
+        else:
+            results = execute_operator_sequence(
+                self._state, bound_ops, protagonist_id, self._graph
+            )
 
+        if results and not results[0].success:
+            failure = results[0]
+            self._emit(
+                ERROR_OUTPUT,
+                {
+                    "error_code": "operator_failed",
+                    "data": {"op_code": failure.code, **failure.data},
+                    "protagonist_id": protagonist_id,
+                },
+            )
+            return None
+
+        ops_executed: list[str] = []
+        for op, result in zip(bound_ops, results):
+            op_type = str(op["type"])
+            self._emit(
+                _OP_PAYLOAD_TO_EVENT[op_type],
+                {**(result.events_payload or {}), "hyper_edge_id": None},
+            )
+            ops_executed.append(op_type)
         return ops_executed
 
+    def _expand_everything(
+        self, op_data: dict[str, object], protagonist_id: str
+    ) -> list[dict[str, object]]:
+        """Return one operator per entity held by ``from_container``.
+
+        ``entity: "@all"`` acts on everything in that container; the
+        protagonists themselves are never part of it.
+        """
+        container = op_data.get("from_container")
+        if container == "player":
+            container = protagonist_id
+        elif container == "@anchor":
+            container = self._state.get_entity(protagonist_id).spatial_anchor
+        return [
+            {**op_data, "entity": entity.entity_id}
+            for entity in self._state.get_entities_in_container(str(container))
+            if entity.entity_id not in self._state.player_controlled_entities
+        ]
+
     def _bind_wildcard_operator(
-        self, op_data: dict[str, object], resolved_target_id: str | None
+        self,
+        op_data: dict[str, object],
+        resolved_target_id: str | None,
     ) -> dict[str, object]:
-        """Bind only entity='*'; leave unresolved operators to normal validation."""
-        if resolved_target_id is None or op_data.get("entity") != "*":
+        """Return *op_data* with ``entity: "*"`` bound to the resolved target.
+
+        A generic edge (``target: "*"``) can declare an operator with
+        ``entity: "*"``; the engine substitutes the concrete entity the
+        player named.  When no target resolved, the operator is returned
+        unchanged and will fail with ``entity_not_found`` downstream.
+        """
+        if resolved_target_id is None:
             return op_data
-        return {**op_data, "entity": resolved_target_id}
+        if op_data.get("entity") != "*":
+            return op_data
+        bound = dict(op_data)
+        bound["entity"] = resolved_target_id
+        return bound
 
-    def _resolve_output(self, output: str, resolved_target_id: str | None) -> str:
-        """Substitute authored identity/component tokens once, after operators.
+    def _resolve_output(
+        self,
+        output: str,
+        resolved_target_id: str | None,
+        parsed: ParsedCommand,
+    ) -> str:
+        """Resolve ``{placeholder}`` tokens in an edge's output text.
 
-        Targetless or missing targets fall back to the active actor's current
-        anchor. Unknown tokens and non-token text remain exactly as authored.
-        Components override identity keys; no world-specific formatting occurs.
+        Placeholders are resolved against the target entity's components
+        (``{description}``, ``{weight}``, and any other component the world
+        defines) plus the entity's ``name``, ``entity_id`` and ``type``.
+        When the edge matched no target (e.g. a ``mirar``/look command with
+        no object), placeholders resolve against the protagonist's current
+        anchor (the room the player is standing in), so ``{description}``
+        describes the room.  A target that names a passage resolves
+        ``{name}`` and ``{description}`` against it.  ``{said_target}`` is
+        the target as the player said it.  Unknown placeholders are left
+        untouched.
+
+        This is a GENERIC mechanism — the engine does not know what ``mirar``
+        or ``ver`` mean; it merely substitutes component values that the
+        world author references.
         """
         if "{" not in output:
             return output
-        target = self._state.entities.get(resolved_target_id)
+        target = None
+        if resolved_target_id is not None:
+            try:
+                target = self._state.get_entity(resolved_target_id)
+            except KeyError:
+                target = None
         if target is None:
+            # Fall back to the protagonist's current anchor (the room).
             anchor_id = self._state.get_entity(
                 self._state.active_protagonist_id
             ).spatial_anchor
-            target = self._state.entities.get(anchor_id)
+            if anchor_id is not None:
+                try:
+                    target = self._state.get_entity(anchor_id)
+                except KeyError:
+                    target = None
         if target is None:
             return output
-        values = {
+
+        values: dict[str, str] = {
             "name": str(target.name),
             "entity_id": target.entity_id,
             "type": str(target.type),
         }
-        values.update({key: str(value) for key, value in target.components.items()})
-        return re.sub(
-            r"\{(\w+)\}",
-            lambda match: values.get(match.group(1), match.group(0)),
-            output,
-        )
+        for key, value in target.components.items():
+            values[key] = str(value)
+
+        # ``{contents}`` lists the visible Things in the current room
+        # (co-located entities + passage names), like the original game's
+        # "Usted ve:" listing.
+        anchor_id = self._state.get_entity(
+            self._state.active_protagonist_id
+        ).spatial_anchor
+        if anchor_id is not None:  # pragma: no branch — output always resolves in a room
+            visible_names: list[str] = []
+            for eid, ent in sorted(self._state.entities.items()):
+                if (
+                    ent.spatial_anchor == anchor_id
+                    and eid != self._state.active_protagonist_id
+                    and eid != anchor_id
+                ):
+                    visible_names.append(str(ent.name))
+            for edge in self._graph.get_visible_edges(anchor_id, self._state):
+                # Passage names are snake_case; display them humanized.
+                display = edge.passage_name.replace("_", " ")
+                display = display[0].upper() + display[1:] if display else display  # pragma: no branch — names are non-empty
+                if display not in visible_names:
+                    visible_names.append(display)
+            values["contents"] = ", ".join(visible_names)
+            if resolved_target_id is None:
+                passage = self._graph.named_passage(
+                    parsed, anchor_id, self._state
+                )
+                if passage is not None:
+                    values["name"] = passage.passage_name.replace("_", " ")
+                    values["description"] = passage.passage_description
+        values["said_target"] = parsed.target or ""
+
+        def _replace(match: re.Match[str]) -> str:
+            name = match.group(1)
+            return values.get(name, match.group(0))
+
+        return re.sub(r"\{(\w+)\}", _replace, output)
 
     # ------------------------------------------------------------------
     # Private: goal evaluation
@@ -478,6 +555,9 @@ class TurnOrchestrator:
             return False
 
         goal = self._goal_evaluator._conditions
+        self._execute_operators(
+            goal.side_effects, self._state.active_protagonist_id
+        )
 
         # Emit episode_completed.
         self._emit(
@@ -506,13 +586,18 @@ class TurnOrchestrator:
             self._emit(
                 GAME_COMPLETED,
                 {
-                    "world_id": "",
+                    "world_id": self._world_id,
                     "total_turns": self._state.turn_number,
                 },
             )
         else:
-            # Transition succeeded — replace the graph reference.
+            # Transition succeeded — replace the graph reference and bind
+            # the next episode's goal evaluator so the new episode is
+            # evaluated against its OWN goal conditions (REQ-GOAL-001).
             self._graph = new_graph  # type: ignore[assignment]
+            self._goal_evaluator = self._episode_manager.goal_evaluator_for(
+                self._state.current_episode_id
+            )
 
         return True
 
@@ -531,7 +616,77 @@ class TurnOrchestrator:
             return None
         if anchor_id == "":  # pragma: no cover — unreachable (see above)
             return None
-        return self._graph.get_macro_edge_by_passage_name(anchor_id, parsed.target)
+        return self._graph.named_passage(parsed, anchor_id, self._state)
+
+    def _handle_opening(
+        self, edge: MacroEdge, protagonist_id: str, text: str | None
+    ) -> None:
+        """Open a passage without crossing it (only its text gate counts)."""
+        self._emit(
+            ACTION_ATTEMPTED,
+            {
+                "hyper_edge_id": edge.macro_edge_id,
+                "clique": {
+                    "subject": protagonist_id,
+                    "verb": "abrir",
+                    "target": edge.passage_name,
+                },
+                "protagonist_id": protagonist_id,
+            },
+        )
+        gate = self._graph.try_text(edge, self._state, text)
+        if not gate.is_valid:
+            # Failing to open is never fatal: nobody has crossed anything.
+            self._emit_blocked(gate, protagonist_id)
+            self._end_turn(actions_resolved=0)
+            return
+        if not gate.opens:
+            self._emit(
+                ERROR_OUTPUT,
+                {
+                    "error_code": "already_open",
+                    "data": gate.data,
+                    "protagonist_id": protagonist_id,
+                },
+            )
+            self._end_turn(actions_resolved=0)
+            return
+        self._open_passages(edge, gate.opens, crossing=False)
+        self._emit(
+            ACTION_RESOLVED,
+            {
+                "hyper_edge_id": edge.macro_edge_id,
+                "operators_executed": [],
+                "has_effects": True,
+                "protagonist_id": protagonist_id,
+            },
+        )
+        self._finish_action()
+
+    def _open_passages(
+        self, edge: MacroEdge, opened: tuple[str, ...], crossing: bool
+    ) -> None:
+        """Record *opened* passages in the state and announce them."""
+        self._state.opened_passages.update(opened)
+        self._emit(
+            PASSAGE_OPENED,
+            {
+                "passage_name": edge.passage_name,
+                "macro_edge_ids": list(opened),
+                "crossing": crossing,
+            },
+        )
+
+    def _emit_blocked(self, gate: MacroGateResult, protagonist_id: str) -> None:
+        """Report a passage that does not let the protagonist through."""
+        self._emit(
+            ERROR_OUTPUT,
+            {
+                "error_code": "blocked",
+                "data": {**gate.data, "gate_code": gate.gate_code},
+                "protagonist_id": protagonist_id,
+            },
+        )
 
     def _handle_movement(
         self,
@@ -567,47 +722,38 @@ class TurnOrchestrator:
 
         if not gate.is_valid:
             if gate.is_fatal:
-                # Fatal gate → game_over with stable reason code.  The
-                # world-authored death_message flows through gate.data so a
-                # narrator can render it (structured + data, never a string
-                # constructed by the engine).
+                # Fatal gate → defeat, recorded in state like any other flag
+                # change.  The world-authored death_message flows through
+                # gate.data so a narrator can render it (structured + data,
+                # never a string constructed by the engine).
+                self._state.set_flag(self._defeat_flag, True)
                 self._emit(
-                    GAME_OVER,
+                    FLAG_SET,
                     {
-                        "reason": "player_death",
-                        "turn_number": self._state.turn_number,
-                        **gate.data,
+                        "flag_name": self._defeat_flag,
+                        "old_value": False,
+                        "new_value": True,
+                        "hyper_edge_id": None,
                     },
                 )
-                self._emit(
-                    TURN_ENDED,
-                    {
-                        "turn_number": self._state.turn_number,
-                        "actions_resolved": 0,
-                    },
-                )
+                self._emit_player_death(gate.data)
             else:
                 # Non-fatal block → error_output with full gate data.
-                blocked_data: dict[str, object] = {
-                    **gate.data,
-                    "gate_code": gate.gate_code,
-                }
-                self._emit(
-                    ERROR_OUTPUT,
-                    {
-                        "error_code": "blocked",
-                        "data": blocked_data,
-                        "protagonist_id": protagonist_id,
-                    },
-                )
-                self._emit(
-                    TURN_ENDED,
-                    {
-                        "turn_number": self._state.turn_number,
-                        "actions_resolved": 0,
-                    },
-                )
+                self._emit_blocked(gate, protagonist_id)
+            self._end_turn(actions_resolved=0)
             return
+
+        if gate.opens:
+            self._open_passages(edge, gate.opens, crossing=True)
+        if edge.crossing_text:
+            self._emit(
+                ACTION_OUTPUT,
+                {
+                    "hyper_edge_id": edge.macro_edge_id,
+                    "text": edge.crossing_text,
+                    "protagonist_id": protagonist_id,
+                },
+            )
 
         # Apply movement: TELEPORT protagonist.
         from_anchor = current_anchor
@@ -625,11 +771,15 @@ class TurnOrchestrator:
         )
 
         # Emit entity_entered.
+        try:
+            entered_room_name = self._state.get_entity(edge.to_anchor).name
+        except KeyError:
+            entered_room_name = edge.to_anchor
         self._emit(
             ENTITY_ENTERED,
             {
                 "entity_id": protagonist_id,
-                "entity_name": protagonist.name,
+                "entity_name": entered_room_name,
                 "from_anchor_id": from_anchor,
                 "to_anchor_id": edge.to_anchor,
                 "protagonist_id": protagonist_id,
@@ -647,7 +797,7 @@ class TurnOrchestrator:
             },
         )
 
-        self._post_action_checks(protagonist_id)
+        self._finish_action()
 
     # ------------------------------------------------------------------
     # Private: system commands (vocabulary-driven)
@@ -708,6 +858,71 @@ class TurnOrchestrator:
                 surfaces.add(s.lower())
         return surfaces
 
+    def save_game(self, slot: str) -> bool:
+        """Store the game in *slot*; tell the player and the caller how it went."""
+        if self._save_system is None:
+            return self._saving_failed("no_repository", command="save")
+        turn_number = self._state.turn_number
+        try:
+            self._save_system.save(slot, turn_number)
+        except RepositoryError as exc:
+            return self._saving_failed(
+                "save_failed", slot=slot, reason=str(exc)
+            )
+        self._emit(GAME_SAVED, {"save_slot": slot, "turn_number": turn_number})
+        return True
+
+    def load_game(self, slot: str) -> bool:
+        """Continue the game in *slot*; if it fails, the current one goes on."""
+        if self._save_system is None:
+            return self._saving_failed("no_repository", command="load")
+        state = self._state
+        try:
+            graph = self._save_system.load(slot, state)
+        except IncompatibleSaveError as exc:
+            return self._saving_failed(
+                "save_incompatible", slot=slot, reason=str(exc)
+            )
+        except RepositoryError as exc:
+            return self._saving_failed(
+                "load_failed", slot=slot, reason=str(exc)
+            )
+        if graph is None:
+            return self._saving_failed("missing_slot", slot=slot)
+
+        self._graph = graph
+        self._goal_evaluator = self._episode_manager.goal_evaluator_for(
+            state.current_episode_id
+        )
+        self._emit(
+            GAME_LOADED, {"save_slot": slot, "turn_number": state.turn_number}
+        )
+        # Show the player where the game was left.
+        anchor = state.get_entity(state.active_protagonist_id).spatial_anchor
+        if anchor is not None and state.entity_exists(anchor):
+            self._emit(
+                ENTITY_ENTERED,
+                {
+                    "entity_id": state.active_protagonist_id,
+                    "entity_name": state.get_entity(anchor).name,
+                    "from_anchor_id": None,
+                    "to_anchor_id": anchor,
+                    "protagonist_id": state.active_protagonist_id,
+                },
+            )
+        return True
+
+    def _saving_failed(self, error_code: str, **data: Any) -> bool:
+        self._emit(
+            ERROR_OUTPUT,
+            {
+                "error_code": error_code,
+                "data": data,
+                "protagonist_id": self._state.active_protagonist_id,
+            },
+        )
+        return False
+
     def _handle_system_command(
         self, raw_text: str, kind: str, protagonist_id: str
     ) -> None:
@@ -729,91 +944,14 @@ class TurnOrchestrator:
             )
             return
 
-        if kind == "save":
-            if self._repository is None or self._save_system is None:
-                self._emit(
-                    ERROR_OUTPUT,
-                    {
-                        "error_code": "no_repository",
-                        "data": {"command": "save"},
-                        "protagonist_id": protagonist_id,
-                    },
-                )
-                return
-
+        if kind in ("save", "load"):
             slot = _parse_save_slot(lower, surfaces=self._get_save_surfaces())
-            if slot is None:
-                self._emit(
-                    ERROR_OUTPUT,
-                    {
-                        "error_code": "invalid_slot",
-                        "data": {"slot": lower},
-                        "protagonist_id": protagonist_id,
-                    },
-                )
-                return
-
-            self._emit(
-                GAME_SAVED,
-                {
-                    "save_slot": slot,
-                    "turn_number": state.turn_number,
-                },
-            )
-            return
-
-        if kind == "load":
-            if self._repository is None or self._save_system is None:
-                self._emit(
-                    ERROR_OUTPUT,
-                    {
-                        "error_code": "no_repository",
-                        "data": {"command": "load"},
-                        "protagonist_id": protagonist_id,
-                    },
-                )
-                return
-
-            slot = _parse_save_slot(lower, surfaces=self._get_save_surfaces())
-            if slot is None:
-                self._emit(
-                    ERROR_OUTPUT,
-                    {
-                        "error_code": "invalid_slot",
-                        "data": {"slot": lower},
-                        "protagonist_id": protagonist_id,
-                    },
-                )
-                return
-
-            # Reject missing slot — no snapshot AND no events.
-            snapshot = self._repository.load_latest_snapshot(slot)
-            if snapshot is None:
-                events = self._repository.get_event_log(since_turn=0)
-                if not events:
-                    self._emit(
-                        ERROR_OUTPUT,
-                        {
-                            "error_code": "missing_slot",
-                            "data": {"slot": slot},
-                            "protagonist_id": protagonist_id,
-                        },
-                    )
-                    return
-
-            # Replay state — the save system emits SAVE_REPLAY_STARTED/ENDED
-            # and mutates state in place.
-            self._state = self._save_system.replay_state(
-                self._state, slot, self._graph
-            )
-
-            self._emit(
-                GAME_LOADED,
-                {
-                    "save_slot": slot,
-                    "turn_number": state.turn_number,
-                },
-            )
+            if self._save_system is not None and slot is None:
+                self._saving_failed("invalid_slot", slot=lower)
+            elif kind == "save":
+                self.save_game(slot or "")
+            else:
+                self.load_game(slot or "")
             return
 
         if kind == "switch":
@@ -864,10 +1002,26 @@ class TurnOrchestrator:
             return
 
         if kind == "wait":
-            # No-op — pass turn silently. Still emit turn_structure events.
+            # No-op that consumes a turn.
+            self._end_turn(actions_resolved=0)
+            return
+
+        if kind == "inventory":
+            carried = state.get_player_inventory(protagonist_id)
+            weight = state.get_inventory_weight(protagonist_id)
+            capacity = inventory_capacity(state.get_entity(protagonist_id))
             self._emit(
-                TURN_ENDED,
-                {"turn_number": state.turn_number, "actions_resolved": 0},
+                INVENTORY_LISTED,
+                {
+                    "items": ", ".join(e.name for e in carried),
+                    "entity_ids": [e.entity_id for e in carried],
+                    "weight": weight,
+                    "weighed_items": ", ".join(
+                        f"{e.name} ({e.components.get(WEIGHT) or 0})"
+                        for e in carried
+                    ),
+                    "remaining": None if capacity is None else capacity - weight,
+                },
             )
             return
 
@@ -890,35 +1044,42 @@ class TurnOrchestrator:
             return
 
     # ------------------------------------------------------------------
-    # Private: post-action checks (goal evaluation + player_dead)
+    # Private: turn closing (shared by hyper edges and movement)
     # ------------------------------------------------------------------
 
-    def _post_action_checks(self, protagonist_id: str) -> None:
-        """Run player_dead check after an action (movement handler).
+    def _finish_action(self) -> None:
+        """Close a turn whose action resolved: goal, defeat, turn_ended.
 
-        Goal evaluation is handled separately in ``execute_turn``.
+        The goal wins over a defeat caused by the same action (rule T5).
         """
-        state = self._state
+        if not self._evaluate_goal() and self._state.get_flag(
+            self._defeat_flag
+        ):
+            self._emit_player_death()
+        self._end_turn(actions_resolved=1)
 
-        # Player dead check.  Unreachable during movement (movement is
-        # pure TELEPORT with no operators that set player_dead).  This
-        # check is tested through execute_turn's step 13 for micro actions.
-        if state.get_flag("player_dead"):
-            self._emit(
-                GAME_OVER,
-                {"reason": "player_death", "turn_number": state.turn_number},
-            )
-            self._emit(
-                TURN_ENDED,
-                {"turn_number": state.turn_number, "actions_resolved": 1},
-            )
-            return
+    def _emit_player_death(
+        self, data: dict[str, object] | None = None
+    ) -> None:
+        """Emit game_over for a defeat, with optional world-authored data."""
+        self._emit(
+            GAME_OVER,
+            {
+                "reason": "player_death",
+                "turn_number": self._state.turn_number,
+                **(data or {}),
+            },
+        )
 
-        # Advance turn and emit turn_ended.
-        state.turn_number += 1
+    def _end_turn(self, actions_resolved: int) -> None:
+        """Advance the turn counter and emit the turn's single turn_ended."""
+        self._state.turn_number += 1
         self._emit(
             TURN_ENDED,
-            {"turn_number": state.turn_number, "actions_resolved": 1},
+            {
+                "turn_number": self._state.turn_number,
+                "actions_resolved": actions_resolved,
+            },
         )
 
     # ------------------------------------------------------------------

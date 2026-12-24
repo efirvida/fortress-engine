@@ -1,9 +1,11 @@
-entity_id: "sabio"
-type: "npc"
-name: "sabio"
+entity_id: sabio
+type: npc
+name: Sabio
 components:
-  description: "Un hombre pequeño con espejuelos enormes, muy distraído haciendo un anillo de papel algo torcido en medio del caos."
-  is_troll: true
-  wants_item: "esqueleto_de_murcielago"
-  gift_flag: "sabio_happy"
-spatial_anchor: "choza_del_sabio"
+  description: Es sabio es un hombre pequeño. Lleva unos espejuelos que cubren casi todo su rostro
+  portable: false
+  alive: true
+  speech: 'El sabio está muy distraído haciendo un anillo de papel algo torcido. '
+  accepts_gifts: true
+  guard: false
+spatial_anchor: choza_del_sabio

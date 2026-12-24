@@ -1,0 +1,242 @@
+- hyper_edge_id: he_preguntar_monstruo
+  name: Preguntar a Monstruo después del regalo
+  priority: 20
+  clique:
+    subject: player
+    verb: preguntar
+    target: monstruo
+    flag: monstruo_happy
+  operators: []
+  output: |-
+    ¡Tú cuidarte de Hechicero! ¡Hechicero ser malo! ¡Malo! ¡Muy malo!
+    Hechicero puso yo feo. A tú no poner feo... ¡A tú arrancal tripa, sacal ojo, rompel hueso y echal dragrón hambroso!
+    Yo consejo tú: Busca espada Marmidosa... ¡y pincha todo!
+- hyper_edge_id: he_preguntar_gato
+  name: Preguntar a Gato después del regalo
+  priority: 20
+  clique:
+    subject: player
+    verb: preguntar
+    target: gato
+    flag: gato_happy
+  operators: []
+  output: La piedra verde te servirá para romper la segunda muralla.
+- hyper_edge_id: he_preguntar_caronte
+  name: Preguntar a Caronte después del regalo
+  priority: 20
+  clique:
+    subject: player
+    verb: preguntar
+    target: caronte
+    flag: caronte_happy
+  operators: []
+  output: Dentro del blanco está la llave de la muralla.
+- hyper_edge_id: he_preguntar_jardinero
+  name: Preguntar a Jardinero después del regalo
+  priority: 20
+  clique:
+    subject: player
+    verb: preguntar
+    target: jardinero
+    flag: jardinero_happy
+  operators: []
+  output: En tu camino encontrarás varios anillos. Debes guardar el que tú consideres más apropiado,
+    el que se ajuste más a tu espíritu y a tu empresa. Los otros anillos solo te traerán peligros
+    y muerte. Elige bien.
+- hyper_edge_id: he_preguntar_dinosaurio
+  name: Preguntar a Dinosaurio después del regalo
+  priority: 20
+  clique:
+    subject: player
+    verb: preguntar
+    target: dinosaurio
+    flag: dinosaurio_happy
+  operators: []
+  output: |-
+    Maúllale al gato.
+    Usted se sonríe. Es una respuesta típica en un cachorro de dinosaurio.
+- hyper_edge_id: he_preguntar_dragon
+  name: Preguntar a Dragon después del regalo
+  priority: 20
+  clique:
+    subject: player
+    verb: preguntar
+    target: dragon
+    flag: dragon_happy
+  operators: []
+  output: 'Las palabras mágicas para entrar en el cuarto del tesoro son: "Omicuos Ihanti".'
+- hyper_edge_id: he_preguntar_juglar
+  name: Preguntar a Juglar después del regalo
+  priority: 20
+  clique:
+    subject: player
+    verb: preguntar
+    target: juglar
+    flag: juglar_happy
+  operators: []
+  output: Lleva algo de la fragua de Vulcano al bajar a las Catacumbas.
+- hyper_edge_id: he_preguntar_doncella_del_lago
+  name: Preguntar a Doncella del Lago después del regalo
+  priority: 20
+  clique:
+    subject: player
+    verb: preguntar
+    target: doncella_del_lago
+    flag: doncella_del_lago_happy
+  operators: []
+  output: Las dos partes del manuscrito están guardadas en la Torre de Cristal. Y cuando vayas en
+    busca de la segunda parte, lleva el triángulo contigo.
+- hyper_edge_id: he_preguntar_pordiosero
+  name: Preguntar a Pordiosero después del regalo
+  priority: 20
+  clique:
+    subject: player
+    verb: preguntar
+    target: pordiosero
+    flag: pordiosero_happy
+  operators: []
+  output: Si el Ogro se baña, se muere.
+- hyper_edge_id: he_preguntar_obispo
+  name: Preguntar a Obispo después del regalo
+  priority: 20
+  clique:
+    subject: player
+    verb: preguntar
+    target: obispo
+    flag: obispo_happy
+  operators: []
+  output: Solo con el Talismán de Nieve podrás entrar hasta Marmidosa.
+- hyper_edge_id: he_preguntar_camello
+  name: Preguntar a Camello después del regalo
+  priority: 20
+  clique:
+    subject: player
+    verb: preguntar
+    target: camello
+    flag: camello_happy
+  operators: []
+  output: Las dos últimas letras del segundo nombre de la Hija del Hechicero son "KA".
+- hyper_edge_id: he_preguntar_monje
+  name: Preguntar a Monje después del regalo
+  priority: 20
+  clique:
+    subject: player
+    verb: preguntar
+    target: monje
+    flag: monje_happy
+  operators: []
+  output: Para descender por el precipicio debes llevar algo que amortigüe el golpe al final.
+- hyper_edge_id: he_preguntar_horante
+  name: Preguntar a Horante después del regalo
+  priority: 20
+  clique:
+    subject: player
+    verb: preguntar
+    target: horante
+    flag: horante_happy
+  operators: []
+  output: Busca las dos mitades del Manuscrito de los Horantes y descífralo. Luego coloca las marcas
+    para abrir la Fortaleza.
+- hyper_edge_id: he_preguntar_sabio
+  name: Preguntar a Sabio después del regalo
+  priority: 20
+  clique:
+    subject: player
+    verb: preguntar
+    target: sabio
+    flag: sabio_happy
+  operators: []
+  output: De todas las cosas sobre la tierra, la que más me fascina es la cinta de Moebius. Empiezas
+    a recorrerla por adentro y cuando vienes a ver... ¡estás afuera!
+- hyper_edge_id: he_preguntar_labrador
+  name: Preguntar a Labrador después del regalo
+  priority: 20
+  clique:
+    subject: player
+    verb: preguntar
+    target: labrador
+    flag: labrador_happy
+  operators: []
+  output: |-
+    El Labrador lo mira y le dice:
+    "No siempre las cosas son lo que parecen. La realidad tiene muchas caras y nunca sabemos si estamos mirando la verdadera. Mantén tu mente abierta".
+- hyper_edge_id: he_preguntar_encapuchado
+  name: Preguntar a Encapuchado después del regalo
+  priority: 20
+  clique:
+    subject: player
+    verb: preguntar
+    target: encapuchado
+    flag: encapuchado_happy
+  operators: []
+  output: El nombre de la hija del Hechicero tiene ocho letras, una está repetida tres veces y otra
+    dos.
+- hyper_edge_id: he_preguntar_guardian
+  name: Preguntar a Guardián después del regalo
+  priority: 20
+  clique:
+    subject: player
+    verb: preguntar
+    target: guardian
+    flag: guardian_happy
+  operators: []
+  output: El anciano le cuenta una historia incoherente sobre un héroe que derrota a una serpiente
+    gigante armado de una aguja.
+- hyper_edge_id: he_preguntar_hechicero
+  name: Preguntar a Hechicero después del regalo
+  priority: 20
+  clique:
+    subject: player
+    verb: preguntar
+    target: hechicero
+    flag: hechicero_happy
+  operators: []
+  output: "El Hechicero le sonríe y le dice: \n\"No soy tu enemigo. Es mi hija quien ha elaborado\
+    \ este diabólico plan para eliminarnos. Rompe la carta que te dejó en la Torre de Cristal y ocurrirá\
+    \ un milagro.\""
+- hyper_edge_id: he_preguntar_ser_vivo
+  name: Preguntar a alguien
+  priority: 10
+  clique:
+    subject: player
+    verb: preguntar
+    target: '*'
+    component:
+      alive: true
+  operators: []
+  output: '{speech}'
+- hyper_edge_id: he_preguntar_cosa
+  name: Preguntar a una cosa
+  priority: 7
+  clique:
+    subject: player
+    verb: preguntar
+    target: '*'
+  operators: []
+  output: ¿Hablando solo?
+- hyper_edge_id: he_preguntar_pasaje
+  name: Preguntar a una puerta
+  priority: 6
+  clique:
+    subject: player
+    verb: preguntar
+    target: '@passage'
+  operators: []
+  output: ¿Hablando solo?
+- hyper_edge_id: he_preguntar_nadie
+  name: Preguntar sin decir a quién
+  priority: 5
+  clique:
+    subject: player
+    verb: preguntar
+    target: '@none'
+  operators: []
+  output: Complete la oración. No sea ambiguo.
+- hyper_edge_id: he_preguntar_ausente
+  name: Preguntar a quien no está
+  priority: 0
+  clique:
+    subject: player
+    verb: preguntar
+  operators: []
+  output: '"{said_target}" no está aquí.'

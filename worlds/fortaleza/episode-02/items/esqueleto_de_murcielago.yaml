@@ -1,7 +1,7 @@
-entity_id: "esqueleto_de_murcielago"
-type: "item"
-name: "Esqueleto de Murciélago"
+entity_id: esqueleto_de_murcielago
+type: item
+name: Esqueleto de Murciélago
 components:
+  description: Usted se alegra de que sea solo el esqueleto. Mide tres metros de ala a ala.
   weight: 7
-  description: "3 metros de ala a ala. Útil para dar al Sabio en su choza."
-spatial_anchor: "catacumbas"
+spatial_anchor: catacumbas

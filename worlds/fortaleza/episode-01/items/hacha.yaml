@@ -1,7 +1,7 @@
-entity_id: "hacha"
-type: "item"
-name: "hacha"
+entity_id: hacha
+type: item
+name: Hacha
 components:
-  weight: 5
-  description: "Un hacha de leña con el filo todavía brillante."
-spatial_anchor: "cuarto_de_los_vendajes"
+  description: Está muy afilada.
+  weight: 10
+spatial_anchor: almacenes

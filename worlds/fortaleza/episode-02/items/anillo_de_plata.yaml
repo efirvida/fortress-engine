@@ -1,7 +1,7 @@
-entity_id: "anillo_de_plata"
-type: "item"
-name: "Anillo de plata"
+entity_id: anillo_de_plata
+type: item
+name: Anillo de plata
 components:
+  description: Es muy brillante.
   weight: 1
-  description: "Muy brillante. NO llevar durante La Prueba."
-spatial_anchor: "comienzo_de_las_cataratas"
+spatial_anchor: comienzo_de_las_cataratas

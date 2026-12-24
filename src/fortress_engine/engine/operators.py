@@ -105,9 +105,22 @@ def execute_transfer(
 
     Weight validation is applied **only** when the destination is the active
     protagonist's inventory.  Other containers are unrestricted.
+
+    ``to_container == "@anchor"`` resolves to the protagonist's current
+    spatial anchor at execution time (used by generic ``dejar <item>``
+    edges so the item lands in the room the player is standing in).
     """
     entity_id = op.entity
     to_container = op.to_container
+
+    if to_container == "@anchor":
+        protagonist = state.get_entity(protagonist_id)
+        to_container = protagonist.spatial_anchor
+
+    from_container = op.from_container
+    if from_container == "@anchor":
+        protagonist = state.get_entity(protagonist_id)
+        from_container = protagonist.spatial_anchor
 
     if not state.entity_exists(entity_id):
         return OperatorResult(
@@ -120,13 +133,13 @@ def execute_transfer(
 
     # --- container validation --------------------------------------
     if (
-        op.from_container is not None
-        and entity.spatial_anchor != op.from_container
+        from_container is not None
+        and entity.spatial_anchor != from_container
     ):
         return OperatorResult(
             success=False,
             code="entity_not_in_container",
-            data={"entity_id": entity_id, "container_id": op.from_container},
+            data={"entity_id": entity_id, "container_id": from_container},
         )
 
     if to_container is not None and not state.entity_exists(to_container):
@@ -146,7 +159,7 @@ def execute_transfer(
                 data={"entity_id": entity_id},
             )
 
-        item_weight: int = entity.components.get(WEIGHT, 0)
+        item_weight: int = entity.components.get(WEIGHT) or 0
 
         protagonist = state.get_entity(protagonist_id)
         max_capacity = inventory_capacity(protagonist)
@@ -184,7 +197,7 @@ def execute_transfer(
         success=True,
         events_payload={
             "entity_id": entity_id,
-            "from_container_id": op.from_container,
+            "from_container_id": from_container,
             "to_container_id": to_container,
         },
     )
@@ -274,6 +287,7 @@ def execute_combine(
         events_payload={
             "input_entity_ids": list(op.input_entities),
             "output_entity_id": op.output_entity,
+            "anchor_id": anchor_id,
         },
     )
 
@@ -346,6 +360,12 @@ _OP_TO_CLASS: dict[str, type] = {
 }
 
 
+# Fields where the special value "player" is resolved.
+_ENTITY_FIELDS: frozenset[str] = frozenset(
+    {"entity", "from_container", "to_container", "from_anchor", "to_anchor"}
+)
+
+
 def operator_from_dict(data: dict[str, Any]) -> Operator:
     """Convert a plain dict to the corresponding operator dataclass.
 
@@ -402,7 +422,15 @@ def execute_operator(
             data={"op_type": op_type},
         )
 
-    op = operator_from_dict(op_data)
+    # "player" names the active protagonist, as in cliques.
+    op = operator_from_dict(
+        {
+            key: protagonist_id
+            if key in _ENTITY_FIELDS and value == "player"
+            else value
+            for key, value in op_data.items()
+        }
+    )
 
     if isinstance(op, TransferOp):
         return execute_transfer(state, op, protagonist_id)
@@ -435,3 +463,43 @@ def execute_operator(
             code="unhandled_operator",
             data={"op_type": op_type},
         )
+
+
+def execute_operator_sequence(
+    state: WorldState,
+    operators: list[dict[str, Any]],
+    protagonist_id: str,
+    graph: DualGraphEngine | None,
+) -> list[OperatorResult]:
+    """Execute *operators* in order, all or nothing.
+
+    Returns one successful result per operator.  When one fails, *state* is
+    restored in place and the returned list holds only the failed result.
+    An operator that raises also restores *state* before propagating.
+    """
+    # Operators only rebind anchors, component keys and flags, so shallow
+    # copies are enough to undo them.
+    entities = [
+        (e, e.spatial_anchor, dict(e.components))
+        for e in state.entities.values()
+    ]
+    flags = dict(state.flag_book)
+
+    results: list[OperatorResult] = []
+    committed = False
+    try:
+        for op_data in operators:
+            result = execute_operator(state, op_data, protagonist_id, graph)
+            if not result.success:
+                return [result]
+            results.append(result)
+        committed = True
+        return results
+    finally:
+        if not committed:
+            for entity, anchor, components in entities:
+                entity.spatial_anchor = anchor
+                entity.components.clear()
+                entity.components.update(components)
+            state.flag_book.clear()
+            state.flag_book.update(flags)

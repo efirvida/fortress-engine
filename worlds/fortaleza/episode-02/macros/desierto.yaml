@@ -1,0 +1,25 @@
+- macro_edge_id: me_desierto_camino
+  from_anchor: desierto
+  to_anchor: orilla_del_lago
+  direction: unidirectional
+  passage_name: Camino
+  passage_description: 'El camino se pierde como una serpiente en la rectitud del horizonte. '
+  forbids_item: talisman_de_nieve
+  death_message: Usted llevaba un objeto que le impidió cruzar.
+  crossing_text: Usted nota como el paisaje va cambiando a medida que avanza. El desierto va perdiendo
+    terreno y cada vez hay más vegetación.
+- macro_edge_id: me_desierto_puerta
+  from_anchor: desierto
+  to_anchor: catedral
+  direction: unidirectional
+  passage_name: Puerta
+  passage_description: Es la puerta de salida de la Catedral.
+  crossing_text: Usted entra a la Catedral
+- macro_edge_id: me_desierto_avenida_flores
+  from_anchor: desierto
+  to_anchor: extenso_valle
+  direction: unidirectional
+  passage_name: Avenida de las flores
+  passage_description: Toda la avenida está sembrada de flores carnívoras.
+  crossing_text: Usted se ve obligado a echarse a correr para escapar de los constantes mordiscos.
+  revealed_by: muralla_desierto_roto

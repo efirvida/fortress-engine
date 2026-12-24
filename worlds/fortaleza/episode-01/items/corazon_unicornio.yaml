@@ -1,7 +1,7 @@
-entity_id: "corazon_unicornio"
-type: "item"
-name: "corazón de unicornio"
+entity_id: corazon_unicornio
+type: item
+name: Corazón de unicornio
 components:
-  weight: 2
-  description: "Un corazón de unicornio que aún late débilmente, guardado en un cofrecillo."
-spatial_anchor: "alcoba_de_la_doncella"
+  description: Aún late.
+  weight: 1
+spatial_anchor: alcoba_de_la_doncella

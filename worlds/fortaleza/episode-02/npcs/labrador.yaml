@@ -1,9 +1,11 @@
-entity_id: "labrador"
-type: "npc"
-name: "labrador"
+entity_id: labrador
+type: npc
+name: Labrador
 components:
-  description: "Un hombre robusto y maltratado quejándose del cansancio. Demasiada tierra para una sola persona."
-  is_troll: true
-  wants_item: "bolsa_de_semillas"
-  gift_flag: "labrador_happy"
-spatial_anchor: "campo_cultivado"
+  description: Es un hobre robusto y muy maltratado por el trabajo en el campo.
+  portable: false
+  alive: true
+  speech: ¡Qué cansancio! Creo que es demasiada tierra para una sola persona.
+  accepts_gifts: true
+  guard: false
+spatial_anchor: campo_cultivado

@@ -1,0 +1,6 @@
+entity_id: laberinto_10
+type: room
+name: un pasillo del Laberinto
+components:
+  description: El techo está tan pegado al suelo que usted tiene que andar agachado. Hay tres puerta
+    simétricas.

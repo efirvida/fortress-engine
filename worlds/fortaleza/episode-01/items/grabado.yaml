@@ -1,7 +1,7 @@
-entity_id: "grabado"
-type: "item"
-name: "grabado"
+entity_id: grabado
+type: item
+name: Grabado
 components:
-  weight: 0
-  description: "Un grabado en la pared que le muestra a usted mismo conversando con una muchacha."
-spatial_anchor: "cuarto_del_guerrero"
+  description: En el grabado está usted, hablando con una muchacha.
+  weight: 3
+spatial_anchor: cuarto_del_guerrero

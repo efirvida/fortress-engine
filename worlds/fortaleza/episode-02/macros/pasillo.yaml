@@ -1,0 +1,48 @@
+- macro_edge_id: me_pasillo_puerta
+  from_anchor: pasillo
+  to_anchor: habitacion_para_huespedes
+  direction: unidirectional
+  passage_name: Puerta
+  passage_description: Es de madera trabajada, una verdadera obra de arte.
+  crossing_text: Usted entra a la oscuridad nuevamente.
+- macro_edge_id: me_pasillo_puerta_espinos
+  from_anchor: pasillo
+  to_anchor: cuarto_del_lenador
+  direction: unidirectional
+  passage_name: Puerta de espinos
+  passage_description: Está erizada de espinas. Usted tiene miedo hasta de acercarse.
+  crossing_text: Usted entra lentamente, tratando de no rozar la puerta.
+- macro_edge_id: me_pasillo_puerta_metal
+  from_anchor: pasillo
+  to_anchor: cocina
+  direction: unidirectional
+  passage_name: Puerta de metal
+  passage_description: Es de acero bruñido. Tiene encima un cartel que dice "Cocina. Cúbrase la nariz."
+  requires_item: panuelo
+  death_message: No debió cruzar desprotegido.
+  crossing_text: Al pasar siente un olor muy fuerte, que lo envuelve y lo asfixia. Usted sobrevive
+    gracias al pañuelo que lleva consigo.
+- macro_edge_id: me_pasillo_puerta_negra
+  from_anchor: pasillo
+  to_anchor: salon_de_fumar
+  direction: unidirectional
+  passage_name: Puerta Negra
+  passage_description: Usted ve unas delgadas cortinas de humo saliendo por debajo de la puerta.
+  crossing_text: Usted tose fuertemente, ha entrado al Salón de Fumar.
+- macro_edge_id: me_pasillo_puerta_azul
+  from_anchor: pasillo
+  to_anchor: cuarto_de_la_hija_del_hechicero
+  direction: unidirectional
+  passage_name: Puerta Azul
+  passage_description: Es más pequeña que las puertas restantes.
+  question: ¿Cuál es el nombre de la hija del Hechicero?
+  requires_text: Aura
+  open: false
+  crossing_text: Usted entra a la alcoba de la hija del Hechicero.
+- macro_edge_id: me_pasillo_puerta_oro
+  from_anchor: pasillo
+  to_anchor: terrazas
+  direction: unidirectional
+  passage_name: Puerta de oro
+  passage_description: Usted nunca había visto tanto oro fundido en una misma pieza.
+  crossing_text: El resplandor del oro lo ciega por un momento. Usted ha salido a las terrazas.

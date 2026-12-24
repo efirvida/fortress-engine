@@ -1,7 +1,5 @@
-entity_id: "centro_del_estomago"
-type: "room"
-name: "el centro del estómago"
+entity_id: centro_del_estomago
+type: room
+name: el Estómago de la Bestia
 components:
-  description: "El centro vital del estómago de la Bestia."
-  visited: false
-spatial_anchor: null
+  description: Hay varios esqueletos humanos.

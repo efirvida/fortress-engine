@@ -1,0 +1,5 @@
+entity_id: calabozos
+type: room
+name: los Calabozos
+components:
+  description: Son tan húmedos que usted no resistiría ni unas horas detro de ellos.

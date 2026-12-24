@@ -1,7 +1,17 @@
-entity_id: "tablilla_de_madera"
-type: "item"
-name: "Tablilla de Madera"
+entity_id: tablilla_de_madera
+type: item
+name: Tablilla de Madera
 components:
+  description: |-
+    Tiene las siguientes palabras grabadas:
+
+     "A acsd o oatssn
+      Oadaat lfnodllg
+      Oed aot nl rlaousa
+      Nocae lcat ehépds
+      Lail lgd ut léao
+      Suod qie nl iddd o oats
+      Seod ahj e ehcr ns uro
+      Edl ne aó efmr"
   weight: 2
-  description: "Primera mitad del Manuscrito de los Horantes, con texto codificado."
-spatial_anchor: "punta_de_la_torre_de_cristal"
+spatial_anchor: null

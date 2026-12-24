@@ -1,7 +1,9 @@
-entity_id: "inscripcion_salon_fumar"
-type: "item"
-name: "Inscripción del Salón de Fumar"
+entity_id: inscripcion_salon_fumar
+type: item
+name: Inscripción
 components:
+  description: |-
+    La inscripción dice:
+    La muerte es un acto de la vida. Yo, la Bestia, he de morir como he vivido. Esta es mi venganza, y tú mismo serás el instrumento que la lleve a cabo. La naturaleza humana es el arma más poderosa que puede utilizarse contra el hombre.
   weight: 1
-  description: "Profecía de la Bestia sobre su venganza. La muerte es un acto de la vida. Yo, la Bestia, he de morir como he vivido..."
-spatial_anchor: "salon_de_fumar"
+spatial_anchor: salon_de_fumar

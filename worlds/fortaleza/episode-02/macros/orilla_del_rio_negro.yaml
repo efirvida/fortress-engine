@@ -1,0 +1,16 @@
+- macro_edge_id: me_orilla_del_rio_negro_escalera_caracol
+  from_anchor: orilla_del_rio_negro
+  to_anchor: calabozo_del_monstruo
+  direction: unidirectional
+  passage_name: Escalera de caracol
+  passage_description: Contrariamente a lo que usted espera, la escalera en este lugar asciende hasta
+    el calabozo del Monstruo.
+  crossing_text: Usted sube durante unos minutos y llega al calabozo del Monstruo.
+- macro_edge_id: me_orilla_del_rio_negro_rio_negro
+  from_anchor: orilla_del_rio_negro
+  to_anchor: otra_orilla_del_rio_negro
+  direction: unidirectional
+  passage_name: Río Negro
+  passage_description: Es el Estigia.
+  crossing_text: Usted se sumerge en las oscuras aguas del Estigia (tiene miedo de montar el bote
+    de Caronte). Pocos mortales se han atrevido a tanto. Al poco rato está del otro lado.

@@ -1,0 +1,7 @@
+entity_id: antorcha_6
+type: item
+name: Antorcha 6
+components:
+  description: Está apagada.
+  weight: 2
+spatial_anchor: sala_del_minotauro

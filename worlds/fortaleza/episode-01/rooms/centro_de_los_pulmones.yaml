@@ -1,7 +1,5 @@
-entity_id: "centro_de_los_pulmones"
-type: "room"
-name: "el centro de los pulmones"
+entity_id: centro_de_los_pulmones
+type: room
+name: Pulmones de la Bestia
 components:
-  description: "El centro vital de los pulmones de la Bestia."
-  visited: false
-spatial_anchor: null
+  description: Sopla un aire tan fuerte que usted se ha tirado al suelo.

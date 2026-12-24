@@ -1,9 +1,13 @@
-entity_id: "encapuchado"
-type: "npc"
-name: "encapuchado"
+entity_id: encapuchado
+type: npc
+name: Encapuchado
 components:
-  description: "Una criatura regida por el número 7: tiene 7 brazos, 7 pies y 7 dedos en cada extremidad. Pide algo que le pertenece."
-  is_troll: true
-  wants_item: "receta"
-  gift_flag: "encapuchado_happy"
-spatial_anchor: "celda"
+  description: Es una criatura realmente asombrosa. Toda su anatomía parece regida por el número siete.
+    Siete brazos, siete pies, siete dedos en cada una de las siete manos.
+  portable: false
+  alive: true
+  speech: Pareces haber estado viajando. Seguramente has visto algo que me pertenece por ahí... ¿podrías
+    traérmelo?
+  accepts_gifts: true
+  guard: false
+spatial_anchor: celda

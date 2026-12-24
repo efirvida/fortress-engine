@@ -1,0 +1,271 @@
+"""Saving and loading real games, through the engine a player uses."""
+
+import copy
+import shutil
+import sqlite3
+from pathlib import Path
+
+import pytest
+
+from fortress_engine.engine.session import build_session
+from fortress_engine.persistence import (
+    CorruptEventError,
+    RepositoryError,
+    SQLiteWorldStateRepository,
+)
+
+WORLDS = Path(__file__).resolve().parents[2] / "worlds"
+FARO = WORLDS / "el_faro"
+
+
+class Game:
+    def __init__(self, world: Path, db: Path, episode_id: str | None = None):
+        self.texts: list[str] = []
+        self.session = build_session(
+            world, episode_id, output=self.texts.append,
+            repository=SQLiteWorldStateRepository(db),
+        )
+        self.state = self.session.state
+        self.events: list = []
+        self.session.event_bus.subscribe("*", self.events.append)
+
+    def say(self, *commands: str) -> str:
+        for command in commands:
+            self.texts.clear()
+            self.session.orchestrator.execute_turn(command)
+        return "\n".join(self.texts)
+
+    @property
+    def saves(self):
+        return self.session.orchestrator._save_system
+
+    def error(self) -> dict:
+        return [e.payload for e in self.events if e.type == "error_output"][-1]
+
+
+def commands(world: Path, name: str) -> list[str]:
+    text = (world / name).read_text(encoding="utf-8")
+    return [ln for ln in text.splitlines() if ln and not ln.startswith("#")]
+
+
+@pytest.fixture
+def db(tmp_path):
+    return tmp_path / "games.db"
+
+
+def assert_replay_matches(game: Game) -> None:
+    """The log alone rebuilds the state; only idle turns leave no trace."""
+    replayed, _ = game.saves.replay(game.saves._unsaved)
+    replayed.turn_number = game.state.turn_number
+    assert replayed.to_dict() == game.state.to_dict()
+
+
+def test_the_log_rebuilds_all_of_fortaleza(db):
+    game = Game(WORLDS / "fortaleza", db)
+    script = commands(WORLDS / "fortaleza", "walkthrough-1.txt")
+    script += commands(WORLDS / "fortaleza", "walkthrough-2.txt")
+    for n, command in enumerate(script, 1):
+        game.say(command)
+        if n % 40 == 0:
+            assert_replay_matches(game)
+    assert game.events[-2].type == "game_completed"
+    assert_replay_matches(game)
+
+
+def test_the_log_rebuilds_a_world_with_two_protagonists(db):
+    game = Game(FARO, db)
+    for command in commands(FARO, "walkthrough.txt"):
+        game.say(command)
+        assert_replay_matches(game)
+    assert "protagonist_switched" in {e.type for e in game.events}
+
+
+def test_every_point_of_a_game_can_be_continued_in_a_new_session(db):
+    """Save anywhere, close, load and still win."""
+    script = commands(FARO, "walkthrough.txt")
+    for cut in range(len(script)):
+        first = Game(FARO, db)
+        first.say(*script[:cut], "guardar")
+        later = Game(FARO, db)
+        later.say("cargar")
+        assert later.state.to_dict() == first.state.to_dict(), cut
+        later.say(*script[cut:])
+        assert "game_completed" in {e.type for e in later.events}, cut
+
+
+def test_a_save_from_part_two_brings_its_map_and_its_goal(db):
+    fortaleza = WORLDS / "fortaleza"
+    first = Game(fortaleza, db)
+    script = commands(fortaleza, "walkthrough-2.txt")
+    first.say(*commands(fortaleza, "walkthrough-1.txt"), *script[:30], "salvar 3")
+
+    later = Game(fortaleza, db)
+    assert later.state.current_episode_id == "episode-01"
+    text = later.say("cargar 3")
+    assert text.startswith("Partida cargada de la ranura 3.\n")
+    assert later.state.current_episode_id == "episode-02"
+    assert later.state.to_dict() == first.state.to_dict()
+    later.say(*script[30:])
+    assert "error_output" not in {e.type for e in later.events}
+    assert "game_completed" in {e.type for e in later.events}
+
+
+def test_loading_forgets_what_came_after_the_save(db):
+    script = commands(FARO, "walkthrough.txt")
+    game = Game(FARO, db)
+    game.say(*script[:3], "guardar 1")
+    saved = copy.deepcopy(game.state.to_dict())
+    game.say(*script[3:6], "guardar 2")
+    further = copy.deepcopy(game.state.to_dict())
+    assert further != saved
+
+    game.say("cargar 1")
+    assert game.state.to_dict() == saved
+    game.say("cargar 2")
+    assert game.state.to_dict() == further
+    # A branch from the first save leaves the second one alone.
+    game.say("cargar 1", "mirar", "guardar 3", "cargar 2")
+    assert game.state.to_dict() == further
+
+
+def test_loading_tells_where_the_player_is_and_replays_in_silence(db):
+    game = Game(FARO, db)
+    game.say(*commands(FARO, "walkthrough.txt")[:4], "guardar")
+    game.events.clear()
+    game.say("cargar")
+    assert [e.type for e in game.events] == [
+        "turn_started", "save_replay_started", "save_replay_ended",
+        "game_loaded", "entity_entered",
+    ]
+    hero = game.state.active_protagonist_id
+    assert game.events[-1].payload == {
+        "entity_id": hero,
+        "entity_name": game.state.get_entity(
+            game.state.get_entity(hero).spatial_anchor
+        ).name,
+        "from_anchor_id": None,
+        "to_anchor_id": game.state.get_entity(hero).spatial_anchor,
+        "protagonist_id": hero,
+    }
+
+
+def test_a_protagonist_in_limbo_is_loaded_without_a_scene(db):
+    game = Game(FARO, db)
+    game.saves.save("1", 0)
+    system = game.saves
+    original = system.load
+
+    def load_into_limbo(slot, state):
+        graph = original(slot, state)
+        state.get_entity(state.active_protagonist_id).spatial_anchor = None
+        return graph
+
+    system.load = load_into_limbo
+    game.events.clear()
+    assert game.session.orchestrator.load_game("1") is True
+    assert game.events[-1].type == "game_loaded"
+
+
+@pytest.mark.parametrize("command", ["guardar 4", "cargar 0", "guardar -1", "cargar maza"])
+def test_only_three_slots_exist(db, command):
+    game = Game(FARO, db)
+    before = copy.deepcopy(game.state.to_dict())
+    assert game.say(command) == "Ranura inválida. Usá 1, 2, o 3."
+    assert game.error()["error_code"] == "invalid_slot"
+    assert game.state.to_dict() == before
+    assert not db.exists()
+
+
+def test_an_empty_slot_changes_nothing(db):
+    game = Game(FARO, db)
+    game.say(commands(FARO, "walkthrough.txt")[0])
+    before = copy.deepcopy(game.state.to_dict())
+    game.say("cargar 2")
+    assert game.error()["error_code"] == "missing_slot"
+    assert game.error()["data"] == {"slot": "2"}
+    assert game.state.to_dict() == before
+
+
+def test_a_failed_save_is_told_and_can_be_repeated(db, monkeypatch):
+    game = Game(FARO, db)
+    game.say(*commands(FARO, "walkthrough.txt")[:3])
+    repo = game.saves._repository
+    with monkeypatch.context() as patch:
+
+        def full(*args):
+            raise RepositoryError("disk full")
+
+        patch.setattr(repo, "save_game", full)
+        text = game.say("guardar")
+    assert text == "No se pudo guardar la partida: disk full"
+    assert game.error()["error_code"] == "save_failed"
+    assert "game_saved" not in {e.type for e in game.events}
+
+    game.say("guardar")
+    later = Game(FARO, db)
+    later.say("cargar")
+    assert later.state.to_dict() == game.state.to_dict()
+
+
+def test_a_save_of_another_log_version_is_refused(db):
+    game = Game(FARO, db)
+    game.say("guardar")
+    with sqlite3.connect(db) as connection:
+        connection.execute("UPDATE save_slots SET log_version = 99")
+    connection.close()
+    before = copy.deepcopy(game.state.to_dict())
+    text = game.say("cargar")
+    assert text == "Esa partida se guardó con otra versión del juego."
+    assert game.error()["error_code"] == "save_incompatible"
+    assert game.error()["data"] == {
+        "slot": "1", "reason": "log version 99, expected 1",
+    }
+    assert game.state.to_dict() == before
+
+
+def test_a_save_is_refused_after_the_world_changes(tmp_path, db):
+    """Replaying over another map could go wrong without anyone noticing."""
+    world = tmp_path / "world"
+    shutil.copytree(FARO, world)
+    Game(world, db).say("guardar")
+    assert Game(world, db).say("cargar").startswith("Partida cargada")
+
+    with (world / "world.yaml").open("a", encoding="utf-8") as file:
+        file.write("# edited\n")
+    game = Game(world, db)
+    before = copy.deepcopy(game.state.to_dict())
+    game.say("cargar")
+    assert game.error()["error_code"] == "save_incompatible"
+    assert game.state.to_dict() == before
+
+
+def test_a_corrupt_event_leaves_the_game_alone(db):
+    game = Game(FARO, db)
+    game.say(*commands(FARO, "walkthrough.txt")[:3], "guardar")
+    with sqlite3.connect(db) as connection:
+        connection.execute(
+            "UPDATE event_log SET payload = '{\"episode_id\": \"gone\"}'"
+            " WHERE event_type = 'episode_started'"
+        )
+    connection.close()
+    before = copy.deepcopy(game.state.to_dict())
+    game.say("cargar")
+    assert game.error()["error_code"] == "load_failed"
+    assert game.error()["data"]["reason"].endswith(": 'gone'")
+    assert game.state.to_dict() == before
+    assert "save_replay_ended" in {e.type for e in game.events}
+
+
+def test_a_history_that_starts_no_episode_is_corrupt(db):
+    game = Game(FARO, db)
+    with pytest.raises(CorruptEventError, match="^-: the history starts no episode$"):
+        game.saves.replay([])
+
+
+def test_without_a_repository_saving_is_unavailable():
+    texts: list[str] = []
+    session = build_session(FARO, output=texts.append)
+    for command in ("guardar 9", "cargar 1"):
+        texts.clear()
+        session.orchestrator.execute_turn(command)
+        assert texts == ["Guardar no está disponible."]

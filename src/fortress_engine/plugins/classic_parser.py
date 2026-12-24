@@ -13,6 +13,7 @@ from __future__ import annotations
 import unicodedata
 from typing import TYPE_CHECKING
 
+from fortress_engine.engine.graph import EVERYTHING
 from fortress_engine.entities.entity import ParsedCommand
 from fortress_engine.entities.loader import Vocabulary
 from fortress_engine.plugins.parser_interface import ParserInterface
@@ -161,6 +162,14 @@ class ClassicParser(ParserInterface):
             w.lower() for w in preps.get("recipient", [])
         )
 
+        # Words that mean "everything" and verbs that act on what is carried.
+        self._all_words: frozenset[str] = frozenset(
+            w.lower() for w in vocab_dict.get("all_words", [])
+        )
+        self._carried_first_verbs: frozenset[str] = frozenset(
+            w.lower() for w in vocab_dict.get("carried_first_verbs", [])
+        )
+
         # Speech markers — split target from spoken text
         self._speech_markers: tuple[str, ...] = tuple(
             w.lower() for w in vocab_dict.get("speech_markers", [])
@@ -232,8 +241,18 @@ class ClassicParser(ParserInterface):
             self._route_prepositions(entity_tokens)
 
         # --- Entity resolution ------------------------------------------
-        target = self._resolve_phrase(target_tokens, world_state)
-        instrument = self._resolve_phrase(instrument_tokens, world_state)
+        target: str | None
+        if len(target_tokens) == 1 and target_tokens[0] in self._all_words:
+            target = EVERYTHING
+        else:
+            target = self._resolve_phrase(
+                target_tokens,
+                world_state,
+                carried_first=verb in self._carried_first_verbs,
+            )
+        instrument = self._resolve_phrase(
+            instrument_tokens, world_state, carried_first=True
+        )
         context = self._resolve_phrase(context_tokens, world_state)
 
         return ParsedCommand(
@@ -301,9 +320,15 @@ class ClassicParser(ParserInterface):
         return target, instrument, context
 
     def _resolve_phrase(
-        self, tokens: list[str], world_state: WorldState
+        self,
+        tokens: list[str],
+        world_state: WorldState,
+        carried_first: bool = False,
     ) -> str | None:
         """Resolve a token phrase to an entity_id.
+
+        Between two equally good matches, what lies around wins over what is
+        carried, or the other way round with *carried_first*.
 
         Returns:
             - ``entity_id`` if exactly one entity matches.
@@ -323,12 +348,16 @@ class ClassicParser(ParserInterface):
         except KeyError:
             anchor_id = None
 
-        candidates: dict[str, str] = {}  # normalized_name → entity_id
-
+        around: dict[str, str] = {}  # normalized_name → entity_id
+        carried: dict[str, str] = {}
         for eid, entity in world_state.entities.items():
-            if entity.spatial_anchor == anchor_id or \
-               entity.spatial_anchor == protagonist_id:
-                candidates[_normalize(entity.name)] = eid
+            if entity.spatial_anchor == anchor_id:
+                around.setdefault(_normalize(entity.name), eid)
+            elif entity.spatial_anchor == protagonist_id:
+                carried.setdefault(_normalize(entity.name), eid)
+        candidates = (
+            {**around, **carried} if carried_first else {**carried, **around}
+        )
 
         # --- Exact match ---
         if phrase in candidates:
@@ -375,4 +404,6 @@ def _vocabulary_to_dict(v: Vocabulary) -> dict:
         "prepositions": {k: list(w) for k, w in v.prepositions.items()},
         "speech_markers": list(v.speech_markers),
         "speech_verbs": list(v.speech_verbs),
+        "all_words": list(v.all_words),
+        "carried_first_verbs": list(v.carried_first_verbs),
     }

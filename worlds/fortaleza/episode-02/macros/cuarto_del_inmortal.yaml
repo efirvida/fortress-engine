@@ -1,0 +1,7 @@
+- macro_edge_id: me_cuarto_del_inmortal_escalera
+  from_anchor: cuarto_del_inmortal
+  to_anchor: salon_de_las_velas
+  direction: unidirectional
+  passage_name: Escalera
+  passage_description: Lleva hasta el salón de las velas.
+  crossing_text: Usted sube lentamente hasta ver el resplandor de las velas otra vez.

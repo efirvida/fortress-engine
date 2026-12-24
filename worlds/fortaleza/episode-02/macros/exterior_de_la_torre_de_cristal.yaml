@@ -1,0 +1,24 @@
+- macro_edge_id: me_exterior_de_la_torre_de_cristal_rio
+  from_anchor: exterior_de_la_torre_de_cristal
+  to_anchor: campo_cultivado
+  direction: unidirectional
+  passage_name: Río
+  passage_description: La corriente es tan fuerte que arrastraría hasta la embarcación más pesada.
+  requires_item: cuerda
+  death_message: No debió cruzar desprotegido.
+  crossing_text: Usted lanza la soga con el garfio hasta la otra orilla y forma una especie de cuerda
+    floja. Luego cruza el río haciendo una impresionante demostración de equilibrio.
+- macro_edge_id: me_exterior_de_la_torre_de_cristal_puerta_hierro
+  from_anchor: exterior_de_la_torre_de_cristal
+  to_anchor: calabozos
+  direction: unidirectional
+  passage_name: Puerta de Hierro
+  passage_description: Es la entrada a los calabozos.
+  crossing_text: Usted entra a los calabozos.
+- macro_edge_id: me_exterior_de_la_torre_de_cristal_escalera_caracol
+  from_anchor: exterior_de_la_torre_de_cristal
+  to_anchor: punta_de_la_torre_de_cristal
+  direction: unidirectional
+  passage_name: Escalera de Caracol
+  passage_description: Sube hasta el tope de la la Torre de Cristal.
+  crossing_text: Usted asciende durante varias horas.

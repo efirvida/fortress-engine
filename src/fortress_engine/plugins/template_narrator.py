@@ -30,10 +30,20 @@ DEFAULT_SPANISH_MESSAGES: dict[str, str] = {
     "error_output.blocked": "No puedes ir por ahí.",
     "error_output.no_repository": "Guardar no está disponible.",
     "error_output.invalid_slot": "Ranura inválida. Usá 1, 2, o 3.",
+    "error_output.save_failed": "No se pudo guardar la partida: {reason}",
+    "error_output.save_incompatible": (
+        "Esa partida se guardó con otra versión del juego."
+    ),
+    "error_output.load_failed": "No se pudo cargar la partida: {reason}",
     "error_output.missing_slot": "No hay partida guardada en la ranura {slot}.",
     "error_output.invalid_protagonist": "No se encuentra a '{name}'.",
     "error_output.operator_failed": "No puedes hacer eso.",
     "error_output.text_closed": "{passage_name} está cerrada.",
+    "error_output.text_rejected": "{passage_name} sigue cerrada.",
+    "error_output.riddle": "{question}",
+    "error_output.riddle_rejected": "{question}",
+    "error_output.already_open": "{passage_name} ya está abierta.",
+    "error_output.nothing_to_move": "No tienes nada.",
     "error_output.requires_item": "No puedes pasar por {passage_name} aún.",
     "error_output.forbids_item": "{passage_name} está sellada.",
     "error_output.requires_flag": "No puedes pasar por {passage_name} aún.",
@@ -50,6 +60,7 @@ DEFAULT_SPANISH_MESSAGES: dict[str, str] = {
     "error_output.unknown_operator": "No puedes hacer eso.",
     "error_output.unhandled_operator": "No puedes hacer eso.",
     # --- system_message codes ---
+    "system_message.passage_opened": "{passage_name} se abre.",
     "system_message.game_saved": "Partida guardada en la ranura {slot}.",
     "system_message.game_loaded": "Partida cargada de la ranura {slot}.",
     "system_message.protagonist_switched": "Ahora controlas a {name}.",
@@ -64,11 +75,14 @@ DEFAULT_SPANISH_MESSAGES: dict[str, str] = {
 _DEFAULT_TEMPLATES: dict[str, str] = {
     "entity_entered": "Entras en {entity_name}.",
     "action_output": "{text}",
+    "episode_started": "{episode_name}\n{description}",
     "episode_completed": "{victory_text}",
+    "game_completed": "Has completado la aventura.",
     "game_over": "Fin del juego.",
     "entity_described": "{description}",
     "entity_examined": "{description}",
     "inventory_listed": "Tienes: {items}.",
+    "inventory_empty": "No tienes nada.",
 }
 
 # ---------------------------------------------------------------------------
@@ -84,7 +98,6 @@ _FALLBACK_TEXT: dict[str, str] = {
     "system_message": "Mensaje del sistema.",
     "entity_described": "No ves nada especial.",
     "entity_examined": "No ves nada especial.",
-    "inventory_listed": "No tienes nada.",
 }
 
 # ---------------------------------------------------------------------------
@@ -95,7 +108,9 @@ _TEMPLATE_EVENTS: tuple[str, ...] = (
     "entity_entered",
     "action_output",
     "error_output",
+    "episode_started",
     "episode_completed",
+    "game_completed",
     "game_over",
     "system_message",
     "entity_described",
@@ -105,6 +120,7 @@ _TEMPLATE_EVENTS: tuple[str, ...] = (
     "game_loaded",
     "protagonist_switched",
     "protagonists_listed",
+    "passage_opened",
 )
 
 
@@ -208,6 +224,22 @@ class TemplateNarrator(NarratorInterface):
     ) -> str:
         code = event.payload.get("error_code", "")
         data = event.payload.get("data", {}) or {}
+        if code == "blocked":
+            code = data.get("gate_code") or code
+            if code == "text_closed":
+                # A closed passage that asks a question lets the player hear it.
+                kind = "riddle" if data.get("question") else "text"
+                if data.get("said_text"):
+                    code = f"{kind}_rejected"
+                elif kind == "riddle":
+                    code = kind
+        elif code == "operator_failed":
+            code = data.get("op_code") or code
+        if "passage_name" in data:
+            data = {
+                **data,
+                "passage_name": str(data["passage_name"]).replace("_", " "),
+            }
         key = f"error_output.{code}"
         template = self._messages.get(key) or _FALLBACK_TEXT["error_output"]
         try:
@@ -223,14 +255,28 @@ class TemplateNarrator(NarratorInterface):
             return self._templates["episode_completed"].format(victory_text=str(victory_text))
         return _FALLBACK_TEXT["episode_completed"]
 
+    def _handle_episode_started(
+        self, event: EngineEvent, world_state: WorldState | None
+    ) -> str:
+        return self._templates["episode_started"].format(
+            episode_name=event.payload.get("episode_name", ""),
+            description=event.payload.get("description", ""),
+        ).strip()
+
+    def _handle_game_completed(
+        self, event: EngineEvent, world_state: WorldState | None
+    ) -> str:
+        return self._templates["game_completed"]
+
     def _handle_game_over(
         self, event: EngineEvent, world_state: WorldState | None
     ) -> str:
         template = self._templates["game_over"]
         reason = event.payload.get("reason")
         if reason and "{" in template:
-            return template.format(reason=str(reason))
-        return template
+            template = template.format(reason=str(reason))
+        death_message = event.payload.get("death_message")
+        return f"{death_message}\n{template}" if death_message else template
 
     def _handle_system_message(
         self, event: EngineEvent, world_state: WorldState | None
@@ -265,8 +311,8 @@ class TemplateNarrator(NarratorInterface):
     ) -> str:
         items = event.payload.get("items")
         if items:
-            return self._templates["inventory_listed"].format(items=str(items))
-        return _FALLBACK_TEXT["inventory_listed"]
+            return self._templates["inventory_listed"].format(**event.payload)
+        return self._templates["inventory_empty"]
 
     # ------------------------------------------------------------------
     # System-command feedback handlers (W4 — wire save/load/switch/group)
@@ -292,6 +338,17 @@ class TemplateNarrator(NarratorInterface):
         self, event: EngineEvent, world_state: WorldState | None
     ) -> str:
         return self._render_system("protagonist_switched", event)
+
+    def _handle_passage_opened(
+        self, event: EngineEvent, world_state: WorldState | None
+    ) -> str | None:
+        # Crossing already tells the story of a passage opened on the way.
+        if event.payload.get("crossing", True):
+            return None
+        name = str(event.payload.get("passage_name", "")).replace("_", " ")
+        return self._render_system(
+            "passage_opened", event, {**event.payload, "passage_name": name}
+        )
 
     def _handle_protagonists_listed(
         self, event: EngineEvent, world_state: WorldState | None
@@ -329,7 +386,9 @@ _DISPATCH: dict[str, str] = {
     "entity_entered": "_handle_entity_entered",
     "action_output": "_handle_action_output",
     "error_output": "_handle_error_output",
+    "episode_started": "_handle_episode_started",
     "episode_completed": "_handle_episode_completed",
+    "game_completed": "_handle_game_completed",
     "game_over": "_handle_game_over",
     "system_message": "_handle_system_message",
     "entity_described": "_handle_entity_described",
@@ -339,4 +398,5 @@ _DISPATCH: dict[str, str] = {
     "game_loaded": "_handle_game_loaded",
     "protagonist_switched": "_handle_protagonist_switched",
     "protagonists_listed": "_handle_protagonists_listed",
+    "passage_opened": "_handle_passage_opened",
 }

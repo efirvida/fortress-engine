@@ -1,0 +1,9 @@
+- macro_edge_id: me_laboratorio_de_la_bestia_puerta_prohibida
+  from_anchor: laboratorio_de_la_bestia
+  to_anchor: pasillo
+  direction: unidirectional
+  passage_name: Puerta prohibida
+  passage_description: Esta puerta está prohibida para los humanos.
+  requires_text: Luz
+  open: false
+  crossing_text: Usted se encuentra en el otro lado de la puerta.

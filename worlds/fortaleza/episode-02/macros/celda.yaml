@@ -1,0 +1,9 @@
+- macro_edge_id: me_celda_reja
+  from_anchor: celda
+  to_anchor: calabozos
+  direction: unidirectional
+  passage_name: Reja
+  passage_description: Es la salida de la celda.
+  requires_text: Grifo
+  open: false
+  crossing_text: Usted sale de la celda.

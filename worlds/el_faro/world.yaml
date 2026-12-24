@@ -1,0 +1,8 @@
+world_id: "el_faro"
+name: "El faro apagado"
+language: "es"
+description: "Mundo de ejemplo: dos protagonistas que solo juntos pueden encender el faro."
+protagonists: ["nadia", "bruno"]
+defeat_flag: "naufragio"
+parser: "classic"
+narrator: "template"

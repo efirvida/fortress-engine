@@ -1,7 +1,5 @@
-entity_id: "jardin"
-type: "room"
-name: "el jardín"
+entity_id: jardin
+type: room
+name: el Jardín
 components:
-  description: "Un jardín secreto con flores de todos los colores."
-  visited: false
-spatial_anchor: null
+  description: Se podrían construir varias ciudades en su interior.

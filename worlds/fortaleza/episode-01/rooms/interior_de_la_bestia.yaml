@@ -1,0 +1,6 @@
+entity_id: interior_de_la_bestia
+type: room
+name: Interior de la Bestia
+components:
+  description: Usted puede sentir los latidos del corazón de la Bestia, al igual que su respiración
+    o el ruido de los líquidos revueltos en su estómago.

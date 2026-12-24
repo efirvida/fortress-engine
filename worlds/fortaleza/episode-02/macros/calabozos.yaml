@@ -1,0 +1,24 @@
+- macro_edge_id: me_calabozos_puerta_hierro
+  from_anchor: calabozos
+  to_anchor: exterior_de_la_torre_de_cristal
+  direction: unidirectional
+  passage_name: Puerta de Hierro
+  passage_description: Es la salida de los calabozos. Conduce a la orilla del río.
+  crossing_text: Usted regresa al río.
+- macro_edge_id: me_calabozos_reja
+  from_anchor: calabozos
+  to_anchor: celda
+  direction: unidirectional
+  passage_name: Reja
+  passage_description: Conduce a la celda. Los barrotes son tan gruesos que la reja es prácticamente
+    una puerta maciza.
+  requires_text: Grifo
+  open: false
+  crossing_text: Usted estornuda. Ha entrado a la celda.
+- macro_edge_id: me_calabozos_puerta_gris
+  from_anchor: calabozos
+  to_anchor: antesala_de_la_prueba
+  direction: unidirectional
+  passage_name: Puerta Gris
+  passage_description: Conduce a la sala de La Prueba.
+  crossing_text: Usted entra a la sala de La Prueba.

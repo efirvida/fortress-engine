@@ -1,0 +1,14 @@
+- macro_edge_id: me_boca_de_la_bestia_puerta_triangular
+  from_anchor: boca_de_la_bestia
+  to_anchor: sala_de_la_bailarina
+  direction: unidirectional
+  passage_name: Puerta triangular
+  passage_description: Tiene forma de un triángulo de siete lados.
+  crossing_text: Usted sale de la boca de la Bestia.
+- macro_edge_id: me_boca_de_la_bestia_garganta
+  from_anchor: boca_de_la_bestia
+  to_anchor: interior_de_la_bestia
+  direction: unidirectional
+  passage_name: Garganta
+  passage_description: Es roja y carnosa.
+  crossing_text: Usted atraviesa por la garganta de la Bestia.

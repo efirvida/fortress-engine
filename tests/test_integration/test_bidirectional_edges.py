@@ -50,26 +50,27 @@ def test_loaded_passage_round_trip(tmp_path, locked, start, capsys):
     if locked:
         before = state.to_dict()
         orch.execute_turn("abrir puerta diciendo incorrecto")
-        assert state.to_dict() == before
-        assert [e.open for e in graph.iter_macro_edges()] == [False, False]
+        assert state.to_dict() == {**before, "turn_number": 1}
+        assert state.opened_passages == set()
         assert [e.type for e in events] == [
             "turn_started", "input_received", "action_attempted", "error_output", "turn_ended"]
         assert events[-2].payload == {
             "error_code": "blocked", "data": {"passage_name": "puerta",
-                "required_text": "ábrete", "gate_code": "text_closed"},
+                "required_text": "ábrete", "said_text": "incorrecto", "gate_code": "text_closed"},
             "protagonist_id": "hero"}
-        assert events[-1].payload == {"turn_number": 0, "actions_resolved": 0}
+        assert events[-1].payload == {"turn_number": 1, "actions_resolved": 0}
         events.clear()
-    for turn, destination in enumerate(["b" if start == "a" else "a", start], 1):
+    for turn, destination in enumerate(["b" if start == "a" else "a", start], 2 if locked else 1):
         events.clear()
-        command = "abrir puerta diciendo ABRETE" if locked and turn == 1 else "ir puerta"
+        command = "abrir puerta diciendo ABRETE" if locked and turn == 2 else "ir puerta"
         orch.execute_turn(command)
         assert state.get_entity("hero").spatial_anchor == destination
         assert state.turn_number == turn
-        assert [e.open for e in graph.iter_macro_edges()] == [True, True]
+        assert state.opened_passages == ({"door", "door_reverse"} if locked else set())
         assert [e.type for e in events] == [
-            "turn_started", "input_received", "action_attempted", "entity_teleported",
-            "entity_entered", "action_resolved", "turn_ended"]
+            "turn_started", "input_received", "action_attempted",
+            *(["passage_opened"] if locked and turn == 2 else []),
+            "entity_teleported", "entity_entered", "action_resolved", "turn_ended"]
         assert events[-2].payload == {
             "hyper_edge_id": "door" if destination == "b" else "door_reverse",
             "operators_executed": ["TELEPORT"], "has_effects": True,

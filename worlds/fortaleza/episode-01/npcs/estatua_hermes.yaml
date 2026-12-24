@@ -1,0 +1,11 @@
+entity_id: estatua_hermes
+type: npc
+name: Estatua de Hermes
+components:
+  description: Desde el techo caen gotas continuamente sobre su cabeza.
+  portable: false
+  alive: true
+  speech: La humedad me destruye.
+  accepts_gifts: true
+  guard: false
+spatial_anchor: patio_interior

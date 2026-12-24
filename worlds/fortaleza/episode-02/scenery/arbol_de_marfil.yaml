@@ -1,0 +1,8 @@
+entity_id: arbol_de_marfil
+type: scenery
+name: Arbol de marfil
+components:
+  description: Es infinitamente blanco.
+  portable: false
+  breakable: true
+spatial_anchor: otra_orilla_del_rio_negro

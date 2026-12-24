@@ -1,0 +1,5 @@
+entity_id: boca_de_la_bestia
+type: room
+name: Boca de la Bestia
+components:
+  description: Es como una boca humana, pero del tamaño de una casa.

@@ -1,0 +1,35 @@
+- macro_edge_id: me_jardin_puerta_verde
+  from_anchor: jardin
+  to_anchor: sala_de_banos
+  direction: unidirectional
+  passage_name: Puerta verde
+  passage_description: Conduce a los baños de la Bestia.
+  crossing_text: Usted sale del jardín.
+- macro_edge_id: me_jardin_puerta_azul
+  from_anchor: jardin
+  to_anchor: alcoba_de_la_doncella
+  direction: unidirectional
+  passage_name: Puerta azul
+  passage_description: Debe haber algo hemoso detrás de esta puerta.
+  crossing_text: Usted sale del jardín.
+- macro_edge_id: me_jardin_puerta_amarilla
+  from_anchor: jardin
+  to_anchor: sala_de_infusiones
+  direction: unidirectional
+  passage_name: Puerta amarilla
+  passage_description: Conduce a la sala de infusiones.
+  crossing_text: Usted sale del jardín.
+- macro_edge_id: me_jardin_puerta_hierro
+  from_anchor: jardin
+  to_anchor: calabozos
+  direction: unidirectional
+  passage_name: Puerta de hierro
+  passage_description: Conduce los calabozos.
+  crossing_text: Usted entra a los calabozos.
+- macro_edge_id: me_jardin_puerta_madera
+  from_anchor: jardin
+  to_anchor: almacenes
+  direction: unidirectional
+  passage_name: Puerta de madera
+  passage_description: Conduce al almacén.
+  crossing_text: Usted sale del jardín.

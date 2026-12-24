@@ -1,7 +1,6 @@
-entity_id: "sala_de_infusiones"
-type: "room"
-name: "la sala de infusiones"
+entity_id: sala_de_infusiones
+type: room
+name: la Sala de infusiones
 components:
-  description: "Hay hierbas por todas partes. El olor es dulzón y mareante."
-  visited: false
-spatial_anchor: null
+  description: Hay varias mesas regadas por el suelo. Usted tiene la impresión de que ningún humano
+    ha estado en ese lugar anteriormente.

@@ -1,7 +1,8 @@
-entity_id: "cuerda"
-type: "item"
-name: "Cuerda"
+entity_id: cuerda
+type: item
+name: Cuerda
 components:
+  description: Esta cuerda era usada por el juglar en los actos de equilibrismo. Tiene un gancho atado
+    en uno de sus extremos.
   weight: 4
-  description: "Con gancho en un extremo. Permite el cruce seguro del Río desde el Campo cultivado y la Torre."
-spatial_anchor: "habitaciones_del_juglar"
+spatial_anchor: habitaciones_del_juglar

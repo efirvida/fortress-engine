@@ -1,0 +1,14 @@
+- macro_edge_id: me_patio_interior_puerta_azul
+  from_anchor: patio_interior
+  to_anchor: sala_de_juegos
+  direction: unidirectional
+  passage_name: Puerta azul
+  passage_description: Esta puerta conduce a la sala de juegos.
+  crossing_text: Usted atraviesa la puerta sin dificultades.
+- macro_edge_id: me_patio_interior_puerta_verde
+  from_anchor: patio_interior
+  to_anchor: biblioteca
+  direction: unidirectional
+  passage_name: Puerta verde
+  passage_description: Esta puerta conduce a la biblioteca.
+  crossing_text: Usted atraviesa la puerta sin dificultades.

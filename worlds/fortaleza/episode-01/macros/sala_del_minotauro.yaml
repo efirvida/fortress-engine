@@ -1,0 +1,7 @@
+- macro_edge_id: me_sala_del_minotauro_puerta
+  from_anchor: sala_del_minotauro
+  to_anchor: laberinto_17
+  direction: unidirectional
+  passage_name: Puerta
+  passage_description: Conduce al Laberinto.
+  crossing_text: Usted atraviesa la puerta.

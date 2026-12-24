@@ -122,7 +122,7 @@ def build_forge(
 ) -> Path:
     world = tmp_path / "forge"
     ep = world / "episode-01"
-    _write(world / "world.yaml", 'world_id: "forge"\nname: "Forge"\n')
+    _write(world / "world.yaml", 'world_id: "forge"\nname: "Forge"\nprotagonists: ["avatar"]\n')
     _write(world / "episodes" / "episode-01.yaml", _episode_yaml("episode-01", "hall", goal))
     for room in ("hall", "vault", "cellar"):
         _write(ep / "rooms" / f"{room}.yaml", _entity(room, "locus", room.title(), None, description=room))
@@ -364,16 +364,16 @@ def test_forge_unrenderable_actions_are_recorded_with_reasons(forge: GameRuntime
             "parser resolved text 'open sesame', expected 'open  sesame'",
         ),
         (
-            CommandSpec("act", "give", target="twin_a", context="chest", edge_id="e_give"),
-            "parser resolved target 'twin_b', expected 'twin_a'",
+            CommandSpec("act", "give", target="twin_b", context="chest", edge_id="e_give"),
+            "parser resolved target 'twin_a', expected 'twin_b'",
         ),
         (
-            CommandSpec("act", "clean", target="gem", instrument="twin_a", edge_id="e_clean"),
-            "parser resolved instrument 'twin_b', expected 'twin_a'",
+            CommandSpec("act", "clean", target="gem", instrument="twin_b", edge_id="e_clean"),
+            "parser resolved instrument 'twin_a', expected 'twin_b'",
         ),
         (
-            CommandSpec("act", "pick", target="twin_a", edge_id="e_pick"),
-            "parser resolved target 'twin_b', expected 'twin_a'",
+            CommandSpec("act", "pick", target="twin_b", edge_id="e_pick"),
+            "parser resolved target 'twin_a', expected 'twin_b'",
         ),
     ]
     rendered = {a.spec.edge_id for a in cs.actions}
@@ -581,3 +581,49 @@ def test_domain_never_reads_entity_type(forge: GameRuntime):
     assert cs == expected
     assert domain.rank(cs, facts).commands() != ()
     assert domain.h(facts) == 104
+
+
+# ----------------------------------------------------------------------
+# special participants (tdd.md §4.1, rules T9 and T10)
+# ----------------------------------------------------------------------
+
+
+def _forge_with(tmp_path: Path, *actions: dict, **gates) -> GameRuntime:
+    world = build_forge(tmp_path)
+    folder = world / "episode-01"
+    _write(folder / "actions" / "actions.yaml", json.dumps(list(actions)))
+    _write(folder / "macros" / "macros.yaml", json.dumps([_edge("m", "vault", "gate", **gates)]))
+    return GameRuntime(world, "episode-01")
+
+
+def test_actions_without_a_single_target_are_skipped_with_a_reason(tmp_path: Path):
+    rt = _forge_with(
+        tmp_path, _he("e_all", "pick", "@all"), _he("e_door", "look", "@passage"),
+        _he("e_far", "burn", "gem", location="vault"),
+    )
+    cs = candidates(rt)
+    assert cs.commands() == ("go gate",)
+    assert [(r.spec.edge_id, r.reason) for r in cs.skipped] == [
+        ("e_all", "target '@all' is not a single entity"),
+        ("e_door", "target '@passage' is not a single entity"),
+        ("e_far", "only possible at 'vault'"),
+    ]
+    domain = ActionDomain(rt)
+    assert _by_edge(domain, "e_all") == _by_edge(domain, "e_door") == []
+
+
+def test_nobody_is_not_named_in_the_command(tmp_path: Path):
+    rt = _forge_with(tmp_path, _he("e", "look", "@none", context="@none", instrument="@none"))
+    assert candidates(rt).commands() == ("go gate", "look")
+
+
+def test_place_belongings_and_hidden_passages_are_preconditions(tmp_path: Path):
+    rt = _forge_with(
+        tmp_path, _he("e", "burn", "gem", location="hall", carries="hammer"),
+        revealed_by="lit",
+    )
+    domain = ActionDomain(rt)
+    (burn,) = _by_edge(domain, "e")
+    assert burn.pre == {("here", "gem"), ("at", "hall"), ("loc", "hammer", "avatar")}
+    (move,) = _by_edge(domain, "m")
+    assert move.pre == {("at", "hall"), ("flag", "lit")}

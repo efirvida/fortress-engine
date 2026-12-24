@@ -1,9 +1,12 @@
-entity_id: "juglar"
-type: "npc"
-name: "juglar"
+entity_id: juglar
+type: npc
+name: Juglar
 components:
-  description: "Un hombre con cara larga como de caballo, que mira todo con profundo aburrimiento. Parece extrañamente triste."
-  is_troll: true
-  wants_item: "arpa"
-  gift_flag: "juglar_happy"
-spatial_anchor: "habitaciones_del_juglar"
+  description: Usted lo observa detenidamente. Su cara es tan larga y tan triste que se asemeja a
+    la de un caballo.
+  portable: false
+  alive: true
+  speech: ¡Qué aburrimiento!
+  accepts_gifts: true
+  guard: false
+spatial_anchor: habitaciones_del_juglar

@@ -17,6 +17,12 @@ if TYPE_CHECKING:
     from fortress_engine.engine.state import WorldState
 
 
+# Special values a clique may declare for a participant.
+NOBODY = "@none"
+EVERYTHING = "@all"
+PASSAGE = "@passage"
+
+
 # ---------------------------------------------------------------------------
 # Clique — participation predicate for a HyperEdge
 # ---------------------------------------------------------------------------
@@ -42,6 +48,14 @@ class Clique:
         flag: Required flag must be ``True``.
         flag_not: Forbidden flag must be ``False`` or absent.
         component: ``{key: value}`` → target entity ``components[key] == value``.
+        location: Anchor the subject must be in.
+        carries: Entity the subject must carry, named or not.
+
+    Special participants: ``"@none"`` (target, context, instrument) requires
+    the command to name nobody in that role, ``"@all"`` (target) matches the
+    vocabulary's "everything" word and ``"@passage"`` (target) matches a
+    passage visible from the subject's anchor.  ``instrument`` together with
+    ``instrument_any`` means that very instrument, carried by the subject.
     """
 
     subject: str | None = None
@@ -54,6 +68,8 @@ class Clique:
     flag: str | None = None
     flag_not: str | None = None
     component: dict[str, Any] | None = None
+    location: str | None = None
+    carries: str | None = None
 
 
 # ---------------------------------------------------------------------------
@@ -63,7 +79,7 @@ class Clique:
 
 @dataclass
 class HyperEdge:
-    """An anchor-scoped action gated by a participation :class:`Clique`.
+    """An episode action gated by a participation :class:`Clique`.
 
     Attributes:
         hyper_edge_id: Unique identifier.
@@ -102,6 +118,8 @@ class MacroEdge:
     - ``requires_item``/``forbids_item``: item-inventory gates.
     - ``requires_flag``/``forbids_flag``: world-flag gates.
     - ``death_message``: makes a failed gate FATAL instead of blocked.
+    - ``revealed_by``: the passage does not exist for the player (it can be
+      neither named nor listed) until that world flag is ``True``.
 
     A plain edge with no predicate fields is always passable.
 
@@ -123,7 +141,10 @@ class MacroEdge:
         forbids_flag: World flag that must be ``False``/absent.
         death_message: Fatal consequence; if a gate fails AND this is set,
             the edge kills instead of blocking.
-        open: Mutable — ``True`` means the edge is unlocked.
+        open: Whether the passage STARTS open.  Never mutated: passages
+            opened during play live in ``WorldState.opened_passages``.
+        crossing_text: Text narrated when the passage is crossed.
+        revealed_by: World flag that makes a hidden passage appear.
     """
 
     macro_edge_id: str
@@ -140,6 +161,8 @@ class MacroEdge:
     forbids_flag: str | None = None
     death_message: str | None = None
     open: bool = True
+    crossing_text: str | None = None
+    revealed_by: str | None = None
 
 
 # ---------------------------------------------------------------------------
@@ -164,12 +187,16 @@ class MacroGateResult:
             predicate value (``required_text``, ``required_item``,
             ``forbids_item``, ``required_flag``, ``forbids_flag``) and
             optionally ``death_message``.
+        opens: Ids of the macro edges this crossing opens (the edge and its
+            mirror).  Empty unless the crossing is valid and the passage was
+            closed.
     """
 
     is_valid: bool
     is_fatal: bool
     gate_code: str
     data: dict[str, object]
+    opens: tuple[str, ...] = ()
 
 
 # ---------------------------------------------------------------------------
@@ -180,16 +207,18 @@ class MacroGateResult:
 class DualGraphEngine:
     """Indexed graph for macro navigation and micro action lookup.
 
-    Anchors and macro edges define the physical topology.  HyperEdges are
-    indexed by ``(anchor_id, verb)`` for O(1) lookup, kept in priority
-    descending order.
+    Anchors and macro edges define the physical topology.  HyperEdges
+    belong to the episode and are indexed by verb, in priority descending
+    order; the clique decides whether one applies to the current scene.
+
+    The graph is a definition: play never mutates it.
     """
 
     def __init__(self) -> None:
         self._anchors: dict[str, Entity] = {}
         self._macro_edges: dict[str, list[MacroEdge]] = {}
-        # anchor_id → { verb → [HyperEdge (priority desc)] }
-        self._hyper_edges: dict[str, dict[str, list[HyperEdge]]] = {}
+        # verb → [HyperEdge (priority desc)]
+        self._hyper_edges: dict[str, list[HyperEdge]] = {}
 
     # -------------------------------------------------------------------
     # Construction
@@ -203,34 +232,23 @@ class DualGraphEngine:
         """Register a macro edge under its ``from_anchor``."""
         self._macro_edges.setdefault(edge.from_anchor, []).append(edge)
 
-    def add_hyper_edge(self, anchor_id: str, hyper_edge: HyperEdge) -> None:
-        """Register a HyperEdge under *(anchor_id, verb)*, priority-descending.
+    def add_hyper_edge(self, hyper_edge: HyperEdge) -> None:
+        """Register a HyperEdge under its verb, priority-descending.
 
-        Duplicate ``(verb, target, priority)`` for the same anchor emits a
-        warning but does not block insertion.
+        A duplicate ``(verb, target, priority)`` emits a warning but does
+        not block insertion.
         """
-
         verb = hyper_edge.clique.verb
-
-        # Initialise sub-dict if needed
-        if anchor_id not in self._hyper_edges:
-            self._hyper_edges[anchor_id] = {}
-        if verb not in self._hyper_edges[anchor_id]:
-            self._hyper_edges[anchor_id][verb] = []
-
-        edge_list = self._hyper_edges[anchor_id][verb]
+        edge_list = self._hyper_edges.setdefault(verb, [])
 
         # Duplicate priority check
         target = hyper_edge.clique.target
         for existing in edge_list:
-            if (
-                existing.priority == hyper_edge.priority
-                and existing.clique.target == target
-            ):
+            if same_priority_conflict(existing, hyper_edge):
                 print(
                     f"[DualGraphEngine] Warning: duplicate priority "
                     f"{hyper_edge.priority} for (verb={verb!r}, "
-                    f"target={target!r}) in anchor={anchor_id!r}",
+                    f"target={target!r})",
                     file=sys.stderr,
                 )
                 break
@@ -262,43 +280,82 @@ class DualGraphEngine:
         """Return macro edges originating from *anchor_id*."""
         return list(self._macro_edges.get(anchor_id, []))
 
-    def iter_macro_edges(self) -> Iterator[MacroEdge]:
-        """Yield registered edges by source-group insertion order, then edge order.
+    def get_visible_edges(
+        self, anchor_id: str, state: WorldState
+    ) -> list[MacroEdge]:
+        """Return the edges from *anchor_id* the player can perceive."""
+        return [
+            edge
+            for edge in self._macro_edges.get(anchor_id, [])
+            if edge.revealed_by is None or state.get_flag(edge.revealed_by)
+        ]
 
-        Yields the original edge references without changing the graph.
+    def get_macro_edge_by_passage_name(
+        self,
+        anchor_id: str,
+        passage_name: str,
+        state: WorldState | None = None,
+    ) -> MacroEdge | None:
+        """Find the passage *passage_name* refers to within an anchor.
+
+        Names compare without case, diacritics or underscores.  An exact
+        name wins; otherwise every word said must be part of the passage's
+        name, and the shortest such name wins (``"puerta madera"`` finds
+        ``"Puerta de madera"``).  A tie is ambiguous and returns ``None``.
+
+        With *state*, passages not yet revealed are ignored.
         """
+        edges = (
+            self.get_edges_from_anchor(anchor_id)
+            if state is None
+            else self.get_visible_edges(anchor_id, state)
+        )
+        said = _passage_words(passage_name)
+        for edge in edges:
+            if _passage_words(edge.passage_name) == said:
+                return edge
+        partial = sorted(
+            (
+                (len(_passage_words(edge.passage_name)), i)
+                for i, edge in enumerate(edges)
+                if said and set(said) <= set(_passage_words(edge.passage_name))
+            ),
+        )
+        if not partial or (len(partial) > 1 and partial[0][0] == partial[1][0]):
+            return None
+        return edges[partial[0][1]]
+
+    def _same_passage_ids(self, edge: MacroEdge) -> tuple[str, ...]:
+        """Return the ids of *edge* and of its mirrored edges.
+
+        A mirror has the same passage name in the opposite direction: it is
+        the same door seen from the other side.
+        """
+        return (
+            edge.macro_edge_id,
+            *(
+                other.macro_edge_id
+                for other in self._macro_edges.get(edge.to_anchor, [])
+                if _passage_words(other.passage_name)
+                == _passage_words(edge.passage_name)
+                and other.to_anchor == edge.from_anchor
+                and other is not edge
+            ),
+        )
+
+    def iter_macro_edges(self) -> Iterator[MacroEdge]:
+        """Yield every passage, grouped by origin in insertion order."""
         for edges in self._macro_edges.values():
             yield from edges
 
     def iter_hyper_edges(self) -> Iterator[HyperEdge]:
-        """Yield registered hyper edges by anchor group, verb group, then priority.
+        """Yield every action, grouped by verb and then by priority."""
+        for edges in self._hyper_edges.values():
+            yield from edges
 
-        Yields the original edge references without changing the graph. An
-        edge registered under several anchors is yielded once per anchor.
-        """
-        for by_verb in self._hyper_edges.values():
-            for edges in by_verb.values():
-                yield from edges
-
-    def get_macro_edge_by_passage_name(
-        self, anchor_id: str, passage_name: str
-    ) -> MacroEdge | None:
-        """Find a macro edge by passage name within an anchor.
-
-        Returns ``None`` if no matching edge is found.
-        """
-        for edge in self._macro_edges.get(anchor_id, []):
-            if edge.passage_name == passage_name:
-                return edge
-        return None
-
-    def get_hyper_edges_for_verb(self, anchor_id: str, verb: str) -> list[HyperEdge]:
-        """Return HyperEdges matching *(anchor_id, verb)*, priority-descending.
-
-        Returns an empty list if the anchor or verb is not indexed.
-        """
-        verb_map = self._hyper_edges.get(anchor_id, {})
-        return list(verb_map.get(verb, []))
+    def get_hyper_edges_for_verb(self, verb: str) -> list[HyperEdge]:
+        """Return the episode's HyperEdges for *verb*, priority-descending."""
+        return list(self._hyper_edges.get(verb, []))
 
     # -------------------------------------------------------------------
     # Validation
@@ -318,13 +375,13 @@ class DualGraphEngine:
         - **target**: ``None`` imposes no constraint.  A concrete target must
           resolve equal to the parsed target and be reachable (same anchor or
           inventory).  ``"*"`` matches any reachable parsed target.
-        - **context**: same presence rules as target.
-        - **instrument**: if specified, must be in subject's inventory or
-          room.  ``"*"`` requires a parsed instrument present in inventory or
-          room; ``instrument_any`` requires at least one portable item in
-          inventory.
-        - **instrument_not**: clique fails if this instrument is in the
-          subject's inventory or anchor.
+        - **context** / **instrument**: a declared participant must be the
+          one the command *names*, and be reachable (anchor or inventory).
+          Merely carrying it is not enough.  ``"*"`` accepts any named,
+          reachable entity.
+        - **instrument_any**: the named instrument must be a portable item
+          in the subject's inventory.
+        - **instrument_not**: fails only when the command names it.
         - **flag**: must be ``True``.
         - **flag_not**: must be ``False`` or absent.
         - **component**: target entity ``components[key] == value``.
@@ -355,6 +412,15 @@ class DualGraphEngine:
         if clique_target is None:
             # No target constraint: a command with or without a target matches.
             pass
+        elif clique_target == NOBODY:
+            if parsed.target is not None:
+                return False
+        elif clique_target == EVERYTHING:
+            if parsed.target != EVERYTHING:
+                return False
+        elif clique_target == PASSAGE:
+            if self.named_passage(parsed, subject.spatial_anchor, state) is None:
+                return False
         elif clique_target == "*":
             # Wildcard: the parsed target must exist and be reachable.
             if parsed.target is None:
@@ -401,63 +467,42 @@ class DualGraphEngine:
             resolved_target_id = parsed_id
 
         # --- context ----------------------------------------------------
-        if clique.context is not None:
-            ctx_id = self.resolve_special_values(clique.context, state)
-            if ctx_id is not None:
-                try:
-                    state.get_entity(ctx_id)
-                except KeyError:
-                    return False
-                if not _is_in_anchor_or_inventory(
-                    ctx_id,
-                    subject_id,
-                    subject.spatial_anchor or "",
-                    state,
-                ):
-                    return False
+        if clique.context is not None and not self._names_participant(
+            clique.context, parsed.context, subject_id, state
+        ):
+            return False
 
-        # --- instrument ------------------------------------------------
-        inv = set(e.entity_id for e in state.get_player_inventory(subject_id))
-        anchor_entities = set(
-            e.entity_id
-            for e in state.get_entities_in_container(subject.spatial_anchor or "")
-        ) - {subject_id}
-
+        # --- instrument -------------------------------------------------
         if clique.instrument_any:
-            # At least one portable item in inventory.  'portable' defaults
-            # to True per GDD 2.3 (same default as the TRANSFER operator).
-            portable = any(
-                state.get_entity(eid).components.get("portable", True) for eid in inv
-            )
-            if not portable:
+            # 'portable' defaults to True per GDD 2.3 (same default as the
+            # TRANSFER operator).
+            carried = {
+                e.entity_id: e for e in state.get_player_inventory(subject_id)
+            }
+            named = carried.get(parsed.instrument or "")
+            if named is None or not named.components.get("portable", True):
                 return False
-        elif clique.instrument == "*":
-            # Wildcard: a parsed instrument must be present and reachable
-            # (in inventory or anchor).
-            if parsed.instrument is None:
+            if clique.instrument not in (None, "*", named.entity_id):
                 return False
-            inst_id = self.resolve_special_values(parsed.instrument, state)
-            if inst_id is None:
-                return False
-            if inst_id not in inv and inst_id not in anchor_entities:
-                return False
-        elif clique.instrument is not None:
-            inst_id = self.resolve_special_values(clique.instrument, state)
-            if inst_id is None:
-                return False
-            try:
-                state.get_entity(inst_id)
-            except KeyError:
-                return False
-            if inst_id not in inv and inst_id not in anchor_entities:
-                return False
+        elif clique.instrument is not None and not self._names_participant(
+            clique.instrument, parsed.instrument, subject_id, state
+        ):
+            return False
 
         # --- instrument_not --------------------------------------------
-        if clique.instrument_not is not None:
-            forbidden = self.resolve_special_values(clique.instrument_not, state)
-            if forbidden is not None:
-                if forbidden in inv or forbidden in anchor_entities:
-                    return False
+        if (
+            clique.instrument_not is not None
+            and parsed.instrument == clique.instrument_not
+        ):
+            return False
+
+        # --- location / carries -----------------------------------------
+        if clique.location not in (None, subject.spatial_anchor):
+            return False
+        if clique.carries is not None and clique.carries not in {
+            e.entity_id for e in state.get_player_inventory(subject_id)
+        }:
+            return False
 
         # --- flag -------------------------------------------------------
         if clique.flag is not None:
@@ -480,6 +525,83 @@ class DualGraphEngine:
 
         return True
 
+    def _names_participant(
+        self,
+        declared: str,
+        named: str | None,
+        subject_id: str,
+        state: WorldState,
+    ) -> bool:
+        """Return True when the command names the *declared* participant.
+
+        The named entity must also exist and be reachable by the subject.
+        ``"@none"`` is satisfied only when the command names nobody.
+        """
+        if declared == NOBODY:
+            return named is None
+        named_id = self.resolve_special_values(named, state)
+        if named_id is None or not state.entity_exists(named_id):
+            return False
+        expected_id = self.resolve_special_values(declared, state)
+        if expected_id != "*" and named_id != expected_id:
+            return False
+        anchor_id = state.get_entity(subject_id).spatial_anchor or ""
+        return _is_in_anchor_or_inventory(
+            named_id, subject_id, anchor_id, state
+        )
+
+    def named_passage(
+        self, parsed: ParsedCommand, anchor_id: str | None, state: WorldState
+    ) -> MacroEdge | None:
+        """Return the visible passage the command's target names, if any."""
+        if parsed.target is None or anchor_id is None:
+            return None
+        return self.get_macro_edge_by_passage_name(
+            anchor_id, parsed.target, state
+        )
+
+    def is_closed(self, edge: MacroEdge, state: WorldState) -> bool:
+        """Return True while *edge* still waits for its text to be said."""
+        return (
+            edge.requires_text is not None
+            and not edge.open
+            and edge.macro_edge_id not in state.opened_passages
+        )
+
+    def try_text(
+        self, edge: MacroEdge, state: WorldState, text: str | None
+    ) -> MacroGateResult:
+        """Evaluate only the text gate of *edge*: can it be opened?
+
+        Pure query: ``opens`` lists the passages the caller must open.
+        """
+        if not self.is_closed(edge, state):
+            return MacroGateResult(
+                True, False, "", {"passage_name": edge.passage_name}
+            )
+        if text is not None and _normalize_text(text) == _normalize_text(
+            str(edge.requires_text)
+        ):
+            return MacroGateResult(
+                True,
+                False,
+                "",
+                {"passage_name": edge.passage_name},
+                self._same_passage_ids(edge),
+            )
+        return MacroGateResult(
+            is_valid=False,
+            is_fatal=edge.death_message is not None,
+            gate_code="text_closed",
+            data=_gate_data(
+                passage_name=edge.passage_name,
+                question=edge.question,
+                required_text=edge.requires_text,
+                said_text=text,
+                death_message=edge.death_message,
+            ),
+        )
+
     def validate_macro_edge(
         self, edge: MacroEdge, state: WorldState, text: str | None = None
     ) -> MacroGateResult:
@@ -495,6 +617,9 @@ class DualGraphEngine:
         world creator sets, never by a connection type name.
 
         A plain edge with no predicates is always passable.
+
+        This is a pure query.  When the right text is said and every other
+        gate passes, ``opens`` lists the passages the caller must open.
         """
         protagonist_id = state.active_protagonist_id
         inv = set(e.entity_id for e in state.get_player_inventory(protagonist_id))
@@ -502,22 +627,10 @@ class DualGraphEngine:
         is_fatal = edge.death_message is not None
         passage = edge.passage_name
 
-        # Check text now, but commit the unlock only after every gate passes.
-        unlocking = edge.requires_text is not None and not edge.open
-        if unlocking:
-            if text is None or _normalize_text(text) != _normalize_text(
-                edge.requires_text
-            ):
-                return MacroGateResult(
-                    is_valid=False,
-                    is_fatal=is_fatal,
-                    gate_code="text_closed",
-                    data=_gate_data(
-                        passage_name=passage,
-                        required_text=edge.requires_text,
-                        death_message=edge.death_message,
-                    ),
-                )
+        # Text gate: a closed edge unlocks when the player says the right text.
+        text_gate = self.try_text(edge, state, text)
+        if not text_gate.is_valid:
+            return text_gate
 
         # Item gates.
         if edge.requires_item is not None and edge.requires_item not in inv:
@@ -567,32 +680,13 @@ class DualGraphEngine:
                 ),
             )
 
-        if unlocking:
-            edge.open = True
-            self._open_reverse_edges(edge)
-
         return MacroGateResult(
             is_valid=True,
             is_fatal=False,
             gate_code="",
             data={"passage_name": passage},
+            opens=text_gate.opens,
         )
-
-    def _open_reverse_edges(self, edge: MacroEdge) -> None:
-        """Unlock matching bidirectional mirrors, never independent directed edges.
-
-        Match topology and exact passage name, not generated IDs: authored
-        reverses and unlocking from the generated side obey the same contract.
-        """
-        if edge.direction != "bidirectional":
-            return
-        for candidate in self.get_edges_from_anchor(edge.to_anchor):
-            if (
-                candidate.direction == "bidirectional"
-                and candidate.to_anchor == edge.from_anchor
-                and candidate.passage_name == edge.passage_name
-            ):
-                candidate.open = True
 
     # -------------------------------------------------------------------
     # Special values
@@ -618,15 +712,18 @@ class DualGraphEngine:
     def resolve_target_id(
         self, clique_target: str | None, parsed: ParsedCommand, state: WorldState
     ) -> str | None:
-        """Report a clique's concrete target without performing validation.
+        """Resolve the entity the clique matched for *parsed*.
 
-        A targetless clique stays targetless even if the command names an
-        entity. Wildcards use the parsed target; concrete targets use the
-        authored value. Special values follow the existing resolution rules.
+        Returns the concrete entity id the parsed target resolves to, or
+        ``None`` when there is no resolvable target.  Used by wildcard
+        operators (``entity: "*"``) so a generic edge can act on the
+        specific item the player named.
         """
-        if clique_target is None:
+        if clique_target in (None, NOBODY, EVERYTHING, PASSAGE):
             return None
         if clique_target == "*":
+            if parsed.target is None:
+                return None
             return self.resolve_special_values(parsed.target, state)
         return self.resolve_special_values(clique_target, state)
 
@@ -654,6 +751,31 @@ def _normalize_text(s: str) -> str:
     """
     text = unicodedata.normalize("NFKD", s.strip().lower())
     return "".join(ch for ch in text if not unicodedata.combining(ch))
+
+
+def _passage_words(name: str) -> list[str]:
+    """Split a passage name into comparable words (``_`` is a space)."""
+    return _normalize_text(name.replace("_", " ")).split()
+
+
+def same_priority_conflict(a: HyperEdge, b: HyperEdge) -> bool:
+    """Return True when nothing decides which of two edges goes first.
+
+    Edges for the same verb and target need different priorities, unless
+    each one demands a different concrete context, instrument or location:
+    then no command can match both.
+    """
+    if a.priority != b.priority or (a.clique.verb, a.clique.target) != (
+        b.clique.verb,
+        b.clique.target,
+    ):
+        return False
+    for field_name in ("context", "instrument", "location"):
+        x = getattr(a.clique, field_name)
+        y = getattr(b.clique, field_name)
+        if None not in (x, y) and "*" not in (x, y) and x != y:
+            return False
+    return True
 
 
 def _is_in_anchor_or_inventory(

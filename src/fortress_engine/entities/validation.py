@@ -1,0 +1,196 @@
+"""World integrity validation — catches broken worlds before they are played."""
+
+from __future__ import annotations
+
+from collections import Counter
+from collections.abc import Iterator
+from typing import TYPE_CHECKING, Any
+
+from fortress_engine.engine.goal_evaluator import CONDITION_PARAMS
+from fortress_engine.engine.graph import (
+    EVERYTHING,
+    NOBODY,
+    PASSAGE,
+    same_priority_conflict,
+)
+from fortress_engine.engine.operators import operator_from_dict
+from fortress_engine.entities.entity import Episode, GoalCondition
+
+if TYPE_CHECKING:
+    from fortress_engine.engine.graph import HyperEdge
+    from fortress_engine.entities.loader import EntityLoader
+
+# Values that name a role resolved during play instead of an entity.
+_ROLES: frozenset[str] = frozenset(
+    {"player", "*", "@anchor", NOBODY, EVERYTHING, PASSAGE}
+)
+# Operator fields that hold entity ids.
+_OPERATOR_REFS: tuple[str, ...] = (
+    "entity",
+    "from_container",
+    "to_container",
+    "from_anchor",
+    "to_anchor",
+    "output_entity",
+)
+
+
+def validate_world(loader: EntityLoader) -> list[str]:
+    """Return a message per problem found in the world."""
+    config = loader.load_world_config()
+    episodes = loader.load_episodes()
+    shared = loader.load_shared_entities()
+    shared_ids = {e.entity_id for e in shared}
+    problems: list[str] = []
+
+    if not config["protagonists"]:
+        problems.append("world.yaml declares no protagonists")
+    for p_id in config["protagonists"]:
+        if p_id not in shared_ids:
+            problems.append(f"Protagonist '{p_id}' is not defined in shared/")
+    if not episodes:
+        problems.append("The world has no episodes")
+
+    own_ids: dict[str, set[str]] = {}
+    for ep in episodes:
+        if ep.id in own_ids:
+            problems.append(f"Duplicate episode id '{ep.id}'")
+        own_ids[ep.id] = {e.entity_id for e in loader.load_entities(ep.id)}
+    all_ids = shared_ids.union(*own_ids.values())
+
+    for entity in shared:
+        if entity.spatial_anchor not in all_ids | {None}:
+            problems.append(
+                f"Shared entity '{entity.entity_id}' has dangling "
+                f"spatial_anchor '{entity.spatial_anchor}'"
+            )
+    for ep in episodes:
+        for required in ep.requires:
+            if required not in own_ids:
+                problems.append(
+                    f"Episode '{ep.id}' requires unknown episode '{required}'"
+                )
+        known = shared_ids | own_ids[ep.id] | _carried_into(ep, episodes, own_ids)
+        problems.extend(
+            f"Episode '{ep.id}': {problem}"
+            for problem in _episode_problems(loader, ep, known)
+        )
+    return problems
+
+
+def _carried_into(
+    episode: Episode, episodes: list[Episode], own_ids: dict[str, set[str]]
+) -> set[str]:
+    """Return the ids previous episodes may carry into *episode*."""
+    carried: set[str] = set()
+    for previous in episodes:
+        if previous.id in episode.requires:
+            inventory = previous.carry_over.inventory
+            carried |= (
+                own_ids[previous.id] if inventory == ["*"] else set(inventory)
+            )
+    return carried
+
+
+def _episode_problems(
+    loader: EntityLoader, ep: Episode, known: set[str]
+) -> Iterator[str]:
+    """Yield the problems of one episode, whose valid ids are *known*."""
+    if ep.start_anchor not in known:
+        yield f"start_anchor '{ep.start_anchor}' does not exist"
+
+    entities = loader.load_entities(ep.id)
+    for entity_id, count in Counter(e.entity_id for e in entities).items():
+        if count > 1:
+            yield f"entity '{entity_id}' is defined {count} times"
+    for entity in entities:
+        if entity.spatial_anchor not in known | {None}:
+            yield (
+                f"entity '{entity.entity_id}' has dangling spatial_anchor "
+                f"'{entity.spatial_anchor}'"
+            )
+
+    for edge in loader.load_macro_edges(ep.id):
+        for field in ("from_anchor", "to_anchor", "requires_item", "forbids_item"):
+            value = getattr(edge, field)
+            if value is not None and value not in known:
+                yield (
+                    f"passage '{edge.macro_edge_id}' {field} "
+                    f"'{value}' does not exist"
+                )
+
+    seen: dict[tuple[str, str | None], list[HyperEdge]] = {}
+    for he in loader.load_hyper_edges(ep.id):
+        rivals = seen.setdefault((he.clique.verb, he.clique.target), [])
+        for rival in rivals:
+            if same_priority_conflict(rival, he):
+                yield (
+                    f"actions '{rival.hyper_edge_id}' and "
+                    f"'{he.hyper_edge_id}' share priority {he.priority} for "
+                    f"(verb='{he.clique.verb}', target={he.clique.target!r})"
+                )
+                break
+        rivals.append(he)
+        yield from _action_problems(he, known)
+
+    for item in ep.goal.conditions:
+        yield from _goal_problems(item, known)
+    for op in ep.goal.side_effects:
+        yield from _operator_problems("goal side effect", op, known)
+
+
+def _action_problems(he: HyperEdge, known: set[str]) -> Iterator[str]:
+    """Yield the problems of one hyper edge."""
+    label = f"action '{he.hyper_edge_id}'"
+    for field in (
+        "subject",
+        "target",
+        "context",
+        "instrument",
+        "instrument_not",
+        "location",
+        "carries",
+    ):
+        value = getattr(he.clique, field)
+        if value is not None and value not in known | _ROLES:
+            yield f"{label} {field} '{value}' does not exist"
+    for op in he.operators:
+        yield from _operator_problems(label, op, known)
+
+
+def _operator_problems(
+    label: str, op: dict[str, Any], known: set[str]
+) -> Iterator[str]:
+    """Yield the problems of one operator."""
+    try:
+        operator_from_dict(op)
+    except ValueError as exc:
+        yield f"{label}: {exc}"
+        return
+    refs = [(field, op.get(field)) for field in _OPERATOR_REFS]
+    refs += [("input_entities", value) for value in op.get("input_entities", [])]
+    for field, value in refs:
+        if value is not None and value not in known | _ROLES:
+            yield f"{label}: {op['type']} {field} '{value}' does not exist"
+
+
+def _goal_problems(
+    item: GoalCondition | dict[str, Any], known: set[str]
+) -> Iterator[str]:
+    """Yield the problems of a goal condition or an and/or node."""
+    if isinstance(item, dict):
+        for children in item.values():
+            for child in children:
+                yield from _goal_problems(child, known)
+        return
+    if item.type not in CONDITION_PARAMS:
+        yield f"goal has unknown condition type '{item.type}'"
+        return
+    for name in CONDITION_PARAMS[item.type]:
+        if name not in item.params:
+            yield f"goal condition '{item.type}' lacks '{name}'"
+        elif name in ("entity", "room") and item.params[name] not in known:
+            yield (
+                f"goal condition '{item.type}' {name} "
+                f"'{item.params[name]}' does not exist"
+            )

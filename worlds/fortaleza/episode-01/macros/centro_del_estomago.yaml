@@ -1,0 +1,7 @@
+- macro_edge_id: me_centro_del_estomago_esofago
+  from_anchor: centro_del_estomago
+  to_anchor: interior_de_la_bestia
+  direction: unidirectional
+  passage_name: Esófago
+  passage_description: Parece un túnel.
+  crossing_text: Usted atraviesa por el esófago de la Bestia.

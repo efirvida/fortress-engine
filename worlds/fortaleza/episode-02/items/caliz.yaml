@@ -1,7 +1,17 @@
-entity_id: "caliz"
-type: "item"
-name: "Cáliz"
+entity_id: caliz
+type: item
+name: Cáliz
 components:
-  weight: 2
-  description: "Aparece al morir la Hija del Hechicero. Contiene texto codificado, posible segunda mitad del manuscrito."
-spatial_anchor: "alcoba_secreta"
+  description: |-
+    Tiene grabadas las siguientes palabras:
+
+     "Lsmra elshrne o:
+      Rs imnee od e ao
+      Bt ecrnee aoil pet
+      Atrh ne urod usee
+      E nloeeiojnoa bn
+      Ecd eaulse acua elshrne
+      Epj el iadlhcieoe ucat
+      Pnuoe lslnd ua"
+  weight: 3
+spatial_anchor: null

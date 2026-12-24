@@ -30,7 +30,7 @@ def build_turn(output, target=None, operators=None, anchor="deck"):
     edge = HyperEdge("inspect", "Inspect", 1,
                      Clique(subject="player", verb="examinar", target=target),
                      operators or [], output)
-    graph.add_hyper_edge(anchor or "", edge)
+    graph.add_hyper_edge(edge)
     bus = EventBus()
     events = []
     bus.subscribe("*", events.append)
@@ -70,8 +70,8 @@ def assert_turn(events, output, operators=()):
 @pytest.mark.parametrize("template,expected", [
     ("{name}|{entity_id}|{type}|{description}|{weight}|{portable}",
      "Token|token|artifact|A token.|0|True"),
-    ("{unknown}|{contents}|{missing}|{bad-token}|{}",
-     "{unknown}|{contents}|{missing}|{bad-token}|{}"),
+    ("{unknown}|{missing}|{bad-token}|{}",
+     "{unknown}|{missing}|{bad-token}|{}"),
     ("literal text", "literal text"),
     (None, None),
     ("", ""),
@@ -127,8 +127,8 @@ def test_unbound_operator_preserves_failure_and_templates(capsys):
     assert [(e.type, e.payload) for e in events][3:5] == [
         ("error_output", {"error_code": "operator_failed", "data": {
             "op_code": "entity_not_found", "entity_id": "*"}, "protagonist_id": "pilot"}),
-        ("action_output", {"hyper_edge_id": "inspect", "text": "literal",
-                           "protagonist_id": "pilot"}),
+        ("action_resolved", {"hyper_edge_id": "inspect", "operators_executed": [],
+                             "has_effects": False, "protagonist_id": "pilot"}),
     ]
     before["turn_number"] = 1  # existing failed micro-action turn semantics
     assert state.to_dict() == before
@@ -201,7 +201,7 @@ def test_only_the_entity_field_is_bound_other_wildcards_stay_literal(capsys):
         ("error_output", {"error_code": "operator_failed", "data": {
             "op_code": "container_not_found", "container_id": "*"},
             "protagonist_id": "pilot"}),
-        ("action_output", {"hyper_edge_id": "inspect", "text": "Token",
-                           "protagonist_id": "pilot"}),
+        ("action_resolved", {"hyper_edge_id": "inspect", "operators_executed": [],
+                             "has_effects": False, "protagonist_id": "pilot"}),
     ]
     assert capsys.readouterr() == ("", "")

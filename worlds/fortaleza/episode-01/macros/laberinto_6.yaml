@@ -1,0 +1,21 @@
+- macro_edge_id: me_laberinto_6_puerta_1
+  from_anchor: laberinto_6
+  to_anchor: laberinto_salida
+  direction: unidirectional
+  passage_name: Puerta 1
+  passage_description: Es idéntica a las otras dos.
+  crossing_text: Usted atraviesa la puerta.
+- macro_edge_id: me_laberinto_6_puerta_2
+  from_anchor: laberinto_6
+  to_anchor: laberinto_5
+  direction: unidirectional
+  passage_name: Puerta 2
+  passage_description: Es idéntica a las otras dos.
+  crossing_text: Usted atraviesa la puerta.
+- macro_edge_id: me_laberinto_6_puerta_3
+  from_anchor: laberinto_6
+  to_anchor: laberinto_7
+  direction: unidirectional
+  passage_name: Puerta 3
+  passage_description: Es idéntica a las otras dos.
+  crossing_text: Usted atraviesa la puerta.

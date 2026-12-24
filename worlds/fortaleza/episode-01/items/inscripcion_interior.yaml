@@ -1,0 +1,7 @@
+entity_id: inscripcion_interior
+type: item
+name: Inscripción
+components:
+  description: No continúe si no está protegido.
+  weight: 10
+spatial_anchor: interior_de_la_bestia

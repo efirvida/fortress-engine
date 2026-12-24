@@ -1,0 +1,26 @@
+- macro_edge_id: me_antesala_de_la_prueba_puerta_gris
+  from_anchor: antesala_de_la_prueba
+  to_anchor: calabozos
+  direction: unidirectional
+  passage_name: Puerta Gris
+  passage_description: Conduce a los calabozos.
+  crossing_text: Usted entra a los calabozos.
+- macro_edge_id: me_antesala_de_la_prueba_tunel
+  from_anchor: antesala_de_la_prueba
+  to_anchor: comedor
+  direction: unidirectional
+  passage_name: Túnel
+  passage_description: Parece ser muy largo. Usted no se atrevería a cruzarlo sin el arco.
+  requires_item: arco_inmortal
+  death_message: No debió cruzar desprotegido.
+  crossing_text: Casi a mitad de camino usted es atacado por una bandada de murciélagos gigantes.
+    Gracias al arco, usted logra ahuyentarlos.
+- macro_edge_id: me_antesala_de_la_prueba_puerta_verde
+  from_anchor: antesala_de_la_prueba
+  to_anchor: salon_verde
+  direction: unidirectional
+  passage_name: Puerta Verde
+  passage_description: 'Es la primera puerta de la prueba. '
+  forbids_item: anillo_de_oro
+  death_message: Usted llevaba un objeto que le impidió cruzar.
+  crossing_text: Usted cierra los ojos y cruza la puerta. Dejar el anillo de oro fue una idea excelente.

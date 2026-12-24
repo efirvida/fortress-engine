@@ -1,0 +1,14 @@
+- macro_edge_id: me_cuarto_de_juguetes_puerta_blanca
+  from_anchor: cuarto_de_juguetes
+  to_anchor: salon_de_las_velas
+  direction: unidirectional
+  passage_name: Puerta blanca
+  passage_description: Conduce al salón de las velas.
+  crossing_text: Usted sale del cuarto de juguetes.
+- macro_edge_id: me_cuarto_de_juguetes_puerta_piedra
+  from_anchor: cuarto_de_juguetes
+  to_anchor: ruinas
+  direction: unidirectional
+  passage_name: Puerta de piedra
+  passage_description: 'Es muy antigua. Probablemente sea más vieja que el propio cuarto de juguetes. '
+  crossing_text: Usted sale del cuarto de juguetes y entra a las ruinas.

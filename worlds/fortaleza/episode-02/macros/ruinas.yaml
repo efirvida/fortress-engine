@@ -1,0 +1,32 @@
+- macro_edge_id: me_ruinas_puerta_piedra
+  from_anchor: ruinas
+  to_anchor: cuarto_de_juguetes
+  direction: unidirectional
+  passage_name: Puerta de piedra
+  passage_description: 'Está muy a tono con el lugar. Las ruinas están más cerca de ser el juego del
+    viento en las piedras que cualquier otra cosa. '
+  crossing_text: Usted sale de las ruinas y regresa al cuarto de juguetes.
+- macro_edge_id: me_ruinas_puerta_hierro
+  from_anchor: ruinas
+  to_anchor: salon_de_recepciones
+  direction: unidirectional
+  passage_name: Puerta de hierro
+  passage_description: Es la entrada a la casa del Ogro.
+  crossing_text: Usted entra a la casa del Ogro.
+- macro_edge_id: me_ruinas_escalera
+  from_anchor: ruinas
+  to_anchor: subterraneos
+  direction: unidirectional
+  passage_name: Escalera
+  passage_description: Desde el final asciende un aire frío y húmedo.
+  crossing_text: Los peldaños están llenos de musgo. Usted desciende cuidadosamente hasta llegar a
+    los subterráneos.
+- macro_edge_id: me_ruinas_desierto
+  from_anchor: ruinas
+  to_anchor: oasis
+  direction: unidirectional
+  passage_name: Desierto
+  passage_description: Promete ser largo y abrasador.
+  crossing_text: |-
+    Usted camina duarante muchos días. El sol y el roce de la arena llagan todo su cuerpo. Por las noches, el viento helado del desierto no lo deja dormir. La sed invade su cuerpo y su mente.
+    Y cuando cree que nunca llegará descubre que está en un Oasis.

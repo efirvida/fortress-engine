@@ -5,7 +5,7 @@ Follows world-state spec §4.4.
 
 from __future__ import annotations
 
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, fields
 from typing import Any, TYPE_CHECKING
 
 from fortress_engine.entities.components import WEIGHT
@@ -28,7 +28,9 @@ class WorldState:
             list-shaped, never a singleton assumption).
         active_protagonist_id: The protagonist currently receiving input focus.
         current_episode_id: Currently active episode.
-        turn_number: Monotonic turn counter, starts at 0.
+        turn_number: Turn counter within the current episode, starts at 0.
+        opened_passages: Ids of the macro edges opened during play.  The
+            graph only declares whether a passage STARTS open.
     """
 
     entities: dict[str, Entity] = field(default_factory=dict)
@@ -37,6 +39,7 @@ class WorldState:
     active_protagonist_id: str = ""
     current_episode_id: str = ""
     turn_number: int = 0
+    opened_passages: set[str] = field(default_factory=set)
 
     # -------------------------------------------------------------------
     # Entity access
@@ -89,9 +92,14 @@ class WorldState:
         inventory.  Absent ``WEIGHT`` contributes 0.
         """
         return sum(
-            e.components.get(WEIGHT, 0)
+            e.components.get(WEIGHT) or 0
             for e in self.get_entities_in_container(protagonist_id)
         )
+
+    def replace_with(self, other: WorldState) -> None:
+        """Become *other*, keeping the identity everyone holds a reference to."""
+        for f in fields(self):
+            setattr(self, f.name, getattr(other, f.name))
 
     # -------------------------------------------------------------------
     # Serialization
@@ -109,6 +117,7 @@ class WorldState:
             "active_protagonist_id": self.active_protagonist_id,
             "current_episode_id": self.current_episode_id,
             "turn_number": self.turn_number,
+            "opened_passages": sorted(self.opened_passages),
         }
 
     @classmethod
@@ -146,6 +155,8 @@ class WorldState:
             active_protagonist_id=active_protagonist_id,
             current_episode_id=current_episode_id,
             turn_number=int(turn_number),
+            # Absent in snapshots written before passages were state.
+            opened_passages=set(data.get("opened_passages", [])),
         )
 
 

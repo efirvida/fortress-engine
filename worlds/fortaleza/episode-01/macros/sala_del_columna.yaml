@@ -1,0 +1,22 @@
+- macro_edge_id: me_sala_del_columna_puerta
+  from_anchor: sala_del_columna
+  to_anchor: sala_de_la_arana
+  direction: unidirectional
+  passage_name: Puerta
+  passage_description: Conduce al puente.
+  crossing_text: Usted atraviesa la puerta.
+- macro_edge_id: me_sala_del_columna_puerta_negra
+  from_anchor: sala_del_columna
+  to_anchor: jardin_falso
+  direction: unidirectional
+  passage_name: Puerta negra
+  passage_description: Conduce al Jardín
+  crossing_text: Usted entra al Jardín.
+  revealed_by: puerta_madera_roto
+- macro_edge_id: me_sala_del_columna_puerta_verde
+  from_anchor: sala_del_columna
+  to_anchor: laberinto_1
+  direction: unidirectional
+  passage_name: Puerta verde
+  passage_description: Conduce al Laberinto.
+  crossing_text: Usted atraviesa la puerta.

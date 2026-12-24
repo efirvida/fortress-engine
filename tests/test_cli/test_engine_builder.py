@@ -48,45 +48,6 @@ def _ensure_broken_world(tmp_path: Path) -> Path:
     return broken
 
 
-class TestEngineBundle:
-    """EngineBundle dataclass contract tests."""
-
-    def test_bundle_is_frozen_dataclass(self):
-        """EngineBundle must be a frozen dataclass."""
-        from fortress_engine.cli.main import EngineBundle
-        import dataclasses
-
-        assert dataclasses.is_dataclass(EngineBundle)
-        fields = {f.name for f in dataclasses.fields(EngineBundle)}
-        expected = {
-            "orchestrator",
-            "state",
-            "event_bus",
-            "narrator",
-            "episodes",
-            "episode_manager",
-            "world_config",
-        }
-        assert fields == expected
-
-    def test_bundle_is_immutable(self):
-        """EngineBundle fields cannot be reassigned after creation."""
-        from fortress_engine.cli.main import EngineBundle
-
-        # We'll construct a minimal bundle to test immutability
-        bundle = EngineBundle(
-            orchestrator=None,
-            state=None,
-            event_bus=None,
-            narrator=None,
-            episodes=[],
-            episode_manager=None,
-            world_config={},
-        )
-        with pytest.raises(AttributeError):
-            bundle.orchestrator = "changed"  # type: ignore[misc]
-
-
 class TestBuildEngine:
     """_build_engine() contract tests."""
 
@@ -183,7 +144,11 @@ class TestBuildEngine:
         # Create a world with no escape edges
         world_dir = tmp_path / "no_escape"
         world_dir.mkdir()
-        (world_dir / "world.yaml").write_text("world_id: no_escape\nname: No Escape\n")
+        (world_dir / "world.yaml").write_text("world_id: no_escape\nname: No Escape\nprotagonists: [hero]\n")
+        (world_dir / "shared").mkdir()
+        (world_dir / "shared" / "hero.yaml").write_text(
+            "entity_id: hero\ntype: x\nname: Hero\n"
+        )
         episodes_dir = world_dir / "episodes"
         episodes_dir.mkdir()
         (episodes_dir / "episode-01.yaml").write_text(
@@ -245,105 +210,3 @@ class TestBuildEngine:
         with pytest.raises(SystemExit) as exc_info:
             _build_engine(str(world_dir))
         assert exc_info.value.code == 1
-
-    def test_distribute_hyper_edges_spatial_anchors(self):
-        """EpisodeManager.distribute_hyper_edges_to_anchors copies to all anchors."""
-        from fortress_engine.engine.episode_manager import EpisodeManager
-        from fortress_engine.engine.state import WorldState
-        from fortress_engine.entities.entity import Entity, Episode, GoalConditions, CarryOver
-        from fortress_engine.events.event_bus import EventBus
-
-        # Entities with spatial_anchors (entity-agnostic: not "rooms").
-        # Rooms use their own entity_id as spatial_anchor (self-anchored).
-        room_a = Entity("anchor_a", "type_a", "Anchor A", {}, "anchor_a")
-        room_b = Entity("anchor_b", "type_b", "Anchor B", {}, "anchor_b")
-        room_c = Entity("anchor_c", "type_c", "Anchor C", {}, "anchor_c")
-
-        state = WorldState(
-            entities={
-                "hero": Entity("hero", "player", "Hero", {}, "anchor_a"),
-                "anchor_a": room_a,
-                "anchor_b": room_b,
-                "anchor_c": room_c,
-            },
-            player_controlled_entities=["hero"],
-            active_protagonist_id="hero",
-        )
-
-        # Episode with anchor_a as start
-        episode = Episode(
-            id="ep1", name="Test", order=1, description="",
-            requires=[], start_anchor="anchor_a",
-            goal=GoalConditions(conditions=[], output="", side_effects=[]),
-            carry_over=CarryOver(),
-        )
-
-        bus = EventBus()
-        mgr = EpisodeManager([episode], "/tmp", bus)
-
-        # Mock graph with hyper edges at start_anchor
-        class MockHyperEdge:
-            def __init__(self, name):
-                self.name = name
-
-        class MockGraph:
-            def __init__(self):
-                self._anchors = {"anchor_a": None, "anchor_b": None, "anchor_c": None}
-                self._hyper_edges = {"anchor_a": {"verb1": [MockEdge("e1")]}}
-                self.added = []
-
-            def get_hyper_edges_for_verb(self, anchor, verb):
-                return self._hyper_edges.get(anchor, {}).get(verb, [])
-
-            def add_hyper_edge(self, anchor, edge):
-                self.added.append((anchor, edge))
-
-        MockEdge = MockHyperEdge
-        graph = MockGraph()
-
-        mgr.distribute_hyper_edges_to_anchors(graph, state, "ep1")
-
-        # Edge should be copied to anchor_b and anchor_c (not anchor_a)
-        added_anchors = [a for a, _ in graph.added]
-        assert "anchor_b" in added_anchors
-        assert "anchor_c" in added_anchors
-        assert "anchor_a" not in added_anchors  # not copied to self
-
-    def test_distribute_hyper_edges_no_edges(self):
-        """distribute_hyper_edges_to_anchors handles no edges gracefully."""
-        from fortress_engine.engine.episode_manager import EpisodeManager
-        from fortress_engine.engine.state import WorldState
-        from fortress_engine.entities.entity import Entity, Episode, GoalConditions, CarryOver
-        from fortress_engine.events.event_bus import EventBus
-
-        state = WorldState(
-            entities={"hero": Entity("hero", "player", "Hero", {}, None)},
-            player_controlled_entities=["hero"],
-            active_protagonist_id="hero",
-        )
-        state.get_entity("hero").spatial_anchor = "start"
-
-        episode = Episode(
-            id="ep1", name="Test", order=1, description="",
-            requires=[], start_anchor="start",
-            goal=GoalConditions(conditions=[], output="", side_effects=[]),
-            carry_over=CarryOver(),
-        )
-
-        bus = EventBus()
-        mgr = EpisodeManager([episode], "/tmp", bus)
-
-        class MockGraph:
-            def __init__(self):
-                self._hyper_edges = {"start": {}}
-                self.added = []
-
-            def get_hyper_edges_for_verb(self, anchor, verb):
-                return self._hyper_edges.get(anchor, {}).get(verb, [])
-
-            def add_hyper_edge(self, anchor, edge):
-                self.added.append((anchor, edge))
-
-        graph = MockGraph()
-        mgr.distribute_hyper_edges_to_anchors(graph, state, "ep1")
-        assert len(graph.added) == 0  # nothing to distribute

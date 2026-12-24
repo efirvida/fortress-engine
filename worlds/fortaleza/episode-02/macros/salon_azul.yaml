@@ -1,0 +1,19 @@
+- macro_edge_id: me_salon_azul_puerta_azul
+  from_anchor: salon_azul
+  to_anchor: salon_verde
+  direction: unidirectional
+  passage_name: Puerta Azul
+  passage_description: Conduce al salón verde.
+  forbids_item: anillo_de_plata
+  death_message: Usted llevaba un objeto que le impidió cruzar.
+  crossing_text: Usted atraviesa la puerta sin dificultades.
+- macro_edge_id: me_salon_azul_puerta_blanca
+  from_anchor: salon_azul
+  to_anchor: salon_blanco
+  direction: unidirectional
+  passage_name: Puerta Blanca
+  passage_description: Es la tercera puerta de la prueba.
+  forbids_item: anillo_de_bronce
+  death_message: Usted llevaba un objeto que le impidió cruzar.
+  crossing_text: Usted levanta los ojos buscando valor y da los primeros pasos. Usted se alegra de
+    no haber traído el anillo de bronce.

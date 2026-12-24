@@ -1,9 +1,13 @@
-entity_id: "dinosaurio"
-type: "npc"
-name: "dinosaurio"
+entity_id: dinosaurio
+type: npc
+name: Dinosaurio
 components:
-  description: "Un pequeño dinosaurio que acaba de salir de un enorme huevo. Grita con voz de bebé: ¡Guaaaaaa!"
-  is_troll: true
-  wants_item: "sonajero"
-  gift_flag: "dinosaurio_happy"
-spatial_anchor: "comedor"
+  description: Debía sentirse muy apretado en el huevo. Es un pequeño tiranosaurio.
+  portable: false
+  alive: true
+  speech: |-
+    ¡Guaaaaaa! ¡Guaaaaaa!
+    Usted se pregunta con qué podría calmarlo.
+  accepts_gifts: true
+  guard: false
+spatial_anchor: null

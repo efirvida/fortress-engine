@@ -1,7 +1,7 @@
-entity_id: "saltador"
-type: "item"
-name: "Saltador"
+entity_id: saltador
+type: item
+name: Saltador
 components:
+  description: Es un tronco de abeto con un resorte en el extremo inferior.
   weight: 7
-  description: "Tronco de abeto con resorte. Protección para saltar al Precipicio en el Pico Negro."
-spatial_anchor: "cuarto_de_juguetes"
+spatial_anchor: cuarto_de_juguetes

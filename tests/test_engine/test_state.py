@@ -1,3 +1,4 @@
+from fortress_engine.engine.state import WorldState
 """Tests for WorldState — flags, entity queries, weight sum, serialization.
 
 Follows world-state spec and tdd.md §4.4.
@@ -342,3 +343,16 @@ def test_entities_with_none_spatial_anchor_are_not_in_any_container():
     ids = {e.entity_id for e in in_b}
     assert "item" in ids
     assert "sword" not in ids  # destroyed, not in any container
+
+
+def test_opened_passages_round_trip_and_old_snapshots():
+    import json
+
+    state = WorldState(opened_passages={"b", "a"})
+    data = json.loads(json.dumps(state.to_dict()))
+
+    assert data["opened_passages"] == ["a", "b"]
+    assert WorldState.from_dict(data).opened_passages == {"a", "b"}
+
+    del data["opened_passages"]  # snapshot written before the field existed
+    assert WorldState.from_dict(data).opened_passages == set()

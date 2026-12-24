@@ -1,9 +1,12 @@
-entity_id: "caronte"
-type: "npc"
-name: "caronte"
+entity_id: caronte
+type: npc
+name: Caronte
 components:
-  description: "Una figura encapuchada con una mano descarnada que espera pacientemente en la orilla del Río Negro, junto a un bote."
-  is_troll: true
-  wants_item: "reloj_de_arena"
-  gift_flag: "caronte_happy"
-spatial_anchor: "orilla_del_rio_negro"
+  description: Una capucha negra esconde su rostro. Por una de las mangas de su vestimenta asoma una
+    mano descarnada casi hasta el hueso. Usted se alegra de no poder ver su cara.
+  portable: false
+  alive: true
+  speech: 'Tráeme el reloj de arena, pero víralo antes de entregármelo. '
+  accepts_gifts: true
+  guard: false
+spatial_anchor: orilla_del_rio_negro

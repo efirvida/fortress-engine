@@ -1,9 +1,11 @@
-entity_id: "arana"
-type: "npc"
-name: "araña"
+entity_id: arana
+type: npc
+name: Araña
 components:
-  description: "Una araña gigante que teje sin cesar. Su tela está rota y necesita hilo nuevo urgente."
-  is_troll: true
-  wants_item: "hilo_ariadna"
-  gift_flag: "arana_happy"
-spatial_anchor: "sala_de_la_arana"
+  description: Es un poco mayor que usted.
+  portable: false
+  alive: true
+  speech: ¡Pssssssss!
+  accepts_gifts: true
+  guard: false
+spatial_anchor: sala_de_la_arana

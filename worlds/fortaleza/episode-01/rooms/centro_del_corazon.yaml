@@ -1,7 +1,6 @@
-entity_id: "centro_del_corazon"
-type: "room"
-name: "el centro del corazón"
+entity_id: centro_del_corazon
+type: room
+name: el Corazón de la Bestia
 components:
-  description: "El centro vital del corazón de la Bestia."
-  visited: false
-spatial_anchor: null
+  description: Todo palpita rítmicamente. Usted siente cómo los latidos se adueñan del lugar, especialmente
+    de su propio corazón.

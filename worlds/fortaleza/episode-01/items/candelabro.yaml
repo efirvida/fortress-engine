@@ -1,7 +1,7 @@
-entity_id: "candelabro"
-type: "item"
-name: "candelabro"
+entity_id: candelabro
+type: item
+name: Candelabro
 components:
-  weight: 3
-  description: "Un candelabro cuya llama permanece inmóvil, como congelada en el aire."
-spatial_anchor: "biblioteca"
+  description: La llama en su extremo está inmóvil, como si fuera de cera.
+  weight: 1
+spatial_anchor: biblioteca

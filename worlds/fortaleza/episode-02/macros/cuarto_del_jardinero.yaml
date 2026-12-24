@@ -1,0 +1,7 @@
+- macro_edge_id: me_cuarto_del_jardinero_puerta_verde
+  from_anchor: cuarto_del_jardinero
+  to_anchor: jardines_del_hechicero
+  direction: unidirectional
+  passage_name: Puerta verde
+  passage_description: Conduce al jardín.
+  crossing_text: Usted sale de las habitaciones del jardinero.

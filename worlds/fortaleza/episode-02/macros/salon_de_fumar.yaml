@@ -1,0 +1,7 @@
+- macro_edge_id: me_salon_de_fumar_puerta_negra
+  from_anchor: salon_de_fumar
+  to_anchor: pasillo
+  direction: unidirectional
+  passage_name: Puerta Negra
+  passage_description: La puerta por este lado está muy manchada por el humo.
+  crossing_text: Usted sale del Salón de Fumar. A fin puede respirar normalmente.

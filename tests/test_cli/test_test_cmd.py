@@ -6,7 +6,6 @@ They MUST fail before the implementation exists (RED phase).
 
 from pathlib import Path
 from unittest.mock import patch
-import builtins
 
 import pytest
 
@@ -14,7 +13,6 @@ from fortress_engine.cli.main import main
 
 
 _WORLD_PATH = Path(__file__).resolve().parent.parent.parent / "worlds" / "_test_minimal"
-builtins_open = builtins.open
 
 
 class TestTestCommand:
@@ -182,52 +180,15 @@ class TestTestCommand:
         captured = capsys.readouterr()
         assert "PASS" in captured.out
 
-    def test_test_different_episode_triggers_switch(self, tmp_path, capsys):
-        """When --episode differs from current, episode_manager.start_episode is called."""
-        from fortress_engine.cli.main import _build_engine
-
-        bundle = _build_engine(str(_WORLD_PATH))
-        # Current episode is already "episode-01", so it won't switch.
-        # But if current_episode_id is empty, it will switch.
-        bundle.state.current_episode_id = ""
-
-        walkthrough = tmp_path / "walkthrough.txt"
-        walkthrough.write_text("ir norte\nhuir hall\n")
-
-        with patch(
-            "sys.argv",
-            ["fortress-engine", "test", str(_WORLD_PATH), "--walkthrough", str(walkthrough), "--episode", "episode-01"],
-        ):
-            with patch("fortress_engine.cli.main._build_engine", return_value=bundle):
-                with patch.object(
-                    bundle.episode_manager, "start_episode", wraps=bundle.episode_manager.start_episode
-                ) as mock_start:
-                    try:
-                        main()
-                    except SystemExit:
-                        pass
-                    mock_start.assert_called_once_with("episode-01", bundle.state)
-
-    def test_test_read_walkthrough_exception(self, tmp_path, capsys):
-        """Exception reading walkthrough file must exit 1."""
-        walkthrough = tmp_path / "walkthrough.txt"
-        walkthrough.write_text("ir norte\n")
-
+    def test_test_unreadable_walkthrough_exits_1(self, tmp_path, capsys):
+        """A walkthrough that cannot be read must exit 1 before playing."""
         with pytest.raises(SystemExit) as exc_info:
             with patch(
                 "sys.argv",
-                ["fortress-engine", "test", str(_WORLD_PATH), "--walkthrough", str(walkthrough)],
+                ["fortress-engine", "test", str(_WORLD_PATH), "--walkthrough", str(tmp_path)],
             ):
-                # Only mock open for the walkthrough file, not globally
-                original_open = builtins_open
-
-                def mock_open(path, *args, **kwargs):
-                    if str(path) == str(walkthrough):
-                        raise IOError("Permission denied")
-                    return original_open(path, *args, **kwargs)
-
-                with patch("builtins.open", side_effect=mock_open):
-                    main()
+                main()
         assert exc_info.value.code == 1
         captured = capsys.readouterr()
-        assert "error" in captured.err.lower()
+        assert captured.err.startswith("Error reading walkthrough: ")
+        assert captured.out == ""

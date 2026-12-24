@@ -258,6 +258,7 @@ def test_transfer_without_numeric_capacity_is_unlimited(capacity):
     }
     assert state.get_inventory_weight("hero") == 81
 
+
 @pytest.mark.parametrize("weight, success", [(0, True), (1, False)])
 def test_transfer_zero_capacity_is_not_unlimited(weight, success):
     from fortress_engine.engine.operators import TransferOp, execute_transfer
@@ -338,6 +339,66 @@ def test_transfer_to_null_destroys_entity():
     payload = result.events_payload
     assert payload is not None
     assert payload["to_container_id"] is None
+
+
+def test_transfer_at_anchor_resolves_to_protagonist_room():
+    """TRANSFER with ``to_container == "@anchor"`` resolves to the
+    protagonist's current spatial anchor at execution time (generic
+    ``dejar <item>`` edges)."""
+    from fortress_engine.engine.operators import TransferOp, execute_transfer
+
+    hero = _make_player("hero", spatial_anchor="hall")
+    key = _make_entity("key", components={WEIGHT: 1}, spatial_anchor="hero")
+    hall = _make_entity("hall", type_="room")
+    state = _minimal_state(hero, hall, extras={"key": key})
+    # `_minimal_state` stores the room under its own entity_id.
+    state.entities["hall"] = hall
+
+    op = TransferOp(entity="key", from_container="hero", to_container="@anchor")
+    result = execute_transfer(state, op, protagonist_id="hero")
+
+    assert result.success is True
+    assert state.get_entity("key").spatial_anchor == "hall"
+    payload = result.events_payload
+    assert payload is not None
+    assert payload["to_container_id"] == "hall"
+
+
+def test_transfer_at_anchor_moves_with_protagonist():
+    """``@anchor`` follows the protagonist: dropping in a different room
+    lands the item there, not in the previous anchor."""
+    from fortress_engine.engine.operators import TransferOp, execute_transfer
+
+    hero = _make_player("hero", spatial_anchor="kitchen")
+    key = _make_entity("key", components={WEIGHT: 1}, spatial_anchor="hero")
+    kitchen = _make_entity("kitchen", type_="room")
+    state = _minimal_state(hero, kitchen, extras={"key": key})
+    state.entities["kitchen"] = kitchen
+
+    # The protagonist is already in the kitchen (post-move).
+    state.get_entity("hero").spatial_anchor = "kitchen"
+
+    op = TransferOp(entity="key", from_container="hero", to_container="@anchor")
+    result = execute_transfer(state, op, protagonist_id="hero")
+
+    assert result.success is True
+    assert state.get_entity("key").spatial_anchor == "kitchen"
+
+
+def test_transfer_at_anchor_without_room_destroys():
+    """``@anchor`` when the protagonist has no anchor (limbo) moves the item
+    to limbo — the destination is whatever the anchor resolves to."""
+    from fortress_engine.engine.operators import TransferOp, execute_transfer
+
+    hero = _make_player("hero", spatial_anchor=None)
+    key = _make_entity("key", components={WEIGHT: 1}, spatial_anchor="hero")
+    state = _minimal_state(hero, extras={"key": key})
+
+    op = TransferOp(entity="key", from_container="hero", to_container="@anchor")
+    result = execute_transfer(state, op, protagonist_id="hero")
+
+    assert result.success is True
+    assert state.get_entity("key").spatial_anchor is None
 
 
 def test_transfer_fails_when_entity_missing():
@@ -892,6 +953,7 @@ def test_execute_operator_combine_uses_protagonist_anchor():
     assert result.events_payload == {
         "input_entity_ids": ["flour"],
         "output_entity_id": "dough",
+        "anchor_id": "room_01",
     }
 
 
@@ -1134,3 +1196,87 @@ def test_operator_failure_codes(
 # front, operator_from_dict always returns one of the five operator classes,
 # and the isinstance chain covers all of them. No test can reach it without
 # monkeypatching internals, so it is intentionally not exercised.
+
+
+# ===================================================================
+# execute_operator_sequence — all or nothing (rule T3)
+# ===================================================================
+
+
+def _sequence_state():
+    return WorldState(
+        entities={
+            "room_01": _make_entity("room_01", type_="room"),
+            "hero": _make_entity("hero", type_="player", spatial_anchor="room_01"),
+            "vase": _make_entity(
+                "vase", components={"broken": False}, spatial_anchor="room_01"
+            ),
+        },
+        flag_book={"known": True},
+        player_controlled_entities=["hero"],
+        active_protagonist_id="hero",
+    )
+
+
+_SEQUENCE_OK = [
+    {"type": "TRANSFORM", "entity": "vase", "component": "broken",
+     "old_value": False, "new_value": True},
+    {"type": "TRANSFER", "entity": "vase", "from_container": "room_01",
+     "to_container": "hero"},
+    {"type": "FLAG", "flag": "known", "value": False},
+    {"type": "FLAG", "flag": "fresh", "value": True},
+]
+
+
+def test_operator_sequence_success_applies_everything():
+    from fortress_engine.engine.operators import execute_operator_sequence
+
+    state = _sequence_state()
+    results = execute_operator_sequence(state, _SEQUENCE_OK, "hero", None)
+
+    assert [r.success for r in results] == [True, True, True, True]
+    assert state.get_entity("vase").components == {"broken": True}
+    assert state.get_entity("vase").spatial_anchor == "hero"
+    assert state.flag_book == {"known": False, "fresh": True}
+
+
+def test_operator_sequence_failure_restores_state_in_place():
+    from fortress_engine.engine.operators import execute_operator_sequence
+
+    state = _sequence_state()
+    before = state.to_dict()
+    vase, components, flags = (
+        state.get_entity("vase"),
+        state.get_entity("vase").components,
+        state.flag_book,
+    )
+
+    results = execute_operator_sequence(
+        state,
+        [*_SEQUENCE_OK, {"type": "TELEPORT", "entity": "ghost", "to_anchor": "room_01"}],
+        "hero",
+        None,
+    )
+
+    assert [(r.success, r.code, r.data) for r in results] == [
+        (False, "teleport_entity_not_found", {"entity_id": "ghost"})
+    ]
+    assert state.to_dict() == before
+    # Restored in place: references held elsewhere stay valid.
+    assert state.get_entity("vase") is vase
+    assert vase.components is components
+    assert state.flag_book is flags
+
+
+def test_operator_sequence_exception_restores_state_and_propagates():
+    from fortress_engine.engine.operators import execute_operator_sequence
+
+    state = _sequence_state()
+    before = state.to_dict()
+
+    with pytest.raises(ValueError, match="Unknown key 'bogus' for operator type 'FLAG'"):
+        execute_operator_sequence(
+            state, [*_SEQUENCE_OK, {"type": "FLAG", "bogus": 1}], "hero", None
+        )
+
+    assert state.to_dict() == before

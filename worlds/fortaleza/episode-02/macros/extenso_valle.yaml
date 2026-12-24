@@ -1,0 +1,15 @@
+- macro_edge_id: me_extenso_valle_avenida_flores
+  from_anchor: extenso_valle
+  to_anchor: desierto
+  direction: unidirectional
+  passage_name: Avenida de las flores
+  passage_description: Toda la avenida está sembrada de flores carnívoras.
+  crossing_text: Usted regresa corriendo al desierto.
+- macro_edge_id: me_extenso_valle_montanas
+  from_anchor: extenso_valle
+  to_anchor: cima_del_pico_negro
+  direction: unidirectional
+  passage_name: Montañas
+  passage_description: Las montañas rodean todo el sur del Valle. Parece el espinazo de un dragón
+    gigantesco.
+  crossing_text: Luego de varios días de camino usted llega al punto más alto de la cordillera.

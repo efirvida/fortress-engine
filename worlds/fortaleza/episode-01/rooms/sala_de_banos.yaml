@@ -1,7 +1,5 @@
-entity_id: "sala_de_banos"
-type: "room"
-name: "los baños de la Bestia"
+entity_id: sala_de_banos
+type: room
+name: los Baños de la Bestia
 components:
-  description: "Baños enormes para criaturas enormes."
-  visited: false
-spatial_anchor: null
+  description: El baño es tan grande que usted no puede ver las paredes que lo limitan

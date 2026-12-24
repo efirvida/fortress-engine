@@ -1,0 +1,7 @@
+- macro_edge_id: me_calabozos_puerta_hierro
+  from_anchor: calabozos
+  to_anchor: jardin
+  direction: unidirectional
+  passage_name: Puerta de hierro
+  passage_description: Conduce al jardín.
+  crossing_text: Usted sale al jardín.

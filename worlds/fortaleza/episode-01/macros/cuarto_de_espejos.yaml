@@ -1,0 +1,18 @@
+- macro_edge_id: me_cuarto_de_espejos_escalera
+  from_anchor: cuarto_de_espejos
+  to_anchor: sala_de_juegos
+  direction: unidirectional
+  passage_name: Escalera
+  passage_description: Usted trata de ver hasta dónde llega, pero no puede. Está detrás de una puerta
+    de cristal.
+  requires_text: treinta y nueve
+  open: false
+  crossing_text: 'Usted se sorprende: La escalera tiene ahora muchos escalones más.'
+- macro_edge_id: me_cuarto_de_espejos_puerta_oculta
+  from_anchor: cuarto_de_espejos
+  to_anchor: alcoba_de_la_doncella
+  direction: unidirectional
+  passage_name: Puerta oculta
+  passage_description: Parece formada por diminutos fragmentos de cristal.
+  crossing_text: Su imagen regresa al atravesar la puerta.
+  revealed_by: espejo_opaco_roto

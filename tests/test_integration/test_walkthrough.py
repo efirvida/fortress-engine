@@ -11,8 +11,6 @@ Prove the engine-core epic acceptance criteria:
 
 from pathlib import Path
 
-import pytest
-
 from fortress_engine.entities.entity import Entity
 from fortress_engine.engine.episode_manager import EpisodeManager
 from fortress_engine.engine.goal_evaluator import GoalEvaluator
@@ -89,13 +87,6 @@ class _OrchFixture:
         self.graph = self.ep_mgr.start_episode("episode-01", self.state)
         assert self.state.current_episode_id == "episode-01"
         assert self.state.turn_number == 0
-
-        # Episode manager registers all hyper edges under the start_anchor
-        # ("cell").  The escape edge must also be reachable from "hall"
-        # (the protagonist's anchor after movement).  Copy it.
-        escape_edges = self.graph.get_hyper_edges_for_verb("cell", "huir")
-        if escape_edges:
-            self.graph.add_hyper_edge("hall", escape_edges[0])
 
         episode = episodes[0]
         self.goal_eval = GoalEvaluator(episode.goal)

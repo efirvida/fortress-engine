@@ -1,0 +1,7 @@
+entity_id: antorcha_4
+type: item
+name: Antorcha 4
+components:
+  description: Es muy brillante.
+  weight: 2
+spatial_anchor: sala_del_minotauro

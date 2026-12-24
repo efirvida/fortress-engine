@@ -764,7 +764,13 @@ def test_movement_abrir_text_correct_opens_and_moves(tmp_path):
     orch.execute_turn("abrir puerta principal diciendo treinta y nueve")
 
     # Door opened and hero moved to room_b.
-    assert graph.get_macro_edge_by_passage_name("room_a", "puerta principal").open is True
+    door = graph.get_macro_edge_by_passage_name("room_a", "puerta principal")
+    assert door.open is False  # the definition never mutates
+    assert door.macro_edge_id in state.opened_passages
+    opened = [e for e in received if e.type == "passage_opened"]
+    assert len(opened) == 1
+    assert opened[0].payload["passage_name"] == door.passage_name
+    assert set(opened[0].payload["macro_edge_ids"]) == state.opened_passages
     assert state.get_entity("hero").spatial_anchor == "room_b"
     assert any(e.type == ENTITY_TELEPORTED for e in received)
 
@@ -1012,9 +1018,9 @@ def test_execute_turn_operator_fails_emits_error(tmp_path):
     )
 
     # Remove the high-priority edge so the failing one is selected
-    hyper_edges = graph.get_hyper_edges_for_verb("room_a", "coger")
+    hyper_edges = graph.get_hyper_edges_for_verb("coger")
     if len(hyper_edges) > 1 and hyper_edges[1].priority < hyper_edges[0].priority:
-        graph._hyper_edges["room_a"]["coger"] = [hyper_edges[1]]  # only the failing one
+        graph._hyper_edges["coger"] = [hyper_edges[1]]  # only the failing one
 
     orch = TurnOrchestrator(
         state=state,
@@ -1228,7 +1234,6 @@ def test_execute_turn_guardar_without_repository_emits_error(tmp_path):
         narrator=narrator,
         goal_evaluator=goal_eval,
         episode_manager=ep_mgr,
-        repository=None,  # no persistence layer
     )
 
     orch.execute_turn("GUARDAR 1")
@@ -1261,7 +1266,6 @@ def test_execute_turn_cargar_without_repository_emits_error(tmp_path):
         narrator=narrator,
         goal_evaluator=goal_eval,
         episode_manager=ep_mgr,
-        repository=None,
     )
 
     orch.execute_turn("CARGAR 1")
@@ -1299,7 +1303,6 @@ def test_execute_turn_guardar_bare_without_repository(tmp_path):
         narrator=narrator,
         goal_evaluator=goal_eval,
         episode_manager=ep_mgr,
-        repository=None,
     )
 
     orch.execute_turn("guardar")
@@ -1331,7 +1334,6 @@ def test_execute_turn_cargar_bare_without_repository(tmp_path):
         narrator=narrator,
         goal_evaluator=goal_eval,
         episode_manager=ep_mgr,
-        repository=None,
     )
 
     orch.execute_turn("cargar")
@@ -1604,7 +1606,360 @@ components:
 # ===================================================================
 
 
-def test_execute_turn_hyper_edge_without_output(tmp_path):
+def test_execute_turn_wildcard_operator_binds_target(tmp_path):
+    """A generic edge (``target: "*"``) with an operator ``entity: "*"``
+    transfers the item the player named (generic ``dejar <item>``)."""
+    from fortress_engine.engine.orchestrator import TurnOrchestrator
+    from fortress_engine.engine.graph import HyperEdge, Clique
+
+    state, graph, bus, ep_mgr, goal_eval = _setup_orchestrator(tmp_path)
+
+    # Hero carries a key; drop it in room_a.
+    key = Entity("key", "item", "Key", {"weight": 1}, "hero")
+    state.entities["key"] = key
+    state.get_entity("hero").spatial_anchor = "room_a"
+
+    drop_edge = HyperEdge(
+        hyper_edge_id="dejar_generico",
+        name="Dejar",
+        priority=10,
+        clique=Clique(subject="player", verb="dejar", target="*"),
+        operators=[
+            {
+                "type": "TRANSFER",
+                "entity": "*",
+                "from_container": "hero",
+                "to_container": "@anchor",
+            }
+        ],
+        output="Dejas el objeto.",
+    )
+    graph.add_hyper_edge(drop_edge)
+
+    received: list[EngineEvent] = []
+    bus.subscribe("*", lambda e: received.append(e))
+    narrator = _StubNarrator()
+    parser = _StubParser(
+        ParsedCommand(subject="hero", verb="dejar", target="key")
+    )
+
+    orch = TurnOrchestrator(
+        state=state,
+        graph=graph,
+        event_bus=bus,
+        parser=parser,
+        narrator=narrator,
+        goal_evaluator=goal_eval,
+        episode_manager=ep_mgr,
+    )
+    orch.execute_turn("dejar key")
+
+    assert state.get_entity("key").spatial_anchor == "room_a"
+    assert state.get_entity("hero").spatial_anchor == "room_a"
+    # No error emitted; the transfer actually happened.
+    assert not any(e.type == ERROR_OUTPUT for e in received)
+    assert any(e.type == ENTITY_TRANSFERRED for e in received)
+
+
+def test_execute_turn_wildcard_operator_unresolved_target_no_action(tmp_path):
+    """A wildcard edge with no resolvable target falls through to
+    no_action (the parsed target must exist and be reachable)."""
+    from fortress_engine.engine.orchestrator import TurnOrchestrator
+    from fortress_engine.engine.graph import HyperEdge, Clique
+
+    state, graph, bus, ep_mgr, goal_eval = _setup_orchestrator(tmp_path)
+    state.get_entity("hero").spatial_anchor = "room_a"
+
+    drop_edge = HyperEdge(
+        hyper_edge_id="dejar_generico",
+        name="Dejar",
+        priority=10,
+        clique=Clique(subject="player", verb="dejar", target="*"),
+        operators=[
+            {
+                "type": "TRANSFER",
+                "entity": "*",
+                "from_container": "hero",
+                "to_container": "@anchor",
+            }
+        ],
+        output="Dejas el objeto.",
+    )
+    graph.add_hyper_edge(drop_edge)
+
+    received: list[EngineEvent] = []
+    bus.subscribe("*", lambda e: received.append(e))
+    narrator = _StubNarrator()
+    parser = _StubParser(
+        ParsedCommand(subject="hero", verb="dejar", target="ghost")
+    )
+
+    orch = TurnOrchestrator(
+        state=state,
+        graph=graph,
+        event_bus=bus,
+        parser=parser,
+        narrator=narrator,
+        goal_evaluator=goal_eval,
+        episode_manager=ep_mgr,
+    )
+    orch.execute_turn("dejar ghost")
+
+    # The wildcard clique requires a reachable entity → no_action.
+    assert any(e.type == ERROR_OUTPUT for e in received)
+    error = next(e for e in received if e.type == ERROR_OUTPUT)
+    assert error.payload["error_code"] == "no_action"
+
+
+def test_execute_turn_output_resolves_target_component(tmp_path):
+    """An edge output with ``{description}`` resolves the TARGET entity's
+    component (``mirar <objeto>`` describes the object, not the room)."""
+    from fortress_engine.engine.orchestrator import TurnOrchestrator
+    from fortress_engine.engine.graph import HyperEdge, Clique
+
+    state, graph, bus, ep_mgr, goal_eval = _setup_orchestrator(tmp_path)
+    state.get_entity("hero").spatial_anchor = "room_a"
+    # A sword in the room with a description component.
+    sword = Entity(
+        "sword",
+        "item",
+        "Espada",
+        {"description": "Una espada afilada.", "weight": 3},
+        "room_a",
+    )
+    state.entities["sword"] = sword
+
+    look_edge = HyperEdge(
+        hyper_edge_id="mirar_objeto",
+        name="Mirar",
+        priority=10,
+        clique=Clique(subject="player", verb="mirar", target="*"),
+        operators=[],
+        output="{description}",
+    )
+    graph.add_hyper_edge(look_edge)
+
+    received: list[EngineEvent] = []
+    bus.subscribe("*", lambda e: received.append(e))
+    narrator = _StubNarrator()
+    parser = _StubParser(
+        ParsedCommand(subject="hero", verb="mirar", target="sword")
+    )
+
+    orch = TurnOrchestrator(
+        state=state,
+        graph=graph,
+        event_bus=bus,
+        parser=parser,
+        narrator=narrator,
+        goal_evaluator=goal_eval,
+        episode_manager=ep_mgr,
+    )
+    orch.execute_turn("mirar sword")
+
+    out = next(e for e in received if e.type == ACTION_OUTPUT)
+    assert out.payload["text"] == "Una espada afilada."
+
+
+def test_execute_turn_output_unknown_placeholder_left_intact(tmp_path):
+    """A placeholder that is not an entity component is left untouched
+    (deterministic) — the engine only resolves real components."""
+    from fortress_engine.engine.orchestrator import TurnOrchestrator
+    from fortress_engine.engine.graph import HyperEdge, Clique
+
+    state, graph, bus, ep_mgr, goal_eval = _setup_orchestrator(tmp_path)
+    state.get_entity("hero").spatial_anchor = "room_a"
+    sword = Entity(
+        "sword",
+        "item",
+        "Espada",
+        {"description": "Una espada afilada.", "weight": 3},
+        "room_a",
+    )
+    state.entities["sword"] = sword
+
+    look_edge = HyperEdge(
+        hyper_edge_id="mirar_objeto",
+        name="Mirar",
+        priority=10,
+        clique=Clique(subject="player", verb="mirar", target="*"),
+        operators=[],
+        output="{description} [{exits}]",
+    )
+    graph.add_hyper_edge(look_edge)
+
+    received: list[EngineEvent] = []
+    bus.subscribe("*", lambda e: received.append(e))
+    narrator = _StubNarrator()
+    parser = _StubParser(
+        ParsedCommand(subject="hero", verb="mirar", target="sword")
+    )
+
+    orch = TurnOrchestrator(
+        state=state,
+        graph=graph,
+        event_bus=bus,
+        parser=parser,
+        narrator=narrator,
+        goal_evaluator=goal_eval,
+        episode_manager=ep_mgr,
+    )
+    orch.execute_turn("mirar sword")
+
+    out = next(e for e in received if e.type == ACTION_OUTPUT)
+    # description resolves; unknown {exits} is left intact.
+    assert "Una espada afilada." in out.payload["text"]
+    assert "{exits}" in out.payload["text"]
+
+
+def test_execute_turn_output_resolves_room_when_no_target(tmp_path):
+    """When the edge matches with no target (``mirar`` the room), the
+    output resolves ``{description}`` against the protagonist's anchor."""
+    from fortress_engine.engine.orchestrator import TurnOrchestrator
+    from fortress_engine.engine.graph import HyperEdge, Clique
+
+    state, graph, bus, ep_mgr, goal_eval = _setup_orchestrator(tmp_path)
+    state.get_entity("hero").spatial_anchor = "room_a"
+    room_a = Entity(
+        "room_a",
+        "room",
+        "Habitación A",
+        {"description": "Una sala vacía."},
+        None,
+    )
+    state.entities["room_a"] = room_a
+
+    look_edge = HyperEdge(
+        hyper_edge_id="mirar_habitacion",
+        name="Mirar",
+        priority=0,
+        clique=Clique(subject="player", verb="mirar", target=None),
+        operators=[],
+        output="{description}",
+    )
+    graph.add_hyper_edge(look_edge)
+
+    received: list[EngineEvent] = []
+    bus.subscribe("*", lambda e: received.append(e))
+    narrator = _StubNarrator()
+    parser = _StubParser(
+        ParsedCommand(subject="hero", verb="mirar", target=None)
+    )
+
+    orch = TurnOrchestrator(
+        state=state,
+        graph=graph,
+        event_bus=bus,
+        parser=parser,
+        narrator=narrator,
+        goal_evaluator=goal_eval,
+        episode_manager=ep_mgr,
+    )
+    orch.execute_turn("mirar")
+
+    out = next(e for e in received if e.type == ACTION_OUTPUT)
+    assert out.payload["text"] == "Una sala vacía."
+
+
+def test_execute_turn_output_resolves_entity_name_component(tmp_path):
+    """The special keys name/entity_id/type resolve too."""
+    from fortress_engine.engine.orchestrator import TurnOrchestrator
+    from fortress_engine.engine.graph import HyperEdge, Clique
+
+    state, graph, bus, ep_mgr, goal_eval = _setup_orchestrator(tmp_path)
+    state.get_entity("hero").spatial_anchor = "room_a"
+    gem = Entity(
+        "gem",
+        "item",
+        "Gema",
+        {"description": "Brilla.", "weight": 1},
+        "room_a",
+    )
+    state.entities["gem"] = gem
+
+    look_edge = HyperEdge(
+        hyper_edge_id="ver_gema",
+        name="Ver",
+        priority=10,
+        clique=Clique(subject="player", verb="ver", target="*"),
+        operators=[],
+        output="{name} ({type}): {description} peso {weight}",
+    )
+    graph.add_hyper_edge(look_edge)
+
+    received: list[EngineEvent] = []
+    bus.subscribe("*", lambda e: received.append(e))
+    narrator = _StubNarrator()
+    parser = _StubParser(
+        ParsedCommand(subject="hero", verb="ver", target="gem")
+    )
+
+    orch = TurnOrchestrator(
+        state=state,
+        graph=graph,
+        event_bus=bus,
+        parser=parser,
+        narrator=narrator,
+        goal_evaluator=goal_eval,
+        episode_manager=ep_mgr,
+    )
+    orch.execute_turn("ver gem")
+
+    out = next(e for e in received if e.type == ACTION_OUTPUT)
+    assert out.payload["text"] == "Gema (item): Brilla. peso 1"
+
+
+def test_execute_turn_output_resolves_to_anchor_fallback(tmp_path):
+    """When the resolved target entity is missing from state, the output
+    falls back to the protagonist's anchor; if that is also missing, the
+    output is left untouched."""
+    from fortress_engine.engine.orchestrator import TurnOrchestrator
+    from fortress_engine.engine.graph import HyperEdge, Clique
+
+    state, graph, bus, ep_mgr, goal_eval = _setup_orchestrator(tmp_path)
+    state.get_entity("hero").spatial_anchor = "room_01"
+
+    look_edge = HyperEdge(
+        hyper_edge_id="mirar_objeto",
+        name="Mirar",
+        priority=10,
+        clique=Clique(subject="player", verb="mirar", target="*"),
+        operators=[],
+        output="{description}",
+    )
+    graph.add_hyper_edge(look_edge)
+
+    received: list[EngineEvent] = []
+    bus.subscribe("*", lambda e: received.append(e))
+    narrator = _StubNarrator()
+    # Target "ghost" does not exist in state → the wildcard clique rejects,
+    # so instead call _resolve_output directly for the fallback branches.
+    orch = TurnOrchestrator(
+        state=state,
+        graph=graph,
+        event_bus=bus,
+        parser=_StubParser(
+            ParsedCommand(subject="hero", verb="mirar", target="ghost")
+        ),
+        narrator=narrator,
+        goal_evaluator=goal_eval,
+        episode_manager=ep_mgr,
+    )
+
+    # Fallback to anchor (room_01) which exists in state: the anchor entity
+    # has no description component, so the unknown placeholder is left
+    # intact (deterministic).
+    text = orch._resolve_output(
+        "{description}", "does_not_exist", ParsedCommand(subject="hero", verb="mirar", target=None)
+    )
+    assert text == "{description}"
+
+    # No target and no anchor → output untouched.
+    state.get_entity("hero").spatial_anchor = None
+    text2 = orch._resolve_output(
+        "{description}", None, ParsedCommand(subject="hero", verb="mirar", target=None)
+    )
+    assert text2 == "{description}"
     """HyperEdge without output text still resolves (covers output=None branch)."""
     from fortress_engine.engine.orchestrator import TurnOrchestrator
     from fortress_engine.engine.graph import HyperEdge, Clique
@@ -1620,7 +1975,7 @@ def test_execute_turn_hyper_edge_without_output(tmp_path):
         operators=[],
         output=None,  # No output
     )
-    graph.add_hyper_edge("room_a", silent_edge)
+    graph.add_hyper_edge(silent_edge)
 
     received: list[EngineEvent] = []
     bus.subscribe("*", lambda e: received.append(e))
@@ -1645,6 +2000,33 @@ def test_execute_turn_hyper_edge_without_output(tmp_path):
     # action_attempted and action_resolved still emitted
     assert any(e.type == ACTION_ATTEMPTED for e in received)
     assert any(e.type == ACTION_RESOLVED for e in received)
+
+
+def test_resolve_output_contents_placeholder(tmp_path):
+    """``{contents}`` lists visible entities + passage names in the room."""
+    from fortress_engine.engine.orchestrator import TurnOrchestrator
+
+    state, graph, bus, ep_mgr, goal_eval = _setup_orchestrator(tmp_path)
+
+    # The fixture already places `rusty_key` in `room_a` with a `door`
+    # passage to `room_b`.  The hero starts at room_a.
+    orch = TurnOrchestrator(
+        state=state,
+        graph=graph,
+        event_bus=bus,
+        parser=_StubParser(ParsedCommand(subject="hero", verb="mirar", target=None)),
+        narrator=_StubNarrator(),
+        goal_evaluator=goal_eval,
+        episode_manager=ep_mgr,
+    )
+
+    text = orch._resolve_output(
+        "Usted ve: {contents}", None, ParsedCommand(subject="hero", verb="mirar", target=None)
+    )
+    # The item is listed and the passage name is humanized (no underscores).
+    assert "Rusty Key" in text
+    assert "_" not in text
+    assert text.startswith("Usted ve: ")
 
 
 def test_execute_turn_cambiar_a_entity_not_in_state(tmp_path):
@@ -1722,108 +2104,6 @@ def test_execute_turn_grupo_with_ghost_entities(tmp_path):
 
 
 # ===================================================================
-# Repository present (GUARDAR/CARGAR without error)
-# ===================================================================
-
-
-class _MockRepository:
-    """Minimal mock repository that does nothing."""
-
-
-def test_execute_turn_guardar_with_repository(tmp_path):
-    """GUARDAR with repository and save_system emits game_saved."""
-    from fortress_engine.engine.orchestrator import TurnOrchestrator
-
-    state, graph, bus, ep_mgr, goal_eval = _setup_orchestrator(tmp_path)
-
-    received: list[EngineEvent] = []
-    bus.subscribe("*", lambda e: received.append(e))
-    narrator = _StubNarrator()
-
-    parser = _StubParser(ParsedCommand(subject="hero", verb="mirar", target=None))
-
-    repo = _MockRepository()
-    # A minimal save_system stub that satisfies the type check.
-    class _StubSaveSystem:
-        pass
-    save_sys = _StubSaveSystem()
-
-    orch = TurnOrchestrator(
-        state=state,
-        graph=graph,
-        event_bus=bus,
-        parser=parser,
-        narrator=narrator,
-        goal_evaluator=goal_eval,
-        episode_manager=ep_mgr,
-        repository=repo,
-        save_system=save_sys,
-    )
-
-    orch.execute_turn("GUARDAR 1")
-
-    # No error when both repository and save_system are present.
-    error_events = [e for e in received if e.type == ERROR_OUTPUT]
-    assert len(error_events) == 0
-
-    # game_saved emitted.
-    saved_events = [e for e in received if e.type == "game_saved"]
-    assert len(saved_events) == 1
-    assert saved_events[0].payload["save_slot"] == "slot_1"
-
-
-def test_execute_turn_cargar_with_repository(tmp_path):
-    """CARGAR with repository, save_system, and a snapshot emits game_loaded."""
-    from fortress_engine.engine.orchestrator import TurnOrchestrator
-
-    state, graph, bus, ep_mgr, goal_eval = _setup_orchestrator(tmp_path)
-
-    received: list[EngineEvent] = []
-    bus.subscribe("*", lambda e: received.append(e))
-    narrator = _StubNarrator()
-
-    parser = _StubParser(ParsedCommand(subject="hero", verb="mirar", target=None))
-
-    # A mock repo that has a snapshot so the slot "exists".
-    class _MockRepoWithSnapshot:
-        def load_latest_snapshot(self, save_slot):
-            return (WorldState(turn_number=3), 3)
-        def get_event_log(self, since_turn=0):
-            return []
-
-    repo = _MockRepoWithSnapshot()
-
-    class _StubSaveSystem:
-        def replay_state(self, st, slot, graph=None):
-            return st
-
-    save_sys = _StubSaveSystem()
-
-    orch = TurnOrchestrator(
-        state=state,
-        graph=graph,
-        event_bus=bus,
-        parser=parser,
-        narrator=narrator,
-        goal_evaluator=goal_eval,
-        episode_manager=ep_mgr,
-        repository=repo,
-        save_system=save_sys,
-    )
-
-    orch.execute_turn("CARGAR 1")
-
-    # No error when both are present and snapshot exists.
-    error_events = [e for e in received if e.type == ERROR_OUTPUT]
-    assert len(error_events) == 0
-
-    # game_loaded emitted.
-    loaded_events = [e for e in received if e.type == "game_loaded"]
-    assert len(loaded_events) == 1
-    assert loaded_events[0].payload["save_slot"] == "slot_1"
-
-
-# ===================================================================
 # Priority fallback — loop back-edge (orchestrator.py 159->158)
 # ===================================================================
 
@@ -1855,8 +2135,8 @@ def test_execute_turn_priority_fallback_back_edge(tmp_path):
         operators=[{"type": "FLAG", "flag": "low_ran", "value": True}],
         output="Fallback fired.",
     )
-    graph.add_hyper_edge("room_a", high_edge)
-    graph.add_hyper_edge("room_a", fallback_edge)
+    graph.add_hyper_edge(high_edge)
+    graph.add_hyper_edge(fallback_edge)
 
     received: list[EngineEvent] = []
     bus.subscribe("*", lambda e: received.append(e))
@@ -1936,50 +2216,170 @@ def test_handle_system_command_unknown_kind_ignored(tmp_path):
 
 
 # ===================================================================
-# player_dead via _post_action_checks (orchestrator.py 640-648)
+# Turn rules (tdd.md §4.1, T2-T6)
 # ===================================================================
 
 
-def test_execute_turn_movement_player_dead_post_action_checks(tmp_path):
-    """When player_dead is set, the movement path's _post_action_checks
-    emits game_over with reason player_death (covers orchestrator.py 640-648)."""
+def _rule_harness(tmp_path, goal=None):
+    """Return (state, graph, received, play) wired to one orchestrator."""
     from fortress_engine.engine.orchestrator import TurnOrchestrator
 
     state, graph, bus, ep_mgr, goal_eval = _setup_orchestrator(tmp_path)
-
-    # Mark the protagonist dead before moving.
-    state.set_flag("player_dead", True)
-
     received: list[EngineEvent] = []
-    bus.subscribe("*", lambda e: received.append(e))
-    narrator = _StubNarrator()
-
-    parser = _StubParser(
-        ParsedCommand(subject="hero", verb="ir", target="north")
-    )
-
+    bus.subscribe("*", received.append)
+    parser = _StubParser(ParsedCommand(subject="hero", verb="nada", target=None))
     orch = TurnOrchestrator(
-        state=state,
-        graph=graph,
-        event_bus=bus,
-        parser=parser,
-        narrator=narrator,
-        goal_evaluator=goal_eval,
+        state=state, graph=graph, event_bus=bus,
+        parser=parser, narrator=_StubNarrator(),
+        goal_evaluator=GoalEvaluator(goal) if goal else goal_eval,
         episode_manager=ep_mgr,
     )
 
-    orch.execute_turn("ir north")
+    def play(raw, verb="nada", target=None):
+        received.clear()
+        parser.command = ParsedCommand(subject="hero", verb=verb, target=target)
+        orch.execute_turn(raw)
+        return [e.type for e in received]
 
-    # Movement succeeded (teleported) and the post-action check then
-    # emitted game_over for the dead protagonist.
+    return state, graph, received, play
+
+
+def _add_edge(graph, verb, operators, output="Hecho."):
+    graph._hyper_edges[verb] = [
+        HyperEdge(
+            hyper_edge_id=f"he_{verb}", name=verb, priority=1,
+            clique=Clique(subject="player", verb=verb, target=None),
+            operators=operators, output=output,
+        )
+    ]
+
+
+def test_t2_goal_is_evaluated_after_movement(tmp_path):
+    """Arriving somewhere can win the game."""
+    from fortress_engine.events.event_types import GAME_COMPLETED
+
+    goal = GoalConditions(
+        conditions=[
+            GoalCondition(
+                type="entity_in_room", params={"entity": "hero", "room": "room_b"}
+            )
+        ],
+        output="Llegaste.",
+        side_effects=[],
+    )
+    state, _, received, play = _rule_harness(tmp_path, goal)
+
+    types = play("ir north", "ir", "north")
+
+    assert types == [
+        TURN_STARTED, INPUT_RECEIVED, ACTION_ATTEMPTED, ENTITY_TELEPORTED,
+        ENTITY_ENTERED, ACTION_RESOLVED, EPISODE_COMPLETED, GAME_COMPLETED,
+        TURN_ENDED,
+    ]
+    assert received[6].payload["victory_text"] == "Llegaste."
+
+
+def test_t3_failed_action_changes_nothing_and_is_not_narrated(tmp_path):
+    state, graph, received, play = _rule_harness(tmp_path)
+    _add_edge(
+        graph,
+        "forzar",
+        [
+            {"type": "FLAG", "flag": "forzado", "value": True},
+            {"type": "TRANSFER", "entity": "ghost", "to_container": "hero"},
+        ],
+        output="Lo consigues.",
+    )
+
+    types = play("forzar", "forzar")
+
+    assert types == [
+        TURN_STARTED, INPUT_RECEIVED, ACTION_ATTEMPTED, ERROR_OUTPUT,
+        ACTION_RESOLVED, TURN_ENDED,
+    ]
+    assert received[3].payload == {
+        "error_code": "operator_failed",
+        "data": {"op_code": "entity_not_found", "entity_id": "ghost"},
+        "protagonist_id": "hero",
+    }
+    assert received[4].payload["operators_executed"] == []
+    assert received[4].payload["has_effects"] is False
+    assert "forzado" not in state.flag_book
+
+
+def test_t4_fatal_gate_records_defeat_and_game_stays_over(tmp_path):
+    state, _, received, play = _rule_harness(tmp_path)
+    state.get_entity("hero").spatial_anchor = "room_b"
+
+    types = play("ir back", "ir", "back")
+
+    assert types == [
+        TURN_STARTED, INPUT_RECEIVED, ACTION_ATTEMPTED, FLAG_SET, GAME_OVER,
+        TURN_ENDED,
+    ]
+    assert received[3].payload == {
+        "flag_name": "player_dead", "old_value": False, "new_value": True,
+        "hyper_edge_id": None,
+    }
+    assert received[4].payload["reason"] == "player_death"
+    assert received[4].payload["death_message"] == "You died on the path."
+    assert state.get_flag("player_dead") is True
+
+    # A dead protagonist's commands have no effect, movement included.
+    assert play("ir north", "ir", "north") == [TURN_STARTED, GAME_OVER, TURN_ENDED]
+    assert received[1].payload == {"reason": "player_death", "turn_number": 1}
     assert state.get_entity("hero").spatial_anchor == "room_b"
 
-    game_over_events = [e for e in received if e.type == GAME_OVER]
-    assert len(game_over_events) >= 1
-    assert game_over_events[0].payload["reason"] == "player_death"
+    # System commands stay available.
+    assert play("grupo") == [TURN_STARTED, PROTAGONISTS_LISTED]
 
-    assert any(e.type == TURN_ENDED for e in received)
+
+def test_t5_goal_wins_over_defeat_in_the_same_action(tmp_path):
+    from fortress_engine.events.event_types import GAME_COMPLETED
+
+    _, graph, _, play = _rule_harness(tmp_path)
+    _add_edge(
+        graph,
+        "inmolar",
+        [
+            {"type": "FLAG", "flag": "player_dead", "value": True},
+            {"type": "FLAG", "flag": "won", "value": True},
+        ],
+    )
+
+    types = play("inmolar", "inmolar")
+
+    assert types.count(GAME_COMPLETED) == 1
+    assert GAME_OVER not in types
+
+
+def test_t6_every_game_command_consumes_exactly_one_turn(tmp_path):
+    state, graph, received, play = _rule_harness(tmp_path)
+    _add_edge(graph, "fallar", [{"type": "TRANSFER", "entity": "ghost"}])
+    graph.get_macro_edge_by_passage_name("room_a", "back").death_message = None
+
+    for command in (
+        ("bailar", "bailar", None),       # not understood
+        ("fallar", "fallar", None),       # operator failure
+        ("ir back", "ir", "back"),        # blocked
+        ("esperar",),                     # wait
+        ("coger llave", "coger", "rusty_key"),
+        ("ir north", "ir", "north"),
+        ("ir back", "ir", "back"),        # lethal
+        ("ir north", "ir", "north"),      # already dead
+    ):
+        before = state.turn_number
+        types = play(*command)
+        assert types.count(TURN_ENDED) == 1, command
+        assert received[-1].type == TURN_ENDED, command
+        assert state.turn_number == before + 1, command
+        assert received[-1].payload["turn_number"] == before + 1, command
     assert state.get_flag("player_dead") is True
+
+    before = state.turn_number
+    play("grupo")
+    play("terminar")
+    assert state.turn_number == before
 
 
 # ===================================================================
@@ -2235,17 +2635,17 @@ def test_parse_save_slot_strips_vocabulary_surface(tmp_path):
     from fortress_engine.engine.orchestrator import _parse_save_slot
 
     # With default (no surfaces arg) — uses hardcoded Spanish/English defaults
-    assert _parse_save_slot("guardar 2") == "slot_2"
+    assert _parse_save_slot("guardar 2") == "2"
 
     # With custom surfaces (English only)
-    assert _parse_save_slot("save 3", surfaces={"save", "load"}) == "slot_3"
-    assert _parse_save_slot("load 2", surfaces={"save", "load"}) == "slot_2"
-    assert _parse_save_slot("save", surfaces={"save", "load"}) == "slot_1"
-    assert _parse_save_slot("guardar 1", surfaces={"save", "load"}) == "slot_1"  # unrecognized → slot_1
+    assert _parse_save_slot("save 3", surfaces={"save", "load"}) == "3"
+    assert _parse_save_slot("load 2", surfaces={"save", "load"}) == "2"
+    assert _parse_save_slot("save", surfaces={"save", "load"}) == "1"
+    assert _parse_save_slot("guardar 1", surfaces={"save", "load"}) == "1"  # unrecognized → slot_1
     assert _parse_save_slot("save 99", surfaces={"save", "load"}) is None  # out of range
 
     # Non-numeric suffix with custom surfaces
-    assert _parse_save_slot("save xyz", surfaces={"save", "load"}) == "slot_1"
+    assert _parse_save_slot("save xyz", surfaces={"save", "load"}) is None
 
 
 def test_episode_completed_constant_import(tmp_path):
@@ -2311,7 +2711,7 @@ def test_error_output_no_message_in_save_load_paths(tmp_path):
         state=state, graph=graph, event_bus=bus,
         parser=parser, narrator=narrator,
         goal_evaluator=goal_eval, episode_manager=ep_mgr,
-        repository=None, save_system=None,
+        save_system=None,
     )
 
     orch.execute_turn("guardar")

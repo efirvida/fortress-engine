@@ -1,7 +1,7 @@
-entity_id: "talisman_de_nieve"
-type: "item"
-name: "Talismán de Nieve"
+entity_id: talisman_de_nieve
+type: item
+name: Talismán de Nieve
 components:
+  description: Hay una pequeña tormenta de nieve encerrada en el cristal
   weight: 1
-  description: "Tormenta de nieve encerrada en cristal. Protección para la Grieta en el Lago. NO llevar por el Camino del Desierto."
-spatial_anchor: "cuarto_de_juguetes"
+spatial_anchor: cuarto_de_juguetes
