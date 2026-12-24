@@ -39,6 +39,15 @@ class NarratorInterface(ABC):
         """Return the language code this narrator operates in (e.g. 'es', 'en')."""
         ...
 
+    @property
+    def faithful(self) -> bool:
+        """Tell whether this narrator prints the world's texts as written.
+
+        One that rewrites or decorates them must leave it ``False``; worlds
+        with ``text_fidelity: strict`` do not accept it (tdd.md §4.14).
+        """
+        return False
+
     @abstractmethod
     def initialize(self, event_bus: EventBus) -> None:
         """Register event handlers on the bus."""
@@ -72,6 +81,11 @@ class MinimalNarrator(NarratorInterface):
     def language(self) -> str:
         """Return the language code for this narrator instance."""
         return self._language
+
+    @property
+    def faithful(self) -> bool:
+        """The texts are printed as they come."""
+        return True
 
     def initialize(self, event_bus: EventBus) -> None:
         """Subscribe to narrated event types on *event_bus* (idempotent)."""

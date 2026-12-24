@@ -23,3 +23,5 @@ protagonists:
 - hero
 # El juego original no dejaba deshacer.
 undo_levels: 0
+# Su texto se reproduce tal cual.
+text_fidelity: strict
