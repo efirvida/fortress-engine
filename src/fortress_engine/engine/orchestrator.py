@@ -17,6 +17,7 @@ from dataclasses import dataclass, replace
 from typing import TYPE_CHECKING, Any
 
 from fortress_engine.entities.entity import Entity, ParsedCommand
+from fortress_engine.engine.conditions import ANCHOR, all_hold
 from fortress_engine.engine.graph import (
     EVERYTHING,
     HyperEdge,
@@ -45,6 +46,7 @@ from fortress_engine.events.event_types import (
     GAME_LOADED,
     GAME_OVER,
     GAME_SAVED,
+    HINT_GIVEN,
     INPUT_RECEIVED,
     INVENTORY_LISTED,
     PASSAGE_OPENED,
@@ -97,6 +99,7 @@ DEFAULT_SYSTEM_COMMANDS: dict[str, list[str]] = {
     "switch": ["cambiar a"],   # prefix command
     "inventory": ["inventario", "inventory"],
     "undo":   ["deshacer", "undo"],
+    "hint":   ["pista", "hint"],
 }
 
 
@@ -178,6 +181,8 @@ class TurnOrchestrator:
         # How many turns can be undone; 0 takes the command away.
         self.undo_levels = undo_levels
         self._past: list[_Moment] = []
+        # How many texts of each hint were given, by episode and position.
+        self._hints_given: dict[tuple[str, int], int] = {}
 
     # ------------------------------------------------------------------
     # Vocabulary accessors
@@ -206,6 +211,8 @@ class TurnOrchestrator:
                 result[kind] = list(surfaces)
         if not self.undo_levels:
             del result["undo"]
+        if not self._episode_manager.has_hints:
+            del result["hint"]
         return result
 
     # ------------------------------------------------------------------
@@ -1115,6 +1122,33 @@ class TurnOrchestrator:
                 },
             )
 
+    def _give_hint(self) -> None:
+        """Say the next text of the first hint that applies (tdd.md §3.8)."""
+        state = self._state
+        hero = state.active_protagonist_id
+        roles = {ANCHOR: state.get_entity(hero).spatial_anchor}
+        episode_id = state.current_episode_id
+        for index, hint in enumerate(self._episode_manager.hints(episode_id)):
+            if not all_hold(hint.when, state, roles):
+                continue
+            key = (episode_id, index)
+            level = min(self._hints_given.get(key, 0) + 1, len(hint.texts))
+            self._hints_given[key] = level
+            self._emit(
+                HINT_GIVEN,
+                {
+                    "text": hint.texts[level - 1],
+                    "level": level,
+                    "levels": len(hint.texts),
+                    "protagonist_id": hero,
+                },
+            )
+            return
+        self._emit(
+            ERROR_OUTPUT,
+            {"error_code": "no_hint", "data": {}, "protagonist_id": hero},
+        )
+
     def _saving_failed(self, error_code: str, **data: Any) -> bool:
         self._emit(
             ERROR_OUTPUT,
@@ -1206,6 +1240,10 @@ class TurnOrchestrator:
 
         if kind == "undo":
             self.undo()
+            return
+
+        if kind == "hint":
+            self._give_hint()
             return
 
         if kind == "wait":

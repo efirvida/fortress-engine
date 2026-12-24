@@ -167,6 +167,10 @@ def _episode_problems(
     )
     for op in ep.goal.side_effects:
         yield from _operator_problems("goal side effect", op, known)
+    for number, hint in enumerate(ep.hints, start=1):
+        yield from _condition_problems(
+            f"hint {number}", hint.when, known, frozenset({PLAYER, ANCHOR})
+        )
 
 
 def _action_problems(he: HyperEdge, known: set[str]) -> Iterator[str]:

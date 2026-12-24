@@ -23,6 +23,7 @@ from fortress_engine.entities.entity import (
     Episode,
     GoalCondition,
     GoalConditions,
+    Hint,
 )
 from fortress_engine.engine.graph import (
     Clique,
@@ -65,6 +66,14 @@ class GoalConditionsYAML(BaseModel):
     side_effects: list[dict[str, Any]] = []
 
 
+class HintYAML(BaseModel):
+    """Pydantic model for an episode's hint (tdd.md §3.8)."""
+    model_config = ConfigDict(extra="forbid")
+
+    texts: list[str] = Field(min_length=1)
+    when: list[dict[str, Any]] = []
+
+
 class EpisodeYAML(BaseModel):
     """Pydantic model for episode YAML files (episodes/*.yaml)."""
     id: str
@@ -75,6 +84,7 @@ class EpisodeYAML(BaseModel):
     start_anchor: str
     goal: GoalConditionsYAML
     carry_over: CarryOverYAML
+    hints: list[HintYAML] = []
 
 
 class PluginConfigYAML(BaseModel):
@@ -310,6 +320,10 @@ def _episode_from_model(m: EpisodeYAML) -> Episode:
         start_anchor=m.start_anchor,
         goal=_goal_conditions_from_model(m.goal),
         carry_over=_carry_over_from_model(m.carry_over),
+        hints=[
+            Hint(list(h.texts), [_goal_item_from_dict(item) for item in h.when])
+            for h in m.hints
+        ],
     )
 
 

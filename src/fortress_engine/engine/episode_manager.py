@@ -10,7 +10,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from fortress_engine.entities.entity import CarryOver, Episode, Entity
+from fortress_engine.entities.entity import CarryOver, Episode, Entity, Hint
 from fortress_engine.engine.state import WorldState
 from fortress_engine.events.event_bus import EventBus
 from fortress_engine.events.event_types import (
@@ -50,6 +50,15 @@ class EpisodeManager:
     # ------------------------------------------------------------------
     # Public API
     # ------------------------------------------------------------------
+
+    @property
+    def has_hints(self) -> bool:
+        """Tell whether the world offers hints anywhere."""
+        return any(episode.hints for episode in self._episodes.values())
+
+    def hints(self, episode_id: str) -> list[Hint]:
+        """Return the hints of *episode_id*, in the order to try them."""
+        return self._episodes[episode_id].hints
 
     def start_episode(self, episode_id: str, state: WorldState) -> DualGraphEngine:
         """Enter the episode and announce it.
