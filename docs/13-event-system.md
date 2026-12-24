@@ -637,7 +637,7 @@ class TerminalUI(UIInterface):
 ### 6.4 Lo que la UI NUNCA debe hacer
 
 - **No debe modificar el estado del motor.** La UI recibe eventos — no emite comandos de vuelta (el input del jugador va por otro canal: `wait_for_input()`).
-- **No debe acceder directamente al State Container.** Si necesita consultar el estado (ej: para mostrar un mapa), usa la API pública del motor (`engine.get_world_state()`), no los eventos.
+- **No debe acceder directamente al State Container.** Un plugin que necesite saber qué hay en escena usa el `PerceptionView` que recibe (tdd.md §4.14).
 - **No debe asumir orden de eventos entre handlers.** Dos handlers del mismo tipo de evento no tienen orden garantizado entre sí (sí tienen orden FIFO de registro para el mismo tipo).
 - **No debe bloquear el Event Loop.** Si un handler de UI hace una operación costosa (ej: llamada HTTP en Web UI), debe delegarla a un worker/secuencia asíncrona. El handler debe retornar rápido.
 
@@ -680,9 +680,9 @@ Motor emite:
 
 Narrador IA intercepta action_output:
   1. Recibe el evento entity_transferred
-  2. Consulta el estado actual de la escena (vía API pública del motor):
+  2. Consulta la escena en el `PerceptionView` que recibe:
      - ¿Qué hay en la habitación?
-     - ¿Qué banderas están activas?
+     - ¿Qué acaba de leer el jugador?
      - ¿Cuál es el tono narrativo configurado?
   3. Construye un prompt para el LLM:
      """

@@ -7,6 +7,7 @@ protagonists, plugins, defeat flag, language) comes from ``world.yaml``.
 
 from __future__ import annotations
 
+from collections import deque
 from collections.abc import Callable
 from dataclasses import dataclass
 from pathlib import Path
@@ -14,6 +15,7 @@ from typing import TYPE_CHECKING, Any
 
 from fortress_engine.engine.episode_manager import EpisodeManager
 from fortress_engine.engine.orchestrator import TurnOrchestrator
+from fortress_engine.engine.perception import REMEMBERED_TEXTS, perceive
 from fortress_engine.engine.state import WorldState
 from fortress_engine.entities.entity import Entity, Episode
 from fortress_engine.entities.loader import EntityLoader
@@ -129,11 +131,14 @@ def build_session(
 
     bus = EventBus()
     narrator.initialize(bus)
+    recent: deque[str] = deque(maxlen=REMEMBERED_TEXTS)
     if output is not None:
 
         def narrate(event: Any) -> None:
-            text = narrator.handle_event(event, state)
+            view = perceive(state, manager.graph, recent)
+            text = narrator.handle_event(event, view)
             if text is not None:
+                recent.append(text)
                 output(text)
 
         bus.subscribe("*", narrate)
@@ -172,6 +177,7 @@ def build_session(
         defeat_flag=world_config["defeat_flag"],
         undo_levels=world_config["undo_levels"],
     )
+    orchestrator.recent = recent
     return GameSession(
         orchestrator=orchestrator,
         state=state,

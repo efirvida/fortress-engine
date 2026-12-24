@@ -39,6 +39,8 @@ class EpisodeManager:
         self._episodes: dict[str, Episode] = {ep.id: ep for ep in episodes}
         self._world_path = world_path
         self._event_bus = event_bus
+        #: The graph in play; it changes before the new episode is announced.
+        self.graph: DualGraphEngine | None = None
 
         # Available episodes are those with no prerequisites.
         self._available_ids: set[str] = {
@@ -61,6 +63,7 @@ class EpisodeManager:
         episode = self._episodes[episode_id]
         from_anchor = state.get_entity(state.active_protagonist_id).spatial_anchor
         graph = self.enter_episode(episode_id, state)
+        self.graph = graph
 
         # Emit episode_started.
         self._event_bus.emit(
@@ -209,7 +212,7 @@ class EpisodeManager:
             )
         )
 
-        # 4. Load the next episode.
+        # 3. Load the next episode.
         return self.start_episode(next_id, state)
 
     def leave_episode(self, episode_id: str, state: WorldState) -> None:

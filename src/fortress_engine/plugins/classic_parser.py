@@ -20,7 +20,7 @@ from fortress_engine.entities.loader import Vocabulary
 from fortress_engine.plugins.parser_interface import ParserInterface
 
 if TYPE_CHECKING:
-    from fortress_engine.engine.state import WorldState
+    from fortress_engine.engine.perception import PerceptionView
 
 
 # ---------------------------------------------------------------------------
@@ -190,7 +190,7 @@ class ClassicParser(ParserInterface):
         """Return the language code for this parser instance."""
         return self._language
 
-    def parse(self, raw_text: str, world_state: WorldState) -> ParsedCommand:
+    def parse(self, raw_text: str, view: PerceptionView) -> ParsedCommand:
         """Parse *raw_text* into a structured ``ParsedCommand``.
 
         Algorithm:
@@ -209,7 +209,7 @@ class ClassicParser(ParserInterface):
         tokens = text.split()
         if not tokens:
             return ParsedCommand(
-                subject=world_state.active_protagonist_id,
+                subject=view.protagonist_id,
                 verb="",
                 target=None,
                 problems=(ParseProblem("empty", "verb"),),
@@ -253,23 +253,23 @@ class ClassicParser(ParserInterface):
             target = self._resolve_phrase(
                 "target",
                 target_tokens,
-                world_state,
+                view,
                 problems,
                 carried_first=verb in self._carried_first_verbs,
             )
         instrument = self._resolve_phrase(
             "instrument",
             instrument_tokens,
-            world_state,
+            view,
             problems,
             carried_first=True,
         )
         context = self._resolve_phrase(
-            "context", context_tokens, world_state, problems
+            "context", context_tokens, view, problems
         )
 
         return ParsedCommand(
-            subject=world_state.active_protagonist_id,
+            subject=view.protagonist_id,
             verb=verb,
             target=target,
             context=context,
@@ -347,7 +347,7 @@ class ClassicParser(ParserInterface):
         self,
         role: str,
         tokens: list[str],
-        world_state: WorldState,
+        view: PerceptionView,
         problems: list[ParseProblem],
         carried_first: bool = False,
     ) -> str | None:
@@ -368,21 +368,14 @@ class ClassicParser(ParserInterface):
 
         phrase = " ".join(tokens)
 
-        # Build the search scope: current spatial anchor + protagonist inventory
-        protagonist_id = world_state.active_protagonist_id
-        try:
-            protagonist = world_state.get_entity(protagonist_id)
-            anchor_id = protagonist.spatial_anchor
-        except KeyError:
-            anchor_id = None
-
-        around: dict[str, str] = {}  # normalized_name → entity_id
+        # Normalized name → entity_id; the first of two equal names wins.
+        around: dict[str, str] = {}
         carried: dict[str, str] = {}
-        for eid, entity in world_state.entities.items():
-            if entity.spatial_anchor == anchor_id:
-                around.setdefault(_normalize(entity.name), eid)
-            elif entity.spatial_anchor == protagonist_id:
-                carried.setdefault(_normalize(entity.name), eid)
+        here = (*view.around, view.protagonist) if view.protagonist else ()
+        for thing in here:
+            around.setdefault(_normalize(thing.name), thing.entity_id)
+        for thing in view.carried:
+            carried.setdefault(_normalize(thing.name), thing.entity_id)
         candidates = (
             {**around, **carried} if carried_first else {**carried, **around}
         )

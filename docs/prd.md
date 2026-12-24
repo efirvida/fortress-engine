@@ -218,7 +218,7 @@ La IA (LLM) NO participa en la lógica del mundo — solo en la interfaz humano-
 
 - **Parser Intencional**: toma entrada en texto libre del jugador ("toma el farol viejo de la mesa") y la traduce a una tupla estructurada: `{subject: "player", verb: "take", target: "lantern", context: "table"}`. El motor encuentra este verbo en el Grafo Micro de la escena actual.
 
-> **Abierto:** hoy los plugins reciben el `WorldState` completo, no una vista acotada a lo que el protagonista percibe — ver #95.
+> Los plugins reciben solo lo que el protagonista percibe (`PerceptionView`, tdd.md §4.14), nunca el estado completo.
 
 - **Narrador Inmersivo**: después de que el motor ejecuta una transacción y obtiene un resultado crudo ("Objeto transferido al inventario"), se invoca al LLM con el estado actual y el resultado. El LLM genera prosa atmosférica y rica ("Tomas el farol de bronce frío; el polvo centellea en la tenue luz que se filtra por la ventana"). **La IA decora la realidad; no la crea.**
 
@@ -359,18 +359,15 @@ El parser es una **interfaz de plugin**. El motor nunca sabe qué parser está e
 Todos los parsers implementan la misma interfaz:
 
 ```
-Input:  (raw_text: string, world_state: WorldState)
-        Donde world_state incluye:
-        - active_protagonist_id: el protagonista que tiene el foco actual
-        - entities: diccionario completo de entidades con sus componentes
-        - flags: libro de banderas globales
-        - current_episode: identificador del episodio activo
+Input:  (raw_text: string, view: PerceptionView)
+        view es lo que percibe el protagonista activo: su lugar, lo que hay
+        en él, lo que lleva, los pasajes a la vista y los últimos textos
 Output: { subject: EntityID, verb: string, target: EntityID, context: EntityID?, instrument: EntityID? }
 ```
 
 El motor recibe esta tupla y busca el verbo en el Grafo Micro de la escena actual para formar la Clique de Participación.
 
-> **Abierto:** hoy el parser recibe el `WorldState` completo (no una vista acotada por percepción) y devuelve una tupla plana, no un `ParseResult` estructurado — ver #95 y #90.
+Lo que el parser no entiende va en `ParsedCommand.problems` (tdd.md §3.7).
 
 ### V1: Parser Clásico (MVP)
 
@@ -775,8 +772,8 @@ El motor se comunica con la UI exclusivamente a través de eventos (diseño deta
 ### Sistema de Plugins
 
 - **Interfaces** como contratos estables:
-  - `ParserInterface`: `parse(raw_text: string, world_state: WorldState) → { subject, verb, target, context, instrument }`
-  - `NarratorInterface`: `__init__(language="es")`, propiedad `language`, `initialize(event_bus)` y `handle_event(event, world_state)`
+  - `ParserInterface`: `parse(raw_text: string, view: PerceptionView) → { subject, verb, target, context, instrument }`
+  - `NarratorInterface`: `__init__(language="es")`, propiedad `language`, `initialize(event_bus)` y `handle_event(event, view)`
 - Los plugins son **clases Python** descubiertas vía entry points (`importlib.metadata`) y resueltas por `plugins/factory.py` (`create_parser`, `create_narrator`, `list_available_plugins`). No existe un protocolo stdin/stdout ni de biblioteca dinámica.
 - Una implementación en otro lenguaje necesitaría un plugin adaptador en Python que la envuelva.
 

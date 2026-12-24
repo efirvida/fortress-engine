@@ -9,6 +9,7 @@ All tests follow Strict TDD: RED first (this file), then GREEN.
 
 import pytest
 
+from fortress_engine.engine.perception import perceive
 from fortress_engine.entities.entity import Entity
 from fortress_engine.engine.state import WorldState
 from fortress_engine.events.event_bus import EventBus
@@ -146,7 +147,7 @@ def test_handle_event_action_output_returns_text():
         {"hyper_edge_id": "h1", "text": "Tomas la llave.", "protagonist_id": "hero"},
     )
 
-    result = narrator.handle_event(event, world)
+    result = narrator.handle_event(event, perceive(world))
     assert result is not None
     assert isinstance(result, str)
     assert len(result) > 0
@@ -170,7 +171,7 @@ def test_handle_event_entity_entered_returns_text():
         },
     )
 
-    result = narrator.handle_event(event, world)
+    result = narrator.handle_event(event, perceive(world))
     assert result is not None
     assert isinstance(result, str)
     assert len(result) > 0
@@ -193,7 +194,7 @@ def test_handle_event_entity_examined_returns_text():
         },
     )
 
-    result = narrator.handle_event(event, world)
+    result = narrator.handle_event(event, perceive(world))
     assert result is not None
     assert isinstance(result, str)
     assert len(result) > 0
@@ -215,7 +216,7 @@ def test_handle_event_error_output_returns_text():
         },
     )
 
-    result = narrator.handle_event(event, world)
+    result = narrator.handle_event(event, perceive(world))
     assert result is not None
     assert isinstance(result, str)
     assert len(result) > 0
@@ -238,7 +239,7 @@ def test_handle_event_turn_started_returns_none():
         {"turn_number": 1, "active_protagonist_id": "hero"},
     )
 
-    result = narrator.handle_event(event, world)
+    result = narrator.handle_event(event, perceive(world))
     assert result is None
 
 
@@ -254,7 +255,7 @@ def test_handle_event_turn_ended_returns_none():
         {"turn_number": 1, "actions_resolved": 1},
     )
 
-    result = narrator.handle_event(event, world)
+    result = narrator.handle_event(event, perceive(world))
     assert result is None
 
 
@@ -270,7 +271,7 @@ def test_handle_event_input_received_returns_none():
         {"raw_text": "ir norte", "protagonist_id": "hero"},
     )
 
-    result = narrator.handle_event(event, world)
+    result = narrator.handle_event(event, perceive(world))
     assert result is None
 
 
@@ -286,7 +287,7 @@ def test_handle_event_action_attempted_returns_none():
         {"hyper_edge_id": "h1", "clique": {}, "protagonist_id": "hero"},
     )
 
-    result = narrator.handle_event(event, world)
+    result = narrator.handle_event(event, perceive(world))
     assert result is None
 
 
@@ -307,7 +308,7 @@ def test_handle_event_action_resolved_returns_none():
         },
     )
 
-    result = narrator.handle_event(event, world)
+    result = narrator.handle_event(event, perceive(world))
     assert result is None
 
 
@@ -328,7 +329,7 @@ def test_handle_event_state_change_returns_none():
         },
     )
 
-    result = narrator.handle_event(event, world)
+    result = narrator.handle_event(event, perceive(world))
     assert result is None
 
 
@@ -344,7 +345,7 @@ def test_handle_event_game_over_returns_none():
         {"reason": "player_death", "turn_number": 1},
     )
 
-    result = narrator.handle_event(event, world)
+    result = narrator.handle_event(event, perceive(world))
     assert result is None
 
 
@@ -362,7 +363,7 @@ def test_handle_event_completely_unknown_returns_none():
 
     event = _make_event("garbage_event_type", {})
 
-    result = narrator.handle_event(event, world)
+    result = narrator.handle_event(event, perceive(world))
     assert result is None
 
 
@@ -395,7 +396,7 @@ def test_narrator_receives_events_through_bus():
     assert len(received) == 1
 
     # handle_event should still produce text when called directly
-    result = narrator.handle_event(event, world)
+    result = narrator.handle_event(event, perceive(world))
     assert result is not None
     assert isinstance(result, str)
 
@@ -418,7 +419,7 @@ def test_action_output_text_includes_message(world=None):
         {"hyper_edge_id": "h1", "text": "Tomas la llave.", "protagonist_id": "hero"},
     )
 
-    text = narrator.handle_event(event, world)
+    text = narrator.handle_event(event, perceive(world))
     assert "Tomas la llave" in text
 
 
@@ -441,7 +442,7 @@ def test_entity_entered_text_includes_room_name(world=None):
         },
     )
 
-    text = narrator.handle_event(event, world)
+    text = narrator.handle_event(event, perceive(world))
     assert isinstance(text, str)
     assert len(text) > 0
 
@@ -463,7 +464,7 @@ def test_error_output_text_includes_message(world=None):
         },
     )
 
-    text = narrator.handle_event(event, world)
+    text = narrator.handle_event(event, perceive(world))
     assert text is not None
     assert isinstance(text, str)
     assert len(text) > 0
@@ -481,7 +482,7 @@ def test_error_output_text_with_empty_error_code():
         {"protagonist_id": "hero"},
     )
 
-    result = narrator.handle_event(event, world)
+    result = narrator.handle_event(event, perceive(world))
     assert result is None
 
 
@@ -538,7 +539,7 @@ def test_narrator_no_arg_backcompat():
         ACTION_OUTPUT,
         {"hyper_edge_id": "h1", "text": "Tomas la llave.", "protagonist_id": "hero"},
     )
-    result = n.handle_event(event, world)
+    result = n.handle_event(event, perceive(world))
     assert result is not None
     assert "Tomas la llave" in result
 
@@ -560,7 +561,7 @@ def test_narrator_language_override_still_works():
             "protagonist_id": "hero",
         },
     )
-    result = n.handle_event(event, world)
+    result = n.handle_event(event, perceive(world))
     assert result is not None
     assert isinstance(result, str)
     assert len(result) > 0

@@ -84,7 +84,7 @@ def test_factory_loads_parser_via_test_entry_point(monkeypatch):
         def language(self) -> str:
             return self._language
 
-        def parse(self, raw_text, world_state):
+        def parse(self, raw_text, view):
             return ParsedCommand(subject="p", verb="v")
 
     monkeypatch.setattr(
@@ -117,7 +117,7 @@ def test_factory_loads_narrator_via_test_entry_point(monkeypatch):
         def initialize(self, event_bus):
             pass
 
-        def handle_event(self, event, world_state):
+        def handle_event(self, event, view):
             return "ok"
 
     monkeypatch.setattr(

@@ -8,6 +8,7 @@ All tests follow Strict TDD: RED first (this file), then GREEN in orchestrator.p
 Parser and narrator stubs are defined inline — Slice E2 adds real implementations.
 """
 
+from fortress_engine.engine.perception import PerceptionView
 from fortress_engine.entities.entity import (
     CarryOver,
     Entity,
@@ -66,7 +67,7 @@ class _StubParser(ParserInterface):
     def language(self) -> str:
         return self._language
 
-    def parse(self, raw_text: str, world_state: WorldState) -> ParsedCommand:
+    def parse(self, raw_text: str, view: PerceptionView) -> ParsedCommand:
         return self.command
 
 
@@ -83,7 +84,7 @@ class _StubNarrator(NarratorInterface):
     def initialize(self, event_bus: EventBus) -> None:
         event_bus.subscribe("*", lambda e: self.events.append(e))
 
-    def handle_event(self, event: EngineEvent, world_state: WorldState) -> str | None:
+    def handle_event(self, event: EngineEvent, view: PerceptionView) -> str | None:
         return None
 
 
@@ -2875,7 +2876,7 @@ class _ThrowingParser(ParserInterface):
     def language(self) -> str:
         return self._language
 
-    def parse(self, raw_text: str, world_state: WorldState) -> ParsedCommand:
+    def parse(self, raw_text: str, view: PerceptionView) -> ParsedCommand:
         raise RuntimeError("parser exploded")
 
 

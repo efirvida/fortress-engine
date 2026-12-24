@@ -13,6 +13,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Hashable
 
+from fortress_engine.engine.perception import perceive
 from fortress_engine.engine.session import build_session
 from fortress_engine.engine.state import FlagValue
 from fortress_engine.entities.entity import ParsedCommand
@@ -120,7 +121,7 @@ class GameRuntime:
 
     def parse(self, command: str) -> ParsedCommand:
         """Parse *command* without touching state."""
-        return self.parser.parse(command, self.state)
+        return self.parser.parse(command, perceive(self.state, self.graph))
 
     # ------------------------------------------------------------------
     # Stepping

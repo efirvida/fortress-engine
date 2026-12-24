@@ -12,7 +12,7 @@ from typing import TYPE_CHECKING
 if TYPE_CHECKING:
     from fortress_engine.events.event_bus import EventBus
     from fortress_engine.events.event_types import EngineEvent
-    from fortress_engine.engine.state import WorldState
+    from fortress_engine.engine.perception import PerceptionView
 
 
 # ---------------------------------------------------------------------------
@@ -46,7 +46,7 @@ class NarratorInterface(ABC):
 
     @abstractmethod
     def handle_event(
-        self, event: EngineEvent, world_state: WorldState
+        self, event: EngineEvent, view: PerceptionView
     ) -> str | None:
         """Process an engine event and return narration text, or None."""
         ...
@@ -89,7 +89,7 @@ class MinimalNarrator(NarratorInterface):
         _ = self.handle_event(event, None)  # type: ignore[arg-type]
 
     def handle_event(
-        self, event: EngineEvent, world_state: WorldState | None
+        self, event: EngineEvent, view: PerceptionView | None
     ) -> str | None:
         """Return narration text for key events, or ``None``."""
         if event.type == "action_output":

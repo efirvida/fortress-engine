@@ -500,7 +500,7 @@ class TurnOrchestrator:
         Ejecuta un ciclo completo de turno (PRD 4.6, GDD 2.5).
         Flujo:
           1. emit turn_started
-          2. parser.parse(raw_text, world_state) → ParsedCommand
+          2. parser.parse(raw_text, view) → ParsedCommand
           3. Comandos de sistema: guardar, cargar, terminar, cambiar protagonista
           4. emit input_received
           5. graph.get_hyper_edges_for_verb(verb) → candidates (ordenados por prioridad)
@@ -1500,13 +1500,13 @@ class ParserInterface(ABC):
         ...
 
     @abstractmethod
-    def parse(self, raw_text: str, world_state: 'WorldState') -> 'ParsedCommand':
+    def parse(self, raw_text: str, view: 'PerceptionView') -> 'ParsedCommand':
         """
         Parsea texto crudo del jugador en una tupla estructurada.
 
         Args:
             raw_text: texto ingresado por el jugador.
-            world_state: estado actual del mundo (entidades, flags, protagonista activo).
+            view: lo que percibe el protagonista activo (§4.14).
 
         Returns:
             ParsedCommand con subject, verb, target, context, instrument resueltos.
@@ -1522,8 +1522,6 @@ class ParserInterface(ABC):
 ```
 
 Lo que el parser no entiende va en `ParsedCommand.problems` (§3.7).
-
-> **Abierto:** el parser recibe el `WorldState` completo; se propone una vista de percepción acotada para plugins — ver #95.
 
 ### 4.14 `plugins/narrator_interface.py` — Interfaz de Narrador
 
@@ -1556,7 +1554,7 @@ class NarratorInterface(ABC):
         ...
 
     @abstractmethod
-    def handle_event(self, event: 'EngineEvent', world_state: 'WorldState') -> str | None:
+    def handle_event(self, event: 'EngineEvent', view: 'PerceptionView') -> str | None:
         """
         Maneja un evento del motor y retorna texto para mostrar al jugador.
         Retorna None si el evento no produce salida de texto.
@@ -1572,7 +1570,16 @@ class NarratorInterface(ABC):
         ...
 ```
 
-> **Abierto:** el narrador recibe el `WorldState` completo; se propone una vista de percepción acotada para plugins — ver #95.
+**Lo que ve un plugin** (`engine/perception.py`). Parser y narrador reciben un `PerceptionView`, nunca el `WorldState`: no pueden cambiar la partida ni contar lo que está oculto. Es inmutable y lleva:
+
+- `protagonist_id`, `protagonist` y `place`: quién se controla y dónde está.
+- `around` y `carried`: lo que hay en el lugar y lo que lleva encima.
+- `passages`: los pasajes a la vista. Uno con `revealed_by` no aparece hasta que se descubre, y nunca se dice qué exigen.
+- `recent`: los últimos 10 textos que leyó el jugador.
+
+De cada cosa solo se da `entity_id`, `name` y `description`. Ni banderas, ni otros componentes, ni contenidos, ni lo que está en el limbo o en otro lugar. Al cambiar de episodio, la vista ya es la del nuevo cuando se anuncia.
+
+> **Límite:** la vista no filtra los eventos. Un narrador suscrito al bus recibe también los de estado (`flag_set`, por ejemplo); uno con IA solo debe pasar a su modelo los que cuentan algo al jugador.
 
 ### 4.15 `plugins/classic_parser.py` — Parser Clásico V1
 
@@ -1668,7 +1675,7 @@ class ClassicParser(ParserInterface):
         """
         ...
 
-    def parse(self, raw_text: str, world_state: 'WorldState') -> 'ParsedCommand':
+    def parse(self, raw_text: str, view: 'PerceptionView') -> 'ParsedCommand':
         """
         Algoritmo de parseo:
         1. Normalizar: mayúsculas → minúsculas, tildes → ASCII.
@@ -1740,7 +1747,7 @@ class TemplateNarrator(NarratorInterface):
         event_bus.subscribe("inventory_listed", self._on_inventory_listed)
 
     def handle_event(
-        self, event: 'EngineEvent', world_state: 'WorldState'
+        self, event: 'EngineEvent', view: 'PerceptionView'
     ) -> str | None:
         """Despacha el evento al handler correspondiente. Retorna el texto o None."""
         ...
@@ -2452,7 +2459,7 @@ Los plugins son código externo desde la perspectiva del motor. Si un plugin lan
 ```python
 def execute_turn(self, raw_text: str) -> None:
     try:
-        parsed = self._parser.parse(raw_text, self._state)
+        parsed = self._parser.parse(raw_text, perceive(self._state, self._graph, self.recent))
     except Exception as e:
         self._event_bus.emit(EngineEvent.create(
             event_type="error_output",
