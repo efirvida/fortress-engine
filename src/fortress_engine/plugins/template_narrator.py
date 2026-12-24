@@ -78,6 +78,7 @@ DEFAULT_SPANISH_MESSAGES: dict[str, str] = {
     "system_message.game_loaded": "Partida cargada de la ranura {slot}.",
     "system_message.turn_undone": "Deshecho: «{command}».",
     "error_output.nothing_to_undo": "No hay nada que deshacer.",
+    "error_output.no_hint": "No hay pistas para este momento.",
     "system_message.protagonist_switched": "Ahora controlas a {name}.",
     "system_message.protagonists_listed": "Grupo: {names}.",
 }
@@ -134,6 +135,7 @@ _TEMPLATE_EVENTS: tuple[str, ...] = (
     "game_saved",
     "game_loaded",
     "turn_undone",
+    "hint_given",
     "protagonist_switched",
     "protagonists_listed",
     "passage_opened",
@@ -373,6 +375,11 @@ class TemplateNarrator(NarratorInterface):
             payload["slot"] = payload["save_slot"]
         return self._render_system("game_loaded", event, payload)
 
+    def _handle_hint_given(
+        self, event: EngineEvent, view: PerceptionView | None
+    ) -> str:
+        return str(event.payload["text"])
+
     def _handle_turn_undone(
         self, event: EngineEvent, view: PerceptionView | None
     ) -> str:
@@ -441,6 +448,7 @@ _DISPATCH: dict[str, str] = {
     "game_saved": "_handle_game_saved",
     "game_loaded": "_handle_game_loaded",
     "turn_undone": "_handle_turn_undone",
+    "hint_given": "_handle_hint_given",
     "protagonist_switched": "_handle_protagonist_switched",
     "protagonists_listed": "_handle_protagonists_listed",
     "passage_opened": "_handle_passage_opened",

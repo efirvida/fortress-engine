@@ -450,7 +450,22 @@ class Episode:
     start_anchor: str                # entity_id de la anchor inicial
     goal: GoalConditions             # condiciones de victoria
     carry_over: CarryOver            # reglas de continuidad
+    hints: list[Hint]                # pistas; [] = no hay
+
+
+@dataclass
+class Hint:
+    """Ayuda para un momento del episodio."""
+    texts: list[str]                 # de vago a claro; al menos uno
+    when: list[Condition]            # cuándo viene al caso; [] = siempre
 ```
+
+**Pistas.** `PISTA` da la primera de `hints` cuyas condiciones se cumplen, en el lenguaje de §4.5 (`player` y `@anchor` incluidos). Conviene ordenarlas de lo más urgente a lo último que falta.
+
+- Cada vez que se pide la misma pista se dice el siguiente texto; el último se repite.
+- Pedir una pista no cambia el mundo, no gasta turno de `@tick` y no se guarda en la partida.
+- Si ninguna viene al caso, `error_output` con `no_hint`. Si el mundo no tiene pistas, el comando no existe.
+- Van en el episodio y no en cada acción porque se necesitan lejos de donde se resuelve el puzle, y porque muchos puzles son pasajes.
 
 ---
 
@@ -619,6 +634,7 @@ El orquestador intercepta los siguientes comandos antes del parseo normal. Las p
 - `"TERMINAR"` → emite `game_over({ reason: "player_quit" })`.
 - `"CAMBIAR A <nombre>"` → busca entidad `player_controlled` con ese nombre, actualiza `active_protagonist_id`, emite `protagonist_switched` (comando prefijo — se recorta la surface).
 - `"ESPERAR"` → consume un turno (T6) y deja pasar el tiempo (T11).
+- `"PISTA"` → emite `hint_given` (§3.8).
 - `"DESHACER"` → vuelve a antes del último turno que cambió algo y emite `turn_undone` (T12).
 - `"GRUPO"` → emite `protagonists_listed`.
 

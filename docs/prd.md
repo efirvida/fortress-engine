@@ -596,7 +596,7 @@ Las acciones se agrupan por verbo en listas YAML (17 archivos, 248 Hiper-Aristas
 | **Soporte multi-protagonista** | Comandos de usuario `CAMBIAR A`, `GRUPO`, `ESPERAR`; cliques cooperativas; cerebros autónomos para otros protagonistas; mundos de ejemplo con múltiples personajes controlables |
 | **Comando de cambio de protagonista** | `CAMBIAR A <nombre>` transfiere el foco de entrada entre protagonistas |
 | **Cliques multi-protagonista** | Hiper-Aristas que requieren múltiples entidades `player_controlled` en posiciones específicas para formar la clique |
-| **Sistema de pistas** | Integración de pistas contextuales (tres niveles: sutil, medio, explícito) |
+| **Sistema de pistas** | Hecho: `PISTA`, con pistas contextuales por episodio, de vagas a claras (tdd.md §3.8) |
 | **Múltiples slots de guardado** | Mínimo 3 slots con persistencia completa |
 
 ### 8.3 Could Have (v1.2)

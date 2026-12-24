@@ -8,3 +8,40 @@ goal:
     - {type: "flag_compare", flag: "cristales", op: "gte", value: 3}
   output: "Los tres cristales se encienden a la vez y la mina entera brilla. Desde la cabaña, la abuela aplaude."
 carry_over: {inventory: [], flags: []}
+# PISTA dice la primera cuyo `when` se cumple; si se repite, dice algo más claro.
+# Por eso van de lo más urgente a lo último que falta.
+hints:
+  - when:
+      - {type: "entity_has_component", entity: "@anchor", component: "oscuro", value: true}
+      - {type: "entity_has_component", entity: "farol", component: "encendido", value: false}
+    texts:
+      - "Ese crujido no augura nada bueno. No te quedes a oscuras."
+      - "ENCENDER FAROL. Si no lo llevas o está seco, vuelve por el SENDERO."
+  - when:
+      - {type: "entity_has_component", entity: "cofre", component: "abierto", value: false}
+      - {type: "entity_not_in_room", entity: "llave", room: "player"}
+    texts:
+      - "La abuela sabe más de lo que cuenta."
+      - "HABLAR A ABUELA."
+  - when:
+      - {type: "entity_has_component", entity: "cofre", component: "abierto", value: false}
+    texts:
+      - "Esa llave abrirá algo."
+      - "ABRIR COFRE CON LLAVE."
+  - when:
+      - {type: "component_compare", entity: "farol", component: "aceite", op: "lte", value: 2}
+    texts:
+      - "A la llama le queda poco."
+      - "LLENAR FAROL CON ACEITERA. Apagarlo cuando no hace falta también ayuda."
+  - when: [{type: "flag_is_not_set", flag: "cuerda_atada"}]
+    texts:
+      - "El pozo es hondo, pero hay un gancho en el borde."
+      - "Necesitas algo por lo que bajar: había una cuerda en el cofre."
+      - "En la galería, ATAR CUERDA A GANCHO."
+  - when: [{type: "flag_compare", flag: "cristales", op: "lt", value: 2}]
+    texts:
+      - "La losa espera peso en la vagoneta."
+      - "Hay un cristal en la galería y otro en el pozo: METER CRISTAL AZUL EN VAGONETA."
+  - texts:
+      - "Con dos cristales, la losa ya cede."
+      - "IR LOSA, toma el cristal verde y mételo en la vagoneta."

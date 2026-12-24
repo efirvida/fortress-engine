@@ -118,6 +118,19 @@ class CarryOver:
 
 
 @dataclass
+class Hint:
+    """Help for one point of an episode (tdd.md §3.8).
+
+    Attributes:
+        texts: What to say each time the player asks, from vague to plain.
+        when: Conditions that tell the player is at that point.
+    """
+
+    texts: list[str]
+    when: list[GoalCondition | dict[str, Any]] = field(default_factory=list)
+
+
+@dataclass
 class Episode:
     """Definition of a single game episode.
 
@@ -130,6 +143,7 @@ class Episode:
         start_anchor: Entity_id of the anchor where the player starts.
         goal: Victory conditions for this episode.
         carry_over: Rules for what carries to the next episode.
+        hints: Help the player can ask for; the first that applies is given.
     """
 
     id: str
@@ -140,3 +154,4 @@ class Episode:
     start_anchor: str
     goal: GoalConditions
     carry_over: CarryOver
+    hints: list[Hint] = field(default_factory=list)
