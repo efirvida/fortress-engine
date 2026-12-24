@@ -122,6 +122,9 @@ def main() -> None:
     audit_parser.add_argument(
         "--include-info", action="store_true", help="Include INFO findings"
     )
+    audit_parser.add_argument(
+        "--strict", action="store_true", help="Fail on WARN findings too"
+    )
 
     # solve subcommand
     solve_parser = subparsers.add_parser(
@@ -318,7 +321,7 @@ def cmd_audit_graph(args: argparse.Namespace) -> None:
     Runs the static graph audit for the selected episode (first loaded by
     default) and prints a grouped human report or deterministic JSON.
 
-    Exit codes: 0 = no ERROR findings, 1 = one or more ERROR findings,
+    Exit codes: 0 = no ERROR findings (nor WARN with ``--strict``), 1 = some,
     2 = usage / missing or malformed world / unknown episode.
     """
     from fortress_engine.autoplay.graph_audit import GraphAudit
@@ -366,7 +369,8 @@ def cmd_audit_graph(args: argparse.Namespace) -> None:
     else:
         _print_audit_human(findings)
 
-    raise SystemExit(1 if any(f.severity == "ERROR" for f in findings) else 0)
+    failing = {"ERROR", "WARN"} if args.strict else {"ERROR"}
+    raise SystemExit(1 if any(f.severity in failing for f in findings) else 0)
 
 
 def cmd_solve(args: argparse.Namespace) -> None:

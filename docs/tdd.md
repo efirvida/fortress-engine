@@ -2535,10 +2535,11 @@ fortress-engine test <world_path> --walkthrough <file> [--episode ID] [--parser 
     - --parser / --narrator: como en `run` (defaults: "classic" / "template").
     - Retorna 0 si el goal del episodio se cumple; 1 si falla.
 
-fortress-engine audit-graph <world_path> [--episode ID] [--json] [--include-info]
+fortress-engine audit-graph <world_path> [--episode ID] [--json] [--include-info] [--strict]
     Auditoría estática del grafo macro del episodio (default: primer episodio cargado).
     - --json: reporte JSON determinista.
     - --include-info: incluye hallazgos INFO.
+    - --strict: los hallazgos WARN también hacen fallar.
     - Retorna 0 sin hallazgos ERROR, 1 con al menos uno, 2 por uso/mundo ausente o mal formado/episodio desconocido.
 
 fortress-engine solve <world_path> [--episode ID] [--answers FILE] [--json] [--max-turns N]

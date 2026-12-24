@@ -280,3 +280,26 @@ class TestAuditGraphOutput:
         assert payload["reachable_rooms"] == ["alpha", "beta"]
         assert payload["unreachable_rooms"] == []
         assert len(payload["passages"]) == 2
+
+
+@pytest.mark.parametrize(
+    ("flags", "code"), [([], 0), (["--strict"], 1), (["--strict", "--json"], 1)]
+)
+def test_strict_fails_on_warnings(tmp_path, capsys, flags, code):
+    world = build_clean_world(tmp_path)
+    _write(world / "episode-01" / "rooms" / "isla.yaml", _room("isla"))
+    with patch("sys.argv", ["fortress-engine", "audit-graph", str(world), *flags]):
+        with pytest.raises(SystemExit) as exit_info:
+            main()
+    assert exit_info.value.code == code
+    out = capsys.readouterr().out
+    assert "unreachable_room" in out
+    assert "ERROR" not in out
+
+
+def test_strict_accepts_a_clean_world_and_ignores_info(tmp_path):
+    for world in (build_clean_world(tmp_path), build_limbo_world(tmp_path)):
+        argv = ["fortress-engine", "audit-graph", str(world), "--strict", "--include-info"]
+        with patch("sys.argv", argv), pytest.raises(SystemExit) as exit_info:
+            main()
+        assert exit_info.value.code == 0
