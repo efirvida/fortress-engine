@@ -537,7 +537,7 @@ Hiper-Arista: "ritual_final"
 ### 7.4 Contrato de Compatibilidad
 
 - La guía de juego documentada en `worlds/fortaleza/walkthrough-1.txt` y `walkthrough-2.txt` debe funcionar comando por comando en el motor
-- El texto original es sagrado — se reproduce exactamente, pero ahora vive en archivos de datos, no en código compilado
+- El texto original es sagrado — se reproduce exactamente, pero ahora vive en archivos de datos, no en código compilado. `text_fidelity: strict` lo garantiza (tdd.md §4.14)
 - Las soluciones de puzles, contraseñas, respuestas a acertijos, armas letales, objetos de regalo y secuencias de acciones permanecen idénticas
 - Las condiciones de victoria son exactas: 5 enemigos muertos (Parte I), 7 objetos colocados + 2 enemigos muertos (Parte II)
 

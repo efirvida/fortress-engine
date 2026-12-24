@@ -117,6 +117,12 @@ def build_session(
         ),
         language,
     )
+    if world_config["text_fidelity"] == "strict" and not narrator.faithful:
+        name = narrator_name or world_config["narrator"]["plugin"]
+        raise ValueError(
+            f"narrator '{name}' rewrites the texts and the world does not "
+            "allow it (text_fidelity: strict)"
+        )
 
     def new_state() -> WorldState:
         protagonists = _load_protagonists(loader, world_config)

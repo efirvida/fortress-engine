@@ -591,6 +591,9 @@ class TurnOrchestrator:
   - Se recuerdan los últimos `undo_levels` turnos (`world.yaml`, 10 por defecto) y solo durante la sesión; cargar una partida los olvida. Con 0 el comando no existe.
   - También deshace una derrota. En `run`, morir no cierra la sesión mientras se pueda deshacer.
   - Sin nada que deshacer, `error_output` con `nothing_to_undo`.
+- **T13 — Determinismo.** Un mundo y una lista de comandos dan siempre los mismos eventos, en el mismo orden y con los mismos datos (salvo `event_id` y la hora).
+  - El motor no usa azar, ni reloj, ni el orden de un conjunto para decidir nada. Si algún día hace falta azar, su semilla vivirá en `WorldState` (#96).
+  - Un plugin puede no ser determinista, pero solo decide qué se entiende y cómo se cuenta. Al cargar una partida se aplican los cambios guardados: nunca se le vuelve a preguntar.
 
 ```yaml
 - hyper_edge_id: antorcha_se_gasta
@@ -1545,6 +1548,11 @@ class NarratorInterface(ABC):
         """Código de idioma en el que opera el narrador (p. ej. 'es', 'en')."""
         ...
 
+    @property
+    def faithful(self) -> bool:
+        """Si muestra los textos del mundo tal cual. Por defecto, no."""
+        return False
+
     @abstractmethod
     def initialize(self, event_bus: 'EventBus') -> None:
         """
@@ -1578,6 +1586,8 @@ class NarratorInterface(ABC):
 - `recent`: los últimos 10 textos que leyó el jugador.
 
 De cada cosa solo se da `entity_id`, `name` y `description`. Ni banderas, ni otros componentes, ni contenidos, ni lo que está en el limbo o en otro lugar. Al cambiar de episodio, la vista ya es la del nuevo cuando se anuncia.
+
+**Fidelidad del texto** (`world.yaml`, `text_fidelity`). Con `strict`, el mundo solo acepta narradores que muestran sus textos tal cual (`faithful`); con otro no arranca, tampoco si se pide con `--narrator`. Con `decorated`, el valor por defecto, vale cualquiera. `faithful` es `False` salvo que el narrador diga lo contrario. Fortaleza usa `strict`.
 
 > **Límite:** la vista no filtra los eventos. Un narrador suscrito al bus recibe también los de estado (`flag_set`, por ejemplo); uno con IA solo debe pasar a su modelo los que cuentan algo al jugador.
 
@@ -1971,7 +1981,7 @@ Este flujo describe lo que ocurre cuando el motor carga un mundo (PRD 4.8, GDD 2
 ### Paso a paso
 
 1. **Leer `world.yaml`**
-   - Cargar configuración global: `world_id`, `name`, `language`, `protagonists`, `defeat_flag`, `undo_levels`, `imports`, `parser`, `narrator`. `world.yaml` NO contiene una lista de episodios.
+   - Cargar configuración global: `world_id`, `name`, `language`, `protagonists`, `defeat_flag`, `undo_levels`, `text_fidelity`, `imports`, `parser`, `narrator`. `world.yaml` NO contiene una lista de episodios.
    - Validar con Pydantic.
    - Los episodios se cargan aparte (`EntityLoader.load_episodes`, `entities/loader.py`), únicamente desde `episodes/*.yaml` (un archivo por episodio).
 

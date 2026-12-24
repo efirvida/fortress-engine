@@ -191,6 +191,11 @@ class TemplateNarrator(NarratorInterface):
         """Return the language code for this narrator instance."""
         return self._language
 
+    @property
+    def faithful(self) -> bool:
+        """The texts are the world's own."""
+        return True
+
     # ------------------------------------------------------------------
     # Event subscription
     # ------------------------------------------------------------------
