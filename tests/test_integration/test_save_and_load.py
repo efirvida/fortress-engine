@@ -1,8 +1,10 @@
 """Saving and loading real games, through the engine a player uses."""
 
 import copy
+import re
 import shutil
 import sqlite3
+from datetime import datetime
 from pathlib import Path
 
 import pytest
@@ -269,3 +271,52 @@ def test_without_a_repository_saving_is_unavailable():
         texts.clear()
         session.orchestrator.execute_turn(command)
         assert texts == ["Guardar no está disponible."]
+
+
+def test_the_saves_are_listed(db):
+    game = Game(FARO, db)
+    assert game.say("partidas") == "No hay partidas guardadas."
+    before = datetime.now().astimezone().replace(second=0, microsecond=0)
+    game.say("guardar 3", "tomar llave", "guardar 1")
+    lines = game.say("partidas").splitlines()
+    shape = r"Ranura (\d): La noche sin luz, turno (\d+) \((.{16})\)\."
+    found = [re.fullmatch(shape, line).groups() for line in lines]
+    assert [(slot, turn) for slot, turn, _ in found] == [("1", "1"), ("3", "0")]
+    for _, _, date in found:
+        saved = datetime.strptime(date, "%d/%m/%Y %H:%M").astimezone()
+        assert before <= saved <= datetime.now().astimezone()
+    [event] = [e for e in game.events if e.type == "saves_listed"]
+    assert [(s["slot"], s["episode_id"], s["loadable"]) for s in event.payload["saves"]] == [
+        ("1", "noche", True), ("3", "noche", True),
+    ]
+
+
+def test_listing_says_which_saves_are_outdated(tmp_path, db):
+    world = tmp_path / "faro"
+    shutil.copytree(FARO, world)
+    Game(world, db).say("guardar 2")
+    episode = next((world / "episodes").glob("*.yaml"))
+    episode.write_text(
+        episode.read_text(encoding="utf-8").replace('id: "noche"', 'id: "noche"  # otra'),
+        encoding="utf-8",
+    )
+    game = Game(world, db)
+    assert game.say("saves") == (
+        "Ranura 2: de otra versión del mundo, no se puede cargar."
+    )
+
+
+def test_listing_fails_without_a_place_or_with_a_broken_one(db):
+    texts: list[str] = []
+    build_session(FARO, output=texts.append).orchestrator.execute_turn("partidas")
+    assert texts[-1] == "Guardar no está disponible."
+    db.write_text("esto no es una base de datos")
+    game = Game(FARO, db)
+    assert game.say("partidas") == "No se pueden leer las partidas guardadas."
+    assert game.error()["error_code"] == "saves_unreadable"
+
+
+def test_an_episode_the_world_no_longer_has_goes_by_its_id(db):
+    manager = Game(FARO, db).session.episode_manager
+    assert manager.name_of("noche") == "La noche sin luz"
+    assert manager.name_of("alba") == "alba"

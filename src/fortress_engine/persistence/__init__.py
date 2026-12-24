@@ -6,6 +6,7 @@ from fortress_engine.persistence.repository import (
     IncompatibleSaveError,
     RepositoryError,
     SavedGame,
+    SaveSummary,
     WorldStateRepository,
 )
 from fortress_engine.persistence.sqlite_repository import (
@@ -18,6 +19,7 @@ __all__ = [
     "IncompatibleSaveError",
     "RepositoryError",
     "SQLiteWorldStateRepository",
+    "SaveSummary",
     "SavedGame",
     "WorldStateRepository",
 ]

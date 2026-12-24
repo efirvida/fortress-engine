@@ -8,6 +8,7 @@ from __future__ import annotations
 from abc import ABC, abstractmethod
 from collections.abc import Sequence
 from dataclasses import dataclass
+from datetime import datetime
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
@@ -60,6 +61,23 @@ class SavedGame:
     world_fingerprint: str
 
 
+@dataclass(frozen=True)
+class SaveSummary:
+    """What a list of saves says about one slot.
+
+    Attributes:
+        slot: Name of the slot.
+        game: Where the slot points.
+        episode_id: Episode the game was in.
+        saved_at: When it was saved, in UTC.
+    """
+
+    slot: str
+    game: SavedGame
+    episode_id: str | None
+    saved_at: datetime
+
+
 class WorldStateRepository(ABC):
     """Abstract persistence interface for the engine (PRD §10, GDD §2.6).
 
@@ -99,4 +117,9 @@ class WorldStateRepository(ABC):
     @abstractmethod
     def get_history(self, head: int) -> list[EngineEvent]:
         """Return the chain of events that ends at *head*, oldest first."""
+        ...
+
+    @abstractmethod
+    def list_saves(self, world_id: str) -> list[SaveSummary]:
+        """Return the used slots of *world_id*, ordered by slot."""
         ...

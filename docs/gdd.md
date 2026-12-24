@@ -814,7 +814,7 @@ Estado(partida) = reproducir(eventos[1..último], mundo recién leído)
 ```
 
 - Se guardan los eventos con efectos sobre el estado, incluidos el inicio de cada episodio, las transiciones y los cambios de protagonista. Mirar, el inventario y los textos no se guardan: no cambian nada.
-- `GUARDAR [1-3]` escribe la partida; no hay autoguardado. `CARGAR [1-3]` la recupera, en el episodio y lugar en que quedó. Desde la terminal, `fortress-engine run <mundo> --load 1`.
+- `GUARDAR [1-3]` escribe la partida; no hay autoguardado. `CARGAR [1-3]` la recupera, en el episodio y lugar en que quedó. `PARTIDAS` dice qué hay en cada ranura. Desde la terminal, `fortress-engine run <mundo> --load 1`.
 - Cargar una partida antigua y seguir por otro camino no afecta a las demás ranuras.
 - Si guardar o cargar falla, el jugador lo lee y la partida en curso sigue igual.
 

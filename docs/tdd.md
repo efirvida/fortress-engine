@@ -635,6 +635,7 @@ El orquestador intercepta los siguientes comandos antes del parseo normal. Las p
 - `"CAMBIAR A <nombre>"` → busca entidad `player_controlled` con ese nombre, actualiza `active_protagonist_id`, emite `protagonist_switched` (comando prefijo — se recorta la surface).
 - `"ESPERAR"` → consume un turno (T6) y deja pasar el tiempo (T11).
 - `"PISTA"` → emite `hint_given` (§3.8).
+- `"PARTIDAS"` → emite `saves_listed`: episodio, turno y fecha de cada ranura usada, y si aún se puede cargar (P6).
 - `"DESHACER"` → vuelve a antes del último turno que cambió algo y emite `turn_undone` (T12).
 - `"GRUPO"` → emite `protagonists_listed`.
 
@@ -1305,6 +1306,10 @@ class WorldStateRepository(ABC):
     @abstractmethod
     def get_history(self, head: int) -> list[EngineEvent]:
         """La cadena de eventos que termina en `head`, en orden."""
+
+    @abstractmethod
+    def list_saves(self, world_id: str) -> list[SaveSummary]:
+        """Las ranuras usadas de un mundo, en orden."""
 ```
 
 Errores: `RepositoryError` y sus subclases `CorruptEventError(event_id, cause)` e `IncompatibleSaveError(found, expected)`.
@@ -1324,7 +1329,7 @@ Errores: `RepositoryError` y sus subclases `CorruptEventError(event_id, cause)` 
 - **P2b — Deshacer no borra nada guardado.** La partida vuelve al evento anterior y lo que venga después abre una rama, como al cargar. Un evento ya guardado no se escribe dos veces.
 - **P3 — Se escribe al guardar.** Los eventos esperan en memoria hasta `GUARDAR`, que los escribe junto con la ranura en una sola transacción. Lo no guardado se pierde al salir.
 - **P4 — Cargar es reproducir.** El replay parte de un mundo recién leído, no emite nada por el bus y usa el mismo código que el juego para entrar y salir de episodios. Al terminar se cambian a la vez estado, grafo y meta. No hay snapshots: reproducir cuesta lo que cuesta leer los YAML.
-- **P5 — Los fallos se dicen.** Guardar y cargar son llamadas directas, no handlers del bus: un error emite `error_output` (`save_failed`, `load_failed`, `save_incompatible`, `missing_slot`, `invalid_slot`, `no_repository`), la partida en curso queda como estaba y se puede volver a guardar.
+- **P5 — Los fallos se dicen.** Guardar y cargar son llamadas directas, no handlers del bus: un error emite `error_output` (`save_failed`, `load_failed`, `save_incompatible`, `missing_slot`, `invalid_slot`, `no_repository`, `no_saves`, `saves_unreadable`), la partida en curso queda como estaba y se puede volver a guardar.
 - **P6 — Versión.** `LOG_VERSION` sube cuando cambia el significado o el payload de un evento persistido. La ranura guarda además una huella (SHA-256) de todos los YAML del mundo. Una partida de otra versión del log o del mundo se rechaza con `save_incompatible`, aunque el cambio sea solo de texto. Un evento ilegible o que no encaja falla con `CorruptEventError`.
 
 ### 4.12 `entities/loader.py` — Cargador YAML de Entidades
