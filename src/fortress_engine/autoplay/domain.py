@@ -28,7 +28,7 @@ from collections.abc import Iterator
 from dataclasses import dataclass, replace
 from typing import TYPE_CHECKING, Any
 
-from fortress_engine.engine.graph import EVERYTHING, NOBODY, PASSAGE
+from fortress_engine.engine.graph import EVERYTHING, NOBODY, PASSAGE, TICK
 
 if TYPE_CHECKING:
     from fortress_engine.autoplay.runtime import GameRuntime
@@ -166,7 +166,9 @@ class ActionDomain:
         self._macro = tuple(graph.iter_macro_edges())
         # Rooms are whatever the macro graph connects — never found by type.
         self._endpoints = {a for e in self._macro for a in (e.from_anchor, e.to_anchor)}
-        self._hyper = tuple(graph.iter_hyper_edges())
+        self._hyper = tuple(
+            e for e in graph.iter_hyper_edges() if e.clique.verb != TICK
+        )
         self._verbs = tuple(dict.fromkeys(e.clique.verb for e in self._hyper))
 
         universe = sorted(
