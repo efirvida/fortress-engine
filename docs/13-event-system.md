@@ -87,7 +87,7 @@ El ciclo de vida completo de un turno, desde que se inicia hasta que termina.
 
 ### 2.3 Eventos de Cambio de Estado
 
-Cada uno de los cinco operadores atómicos emite un evento cuando se ejecuta exitosamente. Estos son los eventos más granulares — reflejan cambios reales en el State Container.
+Cada uno de los cinco operadores atómicos emite un evento cuando se ejecuta exitosamente; abrir un pasaje emite además `passage_opened`. Estos son los eventos más granulares — reflejan cambios reales en el State Container.
 
 | Evento | Operador | Payload |
 |--------|----------|---------|
@@ -96,6 +96,7 @@ Cada uno de los cinco operadores atómicos emite un evento cuando se ejecuta exi
 | `entity_combined` | COMBINE | `{ input_entity_ids: [str], output_entity_id }` |
 | `flag_set` | FLAG | `{ flag_name, old_value, new_value }` |
 | `entity_teleported` | TELEPORT | `{ entity_id, from_anchor_id, to_anchor_id }` |
+| `passage_opened` | — (cruce con el texto correcto) | `{ passage_name, macro_edge_ids: [str] }` |
 
 **Estos eventos son producidos por el orquestador desde `OperatorResult.events_payload`** (los operadores son bus-free). Cuando una Hiper-Arista ejecuta `TRANSFER(Antorcha, room_03, player_inventory)`, el orquestador aplica el cambio y emite `entity_transferred`. Esto garantiza que el event log refleje fielmente el estado real — si un TRANSFER falla (peso excedido, contenedor inválido), no se emite el evento.
 

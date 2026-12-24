@@ -55,10 +55,11 @@ class EpisodeManager:
         Actions performed:
         1. Load episode data (rooms, items, NPCs, macro/hyper edges) via
            :class:`~fortress_engine.entities.loader.EntityLoader`.
-        2. Merge all entities into *state*.
+        2. Replace the entities in *state*: only the protagonists and what
+           they carry survive (tdd.md §3.5, rules E3 and E4).
         3. Build a fresh :class:`~fortress_engine.engine.graph.DualGraphEngine`
            from rooms and macro edges.
-        4. Register hyper edges indexed by their anchor.
+        4. Register the episode's hyper edges.
         5. Teleport the active protagonist to ``start_anchor``.
         6. Emit ``episode_started``.
 
@@ -76,32 +77,32 @@ class EpisodeManager:
         data = loader.load_episode_data(episode_id, episode)
         shared = loader.load_shared_entities(episode_id)
 
-        # Merge all entities into state.
-        # Only add entities that do NOT already exist — preserve in-memory
-        # entity mutations (e.g. spatial_anchor changes from gameplay).
-        all_entities = shared + data["rooms"] + data["items"] + data["npcs"]
-        for ent in all_entities:
-            if ent.entity_id not in state.entities:
-                state.entities[ent.entity_id] = ent
+        # An episode inherits nothing implicitly: ids may repeat between
+        # episodes and must not leak from one into the next.
+        kept = self._protagonists_and_belongings(state)
+        state.entities.clear()
+        for ent in shared + data["rooms"] + data["items"] + data["npcs"]:
+            state.entities[ent.entity_id] = ent
+        state.entities.update(kept)
+        state.opened_passages.clear()
 
         # Build macro graph.
         graph = DualGraphEngine()
         graph.build_macro_graph(data["rooms"], data["macro_edges"])
 
-        # Register hyper edges under start_anchor, then distribute to all
-        # anchors so actions work regardless of protagonist position.
         for he in data["hyper_edges"]:
-            graph.add_hyper_edge(episode.start_anchor, he)
-
-        # Distribute hyper edges to all spatial_anchors in the episode.
-        # The engine is entity-agnostic: we iterate spatial_anchor values
-        # without referencing world-level concepts like "rooms" or "items".
-        self.distribute_hyper_edges_to_anchors(graph, state, episode_id)
+            graph.add_hyper_edge(he)
 
         # Teleport the active protagonist to the episode start_anchor.
         protagonist = state.get_entity(state.active_protagonist_id)
         from_anchor = protagonist.spatial_anchor
         protagonist.spatial_anchor = episode.start_anchor
+
+        # Idle protagonists keep their anchor only if this episode has it.
+        for p_id in state.player_controlled_entities:
+            idle = state.get_entity(p_id)
+            if idle.spatial_anchor not in state.entities:
+                idle.spatial_anchor = episode.start_anchor
 
         # Update state metadata.
         state.current_episode_id = episode_id
@@ -156,8 +157,6 @@ class EpisodeManager:
 
         Returns the new graph, or ``None`` if there is no next episode.
         """
-        from fortress_engine.engine.graph import DualGraphEngine
-
         current = self._episodes[current_episode_id]
 
         # Find the next episode (higher order, earliest order wins).
@@ -176,14 +175,9 @@ class EpisodeManager:
         #    This drops unwanted items and clears unwanted flags.
         self.apply_carry_over(current.carry_over, state)
 
-        # 2. Capture entities that survive the transition.
-        #    start_episode will load fresh data from disk, so we must
-        #    preserve the protagonist and any items still in inventory.
-        kept_entities: dict[str, Entity] = {}
+        # 2. Every protagonist arrives at the next episode's start_anchor.
         for p_id in state.player_controlled_entities:
-            kept_entities[p_id] = state.get_entity(p_id)
-            for item in state.get_player_inventory(p_id):
-                kept_entities[item.entity_id] = item
+            state.get_entity(p_id).spatial_anchor = None
 
         # 3. Unload the current graph.
         self.unload_graph(current_graph)
@@ -206,101 +200,41 @@ class EpisodeManager:
             )
         )
 
-        # 5. Load the next episode.  This writes fresh entities into
-        #    state.entities and teleports the protagonist to the new
-        #    start_anchor.  We must restore the kept entities afterwards
-        #    to preserve inventory items that survived carry_over.
-        new_graph = self.start_episode(next_id, state)
+        # 5. Load the next episode.
+        return self.start_episode(next_id, state)
 
-        # 6. Restore carried entities — overwrite any disk-loaded copies.
-        for eid, ent in kept_entities.items():
-            state.entities[eid] = ent
-
-        # 7. Re-teleport protagonist to the new episode's start_anchor
-        #    (start_episode already did this, but restoring the old
-        #     protagonist might have overwritten it).
-        protagonist = state.get_entity(state.active_protagonist_id)
-        protagonist.spatial_anchor = next_ep.start_anchor
-
-        return new_graph  # type: ignore[return-value]
-
-    def distribute_hyper_edges_to_anchors(
-        self,
-        graph: "DualGraphEngine",
-        state: WorldState,
-        episode_id: str,
-    ) -> None:
-        """Distribute hyper edges from the episode start_anchor to all anchors.
-
-        ``start_episode()`` registers all hyper edges under the episode's
-        ``start_anchor`` only.  Because the engine resolves hyper edges by
-        anchor, edges defined at the start anchor would be unreachable from
-        any other anchor.  This copies every registered hyper edge to every
-        anchor in the graph so actions work regardless of the protagonist's
-        current anchor.
-
-        The engine is entity-agnostic: it operates on ``graph._anchors``
-        (the macro-graph node index), not on world-level concepts like
-        "rooms" or "items".
-
-        Args:
-            graph: The graph built by ``start_episode()``.
-            state: Current world state (unused, kept for API symmetry).
-            episode_id: The active episode ID (unused, kept for symmetry
-                with ``start_episode`` and future per-episode filtering).
-        """
-        _ = state  # reserved for future filtering
-        _ = episode_id  # reserved for future per-episode filtering
-
-        start_anchor = self._episodes[episode_id].start_anchor
-
-        # Collect ALL unique hyper edges registered under start_anchor.
-        start_edges: list[object] = []
-        for verb_edges in graph._hyper_edges.get(start_anchor, {}).values():
-            start_edges.extend(verb_edges)
-
-        if not start_edges:
-            return
-
-        # Collect all anchors from the graph (entity-agnostic).
-        target_anchors: set[str] = set(graph._anchors.keys())
-
-        # Distribute: copy every edge from start_anchor to every other anchor.
-        # Skip anchors that already have hyper edges registered (avoid duplicates).
-        for anchor_id in target_anchors:
-            if anchor_id == start_anchor:
+    @staticmethod
+    def _protagonists_and_belongings(state: WorldState) -> dict[str, Entity]:
+        """Return the protagonists plus everything they carry, nested or not."""
+        kept: dict[str, Entity] = {}
+        pending = list(state.player_controlled_entities)
+        while pending:
+            entity_id = pending.pop()
+            if entity_id in kept:
                 continue
-            if graph._hyper_edges.get(anchor_id):
-                continue  # anchor already has edges; don't duplicate
-            for edge in start_edges:
-                graph.add_hyper_edge(anchor_id, edge)
+            kept[entity_id] = state.get_entity(entity_id)
+            pending.extend(
+                e.entity_id for e in state.get_entities_in_container(entity_id)
+            )
+        return kept
 
     def apply_carry_over(self, carry_over: CarryOver, state: WorldState) -> None:
         """Apply carry-over rules to *state*.
 
-        - ``inventory: ["*"]`` — keep all items in protagonist inventory.
+        - ``inventory: ["*"]`` — keep all items in the protagonists' inventories.
         - ``inventory: ["item_x", ...]`` — keep only specific items.
         - ``inventory: []`` — drop everything from inventory.
         - ``flags: ["*"]`` — keep all flags.
         - ``flags: ["flag_a", ...]`` — keep only specific flags.
         - ``flags: []`` — clear all flags.
         """
-        protagonist_id = state.active_protagonist_id
-
-        # --- Inventory ---
-        if carry_over.inventory == ["*"]:
-            # Keep everything: no removal needed.
-            pass
-        elif carry_over.inventory:
-            # Keep only specific items — move others out of inventory.
+        # --- Inventory (of every protagonist) ---
+        if carry_over.inventory != ["*"]:
             keep_ids = set(carry_over.inventory)
-            for item in state.get_player_inventory(protagonist_id):
-                if item.entity_id not in keep_ids:
-                    item.spatial_anchor = None  # sent to limbo
-        else:
-            # Empty list: drop everything from inventory.
-            for item in state.get_player_inventory(protagonist_id):
-                item.spatial_anchor = None  # sent to limbo
+            for p_id in state.player_controlled_entities:
+                for item in state.get_player_inventory(p_id):
+                    if item.entity_id not in keep_ids:
+                        item.spatial_anchor = None  # sent to limbo
 
         # --- Flags ---
         if carry_over.flags == ["*"]:

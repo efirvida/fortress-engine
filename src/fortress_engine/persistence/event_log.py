@@ -14,8 +14,10 @@ from fortress_engine.events.event_types import (
     ENTITY_TRANSFORMED,
     ENTITY_COMBINED,
     ENTITY_TELEPORTED,
+    EVENT_CATEGORIES,
     FLAG_SET,
     GAME_SAVED,
+    PASSAGE_OPENED,
     SAVE_REPLAY_ENDED,
     SAVE_REPLAY_STARTED,
     EngineEvent,
@@ -33,13 +35,7 @@ if TYPE_CHECKING:
 
 # State-change events are always persistable.
 _STATE_CHANGE_TYPES: frozenset[str] = frozenset(
-    {
-        ENTITY_TRANSFERRED,
-        ENTITY_TRANSFORMED,
-        ENTITY_COMBINED,
-        FLAG_SET,
-        ENTITY_TELEPORTED,
-    }
+    EVENT_CATEGORIES["state_change"]
 )
 
 
@@ -66,7 +62,7 @@ def _apply_state_change(
 ) -> None:
     """Apply a single state-change event to *state* in place.
 
-    This mutates state WITHOUT emitting through EventBus.  Only the five
+    This mutates state WITHOUT emitting through EventBus.  Only the
     canonical state-change event types are handled; unknown types raise
     ValueError.
     """
@@ -105,7 +101,10 @@ def _apply_state_change(
         entity = state.get_entity(payload["entity_id"])
         entity.spatial_anchor = payload["to_anchor_id"]
 
-    else:  # pragma: no cover — dispatch covers all 5 _STATE_CHANGE_TYPES
+    elif etype == PASSAGE_OPENED:
+        state.opened_passages.update(payload["macro_edge_ids"])
+
+    else:  # pragma: no cover — dispatch covers all _STATE_CHANGE_TYPES
         raise ValueError(f"Unknown state-change event type: {etype}")
 
 
@@ -213,6 +212,7 @@ class EventSourcingSaveSystem:
             state.active_protagonist_id = saved_state.active_protagonist_id
             state.current_episode_id = saved_state.current_episode_id
             state.turn_number = saved_state.turn_number
+            state.opened_passages = saved_state.opened_passages
             since_turn = snapshot_turn
         else:
             since_turn = 0

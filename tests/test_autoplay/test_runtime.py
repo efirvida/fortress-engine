@@ -51,7 +51,7 @@ def test_wiring_and_baseline(rt: GameRuntime):
     assert rt.orchestrator._state is rt.state
     assert rt._events == []
     assert rt.checkpoint() == Checkpoint(
-        entities={}, flags={}, edges={}, turn_number=rt.state.turn_number
+        entities={}, flags={}, opened_passages=frozenset(), turn_number=rt.state.turn_number
     )
 
 
@@ -247,7 +247,7 @@ def test_checkpoint_is_a_compact_diff(rt: GameRuntime):
     cp = rt.checkpoint()
     assert cp.entities == {"hero": ("gamma", {}), "rusty_key": ("hero", {})}
     assert cp.flags == {}
-    assert cp.edges == {"beta_to_gamma": True, "beta_to_gamma_reverse": True}
+    assert cp.opened_passages == {"beta_to_gamma", "beta_to_gamma_reverse"}
     assert cp.turn_number == rt.state.turn_number
     assert cp.turn_number > 0
 
@@ -307,9 +307,7 @@ def test_restore_baseline_checkpoint_resets_everything(rt: GameRuntime):
     assert rt.state.get_entity("rusty_key").spatial_anchor == "alpha"
     assert rt.state.flag_book == {}
     assert rt.state_key() == root_key
-    assert {e.macro_edge_id: e.open for e in rt.graph.iter_macro_edges()} == (
-        rt._baseline_edges
-    )
+    assert rt.state.opened_passages == set()
 
 
 def test_restore_resets_component_changes_in_place(rt: GameRuntime):
@@ -371,7 +369,7 @@ def test_state_key_includes_edges(rt: GameRuntime):
     for c in WALKTHROUGH[:3]:
         rt.step(c)
     key = rt.state_key()
-    assert key[2] == (("beta_to_gamma", True), ("beta_to_gamma_reverse", True))
+    assert key[2] == ("beta_to_gamma", "beta_to_gamma_reverse")
 
 
 def test_state_key_is_hashable_with_nested_components(rt: GameRuntime):

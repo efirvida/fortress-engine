@@ -178,7 +178,7 @@ def _build_graph(data) -> DualGraphEngine:
     graph = DualGraphEngine()
     graph.build_macro_graph(data["rooms"], data["macro_edges"])
     for he in data["hyper_edges"]:
-        graph.add_hyper_edge("room_01", he)
+        graph.add_hyper_edge(he)
     return graph
 
 
@@ -218,13 +218,12 @@ def test_loader_to_graph_macro_and_hyper_edges(tmp_path):
     macro_edges = graph.get_edges_from_anchor("room_01")
     assert [e.macro_edge_id for e in macro_edges] == ["door_to_hall"]
 
-    hyper_edges = graph.get_hyper_edges_for_verb("room_01", "coger")
+    hyper_edges = graph.get_hyper_edges_for_verb("coger")
     assert [he.hyper_edge_id for he in hyper_edges] == ["pick_key", "low_pick"]
     assert [he.priority for he in hyper_edges] == [10, 5]
 
     # Unrelated verb / anchor stay empty.
-    assert graph.get_hyper_edges_for_verb("room_01", "usar") == []
-    assert graph.get_hyper_edges_for_verb("room_99", "coger") == []
+    assert graph.get_hyper_edges_for_verb("usar") == []
 
 
 # ===================================================================
@@ -239,7 +238,7 @@ def test_graph_state_clique_forms_and_rejects(tmp_path):
     graph = _build_graph(data)
     state = _build_state(data)
 
-    pick_edge = graph.get_hyper_edges_for_verb("room_01", "coger")[0]
+    pick_edge = graph.get_hyper_edges_for_verb("coger")[0]
     assert pick_edge.hyper_edge_id == "pick_key"
 
     valid = ParsedCommand(subject="hero", verb="coger", target="rusty_key")
@@ -266,7 +265,7 @@ def test_operators_state_transfer_from_loaded_edge(tmp_path):
     graph = _build_graph(data)
     state = _build_state(data)
 
-    pick_edge = graph.get_hyper_edges_for_verb("room_01", "coger")[0]
+    pick_edge = graph.get_hyper_edges_for_verb("coger")[0]
     op_data = pick_edge.operators[0]
     assert op_data == {
         "type": "TRANSFER",
@@ -303,7 +302,7 @@ def test_event_bus_receives_state_change_event(tmp_path):
     graph = _build_graph(data)
     state = _build_state(data)
 
-    pick_edge = graph.get_hyper_edges_for_verb("room_01", "coger")[0]
+    pick_edge = graph.get_hyper_edges_for_verb("coger")[0]
     result = execute_operator(state, pick_edge.operators[0], "hero", graph)
     assert result.success is True
     payload = result.events_payload

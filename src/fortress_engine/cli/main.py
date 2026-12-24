@@ -122,13 +122,8 @@ def _build_engine(
         )
 
         # Start episode.
-        # EpisodeManager.distribute_hyper_edges_to_anchors() copies all
-        # hyper edges from start_anchor to every spatial_anchor in the
-        # episode, so actions work regardless of protagonist position.
-        # The engine is entity-agnostic: no "rooms", no hardcoded verbs.
         ep_mgr = EpisodeManager(episodes, str(path), bus)
         graph = ep_mgr.start_episode("episode-01", state)
-        ep_mgr.distribute_hyper_edges_to_anchors(graph, state, "episode-01")
 
         # Build goal evaluator
         episode = episodes[0]

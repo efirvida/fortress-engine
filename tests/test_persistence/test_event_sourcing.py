@@ -822,3 +822,35 @@ class TestReplayStateChangeTypes:
 
         # Output stays at None (anchor from empty input list).
         assert result.get_entity("axe").spatial_anchor is None
+
+
+@pytest.mark.parametrize("save_first", [False, True])
+def test_opened_passage_survives_load(save_first):
+    """A door opened during play is open after loading (#79)."""
+    from fortress_engine.engine.state import WorldState
+    from fortress_engine.events.event_bus import EventBus
+    from fortress_engine.events.event_types import EngineEvent
+    from fortress_engine.persistence.event_log import EventSourcingSaveSystem
+    from fortress_engine.persistence.sqlite_repository import (
+        SQLiteWorldStateRepository,
+    )
+
+    live = WorldState(turn_number=1)
+    bus = EventBus()
+    system = EventSourcingSaveSystem(
+        bus, SQLiteWorldStateRepository(":memory:"), lambda: live
+    )
+    live.opened_passages.update({"ida", "vuelta"})
+    bus.emit(
+        EngineEvent.create(
+            "passage_opened",
+            1,
+            {"passage_name": "puerta", "macro_edge_ids": ["ida", "vuelta"]},
+        )
+    )
+    if save_first:
+        bus.emit(EngineEvent.create("game_saved", 1, {"save_slot": "slot_1"}))
+
+    loaded = system.replay_state(WorldState(), "slot_1")
+
+    assert loaded.opened_passages == {"ida", "vuelta"}

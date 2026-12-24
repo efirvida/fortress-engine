@@ -11,6 +11,7 @@ from typing import TYPE_CHECKING
 from sqlalchemy import create_engine, func, select
 from sqlalchemy.orm import Session
 
+from fortress_engine.events.event_types import EVENT_CATEGORIES
 from fortress_engine.persistence.models import Base, EventLog, SaveSnapshot
 from fortress_engine.persistence.repository import (
     CorruptSnapshotError,
@@ -28,13 +29,7 @@ if TYPE_CHECKING:
 
 # State-change events are always persistable.
 _STATE_CHANGE_TYPES: frozenset[str] = frozenset(
-    {
-        "entity_transferred",
-        "entity_transformed",
-        "entity_combined",
-        "flag_set",
-        "entity_teleported",
-    }
+    EVENT_CATEGORIES["state_change"]
 )
 
 # action_resolved is only persistable when has_effects is True — checked

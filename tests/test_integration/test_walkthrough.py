@@ -91,13 +91,6 @@ class _OrchFixture:
         assert self.state.current_episode_id == "episode-01"
         assert self.state.turn_number == 0
 
-        # Episode manager registers all hyper edges under the start_anchor
-        # ("cell").  The escape edge must also be reachable from "hall"
-        # (the protagonist's anchor after movement).  Copy it.
-        escape_edges = self.graph.get_hyper_edges_for_verb("cell", "huir")
-        if escape_edges:
-            self.graph.add_hyper_edge("hall", escape_edges[0])
-
         episode = episodes[0]
         self.goal_eval = GoalEvaluator(episode.goal)
 
@@ -194,10 +187,6 @@ class _FortalezaFixture:
             self.episodes, str(_FORTALEZA_PATH), self.bus
         )
         self.graph = self.ep_mgr.start_episode(episode_id, self.state)
-        # Distribute hyper edges to all anchors (engine-agnostic)
-        self.ep_mgr.distribute_hyper_edges_to_anchors(
-            self.graph, self.state, episode_id
-        )
 
         self.episode_id = episode_id
         self.goal_eval = GoalEvaluator(self.episodes[0].goal)

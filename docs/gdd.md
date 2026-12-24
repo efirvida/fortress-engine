@@ -370,9 +370,9 @@ passage_description: "Una puerta con la inscripción 'Prohibido el paso'."
 Cuando el jugador ejecuta un comando de movimiento (ej: `IR PUERTA PRINCIPAL`), el motor evalúa los predicados genéricos de la arista de forma uniforme, en este orden:
 
 1. Busca en la room actual una arista Macro cuyo `passage_name` matchee el comando del jugador.
-2. **Predicado de texto** (`requires_text`): si la arista está cerrada (`open: false`), el motor espera que el comando incluya el texto (`ABRIR PUERTA PRINCIPAL DICIENDO <texto>`). Si coincide (insensible a mayúsculas y tildes), abre la arista (`open: true`) y permite cruzar. Si no, el cruce se bloquea (o es fatal si hay `death_message`).
+2. **Predicado de texto** (`requires_text`): si la arista está cerrada (`open: false`), el motor espera que el comando incluya el texto (`ABRIR PUERTA PRINCIPAL DICIENDO <texto>`). Si coincide (insensible a mayúsculas y tildes), permite cruzar y deja el pasaje abierto. Si no, el cruce se bloquea (o es fatal si hay `death_message`).
 
-   > **Abierto:** el estado `open` vive en la arista del grafo (`MacroEdge.open`), no en `WorldState` ni en el log de eventos, así que se pierde al guardar/cargar; abrir una arista bidireccional abre también su espejo (`<id>_reverse`) — ver #79.
+   El pasaje queda abierto en ambos sentidos y se registra en `WorldState.opened_passages`. Si falla otro predicado, no se abre (TDD §3.5, regla E1).
 3. **Predicados de ítem** (`requires_item` / `forbids_item`): verifica el inventario del protagonista activo. Si fallan, el cruce se bloquea (o es fatal si hay `death_message`).
 4. **Predicados de bandera** (`requires_flag` / `forbids_flag`): verifica el libro de banderas. Si fallan, el cruce se bloquea (o es fatal si hay `death_message`).
 5. `death_message` es el único discriminador entre **fatal** y **bloqueado**: el motor nunca interpreta nombres de tipos de conexión.
@@ -381,9 +381,7 @@ Cuando el jugador ejecuta un comando de movimiento (ej: `IR PUERTA PRINCIPAL`), 
 
 ### 2.3 Grafo Micro (Interacciones de Escena)
 
-Dentro de cada room, el Grafo Micro contiene Hiper-Aristas que definen qué acciones son posibles en esa escena. Cada Hiper-Arista es un nodo de acción que requiere una **Clique de Participación** para activarse.
-
-> **Abierto:** en la práctica las aristas funcionan como un índice global: el cargador copia las registradas en `start_anchor` a cada anchor que no tiene ninguna, y el filtrado por escena ocurre solo al validar la clique (presencia de los miembros en la anchor del sujeto) — ver #83.
+El Grafo Micro contiene las Hiper-Aristas del episodio, que definen qué acciones son posibles; la escena la delimita la presencia de los participantes (TDD §3.5, regla E2). Cada Hiper-Arista es un nodo de acción que requiere una **Clique de Participación** para activarse.
 
 #### Estructura completa de una Hiper-Arista
 
@@ -863,7 +861,7 @@ Los eventos de cambio de estado se van añadiendo al log (`append_event`) a medi
 4. Omite `action_resolved`; ante un tipo de evento desconocido lanza `CorruptEventError`.
 5. Emite `save_replay_ended`; el motor reanuda el ciclo de turnos.
 
-> **Abierto:** el estado `open` de las aristas Macro no forma parte del `WorldState` ni del log, por lo que no se restaura al cargar — ver #79.
+Los pasajes abiertos forman parte del `WorldState` (`opened_passages`) y del log (`passage_opened`).
 
 **Ventajas del event sourcing para IA**: El log estructurado de acciones es el contexto perfecto para un LLM. Cada acción ejecutada es un dato inequívoco — no hay ambigüedad sobre qué hizo el jugador, en qué orden, con qué resultado. Un futuro narrador IA puede consumir este log para generar resúmenes de sesión, pistas contextuales, o narración adaptativa.
 

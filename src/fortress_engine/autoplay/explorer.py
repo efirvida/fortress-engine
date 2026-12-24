@@ -157,9 +157,6 @@ class BlindExplorer:
             self.episodes, str(self.world_path), self.bus
         )
         self.graph = self.ep_mgr.start_episode(self.episode_id, self.state)
-        self.ep_mgr.distribute_hyper_edges_to_anchors(
-            self.graph, self.state, self.episode_id
-        )
         self.goal_eval = self.ep_mgr.goal_evaluator_for(self.episode_id)
         self.orch = TurnOrchestrator(
             state=self.state,
@@ -249,26 +246,14 @@ class BlindExplorer:
     # ------------------------------------------------------------------
 
     def snapshot(self) -> dict[str, Any]:
-        """Return a full play-state snapshot: WorldState + edge open flags."""
-        return {
-            "state": self.state.to_dict(),
-            "edge_open": {
-                e.macro_edge_id: e.open
-                for edges in self.graph._macro_edges.values()
-                for e in edges
-            },
-        }
+        """Return a full play-state snapshot."""
+        return {"state": self.state.to_dict()}
 
     def restore(self, snap: dict[str, Any]) -> None:
         """Restore a play-state snapshot produced by :meth:`snapshot`."""
         self.state = WorldState.from_dict(snap["state"])
         # Rebind the orchestrator/parser to the NEW state object.
         self.orch._state = self.state
-        # Restore edge open flags (mutable game state).
-        for edges in self.graph._macro_edges.values():
-            for e in edges:
-                if e.macro_edge_id in snap["edge_open"]:
-                    e.open = snap["edge_open"][e.macro_edge_id]
 
     def _current_weight(self) -> int:
         return self.state.get_inventory_weight("hero")

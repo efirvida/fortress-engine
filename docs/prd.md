@@ -77,7 +77,7 @@ Dos capas de grafo interconectadas separan el espacio de la interacción:
 - **Nodos Micro**: objetos, NPCs, elementos contextuales presentes en esa escena
 - **Aristas Micro**: interacciones potenciales entre elementos (ej. "fósforo" se conecta con "leña")
 
-> **Abierto:** hoy el Grafo Micro por anclaje es vestigial: `episode_manager.py` copia cada Hiper-Arista registrada en `start_anchor` a todos los anclajes que no tienen ninguna, y el filtrado por escena ocurre en `graph.validate_clique` — ver #83.
+Las Hiper-Aristas pertenecen al episodio; el filtrado por escena lo hace la clique, que exige que los participantes estén al alcance (TDD §3.5, regla E2).
 
 ### 4.3 Hiper-Aristas (Acciones Reificadas)
 
@@ -176,7 +176,7 @@ Un único contenedor de estado mutable:
 
 > **Estado actual:** la capa de persistencia está implementada y probada, pero el CLI aún no la conecta (`run --save` solo imprime «persistence deferred»).
 
-> **Abierto:** el contrato del log de eventos y el versionado de guardados no están definidos — ver #81. Los fallos de guardado dentro de los manejadores del bus se tragan en silencio — ver #82. El estado de apertura de pasajes (`MacroEdge.open`) vive en el grafo, no en `WorldState` ni en el log — ver #79.
+> **Abierto:** el contrato del log de eventos y el versionado de guardados no están definidos — ver #81. Los fallos de guardado dentro de los manejadores del bus se tragan en silencio — ver #82.
 
 
 ### 4.6 Orquestador de Turnos

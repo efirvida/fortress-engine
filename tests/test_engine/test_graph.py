@@ -616,9 +616,9 @@ def test_hyper_edges_ordered_by_priority():
             clique=clique,
             operators=[],
         )
-        engine.add_hyper_edge("room_01", he)
+        engine.add_hyper_edge(he)
 
-    edges = engine.get_hyper_edges_for_verb("room_01", "matar")
+    edges = engine.get_hyper_edges_for_verb("matar")
     priorities = [e.priority for e in edges]
 
     assert len(edges) == 4
@@ -633,8 +633,8 @@ def test_get_hyper_edges_for_verb_empty():
     room = _make_entity("room_01", type_="room")
     engine.add_anchor(room)
 
-    assert engine.get_hyper_edges_for_verb("room_01", "matar") == []
-    assert engine.get_hyper_edges_for_verb("nonexistent", "matar") == []
+    assert engine.get_hyper_edges_for_verb("matar") == []
+    assert engine.get_hyper_edges_for_verb("matar") == []
 
 
 # ===================================================================
@@ -917,13 +917,18 @@ def test_macro_edge_requires_text_correct_text_opens():
     assert result.is_valid is True
     assert result.is_fatal is False
     assert result.gate_code == ""
-    assert edge.open is True
+    assert result.opens == ("text-1",)
+    # Pure query: neither the definition nor the state changed.
+    assert edge.open is False
+    assert state.opened_passages == set()
 
-    # Once open, a later pass (even without text) is allowed.
+    # Once recorded as open, a later pass (even without text) is allowed.
+    state.opened_passages.update(result.opens)
     result = engine.validate_macro_edge(edge, state)
     assert result.is_valid is True
     assert result.is_fatal is False
     assert result.gate_code == ""
+    assert result.opens == ()
 
 
 def test_macro_edge_requires_text_open_allows_pass():
@@ -972,7 +977,7 @@ def test_macro_edge_requires_text_comparison_is_tilde_insensitive():
 
     result = engine.validate_macro_edge(edge, state, text="abrete sesamo")
     assert result.is_valid is True
-    assert edge.open is True
+    assert result.opens == ("text-1",)
 
     edge2 = MacroEdge(
         macro_edge_id="text-2",
@@ -986,7 +991,7 @@ def test_macro_edge_requires_text_comparison_is_tilde_insensitive():
     )
     result = engine.validate_macro_edge(edge2, state, text="treinta y nueve")
     assert result.is_valid is True
-    assert edge2.open is True
+    assert result.opens == ("text-2",)
 
 
 # -------------------------------------------------------------------
@@ -1446,8 +1451,8 @@ def test_duplicate_priority_does_not_block(capsys):
     he1 = HyperEdge(hyper_edge_id="he-1", name="A", priority=10, clique=clique, operators=[])
     he2 = HyperEdge(hyper_edge_id="he-2", name="B", priority=10, clique=clique, operators=[])
 
-    engine.add_hyper_edge("room_01", he1)
-    engine.add_hyper_edge("room_01", he2)
+    engine.add_hyper_edge(he1)
+    engine.add_hyper_edge(he2)
 
     captured = capsys.readouterr()
     # Warning should have been emitted to stderr or stdout
@@ -1955,77 +1960,44 @@ def test_passage_lookup_no_match_returns_none():
     assert engine.get_macro_edge_by_passage_name("room_a", "pasaje_fantasma") is None
 
 
-def test_open_reverse_edges_propagates_to_mirror_by_anchors():
-    """``_open_reverse_edges`` falls back to matching the mirror by passage
-    name and swapped anchors when the ``_reverse`` id is not present."""
-    from fortress_engine.engine.graph import DualGraphEngine, MacroEdge
+def _text_door(edge_id, src, dst, **gates):
+    from fortress_engine.engine.graph import MacroEdge
+
+    return MacroEdge(
+        macro_edge_id=edge_id, from_anchor=src, to_anchor=dst,
+        direction="unidirectional", passage_name="puerta",
+        requires_text="clave", open=False, **gates,
+    )
+
+
+def test_text_gate_opens_the_door_from_both_sides():
+    """Every opposite edge with the same passage name is the same door."""
+    from fortress_engine.engine.graph import DualGraphEngine
 
     engine = DualGraphEngine()
-    room_a = _make_entity("room_a", type_="room")
-    room_b = _make_entity("room_b", type_="room")
-    engine.add_anchor(room_a)
-    engine.add_anchor(room_b)
-    fwd = MacroEdge(
-        macro_edge_id="custom_door",
-        from_anchor="room_a",
-        to_anchor="room_b",
-        direction="bidirectional",
-        passage_name="pasillo",
-        open=False,
-    )
-    mirror = MacroEdge(
-        macro_edge_id="custom_door_mirror",  # NOT <id>_reverse
-        from_anchor="room_b",
-        to_anchor="room_a",
-        direction="bidirectional",
-        passage_name="pasillo",
-        open=False,
-    )
-    engine.add_macro_edge(fwd)
-    engine.add_macro_edge(mirror)
-
-    engine._open_reverse_edges(fwd)
-
-    assert mirror.open is True
-
-
-def test_open_reverse_edges_no_mirror_is_noop():
-    """``_open_reverse_edges`` on an edge with no mirror is a no-op."""
-    from fortress_engine.engine.graph import DualGraphEngine, MacroEdge
-
-    engine = DualGraphEngine()
-    room_a = _make_entity("room_a", type_="room")
-    room_b = _make_entity("room_b", type_="room")
-    engine.add_anchor(room_a)
-    engine.add_anchor(room_b)
-    fwd = MacroEdge(
-        macro_edge_id="one_way",
-        from_anchor="room_a",
-        to_anchor="room_b",
-        direction="unidirectional",
-        passage_name="salida",
-        open=False,
-    )
-    engine.add_macro_edge(fwd)
-
-    # Must not raise and must not touch anything.
-    engine._open_reverse_edges(fwd)
-    assert fwd.open is False
-
-
-def test_iter_macro_edges_yields_all_edges_in_insertion_order():
-    from fortress_engine.engine.graph import DualGraphEngine, MacroEdge
-
-    engine = DualGraphEngine()
-    assert list(engine.iter_macro_edges()) == []
-    for anchor in ("a", "b", "c"):
-        engine.add_anchor(_make_entity(anchor, type_="room"))
-    e1 = MacroEdge("e1", "a", "b", "unidirectional", "p1")
-    e2 = MacroEdge("e2", "b", "c", "unidirectional", "p2")
-    e3 = MacroEdge("e3", "a", "c", "unidirectional", "p3")
-    for edge in (e1, e2, e3):
+    door = _text_door("ida", "room_01", "room_02")
+    for edge in (
+        door,
+        _text_door("vuelta", "room_02", "room_01"),
+        _text_door("otra", "room_02", "room_03"),
+    ):
         engine.add_macro_edge(edge)
 
-    got = list(engine.iter_macro_edges())
-    assert got == [e1, e3, e2]
-    assert all(g is w for g, w in zip(got, [e1, e3, e2]))
+    result = engine.validate_macro_edge(door, _minimal_state(), "clave")
+
+    assert result.is_valid is True
+    assert result.opens == ("ida", "vuelta")
+
+
+def test_right_text_opens_nothing_when_another_gate_fails():
+    """Rule E1: the passage opens only if the whole crossing is valid."""
+    from fortress_engine.engine.graph import DualGraphEngine
+
+    state = _minimal_state()
+    door = _text_door("ida", "room_01", "room_02", requires_item="llave")
+
+    result = DualGraphEngine().validate_macro_edge(door, state, "clave")
+
+    assert (result.is_valid, result.gate_code) == (False, "requires_item")
+    assert result.opens == ()
+    assert state.opened_passages == set()

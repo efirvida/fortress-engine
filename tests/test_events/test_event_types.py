@@ -54,30 +54,31 @@ from fortress_engine.events.event_types import (
     PROTAGONIST_SWITCHED,
     SAVE_REPLAY_STARTED,
     SAVE_REPLAY_ENDED,
+    PASSAGE_OPENED,
 )
 
 
 # ---------------------------------------------------------------------------
-# Event type constants (34 events, 6 categories)
+# Event type constants (35 events, 6 categories)
 # ---------------------------------------------------------------------------
 
 def test_event_type_constants_count():
-    """There are exactly 34 event type constants (6 categories)."""
+    """There are exactly 35 event type constants (6 categories)."""
     event_type_vars = [
         WORLD_LOADED, EPISODE_STARTED, EPISODE_COMPLETED, EPISODE_TRANSITION,
         GAME_COMPLETED, GAME_OVER,
         TURN_STARTED, INPUT_RECEIVED, ACTION_ATTEMPTED, ACTION_RESOLVED,
         ENTITY_TURN_STARTED, ENTITY_TURN_ENDED, TURN_ENDED,
         ENTITY_TRANSFERRED, ENTITY_TRANSFORMED, ENTITY_COMBINED,
-        FLAG_SET, ENTITY_TELEPORTED,
+        FLAG_SET, ENTITY_TELEPORTED, PASSAGE_OPENED,
         ENTITY_ENTERED, ENTITY_DESCRIBED, ENTITY_EXAMINED, INVENTORY_LISTED,
         PROTAGONISTS_LISTED, ACTION_OUTPUT, ERROR_OUTPUT, SYSTEM_MESSAGE,
         ENTITY_ACTED, ENTITY_OUTPUT, ENTITY_DESTROYED,
         GAME_SAVED, GAME_LOADED, PROTAGONIST_SWITCHED,
         SAVE_REPLAY_STARTED, SAVE_REPLAY_ENDED,
     ]
-    assert len(event_type_vars) == 34
-    assert len(set(event_type_vars)) == 34  # all unique
+    assert len(event_type_vars) == 35
+    assert len(set(event_type_vars)) == 35  # all unique
 
 
 def test_event_type_constants_are_strings():
@@ -103,7 +104,7 @@ def test_entity_events_renamed_values():
 
 
 def test_event_categories_structure():
-    """EVENT_CATEGORIES groups the 34 events into 6 categories (§2)."""
+    """EVENT_CATEGORIES groups the 35 events into 6 categories (§2)."""
     assert set(EVENT_CATEGORIES) == {
         "world", "turn", "state_change", "narration", "entity", "meta_game",
     }
@@ -130,7 +131,7 @@ def test_event_categories_partition_all_constants():
         TURN_STARTED, INPUT_RECEIVED, ACTION_ATTEMPTED, ACTION_RESOLVED,
         ENTITY_TURN_STARTED, ENTITY_TURN_ENDED, TURN_ENDED,
         ENTITY_TRANSFERRED, ENTITY_TRANSFORMED, ENTITY_COMBINED,
-        FLAG_SET, ENTITY_TELEPORTED,
+        FLAG_SET, ENTITY_TELEPORTED, PASSAGE_OPENED,
         ENTITY_ENTERED, ENTITY_DESCRIBED, ENTITY_EXAMINED, INVENTORY_LISTED,
         PROTAGONISTS_LISTED, ACTION_OUTPUT, ERROR_OUTPUT, SYSTEM_MESSAGE,
         ENTITY_ACTED, ENTITY_OUTPUT, ENTITY_DESTROYED,
@@ -138,7 +139,7 @@ def test_event_categories_partition_all_constants():
         SAVE_REPLAY_STARTED, SAVE_REPLAY_ENDED,
     }
     assert covered == constants
-    assert len(constants) == 34  # one event merged away
+    assert len(constants) == 35  # one event merged away
 
 
 # ---------------------------------------------------------------------------

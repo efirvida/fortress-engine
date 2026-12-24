@@ -50,7 +50,7 @@ class Checkpoint:
         entities: entity_id → (spatial_anchor, components) for entities that
             differ from baseline only.
         flags: full copy of the flag book.
-        edges: macro_edge_id → ``open`` for edges that differ from baseline.
+        opened_passages: ids of the macro edges opened during play.
         turn_number: engine turn counter at capture time.
     """
 
@@ -58,7 +58,7 @@ class Checkpoint:
         default_factory=dict
     )
     flags: dict[str, bool] = field(default_factory=dict)
-    edges: dict[str, bool] = field(default_factory=dict)
+    opened_passages: frozenset[str] = frozenset()
     turn_number: int = 0
 
 
@@ -124,9 +124,6 @@ class GameRuntime:
         selected = {episode.id: episode for episode in episodes}[episode_id]
         episode_manager = EpisodeManager([selected], str(self.world_path), self.bus)
         self.graph = episode_manager.start_episode(episode_id, self.state)
-        episode_manager.distribute_hyper_edges_to_anchors(
-            self.graph, self.state, episode_id
-        )
         self.goal_evaluator = episode_manager.goal_evaluator_for(episode_id)
         self.orchestrator = TurnOrchestrator(
             state=self.state,
@@ -145,9 +142,6 @@ class GameRuntime:
             for eid, e in self.state.entities.items()
         }
         self._baseline_flags = dict(self.state.flag_book)
-        self._baseline_edges = {
-            e.macro_edge_id: e.open for e in self.graph.iter_macro_edges()
-        }
 
     # ------------------------------------------------------------------
     # Queries
@@ -215,15 +209,10 @@ class GameRuntime:
                     entity.spatial_anchor,
                     copy.deepcopy(entity.components),
                 )
-        edges = {
-            e.macro_edge_id: e.open
-            for e in self.graph.iter_macro_edges()
-            if e.open != self._baseline_edges[e.macro_edge_id]
-        }
         return Checkpoint(
             entities=entities,
             flags=dict(self.state.flag_book),
-            edges=edges,
+            opened_passages=frozenset(self.state.opened_passages),
             turn_number=self.state.turn_number,
         )
 
@@ -238,10 +227,8 @@ class GameRuntime:
             entity.components.update(copy.deepcopy(components))
         self.state.flag_book.clear()
         self.state.flag_book.update(cp.flags)
-        for edge in self.graph.iter_macro_edges():
-            edge.open = cp.edges.get(
-                edge.macro_edge_id, self._baseline_edges[edge.macro_edge_id]
-            )
+        self.state.opened_passages.clear()
+        self.state.opened_passages.update(cp.opened_passages)
         self.state.turn_number = cp.turn_number
 
     def state_key(self, cp: Checkpoint | None = None) -> Hashable:
@@ -254,5 +241,5 @@ class GameRuntime:
                 for eid, (anchor, components) in sorted(cp.entities.items())
             ),
             tuple(sorted(f for f, v in cp.flags.items() if v)),
-            tuple(sorted(cp.edges.items())),
+            tuple(sorted(cp.opened_passages)),
         )

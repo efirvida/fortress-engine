@@ -210,16 +210,14 @@ class MacroEdge:
     requires_flag: str | None = None # bandera que debe estar activa (conditional)
     forbids_flag: str | None = None  # bandera que debe estar inactiva/ausente (conditional)
     death_message: str | None = None # fatal si un predicado falla; si no → bloqueado
-    open: bool = True                # estado actual del pasaje; False = cerrado (texto no resuelto)
+    open: bool = True                # estado INICIAL del pasaje; False = cerrado hasta decir requires_text
 ```
 
 **Notas de implementación**:
-- Las aristas con `requires_text` arrancan con `open: False`. Se abren cuando el jugador dice el texto correcto (coincidencia insensible a mayúsculas y tildes).
+- Las aristas con `requires_text` arrancan con `open: False`. Se abren cuando el jugador dice el texto correcto y el resto de predicados se cumple (regla E1, §3.5) (coincidencia insensible a mayúsculas y tildes).
 - Una arista sin predicados tiene `open: True` siempre.
-- El campo `open` es mutable — se modifica en el propio grafo durante el juego (`graph.py`), a diferencia del resto de campos que son inmutables después de la carga. No vive en `WorldState` ni se registra en el log de eventos.
-
-> **Abierto:** el estado abierto/cerrado de los pasajes queda fuera de `WorldState` y del log de eventos — ver #79.
-- **Propagación bidireccional**: el loader expande cada arista `bidirectional` en una copia `<id>_reverse` (dirección opuesta, misma `passage_name`). Al abrir una arista con `requires_text`, el grafo también abre su espejo (`_open_reverse_edges`). Es la MISMA puerta vista desde ambos lados; la copia reverse lleva `open` por valor, así que abrir un lado desbloquea el otro.
+- La arista es inmutable después de la carga. Los pasajes abiertos durante la partida viven en `WorldState.opened_passages`.
+- **Propagación bidireccional**: el loader expande cada arista `bidirectional` en una copia `<id>_reverse` (dirección opuesta, misma `passage_name`). Es la MISMA puerta vista desde ambos lados: abrir un lado abre también toda arista con el mismo `passage_name` en sentido opuesto.
 - `death_message` es el único discriminador entre fatal y bloqueado; el motor nunca interpreta nombres de tipos de conexión.
 
 ### 3.4 Operators
@@ -297,6 +295,7 @@ class WorldState:
     active_protagonist_id: str                            # protagonista con foco de entrada actual
     current_episode_id: str                               # episodio activo
     turn_number: int = 0                                  # turno actual
+    opened_passages: set[str] = field(default_factory=set)  # macro_edge_ids abiertos durante la partida
 
     def get_entity(self, entity_id: str) -> 'Entity':
         """Retorna la entidad por ID. Lanza KeyError si no existe."""
@@ -320,7 +319,15 @@ class WorldState:
         ...
 ```
 
+**Reglas de estado (normativas)**. Si el código las contradice, el error está en el código:
+
+- **E1 — El grafo es definición; lo mutable es `WorldState`.** Nada que cambie durante la partida vive en el grafo. Un pasaje está abierto si la arista lo declara (`open: True`) o si su id está en `opened_passages`. `validate_macro_edge` es una consulta pura: indica qué pasajes se abrirían y el orquestador aplica el cambio y emite `passage_opened`, solo si el cruce es válido. Decir el texto correcto sin cumplir los demás predicados no abre nada.
+- **E2 — Las Hiper-Aristas son del episodio.** Se registran una vez, indexadas por verbo. La escena la delimita la clique: target, contexto e instrumento deben ser alcanzables. Una acción sin participantes vale en cualquier anchor.
+- **E3 — Un episodio no hereda nada implícito.** Al iniciarlo, `entities` contiene solo lo que define ese episodio (más `shared/`), los protagonistas y lo que estos llevan encima tras `carry_over`. Un id repetido entre episodios designa entidades distintas; la única excepción es un ítem transferido, que prevalece sobre el homónimo del episodio nuevo. `opened_passages` se vacía.
+- **E4 — Protagonistas.** `carry_over.inventory` se aplica al inventario de todos los protagonistas. Al transicionar, todos aparecen en `start_anchor`. Al iniciar una partida, un protagonista inactivo conserva su anchor si existe en el episodio; si no, aparece en `start_anchor`.
+
 **Notas de implementación**:
+- `from_dict()` acepta estados sin `opened_passages` (se interpreta como vacío).
 - `to_dict()` y `from_dict()` son necesarios para snapshots de estado (persistencia) y para exponer el estado a plugins. Ver PRD 4.5.
 - `player_controlled_entities` es siempre una lista, incluso con un solo protagonista. El motor itera sobre esta colección sin asumir singleton (restricción #8 del PRD).
 - Las entidades se almacenan en un diccionario plano por `entity_id`. No hay jerarquía de contenedores — el anclaje espacial es un campo de la entidad.
@@ -458,7 +465,7 @@ class TurnOrchestrator:
           2. parser.parse(raw_text, world_state) → ParsedCommand
           3. Comandos de sistema: guardar, cargar, terminar, cambiar protagonista
           4. emit input_received
-          5. graph.get_hyper_edges_for_verb(room, verb) → candidates (ordenados por prioridad)
+          5. graph.get_hyper_edges_for_verb(verb) → candidates (ordenados por prioridad)
           6. Para cada candidate: _validate_clique() → si OK, break
           7. Si ninguna clique: emit error_output y cerrar el turno
           8. emit action_attempted
@@ -579,8 +586,8 @@ class DualGraphEngine:
         """Registra una arista del Grafo Macro."""
         ...
 
-    def add_hyper_edge(self, anchor_id: str, hyper_edge: HyperEdge) -> None:
-        """Registra una Hiper-Arista en el Grafo Micro de una anchor."""
+    def add_hyper_edge(self, hyper_edge: HyperEdge) -> None:
+        """Registra una Hiper-Arista del episodio (regla E2)."""
         ...
 
     def build_macro_graph(
@@ -606,11 +613,9 @@ class DualGraphEngine:
         """
         ...
 
-    def get_hyper_edges_for_verb(
-        self, anchor_id: str, verb: str
-    ) -> list[HyperEdge]:
+    def get_hyper_edges_for_verb(self, verb: str) -> list[HyperEdge]:
         """
-        Retorna Hiper-Aristas del Grafo Micro de la anchor que matchean el verbo,
+        Retorna las Hiper-Aristas del episodio que matchean el verbo,
         ordenadas por prioridad descendente.
         """
         ...
@@ -650,6 +655,8 @@ class DualGraphEngine:
           (`text_closed`, `requires_item`, `forbids_item`, `requires_flag`,
           `forbids_flag`); cadena vacía si es válido.
         - data: siempre incluye `passage_name` + el predicado que falló.
+        - opens: ids de las aristas que este cruce abre (vacío si ya estaba
+          abierto o si el cruce no es válido). No muta nada (regla E1).
         El orquestador enruta muerte-vs-bloqueo vía `is_fatal` (sin comparación
         de strings).
         """
@@ -668,12 +675,9 @@ class DualGraphEngine:
 ```
 
 **Notas de implementación**:
-- Las Hiper-Aristas se indexan por `(anchor_id, verb)` para búsqueda O(1).
-- **Distribución de aristas**: en la práctica el mundo registra todas las Hiper-Aristas bajo el `start_anchor` del episodio, y `EpisodeManager` (`episode_manager.py:257-276`) copia cada arista registrada en `start_anchor` a todos los anchors del grafo que aún no tienen ninguna. El filtrado por escena ocurre en `validate_clique`, no por el índice por anchor.
-
-> **Abierto:** el Grafo Micro por anchor es vestigial (todas las anchors comparten las mismas aristas copiadas) — ver #83.
+- Las Hiper-Aristas se indexan por `verb` para búsqueda O(1); el filtrado por escena ocurre en `validate_clique` (regla E2).
 - El ordenamiento por prioridad descendente ocurre al insertar o al consultar. Si se hace al insertar, se usa `bisect` para mantener la lista ordenada.
-- El motor valida que no existan dos Hiper-Aristas con el mismo `(verb, target, priority)` en la misma anchor. Si las hay, emite una advertencia (PRD 4.8).
+- El motor valida que no existan dos Hiper-Aristas con el mismo `(verb, target, priority)` en el mismo episodio. Si las hay, emite una advertencia (PRD 4.8).
 
 ### 4.3 `engine/operators.py` — Operadores Atómicos
 
@@ -947,6 +951,7 @@ class EpisodeManager:
         """
         Carga el grafo del episodio desde archivos YAML.
         - Carga rooms, items, npcs, actions, macros del directorio del episodio.
+        - Sustituye las entidades del estado (reglas E3 y E4, §3.5).
         - TELEPORT del protagonista a start_anchor.
         - Emite episode_started.
         - Retorna el DualGraphEngine construido.
@@ -988,7 +993,7 @@ class EpisodeManager:
 ```
 
 **Notas de implementación**:
-- La gestión de memoria es explícita: el grafo del episodio completado se descarta completamente antes de cargar el siguiente. Esto evita conflictos de `entity_id` entre episodios (PRD 4.9).
+- La gestión de memoria es explícita: el grafo y las entidades del episodio completado se descartan antes de cargar el siguiente (regla E3). Esto evita conflictos de `entity_id` entre episodios (PRD 4.9).
 - El `carry_over` de Fortaleza es `{inventory: [], flags: []}` — no se transfiere nada entre Parte I y Parte II. El motor soporta transferencia total (`"*"`) o selectiva para mundos futuros.
 - La carga de archivos YAML por episodio se delega en `EntityLoader`.
 
@@ -1297,7 +1302,7 @@ class EventSourcingSaveSystem:
 ```
 
 **Notas de implementación**:
-- Se persisten los 5 eventos de cambio de estado (`entity_transferred`, `entity_transformed`, `entity_combined`, `flag_set`, `entity_teleported`) más `action_resolved` solo cuando `has_effects` es verdadero (este último es únicamente de auditoría). Eventos de narración (`action_output`, `entity_entered`) no se persisten porque son derivables del estado.
+- Se persisten los 6 eventos de cambio de estado (`entity_transferred`, `entity_transformed`, `entity_combined`, `flag_set`, `entity_teleported`, `passage_opened`) más `action_resolved` solo cuando `has_effects` es verdadero (este último es únicamente de auditoría). Eventos de narración (`action_output`, `entity_entered`) no se persisten porque son derivables del estado.
 - El replay carga el snapshot más reciente del slot y aplica solo los eventos de cambio de estado posteriores a ese snapshot; `action_resolved` se omite. Si no hay snapshot, reproduce todo el log sobre el estado recibido.
 - El snapshot se guarda al recibir `game_saved`; es una caché de rendimiento, no la fuente de verdad.
 - Los errores de los handlers del bus (incluidos los fallos de guardado) se tragan en `EventBus.emit` (`events/event_bus.py`).
@@ -1907,10 +1912,7 @@ Este flujo describe lo que ocurre cuando el motor carga un mundo (PRD 4.8, GDD 2
 10. **Construir el Grafo Dual**:
     - `DualGraphEngine.add_anchor()` para cada room.
     - `DualGraphEngine.add_macro_edge()` para cada arista Macro.
-    - `DualGraphEngine.add_hyper_edge()` para cada Hiper-Arista (indexada por anchor y verbo).
-    - Distribución: `EpisodeManager.distribute_hyper_edges_to_anchors` copia las aristas registradas en `start_anchor` a todos los demás anchors sin aristas (ver §4.2).
-
-    > **Abierto:** el Grafo Micro por anchor es vestigial — ver #83.
+    - `DualGraphEngine.add_hyper_edge()` para cada Hiper-Arista (indexada por verbo, regla E2).
 
 11. **Validar integridad del grafo**:
     - Sin referencias colgantes: toda entidad referenciada en cliques, predicados y operadores existe en `entities`.
@@ -2467,7 +2469,7 @@ El comportamiento real vive en `src/fortress_engine/cli/main.py` (`_build_engine
 2. Carga la configuración del mundo, el vocabulario y los episodios; crea el `EventBus`.
 3. Crea parser y narrador con `plugins/factory.py` (`create_parser`, `create_narrator`) usando el idioma del mundo y los nombres `--parser` / `--narrator`; llama a `narrator.initialize(bus)`.
 4. Crea el protagonista: la primera entidad compartida con `type == "player"` (o un `Entity("hero", "player", ...)` por defecto), guardada con id `"hero"`, y construye el `WorldState` con `player_controlled_entities=["hero"]`.
-5. `EpisodeManager.start_episode("episode-01", state)` carga el episodio y construye el grafo; `distribute_hyper_edges_to_anchors` copia las Hiper-Aristas del `start_anchor` al resto de anchors.
+5. `EpisodeManager.start_episode("episode-01", state)` carga el episodio y construye el grafo.
 6. Construye `GoalEvaluator` y `TurnOrchestrator` con las dependencias inyectadas.
 7. `cmd_run` instala un suscriptor `*` que imprime lo que devuelve `narrator.handle_event`, y avisa si se pasó `--save` (persistencia diferida).
 8. Bucle: `input("> ")`; EOF o Ctrl+C terminan; las líneas vacías se ignoran; `quit` / `exit` terminan; el resto va a `orchestrator.execute_turn(line)`. El bucle termina al recibir `game_over` o `game_completed` (T7).

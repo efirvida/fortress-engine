@@ -33,6 +33,7 @@ from fortress_engine.events.event_types import (
     GAME_OVER,
     GAME_SAVED,
     INPUT_RECEIVED,
+    PASSAGE_OPENED,
     PROTAGONISTS_LISTED,
     PROTAGONIST_SWITCHED,
     SAVE_REPLAY_ENDED,
@@ -220,7 +221,7 @@ class TurnOrchestrator:
             {"raw_text": raw_text, "protagonist_id": protagonist_id},
         )
 
-        # 5. Get candidate hyper edges for the verb in the current anchor.
+        # 5. Get the episode's candidate hyper edges for the verb.
         anchor_id = state.get_entity(protagonist_id).spatial_anchor
         # Unreachable in normal gameplay — protagonist always has a
         # spatial_anchor after episode loading.
@@ -237,7 +238,7 @@ class TurnOrchestrator:
             )
             return
 
-        candidates = self._graph.get_hyper_edges_for_verb(anchor_id, parsed.verb)
+        candidates = self._graph.get_hyper_edges_for_verb(parsed.verb)
 
         # 6. Validate clique for each candidate (priority desc).
         selected: HyperEdge | None = None
@@ -609,6 +610,16 @@ class TurnOrchestrator:
                 )
             self._end_turn(actions_resolved=0)
             return
+
+        if gate.opens:
+            self._state.opened_passages.update(gate.opens)
+            self._emit(
+                PASSAGE_OPENED,
+                {
+                    "passage_name": edge.passage_name,
+                    "macro_edge_ids": list(gate.opens),
+                },
+            )
 
         # Apply movement: TELEPORT protagonist.
         from_anchor = current_anchor

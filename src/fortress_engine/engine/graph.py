@@ -8,7 +8,6 @@ from __future__ import annotations
 
 import sys
 import unicodedata
-from collections.abc import Iterator
 from dataclasses import dataclass, field
 from typing import Any, TYPE_CHECKING
 
@@ -63,7 +62,7 @@ class Clique:
 
 @dataclass
 class HyperEdge:
-    """An anchor-scoped action gated by a participation :class:`Clique`.
+    """An episode action gated by a participation :class:`Clique`.
 
     Attributes:
         hyper_edge_id: Unique identifier.
@@ -123,7 +122,8 @@ class MacroEdge:
         forbids_flag: World flag that must be ``False``/absent.
         death_message: Fatal consequence; if a gate fails AND this is set,
             the edge kills instead of blocking.
-        open: Mutable — ``True`` means the edge is unlocked.
+        open: Whether the passage STARTS open.  Never mutated: passages
+            opened during play live in ``WorldState.opened_passages``.
     """
 
     macro_edge_id: str
@@ -164,12 +164,16 @@ class MacroGateResult:
             predicate value (``required_text``, ``required_item``,
             ``forbids_item``, ``required_flag``, ``forbids_flag``) and
             optionally ``death_message``.
+        opens: Ids of the macro edges this crossing opens (the edge and its
+            mirror).  Empty unless the crossing is valid and the passage was
+            closed.
     """
 
     is_valid: bool
     is_fatal: bool
     gate_code: str
     data: dict[str, object]
+    opens: tuple[str, ...] = ()
 
 
 # ---------------------------------------------------------------------------
@@ -180,16 +184,18 @@ class MacroGateResult:
 class DualGraphEngine:
     """Indexed graph for macro navigation and micro action lookup.
 
-    Anchors and macro edges define the physical topology.  HyperEdges are
-    indexed by ``(anchor_id, verb)`` for O(1) lookup, kept in priority
-    descending order.
+    Anchors and macro edges define the physical topology.  HyperEdges
+    belong to the episode and are indexed by verb, in priority descending
+    order; the clique decides whether one applies to the current scene.
+
+    The graph is a definition: play never mutates it.
     """
 
     def __init__(self) -> None:
         self._anchors: dict[str, Entity] = {}
         self._macro_edges: dict[str, list[MacroEdge]] = {}
-        # anchor_id → { verb → [HyperEdge (priority desc)] }
-        self._hyper_edges: dict[str, dict[str, list[HyperEdge]]] = {}
+        # verb → [HyperEdge (priority desc)]
+        self._hyper_edges: dict[str, list[HyperEdge]] = {}
 
     # -------------------------------------------------------------------
     # Construction
@@ -203,22 +209,14 @@ class DualGraphEngine:
         """Register a macro edge under its ``from_anchor``."""
         self._macro_edges.setdefault(edge.from_anchor, []).append(edge)
 
-    def add_hyper_edge(self, anchor_id: str, hyper_edge: HyperEdge) -> None:
-        """Register a HyperEdge under *(anchor_id, verb)*, priority-descending.
+    def add_hyper_edge(self, hyper_edge: HyperEdge) -> None:
+        """Register a HyperEdge under its verb, priority-descending.
 
-        Duplicate ``(verb, target, priority)`` for the same anchor emits a
-        warning but does not block insertion.
+        A duplicate ``(verb, target, priority)`` emits a warning but does
+        not block insertion.
         """
-
         verb = hyper_edge.clique.verb
-
-        # Initialise sub-dict if needed
-        if anchor_id not in self._hyper_edges:
-            self._hyper_edges[anchor_id] = {}
-        if verb not in self._hyper_edges[anchor_id]:
-            self._hyper_edges[anchor_id][verb] = []
-
-        edge_list = self._hyper_edges[anchor_id][verb]
+        edge_list = self._hyper_edges.setdefault(verb, [])
 
         # Duplicate priority check
         target = hyper_edge.clique.target
@@ -230,7 +228,7 @@ class DualGraphEngine:
                 print(
                     f"[DualGraphEngine] Warning: duplicate priority "
                     f"{hyper_edge.priority} for (verb={verb!r}, "
-                    f"target={target!r}) in anchor={anchor_id!r}",
+                    f"target={target!r})",
                     file=sys.stderr,
                 )
                 break
@@ -262,11 +260,6 @@ class DualGraphEngine:
         """Return macro edges originating from *anchor_id*."""
         return list(self._macro_edges.get(anchor_id, []))
 
-    def iter_macro_edges(self) -> Iterator[MacroEdge]:
-        """Yield every registered macro edge (all anchors, insertion order)."""
-        for edges in self._macro_edges.values():
-            yield from edges
-
     def get_macro_edge_by_passage_name(
         self, anchor_id: str, passage_name: str
     ) -> MacroEdge | None:
@@ -284,39 +277,26 @@ class DualGraphEngine:
                 return edge
         return None
 
-    def _open_reverse_edges(self, edge: MacroEdge) -> None:
-        """Open the reverse copy of a bidirectional passage.
+    def _same_passage_ids(self, edge: MacroEdge) -> tuple[str, ...]:
+        """Return the ids of *edge* and of its mirrored edges.
 
-        The loader creates reverse edges with ``open`` copied by value, so
-        opening one side must unlock the mirrored edge (they are the same
-        door).  Unidirectional edges have no reverse and are untouched.
+        A mirror has the same passage name in the opposite direction: it is
+        the same door seen from the other side.
         """
-        reverse = (
-            f"{edge.macro_edge_id}_reverse"
-            if edge.macro_edge_id.endswith("_reverse")
-            else f"{edge.macro_edge_id}_reverse"
+        return (
+            edge.macro_edge_id,
+            *(
+                other.macro_edge_id
+                for other in self._macro_edges.get(edge.to_anchor, [])
+                if other.passage_name == edge.passage_name
+                and other.to_anchor == edge.from_anchor
+                and other is not edge
+            ),
         )
-        # Find the mirror: same passage, opposite direction.
-        for edges in self._macro_edges.values():
-            for candidate in edges:
-                if candidate.macro_edge_id == reverse:
-                    candidate.open = True
-                    return
-                if (
-                    candidate.passage_name == edge.passage_name
-                    and candidate.from_anchor == edge.to_anchor
-                    and candidate.to_anchor == edge.from_anchor
-                ):
-                    candidate.open = True
-                    return
 
-    def get_hyper_edges_for_verb(self, anchor_id: str, verb: str) -> list[HyperEdge]:
-        """Return HyperEdges matching *(anchor_id, verb)*, priority-descending.
-
-        Returns an empty list if the anchor or verb is not indexed.
-        """
-        verb_map = self._hyper_edges.get(anchor_id, {})
-        return list(verb_map.get(verb, []))
+    def get_hyper_edges_for_verb(self, verb: str) -> list[HyperEdge]:
+        """Return the episode's HyperEdges for *verb*, priority-descending."""
+        return list(self._hyper_edges.get(verb, []))
 
     # -------------------------------------------------------------------
     # Validation
@@ -504,6 +484,9 @@ class DualGraphEngine:
         world creator sets, never by a connection type name.
 
         A plain edge with no predicates is always passable.
+
+        This is a pure query.  When the right text is said and every other
+        gate passes, ``opens`` lists the passages the caller must open.
         """
         protagonist_id = state.active_protagonist_id
         inv = set(e.entity_id for e in state.get_player_inventory(protagonist_id))
@@ -512,15 +495,16 @@ class DualGraphEngine:
         passage = edge.passage_name
 
         # Text gate: a closed edge unlocks when the player says the right text.
-        if edge.requires_text is not None and not edge.open:
+        opens: tuple[str, ...] = ()
+        if (
+            edge.requires_text is not None
+            and not edge.open
+            and edge.macro_edge_id not in state.opened_passages
+        ):
             if text is not None and _normalize_text(text) == _normalize_text(
                 edge.requires_text
             ):
-                edge.open = True
-                # A bidirectional passage is the SAME door seen from both
-                # sides: opening one side unlocks the reverse edge too
-                # (reverse copies carry `open` by value, so propagate).
-                self._open_reverse_edges(edge)
+                opens = self._same_passage_ids(edge)
             else:
                 return MacroGateResult(
                     is_valid=False,
@@ -586,6 +570,7 @@ class DualGraphEngine:
             is_fatal=False,
             gate_code="",
             data={"passage_name": passage},
+            opens=opens,
         )
 
     # -------------------------------------------------------------------

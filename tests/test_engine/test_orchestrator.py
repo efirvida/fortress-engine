@@ -764,7 +764,13 @@ def test_movement_abrir_text_correct_opens_and_moves(tmp_path):
     orch.execute_turn("abrir puerta principal diciendo treinta y nueve")
 
     # Door opened and hero moved to room_b.
-    assert graph.get_macro_edge_by_passage_name("room_a", "puerta principal").open is True
+    door = graph.get_macro_edge_by_passage_name("room_a", "puerta principal")
+    assert door.open is False  # the definition never mutates
+    assert door.macro_edge_id in state.opened_passages
+    opened = [e for e in received if e.type == "passage_opened"]
+    assert len(opened) == 1
+    assert opened[0].payload["passage_name"] == door.passage_name
+    assert set(opened[0].payload["macro_edge_ids"]) == state.opened_passages
     assert state.get_entity("hero").spatial_anchor == "room_b"
     assert any(e.type == ENTITY_TELEPORTED for e in received)
 
@@ -1012,9 +1018,9 @@ def test_execute_turn_operator_fails_emits_error(tmp_path):
     )
 
     # Remove the high-priority edge so the failing one is selected
-    hyper_edges = graph.get_hyper_edges_for_verb("room_a", "coger")
+    hyper_edges = graph.get_hyper_edges_for_verb("coger")
     if len(hyper_edges) > 1 and hyper_edges[1].priority < hyper_edges[0].priority:
-        graph._hyper_edges["room_a"]["coger"] = [hyper_edges[1]]  # only the failing one
+        graph._hyper_edges["coger"] = [hyper_edges[1]]  # only the failing one
 
     orch = TurnOrchestrator(
         state=state,
@@ -1632,7 +1638,7 @@ def test_execute_turn_wildcard_operator_binds_target(tmp_path):
         ],
         output="Dejas el objeto.",
     )
-    graph.add_hyper_edge("room_a", drop_edge)
+    graph.add_hyper_edge(drop_edge)
 
     received: list[EngineEvent] = []
     bus.subscribe("*", lambda e: received.append(e))
@@ -1683,7 +1689,7 @@ def test_execute_turn_wildcard_operator_unresolved_target_no_action(tmp_path):
         ],
         output="Dejas el objeto.",
     )
-    graph.add_hyper_edge("room_a", drop_edge)
+    graph.add_hyper_edge(drop_edge)
 
     received: list[EngineEvent] = []
     bus.subscribe("*", lambda e: received.append(e))
@@ -1735,7 +1741,7 @@ def test_execute_turn_output_resolves_target_component(tmp_path):
         operators=[],
         output="{description}",
     )
-    graph.add_hyper_edge("room_a", look_edge)
+    graph.add_hyper_edge(look_edge)
 
     received: list[EngineEvent] = []
     bus.subscribe("*", lambda e: received.append(e))
@@ -1784,7 +1790,7 @@ def test_execute_turn_output_unknown_placeholder_left_intact(tmp_path):
         operators=[],
         output="{description} [{exits}]",
     )
-    graph.add_hyper_edge("room_a", look_edge)
+    graph.add_hyper_edge(look_edge)
 
     received: list[EngineEvent] = []
     bus.subscribe("*", lambda e: received.append(e))
@@ -1835,7 +1841,7 @@ def test_execute_turn_output_resolves_room_when_no_target(tmp_path):
         operators=[],
         output="{description}",
     )
-    graph.add_hyper_edge("room_a", look_edge)
+    graph.add_hyper_edge(look_edge)
 
     received: list[EngineEvent] = []
     bus.subscribe("*", lambda e: received.append(e))
@@ -1883,7 +1889,7 @@ def test_execute_turn_output_resolves_entity_name_component(tmp_path):
         operators=[],
         output="{name} ({type}): {description} peso {weight}",
     )
-    graph.add_hyper_edge("room_a", look_edge)
+    graph.add_hyper_edge(look_edge)
 
     received: list[EngineEvent] = []
     bus.subscribe("*", lambda e: received.append(e))
@@ -1925,7 +1931,7 @@ def test_execute_turn_output_resolves_to_anchor_fallback(tmp_path):
         operators=[],
         output="{description}",
     )
-    graph.add_hyper_edge("room_01", look_edge)
+    graph.add_hyper_edge(look_edge)
 
     received: list[EngineEvent] = []
     bus.subscribe("*", lambda e: received.append(e))
@@ -1969,7 +1975,7 @@ def test_execute_turn_output_resolves_to_anchor_fallback(tmp_path):
         operators=[],
         output=None,  # No output
     )
-    graph.add_hyper_edge("room_a", silent_edge)
+    graph.add_hyper_edge(silent_edge)
 
     received: list[EngineEvent] = []
     bus.subscribe("*", lambda e: received.append(e))
@@ -2229,8 +2235,8 @@ def test_execute_turn_priority_fallback_back_edge(tmp_path):
         operators=[{"type": "FLAG", "flag": "low_ran", "value": True}],
         output="Fallback fired.",
     )
-    graph.add_hyper_edge("room_a", high_edge)
-    graph.add_hyper_edge("room_a", fallback_edge)
+    graph.add_hyper_edge(high_edge)
+    graph.add_hyper_edge(fallback_edge)
 
     received: list[EngineEvent] = []
     bus.subscribe("*", lambda e: received.append(e))
@@ -2339,7 +2345,7 @@ def _rule_harness(tmp_path, goal=None):
 
 
 def _add_edge(graph, verb, operators, output="Hecho."):
-    graph._hyper_edges.setdefault("room_a", {})[verb] = [
+    graph._hyper_edges[verb] = [
         HyperEdge(
             hyper_edge_id=f"he_{verb}", name=verb, priority=1,
             clique=Clique(subject="player", verb=verb, target=None),

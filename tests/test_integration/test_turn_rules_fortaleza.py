@@ -1,4 +1,4 @@
-"""Turn rules (tdd.md §4.1) checked through the real parser and world."""
+"""Turn and state rules (tdd.md §4.1, §3.5) checked through the real parser and world."""
 
 from pathlib import Path
 
@@ -47,3 +47,33 @@ def test_gift_needs_its_real_recipient_to_be_named(rt):
     assert rt.state.get_entity("pastel_cerezas").spatial_anchor == "hero"
     assert rt.step("dar pastel de cerezas a crunch").ok is True
     assert rt.state.get_entity("pastel_cerezas").spatial_anchor != "hero"
+
+
+def test_part_two_does_not_inherit_part_one():
+    """Both parts reuse ids for different rooms and items (rule E3)."""
+    from fortress_engine.engine.episode_manager import EpisodeManager
+    from fortress_engine.engine.state import WorldState
+    from fortress_engine.entities.entity import Entity
+    from fortress_engine.entities.loader import EntityLoader
+    from fortress_engine.events.event_bus import EventBus
+
+    loader = EntityLoader(str(_WORLD))
+    manager = EpisodeManager(loader.load_episodes(), str(_WORLD), EventBus())
+    state = WorldState(
+        entities={"hero": Entity("hero", "player", "Hero", {}, None)},
+        player_controlled_entities=["hero"],
+        active_protagonist_id="hero",
+    )
+    graph = manager.start_episode("episode-01", state)
+    assert state.get_entity("maza").components["weight"] == 39
+
+    manager.transition_to_next("episode-01", state, graph)
+
+    authored = {
+        e.entity_id: e
+        for e in loader.load_rooms("episode-02")
+        + loader.load_items("episode-02")
+        + loader.load_npcs("episode-02")
+    }
+    assert {k: v for k, v in state.entities.items() if k != "hero"} == authored
+    assert state.get_entity("maza").components["weight"] == 37
