@@ -27,6 +27,13 @@ DEFAULT_SPANISH_MESSAGES: dict[str, str] = {
     # --- error_output codes ---
     "error_output.parser_error": "No entiendo ese comando.",
     "error_output.no_action": "No entiendes cómo hacer '{verb}' aquí.",
+    "error_output.needs_target": "Falta decir qué quieres {verb}.",
+    "error_output.wrong_target": "No puedes hacer eso con {target}.",
+    "error_output.needs_context": "Falta decir a quién o dónde.",
+    "error_output.wrong_context": "Con {context} eso no funciona.",
+    "error_output.needs_instrument": "Falta decir con qué.",
+    "error_output.wrong_instrument": "{instrument} no sirve para eso.",
+    "error_output.not_now": "Ahora mismo no puedes hacer eso.",
     "error_output.empty": "¿Qué quieres hacer?",
     "error_output.unknown_verb": "No conozco la palabra «{phrase}».",
     "error_output.not_in_scope": "No ves «{phrase}» por aquí.",
@@ -130,9 +137,12 @@ _TEMPLATE_EVENTS: tuple[str, ...] = (
 )
 
 
-# What a parser may report (tdd.md §3.7).
-_PARSE_PROBLEMS: tuple[str, ...] = (
+# Why nothing answered: what a parser may report (tdd.md §3.7) and what the
+# closest action was missing (§4.2).
+_NO_ACTION_REASONS: tuple[str, ...] = (
     "empty", "unknown_verb", "not_in_scope", "ambiguous",
+    "needs_target", "wrong_target", "needs_context", "wrong_context",
+    "needs_instrument", "wrong_instrument", "not_now",
 )
 
 
@@ -163,7 +173,7 @@ class TemplateNarrator(NarratorInterface):
             # A world with its own "I don't understand" keeps saying it until
             # it writes the more precise messages too.
             own = messages.get("error_output.no_action")
-            for code in _PARSE_PROBLEMS:
+            for code in _NO_ACTION_REASONS:
                 key = f"error_output.{code}"
                 if own and key not in messages:
                     self._messages[key] = own

@@ -8,7 +8,7 @@ from __future__ import annotations
 
 import sys
 import unicodedata
-from collections.abc import Iterator
+from collections.abc import Iterable, Iterator
 from dataclasses import dataclass, field
 from typing import Any, TYPE_CHECKING
 
@@ -101,6 +101,20 @@ class Clique:
             yield flag_is_not_set(self.flag_not)
         for key, value in (self.component or {}).items():
             yield has_component(TARGET, key, value)
+
+
+# What a command can fail, in the order it is checked (tdd.md §4.2).
+PREDICATES: tuple[str, ...] = (
+    "verb",
+    "subject",
+    "needs_target",
+    "wrong_target",
+    "needs_context",
+    "wrong_context",
+    "needs_instrument",
+    "wrong_instrument",
+    "not_now",
+)
 
 
 # ---------------------------------------------------------------------------
@@ -445,7 +459,16 @@ class DualGraphEngine:
         parsed: ParsedCommand,
         state: WorldState,
     ) -> bool:
-        """Check whether *parsed* satisfies the :class:`Clique` of *hyper_edge*.
+        """Tell whether *parsed* satisfies the clique of *hyper_edge*."""
+        return self.failed_predicate(hyper_edge, parsed, state) is None
+
+    def failed_predicate(
+        self,
+        hyper_edge: HyperEdge,
+        parsed: ParsedCommand,
+        state: WorldState,
+    ) -> str | None:
+        """Return the first of :data:`PREDICATES` *parsed* fails, or ``None``.
 
         Rules (GDD 2.3, TDD 4.2):
         - **verb**: exact match.
@@ -469,7 +492,7 @@ class DualGraphEngine:
 
         # --- verb -------------------------------------------------------
         if clique.verb != parsed.verb:
-            return False
+            return "verb"
 
         # --- resolve subject --------------------------------------------
         declared = clique.subject
@@ -477,15 +500,15 @@ class DualGraphEngine:
             declared = PLAYER
         subject_id = self.resolve_special_values(declared, state)
         if subject_id is None:
-            return False
+            return "subject"
 
         # --- subject check ----------------------------------------------
         try:
             subject = state.get_entity(subject_id)
         except KeyError:
-            return False
+            return "subject"
         if clique.verb == TICK and subject.spatial_anchor is None:
-            return False  # nobody acts once destroyed
+            return "subject"  # nobody acts once destroyed
 
         # --- target -----------------------------------------------------
         # resolved_target_id is the entity the clique matched; the component
@@ -498,63 +521,63 @@ class DualGraphEngine:
             pass
         elif clique_target == NOBODY:
             if parsed.target is not None:
-                return False
+                return _unmet("target", parsed.target)
         elif clique_target == EVERYTHING:
             if parsed.target != EVERYTHING:
-                return False
+                return _unmet("target", parsed.target)
         elif clique_target == PASSAGE:
             if self.named_passage(parsed, subject.spatial_anchor, state) is None:
-                return False
+                return _unmet("target", parsed.target)
         elif clique_target == "*":
             # Wildcard: the parsed target must exist and be reachable.
             if parsed.target is None:
-                return False
+                return _unmet("target", parsed.target)
             wildcard_id = self.resolve_special_values(parsed.target, state)
             if wildcard_id is None:
-                return False
+                return _unmet("target", parsed.target)
             try:
                 state.get_entity(wildcard_id)
             except KeyError:
-                return False
+                return _unmet("target", parsed.target)
             if not _is_in_anchor_or_inventory(
                 wildcard_id,
                 subject_id,
                 subject.spatial_anchor or "",
                 state,
             ):
-                return False
+                return _unmet("target", parsed.target)
             resolved_target_id = wildcard_id
         else:
             # Concrete target: both clique.target and parsed.target must
             # resolve to the same entity, which must be reachable.
             expected_id = self.resolve_special_values(clique_target, state)
             if expected_id is None:
-                return False
+                return _unmet("target", parsed.target)
             if parsed.target is None:
-                return False
+                return _unmet("target", parsed.target)
             parsed_id = self.resolve_special_values(parsed.target, state)
             if parsed_id is None:
-                return False
+                return _unmet("target", parsed.target)
             if parsed_id != expected_id:
-                return False
+                return _unmet("target", parsed.target)
             try:
                 state.get_entity(parsed_id)
             except KeyError:
-                return False
+                return _unmet("target", parsed.target)
             if not _is_in_anchor_or_inventory(
                 parsed_id,
                 subject_id,
                 subject.spatial_anchor or "",
                 state,
             ):
-                return False
+                return _unmet("target", parsed.target)
             resolved_target_id = parsed_id
 
         # --- context ----------------------------------------------------
         if clique.context is not None and not self._names_participant(
             clique.context, parsed.context, subject_id, state
         ):
-            return False
+            return _unmet("context", parsed.context)
 
         # --- instrument -------------------------------------------------
         if clique.instrument_any:
@@ -565,26 +588,46 @@ class DualGraphEngine:
             }
             named = carried.get(parsed.instrument or "")
             if named is None or not named.components.get("portable", True):
-                return False
+                return _unmet("instrument", parsed.instrument)
             if clique.instrument not in (None, "*", named.entity_id):
-                return False
+                return _unmet("instrument", parsed.instrument)
         elif clique.instrument is not None and not self._names_participant(
             clique.instrument, parsed.instrument, subject_id, state
         ):
-            return False
+            return _unmet("instrument", parsed.instrument)
 
         # --- instrument_not --------------------------------------------
         if (
             clique.instrument_not is not None
             and parsed.instrument == clique.instrument_not
         ):
-            return False
+            return "wrong_instrument"
 
         # --- state ------------------------------------------------------
         roles = {ANCHOR: subject.spatial_anchor, TARGET: resolved_target_id}
-        return all_hold(
+        if not all_hold(
             (*clique.conditions(subject_id), *hyper_edge.when), state, roles
-        )
+        ):
+            return "not_now"
+        return None
+
+    def closest_failure(
+        self,
+        candidates: Iterable[HyperEdge],
+        parsed: ParsedCommand,
+        state: WorldState,
+    ) -> str | None:
+        """Return what failed in the candidate that came closest to firing.
+
+        The closest is the one whose first failure comes latest in
+        :data:`PREDICATES`; none of *candidates* satisfies *parsed*.
+        """
+        failures = [
+            failed
+            for candidate in candidates
+            if (failed := self.failed_predicate(candidate, parsed, state))
+        ]
+        return max(failures, key=PREDICATES.index, default=None)
 
     def _names_participant(
         self,
@@ -832,6 +875,11 @@ def order_conflict(a: HyperEdge, b: HyperEdge) -> bool:
         for x in (*a.clique.conditions(""), *a.when)
         for y in (*b.clique.conditions(""), *b.when)
     )
+
+
+def _unmet(role: str, named: str | None) -> str:
+    """Name the failure of *role*: nobody was named, or the wrong one."""
+    return f"needs_{role}" if named is None else f"wrong_{role}"
 
 
 def _is_in_anchor_or_inventory(
