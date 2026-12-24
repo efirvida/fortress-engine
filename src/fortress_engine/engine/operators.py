@@ -11,8 +11,8 @@ from __future__ import annotations
 from dataclasses import dataclass, field, fields
 from typing import Any, Union, TYPE_CHECKING
 
-from fortress_engine.engine.state import LIMBO_ROOM_ID, WorldState
-from fortress_engine.entities.components import WEIGHT, inventory_capacity
+from fortress_engine.engine.state import LIMBO_ROOM_ID, FlagValue, WorldState
+from fortress_engine.entities.components import WEIGHT, as_number, inventory_capacity
 
 if TYPE_CHECKING:
     from fortress_engine.engine.graph import DualGraphEngine
@@ -33,12 +33,13 @@ class TransferOp:
 
 @dataclass
 class TransformOp:
-    """TRANSFORM: change a component of an entity."""
+    """TRANSFORM: change a component of an entity, or *add* to a number."""
     type: str = "TRANSFORM"
     entity: str = ""
     component: str = ""
     old_value: Any = None
     new_value: Any = None
+    add: int | float | None = None
 
 
 @dataclass
@@ -55,10 +56,11 @@ class CombineOp:
 
 @dataclass
 class FlagOp:
-    """FLAG: set a global flag."""
+    """FLAG: set a global flag, or *add* to a counter."""
     type: str = "FLAG"
     flag: str = ""
-    value: bool = False
+    value: FlagValue = False
+    add: int | float | None = None
 
 
 @dataclass
@@ -213,7 +215,8 @@ def execute_transform(
     """Change *op.component* from *op.old_value* to *op.new_value*.
 
     Fails if the entity does not exist or the current component value does not
-    match *op.old_value*.
+    match *op.old_value*.  With *op.add* the component must hold a number, and
+    that much is added to it.
     """
     entity_id = op.entity
 
@@ -226,23 +229,33 @@ def execute_transform(
 
     entity = state.get_entity(entity_id)
     current_value = entity.components.get(op.component)
+    old_value, new_value = op.old_value, op.new_value
 
-    if current_value != op.old_value:
+    if op.add is not None:
+        number = as_number(current_value)
+        if number is None:
+            return OperatorResult(
+                success=False,
+                code="not_a_number",
+                data={"entity_id": entity_id, "component": op.component},
+            )
+        old_value, new_value = current_value, number + op.add
+    elif current_value != op.old_value:
         return OperatorResult(
             success=False,
             code="transform_component_missing",
             data={"entity_id": entity_id, "component": op.component},
         )
 
-    entity.components[op.component] = op.new_value
+    entity.components[op.component] = new_value
 
     return OperatorResult(
         success=True,
         events_payload={
             "entity_id": entity_id,
             "component_key": op.component,
-            "old_value": op.old_value,
-            "new_value": op.new_value,
+            "old_value": old_value,
+            "new_value": new_value,
         },
     )
 
@@ -297,16 +310,28 @@ def execute_combine(
 # ===================================================================
 
 def execute_flag(state: WorldState, op: FlagOp) -> OperatorResult:
-    """Set *op.flag* to *op.value*. Always succeeds."""
+    """Set *op.flag* to *op.value*, or add *op.add* to it.
+
+    Setting always succeeds.  Adding needs a number; a flag that is not set
+    counts as 0.
+    """
     old_value = state.get_flag(op.flag)
-    state.set_flag(op.flag, op.value)
+    new_value = op.value
+    if op.add is not None:
+        number = 0 if old_value is False else as_number(old_value)
+        if number is None:
+            return OperatorResult(
+                success=False, code="not_a_number", data={"flag": op.flag}
+            )
+        new_value = number + op.add
+    state.set_flag(op.flag, new_value)
 
     return OperatorResult(
         success=True,
         events_payload={
             "flag_name": op.flag,
             "old_value": old_value,
-            "new_value": op.value,
+            "new_value": new_value,
         },
     )
 
@@ -373,7 +398,8 @@ def operator_from_dict(data: dict[str, Any]) -> Operator:
 
     Raises:
         ValueError: If ``type`` is missing/unknown, or *data* contains a key
-            that is not a field of the selected operator class.
+            that is not a field of the selected operator class, or ``add``
+            is not a number or comes with a value to set.
     """
     op_type = data.get("type")
     cls = _OP_TO_CLASS.get(op_type)
@@ -386,6 +412,12 @@ def operator_from_dict(data: dict[str, Any]) -> Operator:
             raise ValueError(
                 f"Unknown key {key!r} for operator type {op_type!r}"
             )
+
+    if "add" in data:
+        if as_number(data["add"]) is None:
+            raise ValueError(f"{op_type} 'add' must be a number")
+        if {"value", "old_value", "new_value"} & set(data):
+            raise ValueError(f"{op_type} either adds or sets a value, not both")
 
     kwargs: dict[str, Any] = {
         k: v for k, v in data.items() if k != "type"

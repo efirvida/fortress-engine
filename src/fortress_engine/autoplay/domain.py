@@ -319,7 +319,7 @@ class ActionDomain:
             if kind == "TRANSFER" and entity is not None:
                 to = op.get("to_container")
                 add.add(("gone", entity) if to is None else ("loc", entity, to))
-            elif kind == "TRANSFORM" and entity is not None:
+            elif kind == "TRANSFORM" and entity is not None and "add" not in op:
                 key = op.get("component")
                 if op.get("old_value") is not None:
                     pre.add(("comp", entity, key, repr(op["old_value"])))
@@ -329,7 +329,7 @@ class ActionDomain:
                     pre.add(("here", source))
                     add.add(("gone", source))
                 add.add(("here", op.get("output_entity")))
-            elif kind == "FLAG" and op.get("value"):
+            elif kind == "FLAG" and (op.get("value") or op.get("add")):
                 add.add(("flag", op.get("flag")))
             elif kind == "TELEPORT" and entity is not None:
                 to = op.get("to_anchor")

@@ -58,6 +58,7 @@ DEFAULT_SPANISH_MESSAGES: dict[str, str] = {
     "error_output.entity_not_in_container": "No está donde lo buscas.",
     "error_output.container_not_found": "No se encuentra el destino.",
     "error_output.transform_component_missing": "No puedes hacer eso.",
+    "error_output.not_a_number": "No puedes hacer eso.",
     "error_output.combine_inputs_missing": "Faltan objetos para combinar.",
     "error_output.teleport_entity_not_found": "No se encuentra.",
     "error_output.teleport_anchor_not_found": "No puedes ir ahí.",

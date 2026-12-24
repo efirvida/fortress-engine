@@ -6,7 +6,7 @@ the set of valid component keys. World authors may use any key they wish.
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Any
 
 if TYPE_CHECKING:
     from fortress_engine.entities.entity import Entity
@@ -15,6 +15,13 @@ if TYPE_CHECKING:
 # World authors are free to use any additional keys.
 WEIGHT: str = "weight"
 MAX_WEIGHT: str = "max_weight"
+
+
+def as_number(value: Any) -> int | float | None:
+    """Return *value* if it is a number; ``True`` and ``False`` are not."""
+    if isinstance(value, (int, float)) and not isinstance(value, bool):
+        return value
+    return None
 
 
 def inventory_capacity(entity: Entity) -> int | float | None:

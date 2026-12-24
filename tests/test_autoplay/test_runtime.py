@@ -346,7 +346,7 @@ def test_state_key_excludes_turn_number_and_false_flags(rt: GameRuntime):
     rt.state.set_flag("one", True)
     key = rt.state_key()
     assert key != base
-    assert key == ((), ("one",), ())
+    assert key == ((), (("one", "True"),), ())
     hash(key)
 
 

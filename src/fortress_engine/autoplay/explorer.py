@@ -348,7 +348,7 @@ class BlindExplorer:
         def progress_sig() -> tuple:
             return (
                 tuple(sorted(self.inventory())),
-                tuple(sorted(k for k, v in self.state.flag_book.items() if v)),
+                tuple(sorted((k, repr(v)) for k, v in self.state.flag_book.items() if v)),
             )
 
         # Instrument/recipient probing is bounded to the most recently
@@ -612,7 +612,7 @@ class BlindExplorer:
         changed anything (so movement passes are only re-run when useful)."""
         return (
             tuple(sorted(self.inventory())),
-            tuple(sorted(k for k, v in self.state.flag_book.items() if v)),
+            tuple(sorted((k, repr(v)) for k, v in self.state.flag_book.items() if v)),
         )
 
     def _collect_room_tokens(

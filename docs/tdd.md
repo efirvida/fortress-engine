@@ -254,6 +254,7 @@ class TransformOp:
     component: str                           # nombre del componente a modificar
     old_value: Any                           # valor esperado actual (validación previa)
     new_value: Any                           # nuevo valor a establecer
+    add: int | float | None = None           # en vez de lo anterior: cuánto sumar al número que haya
 
 
 @dataclass
@@ -269,7 +270,8 @@ class FlagOp:
     """FLAG: Establece o limpia una bandera global (PRD 4.4, GDD 2.4)."""
     type: str = "FLAG"
     flag: str                                # nombre de la bandera
-    value: bool                              # valor a establecer
+    value: FlagValue = False                 # valor a establecer: bool, número o texto
+    add: int | float | None = None           # en vez de value: cuánto sumar
 
 
 @dataclass
@@ -282,6 +284,14 @@ class TeleportOp:
 
 
 Operator = Union[TransferOp, TransformOp, CombineOp, FlagOp, TeleportOp]
+```
+
+**Contar.** `add` suma (o resta, si es negativo) en vez de fijar un valor, y no admite `value`, `old_value` ni `new_value`. En `FLAG`, una bandera sin fijar vale 0; en `TRANSFORM`, el componente tiene que ser ya un número. Sumar a algo que no es un número, `true` incluido, falla con `not_a_number`. El evento lleva el resultado ya calculado, así que reproducir una partida no vuelve a sumar.
+
+```yaml
+operators:
+  - { type: FLAG, flag: monedas, add: 5 }
+  - { type: TRANSFORM, entity: antorcha, component: aceite, add: -1 }
 ```
 
 **Notas de implementación**:
@@ -301,7 +311,7 @@ from dataclasses import dataclass, field
 class WorldState:
     """Estado global del mundo en un instante dado (PRD 4.5, GDD 2.5)."""
     entities: dict[str, 'Entity']                         # entity_id → Entity
-    flag_book: dict[str, bool]                            # flag_name → value
+    flag_book: dict[str, FlagValue]                       # flag_name → bool, número o texto
     player_controlled_entities: list[str]                 # entity_ids controlables por el jugador
     active_protagonist_id: str                            # protagonista con foco de entrada actual
     current_episode_id: str                               # episodio activo
@@ -312,11 +322,11 @@ class WorldState:
         """Retorna la entidad por ID. Lanza KeyError si no existe."""
         return self.entities[entity_id]
 
-    def set_flag(self, flag: str, value: bool) -> None:
+    def set_flag(self, flag: str, value: FlagValue) -> None:
         """Establece una bandera global."""
         self.flag_book[flag] = value
 
-    def get_flag(self, flag: str) -> bool:
+    def get_flag(self, flag: str) -> FlagValue:
         """Retorna el valor de una bandera. False si no existe."""
         return self.flag_book.get(flag, False)
 
@@ -604,7 +614,7 @@ El orquestador intercepta los siguientes comandos antes del parseo normal. Las p
   Sin anchor existente se conserva el texto. Tokens desconocidos, llaves no
   reconocidas y texto literal quedan intactos; output vacío/None no emite evento.
 - `{contents}` enumera lo que hay en el lugar y `{said_target}` lo que escribió
-  el jugador. Con target `@passage`, `{name}` y `{description}` son los del pasaje.
+  el jugador. `{flag:monedas}` es el valor de esa bandera, 0 si no está fijada. Con target `@passage`, `{name}` y `{description}` son los del pasaje.
 - Los operadores son atómicos: si uno falla se revierten los anteriores, se emite
   `error_output` y no se narra el `output`.
 
@@ -809,9 +819,10 @@ def execute_transform(
     Validaciones:
     - entity existe.
     - entity.components[component] == old_value (protege transformaciones duplicadas).
+      Con `add`: entity.components[component] es un número.
 
     Postcondiciones:
-    - entity.components[component] = new_value.
+    - entity.components[component] = new_value, o el valor que había más `add`.
     """
     ...
 
@@ -839,10 +850,10 @@ def execute_flag(
     """
     FLAG: Establece una bandera global (PRD 4.4, GDD 2.4).
 
-    Sin validaciones previas. Siempre exitoso.
+    Fijar un valor siempre tiene éxito. `add` exige que la bandera sea un número o no esté fijada.
 
     Postcondiciones:
-    - state.flag_book[flag] = value.
+    - state.flag_book[flag] = value, o el valor que había más `add`.
     """
     ...
 
@@ -895,7 +906,7 @@ from typing import Any
 @dataclass
 class WorldState:
     entities: dict[str, Entity] = field(default_factory=dict)
-    flag_book: dict[str, bool] = field(default_factory=dict)
+    flag_book: dict[str, FlagValue] = field(default_factory=dict)
     player_controlled_entities: list[str] = field(default_factory=list)
     active_protagonist_id: str = ""
     current_episode_id: str = ""
@@ -911,11 +922,11 @@ class WorldState:
         """Retorna True si la entidad existe."""
         return entity_id in self.entities
 
-    def set_flag(self, flag: str, value: bool) -> None:
+    def set_flag(self, flag: str, value: FlagValue) -> None:
         """Establece una bandera global."""
         self.flag_book[flag] = value
 
-    def get_flag(self, flag: str) -> bool:
+    def get_flag(self, flag: str) -> FlagValue:
         """Retorna el valor de una bandera. False si no existe."""
         return self.flag_book.get(flag, False)
 
@@ -953,8 +964,12 @@ Metas, Hiper-Aristas y aristas Macro usan el mismo lenguaje y el mismo evaluador
 | `entity_in_room` (`entity`, `room`) | La entidad está en ese lugar, o la lleva encima si `room` es alguien |
 | `entity_not_in_room` (`entity`, `room`) | No está ahí (también si fue destruida o no existe) |
 | `entity_dead` (`entity`) | Su `spatial_anchor` es `None` |
-| `flag_is_set` / `flag_is_not_set` (`flag`) | La bandera está o no activa; una ausente cuenta como inactiva |
+| `flag_is_set` / `flag_is_not_set` (`flag`) | La bandera está o no activa; una ausente cuenta como inactiva, igual que 0 y el texto vacío |
 | `entity_has_component` (`entity`, `component`, `value`) | Tiene ese componente con ese valor exacto; uno ausente nunca coincide |
+| `flag_compare` (`flag`, `op`, `value`) | La bandera guarda esa relación con el valor; una sin fijar vale 0 |
+| `component_compare` (`entity`, `component`, `op`, `value`) | Lo mismo con un componente; uno ausente nunca se cumple |
+
+`op` es `eq`, `ne`, `lt`, `lte`, `gt` o `gte`. Los cuatro últimos solo comparan números: con cualquier otra cosa no se cumplen.
 
 Se combinan con `{and: [...]}` y `{or: [...]}`, anidados sin límite. Un tipo desconocido nunca se cumple, y `validate` lo señala.
 

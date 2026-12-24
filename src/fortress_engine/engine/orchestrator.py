@@ -464,8 +464,8 @@ class TurnOrchestrator:
         anchor (the room the player is standing in), so ``{description}``
         describes the room.  A target that names a passage resolves
         ``{name}`` and ``{description}`` against it.  ``{said_target}`` is
-        the target as the player said it.  Unknown placeholders are left
-        untouched.
+        the target as the player said it, and ``{flag:name}`` the value of a
+        flag, 0 when it is not set.  Unknown placeholders are left untouched.
 
         This is a GENERIC mechanism — the engine does not know what ``mirar``
         or ``ver`` mean; it merely substitutes component values that the
@@ -532,10 +532,12 @@ class TurnOrchestrator:
         values["said_target"] = parsed.target or ""
 
         def _replace(match: re.Match[str]) -> str:
-            name = match.group(1)
+            name = match.group(2)
+            if match.group(1):
+                return str(self._state.get_flag(name) or 0)
             return values.get(name, match.group(0))
 
-        return re.sub(r"\{(\w+)\}", _replace, output)
+        return re.sub(r"\{(flag:)?(\w+)\}", _replace, output)
 
     # ------------------------------------------------------------------
     # Private: goal evaluation
