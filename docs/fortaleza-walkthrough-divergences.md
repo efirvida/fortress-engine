@@ -21,7 +21,7 @@ pulmones mueren con la Espada, el estómago con el Látigo y el corazón con la 
    X no existe, pero la abre sin avisar. Aquí dice lo mismo y no la abre.
 3. **Partidas.** `salvar` guarda la partida, no el rastro de comandos. No existe
    `ejecutar`, ni se pregunta por el rastro al terminar. Se añaden `guardar`,
-   `cargar`, `partidas` y `deshacer`.
+   `cargar` y `partidas`; `deshacer` está apagado (`undo_levels: 0`).
 4. **Pantalla.** Sin colores, sonidos ni menú inicial; las líneas las parte la terminal.
    `consejos` muestra la pantalla de consejos del menú.
 
