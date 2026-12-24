@@ -156,10 +156,10 @@ class Clique:
     subject: str | None           # entity_id del ejecutor; "player" = protagonista activo
     verb: str                     # verbo que dispara esta Hiper-Arista
     target: str | None            # entity_id del objetivo; "*" = any
-    instrument: str | None        # entity_id del instrumento requerido; "*" = any; None = ninguno
-    context: str | None           # entity_id contextual (ej: segundo protagonista)
-    instrument_not: str | None    # el instrumento NO debe ser este entity_id
-    instrument_any: bool = False  # True = cualquier ítem portable es válido como instrumento
+    instrument: str | None        # instrumento que el comando debe NOMBRAR; "*" = cualquiera; None = sin restricción
+    context: str | None           # entidad contextual que el comando debe NOMBRAR (ej: destinatario); "*" = cualquiera
+    instrument_not: str | None    # el instrumento NOMBRADO no debe ser este entity_id
+    instrument_any: bool = False  # True = el instrumento NOMBRADO puede ser cualquier ítem portable del inventario
     flag: str | None = None       # requiere bandera activa para formar clique
     flag_not: str | None = None   # requiere bandera inactiva para formar clique
     component: dict[str, str] | None = None  # {component_name: expected_value} — predicado de componente
@@ -281,9 +281,7 @@ Operator = Union[TransferOp, TransformOp, CombineOp, FlagOp, TeleportOp]
 - Los valores especiales `"@anchor"` en `from_container` y `to_container` se resuelven al `spatial_anchor` actual del protagonista en tiempo de ejecución. Esto permite edges genéricos de `dejar <item>` / `tomar <item>` que operan sobre el anchor donde está el jugador, sin hardcodear un contenedor (ver GDD 2.4).
 - `CombineOp.output_entity` debe ser una entidad que existe en el grafo, típicamente con `spatial_anchor: "_limbo"` (ver patrón Limbo Room, GDD 2.4).
 - `operator_from_dict` rechaza claves desconocidas con `ValueError`. En `TRANSFER` las claves son `from_container` / `to_container` (`from` / `to` no son válidas).
-- Los operadores se ejecutan en secuencia (`TurnOrchestrator._execute_operators`) y la secuencia se detiene en el primer fallo: los operadores posteriores no se ejecutan. La secuencia NO es atómica: las mutaciones anteriores y los eventos de cambio de estado ya emitidos se conservan.
-
-> **Abierto:** las secuencias de operadores no son atómicas (no hay rollback) — ver #80.
+- Los operadores se ejecutan en secuencia (`TurnOrchestrator._execute_operators`) y la secuencia es atómica (regla T3, §4.1): si un operador falla, el `WorldState` queda como antes del primero y no se emite ningún evento de cambio de estado (#80).
 
 ### 3.5 WorldState
 
@@ -462,14 +460,16 @@ class TurnOrchestrator:
           4. emit input_received
           5. graph.get_hyper_edges_for_verb(room, verb) → candidates (ordenados por prioridad)
           6. Para cada candidate: _validate_clique() → si OK, break
-          7. Si ninguna clique: emit error_output, retornar
+          7. Si ninguna clique: emit error_output y cerrar el turno
           8. emit action_attempted
-          9. _execute_operators(selected.operators) → cada op exitoso emite su evento de cambio
-          10. emit action_output (si selected.output no vacío; placeholders resueltos, ver abajo)
+          9. _execute_operators(selected.operators) → atómico; si todos tienen éxito emite sus eventos de cambio
+          10. emit action_output (solo si no hubo fallo y selected.output no vacío; placeholders resueltos, ver abajo)
           11. emit action_resolved
           12. _evaluate_goal() → si goal cumplido: transición de episodio o game_completed
           13. Verificar player_dead → game_over  (bandera hard-codeada, ver nota abajo)
-          14. emit turn_ended
+          14. avanzar turn_number y emit turn_ended
+        El movimiento por una MacroEdge sustituye los pasos 5-11 y comparte
+        los pasos 12-14 con las Hiper-Aristas (ver "Reglas del turno").
         """
         ...
 
@@ -510,10 +510,9 @@ class TurnOrchestrator:
         self, operators: list[dict], state: WorldState
     ) -> list[str]:
         """
-        Ejecuta la secuencia de operadores atómicos en orden.
-        Retorna la lista de tipos de operadores ejecutados exitosamente.
-        Si un operador falla, detiene la secuencia y emite error_output;
-        las mutaciones anteriores y sus eventos se conservan (no es atómico).
+        Ejecuta la secuencia de operadores en orden, todo o nada (regla T3).
+        Retorna los tipos de operadores ejecutados, o None si alguno falló:
+        en ese caso revierte el estado y emite un único error_output.
         """
         ...
 
@@ -521,6 +520,16 @@ class TurnOrchestrator:
         """Evalúa condiciones de victoria del episodio. Retorna True si se cumplen."""
         ...
 ```
+
+**Reglas del turno (normativas)**. Si el código las contradice, el error está en el código:
+
+- **T1 — Participantes nombrados.** Una clique que declara `instrument` o `context` solo se forma si el comando nombra esa misma entidad y es alcanzable (inventario o anchor). Llevarla encima sin nombrarla no basta. `"*"` acepta cualquier entidad nombrada y alcanzable. `instrument_any` acepta cualquier ítem portable nombrado que esté en el inventario. `instrument_not` rechaza solo si el comando nombra ese instrumento; llevarlo encima es irrelevante. Si la clique no declara el participante, lo que diga el comando no la restringe.
+- **T2 — Un solo cierre de turno.** Toda acción resuelta, sea Hiper-Arista o movimiento, termina igual: evaluar la meta, comprobar la derrota, avanzar `turn_number` y emitir un único `turn_ended`.
+- **T3 — Atomicidad.** Los operadores de una Hiper-Arista se aplican todos o ninguno. Si uno falla, el estado se revierte, se emite un único `error_output`, no hay eventos de cambio ni `action_output`, y `action_resolved` lleva `operators_executed: []` y `has_effects: false`.
+- **T4 — La derrota es estado.** `player_dead` es la única representación de la derrota. Una gate fatal la activa y emite `flag_set`, igual que un operador `FLAG`. Con la bandera activa, un comando de juego no ejecuta nada: emite `game_over` y cierra el turno. Los comandos de sistema siguen disponibles (p. ej. `CARGAR`).
+- **T5 — Meta antes que derrota.** Si la misma acción cumple la meta y mata al protagonista, gana la meta, como en el original (`FORT1.PAS:817-845`).
+- **T6 — Qué consume turno.** Todo comando de juego avanza `turn_number` en 1, incluidos los no entendidos, bloqueados, fallidos y letales. `ESPERAR` también. El resto de comandos de sistema no.
+- **T7 — Fin de sesión.** La UI termina al recibir `game_over` o `game_completed`; no inspecciona componentes ni banderas.
 
 **Notas**:
 - `_validate_clique` devuelve solo `bool`: el motivo concreto del fallo no se reporta al jugador ni al narrador.
@@ -538,7 +547,7 @@ El orquestador intercepta los siguientes comandos antes del parseo normal. Las p
 - `"CARGAR <slot>"` → delega en `repository.load_latest_snapshot()` + replay de event log + emite `game_loaded`.
 - `"TERMINAR"` → emite `game_over({ reason: "player_quit" })`.
 - `"CAMBIAR A <nombre>"` → busca entidad `player_controlled` con ese nombre, actualiza `active_protagonist_id`, emite `protagonist_switched` (comando prefijo — se recorta la surface).
-- `"ESPERAR"` → no-op (pasa el turno).
+- `"ESPERAR"` → no-op que consume un turno (T6).
 - `"GRUPO"` → emite `protagonists_listed`.
 
 ### 4.2 `engine/graph.py` — Motor de Grafo Dual
@@ -618,11 +627,11 @@ class DualGraphEngine:
         - verb: debe coincidir exactamente.
         - target: debe estar en la misma anchor que subject, o en el inventario de subject.
           "*" = any entity in anchor or inventory.
-        - instrument: si se especifica, debe estar en inventario de subject o en la anchor.
-          "*" = cualquier ítem portable.
+        - instrument: el comando debe nombrarlo, y debe estar en inventario de subject o en la anchor.
+          "*" = cualquier instrumento nombrado y alcanzable.
         - context: misma regla que target.
-        - instrument_not: el instrumento NO debe ser este. Si lo es, clique no se forma.
-        - instrument_any: True = cualquier ítem portable en inventario satisface instrument.
+        - instrument_not: el instrumento nombrado NO debe ser este. Si lo es, clique no se forma.
+        - instrument_any: True = el instrumento nombrado es un ítem portable del inventario.
         - flag: la bandera debe estar activa (True).
         - flag_not: la bandera debe estar inactiva (False o inexistente).
         - component: {key: value} → entity.components[key] == value.
@@ -2023,15 +2032,15 @@ def test_clique_validation_subject_verb_target():
     ...
 
 def test_clique_validation_instrument_required():
-    """Clique con instrument específico → solo se forma si el ítem está en inventario."""
+    """Clique con instrument específico → solo se forma si el comando lo nombra y es alcanzable."""
     ...
 
 def test_clique_validation_instrument_not():
-    """Clique con instrument_not → no se forma si el jugador tiene ese ítem."""
+    """Clique con instrument_not → no se forma si el comando nombra ese ítem."""
     ...
 
 def test_clique_validation_instrument_any():
-    """Clique con instrument_any → se forma con cualquier ítem portable."""
+    """Clique con instrument_any → se forma con cualquier ítem portable nombrado."""
     ...
 
 def test_clique_validation_flag_required():
@@ -2461,9 +2470,9 @@ El comportamiento real vive en `src/fortress_engine/cli/main.py` (`_build_engine
 5. `EpisodeManager.start_episode("episode-01", state)` carga el episodio y construye el grafo; `distribute_hyper_edges_to_anchors` copia las Hiper-Aristas del `start_anchor` al resto de anchors.
 6. Construye `GoalEvaluator` y `TurnOrchestrator` con las dependencias inyectadas.
 7. `cmd_run` instala un suscriptor `*` que imprime lo que devuelve `narrator.handle_event`, y avisa si se pasó `--save` (persistencia diferida).
-8. Bucle: `input("> ")`; EOF o Ctrl+C terminan; las líneas vacías se ignoran; `quit` / `exit` terminan; el resto va a `orchestrator.execute_turn(line)`. Tras cada turno, si el héroe tiene `is_dead` el bucle termina.
+8. Bucle: `input("> ")`; EOF o Ctrl+C terminan; las líneas vacías se ignoran; `quit` / `exit` terminan; el resto va a `orchestrator.execute_turn(line)`. El bucle termina al recibir `game_over` o `game_completed` (T7).
 
-> **Abierto:** la CLI elige al protagonista por `type == "player"`, lo fija como `"hero"` y lee `is_dead` — ver #88.
+> **Abierto:** la CLI elige al protagonista por `type == "player"` y lo fija como `"hero"` — ver #88.
 
 ### 10.3 Protocolo stdin/stdout
 

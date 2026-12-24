@@ -16,7 +16,7 @@ from typing import TYPE_CHECKING
 
 from fortress_engine.entities.entity import Entity, ParsedCommand
 from fortress_engine.engine.graph import Clique, HyperEdge, MacroEdge
-from fortress_engine.engine.operators import execute_operator
+from fortress_engine.engine.operators import execute_operator_sequence
 from fortress_engine.engine.state import WorldState
 from fortress_engine.events.event_bus import EventBus
 from fortress_engine.events.event_types import (
@@ -27,6 +27,7 @@ from fortress_engine.events.event_types import (
     ENTITY_TELEPORTED,
     EPISODE_COMPLETED,
     ERROR_OUTPUT,
+    FLAG_SET,
     GAME_COMPLETED,
     GAME_LOADED,
     GAME_OVER,
@@ -64,21 +65,13 @@ _OP_PAYLOAD_TO_EVENT: dict[str, str] = {
     "TELEPORT": "entity_teleported",
 }
 
-# Canonical keys in events_payload — used to detect operator types from
-# the payload shape (fallback when op_data["type"] is not available at
-# emit time).
-_PAYLOAD_KEY_TO_EVENT: dict[tuple[str, ...], str] = {
-    ("entity_id", "from_container_id", "to_container_id"): "entity_transferred",
-    ("entity_id", "component_key", "old_value", "new_value"): "entity_transformed",
-    ("input_entity_ids", "output_entity_id"): "entity_combined",
-    ("flag_name", "old_value", "new_value"): "flag_set",
-    ("entity_id", "from_anchor_id", "to_anchor_id"): "entity_teleported",
-}
-
 
 # ---------------------------------------------------------------------------
 # System command patterns (case-insensitive, stripped)
 # ---------------------------------------------------------------------------
+
+# The single representation of defeat (tdd.md §4.1, rule T4).
+PLAYER_DEAD_FLAG: str = "player_dead"
 
 DEFAULT_MOVEMENT_VERBS: frozenset[str] = frozenset({"ir", "abrir"})
 DEFAULT_SYSTEM_COMMANDS: dict[str, list[str]] = {
@@ -191,7 +184,12 @@ class TurnOrchestrator:
         system_kind = self._detect_system_command(raw_text)
         if system_kind is not None:
             self._handle_system_command(raw_text, system_kind, protagonist_id)
-            # System commands do NOT count as turns and do NOT emit turn_ended.
+            return
+
+        # Defeat is terminal: a dead protagonist's commands do nothing.
+        if state.get_flag(PLAYER_DEAD_FLAG):
+            self._emit_player_death()
+            self._end_turn(actions_resolved=0)
             return
 
         # 3. Parse input.
@@ -213,11 +211,7 @@ class TurnOrchestrator:
                 import traceback
 
                 traceback.print_exc()
-            state.turn_number += 1
-            self._emit(
-                TURN_ENDED,
-                {"turn_number": state.turn_number, "actions_resolved": 0},
-            )
+            self._end_turn(actions_resolved=0)
             return
 
         # 4. Emit input_received.
@@ -237,9 +231,7 @@ class TurnOrchestrator:
         # passage name.
         movement_edge = self._resolve_movement(parsed, anchor_id)
         if movement_edge is not None:
-            # _handle_movement already runs _post_action_checks on every
-            # path (valid move, danger death, blocked door) and emits the
-            # single turn_ended for this turn.
+            # _handle_movement closes the turn itself on every path.
             self._handle_movement(
                 movement_edge, protagonist_id, anchor_id, parsed.text
             )
@@ -256,7 +248,6 @@ class TurnOrchestrator:
 
         # 7. No clique → error_output.
         if selected is None:
-            state.turn_number += 1
             self._emit(
                 ERROR_OUTPUT,
                 {
@@ -265,10 +256,7 @@ class TurnOrchestrator:
                     "protagonist_id": protagonist_id,
                 },
             )
-            self._emit(
-                TURN_ENDED,
-                {"turn_number": state.turn_number, "actions_resolved": 0},
-            )
+            self._end_turn(actions_resolved=0)
             return
 
         # 8. Emit action_attempted.
@@ -297,10 +285,9 @@ class TurnOrchestrator:
             selected.operators, protagonist_id, resolved_target
         )
 
-        has_effects = len(ops_executed) > 0
-
-        # 10. Emit action_output if the edge has output text.
-        if selected.output:
+        # 10. Emit action_output if the edge has output text.  A failed action
+        # was already reported as an error: never narrate it as a success.
+        if ops_executed is not None and selected.output:
             self._emit(
                 ACTION_OUTPUT,
                 {
@@ -317,43 +304,14 @@ class TurnOrchestrator:
             ACTION_RESOLVED,
             {
                 "hyper_edge_id": selected.hyper_edge_id,
-                "operators_executed": ops_executed,
-                "has_effects": has_effects,
+                "operators_executed": ops_executed or [],
+                "has_effects": bool(ops_executed),
                 "protagonist_id": protagonist_id,
             },
         )
 
-        # 12. Evaluate goal.
-        if self._evaluate_goal():
-            # Goal met.  The _evaluate_goal method handles episode
-            # transition or game_completed internally.  Skip the
-            # post-action checks (goal was already handled, and we
-            # must not double-emit).
-            state.turn_number += 1
-            self._emit(
-                TURN_ENDED,
-                {"turn_number": state.turn_number, "actions_resolved": 1},
-            )
-            return
-
-        # 13. Check player_dead.
-        if state.get_flag("player_dead"):
-            self._emit(
-                GAME_OVER,
-                {"reason": "player_death", "turn_number": state.turn_number},
-            )
-            self._emit(
-                TURN_ENDED,
-                {"turn_number": state.turn_number, "actions_resolved": 1},
-            )
-            return
-
-        # 14. Emit turn_ended.
-        state.turn_number += 1
-        self._emit(
-            TURN_ENDED,
-            {"turn_number": state.turn_number, "actions_resolved": 1},
-        )
+        # 12-14. Goal, defeat, turn_ended.
+        self._finish_action()
 
     # ------------------------------------------------------------------
     # Private: validation
@@ -374,64 +332,45 @@ class TurnOrchestrator:
         operators: list[dict[str, object]],
         protagonist_id: str,
         resolved_target_id: str | None = None,
-    ) -> list[str]:
-        """Execute a list of operator dicts sequentially.
+    ) -> list[str] | None:
+        """Execute a list of operator dicts, all or nothing.
 
-        Each successful operator emits its state-change event.  On failure,
-        emits error_output and stops (no rollback of prior operators).
+        On success emits one state-change event per operator and returns the
+        executed operator types.  On failure the state is left untouched, a
+        single error_output is emitted and ``None`` is returned.
 
         A wildcard operator (``entity: "*"``) is bound to *resolved_target_id*
         so a generic edge (e.g. ``dejar <item>``) acts on the specific entity
         the player named.
-
-        Returns the list of operator type strings that executed successfully.
         """
+        bound_ops = [
+            self._bind_wildcard_operator(op, resolved_target_id)
+            for op in operators
+        ]
+        results = execute_operator_sequence(
+            self._state, bound_ops, protagonist_id, self._graph
+        )
+
+        if results and not results[0].success:
+            failure = results[0]
+            self._emit(
+                ERROR_OUTPUT,
+                {
+                    "error_code": "operator_failed",
+                    "data": {"op_code": failure.code, **failure.data},
+                    "protagonist_id": protagonist_id,
+                },
+            )
+            return None
+
         ops_executed: list[str] = []
-        for op_data in operators:
-            bound_op = self._bind_wildcard_operator(
-                op_data, resolved_target_id
+        for op, result in zip(bound_ops, results):
+            op_type = str(op["type"])
+            self._emit(
+                _OP_PAYLOAD_TO_EVENT[op_type],
+                {**(result.events_payload or {}), "hyper_edge_id": None},
             )
-            result = execute_operator(
-                self._state, bound_op, protagonist_id, self._graph
-            )
-            op_type = bound_op.get("type", "")
-
-            if result.success and result.events_payload is not None:
-                # Emit the state-change event for this operator.
-                event_type = _OP_PAYLOAD_TO_EVENT.get(op_type)
-                if event_type is None:  # pragma: no cover — unreachable for canonical operators
-                    # Fallback: detect from payload keys.  Unreachable for
-                    # the 5 canonical operators (all have entries above);
-                    # kept as a safety net for custom operators.
-                    payload_keys = tuple(sorted(result.events_payload.keys()))  # noqa
-                    event_type = _PAYLOAD_KEY_TO_EVENT.get(payload_keys)  # type: ignore[assignment]
-                if event_type:  # pragma: no branch — always truthy for canonical operators
-                    self._emit(
-                        event_type,
-                        {
-                            **result.events_payload,
-                            "hyper_edge_id": None,
-                        },
-                    )
-                ops_executed.append(op_type)
-            else:
-                # Operator failed → emit error and stop.
-                op_code = result.code
-                op_data = result.data
-                self._emit(
-                    ERROR_OUTPUT,
-                    {
-                        "error_code": "operator_failed",
-                        "data": (
-                            {"op_code": op_code, **op_data}
-                            if op_code
-                            else {}
-                        ),
-                        "protagonist_id": protagonist_id,
-                    },
-                )
-                return ops_executed
-
+            ops_executed.append(op_type)
         return ops_executed
 
     def _bind_wildcard_operator(
@@ -639,25 +578,21 @@ class TurnOrchestrator:
 
         if not gate.is_valid:
             if gate.is_fatal:
-                # Fatal gate → game_over with stable reason code.  The
-                # world-authored death_message flows through gate.data so a
-                # narrator can render it (structured + data, never a string
-                # constructed by the engine).
+                # Fatal gate → defeat, recorded in state like any other flag
+                # change.  The world-authored death_message flows through
+                # gate.data so a narrator can render it (structured + data,
+                # never a string constructed by the engine).
+                self._state.set_flag(PLAYER_DEAD_FLAG, True)
                 self._emit(
-                    GAME_OVER,
+                    FLAG_SET,
                     {
-                        "reason": "player_death",
-                        "turn_number": self._state.turn_number,
-                        **gate.data,
+                        "flag_name": PLAYER_DEAD_FLAG,
+                        "old_value": False,
+                        "new_value": True,
+                        "hyper_edge_id": None,
                     },
                 )
-                self._emit(
-                    TURN_ENDED,
-                    {
-                        "turn_number": self._state.turn_number,
-                        "actions_resolved": 0,
-                    },
-                )
+                self._emit_player_death(gate.data)
             else:
                 # Non-fatal block → error_output with full gate data.
                 blocked_data: dict[str, object] = {
@@ -672,13 +607,7 @@ class TurnOrchestrator:
                         "protagonist_id": protagonist_id,
                     },
                 )
-                self._emit(
-                    TURN_ENDED,
-                    {
-                        "turn_number": self._state.turn_number,
-                        "actions_resolved": 0,
-                    },
-                )
+            self._end_turn(actions_resolved=0)
             return
 
         # Apply movement: TELEPORT protagonist.
@@ -723,7 +652,7 @@ class TurnOrchestrator:
             },
         )
 
-        self._post_action_checks(protagonist_id)
+        self._finish_action()
 
     # ------------------------------------------------------------------
     # Private: system commands (vocabulary-driven)
@@ -940,11 +869,8 @@ class TurnOrchestrator:
             return
 
         if kind == "wait":
-            # No-op — pass turn silently. Still emit turn_structure events.
-            self._emit(
-                TURN_ENDED,
-                {"turn_number": state.turn_number, "actions_resolved": 0},
-            )
+            # No-op that consumes a turn.
+            self._end_turn(actions_resolved=0)
             return
 
         if kind == "group":
@@ -966,35 +892,42 @@ class TurnOrchestrator:
             return
 
     # ------------------------------------------------------------------
-    # Private: post-action checks (goal evaluation + player_dead)
+    # Private: turn closing (shared by hyper edges and movement)
     # ------------------------------------------------------------------
 
-    def _post_action_checks(self, protagonist_id: str) -> None:
-        """Run player_dead check after an action (movement handler).
+    def _finish_action(self) -> None:
+        """Close a turn whose action resolved: goal, defeat, turn_ended.
 
-        Goal evaluation is handled separately in ``execute_turn``.
+        The goal wins over a defeat caused by the same action (rule T5).
         """
-        state = self._state
+        if not self._evaluate_goal() and self._state.get_flag(
+            PLAYER_DEAD_FLAG
+        ):
+            self._emit_player_death()
+        self._end_turn(actions_resolved=1)
 
-        # Player dead check.  Unreachable during movement (movement is
-        # pure TELEPORT with no operators that set player_dead).  This
-        # check is tested through execute_turn's step 13 for micro actions.
-        if state.get_flag("player_dead"):
-            self._emit(
-                GAME_OVER,
-                {"reason": "player_death", "turn_number": state.turn_number},
-            )
-            self._emit(
-                TURN_ENDED,
-                {"turn_number": state.turn_number, "actions_resolved": 1},
-            )
-            return
+    def _emit_player_death(
+        self, data: dict[str, object] | None = None
+    ) -> None:
+        """Emit game_over for a defeat, with optional world-authored data."""
+        self._emit(
+            GAME_OVER,
+            {
+                "reason": "player_death",
+                "turn_number": self._state.turn_number,
+                **(data or {}),
+            },
+        )
 
-        # Advance turn and emit turn_ended.
-        state.turn_number += 1
+    def _end_turn(self, actions_resolved: int) -> None:
+        """Advance the turn counter and emit the turn's single turn_ended."""
+        self._state.turn_number += 1
         self._emit(
             TURN_ENDED,
-            {"turn_number": state.turn_number, "actions_resolved": 1},
+            {
+                "turn_number": self._state.turn_number,
+                "actions_resolved": actions_resolved,
+            },
         )
 
     # ------------------------------------------------------------------

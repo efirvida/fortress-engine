@@ -21,6 +21,11 @@ from fortress_engine.engine.state import WorldState
 from fortress_engine.entities.entity import Entity
 from fortress_engine.entities.loader import EntityLoader
 from fortress_engine.events.event_bus import EventBus
+from fortress_engine.events.event_types import (
+    GAME_COMPLETED,
+    GAME_OVER,
+    EngineEvent,
+)
 from fortress_engine.plugins.factory import create_narrator, create_parser
 from fortress_engine.plugins.narrator_interface import NarratorInterface
 
@@ -287,9 +292,14 @@ def cmd_run(args: argparse.Namespace) -> None:
     if args.save:
         print(f"Saving to slot '{args.save}'... (persistence deferred)")
 
+    # The session ends when the engine says so (tdd.md §4.1, rule T7).
+    ending_events: list[EngineEvent] = []
+    for event_type in (GAME_OVER, GAME_COMPLETED):
+        bundle.event_bus.subscribe(event_type, ending_events.append)
+
     # Input loop
     try:
-        while True:
+        while not ending_events:
             try:
                 line = input("> ")
             except EOFError:
@@ -308,14 +318,6 @@ def cmd_run(args: argparse.Namespace) -> None:
 
             # Execute turn
             bundle.orchestrator.execute_turn(line)
-
-            # Check if player is dead
-            try:
-                hero = bundle.state.get_entity("hero")
-                if hero.components.get("is_dead", False):
-                    break
-            except KeyError:
-                pass
     except SystemExit:
         raise
     except Exception as e:

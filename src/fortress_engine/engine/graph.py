@@ -336,13 +336,13 @@ class DualGraphEngine:
         - **target**: ``None`` imposes no constraint.  A concrete target must
           resolve equal to the parsed target and be reachable (same anchor or
           inventory).  ``"*"`` matches any reachable parsed target.
-        - **context**: same presence rules as target.
-        - **instrument**: if specified, must be in subject's inventory or
-          room.  ``"*"`` requires a parsed instrument present in inventory or
-          room; ``instrument_any`` requires at least one portable item in
-          inventory.
-        - **instrument_not**: clique fails if this instrument is in the
-          subject's inventory or anchor.
+        - **context** / **instrument**: a declared participant must be the
+          one the command *names*, and be reachable (anchor or inventory).
+          Merely carrying it is not enough.  ``"*"`` accepts any named,
+          reachable entity.
+        - **instrument_any**: the named instrument must be a portable item
+          in the subject's inventory.
+        - **instrument_not**: fails only when the command names it.
         - **flag**: must be ``True``.
         - **flag_not**: must be ``False`` or absent.
         - **component**: target entity ``components[key] == value``.
@@ -419,63 +419,32 @@ class DualGraphEngine:
             resolved_target_id = parsed_id
 
         # --- context ----------------------------------------------------
-        if clique.context is not None:
-            ctx_id = self.resolve_special_values(clique.context, state)
-            if ctx_id is not None:
-                try:
-                    state.get_entity(ctx_id)
-                except KeyError:
-                    return False
-                if not _is_in_anchor_or_inventory(
-                    ctx_id,
-                    subject_id,
-                    subject.spatial_anchor or "",
-                    state,
-                ):
-                    return False
+        if clique.context is not None and not self._names_participant(
+            clique.context, parsed.context, subject_id, state
+        ):
+            return False
 
-        # --- instrument ------------------------------------------------
-        inv = set(e.entity_id for e in state.get_player_inventory(subject_id))
-        anchor_entities = set(
-            e.entity_id
-            for e in state.get_entities_in_container(subject.spatial_anchor or "")
-        ) - {subject_id}
-
+        # --- instrument -------------------------------------------------
         if clique.instrument_any:
-            # At least one portable item in inventory.  'portable' defaults
-            # to True per GDD 2.3 (same default as the TRANSFER operator).
-            portable = any(
-                state.get_entity(eid).components.get("portable", True) for eid in inv
-            )
-            if not portable:
+            # 'portable' defaults to True per GDD 2.3 (same default as the
+            # TRANSFER operator).
+            carried = {
+                e.entity_id: e for e in state.get_player_inventory(subject_id)
+            }
+            named = carried.get(parsed.instrument or "")
+            if named is None or not named.components.get("portable", True):
                 return False
-        elif clique.instrument == "*":
-            # Wildcard: a parsed instrument must be present and reachable
-            # (in inventory or anchor).
-            if parsed.instrument is None:
-                return False
-            inst_id = self.resolve_special_values(parsed.instrument, state)
-            if inst_id is None:
-                return False
-            if inst_id not in inv and inst_id not in anchor_entities:
-                return False
-        elif clique.instrument is not None:
-            inst_id = self.resolve_special_values(clique.instrument, state)
-            if inst_id is None:
-                return False
-            try:
-                state.get_entity(inst_id)
-            except KeyError:
-                return False
-            if inst_id not in inv and inst_id not in anchor_entities:
-                return False
+        elif clique.instrument is not None and not self._names_participant(
+            clique.instrument, parsed.instrument, subject_id, state
+        ):
+            return False
 
         # --- instrument_not --------------------------------------------
-        if clique.instrument_not is not None:
-            forbidden = self.resolve_special_values(clique.instrument_not, state)
-            if forbidden is not None:
-                if forbidden in inv or forbidden in anchor_entities:
-                    return False
+        if (
+            clique.instrument_not is not None
+            and parsed.instrument == clique.instrument_not
+        ):
+            return False
 
         # --- flag -------------------------------------------------------
         if clique.flag is not None:
@@ -497,6 +466,28 @@ class DualGraphEngine:
                     return False
 
         return True
+
+    def _names_participant(
+        self,
+        declared: str,
+        named: str | None,
+        subject_id: str,
+        state: WorldState,
+    ) -> bool:
+        """Return True when the command names the *declared* participant.
+
+        The named entity must also exist and be reachable by the subject.
+        """
+        named_id = self.resolve_special_values(named, state)
+        if named_id is None or not state.entity_exists(named_id):
+            return False
+        expected_id = self.resolve_special_values(declared, state)
+        if expected_id != "*" and named_id != expected_id:
+            return False
+        anchor_id = state.get_entity(subject_id).spatial_anchor or ""
+        return _is_in_anchor_or_inventory(
+            named_id, subject_id, anchor_id, state
+        )
 
     def validate_macro_edge(
         self, edge: MacroEdge, state: WorldState, text: str | None = None

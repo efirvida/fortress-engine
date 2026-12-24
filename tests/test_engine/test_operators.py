@@ -1195,3 +1195,87 @@ def test_operator_failure_codes(
 # front, operator_from_dict always returns one of the five operator classes,
 # and the isinstance chain covers all of them. No test can reach it without
 # monkeypatching internals, so it is intentionally not exercised.
+
+
+# ===================================================================
+# execute_operator_sequence — all or nothing (rule T3)
+# ===================================================================
+
+
+def _sequence_state():
+    return WorldState(
+        entities={
+            "room_01": _make_entity("room_01", type_="room"),
+            "hero": _make_entity("hero", type_="player", spatial_anchor="room_01"),
+            "vase": _make_entity(
+                "vase", components={"broken": False}, spatial_anchor="room_01"
+            ),
+        },
+        flag_book={"known": True},
+        player_controlled_entities=["hero"],
+        active_protagonist_id="hero",
+    )
+
+
+_SEQUENCE_OK = [
+    {"type": "TRANSFORM", "entity": "vase", "component": "broken",
+     "old_value": False, "new_value": True},
+    {"type": "TRANSFER", "entity": "vase", "from_container": "room_01",
+     "to_container": "hero"},
+    {"type": "FLAG", "flag": "known", "value": False},
+    {"type": "FLAG", "flag": "fresh", "value": True},
+]
+
+
+def test_operator_sequence_success_applies_everything():
+    from fortress_engine.engine.operators import execute_operator_sequence
+
+    state = _sequence_state()
+    results = execute_operator_sequence(state, _SEQUENCE_OK, "hero", None)
+
+    assert [r.success for r in results] == [True, True, True, True]
+    assert state.get_entity("vase").components == {"broken": True}
+    assert state.get_entity("vase").spatial_anchor == "hero"
+    assert state.flag_book == {"known": False, "fresh": True}
+
+
+def test_operator_sequence_failure_restores_state_in_place():
+    from fortress_engine.engine.operators import execute_operator_sequence
+
+    state = _sequence_state()
+    before = state.to_dict()
+    vase, components, flags = (
+        state.get_entity("vase"),
+        state.get_entity("vase").components,
+        state.flag_book,
+    )
+
+    results = execute_operator_sequence(
+        state,
+        [*_SEQUENCE_OK, {"type": "TELEPORT", "entity": "ghost", "to_anchor": "room_01"}],
+        "hero",
+        None,
+    )
+
+    assert [(r.success, r.code, r.data) for r in results] == [
+        (False, "teleport_entity_not_found", {"entity_id": "ghost"})
+    ]
+    assert state.to_dict() == before
+    # Restored in place: references held elsewhere stay valid.
+    assert state.get_entity("vase") is vase
+    assert vase.components is components
+    assert state.flag_book is flags
+
+
+def test_operator_sequence_exception_restores_state_and_propagates():
+    from fortress_engine.engine.operators import execute_operator_sequence
+
+    state = _sequence_state()
+    before = state.to_dict()
+
+    with pytest.raises(ValueError, match="Unknown key 'bogus' for operator type 'FLAG'"):
+        execute_operator_sequence(
+            state, [*_SEQUENCE_OK, {"type": "FLAG", "bogus": 1}], "hero", None
+        )
+
+    assert state.to_dict() == before

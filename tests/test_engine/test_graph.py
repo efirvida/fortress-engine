@@ -4,6 +4,8 @@ Follows dual-graph spec, participation-cliques spec, and tdd.md SS7.1.
 All tests are entity-agnostic — no entity type constants or closed sets.
 """
 
+import pytest
+
 from fortress_engine.entities.entity import Entity, ParsedCommand
 from fortress_engine.engine.state import WorldState
 
@@ -167,29 +169,89 @@ def test_clique_rejects_missing_instrument():
 
 
 def test_clique_validation_instrument_not():
-    """Clique with instrument_not — rejects if player carries that item."""
-    from fortress_engine.engine.graph import Clique, DualGraphEngine, HyperEdge
+    """instrument_not rejects only when the command NAMES that item."""
+    from fortress_engine.engine.graph import Clique
 
-    engine = DualGraphEngine()
-    hero = _make_player("hero", spatial_anchor="room_01")
-    troll = _make_entity("troll", type_="npc", spatial_anchor="room_01")
-    sword = _make_entity("sword", type_="item", spatial_anchor="hero", components={"portable": True})
-    room = _make_entity("room_01", type_="room")
-    engine.add_anchor(room)
+    sword = _make_entity("sword", spatial_anchor="hero")
+    club = _make_entity("club", spatial_anchor="hero")
+    state = _minimal_state(extras={"sword": sword, "club": club})
+    engine, he = _build_engine_and_edge(
+        Clique(subject="hero", verb="matar", target=None, instrument_not="sword"),
+        None,
+    )
 
-    state = _minimal_state(hero, room, extras={"troll": troll, "sword": sword})
+    def forms(instrument):
+        parsed = ParsedCommand(
+            subject="hero", verb="matar", target=None, instrument=instrument
+        )
+        return engine.validate_clique(he, parsed, state)
 
-    clique = Clique(subject="hero", verb="matar", target="troll", instrument_not="sword")
-    he = HyperEdge(hyper_edge_id="test-1", name="X", priority=10, clique=clique, operators=[])
-    parsed = ParsedCommand(subject="hero", verb="matar", target="troll")
+    assert forms("sword") is False
+    # Carrying the forbidden item is irrelevant while it is not named.
+    assert forms("club") is True
+    assert forms(None) is True
 
-    # Sword IS in inventory → clique should fail
-    assert engine.validate_clique(he, parsed, state) is False
 
-    # Remove sword → clique should pass
-    state.entities["sword"].spatial_anchor = "room_02"
-    state.entities["room_02"] = _make_entity("room_02", type_="room")
-    assert engine.validate_clique(he, parsed, state) is True
+def _participant_state():
+    return _minimal_state(
+        extras={
+            "maza": _make_entity("maza", spatial_anchor="hero"),
+            "espada": _make_entity("espada", spatial_anchor="room_01"),
+            "fija": _make_entity(
+                "fija", spatial_anchor="hero", components={"portable": False}
+            ),
+            "lejana": _make_entity("lejana", spatial_anchor="room_02"),
+            "room_02": _make_entity("room_02", type_="room"),
+        }
+    )
+
+
+@pytest.mark.parametrize("role", ["instrument", "context"])
+@pytest.mark.parametrize(
+    ("declared", "named", "expected"),
+    [
+        ("maza", "maza", True),        # named, carried
+        ("espada", "espada", True),    # named, in the room
+        ("maza", "espada", False),     # another one named, right one carried
+        ("maza", None, False),         # carried but not named
+        ("lejana", "lejana", False),   # named, unreachable
+        ("fantasma", "fantasma", False),  # named, does not exist
+        ("*", "espada", True),
+        ("*", "lejana", False),
+        ("*", None, False),
+        (None, "espada", True),        # undeclared role never constrains
+    ],
+)
+def test_clique_participant_must_be_named(role, declared, named, expected):
+    """Rule T1 applies identically to instrument and context."""
+    from fortress_engine.engine.graph import Clique
+
+    engine, he = _build_engine_and_edge(
+        Clique(subject="hero", verb="usar", target=None, **{role: declared}), None
+    )
+    parsed = ParsedCommand(
+        subject="hero", verb="usar", target=None, **{role: named}
+    )
+
+    assert engine.validate_clique(he, parsed, _participant_state()) is expected
+
+
+@pytest.mark.parametrize(
+    ("named", "expected"),
+    [("maza", True), ("espada", False), ("fija", False), (None, False)],
+)
+def test_clique_instrument_any_needs_named_portable_carried_item(named, expected):
+    """instrument_any: the NAMED item must be portable and in inventory."""
+    from fortress_engine.engine.graph import Clique
+
+    engine, he = _build_engine_and_edge(
+        Clique(subject="hero", verb="usar", target=None, instrument_any=True), None
+    )
+    parsed = ParsedCommand(
+        subject="hero", verb="usar", target=None, instrument=named
+    )
+
+    assert engine.validate_clique(he, parsed, _participant_state()) is expected
 
 
 def test_clique_validation_instrument_any():
@@ -1573,7 +1635,7 @@ def test_clique_accepts_target_in_subject_inventory():
 
 
 def test_clique_context_entity_in_anchor_satisfies():
-    """Context entity present in the subject's anchor satisfies the clique."""
+    """Named context entity present in the subject's anchor satisfies the clique."""
     from fortress_engine.engine.graph import Clique
 
     hero = _make_player("hero", spatial_anchor="room_01")
@@ -1583,13 +1645,13 @@ def test_clique_context_entity_in_anchor_satisfies():
 
     clique = Clique(subject="hero", verb="leer", context="candle")
     engine, he = _build_engine_and_edge(clique, None)
-    parsed = ParsedCommand(subject="hero", verb="leer", target=None)
+    parsed = ParsedCommand(subject="hero", verb="leer", target=None, context="candle")
 
     assert engine.validate_clique(he, parsed, state) is True
 
 
 def test_clique_context_entity_in_inventory_satisfies():
-    """Context entity in the subject's inventory satisfies the clique."""
+    """Named context entity in the subject's inventory satisfies the clique."""
     from fortress_engine.engine.graph import Clique
 
     hero = _make_player("hero", spatial_anchor="room_01")
@@ -1601,7 +1663,7 @@ def test_clique_context_entity_in_inventory_satisfies():
 
     clique = Clique(subject="hero", verb="leer", context="candle")
     engine, he = _build_engine_and_edge(clique, None)
-    parsed = ParsedCommand(subject="hero", verb="leer", target=None)
+    parsed = ParsedCommand(subject="hero", verb="leer", target=None, context="candle")
 
     assert engine.validate_clique(he, parsed, state) is True
 
@@ -1620,7 +1682,7 @@ def test_clique_context_entity_not_in_anchor_or_inventory_fails():
 
     clique = Clique(subject="hero", verb="leer", context="candle")
     engine, he = _build_engine_and_edge(clique, None)
-    parsed = ParsedCommand(subject="hero", verb="leer", target=None)
+    parsed = ParsedCommand(subject="hero", verb="leer", target=None, context="candle")
 
     assert engine.validate_clique(he, parsed, state) is False
 
@@ -1635,13 +1697,13 @@ def test_clique_context_entity_missing_from_state_fails():
 
     clique = Clique(subject="hero", verb="leer", context="ghost_candle")
     engine, he = _build_engine_and_edge(clique, None)
-    parsed = ParsedCommand(subject="hero", verb="leer", target=None)
+    parsed = ParsedCommand(subject="hero", verb="leer", target=None, context="ghost_candle")
 
     assert engine.validate_clique(he, parsed, state) is False
 
 
-def test_clique_context_resolving_to_none_is_skipped():
-    """Context special value resolving to None is skipped, not a failure."""
+def test_clique_context_not_named_fails():
+    """A declared context the command does not name fails the clique."""
     from fortress_engine.engine.graph import Clique
 
     state = _make_detached_state()
@@ -1650,7 +1712,7 @@ def test_clique_context_resolving_to_none_is_skipped():
     engine, he = _build_engine_and_edge(clique, None)
     parsed = ParsedCommand(subject="hero", verb="mirar", target=None)
 
-    assert engine.validate_clique(he, parsed, state) is True
+    assert engine.validate_clique(he, parsed, state) is False
 
 
 # ===================================================================
@@ -1697,24 +1759,6 @@ def test_clique_instrument_concrete_rejects_instrument_missing_from_state():
     parsed = ParsedCommand(subject="hero", verb="atacar", target=None)
 
     assert engine.validate_clique(he, parsed, state) is False
-
-
-def test_clique_instrument_not_resolving_to_none_is_skipped():
-    """instrument_not that resolves to None is skipped, not a failure.
-
-    ``"player"`` resolves to ``state.active_protagonist_id``; with an unset
-    protagonist the resolution is ``None``, so the forbidden check is
-    vacuous and the clique must pass.
-    """
-    from fortress_engine.engine.graph import Clique
-
-    state = _make_detached_state()  # active_protagonist_id=None
-
-    clique = Clique(subject="hero", verb="mirar", instrument_not="player")
-    engine, he = _build_engine_and_edge(clique, None)
-    parsed = ParsedCommand(subject="hero", verb="mirar", target=None)
-
-    assert engine.validate_clique(he, parsed, state) is True
 
 
 # ===================================================================

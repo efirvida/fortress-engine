@@ -27,7 +27,7 @@ from pathlib import Path
 from typing import Any, Callable, Iterable
 
 from fortress_engine.engine.episode_manager import EpisodeManager
-from fortress_engine.engine.orchestrator import TurnOrchestrator
+from fortress_engine.engine.orchestrator import PLAYER_DEAD_FLAG, TurnOrchestrator
 from fortress_engine.engine.state import WorldState
 from fortress_engine.entities.components import inventory_capacity
 from fortress_engine.entities.entity import Entity
@@ -557,6 +557,10 @@ class BlindExplorer:
         turn_ended = sum(1 for e in te if e.type == TURN_ENDED)
         error = next((e for e in te if e.type == ERROR_OUTPUT), None)
         game_over = any(e.type == GAME_OVER for e in te)
+        if game_over:
+            # Defeat is state (tdd.md §4.1, rule T4).  The explorer only
+            # records the death; undo it so exploration can continue.
+            self.state.flag_book.pop(PLAYER_DEAD_FLAG, None)
 
         return ExplorationEvent(
             anchor=anchor_before,
@@ -728,9 +732,8 @@ class BlindExplorer:
         the YAML config (cultural knowledge a human player would have).
 
         No per-token snapshot is taken: a blocked/no-action attempt leaves
-        state unchanged, and a fatal movement gate emits ``game_over``
-        WITHOUT mutating state (the engine does not teleport or set flags on
-        a fatal gate).  The only restore point needed is the room-entry
+        state unchanged, and a fatal movement gate only sets the defeat flag,
+        which ``_turn`` undoes.  The only restore point needed is the room-entry
         snapshot, used when a one-way crossing strands the explorer.
         """
         crossed_any = False
@@ -745,8 +748,8 @@ class BlindExplorer:
                 new_anchor = self.anchor()
                 if ev.game_over:
                     # Fatal gate (forbids_item/requires_item + death_message):
-                    # the engine does not change state, so the explorer is
-                    # still alive in this room.  Remember the token so the
+                    # ``_turn`` undid the defeat, so the explorer is still
+                    # alive in this room.  Remember the token so the
                     # room is re-visited once the needed item/flag is acquired.
                     gate_blocked = True
                     continue

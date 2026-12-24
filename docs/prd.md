@@ -162,7 +162,7 @@ Cuando el destino de una operación TRANSFER es `player.inventory`, el motor eje
 
 El motor solo emite los códigos; el texto vive en el narrador (`plugins/template_narrator.py`). Los mensajes por defecto en español son, por ejemplo, `error_output.not_portable` → `"Usted no puede cargar con eso."` y `error_output.too_heavy` → `"Sería demasiado peso."`.
 
-> **Abierto:** una secuencia de operadores se detiene en el primer fallo, pero las mutaciones previas y sus eventos se conservan (no es atómica) — ver #80.
+Una secuencia de operadores es atómica: se aplica entera o no se aplica (TDD §4.1, regla T3).
 
 El valor `player.max_weight` se define como componente del protagonista en los datos del mundo. Si `max_weight` está ausente, es `null` o es el booleano `false`, la capacidad es ilimitada. Un valor numérico, incluido `0`, define un límite explícito; no hay un límite numérico por defecto en el motor. Fortaleza configura `max_weight: 40` en su protagonista. Cada entidad portable define su `weight` como componente (ej: `weight: 39` para el Bote y la Maza, objetos al borde del límite de Fortaleza).
 

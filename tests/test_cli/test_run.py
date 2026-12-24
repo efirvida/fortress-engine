@@ -5,7 +5,7 @@ They MUST fail before the implementation exists (RED phase).
 """
 
 from pathlib import Path
-from unittest.mock import patch, MagicMock
+from unittest.mock import patch
 
 import pytest
 
@@ -83,35 +83,25 @@ class TestRunCommand:
         # Narrator should produce some output for movement
         assert captured.out.strip() != ""
 
-    def test_run_player_dead_exits_0(self, capsys):
-        """Player death must break the loop and exit 0."""
-        from fortress_engine.cli.main import _build_engine
+    @pytest.mark.parametrize("ending", ["game_over", "game_completed"])
+    def test_run_stops_when_the_engine_ends_the_game(self, ending):
+        """The loop must not read another line after the game ended (T7)."""
+        from fortress_engine.events.event_types import EngineEvent
 
-        # Build the bundle first so we can reference its state
         bundle = _build_engine(str(_WORLD_PATH))
 
-        with pytest.raises(SystemExit) as exc_info:
-            with patch("sys.argv", ["fortress-engine", "run", str(_WORLD_PATH)]):
-                # Mock execute_turn to set player dead on the actual state
-                call_count = [0]
+        def end_game(_line):
+            bundle.event_bus.emit(EngineEvent.create(ending, 0, {}))
 
-                def mock_execute_turn(cmd):
-                    call_count[0] += 1
-                    if call_count[0] == 1:
-                        bundle.state.entities["hero"].components["is_dead"] = True
+        with patch("sys.argv", ["fortress-engine", "run", str(_WORLD_PATH)]), \
+             patch("builtins.input", side_effect=["ir norte", "ir norte"]) as read, \
+             patch.object(bundle.orchestrator, "execute_turn", side_effect=end_game), \
+             patch("fortress_engine.cli.main._build_engine", return_value=bundle), \
+             pytest.raises(SystemExit) as exc_info:
+            main()
 
-                with patch("builtins.input", side_effect=["ir norte", "ir norte"]):
-                    with patch.object(
-                        bundle.orchestrator,
-                        "execute_turn",
-                        side_effect=mock_execute_turn,
-                    ):
-                        with patch(
-                            "fortress_engine.cli.main._build_engine",
-                            return_value=bundle,
-                        ):
-                            main()
         assert exc_info.value.code == 0
+        assert read.call_count == 1
 
     def test_run_build_engine_error_exits_1(self, capsys):
         """Build engine error must exit 1."""
@@ -119,18 +109,6 @@ class TestRunCommand:
             with patch("sys.argv", ["fortress-engine", "run", "/nonexistent/path"]):
                 main()
         assert exc_info.value.code == 1
-
-    def test_run_hero_not_found_exits_0(self, capsys):
-        """If hero entity is missing from state, the loop continues (KeyError caught)."""
-        bundle = MagicMock()
-        bundle.state.get_entity.side_effect = KeyError("hero not found")
-
-        with pytest.raises(SystemExit) as exc_info:
-            with patch("sys.argv", ["fortress-engine", "run", str(_WORLD_PATH)]):
-                with patch("builtins.input", side_effect=["ir norte", EOFError]):
-                    with patch("fortress_engine.cli.main._build_engine", return_value=bundle):
-                        main()
-        assert exc_info.value.code == 0
 
     def test_run_execute_turn_system_exit_propagates(self, capsys):
         """SystemExit from execute_turn must propagate through cmd_run."""

@@ -448,3 +448,43 @@ def execute_operator(
             code="unhandled_operator",
             data={"op_type": op_type},
         )
+
+
+def execute_operator_sequence(
+    state: WorldState,
+    operators: list[dict[str, Any]],
+    protagonist_id: str,
+    graph: DualGraphEngine | None,
+) -> list[OperatorResult]:
+    """Execute *operators* in order, all or nothing.
+
+    Returns one successful result per operator.  When one fails, *state* is
+    restored in place and the returned list holds only the failed result.
+    An operator that raises also restores *state* before propagating.
+    """
+    # Operators only rebind anchors, component keys and flags, so shallow
+    # copies are enough to undo them.
+    entities = [
+        (e, e.spatial_anchor, dict(e.components))
+        for e in state.entities.values()
+    ]
+    flags = dict(state.flag_book)
+
+    results: list[OperatorResult] = []
+    committed = False
+    try:
+        for op_data in operators:
+            result = execute_operator(state, op_data, protagonist_id, graph)
+            if not result.success:
+                return [result]
+            results.append(result)
+        committed = True
+        return results
+    finally:
+        if not committed:
+            for entity, anchor, components in entities:
+                entity.spatial_anchor = anchor
+                entity.components.clear()
+                entity.components.update(components)
+            state.flag_book.clear()
+            state.flag_book.update(flags)

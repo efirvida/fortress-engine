@@ -2310,50 +2310,170 @@ def test_handle_system_command_unknown_kind_ignored(tmp_path):
 
 
 # ===================================================================
-# player_dead via _post_action_checks (orchestrator.py 640-648)
+# Turn rules (tdd.md §4.1, T2-T6)
 # ===================================================================
 
 
-def test_execute_turn_movement_player_dead_post_action_checks(tmp_path):
-    """When player_dead is set, the movement path's _post_action_checks
-    emits game_over with reason player_death (covers orchestrator.py 640-648)."""
+def _rule_harness(tmp_path, goal=None):
+    """Return (state, graph, received, play) wired to one orchestrator."""
     from fortress_engine.engine.orchestrator import TurnOrchestrator
 
     state, graph, bus, ep_mgr, goal_eval = _setup_orchestrator(tmp_path)
-
-    # Mark the protagonist dead before moving.
-    state.set_flag("player_dead", True)
-
     received: list[EngineEvent] = []
-    bus.subscribe("*", lambda e: received.append(e))
-    narrator = _StubNarrator()
-
-    parser = _StubParser(
-        ParsedCommand(subject="hero", verb="ir", target="north")
-    )
-
+    bus.subscribe("*", received.append)
+    parser = _StubParser(ParsedCommand(subject="hero", verb="nada", target=None))
     orch = TurnOrchestrator(
-        state=state,
-        graph=graph,
-        event_bus=bus,
-        parser=parser,
-        narrator=narrator,
-        goal_evaluator=goal_eval,
+        state=state, graph=graph, event_bus=bus,
+        parser=parser, narrator=_StubNarrator(),
+        goal_evaluator=GoalEvaluator(goal) if goal else goal_eval,
         episode_manager=ep_mgr,
     )
 
-    orch.execute_turn("ir north")
+    def play(raw, verb="nada", target=None):
+        received.clear()
+        parser.command = ParsedCommand(subject="hero", verb=verb, target=target)
+        orch.execute_turn(raw)
+        return [e.type for e in received]
 
-    # Movement succeeded (teleported) and the post-action check then
-    # emitted game_over for the dead protagonist.
+    return state, graph, received, play
+
+
+def _add_edge(graph, verb, operators, output="Hecho."):
+    graph._hyper_edges.setdefault("room_a", {})[verb] = [
+        HyperEdge(
+            hyper_edge_id=f"he_{verb}", name=verb, priority=1,
+            clique=Clique(subject="player", verb=verb, target=None),
+            operators=operators, output=output,
+        )
+    ]
+
+
+def test_t2_goal_is_evaluated_after_movement(tmp_path):
+    """Arriving somewhere can win the game."""
+    from fortress_engine.events.event_types import GAME_COMPLETED
+
+    goal = GoalConditions(
+        conditions=[
+            GoalCondition(
+                type="entity_in_room", params={"entity": "hero", "room": "room_b"}
+            )
+        ],
+        output="Llegaste.",
+        side_effects=[],
+    )
+    state, _, received, play = _rule_harness(tmp_path, goal)
+
+    types = play("ir north", "ir", "north")
+
+    assert types == [
+        TURN_STARTED, INPUT_RECEIVED, ACTION_ATTEMPTED, ENTITY_TELEPORTED,
+        ENTITY_ENTERED, ACTION_RESOLVED, EPISODE_COMPLETED, GAME_COMPLETED,
+        TURN_ENDED,
+    ]
+    assert received[6].payload["victory_text"] == "Llegaste."
+
+
+def test_t3_failed_action_changes_nothing_and_is_not_narrated(tmp_path):
+    state, graph, received, play = _rule_harness(tmp_path)
+    _add_edge(
+        graph,
+        "forzar",
+        [
+            {"type": "FLAG", "flag": "forzado", "value": True},
+            {"type": "TRANSFER", "entity": "ghost", "to_container": "hero"},
+        ],
+        output="Lo consigues.",
+    )
+
+    types = play("forzar", "forzar")
+
+    assert types == [
+        TURN_STARTED, INPUT_RECEIVED, ACTION_ATTEMPTED, ERROR_OUTPUT,
+        ACTION_RESOLVED, TURN_ENDED,
+    ]
+    assert received[3].payload == {
+        "error_code": "operator_failed",
+        "data": {"op_code": "entity_not_found", "entity_id": "ghost"},
+        "protagonist_id": "hero",
+    }
+    assert received[4].payload["operators_executed"] == []
+    assert received[4].payload["has_effects"] is False
+    assert "forzado" not in state.flag_book
+
+
+def test_t4_fatal_gate_records_defeat_and_game_stays_over(tmp_path):
+    state, _, received, play = _rule_harness(tmp_path)
+    state.get_entity("hero").spatial_anchor = "room_b"
+
+    types = play("ir back", "ir", "back")
+
+    assert types == [
+        TURN_STARTED, INPUT_RECEIVED, ACTION_ATTEMPTED, FLAG_SET, GAME_OVER,
+        TURN_ENDED,
+    ]
+    assert received[3].payload == {
+        "flag_name": "player_dead", "old_value": False, "new_value": True,
+        "hyper_edge_id": None,
+    }
+    assert received[4].payload["reason"] == "player_death"
+    assert received[4].payload["death_message"] == "You died on the path."
+    assert state.get_flag("player_dead") is True
+
+    # A dead protagonist's commands have no effect, movement included.
+    assert play("ir north", "ir", "north") == [TURN_STARTED, GAME_OVER, TURN_ENDED]
+    assert received[1].payload == {"reason": "player_death", "turn_number": 1}
     assert state.get_entity("hero").spatial_anchor == "room_b"
 
-    game_over_events = [e for e in received if e.type == GAME_OVER]
-    assert len(game_over_events) >= 1
-    assert game_over_events[0].payload["reason"] == "player_death"
+    # System commands stay available.
+    assert play("grupo") == [TURN_STARTED, PROTAGONISTS_LISTED]
 
-    assert any(e.type == TURN_ENDED for e in received)
+
+def test_t5_goal_wins_over_defeat_in_the_same_action(tmp_path):
+    from fortress_engine.events.event_types import GAME_COMPLETED
+
+    _, graph, _, play = _rule_harness(tmp_path)
+    _add_edge(
+        graph,
+        "inmolar",
+        [
+            {"type": "FLAG", "flag": "player_dead", "value": True},
+            {"type": "FLAG", "flag": "won", "value": True},
+        ],
+    )
+
+    types = play("inmolar", "inmolar")
+
+    assert types.count(GAME_COMPLETED) == 1
+    assert GAME_OVER not in types
+
+
+def test_t6_every_game_command_consumes_exactly_one_turn(tmp_path):
+    state, graph, received, play = _rule_harness(tmp_path)
+    _add_edge(graph, "fallar", [{"type": "TRANSFER", "entity": "ghost"}])
+    graph.get_macro_edge_by_passage_name("room_a", "back").death_message = None
+
+    for command in (
+        ("bailar", "bailar", None),       # not understood
+        ("fallar", "fallar", None),       # operator failure
+        ("ir back", "ir", "back"),        # blocked
+        ("esperar",),                     # wait
+        ("coger llave", "coger", "rusty_key"),
+        ("ir north", "ir", "north"),
+        ("ir back", "ir", "back"),        # lethal
+        ("ir north", "ir", "north"),      # already dead
+    ):
+        before = state.turn_number
+        types = play(*command)
+        assert types.count(TURN_ENDED) == 1, command
+        assert received[-1].type == TURN_ENDED, command
+        assert state.turn_number == before + 1, command
+        assert received[-1].payload["turn_number"] == before + 1, command
     assert state.get_flag("player_dead") is True
+
+    before = state.turn_number
+    play("grupo")
+    play("terminar")
+    assert state.turn_number == before
 
 
 # ===================================================================

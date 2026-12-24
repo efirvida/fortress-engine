@@ -79,7 +79,7 @@ Solo estos componentes son leídos por el código del motor. Todo lo demás es d
 
 Los errores de peso se devuelven como códigos (`not_portable`, `too_heavy`); el texto vive en el narrador (`DEFAULT_SPANISH_MESSAGES` de `plugins/template_narrator.py`: «Usted no puede cargar con eso.» / «Sería demasiado peso.»).
 
-> **Nota:** el CLI lee `is_dead` en el protagonista, y la bandera de derrota `player_dead` está fijada en el orquestador (ver 2.5). Ninguno es un componente o bandera configurable por el mundo.
+> **Nota:** la bandera de derrota `player_dead` está fijada en el orquestador (ver 2.5); no es configurable por el mundo.
 >
 > **Abierto:** componentes reservados, derrota como dato y rama por `type == "player"` en el CLI — ver #88.
 
@@ -216,13 +216,13 @@ components:
 spatial_anchor: "fortaleza-1-room-01"
 ```
 
-Componentes convencionales de Player (el motor solo lee `max_weight`; el CLI lee `is_dead`; `player_controlled` no es leído por el motor):
+Componentes convencionales de Player (el motor solo lee `max_weight`; `player_controlled` no es leído por el motor):
 
 | Componente | Tipo | Descripción |
 |------------|------|-------------|
 | `player_controlled` | boolean | `true` para todos los protagonistas controlables. El motor trata esta colección como un conjunto, nunca como singleton. |
 | `max_weight` | integer / null / false | Capacidad máxima de carga definida por el mundo. Ausente, `null` o booleano `false`: ilimitada. `0` numérico: capacidad cero. Sin default numérico en el motor. |
-| `state` | string | Convención del mundo (`"alive"` / `"dead"`). El motor no lo lee: la derrota la decide la bandera `player_dead` (orquestador) y el CLI consulta `is_dead` — ver #88. |
+| `state` | string | Convención del mundo (`"alive"` / `"dead"`). El motor no lo lee: la derrota la decide la bandera `player_dead` (orquestador) — ver #88. |
 
 Componentes opcionales:
 
@@ -397,8 +397,8 @@ clique:
   target: "fortaleza-1-npc-ciclope"   # sobre quién/qué se ejecuta
   instrument: "fortaleza-1-item-maza" # con qué (arma, herramienta)
   context: null                  # ubicación o entidad contextual
-  instrument_not: null           # el instrumento NO debe ser este
-  instrument_any: false          # cualquier instrumento es válido
+  instrument_not: null           # el instrumento nombrado NO debe ser este
+  instrument_any: false          # cualquier ítem portable nombrado y en inventario es válido
   flag: null                     # requiere bandera activa
   flag_not: null                 # requiere bandera inactiva
 operators:
@@ -467,7 +467,7 @@ output: |
   no esté usando el objeto indicado."
 ```
 
-En este caso, el motor primero evalúa la Hiper-Arista de prioridad 10 (requiere `instrument: "Maza"`). Si el jugador no tiene la Maza, la clique no se forma. Luego evalúa la de prioridad 0 (`instrument_any: true`), que siempre se forma si el jugador tiene al menos un ítem portable en el inventario.
+En este caso, el motor primero evalúa la Hiper-Arista de prioridad 10 (requiere `instrument: "Maza"`). Si el comando no nombra la Maza, o el jugador no la tiene a su alcance, la clique no se forma. Luego evalúa la de prioridad 0 (`instrument_any: true`), que se forma si el comando nombra cualquier ítem portable del inventario.
 
 #### Campo `output`
 
@@ -477,9 +477,7 @@ Si la Hiper-Arista tiene `operators: []` (secuencia vacía), solo se emite el `o
 
 ### 2.4 Operadores Atómicos
 
-El motor implementa exactamente 5 operadores. Una Hiper-Arista define una secuencia de operadores que se ejecutan en orden. **Comportamiento actual:** la secuencia se detiene en el primer fallo; las mutaciones anteriores se conservan, junto con los eventos de cambio de estado ya emitidos (no hay rollback).
-
-> **Abierto:** los operadores no son atómicos — ver #80.
+El motor implementa exactamente 5 operadores. Una Hiper-Arista define una secuencia de operadores que se ejecutan en orden. La secuencia es atómica: se aplica entera o no se aplica (TDD §4.1, regla T3).
 
 #### TRANSFER
 
