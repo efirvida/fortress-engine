@@ -2,6 +2,7 @@ entity_id: ebano
 type: scenery
 name: Ebano
 components:
+  position: 1
   description: Es muy alto.
   portable: false
   breakable: true

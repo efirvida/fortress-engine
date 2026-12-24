@@ -2,6 +2,7 @@ entity_id: minotauro
 type: npc
 name: Minotauro
 components:
+  position: 8
   description: Está sentado en un enorme trono de rocas.
   portable: false
   alive: true

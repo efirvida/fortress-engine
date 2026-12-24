@@ -2,6 +2,7 @@ entity_id: centro_corazon
 type: npc
 name: Centro del corazón
 components:
+  position: 1
   description: De aquí surge la vida del corazón.
   portable: false
   alive: true

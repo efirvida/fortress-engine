@@ -1,4 +1,5 @@
 - macro_edge_id: me_cuarto_de_espejos_escalera
+  position: 1
   from_anchor: cuarto_de_espejos
   to_anchor: sala_de_juegos
   direction: unidirectional
@@ -9,6 +10,8 @@
   open: false
   crossing_text: 'Usted se sorprende: La escalera tiene ahora muchos escalones más.'
 - macro_edge_id: me_cuarto_de_espejos_puerta_oculta
+  open: false
+  position: 2
   from_anchor: cuarto_de_espejos
   to_anchor: alcoba_de_la_doncella
   direction: unidirectional

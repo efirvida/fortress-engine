@@ -2,19 +2,44 @@ id: episode-01
 name: En las entrañas de la Bestia
 order: 1
 description: |-
-  Usted es un hombre común, sumergido en una vida rutinaria y mediocre. Día tras día espera que algo interesante aparezca en su camino. Una mañana, luego de haber leído el periódico, encuentra una carta junto a la puerta. Desde la sala se acerca un ruido de tacones. Usted rompe el sobre y guarda nerviosamente la carta en un bolsillo. Su mujer acaba de pasar. Ahora está solo. Usted despliega el papel y comienza a leer.
+  Usted es un hombre común, sumergido en una vida rutinaria y mediocre. Día
+  tras día espera que algo interesante aparezca en su camino. Una mañana, luego
+  de haber leído el periódico, encuentra una carta junto a la puerta. Desde la
+  sala se acerca un ruido de tacones. Usted rompe el sobre y guarda
+  nerviosamente la carta en un bolsillo. Su mujer acaba de pasar.
+  Ahora está solo. Usted despliega el papel y comienza a leer.
 
-  "Estimado señor: Tengo el alto honor de comunicarle que usted ha sido designado para cumplir una de las misiones más importantes de la historia del hombre: Eliminar a la Bestia.
+   "Estimado señor:
+    Tengo el alto honor de comunicarle que usted ha sido designado para cumplir
+    una de las misiones más importantes de la historia del hombre: Eliminar a
+    la Bestia.
 
-  Usted levanta los ojos y se pregunta "¿Quién será la Bestia esa? Debe ser algún presidiario que ha escapado, o un narcotraficante". Usted continúa leyendo.
+  Usted levanta los ojos y se pregunta "¿Quién será la Bestia esa? Debe ser
+  algún presidiario que ha escapado, o un narcotraficante". Usted continúa
+  leyendo.
 
-  "La Bestia es una de las criaturas más temidas y misteriosas del universo. Según varios informes que nos han llegado últimamente, habita un lugar llamado la Fortaleza, aunque hay quienes dicen que la Bestia y la Fortaleza son una misma cosa. Nadie ha visto a la Bestia (quienes lo hicieron no pudieron contarlo nunca). Solo sabemos que la Fortaleza aparece todos los martes 24 de abril en los años bisiestos, o sea, casi nunca. Su misión es: adentrarse en la Fortaleza y matar a la Bestia. Nada más.
+   "La Bestia es una de las criaturas más temidas y misteriosas del universo.
+    Según varios informes que nos han llegado últimamente, habita un lugar
+    llamado la Fortaleza, aunque hay quienes dicen que la Bestia y la
+    Fortaleza son una misma cosa. Nadie ha visto a la Bestia (quienes lo
+    hicieron no pudieron contarlo nunca). Solo sabemos que la Fortaleza
+    aparece todos los martes 24 de abril en los años bisiestos, o sea,
+    casi nunca.
+    Su misión es: adentrarse en la Fortaleza y matar a la Bestia. Nada más.
 
-  Tenga preparada una muda de ropa (ropa de trabajo preferiblemente) para cuando vayamos a buscarlo.
+    Tenga preparada una muda de ropa (ropa de trabajo preferiblemente) para
+    cuando vayamos a buscarlo.
 
-  General X Jefe de la Oficina de Casualidades"
 
-  Usted guarda el papel lentamente. No puede creer lo que está ocurriendo. ¿Por qué yo?, se pregunta. Hay que ver las vueltas que da la vida. Varios minutos antes usted estaba ansioso de que ocurriese algo especial. Debía estar satisfecho. Uno no sabe con cuál se gana y con cuál se pierde.
+                                              General X
+                                   Jefe de la Oficina de Casualidades"
+
+
+  Usted guarda el papel lentamente. No puede creer lo que está ocurriendo.
+  ¿Por qué yo?, se pregunta.
+  Hay que ver las vueltas que da la vida. Varios minutos antes usted estaba
+  ansioso de que ocurriese algo especial. Debía estar satisfecho.
+  Uno no sabe con cuál se gana y con cuál se pierde.
 requires: []
 start_anchor: el_exterior_de_la_fortaleza
 goal:
@@ -40,9 +65,209 @@ goal:
     La persistencia es indispensable para los que luchan por el bien, sobre todo porque los que luchan por el mal son muy persistentes también.
     Veremos si en la próxima versión de La Fortaleza tiene igual suerte.
 
-    Un servidor:
-    M. Cepero
+                                                 Un servidor:
+                                                 M. Cepero
   side_effects: []
 carry_over:
   inventory: []
   flags: []
+# La pantalla «Consejos» del menú original: se lee con «consejos».
+hints:
+- texts:
+  - |-
+    La Fortaleza es un juego hecho a la medida de su inteligencia (esto no es
+    un spot de TV en TV). Se supone que mientras más inteligente sea usted, más
+    fácil le será dominar los objetivos del juego. Sin embargo, hay otro aspecto
+    que puede compensar la falta de inteligencia: el método (desgraciadamente,
+    en la vida real ocurre lo mismo). Ambas fortalezas están concebidas de forma
+    que ningún detalle escape al ojo metódico.
+
+    El método surge de la misma práctica, pero la práctica puede ser desagradable
+    hasta no tener un método elaborado. Es un círculo vicioso. Como la Fortaleza
+    es un juego y se supone que la gente se entretenga, he decidido brindar algo
+    equivalente a un método para los principiantes. Se parece mucho a una receta
+    de cocina, o a un texto de ingeniería. En realidad, no son más que algunos
+    consejos.
+
+    Gran Método Infalible Para Resolver Fortalezas:
+
+      Regla 1: Tenga siempre lápiz y papel a mano.
+
+      Regla 2: Asegúrese de que el lápiz tenga punta en todo momento.
+
+      Regla 3: Vaya llevando un diagrama donde represente los distintos lugares
+               que visite y las relaciones entre ellos (puertas, etc). De no
+               seguir esta regla puede perderse en la Fortaleza hasta el punto de
+               no encontar la forma de pararse de la silla y apagar la máquina.
+
+      Regla 4: Trate de observar todas las cosas. Hágalo teniendo en cuenta el
+               siguiente orden de prioridad:
+
+               1- Cosas inanimadas
+               2- Cosas vivas
+               3- Puertas y uniones en general
+
+      Regla 5: En esta regla se dan algunas bases de cómo diferenciar las
+               cosas conque usted se puede tropezar dentro de la Fortaleza.
+               Estos métodos funcionan siempre, con algunas excepciones.
+
+               (1)- Cosas inanimadas: Se pueden coger, a no ser que pesen dema-
+                    siado. Entonces el mensaje "Sería mucho peso." es mostrado.
+                    Otra forma, que nunca falla, es preguntarles o tratar de
+                    matarlas.
+
+               (2)- Cosas que esconden otras cosas:
+                    Son como las anteriores, pero no pueden cogerse. Usted debe
+                    romperlas con algún objeto específico (que debe descubrir)
+                    para tener acceso al objeto que esconden.
+
+               (3)- Las cosas vivas pueden dividirse en dos grandes grupos:
+                    las que están de su parte y las que están contra usted.
+                    A los primeros usted debe interrogarlos (entre otras cosas)
+                    para determinar en qué los puede ayudar. Siempre la ayuda
+                    se reduce a entregarles cierto objeto, el problema es
+                    descubrir qué es lo que necesitan. Después de haberle
+                    entregado el objeto, vuelva a interrogarlo y obtendrá alguna
+                    información valiosa.
+                    A los integrantes del segundo grupo debe matarlos. No tenga
+                    piedad. Generalmente cuando están agonizando confiesan algo
+                    interesante. La mayoría de las veces usted debe descubrir
+                    el arma que debe usar, puesto que cualquier objeto no sirve.
+                    Cuando se les interroga nunca responden.
+
+               (4)- Las uniones (puertas, puentes, caminos, etc): Si no logra
+                    reconocerlas por el nombre, use el comando "terminar" y
+                    no vuelva a tocar la Fortaleza otra vez.
+
+      Regla 6: Las uniones pueden estar abiertas o cerradas. Para abrirlas
+               use el comando "abrir". Algunas necesitan palabras mágicas para
+               abrirlas, y otras veces se verá obligado a resolver acertijos.
+
+      Regla 7: Existen algunas uniones que deben cruzarse cumpliendo algún
+               requerimiento. Unas veces no puede cruzar si no lleva cierto
+               objeto, y otras veces un objeto se puede hacer indispensable
+               para poder atravesar la unión.
+               Cuál objeto usar y cuál no, es algo que usted debe inferir a
+               partir de sus observaciones y de las cosas que le hayan dicho.
+
+      Regla 8: Trate de acumular las cosas que encuentre en lugares céntricos.
+               Así, si se ve necesitado de algún objeto que no lleva consigo,
+               no se verá obligado a viajar tanto.
+
+
+    A continuación se explicarán todos los aspectos del vocabulario:
+
+      Los artículos "el" y "la", y la preposición "por" se desprecian siempre.
+      Las tildes pueden ser omitidas.
+
+      ■ Para moverse: Ir, Atravesar, Cruzar.
+        A continuación se especifica el nombre de la unión que se desea cruzar.
+        Si la puerta no necesita de alguna palabra clave, se abre sin necesidad
+        de ordenarlo explícitamente.
+        Ejemplos: ir puerta / ir por la puerta / cruzar la puerta
+
+      ■ Para mirar el lugar: Mirar, Observar.
+
+      ■ Para mirar una cosa: Mirar, Ver, Leer.
+        A continuación se especifica el nombre del objeto que se desea ver.
+        Ejemplos: mirar tal cosa / leer la carta
+
+      ■ Para romper: Romper, Forzar, Destrozar.
+        Luego va el objeto que se quiere romper, después la palabra "con" y al
+        final el objeto que se usará para romper el otro.
+        Ejemplos: romper el busto con la maza / romper vaso con piedra
+
+      ■ Para coger algo: Coger, Tomar.
+        A continuación se pone el objeto que se desea coger.
+        Ejemplos: coger tal cosa / tomar tal cosa
+
+      ■ Para dejar: Dejar, Soltar.
+        Luego va el objeto. Si se pone "todo", usted se imagina qué pasa.
+        Ejemplos: dejar tal cosa / dejar todo
+
+      ■ Para interrogar: Interrogar, Preguntar.
+        A continuación se especifica el nombre del individuo que usted desea
+        interrogar.
+        Ejemplo: interrogar al mudo / preguntar al sordo
+
+      ■ Para abrir: Abrir.
+        A continuación se especifica la unión que desea abrir. Si va a usar
+        palabras mágicas añada "diciendo" y ponga luego las palabras. Si va a
+        responder un acertijo use "respondiendo" antes de la respuesta.
+        En realidad, "diciendo" es equivalente a "respondiendo" y ambos pueden
+        ser sustituidos por "con".
+        Ejemplos: abrir tal puerta diciendo abra cadabra
+                  abrir tal puerta con abra cadabra
+                  abrir tal puerta respondiendo el numero del carnet
+                  abrir tal puerta con el numero del carnet
+
+      ■ Para matar: Matar, Asesinar.
+        La sintaxis es similar a la de romper. El arma homicida puede ser obviada.
+        Ejemplos: asesinar caperucita roja / matar al lobo con la escopeta
+
+      ■ Para dar: Dar, Regalar.
+        Luego se especifica el objeto que se va a dar y después a quién se le va
+        a entregar. Ambas cosas deben estar separadas por una "a".
+        Como es lógico, el objeto que usted pretende entregar debe estar entre
+        sus pertenencias.
+        Ejemplo: dar veneno a la abuelita
+                 dar la botella de vino a borracho
+                 dar botella de vino a el borracho
+                 (En el último ejemplo el arcaísmo es inevitable, recuerde que
+                 el uso de "a" es obligatorio).
+
+      ■ Para listar sus pertenencias: Inventario.
+        Al lado del nombre de cada uno de los objetos que usted lleva consigo
+        aparece cuánto pesa, expresados en "bolsas de arena del Río Negro".
+        Para que tenga una idea exacta de lo que pesa una "bolsa", le diré que
+        es equivalente a la octava parte de un tubo de luz fría lleno de agua.
+
+      ■ Para salvar el rastro: Salvar.
+        A continuación la Fortaleza le pregunta: "¿Nombre del fichero rastro?".
+        En el fichero rastro se almacenan todos los comandos tecleados por usted
+        hasta el momento, todos menos los que no afectan el estado de la Fortaleza
+        (mirar, ver, inventario, interrogar, etc). Esta lista de comandos puede
+        ser ejecutada en cualquier momento.
+        Como usted verá con el tiempo, los rastros son una de las herramientas
+        más útiles cuando se está resolviendo una Fortaleza. Como son un fichero
+        texto, pueden ser editados en cualquier momento.
+        Se permiten comentarios tipo Pascal "{ }".
+
+      ■ Para ejecutar el rastro: Ejecutar.
+        El procedimiento ulterior es similar al de "salvar". Si se especifica el
+        nombre del fichero rastro en la línea de parámetros, pasa lo que ustedes
+        saben.
+        Añadiendo /i- se anula la visualización de los textos mientras se ejecuta
+        el rastro.
+
+      ■ Para pesar un objeto: Pesar.
+        A continuación debe poner el nombre del objeto que desea pesar y, como es
+        lógico, debe tener una balanza.
+
+      ■ Para tener una idea de cúanto le falta: Porciento.
+        Le indica qué porciento de la Fortaleza ha recorido hasta el momento.
+        El porciento se calcula así:
+
+                           habitaciones visitadas
+                      % = ───────────────────────── x 100
+                            total de habitaciones
+
+        Este porciento no es un indicador exacto de cuán cerca de la solución
+        se encuentra. Usted puede haber recorrido la Fortaleza entera (entonces el
+        porciento sería 100) y no tener idea de qué hacer para ganar. Eso pasa.
+
+      ■ Para terminar: Terminar, Abandonar.
+        Este comando termina provocando su muerte. También puede interrumpir
+        el juego presionando Crtl+Break, y así podrá continuar con vida.
+
+     El editor de comandos:
+
+       El editor de comandos soporta la mayoría de las funciones tradicionales, como
+       insertar, sobreescribir, borrar, etc. También se puede acceder, con las
+       teclas cursor-arriba y cursor-abajo, a los distintos comandos que han sido
+       almacenados en el rastro. Si usted teclea algo y luego oprime estas teclas,
+       el editor buscará sólo los textos que comiencen así. Si desea rectificar
+       algún error, con F1 y F3 puede repetir el último comando escrito. Ctrl-L
+       le permite introducir un nuevo papiro (el equivalente del CLS del sist. op.)
+       Con [Alt] y algunas teclas podrá insertar muchos de los comandos; ejemplos:
+       Alt+M para "matar ", Alt+Q "terminar

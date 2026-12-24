@@ -1,4 +1,6 @@
 - macro_edge_id: me_calabozos_puerta_hierro
+  open: false
+  position: 0
   from_anchor: calabozos
   to_anchor: jardin
   direction: unidirectional

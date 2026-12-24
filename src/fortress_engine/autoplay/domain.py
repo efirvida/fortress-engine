@@ -37,7 +37,7 @@ from fortress_engine.engine.conditions import (
     Condition,
     holds,
 )
-from fortress_engine.engine.graph import EVERYTHING, NOBODY, PASSAGE, TICK
+from fortress_engine.engine.graph import ABSENT, EVERYTHING, NOBODY, PASSAGE, TICK
 from fortress_engine.engine.state import WorldState
 from fortress_engine.entities.components import as_number
 from fortress_engine.entities.entity import GoalCondition
@@ -196,6 +196,12 @@ class ActionDomain:
         self._movement = list(voc.movement_verbs) if voc else []
         self._markers = list(voc.speech_markers) if voc else []
         self._all_words = list(voc.all_words) if voc else []
+        # Who says the words a closed passage waits for: whoever walks, or
+        # opens it first where walking takes no words.
+        speaking = (voc.speaking_verbs if voc else None) or self._movement
+        self._speakers = [v for v in self._movement if v in speaking] or [
+            v for v in (voc.opening_verbs if voc else []) if v in speaking
+        ]
 
         graph = runtime.graph
         self._macro = tuple(graph.iter_macro_edges())
@@ -311,7 +317,9 @@ class ActionDomain:
         the preconditions.
         """
         c = edge.clique
-        if c.target in _COLLECTIVE:
+        if c.target in _COLLECTIVE or ABSENT in (
+            c.target, c.context, c.instrument
+        ):
             return
         targets = universe if c.target == "*" else [c.target]
         instruments = universe if c.instrument == "*" else [c.instrument]
@@ -403,17 +411,22 @@ class ActionDomain:
         if spec.kind == "move":
             if not self._movement:
                 return None, "no movement verb in vocabulary"
-            words = [spec.verb, spec.passage]
+            words, verbs = [spec.verb, spec.passage], self._movement
             if spec.speech is not None:
                 if not self._markers:
                     return None, "no speech marker in vocabulary"
-                words += [self._markers[0], spec.speech]
+                verbs = self._speakers
+                if not verbs:
+                    return None, "no verb takes spoken text"
+                words = [
+                    verbs[0], spec.passage, self._markers[0], spec.speech
+                ]
             command = " ".join(words)
             parsed = rt.parse(command)
-            if parsed.verb not in self._movement:
+            if parsed.verb not in verbs:
                 return None, (
                     f"parser resolved verb {parsed.verb!r}, "
-                    f"expected one of {self._movement!r}"
+                    f"expected one of {verbs!r}"
                 )
             if not self._names_passage(parsed.target, spec.passage):
                 return None, (

@@ -1,4 +1,5 @@
 - macro_edge_id: me_sala_del_minotauro_puerta
+  position: 0
   from_anchor: sala_del_minotauro
   to_anchor: laberinto_17
   direction: unidirectional

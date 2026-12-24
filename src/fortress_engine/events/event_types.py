@@ -12,7 +12,7 @@ from uuid import UUID, uuid4
 
 
 # ---------------------------------------------------------------------------
-# Event type constants (38 events, 6 categories — 13-event-system.md §2)
+# Event type constants (40 events, 6 categories — 13-event-system.md §2)
 # ---------------------------------------------------------------------------
 
 # World events — §2.1
@@ -49,6 +49,8 @@ PROTAGONISTS_LISTED: str = "protagonists_listed"
 ACTION_OUTPUT: str = "action_output"
 ERROR_OUTPUT: str = "error_output"
 SYSTEM_MESSAGE: str = "system_message"
+TEXT_SPOKEN: str = "text_spoken"
+PROGRESS_SHOWN: str = "progress_shown"
 
 # Entity events — §2.5
 ENTITY_ACTED: str = "entity_acted"
@@ -67,7 +69,7 @@ SAVE_REPLAY_ENDED: str = "save_replay_ended"
 
 
 # ---------------------------------------------------------------------------
-# Event categories (38 events in 6 categories — 13-event-system.md §2)
+# Event categories (40 events in 6 categories — 13-event-system.md §2)
 # ---------------------------------------------------------------------------
 
 EVENT_CATEGORIES: dict[str, list[str]] = {
@@ -109,6 +111,8 @@ EVENT_CATEGORIES: dict[str, list[str]] = {
         ACTION_OUTPUT,
         ERROR_OUTPUT,
         SYSTEM_MESSAGE,
+        TEXT_SPOKEN,
+        PROGRESS_SHOWN,
     ],
     # Entity events — §2.5
     "entity": [

@@ -2,6 +2,7 @@ entity_id: grabado_pintor
 type: item
 name: Grabado
 components:
+  position: 2
   description: En el grabado aparece usted cruzando un puente con el propio grabado en la mano. Una
     estructura en abismo interesante.
   weight: 2

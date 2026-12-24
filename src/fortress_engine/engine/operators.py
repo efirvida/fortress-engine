@@ -193,7 +193,7 @@ def execute_transfer(
             )
 
     # --- apply mutation ---
-    entity.spatial_anchor = to_container
+    state.move(entity_id, to_container)
 
     return OperatorResult(
         success=True,
@@ -290,10 +290,10 @@ def execute_combine(
 
     # Destroy inputs.
     for eid in op.input_entities:
-        state.get_entity(eid).spatial_anchor = None
+        state.move(eid, None)
 
     # Anchor output.
-    state.get_entity(op.output_entity).spatial_anchor = anchor_id
+    state.move(op.output_entity, anchor_id)
 
     return OperatorResult(
         success=True,
@@ -359,8 +359,7 @@ def execute_teleport(state: WorldState, op: TeleportOp) -> OperatorResult:
             data={"to_anchor": op.to_anchor},
         )
 
-    entity = state.get_entity(op.entity)
-    entity.spatial_anchor = op.to_anchor
+    state.move(op.entity, op.to_anchor)
 
     return OperatorResult(
         success=True,
@@ -516,6 +515,7 @@ def execute_operator_sequence(
         for e in state.entities.values()
     ]
     flags = dict(state.flag_book)
+    arrivals, visited = list(state.arrivals), set(state.visited)
 
     results: list[OperatorResult] = []
     committed = False
@@ -535,3 +535,4 @@ def execute_operator_sequence(
                 entity.components.update(components)
             state.flag_book.clear()
             state.flag_book.update(flags)
+            state.arrivals, state.visited = arrivals, visited

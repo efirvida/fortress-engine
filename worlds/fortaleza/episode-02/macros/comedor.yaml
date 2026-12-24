@@ -1,4 +1,6 @@
 - macro_edge_id: me_comedor_puerta_madera
+  open: false
+  position: 0
   from_anchor: comedor
   to_anchor: jardines_del_hechicero
   direction: unidirectional
@@ -7,6 +9,7 @@
     acostumbran a lanzarse la comida.
   crossing_text: Usted sale del comedor.
 - macro_edge_id: me_comedor_tunel
+  position: 1
   from_anchor: comedor
   to_anchor: antesala_de_la_prueba
   direction: unidirectional

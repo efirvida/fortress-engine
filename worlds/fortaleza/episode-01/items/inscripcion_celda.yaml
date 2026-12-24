@@ -2,6 +2,7 @@ entity_id: inscripcion_celda
 type: item
 name: Inscripción
 components:
+  position: 0
   description: Dice que usted pasará en esta celda el resto de sus días.
   weight: 41
   portable: false

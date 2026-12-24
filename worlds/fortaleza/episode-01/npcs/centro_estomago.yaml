@@ -2,6 +2,7 @@ entity_id: centro_estomago
 type: npc
 name: Centro del estomago
 components:
+  position: 1
   description: De aquí surge la vida del estómago.
   portable: false
   alive: true

@@ -1,4 +1,6 @@
 - macro_edge_id: me_ruinas_puerta_piedra
+  open: false
+  position: 0
   from_anchor: ruinas
   to_anchor: cuarto_de_juguetes
   direction: unidirectional
@@ -7,6 +9,8 @@
     viento en las piedras que cualquier otra cosa. '
   crossing_text: Usted sale de las ruinas y regresa al cuarto de juguetes.
 - macro_edge_id: me_ruinas_puerta_hierro
+  open: false
+  position: 1
   from_anchor: ruinas
   to_anchor: salon_de_recepciones
   direction: unidirectional
@@ -14,6 +18,7 @@
   passage_description: Es la entrada a la casa del Ogro.
   crossing_text: Usted entra a la casa del Ogro.
 - macro_edge_id: me_ruinas_escalera
+  position: 2
   from_anchor: ruinas
   to_anchor: subterraneos
   direction: unidirectional
@@ -22,6 +27,7 @@
   crossing_text: Los peldaños están llenos de musgo. Usted desciende cuidadosamente hasta llegar a
     los subterráneos.
 - macro_edge_id: me_ruinas_desierto
+  position: 3
   from_anchor: ruinas
   to_anchor: oasis
   direction: unidirectional

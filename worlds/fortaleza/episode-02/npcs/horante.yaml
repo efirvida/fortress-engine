@@ -2,6 +2,7 @@ entity_id: horante
 type: npc
 name: Horante
 components:
+  position: 4
   description: Es el último de los horantes.
   portable: false
   alive: true

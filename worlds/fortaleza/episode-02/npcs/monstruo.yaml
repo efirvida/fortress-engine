@@ -2,6 +2,7 @@ entity_id: monstruo
 type: npc
 name: Monstruo
 components:
+  position: 2
   description: El Monstruo está encadenado a la pared. Usted aparta la vista rápidamente. Nunca había
     visto tanta fealdad concentrada en una criatura.
   portable: false

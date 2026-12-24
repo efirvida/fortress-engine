@@ -2,6 +2,7 @@ entity_id: esqueleto
 type: npc
 name: Esqueleto
 components:
+  position: 3
   description: Debe tener varios siglos.
   portable: false
   alive: true

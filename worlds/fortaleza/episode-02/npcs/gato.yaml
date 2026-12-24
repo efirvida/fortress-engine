@@ -2,6 +2,7 @@ entity_id: gato
 type: npc
 name: Gato
 components:
+  position: 2
   description: Está concentrado en sacarle las últimas partículas de carne a una cabeza de pescado.
   portable: false
   alive: true

@@ -70,21 +70,18 @@ def apply_event(state: WorldState, event: EngineEvent) -> None:
     payload = event.payload
 
     if event.type == ENTITY_TRANSFERRED:
-        entity = state.get_entity(payload["entity_id"])
-        entity.spatial_anchor = payload["to_container_id"]
+        state.move(payload["entity_id"], payload["to_container_id"])
     elif event.type == ENTITY_TRANSFORMED:
         entity = state.get_entity(payload["entity_id"])
         entity.components[payload["component_key"]] = payload["new_value"]
     elif event.type == ENTITY_COMBINED:
         for entity_id in payload["input_entity_ids"]:
-            state.get_entity(entity_id).spatial_anchor = None
-        output = state.get_entity(payload["output_entity_id"])
-        output.spatial_anchor = payload["anchor_id"]
+            state.move(entity_id, None)
+        state.move(payload["output_entity_id"], payload["anchor_id"])
     elif event.type == FLAG_SET:
         state.set_flag(payload["flag_name"], payload["new_value"])
     elif event.type == ENTITY_TELEPORTED:
-        entity = state.get_entity(payload["entity_id"])
-        entity.spatial_anchor = payload["to_anchor_id"]
+        state.move(payload["entity_id"], payload["to_anchor_id"])
     elif event.type == PASSAGE_OPENED:
         state.opened_passages.update(payload["macro_edge_ids"])
     elif event.type == PROTAGONIST_SWITCHED:

@@ -2,6 +2,7 @@ entity_id: ventana
 type: scenery
 name: Ventana
 components:
+  position: 1
   description: Es de un cristal muy grueso. Usted trata de ver al otro lado, pero la ventana es tan
     opaca que solo puede divisar algunas sombras moviéndose.
   portable: false

@@ -2,6 +2,7 @@ entity_id: llamador_bronce
 type: npc
 name: Llamador de bronce
 components:
+  position: 3
   description: Parece de carne, y tiene forma de murciélago.
   portable: false
   alive: true

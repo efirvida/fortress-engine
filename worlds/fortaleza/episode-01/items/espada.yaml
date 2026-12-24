@@ -2,6 +2,7 @@ entity_id: espada
 type: item
 name: Espada
 components:
+  position: 0
   description: Es muy brillante.
   weight: 5
 spatial_anchor: sala_de_armas

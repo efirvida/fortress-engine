@@ -2,6 +2,7 @@ entity_id: escoba
 type: item
 name: Escoba
 components:
+  position: 0
   description: Es una escoba voladora.
   weight: 1
 spatial_anchor: sala_de_juegos

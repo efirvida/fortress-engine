@@ -2,6 +2,7 @@ entity_id: raton
 type: npc
 name: Ratón
 components:
+  position: 3
   description: Tiene puesto un delantal de alquimista.
   portable: false
   alive: true

@@ -1164,6 +1164,7 @@ def test_bidirectional_loading_copies_fields_and_preserves_authored_edges(tmp_pa
         macro_edge_id="door", from_anchor="a", to_anchor="b",
         direction="bidirectional", passage_name="Puerta", crossing_text="Cruje.", revealed_by="hallada",
         when=[{"type": "flag_is_set", "params": {"flag": "lista"}}],
+        position=3,
         passage_description="Piedra.",
         question="¿Quién?", requires_text="ábrete", requires_item="key",
         forbids_item="sword", requires_flag="ready", forbids_flag="curse",

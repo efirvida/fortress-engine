@@ -9,6 +9,7 @@ deterministic fallbacks. Unrelated events return None.
 
 from __future__ import annotations
 
+from collections.abc import Callable, Mapping
 from datetime import datetime
 from typing import TYPE_CHECKING
 
@@ -41,7 +42,7 @@ DEFAULT_SPANISH_MESSAGES: dict[str, str] = {
     "error_output.ambiguous": "¿A cuál te refieres: {candidates}?",
     "error_output.blocked": "No puedes ir por ahí.",
     "error_output.no_repository": "Guardar no está disponible.",
-    "error_output.invalid_slot": "Ranura inválida. Usá 1, 2, o 3.",
+    "error_output.invalid_slot": "Ranura inválida. Use 1, 2 o 3.",
     "error_output.save_failed": "No se pudo guardar la partida: {reason}",
     "error_output.save_incompatible": (
         "Esa partida se guardó con otra versión del juego."
@@ -88,6 +89,12 @@ DEFAULT_SPANISH_MESSAGES: dict[str, str] = {
     "system_message.protagonists_listed": "Grupo: {names}.\n{places}",
     "system_message.party_active": "Controlas a {name}, en {location_name}.",
     "system_message.party_member": "{name} está en {location_name}.",
+    "system_message.progress": "Has visitado {visited} de {total} lugares.",
+    # Told only by the worlds that write them:
+    #   error_output.closed_on_crossing   walking into a closed passage
+    #   system_message.text_spoken        words said to open something
+    #   system_message.riddle_solved      before passage_opened
+    #   system_message.passage_one_way    before passage_opened
 }
 
 # ---------------------------------------------------------------------------
@@ -147,6 +154,8 @@ _TEMPLATE_EVENTS: tuple[str, ...] = (
     "protagonist_switched",
     "protagonists_listed",
     "passage_opened",
+    "text_spoken",
+    "progress_shown",
 )
 
 
@@ -157,6 +166,14 @@ _NO_ACTION_REASONS: tuple[str, ...] = (
     "needs_target", "wrong_target", "needs_context", "wrong_context",
     "needs_instrument", "wrong_instrument", "not_now",
 )
+
+
+def _with_capitals(data: Mapping[str, object]) -> dict[str, object]:
+    """Add ``{NAME}``, in capitals, for every text ``{name}`` of *data*."""
+    return {
+        **{k.upper(): v.upper() for k, v in data.items() if isinstance(v, str)},
+        **data,
+    }
 
 
 class TemplateNarrator(NarratorInterface):
@@ -175,6 +192,8 @@ class TemplateNarrator(NarratorInterface):
         language: str = "es",
         templates: dict[str, str] | None = None,
         messages: dict[str, str] | None = None,
+        greetings: dict[int, str] | None = None,
+        clock: Callable[[], datetime] = datetime.now,
     ) -> None:
         super().__init__(language)
         self._templates = dict(_DEFAULT_TEMPLATES)
@@ -190,6 +209,9 @@ class TemplateNarrator(NarratorInterface):
                 key = f"error_output.{code}"
                 if own and key not in messages:
                     self._messages[key] = own
+        # Said when an episode starts: the text of the last hour reached.
+        self._greetings = sorted((greetings or {}).items())
+        self._clock = clock
         self._initialized = False
 
     # ------------------------------------------------------------------
@@ -249,9 +271,11 @@ class TemplateNarrator(NarratorInterface):
 
     def _handle_entity_entered(
         self, event: EngineEvent, view: PerceptionView | None
-    ) -> str:
+    ) -> str | None:
         payload = event.payload
         entity_name = payload.get("entity_name")
+        if not self._templates["entity_entered"]:
+            return None  # the world leaves arrivals untold
         if entity_name:
             text = self._templates["entity_entered"].format(entity_name=str(entity_name))
         else:
@@ -273,7 +297,10 @@ class TemplateNarrator(NarratorInterface):
         data = event.payload.get("data", {}) or {}
         if code == "blocked":
             code = data.get("gate_code") or code
-            if code == "text_closed":
+            on_crossing = self._messages.get("error_output.closed_on_crossing")
+            if code == "text_closed" and data.get("crossing") and on_crossing:
+                code = "closed_on_crossing"
+            elif code == "text_closed":
                 # A closed passage that asks a question lets the player hear it.
                 kind = "riddle" if data.get("question") else "text"
                 if data.get("said_text"):
@@ -292,7 +319,7 @@ class TemplateNarrator(NarratorInterface):
         key = f"error_output.{code}"
         template = self._messages.get(key) or _FALLBACK_TEXT["error_output"]
         try:
-            return template.format(**data)
+            return template.format(**_with_capitals(data))
         except (KeyError, IndexError, ValueError):
             return template  # deterministic fallback, no crash
 
@@ -307,10 +334,13 @@ class TemplateNarrator(NarratorInterface):
     def _handle_episode_started(
         self, event: EngineEvent, view: PerceptionView | None
     ) -> str:
-        return self._templates["episode_started"].format(
+        text = self._templates["episode_started"].format(
             episode_name=event.payload.get("episode_name", ""),
             description=event.payload.get("description", ""),
         ).strip()
+        hour = self._clock().hour
+        greeting = [said for since, said in self._greetings if hour >= since]
+        return "\n\n".join([text, *greeting[-1:]])
 
     def _handle_game_completed(
         self, event: EngineEvent, view: PerceptionView | None
@@ -360,7 +390,12 @@ class TemplateNarrator(NarratorInterface):
     ) -> str:
         items = event.payload.get("items")
         if items:
-            return self._templates["inventory_listed"].format(**event.payload)
+            # A world may have a special text for what is left to carry.
+            template = self._templates.get(
+                f"inventory_listed.{event.payload.get('remaining')}",
+                self._templates["inventory_listed"],
+            )
+            return template.format(**event.payload)
         return self._templates["inventory_empty"]
 
     # ------------------------------------------------------------------
@@ -417,9 +452,31 @@ class TemplateNarrator(NarratorInterface):
         if event.payload.get("crossing", True):
             return None
         name = str(event.payload.get("passage_name", "")).replace("_", " ")
-        return self._render_system(
-            "passage_opened", event, {**event.payload, "passage_name": name}
+        payload = {**event.payload, "passage_name": name}
+        codes = [
+            code
+            for code, applies in (
+                ("riddle_solved", payload.get("riddle")),
+                ("passage_one_way", payload.get("one_way")),
+            )
+            if applies and f"system_message.{code}" in self._messages
+        ]
+        return "\n".join(
+            self._render_system(code, event, payload)
+            for code in (*codes, "passage_opened")
         )
+
+    def _handle_text_spoken(
+        self, event: EngineEvent, view: PerceptionView | None
+    ) -> str | None:
+        if "system_message.text_spoken" not in self._messages:
+            return None
+        return self._render_system("text_spoken", event)
+
+    def _handle_progress_shown(
+        self, event: EngineEvent, view: PerceptionView | None
+    ) -> str:
+        return self._render_system("progress", event)
 
     def _handle_protagonists_listed(
         self, event: EngineEvent, view: PerceptionView | None
@@ -453,7 +510,7 @@ class TemplateNarrator(NarratorInterface):
         template = self._messages.get(key) or _FALLBACK_TEXT["system_message"]
         data = payload if payload is not None else event.payload
         try:
-            return template.format(**data)
+            return template.format(**_with_capitals(data))
         except (KeyError, IndexError, ValueError):
             return template  # deterministic fallback, no crash
 
@@ -482,4 +539,6 @@ _DISPATCH: dict[str, str] = {
     "protagonist_switched": "_handle_protagonist_switched",
     "protagonists_listed": "_handle_protagonists_listed",
     "passage_opened": "_handle_passage_opened",
+    "text_spoken": "_handle_text_spoken",
+    "progress_shown": "_handle_progress_shown",
 }

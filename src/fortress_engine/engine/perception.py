@@ -10,6 +10,8 @@ from collections.abc import Iterable
 from dataclasses import dataclass
 from typing import TYPE_CHECKING
 
+from fortress_engine.engine.graph import MacroEdge
+
 if TYPE_CHECKING:
     from fortress_engine.engine.graph import DualGraphEngine
     from fortress_engine.engine.state import WorldState
@@ -40,6 +42,7 @@ class PerceptionView:
         carried: What the protagonist carries.
         passages: Names and descriptions of the passages in sight; whether
             they can be crossed, or what they ask for, is not told.
+        sight: Around and passages together, in the order they are listed.
         recent: The last texts the player read, oldest first.
     """
 
@@ -50,6 +53,7 @@ class PerceptionView:
     carried: tuple[Percept, ...] = ()
     passages: tuple[Percept, ...] = ()
     recent: tuple[str, ...] = ()
+    sight: tuple[Percept, ...] = ()
 
 
 def perceive(
@@ -75,14 +79,21 @@ def perceive(
             _percept(e) for e in state.get_player_inventory(hero.entity_id)
         ),
         passages=tuple(
-            Percept(
-                edge.macro_edge_id,
-                edge.passage_name.replace("_", " "),
-                edge.passage_description,
-            )
-            for edge in graph.get_visible_edges(here, state)
+            _passage(edge) for edge in graph.get_visible_edges(here, state)
+        ) if graph is not None and here is not None else (),
+        sight=tuple(
+            _passage(thing) if isinstance(thing, MacroEdge) else _percept(thing)
+            for thing in graph.sight(here, state)
         ) if graph is not None and here is not None else (),
         recent=tuple(recent),
+    )
+
+
+def _passage(edge: MacroEdge) -> Percept:
+    return Percept(
+        edge.macro_edge_id,
+        edge.passage_name.replace("_", " "),
+        edge.passage_description,
     )
 
 

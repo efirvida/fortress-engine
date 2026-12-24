@@ -2,6 +2,7 @@ entity_id: polvo_magico
 type: item
 name: Polvo mágico
 components:
+  position: 1
   description: Puede hacer invisible a cualquiera.
   weight: 1
 spatial_anchor: alcoba_de_la_bruja

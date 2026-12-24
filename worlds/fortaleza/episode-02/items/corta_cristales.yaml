@@ -2,6 +2,7 @@ entity_id: corta_cristales
 type: item
 name: Corta-cristales
 components:
+  position: 1
   description: Tiene un diamante en la punta.
   weight: 3
 spatial_anchor: cuarto_del_jardinero

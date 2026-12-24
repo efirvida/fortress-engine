@@ -2,6 +2,7 @@ entity_id: maza
 type: item
 name: Maza
 components:
+  position: 1
   description: Es muy pesada.
   weight: 37
 spatial_anchor: null

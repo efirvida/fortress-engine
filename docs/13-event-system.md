@@ -113,6 +113,8 @@ Estos eventos transportan texto que la UI debe mostrar al jugador. Son producido
 | `protagonists_listed` | Cuando el jugador usa el comando GRUPO | `{ protagonists: [{ id, name, location, location_name, status }] }` |
 | `action_output` | Texto asociado a la ejecución de una Hiper-Arista (campo `output` en la definición YAML de la acción) | `{ hyper_edge_id, text, protagonist_id }` |
 | `error_output` | Errores de parser, validación de clique, ejecución de operadores | `{ error_code, data, protagonist_id }` (el texto vive en el narrador, keyed por `error_code`) |
+| `text_spoken` | Al abrir algo diciendo unas palabras | `{ text }` |
+| `progress_shown` | Cuando el jugador pide su avance (solo en los mundos que nombran el comando `progress`) | `{ visited, total, percent, percent_of_rest }` |
 | `system_message` | Mensajes del motor que no pertenecen a una acción específica (ej: feedback de guardado) | `{ code, data }` |
 
 **Relación con el Gap #2 (Salida de texto asociada a operadores)**: El campo `output` de las Hiper-Aristas se emite como `action_output`. El narrador por plantillas (V1) usa este texto directamente. El narrador IA (V2) puede usarlo como prompt base y decorarlo.

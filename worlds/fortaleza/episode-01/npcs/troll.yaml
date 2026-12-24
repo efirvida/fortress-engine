@@ -2,6 +2,7 @@ entity_id: troll
 type: npc
 name: Troll
 components:
+  position: 4
   description: Está mirándose en un espejo. Tiene una figura tan repulsiva que usted aparta la vista.
   portable: false
   alive: true

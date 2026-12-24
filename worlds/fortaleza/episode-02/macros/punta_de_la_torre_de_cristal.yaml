@@ -1,4 +1,5 @@
 - macro_edge_id: me_punta_de_la_torre_de_cristal_escalera_caracol
+  position: 0
   from_anchor: punta_de_la_torre_de_cristal
   to_anchor: exterior_de_la_torre_de_cristal
   direction: unidirectional
@@ -6,6 +7,7 @@
   passage_description: Conduce a la parte inferior de la Torre de Cristal.
   crossing_text: Usted regresa a la orilla del río.
 - macro_edge_id: me_punta_de_la_torre_de_cristal_puerta_cristal
+  position: 2
   from_anchor: punta_de_la_torre_de_cristal
   to_anchor: alcoba_de_la_hija_del_hechicero
   direction: unidirectional

@@ -1,4 +1,5 @@
 - macro_edge_id: me_salon_verde_puerta_verde
+  position: 0
   from_anchor: salon_verde
   to_anchor: antesala_de_la_prueba
   direction: unidirectional
@@ -8,6 +9,7 @@
   death_message: Usted llevaba un objeto que le impidió cruzar.
   crossing_text: Usted atraviesa la puerta sin dificultades.
 - macro_edge_id: me_salon_verde_puerta_azul
+  position: 1
   from_anchor: salon_verde
   to_anchor: salon_azul
   direction: unidirectional

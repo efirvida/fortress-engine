@@ -90,6 +90,25 @@ class TestSolveExitCodes:
         code, captured = _run_cli(["solve", str(world)], capsys)
         assert code == 1
 
+    def test_giving_up_is_not_calling_it_impossible(self, tmp_path, capsys):
+        world = build_solver_happy(tmp_path)
+        code, captured = _run_cli(
+            ["solve", str(world), "--max-turns", "1"], capsys
+        )
+        assert code == 1
+        assert captured.out.startswith("Verdict: NOT SOLVED (")
+        assert "there was more to try" in captured.out
+
+    def test_a_solver_that_breaks_exits_2(self, tmp_path, capsys, monkeypatch):
+        def broken(self, max_turns):
+            raise RuntimeError("boom")
+
+        monkeypatch.setattr("fortress_engine.autoplay.solver.Solver.solve", broken)
+        code, captured = _run_cli(["solve", str(build_solver_happy(tmp_path))], capsys)
+        assert (code, captured.out, captured.err) == (
+            2, "", "Error solving world: boom\n"
+        )
+
     def test_static_errors_human_output(self, tmp_path, capsys):
         from tests.test_autoplay.conftest import build_audit_broken
 

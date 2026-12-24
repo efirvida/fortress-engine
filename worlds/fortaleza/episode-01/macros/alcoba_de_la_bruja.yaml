@@ -1,4 +1,6 @@
 - macro_edge_id: me_alcoba_de_la_bruja_puerta_vieja
+  open: false
+  position: 0
   from_anchor: alcoba_de_la_bruja
   to_anchor: pasillo
   direction: unidirectional
@@ -6,6 +8,8 @@
   passage_description: Da al pasillo.
   crossing_text: Usted ha salido.
 - macro_edge_id: me_alcoba_de_la_bruja_escaparate
+  open: false
+  position: 3
   from_anchor: alcoba_de_la_bruja
   to_anchor: alcoba_de_la_doncella
   direction: unidirectional

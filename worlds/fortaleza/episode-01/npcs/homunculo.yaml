@@ -2,6 +2,7 @@ entity_id: homunculo
 type: npc
 name: Homúnculo
 components:
+  position: 1
   description: Parece que escapó de algún frasco. Es tan pequeño que usted se arrodilla para verlo.
   portable: false
   alive: true

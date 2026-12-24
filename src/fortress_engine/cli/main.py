@@ -183,7 +183,7 @@ def main() -> None:
 def cmd_run(args: argparse.Namespace) -> None:
     """Handle the run subcommand.
 
-    Builds the engine, then loops on input("> ") until EOF, Ctrl+C, quit or
+    Builds the engine, then asks for commands until EOF, Ctrl+C, quit or
     the end of the game.
     """
     # A continued game must not begin with the introduction of a new one.
@@ -211,10 +211,11 @@ def cmd_run(args: argparse.Namespace) -> None:
         bundle.event_bus.subscribe(event_type, ending_events.append)
 
     # Input loop
+    prompt: str = bundle.world_config["prompt"]
     try:
         while not ending_events:
             try:
-                line = input("> ")
+                line = input(prompt)
             except EOFError:
                 break
             except KeyboardInterrupt:

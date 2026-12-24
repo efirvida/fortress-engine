@@ -2,6 +2,7 @@ entity_id: silla_terrazas
 type: item
 name: Silla
 components:
+  position: 4
   description: Es una silla para tomar el sol. Usted tiene la certeza de que había alguien sentado
     en ella cuando entró a las terrazas.
   weight: 5

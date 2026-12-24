@@ -1,4 +1,5 @@
 - macro_edge_id: me_interior_de_la_bestia_garganta
+  position: 1
   from_anchor: interior_de_la_bestia
   to_anchor: boca_de_la_bestia
   direction: unidirectional
@@ -6,6 +7,7 @@
   passage_description: Es roja y carnosa.
   crossing_text: Usted atraviesa por la garganta de la Bestia.
 - macro_edge_id: me_interior_de_la_bestia_traquea
+  position: 2
   from_anchor: interior_de_la_bestia
   to_anchor: centro_de_los_pulmones
   direction: unidirectional
@@ -15,6 +17,7 @@
   death_message: No debió cruzar desprotegido.
   crossing_text: Usted atraviesa por la tráquea de la Bestia.
 - macro_edge_id: me_interior_de_la_bestia_esofago
+  position: 3
   from_anchor: interior_de_la_bestia
   to_anchor: centro_del_estomago
   direction: unidirectional
@@ -24,6 +27,7 @@
   death_message: No debió cruzar desprotegido.
   crossing_text: Usted atraviesa por el esófago de la Bestia.
 - macro_edge_id: me_interior_de_la_bestia_arteria_principal
+  position: 4
   from_anchor: interior_de_la_bestia
   to_anchor: centro_del_corazon
   direction: unidirectional

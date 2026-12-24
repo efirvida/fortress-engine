@@ -2,6 +2,7 @@ entity_id: pared_solaria
 type: scenery
 name: Pared solitaria
 components:
+  position: 6
   description: Usted no puede imaginar con qué motivo fue colocada ahí.
   portable: false
   breakable: true

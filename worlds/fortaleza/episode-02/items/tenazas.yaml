@@ -2,6 +2,7 @@ entity_id: tenazas
 type: item
 name: Tenazas
 components:
+  position: 2
   description: Parecen ser muy fuertes.
   weight: 2
 spatial_anchor: campo_cultivado

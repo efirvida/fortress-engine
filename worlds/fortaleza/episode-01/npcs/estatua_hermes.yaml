@@ -2,6 +2,7 @@ entity_id: estatua_hermes
 type: npc
 name: Estatua de Hermes
 components:
+  position: 3
   description: Desde el techo caen gotas continuamente sobre su cabeza.
   portable: false
   alive: true

@@ -2,6 +2,7 @@ entity_id: paraguas
 type: item
 name: Paraguas
 components:
+  position: 1
   description: Está cerrado.
   weight: 2
 spatial_anchor: calabozos

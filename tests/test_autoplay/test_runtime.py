@@ -52,7 +52,7 @@ def test_wiring_and_baseline(rt: GameRuntime):
     assert rt._events == []
     assert rt.checkpoint() == Checkpoint(
         entities={}, flags={}, opened_passages=frozenset(), turn_number=rt.state.turn_number,
-        active_protagonist_id="hero",
+        active_protagonist_id="hero", visited=frozenset({"alpha"}),
     )
 
 

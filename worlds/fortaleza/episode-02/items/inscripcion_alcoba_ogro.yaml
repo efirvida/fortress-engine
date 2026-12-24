@@ -2,6 +2,7 @@ entity_id: inscripcion_alcoba_ogro
 type: item
 name: Inscripción
 components:
+  position: 1
   description: ¡BUUUU!
   weight: 1
 spatial_anchor: alcoba_del_ogro

@@ -1,4 +1,5 @@
 - macro_edge_id: me_jardin_falso_puerta_verde
+  position: 2
   from_anchor: jardin_falso
   to_anchor: celda_pequena
   direction: unidirectional
@@ -6,6 +7,7 @@
   passage_description: Conduce a los baños de la Bestia.
   crossing_text: Usted sale del jardín.
 - macro_edge_id: me_jardin_falso_puerta_azul
+  position: 3
   from_anchor: jardin_falso
   to_anchor: celda_pequena
   direction: unidirectional
@@ -13,6 +15,7 @@
   passage_description: Debe haber algo hemoso detrás de esta puerta.
   crossing_text: Usted sale del jardín.
 - macro_edge_id: me_jardin_falso_puerta_amarilla
+  position: 4
   from_anchor: jardin_falso
   to_anchor: celda_pequena
   direction: unidirectional
@@ -20,6 +23,7 @@
   passage_description: Conduce a la sala de infusiones.
   crossing_text: Usted sale del jardín.
 - macro_edge_id: me_jardin_falso_puerta_hierro
+  position: 5
   from_anchor: jardin_falso
   to_anchor: sala_del_enigma
   direction: unidirectional
@@ -30,6 +34,7 @@
   open: false
   crossing_text: Usted entra al salón de los elegidos.
 - macro_edge_id: me_jardin_falso_puerta_madera
+  position: 6
   from_anchor: jardin_falso
   to_anchor: celda_pequena
   direction: unidirectional

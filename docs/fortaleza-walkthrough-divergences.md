@@ -3,7 +3,7 @@
 El mundo `worlds/fortaleza/` se generó desde `FORT1.PAS` y `FORT2.PAS`.
 `tests/original/test_fidelity.py` lee esos fuentes y comprueba pieza a pieza que
 habitaciones, textos, pesos, pasajes, contraseñas, talismanes, criaturas, armas,
-cosas ocultas y metas coinciden. Aquí solo está lo que **no** es igual.
+cosas ocultas, pantallas y metas coinciden. Aquí solo está lo que **no** es igual.
 
 ## La tabla `key` de FORT1
 
@@ -17,20 +17,21 @@ pulmones mueren con la Espada, el estómago con el Látigo y el corazón con la 
 
 1. **Una sola aventura.** El original son dos programas; aquí, al ganar la Parte I
    empieza la II. No se conserva nada de una a otra, como en el original.
-2. **Mensajes con varias causas.** Cuando el arma nombrada no se lleva encima, el
-   mensaje no repite su nombre («Eso no está dentro de sus pertenencias.»). Al dar
-   algo a quien no está, o algo que no se tiene, se lee «No puede hacer eso.».
-3. **Puerta cerrada.** `ir` ante una puerta cerrada explica que hacen falta unas
-   palabras mágicas, en vez de «OUCH! Usted se ha golpeado las narices.».
-4. **Nombres ambiguos.** El original elige la primera cosa que encaja; aquí
-   «ir puerta» con varias puertas igual de buenas no elige ninguna. Se lee «No le
-   comprendo.», y basta con escribir después el nombre completo, sin repetir el verbo.
-5. **Antorcha como talismán.** En la Parte I el original acepta cualquier antorcha
-   («Antorcha 3» contiene «Antorcha») para la puerta secreta; aquí, solo la Antorcha.
-6. **Regalos.** El original compara el nombre completo; aquí, el objeto en sí.
-7. **Llegada.** Tras el texto del pasaje se dice en qué lugar se está.
-8. **Comandos.** No existen `porciento` ni `ejecutar`. `salvar` guarda la partida,
-   no el rastro de comandos. Los saludos según la hora tampoco están.
+2. **Cruzar con palabras.** En el original, `ir X con <contraseña correcta>` dice que
+   X no existe, pero la abre sin avisar. Aquí dice lo mismo y no la abre.
+3. **Partidas.** `salvar` guarda la partida, no el rastro de comandos. No existe
+   `ejecutar`, ni se pregunta por el rastro al terminar. Se añaden `guardar`,
+   `cargar`, `partidas` y `deshacer`.
+4. **Pantalla.** Sin colores, sonidos ni menú inicial; las líneas las parte la terminal.
+   `consejos` muestra la pantalla de consejos del menú.
+
+## Cómo se comprueba
+
+`tests/original/game.py` es una traducción de las reglas de `CASTLES.PAS`,
+`EQSTRING.PAS` y `VOCABL.PAS`. `tests/original/test_side_by_side.py` da a esas reglas
+y a nuestro motor los mismos comandos y exige las mismas palabras: las dos
+soluciones completas, mirando, listando y midiendo el avance a cada paso, y paseos
+al azar por las dos partes.
 
 ## Rarezas del original que se conservan
 

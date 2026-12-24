@@ -1,4 +1,6 @@
 - macro_edge_id: me_interior_del_baul_puerta_baul
+  open: false
+  position: 0
   from_anchor: interior_del_baul
   to_anchor: casa_de_munecas
   direction: unidirectional

@@ -1,4 +1,5 @@
 - macro_edge_id: me_comienzo_de_las_cataratas_pasadizo
+  position: 0
   from_anchor: comienzo_de_las_cataratas
   to_anchor: catacumbas
   direction: unidirectional
@@ -6,6 +7,7 @@
   passage_description: Conduce a las Catacumbas.
   crossing_text: Usted regresa a las Catacumbas sin mayores contratiempos.
 - macro_edge_id: me_comienzo_de_las_cataratas_catarata
+  position: 2
   from_anchor: comienzo_de_las_cataratas
   to_anchor: fondo_del_lago
   direction: unidirectional

@@ -2,6 +2,7 @@ entity_id: jardinero
 type: npc
 name: Jardinero
 components:
+  position: 7
   description: Es un anciano pequeño y encorvado.
   portable: false
   alive: true

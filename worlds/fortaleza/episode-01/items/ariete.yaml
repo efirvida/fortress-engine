@@ -2,6 +2,7 @@ entity_id: ariete
 type: item
 name: Ariete
 components:
+  position: 4
   description: Demasiado grande y pesado.
   weight: 30
 spatial_anchor: sala_de_armas

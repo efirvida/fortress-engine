@@ -1,4 +1,5 @@
 - macro_edge_id: me_laberinto_salida_salida
+  position: 0
   from_anchor: laberinto_salida
   to_anchor: sala_del_columna
   direction: unidirectional

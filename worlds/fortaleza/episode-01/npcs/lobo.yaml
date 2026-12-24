@@ -2,6 +2,7 @@ entity_id: lobo
 type: npc
 name: Lobo
 components:
+  position: 4
   description: Es del tamaño de un ternero. La única forma de pasar por la puerta de cristal es matándolo.
   portable: false
   alive: true

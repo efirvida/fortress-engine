@@ -2,6 +2,7 @@ entity_id: estatua_satanas
 type: scenery
 name: Estatua de Satanás
 components:
+  position: 3
   description: Es infinitamente negra.
   portable: false
   breakable: true

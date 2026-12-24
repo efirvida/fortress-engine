@@ -153,7 +153,7 @@ def test_initialize_subscribes_to_every_supported_event():
     specific_handlers = sum(
         len(v) for k, v in bus._subscribers.items() if k != "*"
     )
-    assert specific_handlers == 19
+    assert specific_handlers == 21
 
 
 def test_initialize_idempotent():

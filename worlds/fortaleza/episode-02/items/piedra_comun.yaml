@@ -2,6 +2,7 @@ entity_id: piedra_comun
 type: item
 name: Piedra
 components:
+  position: 6
   description: Es una piedra común. Usted se pregunta qué hace en la Fortaleza, donde todo es tan
     exótico.
   weight: 5

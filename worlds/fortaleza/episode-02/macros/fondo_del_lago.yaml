@@ -1,4 +1,5 @@
 - macro_edge_id: me_fondo_del_lago_grieta
+  position: 0
   from_anchor: fondo_del_lago
   to_anchor: cueva_de_cristal
   direction: unidirectional
@@ -8,6 +9,7 @@
   death_message: No debió cruzar desprotegido.
   crossing_text: Usted cruza sin problemas, protegido con el Talismán de Nieve.
 - macro_edge_id: me_fondo_del_lago_escalera
+  position: 1
   from_anchor: fondo_del_lago
   to_anchor: catedral
   direction: unidirectional
@@ -16,6 +18,7 @@
   crossing_text: Usted sube hasta la Catedral.
   revealed_by: reja_roto
 - macro_edge_id: me_fondo_del_lago_sendero_dorado
+  position: 2
   from_anchor: fondo_del_lago
   to_anchor: orilla_del_lago
   direction: unidirectional

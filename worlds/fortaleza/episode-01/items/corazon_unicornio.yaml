@@ -2,6 +2,7 @@ entity_id: corazon_unicornio
 type: item
 name: Corazón de unicornio
 components:
+  position: 3
   description: Aún late.
   weight: 1
 spatial_anchor: alcoba_de_la_doncella

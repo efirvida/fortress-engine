@@ -2,6 +2,7 @@ entity_id: carta_alcoba
 type: scenery
 name: Carta
 components:
+  position: 1
   description: |-
     La carta dice:
     "Mi querido salvador:

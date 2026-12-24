@@ -50,9 +50,11 @@ from fortress_engine.events.event_types import (
     INPUT_RECEIVED,
     INVENTORY_LISTED,
     PASSAGE_OPENED,
+    PROGRESS_SHOWN,
     PROTAGONISTS_LISTED,
     PROTAGONIST_SWITCHED,
     SAVES_LISTED,
+    TEXT_SPOKEN,
     TURN_STARTED,
     TURN_ENDED,
     TURN_UNDONE,
@@ -102,6 +104,7 @@ DEFAULT_SYSTEM_COMMANDS: dict[str, list[str]] = {
     "undo":   ["deshacer", "undo"],
     "hint":   ["pista", "hint"],
     "saves":  ["partidas", "saves"],
+    "progress": [],   # only for the worlds that name it
 }
 
 
@@ -209,7 +212,7 @@ class TurnOrchestrator:
             result = dict(self._vocabulary.system_commands)
         # Ensure all canonical kinds are present (fill from defaults)
         for kind, surfaces in DEFAULT_SYSTEM_COMMANDS.items():
-            if kind not in result or not result[kind]:
+            if kind not in result:
                 result[kind] = list(surfaces)
         if not self.undo_levels:
             del result["undo"]
@@ -354,8 +357,15 @@ class TurnOrchestrator:
 
         # The answer to a closed passage is spoken text or, when the player
         # says "open X with Y", whatever Y is.
-        said = parsed.text if parsed.text is not None else parsed.instrument
+        said = parsed.text
+        if said is None:
+            said = parsed.words.get("instrument", parsed.instrument)
         if parsed.verb in self._opening_verbs():
+            if said is not None:
+                self._emit(
+                    TEXT_SPOKEN,
+                    {"text": said, "protagonist_id": protagonist_id},
+                )
             passage = self._graph.named_passage(parsed, anchor_id, state)
             if passage is not None:
                 self._handle_opening(passage, protagonist_id, said)
@@ -575,7 +585,10 @@ class TurnOrchestrator:
         anchor (the room the player is standing in), so ``{description}``
         describes the room.  A target that names a passage resolves
         ``{name}`` and ``{description}`` against it.  ``{said_target}`` is
-        the target as the player said it, and ``{flag:name}`` the value of a
+        the target as the player said it, like ``{said_instrument}`` and
+        ``{said_context}``; ``{contents}`` and ``{contents_lines}`` list what
+        is in sight.  A name in capitals gives its text in capitals, and
+        ``{flag:name}`` the value of a
         flag, 0 when it is not set.  Unknown placeholders are left untouched.
 
         This is a GENERIC mechanism — the engine does not know what ``mirar``
@@ -619,20 +632,17 @@ class TurnOrchestrator:
         ).spatial_anchor
         if anchor_id is not None:  # pragma: no branch — output always resolves in a room
             visible_names: list[str] = []
-            for eid, ent in sorted(self._state.entities.items()):
-                if (
-                    ent.spatial_anchor == anchor_id
-                    and eid != self._state.active_protagonist_id
-                    and eid != anchor_id
-                ):
-                    visible_names.append(str(ent.name))
-            for edge in self._graph.get_visible_edges(anchor_id, self._state):
-                # Passage names are snake_case; display them humanized.
-                display = edge.passage_name.replace("_", " ")
-                display = display[0].upper() + display[1:] if display else display  # pragma: no branch — names are non-empty
+            for thing in self._graph.sight(anchor_id, self._state):
+                if isinstance(thing, Entity):
+                    visible_names.append(str(thing.name))
+                    continue
+                # Passage names may be snake_case; display them humanized.
+                display = thing.passage_name.replace("_", " ")
+                display = display[:1].upper() + display[1:]
                 if display not in visible_names:
                     visible_names.append(display)
             values["contents"] = ", ".join(visible_names)
+            values["contents_lines"] = "\n".join(visible_names)
             if resolved_target_id is None:
                 passage = self._graph.named_passage(
                     parsed, anchor_id, self._state
@@ -640,12 +650,17 @@ class TurnOrchestrator:
                 if passage is not None:
                     values["name"] = passage.passage_name.replace("_", " ")
                     values["description"] = passage.passage_description
-        values["said_target"] = parsed.target or ""
+        for role in ("target", "instrument", "context"):
+            values[f"said_{role}"] = (
+                parsed.words.get(role) or getattr(parsed, role) or ""
+            )
 
         def _replace(match: re.Match[str]) -> str:
             name = match.group(2)
             if match.group(1):
                 return str(self._state.get_flag(name) or 0)
+            if name.isupper() and name.lower() in values:
+                return values[name.lower()].upper()
             return values.get(name, match.group(0))
 
         return re.sub(r"\{(flag:)?(\w+)\}", _replace, output)
@@ -748,7 +763,7 @@ class TurnOrchestrator:
         gate = self._graph.try_text(edge, self._state, text)
         if not gate.is_valid:
             # Failing to open is never fatal: nobody has crossed anything.
-            self._emit_blocked(gate, protagonist_id)
+            self._emit_blocked(gate, protagonist_id, crossing=False)
             self._end_turn(actions_resolved=0)
             return
         if not gate.opens:
@@ -785,16 +800,26 @@ class TurnOrchestrator:
                 "passage_name": edge.passage_name,
                 "macro_edge_ids": list(opened),
                 "crossing": crossing,
+                "riddle": edge.question is not None,
+                "one_way": not self._graph.passages_named(
+                    edge.to_anchor, edge.passage_name, self._state
+                ),
             },
         )
 
-    def _emit_blocked(self, gate: MacroGateResult, protagonist_id: str) -> None:
+    def _emit_blocked(
+        self, gate: MacroGateResult, protagonist_id: str, crossing: bool
+    ) -> None:
         """Report a passage that does not let the protagonist through."""
         self._emit(
             ERROR_OUTPUT,
             {
                 "error_code": "blocked",
-                "data": {**gate.data, "gate_code": gate.gate_code},
+                "data": {
+                    **gate.data,
+                    "gate_code": gate.gate_code,
+                    "crossing": crossing,
+                },
                 "protagonist_id": protagonist_id,
             },
         )
@@ -850,7 +875,7 @@ class TurnOrchestrator:
                 self._emit_player_death(gate.data)
             else:
                 # Non-fatal block → error_output with full gate data.
-                self._emit_blocked(gate, protagonist_id)
+                self._emit_blocked(gate, protagonist_id, crossing=True)
             self._end_turn(actions_resolved=0)
             return
 
@@ -868,8 +893,7 @@ class TurnOrchestrator:
 
         # Apply movement: TELEPORT protagonist.
         from_anchor = current_anchor
-        protagonist = self._state.get_entity(protagonist_id)
-        protagonist.spatial_anchor = edge.to_anchor
+        self._state.move(protagonist_id, edge.to_anchor)
 
         # Emit entity_teleported.
         self._emit(
@@ -882,10 +906,7 @@ class TurnOrchestrator:
         )
 
         # Emit entity_entered.
-        try:
-            entered_room_name = self._state.get_entity(edge.to_anchor).name
-        except KeyError:
-            entered_room_name = edge.to_anchor
+        entered_room_name = self._state.get_entity(edge.to_anchor).name
         self._emit(
             ENTITY_ENTERED,
             {
@@ -1288,7 +1309,33 @@ class TurnOrchestrator:
                         f"{e.name} ({e.components.get(WEIGHT) or 0})"
                         for e in carried
                     ),
+                    "weighed_lines": "\n".join(
+                        f"{e.name} ({e.components.get(WEIGHT) or 0})"
+                        for e in carried
+                    ),
                     "remaining": None if capacity is None else capacity - weight,
+                },
+            )
+            return
+
+        if kind == "progress":
+            visited = len(state.visited)
+            here = state.get_entity(protagonist_id).spatial_anchor
+            kind_of_place = state.get_entity(str(here)).type
+            total = sum(
+                e.type == kind_of_place for e in state.entities.values()
+            )
+            self._emit(
+                PROGRESS_SHOWN,
+                {
+                    "visited": visited,
+                    "total": total,
+                    "percent": round(visited / total * 100),
+                    # The sum of the original Fortaleza: the first place
+                    # counts as seen, but not in the total.
+                    "percent_of_rest": round(
+                        visited / max(total - 1, 1) * 100
+                    ),
                 },
             )
             return

@@ -15,6 +15,9 @@ without touching the engine.
   `CAMBIAR A` and `ESPERAR`.
 - Saved games are a log of what changed; the same commands always give the same
   events.
+- What is seen in a place keeps an order: the declared one, then whatever arrives.
+- A world chooses how names are looked up, where each verb looks, which verbs take
+  complements, its prompt, a greeting by the hour and a progress command.
 - Parser and narrator are plugins. They receive only what the protagonist
   perceives. A world can demand that its texts are shown as written.
 
@@ -25,7 +28,10 @@ without touching the engine.
 
 ### Worlds
 
-- `fortaleza`: the 1995 game, both parts, playable from beginning to end.
+- `fortaleza`: the 1995 game, both parts, playable from beginning to end and
+  answering with the same words. The tests give the same commands to it and to a
+  port of the original rules. What still differs is listed in
+  `docs/fortaleza-walkthrough-divergences.md`.
 - `la_mina`: short and commented, to learn from.
 - `el_faro`: two protagonists.
 

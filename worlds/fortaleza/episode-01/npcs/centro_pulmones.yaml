@@ -2,6 +2,7 @@ entity_id: centro_pulmones
 type: npc
 name: Centro de los pulmones
 components:
+  position: 1
   description: De aquí surge la vida de los pulmones.
   portable: false
   alive: true

@@ -2,6 +2,7 @@ entity_id: inscripcion_jardin_falso
 type: item
 name: Inscripción
 components:
+  position: 0
   description: ¡Cuidado! Este no es el Jardín verdadero.
   weight: 1
 spatial_anchor: jardin_falso

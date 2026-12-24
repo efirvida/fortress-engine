@@ -1,4 +1,5 @@
 - macro_edge_id: me_orilla_del_lago_sendero_dorado
+  position: 0
   from_anchor: orilla_del_lago
   to_anchor: fondo_del_lago
   direction: unidirectional
@@ -8,6 +9,7 @@
   death_message: Usted llevaba un objeto que le impidió cruzar.
   crossing_text: Usted se sumerge en el lago.
 - macro_edge_id: me_orilla_del_lago_camino
+  position: 1
   from_anchor: orilla_del_lago
   to_anchor: desierto
   direction: unidirectional

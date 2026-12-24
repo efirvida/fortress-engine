@@ -2,6 +2,7 @@ entity_id: inscripcion_antesala
 type: item
 name: Inscripción
 components:
+  position: 1
   description: |-
     Dice:
     "En este punto comienza la prueba de los anillos. Continúa con el que hayas elegido y deja los demás."

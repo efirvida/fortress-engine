@@ -1,4 +1,6 @@
 - macro_edge_id: me_cuarto_de_juguetes_puerta_blanca
+  open: false
+  position: 0
   from_anchor: cuarto_de_juguetes
   to_anchor: salon_de_las_velas
   direction: unidirectional
@@ -6,6 +8,8 @@
   passage_description: Conduce al salón de las velas.
   crossing_text: Usted sale del cuarto de juguetes.
 - macro_edge_id: me_cuarto_de_juguetes_puerta_piedra
+  open: false
+  position: 1
   from_anchor: cuarto_de_juguetes
   to_anchor: ruinas
   direction: unidirectional

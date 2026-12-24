@@ -2,6 +2,7 @@ entity_id: grifo
 type: npc
 name: Grifo
 components:
+  position: 6
   description: Usted no logra distinguir si es un león o un águila. Parece dormido.
   portable: false
   alive: true

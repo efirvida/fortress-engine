@@ -2,6 +2,7 @@ entity_id: dragon
 type: npc
 name: Dragon
 components:
+  position: 3
   description: A usted se le erizan los pelos de la nuca de tan solo mirarlo. Es una criatura extremadamente
     hermosa y terrible a la vez.
   portable: false

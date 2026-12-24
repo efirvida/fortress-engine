@@ -1,4 +1,6 @@
 - macro_edge_id: me_cuarto_del_guerrero_puerta_roja
+  open: false
+  position: 0
   from_anchor: cuarto_del_guerrero
   to_anchor: pasillo
   direction: unidirectional
@@ -6,6 +8,8 @@
   passage_description: Da al pasillo.
   crossing_text: Usted está en el pasillo nuevamente.
 - macro_edge_id: me_cuarto_del_guerrero_puerta
+  open: false
+  position: 2
   from_anchor: cuarto_del_guerrero
   to_anchor: sala_de_armas
   direction: unidirectional

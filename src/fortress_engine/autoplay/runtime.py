@@ -49,6 +49,8 @@ class Checkpoint:
         opened_passages: ids of the macro edges opened during play.
         turn_number: engine turn counter at capture time.
         active_protagonist_id: who the player controls.
+        arrivals: the entities moved during play, in order.
+        visited: where the protagonists have been.
     """
 
     entities: dict[str, tuple[str | None, dict[str, Any]]] = field(
@@ -58,6 +60,8 @@ class Checkpoint:
     opened_passages: frozenset[str] = frozenset()
     turn_number: int = 0
     active_protagonist_id: str = ""
+    arrivals: tuple[str, ...] = ()
+    visited: frozenset[str] = frozenset()
 
 
 def _freeze(value: Any) -> Hashable:
@@ -183,6 +187,8 @@ class GameRuntime:
             opened_passages=frozenset(self.state.opened_passages),
             turn_number=self.state.turn_number,
             active_protagonist_id=self.state.active_protagonist_id,
+            arrivals=tuple(self.state.arrivals),
+            visited=frozenset(self.state.visited),
         )
 
     def restore(self, cp: Checkpoint) -> None:
@@ -202,9 +208,15 @@ class GameRuntime:
         self.state.active_protagonist_id = (
             cp.active_protagonist_id or self._first_protagonist
         )
+        self.state.arrivals = list(cp.arrivals)
+        self.state.visited = set(cp.visited)
 
     def state_key(self, cp: Checkpoint | None = None) -> Hashable:
-        """Canonical gameplay-relevant key (excludes ``turn_number``)."""
+        """Canonical gameplay-relevant key.
+
+        Leaves out ``turn_number`` and what only changes how things are told:
+        ``arrivals`` and ``visited``.
+        """
         if cp is None:
             cp = self.checkpoint()
         return (

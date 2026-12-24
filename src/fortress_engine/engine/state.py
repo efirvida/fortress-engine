@@ -8,7 +8,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field, fields
 from typing import Any, TYPE_CHECKING, Union
 
-from fortress_engine.entities.components import WEIGHT
+from fortress_engine.entities.components import POSITION, WEIGHT
 
 if TYPE_CHECKING:
     from fortress_engine.entities.entity import Entity
@@ -35,6 +35,9 @@ class WorldState:
         turn_number: Turn counter within the current episode, starts at 0.
         opened_passages: Ids of the macro edges opened during play.  The
             graph only declares whether a passage STARTS open.
+        arrivals: Ids of the entities moved during play, the last one last:
+            they are listed after what was already there (tdd.md §4.4).
+        visited: Anchors where a protagonist has been in this episode.
     """
 
     entities: dict[str, Entity] = field(default_factory=dict)
@@ -44,6 +47,8 @@ class WorldState:
     current_episode_id: str = ""
     turn_number: int = 0
     opened_passages: set[str] = field(default_factory=set)
+    arrivals: list[str] = field(default_factory=list)
+    visited: set[str] = field(default_factory=set)
 
     # -------------------------------------------------------------------
     # Entity access
@@ -80,12 +85,42 @@ class WorldState:
     # -------------------------------------------------------------------
 
     def get_entities_in_container(self, container_id: str) -> list[Entity]:
-        """Return every entity whose ``spatial_anchor`` equals *container_id*."""
-        return [
+        """Return what *container_id* holds, in the order it is listed."""
+        held = [
             e
             for e in self.entities.values()
             if e.spatial_anchor == container_id
         ]
+        return sorted(held, key=self.listing_order)  # stable
+
+    def listing_order(self, entity: Entity) -> tuple[int, float]:
+        """Return the sort key of *entity* in its place (tdd.md §4.4).
+
+        First what has a ``position`` and never moved, then what has none,
+        then what arrived, as it did.
+        """
+        if entity.entity_id in self.arrivals:
+            return (2, self.arrivals.index(entity.entity_id))
+        position = entity.components.get(POSITION)
+        return (1, 0) if position is None else (0, position)
+
+    def move(self, entity_id: str, anchor_id: str | None) -> None:
+        """Put *entity_id* in *anchor_id*, behind what is already there.
+
+        What appears out of nowhere takes its own ``position``, if it has one.
+        """
+        entity = self.get_entity(entity_id)
+        appears = entity.spatial_anchor is None
+        entity.spatial_anchor = anchor_id
+        if entity_id in self.arrivals:
+            self.arrivals.remove(entity_id)
+        if entity_id in self.player_controlled_entities:
+            if anchor_id is not None:
+                self.visited.add(anchor_id)
+        elif anchor_id is not None and not (
+            appears and POSITION in entity.components
+        ):
+            self.arrivals.append(entity_id)
 
     def get_player_inventory(self, protagonist_id: str) -> list[Entity]:
         """Convenience: entities anchored to *protagonist_id*."""
@@ -122,6 +157,8 @@ class WorldState:
             "current_episode_id": self.current_episode_id,
             "turn_number": self.turn_number,
             "opened_passages": sorted(self.opened_passages),
+            "arrivals": list(self.arrivals),
+            "visited": sorted(self.visited),
         }
 
     @classmethod
@@ -161,6 +198,8 @@ class WorldState:
             turn_number=int(turn_number),
             # Absent in snapshots written before passages were state.
             opened_passages=set(data.get("opened_passages", [])),
+            arrivals=list(data.get("arrivals", [])),
+            visited=set(data.get("visited", [])),
         )
 
 

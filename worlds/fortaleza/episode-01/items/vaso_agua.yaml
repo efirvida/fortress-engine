@@ -2,6 +2,7 @@ entity_id: vaso_agua
 type: item
 name: Vaso de agua
 components:
+  position: 1
   description: Por un momento cree ver un bote en el vaso.
   weight: 1
 spatial_anchor: biblioteca

@@ -1,4 +1,6 @@
 - macro_edge_id: me_sala_de_lobos_puerta_verde
+  open: false
+  position: 0
   from_anchor: sala_de_lobos
   to_anchor: almacenes
   direction: unidirectional
@@ -6,6 +8,7 @@
   passage_description: Conduce al almacén.
   crossing_text: Usted sale del páramo.
 - macro_edge_id: me_sala_de_lobos_puerta_cristal
+  position: 1
   from_anchor: sala_de_lobos
   to_anchor: sala_de_la_bailarina
   direction: unidirectional
@@ -15,6 +18,7 @@
   open: false
   crossing_text: Usted sale del páramo.
 - macro_edge_id: me_sala_de_lobos_pozo
+  position: 2
   from_anchor: sala_de_lobos
   to_anchor: el_exterior_de_la_fortaleza
   direction: unidirectional
@@ -23,6 +27,7 @@
   crossing_text: Usted cae vertiginosamente por el pozo y, antes de que pueda darse cuenta, está en
     el exterior de la fortaleza.
 - macro_edge_id: me_sala_de_lobos_tunel
+  position: 3
   from_anchor: sala_de_lobos
   to_anchor: sala_de_lobos
   direction: unidirectional

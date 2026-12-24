@@ -1,4 +1,5 @@
 - macro_edge_id: me_extenso_valle_avenida_flores
+  position: 0
   from_anchor: extenso_valle
   to_anchor: desierto
   direction: unidirectional
@@ -6,6 +7,7 @@
   passage_description: Toda la avenida está sembrada de flores carnívoras.
   crossing_text: Usted regresa corriendo al desierto.
 - macro_edge_id: me_extenso_valle_montanas
+  position: 1
   from_anchor: extenso_valle
   to_anchor: cima_del_pico_negro
   direction: unidirectional

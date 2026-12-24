@@ -15,6 +15,8 @@ if TYPE_CHECKING:
 # World authors are free to use any additional keys.
 WEIGHT: str = "weight"
 MAX_WEIGHT: str = "max_weight"
+# Where something is listed among what shares its place, passages included.
+POSITION: str = "position"
 
 
 def as_number(value: Any) -> int | float | None:

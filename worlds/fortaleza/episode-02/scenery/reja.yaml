@@ -2,6 +2,7 @@ entity_id: reja
 type: scenery
 name: Reja
 components:
+  position: 1
   description: Los barrotes de la reja son muy gruesos. Al otro lado se divisa una escalera.
   portable: false
   breakable: true

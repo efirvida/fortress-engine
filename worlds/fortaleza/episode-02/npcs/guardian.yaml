@@ -2,6 +2,7 @@ entity_id: guardian
 type: npc
 name: Guardián
 components:
+  position: 3
   description: Está muy viejo para vigilar algo. Probablemente alguien lo haya olvidado en este lugar.
     Está muy quemado por el sol.
   portable: false

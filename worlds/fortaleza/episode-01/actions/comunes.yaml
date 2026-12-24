@@ -45,7 +45,7 @@
     subject: player
     verb: tomar
   operators: []
-  output: No existe "{said_target}" en este lugar.
+  output: No existe "{SAID_TARGET}" en este lugar.
 - hyper_edge_id: he_dejar_todo
   name: Dejarlo todo
   priority: 10
@@ -88,7 +88,7 @@
     subject: player
     verb: dejar
   operators: []
-  output: '"{said_target}" no está dentro de sus pertenencias.'
+  output: '"{SAID_TARGET}" no está dentro de sus pertenencias.'
 - hyper_edge_id: he_mirar_objeto
   name: Mirar un objeto
   priority: 7
@@ -118,7 +118,8 @@
   output: |-
     Usted se encuentra en {name}.
     {description}
-    Usted ve: {contents}
+    Usted ve:
+    {contents_lines}
 - hyper_edge_id: he_mirar_ausente
   name: Mirar lo que no está
   priority: 0
@@ -126,7 +127,7 @@
     subject: player
     verb: mirar
   operators: []
-  output: No existe "{said_target}" en este lugar. Entre sus pertenencias tampoco.
+  output: No existe "{SAID_TARGET}" en este lugar. Entre sus pertenencias tampoco.
 - hyper_edge_id: he_ver_objeto
   name: Ver un objeto
   priority: 7
@@ -161,7 +162,7 @@
     subject: player
     verb: ver
   operators: []
-  output: No existe "{said_target}" en este lugar. Entre sus pertenencias tampoco.
+  output: No existe "{SAID_TARGET}" en este lugar. Entre sus pertenencias tampoco.
 - hyper_edge_id: he_ir_imposible
   name: Entrar en algo que no es un pasaje
   priority: 7
@@ -187,7 +188,7 @@
     subject: player
     verb: ir
   operators: []
-  output: No existe "{said_target}" en este lugar.
+  output: No existe "{SAID_TARGET}" en este lugar.
 - hyper_edge_id: he_abrir_imposible
   name: Abrir algo que no se abre
   priority: 7
@@ -213,7 +214,7 @@
     subject: player
     verb: abrir
   operators: []
-  output: No puede hacer eso. No existe "{said_target}" en este lugar.
+  output: No puede hacer eso. No existe "{SAID_TARGET}" en este lugar.
 - hyper_edge_id: he_pesar_balanza
   name: Pesar la balanza
   priority: 12
@@ -290,7 +291,7 @@
     verb: pesar
     carries: balanza
   operators: []
-  output: No hay "{said_target}" en este lugar. Ni en sus pertenencias tampoco.
+  output: No hay "{SAID_TARGET}" en este lugar. Ni en sus pertenencias tampoco.
 - hyper_edge_id: he_pesar_sin_balanza
   name: Pesar sin balanza
   priority: 0

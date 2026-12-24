@@ -221,12 +221,13 @@ class MacroEdge:
     crossing_text: str | None = None # se narra al cruzar (T10)
     revealed_by: str | None = None   # bandera que hace aparecer el pasaje (T10)
     when: list = field(default_factory=list)  # más condiciones (§4.5)
-    open: bool = True                # estado INICIAL del pasaje; False = cerrado hasta decir requires_text
+    open: bool = True                # estado INICIAL del pasaje; False = cerrado
+    position: int | None = None      # lugar en la lista de lo que se ve (§4.4)
 ```
 
 **Notas de implementación**:
 - Las aristas con `requires_text` arrancan con `open: False`. Se abren cuando el jugador dice el texto correcto y el resto de predicados se cumple (regla E1, §3.5) (coincidencia insensible a mayúsculas y tildes).
-- Una arista sin predicados tiene `open: True` siempre.
+- Con `open: False` y sin `requires_text`, el pasaje está cerrado pero sin llave: abrirlo o cruzarlo lo abre.
 - La arista es inmutable después de la carga. Los pasajes abiertos durante la partida viven en `WorldState.opened_passages`.
 - **Propagación bidireccional**: el loader expande cada arista `bidirectional` en una copia `<id>_reverse` (dirección opuesta, misma `passage_name`). Es la MISMA puerta vista desde ambos lados: abrir un lado abre también toda arista con el mismo `passage_name` en sentido opuesto.
 - `death_message` es el único discriminador entre fatal y bloqueado; el motor nunca interpreta nombres de tipos de conexión.
@@ -317,6 +318,8 @@ class WorldState:
     current_episode_id: str                               # episodio activo
     turn_number: int = 0                                  # turno actual
     opened_passages: set[str] = field(default_factory=set)  # macro_edge_ids abiertos durante la partida
+    arrivals: list[str] = field(default_factory=list)       # lo que cambió de sitio, en orden (§4.4)
+    visited: set[str] = field(default_factory=set)          # lugares donde ha estado un protagonista
 
     def get_entity(self, entity_id: str) -> 'Entity':
         """Retorna la entidad por ID. Lanza KeyError si no existe."""
@@ -348,7 +351,7 @@ class WorldState:
 - **E4 — Protagonistas.** `carry_over.inventory` se aplica al inventario de todos los protagonistas. Al transicionar, todos aparecen en `start_anchor`. Al iniciar una partida, un protagonista inactivo conserva su anchor si existe en el episodio; si no, aparece en `start_anchor`.
 
 **Notas de implementación**:
-- `from_dict()` acepta estados sin `opened_passages` (se interpreta como vacío).
+- `from_dict()` acepta estados sin `opened_passages`, `arrivals` o `visited` (se interpretan como vacíos).
 - `to_dict()` y `from_dict()` son necesarios para comparar estados y para exponer el estado a plugins. Ver PRD 4.5.
 - `player_controlled_entities` es siempre una lista, incluso con un solo protagonista. El motor itera sobre esta colección sin asumir singleton (restricción #8 del PRD).
 - Las entidades se almacenan en un diccionario plano por `entity_id`. No hay jerarquía de contenedores — el anclaje espacial es un campo de la entidad.
@@ -392,6 +395,7 @@ class ParsedCommand:
     instrument: str | None = None   # entity_id del instrumento
     text: str | None = None         # texto hablado (DICIENDO/RESPONDIENDO)
     problems: tuple[ParseProblem, ...] = ()  # lo que no se entendió, lo más importante primero
+    words: dict[str, str]           # lo que se escribió para target, instrument y context
 ```
 
 **Lo que no se entendió.** Cada `ParseProblem(code, role, phrase, candidates)` dice qué papel del comando falló, con qué palabras y por qué:
@@ -404,6 +408,7 @@ class ParsedCommand:
 | `ambiguous` | Varias cosas encajan igual de bien; `candidates` lleva sus ids |
 
 - Son **orientativos**: el parser deja en el campo las palabras del jugador (pueden nombrar un pasaje, que él no conoce) y el motor solo los lee cuando ninguna acción ni pasaje responde al comando. El `error_output` lleva entonces ese `code`, con `phrase` y, si hay varias opciones, sus nombres en `candidates`; sin problemas, el código es el de E6 (§4.2).
+- `nobody: True` en un problema asegura que esas palabras no nombran nada, aunque sean el id de algo que está en otra parte. Lo marcan los mundos con alcances o con `name_choice: first` (§4.15).
 - `not_in_scope` no distingue lo que está en otra parte de lo que no existe: hacerlo revelaría el mundo.
 - El motor añade los pasajes: si uno solo encaja no hay problema, y si varios encajan es `ambiguous`.
 - **La respuesta.** Tras un `ambiguous`, la entrada siguiente puede ser solo un nombre («la roja»): si no empieza por un verbo conocido, el motor pide al parser que elija (`choose`) y completa el comando anterior. Cualquier otra entrada, también un comando del sistema, descarta la pregunta. La pregunta no se guarda con la partida.
@@ -755,6 +760,8 @@ class DualGraphEngine:
         - instrument: el comando debe nombrarlo, y debe estar en inventario de subject o en la anchor.
           "*" = cualquier instrumento nombrado y alcanzable.
         - context: misma regla que target.
+        - "@absent" (target, instrument, context): lo nombrado no se encuentra
+          al alcance. Sirve para decirlo con palabras del mundo.
         - instrument_not: el instrumento nombrado NO debe ser este. Si lo es, clique no se forma.
         - instrument_any: True = el instrumento nombrado es un ítem portable del inventario.
         - flag: la bandera debe estar activa (True).
@@ -798,7 +805,7 @@ class DualGraphEngine:
 - Las Hiper-Aristas se indexan por `verb` para búsqueda O(1); el filtrado por escena ocurre en `validate_clique` (regla E2).
 - **E5 — Qué regla va primero.** Las Hiper-Aristas de un verbo se ordenan al insertarlas, comparando en este orden:
   1. `priority`, la mayor primero. Es opcional y vale 0.
-  2. El objetivo: concreto, después `@none`/`@all`/`@passage`, después `*`, después ninguno.
+  2. El objetivo: concreto, después `@none`/`@all`/`@passage`/`@absent`, después `*`, después ninguno.
   3. El instrumento, con la misma escala; `instrument_any` e `instrument_not` cuentan como `*`.
   4. El contexto, con la misma escala.
   5. Cuántas condiciones tiene, sumando campos cortos y `when`.
@@ -970,6 +977,16 @@ class WorldState:
     active_protagonist_id: str = ""
     current_episode_id: str = ""
     turn_number: int = 0
+    arrivals: list[str] = field(default_factory=list)
+    visited: set[str] = field(default_factory=set)
+
+    def move(self, entity_id: str, anchor_id: str | None) -> None:
+        """Cambia de sitio una entidad. Es la única forma de hacerlo en juego."""
+        ...
+
+    def listing_order(self, entity: Entity) -> tuple[int, int]:
+        """Clave de orden de una entidad en la lista de su sitio."""
+        ...
 
     def get_entity(self, entity_id: str) -> Entity:
         """Retorna la entidad por ID. Lanza KeyError si no existe."""
@@ -990,11 +1007,8 @@ class WorldState:
         return self.flag_book.get(flag, False)
 
     def get_entities_in_container(self, container_id: str) -> list[Entity]:
-        """Retorna todas las entidades cuyo spatial_anchor == container_id."""
-        return [
-            e for e in self.entities.values()
-            if e.spatial_anchor == container_id
-        ]
+        """Las entidades de ese contenedor, en el orden de la lista."""
+        ...
 
     def get_player_inventory(self, protagonist_id: str) -> list[Entity]:
         """Retorna las entidades en el inventario de un protagonista."""
@@ -1014,6 +1028,14 @@ class WorldState:
         ...
 ```
 
+**El orden de las cosas.** Cosas y pasajes de un lugar forman una sola lista (`DualGraphEngine.sight`), la que se lee en `{contents}` y en la que se buscan los nombres:
+
+1. Lo que declara una posición (componente `position`, campo `position` del pasaje), por ese número.
+2. Lo que no la declara, en el orden de los archivos; las cosas antes que los pasajes.
+3. Lo que el jugador ha cambiado de sitio va detrás de las demás cosas, en el orden en que llegó.
+
+Una cosa con `position` que aparece por primera vez (estaba en el limbo) ocupa su puesto. El orden se guarda con la partida y `DESHACER` lo devuelve.
+
 ### 4.5 `engine/conditions.py` — El lenguaje de condiciones
 
 Metas, Hiper-Aristas y aristas Macro usan el mismo lenguaje y el mismo evaluador: `holds(condition, state, roles)` y `all_hold(conditions, state, roles)`. Evaluar no cambia nada.
@@ -1023,6 +1045,7 @@ Metas, Hiper-Aristas y aristas Macro usan el mismo lenguaje y el mismo evaluador
 | `entity_in_room` (`entity`, `room`) | La entidad está en ese lugar, o la lleva encima si `room` es alguien |
 | `entity_not_in_room` (`entity`, `room`) | No está ahí (también si fue destruida o no existe) |
 | `entity_dead` (`entity`) | Su `spatial_anchor` es `None` |
+| `container_empty` (`room`) | No hay nada ahí; con `player`, no lleva nada |
 | `flag_is_set` / `flag_is_not_set` (`flag`) | La bandera está o no activa; una ausente cuenta como inactiva, igual que 0 y el texto vacío |
 | `entity_has_component` (`entity`, `component`, `value`) | Tiene ese componente con ese valor exacto; uno ausente nunca coincide |
 | `flag_compare` (`flag`, `op`, `value`) | La bandera guarda esa relación con el valor; una sin fijar vale 0 |
@@ -1032,7 +1055,7 @@ Metas, Hiper-Aristas y aristas Macro usan el mismo lenguaje y el mismo evaluador
 
 Se combinan con `{and: [...]}` y `{or: [...]}`, anidados sin límite. Un tipo desconocido nunca se cumple, y `validate` lo señala.
 
-**Roles.** `entity` y `room` aceptan `player` (el protagonista activo). En `when` valen además `@anchor` (el lugar del sujeto o el origen del pasaje) y, solo en Hiper-Aristas, `@target` (la entidad sobre la que recae el comando).
+**Roles.** `entity` y `room` aceptan `player` (el protagonista activo). En `when` valen además `@anchor` (el lugar del sujeto o el origen del pasaje) y, solo en Hiper-Aristas, `@target` (la entidad sobre la que recae el comando) y `@context` (la otra que nombra, como a quién se le da algo).
 
 **`when`.** Hiper-Aristas y aristas Macro aceptan una lista de condiciones que deben cumplirse todas, además de sus campos cortos. En un pasaje, una que falla da el `gate_code` `condition`, y es fatal si hay `death_message`.
 
@@ -1451,6 +1474,13 @@ class Vocabulary:
     opening_verbs: list[str] = field(default_factory=list)        # T8
     all_words: list[str] = field(default_factory=list)            # T9
     carried_first_verbs: list[str] = field(default_factory=list)  # entre homónimos, primero lo que se lleva
+    # Cómo se buscan los nombres (§4.15)
+    name_choice: str = "best"                                     # "best" | "first"
+    scopes: dict[str, list[str]] = field(default_factory=dict)    # verbo, "@instrument" o "@context" → "around", "carried"
+    speaking_verbs: list[str] = field(default_factory=list)       # vacío = todos
+    instrument_verbs: list[str] = field(default_factory=list)     # vacío = todos
+    recipient_verbs: list[str] = field(default_factory=list)      # vacío = todos
+    strip_speech: bool = False                                    # quitar las stopwords de lo que se dice
 
 
 class PluginConfigYAML(BaseModel):
@@ -1466,6 +1496,7 @@ class WorldYAML(BaseModel):
     protagonists: list[str] = []                             # ids de shared/; el primero empieza activo
     defeat_flag: str = "player_dead"                         # regla T4
     imports: list[str] = []                                  # bibliotecas de acciones (§3.2)
+    prompt: str = "> "                                       # lo que se lee antes de cada comando
     parser: str | PluginConfigYAML = PluginConfigYAML(plugin="classic")
     narrator: str | PluginConfigYAML = PluginConfigYAML(plugin="template")
 
@@ -1735,6 +1766,15 @@ class ClassicParser(ParserInterface):
         ...
 ```
 
+**Cómo busca los nombres.** Cada mundo elige en `shared/vocabulary.yaml`:
+
+- `name_choice: best` (lo normal): gana el nombre que mejor encaja, y un empate se pregunta (§3.7). Con `first` gana el primero de la lista de lo que se ve (§4.4) que contiene lo escrito, sin preguntar.
+- `scopes`: dónde busca cada verbo, `around` (el lugar) o `carried` (lo que se lleva). `@instrument` y `@context` lo dicen para esos papeles.
+- `speaking_verbs`, `instrument_verbs`, `recipient_verbs`: qué verbos aceptan palabras, un «con» o un «a». En los demás, eso es parte del nombre.
+- `strip_speech`: también se quitan las stopwords de lo que se dice.
+
+Los robots (`solve`, el explorador) leen lo mismo: si el verbo de moverse no acepta palabras, dicen la contraseña al abrir y luego cruzan.
+
 ### 4.16 `plugins/template_narrator.py` — Narrador por Plantillas V1
 
 **Responsabilidad**: Narrador que emite texto directamente desde los datos del mundo (campo `output` de Hiper-Aristas, `description` de rooms, mensajes de sistema). Sin generación de texto — es el texto exacto definido por el diseñador.
@@ -1795,6 +1835,15 @@ class TemplateNarrator(NarratorInterface):
         """Retorna el mensaje de error."""
         ...
 ```
+
+**Textos de un mundo.** Además de los mensajes:
+
+- Un texto vacío calla ese evento: `entity_entered: ""` no anuncia la llegada.
+- `inventory_listed.<n>` sustituye a `inventory_listed` cuando quedan justo `n` por cargar.
+- `greetings` (opción del narrador): `{hora: texto}`. Al empezar se lee el de la última hora ya pasada; antes de la primera, ninguno.
+- `{NOMBRE}` en mayúsculas escribe el valor de `{nombre}` en mayúsculas.
+- Al abrir: `system_message.text_spoken` (lo que se dice), `riddle_solved` (el pasaje tenía pregunta) y `passage_one_way` (no hay vuelta). `error_output.closed_on_crossing` es para quien cruza sin abrir.
+- En el texto de una acción: `{contents_lines}` (una cosa por línea) y `{said_target}`, `{said_instrument}`, `{said_context}` (lo que se escribió).
 
 **Nota (Epic #3 — plugin factory)**: `TemplateNarrator` expone además la propiedad `language` (default `"es"`). La factory de plugins (`create_narrator`) la inyecta desde el `world.yaml` del mundo para que los mensajes de sistema y las plantillas sigan el idioma del mundo (ver §9.2).
 

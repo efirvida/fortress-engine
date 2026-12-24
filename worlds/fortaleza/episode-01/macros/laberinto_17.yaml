@@ -1,4 +1,5 @@
 - macro_edge_id: me_laberinto_17_puerta_1
+  position: 0
   from_anchor: laberinto_17
   to_anchor: laberinto_16
   direction: unidirectional
@@ -6,6 +7,7 @@
   passage_description: Es idéntica a las otras dos.
   crossing_text: Usted atraviesa la puerta.
 - macro_edge_id: me_laberinto_17_puerta_2
+  position: 1
   from_anchor: laberinto_17
   to_anchor: laberinto_4
   direction: unidirectional
@@ -13,6 +15,7 @@
   passage_description: Es idéntica a las otras dos.
   crossing_text: Usted atraviesa la puerta.
 - macro_edge_id: me_laberinto_17_puerta_3
+  position: 2
   from_anchor: laberinto_17
   to_anchor: laberinto_18
   direction: unidirectional

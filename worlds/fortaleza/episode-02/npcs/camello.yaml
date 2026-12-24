@@ -2,6 +2,7 @@ entity_id: camello
 type: npc
 name: Camello
 components:
+  position: 2
   description: Está muy viejo y maltratado. Tiene las pezuñas llenas de arena.
   portable: false
   alive: true

@@ -523,6 +523,14 @@ class BlindExplorer:
             note=(f" turn_ended={turn_ended}" if turn_ended != 1 else ""),
         )
 
+    def _opening_verb(self) -> str | None:
+        """Return the verb that says the password, if walking cannot."""
+        vocabulary = self.vocabulary
+        speaking = vocabulary.speaking_verbs if vocabulary else []
+        if not speaking or self.movement_verbs[0] in speaking:
+            return None
+        return next((v for v in vocabulary.opening_verbs if v in speaking), None)
+
     def _speech_marker(self) -> str:
         """Return the world's speech marker (e.g. "diciendo"), or the
         documented fallback when the world defines none.
@@ -742,12 +750,19 @@ class BlindExplorer:
                     for password in sorted(password_source):
                         if not password or len(password) < 2:
                             continue
+                        opener = self._opening_verb()
                         open_cmd = (
-                            f"{self.movement_verbs[0]} {token} "
+                            f"{opener or self.movement_verbs[0]} {token} "
                             f"{self._speech_marker()} {password}"
                         )
                         ev2 = self._turn(open_cmd)
                         log.append(ev2)
+                        if opener and ev2.ok:
+                            # It only opened: now walk through.
+                            self._commit(open_cmd)
+                            open_cmd = cmd
+                            ev2 = self._turn(cmd)
+                            log.append(ev2)
                         if ev2.game_over:
                             continue
                         if ev2.ok and not ev2.game_over:

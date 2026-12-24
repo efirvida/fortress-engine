@@ -5,7 +5,9 @@ from collections import Counter
 import pytest
 
 from fortress_engine.entities.loader import EntityLoader
-from tests.original.source import LINKS, LWEIGHT, OPEN_DOOR, SOURCE, load
+from tests.original.source import (
+    LWEIGHT, OPEN_DOOR, SOURCE, endings, load, screen,
+)
 
 WORLD = SOURCE.parents[1] / "worlds" / "fortaleza"
 PARTS = (1, 2)
@@ -159,7 +161,7 @@ def test_every_passage_is_the_original_one(part):
         key = thing.args.get("key") or thing.args.get("answer")
         locked = key not in (None, "", OPEN_DOOR)
         assert ours.requires_text == (key if locked else None)
-        assert ours.open is not locked
+        assert ours.open is (thing.kind == "OpenLink" or key == OPEN_DOOR)
         assert ours.question == thing.args.get("riddle")
 
         talisman = thing.args.get("talisman")
@@ -303,3 +305,31 @@ def test_goals_are_the_original_ones():
         ("entity_dead", "Hija del Hechicero", None),
         ("entity_dead", "Monstruo", None),
     }
+
+
+def test_everything_is_listed_where_it_was(part):
+    for room in part.rooms.values():
+        for index, thing in enumerate(room.things):
+            wrapper = None
+            while thing is not None:
+                if thing.is_link:
+                    (ours,) = [
+                        p.position for p in part.passages
+                        if p.from_anchor == part.room(room.number)
+                        and p.passage_name == thing.name
+                    ]
+                else:
+                    ours = part.entity(
+                        room.number, thing, wrapper
+                    ).components["position"]
+                assert ours == index
+                wrapper, thing = thing, thing.args.get("hidden")
+
+
+def test_the_screens_are_the_original_ones(part):
+    """What the program showed before and after playing, line by line."""
+    number = int(part.episode.id[-1])
+    assert part.episode.description == screen(f"INSTR{number}", "Inst")
+    assert part.episode.goal.output == "\n".join(endings(number)).rstrip("\n")
+    (advice,) = part.episode.hints
+    assert (advice.texts, advice.when) == ([screen("ADVIC", "Advc")], [])

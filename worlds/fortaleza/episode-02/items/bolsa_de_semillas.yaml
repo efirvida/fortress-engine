@@ -2,6 +2,7 @@ entity_id: bolsa_de_semillas
 type: item
 name: Bolsa de semillas
 components:
+  position: 3
   description: La bolsa está llena de semillas de los árboles que crecen en el valle.
   weight: 2
 spatial_anchor: extenso_valle

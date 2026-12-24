@@ -9,19 +9,36 @@ parser:
 narrator:
   plugin: template
   options:
+    # Saluda según la hora, como el programa de 1995.
+    greetings:
+      0: Buenos días.
+      12: Buenas tardes.
+      19: Buenas noches.
     templates:
-      entity_entered: Usted está en {entity_name}.
+      # Tras cruzar una puerta el original no decía dónde se está: hay que mirar.
+      entity_entered: ''
       inventory_listed: |-
-        Sus pertenencias son: {weighed_items}.
+        Sus pertenecias son:
+        {weighed_lines}
         Usted podría cargar {remaining} bolsas más.
+      inventory_listed.1: |-
+        Sus pertenecias son:
+        {weighed_lines}
+        Usted está a punto de agotar sus capacidades.
+      inventory_listed.0: |-
+        Sus pertenecias son:
+        {weighed_lines}
+        Usted no puede ni con un átomo más.
       inventory_empty: Usted no lleva nada consigo.
       game_over: |-
         Lamento informarle que usted está muerto.
         Su entierro se efectuará el próximo domingo a las 3:00 am. Está invitado.
-      game_completed: FIN
+      # El epílogo ya es el final.
+      game_completed: ''
 protagonists:
 - hero
 # El juego original no dejaba deshacer.
 undo_levels: 0
 # Su texto se reproduce tal cual.
 text_fidelity: strict
+prompt: "\n¿Qué desea hacer?\n> "

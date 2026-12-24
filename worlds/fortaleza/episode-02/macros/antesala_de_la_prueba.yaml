@@ -1,4 +1,6 @@
 - macro_edge_id: me_antesala_de_la_prueba_puerta_gris
+  open: false
+  position: 0
   from_anchor: antesala_de_la_prueba
   to_anchor: calabozos
   direction: unidirectional
@@ -6,6 +8,7 @@
   passage_description: Conduce a los calabozos.
   crossing_text: Usted entra a los calabozos.
 - macro_edge_id: me_antesala_de_la_prueba_tunel
+  position: 3
   from_anchor: antesala_de_la_prueba
   to_anchor: comedor
   direction: unidirectional
@@ -16,6 +19,7 @@
   crossing_text: Casi a mitad de camino usted es atacado por una bandada de murciélagos gigantes.
     Gracias al arco, usted logra ahuyentarlos.
 - macro_edge_id: me_antesala_de_la_prueba_puerta_verde
+  position: 4
   from_anchor: antesala_de_la_prueba
   to_anchor: salon_verde
   direction: unidirectional
