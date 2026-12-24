@@ -1,0 +1,17 @@
+# `oscuro` no significa nada para el motor: lo usan las acciones de luz.yaml.
+- entity_id: "cabana"
+  type: "lugar"
+  name: "la cabaña"
+  components: {description: "Una cabaña con olor a sopa. Un sendero lleva a la mina."}
+- entity_id: "galeria"
+  type: "lugar"
+  name: "la galería"
+  components: {oscuro: true, description: "Unos raíles cruzan la galería hasta una losa. A un lado se abre un pozo con un gancho en el borde."}
+- entity_id: "pozo"
+  type: "lugar"
+  name: "el fondo del pozo"
+  components: {oscuro: true, description: "Agua, piedras y silencio."}
+- entity_id: "camara"
+  type: "lugar"
+  name: "la cámara secreta"
+  components: {oscuro: true, description: "Las paredes conservan las marcas de los picos de tu familia."}

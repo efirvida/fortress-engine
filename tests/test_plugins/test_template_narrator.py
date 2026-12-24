@@ -910,6 +910,7 @@ _ALL_ENGINE_ERROR_CODES: list[str] = [
     "forbids_item",
     "requires_flag",
     "forbids_flag",
+    "condition",
     "operator_failed",
     "not_portable",
     "too_heavy",

@@ -1,0 +1,34 @@
+# La abuela cuenta cada vez algo más: `charlas` cuenta las veces que le hablas.
+- hyper_edge_id: "abuela_1"
+  name: "Primera charla: entrega la llave"
+  clique: {subject: "player", verb: "hablar", context: "abuela"}
+  when:
+    - {type: "flag_compare", flag: "charlas", op: "eq", value: 0}
+  operators:
+    - {type: "FLAG", flag: "charlas", add: 1}
+    - {type: "TRANSFER", entity: "llave", from_container: "abuela", to_container: "player"}
+  output: "«Toma la llave del cofre. Para abrirlo: ABRIR COFRE CON LLAVE. Y no entres en la mina sin el farol.»"
+- hyper_edge_id: "abuela_2"
+  name: "Segunda charla"
+  clique: {subject: "player", verb: "hablar", context: "abuela"}
+  when:
+    - {type: "flag_compare", flag: "charlas", op: "eq", value: 1}
+  operators: [{type: "FLAG", flag: "charlas", add: 1}]
+  output: "«El farol gasta aceite en cada turno: enciéndelo al entrar, y llévate la aceitera.»"
+- hyper_edge_id: "abuela_3"
+  name: "Tercera charla"
+  clique: {subject: "player", verb: "hablar", context: "abuela"}
+  when:
+    - {type: "flag_compare", flag: "charlas", op: "eq", value: 2}
+  operators: [{type: "FLAG", flag: "charlas", add: 1}]
+  output: "«Para bajar al pozo, ATAR CUERDA A GANCHO. Y los cristales, METER CRISTAL AZUL EN VAGONETA.»"
+- hyper_edge_id: "abuela_mas"
+  name: "Las demás charlas"
+  priority: -1
+  clique: {subject: "player", verb: "hablar", context: "abuela"}
+  output: "«Con dos cristales en la vagoneta, la losa cederá. Llevas {flag:cristales} de 3.»"
+- hyper_edge_id: "hablar_como"
+  name: "Enseñar a hablar"
+  priority: -2
+  clique: {subject: "player", verb: "hablar"}
+  output: "Para hablar con alguien que esté contigo, di por ejemplo: HABLAR A ABUELA."

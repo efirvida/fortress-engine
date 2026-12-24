@@ -583,7 +583,7 @@ class TurnOrchestrator:
   - **Cuándo.** Tras cada acción o cruce que sale bien, al abrir un pasaje y al `ESPERAR`. No pasa el tiempo con un comando no entendido, bloqueado o fallido, ni con el resto de comandos de sistema. Si la acción del jugador ya cumple la meta o lo mata, tampoco. Después se comprueban meta y derrota, en ese orden (T5).
   - **Cuáles.** Todas las que cumplan sus condiciones, no solo la primera, en el orden de E5; cada una ve lo que cambiaron las anteriores. La derrota detiene las que falten. Para que algo ocurra una sola vez, se condiciona a una bandera.
   - **Quién.** `subject` es opcional y vale `player`. Puede ser cualquier entidad, que no actúa si está destruida. En las condiciones, `@anchor` es el lugar del `subject`; en los operadores, `player` y `@anchor` siguen siendo los del protagonista activo.
-  - **Qué se lee.** El `output`, si el `subject` está donde el protagonista antes o después de actuar. Ahí `{name}` y `{description}` son los del `subject`, o los del lugar si es el protagonista.
+  - **Qué se lee.** El `output`, si el `subject` está donde el protagonista, o lo lleva encima, antes o después de actuar. Ahí `{name}` y `{description}` son los del `subject`, o los del lugar si es el protagonista.
   - Si un operador falla, la regla no hace nada y no se dice nada.
   - No puede tener `target`, `context`, `instrument*` ni `component`: nadie ha nombrado nada. `validate` lo señala.
 
@@ -781,7 +781,7 @@ class DualGraphEngine:
   6. El orden de inserción.
 
   Así una regla concreta va antes que su caso general sin numerarlas; `priority` queda para cuando el autor quiere otro orden.
-- Hay advertencia (y problema en `validate`) si dos Hiper-Aristas con el mismo `(verb, target)` empatan en los puntos 1–5 y un mismo comando podría casar con ambas. No es el caso si exigen un `context`, `instrument` o `location` concreto distinto, o una pide activa la bandera que la otra pide inactiva.
+- Hay advertencia (y problema en `validate`) si dos Hiper-Aristas con el mismo `(verb, target)` empatan en los puntos 1–5 y un mismo comando podría casar con ambas. No es el caso si exigen un `context`, `instrument` o `location` concreto distinto, o una tiene una condición que excluye otra de la otra: la misma bandera activa e inactiva, el mismo contador a 0 y a 1, el mismo componente con dos valores.
 
 ### 4.3 `engine/operators.py` — Operadores Atómicos
 
@@ -2229,6 +2229,7 @@ Tres pruebas complementarias:
 - **Fidelidad** (`tests/original/`): `source.py` lee `FORT1.PAS` y `FORT2.PAS` como datos y `test_fidelity.py` los compara con `worlds/fortaleza/`: habitaciones, textos, pesos, pasajes con sus contraseñas y talismanes, criaturas, guardianes, cosas ocultas y metas.
 - **Partida completa** (`tests/test_integration/test_fortaleza_game.py`): juega seguidos `worlds/fortaleza/walkthrough-1.txt` y `walkthrough-2.txt` en una sola sesión, sin inyectar estado y sin un solo `error_output` ni `game_over`, y comprueba los mensajes del original.
 - **Agnosticismo** (`tests/test_integration/test_second_world.py`): `worlds/el_faro/`, con otros tipos, otros directorios, otra bandera de derrota y dos protagonistas, se completa con el mismo motor.
+- **Mecánicas que Fortaleza no usa** (`tests/test_integration/test_la_mina.py`): `worlds/la_mina/` se completa, y también se pierde, con contenedores, luz y oscuridad, contadores y reglas de turno escritos solo en YAML.
 
 ### 7.4 Fixtures de Test
 

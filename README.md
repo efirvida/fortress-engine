@@ -145,8 +145,9 @@ terminal, `--load 1` continues that game:
 fortress-engine run worlds/fortaleza --load 1
 ```
 
-To create your own world, copy `worlds/el_faro/` (a complete game with two
-protagonists), edit its YAML files and check it:
+To create your own world, start from `worlds/la_mina/`, a short game whose YAML
+files explain themselves: darkness, a lamp that burns out, a chest, a cart that
+fills up. `worlds/el_faro/` shows two protagonists. Copy one, edit it and check it:
 
 ```bash
 fortress-engine validate my-world
@@ -171,6 +172,7 @@ fortress-engine/
 │   └── stdlib/            # ready-made actions a world can import (data)
 ├── worlds/
 │   ├── fortaleza/         # the original game, Parts I and II
+│   ├── la_mina/           # a short, commented world to learn from
 │   └── el_faro/           # a small world with two protagonists
 ├── tests/                 # pytest suite
 ├── docs/                  # design documents (PRD, GDD, TDD) + original source

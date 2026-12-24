@@ -1,0 +1,56 @@
+# Una cosa está dentro de otra si su spatial_anchor es esa otra.
+- entity_id: "abuela"
+  type: "persona"
+  name: "Abuela"
+  components: {portable: false, description: "Cuarenta años de minera. Le gusta que le pregunten."}
+  spatial_anchor: "cabana"
+- entity_id: "llave"
+  type: "cosa"
+  name: "Llave"
+  components: {weight: 1, description: "Pequeña y de hierro. Es del cofre."}
+  spatial_anchor: "abuela"
+- entity_id: "cofre"
+  type: "cosa"
+  name: "Cofre"
+  components: {portable: false, abierto: false, description: "Un cofre de roble con cerradura."}
+  spatial_anchor: "cabana"
+- entity_id: "cuerda"
+  type: "cosa"
+  name: "Cuerda"
+  components: {weight: 3, description: "Aguantaría a dos como tú."}
+  spatial_anchor: "cofre"
+- entity_id: "aceitera"
+  type: "cosa"
+  name: "Aceitera"
+  components: {weight: 2, dosis: 2, description: "Aceite para el farol."}
+  spatial_anchor: "cofre"
+- entity_id: "farol"
+  type: "cosa"
+  name: "Farol"
+  components: {weight: 2, encendido: false, aceite: 6, description: "Un farol de minero. Da luz mientras le quede aceite."}
+  spatial_anchor: "cabana"
+- entity_id: "vagoneta"
+  type: "cosa"
+  name: "Vagoneta"
+  components: {portable: false, description: "Una vagoneta sobre raíles. Aquí es donde van los cristales."}
+  spatial_anchor: "galeria"
+- entity_id: "gancho"
+  type: "cosa"
+  name: "Gancho"
+  components: {portable: false, description: "Un gancho bien clavado al borde del pozo."}
+  spatial_anchor: "galeria"
+- entity_id: "cristal_azul"
+  type: "cristal"
+  name: "Cristal azul"
+  components: {weight: 4, cristal: true, description: "Frío como el agua."}
+  spatial_anchor: "galeria"
+- entity_id: "cristal_rojo"
+  type: "cristal"
+  name: "Cristal rojo"
+  components: {weight: 4, cristal: true, description: "Tibio como una brasa."}
+  spatial_anchor: "pozo"
+- entity_id: "cristal_verde"
+  type: "cristal"
+  name: "Cristal verde"
+  components: {weight: 4, cristal: true, description: "Huele a bosque."}
+  spatial_anchor: "camara"

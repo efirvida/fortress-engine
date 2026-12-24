@@ -1,0 +1,109 @@
+# Oscuridad y farol. El motor no sabe qué es la luz: son estas reglas.
+
+# --- A oscuras no se ve ni se encuentra nada ---------------------------------
+# Van antes que las de std/es, que tienen prioridad -1.
+- hyper_edge_id: "oscuro_mirar"
+  name: "Mirar a oscuras"
+  clique: {subject: "player", verb: "mirar"}
+  when: &a_oscuras
+    - {type: "entity_has_component", entity: "@anchor", component: "oscuro", value: true}
+    - or:
+        - {type: "entity_has_component", entity: "farol", component: "encendido", value: false}
+        - and:
+            - {type: "entity_not_in_room", entity: "farol", room: "player"}
+            - {type: "entity_not_in_room", entity: "farol", room: "@anchor"}
+  output: "No ves nada. Necesitas luz."
+- hyper_edge_id: "oscuro_examinar"
+  name: "Examinar a oscuras"
+  clique: {subject: "player", verb: "examinar"}
+  when: *a_oscuras
+  output: "No ves nada. Necesitas luz."
+- hyper_edge_id: "oscuro_tomar"
+  name: "Tomar a oscuras"
+  clique: {subject: "player", verb: "tomar"}
+  when: *a_oscuras
+  output: "Palpas el suelo sin encontrar nada."
+
+# --- El farol ----------------------------------------------------------------
+- hyper_edge_id: "encender"
+  name: "Encender el farol"
+  clique: {subject: "player", verb: "encender", target: "farol", component: {encendido: false}}
+  when:
+    - {type: "component_compare", entity: "farol", component: "aceite", op: "gt", value: 0}
+  operators:
+    - {type: "TRANSFORM", entity: "farol", component: "encendido", old_value: false, new_value: true}
+  output: "El farol da una luz cálida."
+- hyper_edge_id: "encender_no"
+  name: "Encender el farol en vano"
+  priority: -1
+  clique: {subject: "player", verb: "encender", target: "farol"}
+  output: "O ya está encendido, o no le queda aceite."
+- hyper_edge_id: "apagar"
+  name: "Apagar el farol"
+  clique: {subject: "player", verb: "apagar", target: "farol", component: {encendido: true}}
+  operators:
+    - {type: "TRANSFORM", entity: "farol", component: "encendido", old_value: true, new_value: false}
+  output: "Apagas el farol. Así no gasta."
+- hyper_edge_id: "llenar"
+  name: "Llenar el farol"
+  clique: {subject: "player", verb: "llenar", target: "farol", instrument: "aceitera"}
+  when:
+    - {type: "component_compare", entity: "aceitera", component: "dosis", op: "gt", value: 0}
+  operators:
+    - {type: "TRANSFORM", entity: "aceitera", component: "dosis", add: -1}
+    - {type: "TRANSFORM", entity: "farol", component: "aceite", add: 12}
+  output: "Le echas una dosis. Al farol le quedan {aceite} turnos de luz."
+- hyper_edge_id: "examinar_aceitera"
+  name: "Cuánto aceite queda"
+  priority: -1
+  clique: {subject: "player", verb: "examinar", target: "aceitera"}
+  output: "{description} Le quedan {dosis} dosis."
+- hyper_edge_id: "llenar_no"
+  name: "Llenar sin aceite"
+  priority: -1
+  clique: {subject: "player", verb: "llenar", target: "farol", instrument: "aceitera"}
+  output: "La aceitera está vacía."
+
+# --- Lo que pasa solo, turno a turno (`@tick`) --------------------------------
+- hyper_edge_id: "se_gasta"
+  name: "El farol gasta aceite"
+  priority: 3
+  clique: {verb: "@tick"}
+  when:
+    - {type: "entity_has_component", entity: "farol", component: "encendido", value: true}
+  operators:
+    - {type: "TRANSFORM", entity: "farol", component: "aceite", add: -1}
+- hyper_edge_id: "avisa"
+  name: "El farol avisa"
+  priority: 2
+  clique: {subject: "farol", verb: "@tick"}
+  when:
+    - {type: "entity_has_component", entity: "farol", component: "encendido", value: true}
+    - {type: "component_compare", entity: "farol", component: "aceite", op: "eq", value: 2}
+  output: "La llama tiembla: queda poco aceite."
+- hyper_edge_id: "se_apaga"
+  name: "El farol se apaga"
+  priority: 2
+  clique: {subject: "farol", verb: "@tick"}   # solo se lee si está contigo
+  when:
+    - {type: "entity_has_component", entity: "farol", component: "encendido", value: true}
+    - {type: "component_compare", entity: "farol", component: "aceite", op: "lte", value: 0}
+  operators:
+    - {type: "TRANSFORM", entity: "farol", component: "encendido", old_value: true, new_value: false}
+  output: "El farol se apaga."
+- hyper_edge_id: "a_oscuras"
+  name: "Andar a oscuras"
+  priority: 1
+  clique: {verb: "@tick"}
+  when: *a_oscuras
+  operators:
+    - {type: "FLAG", flag: "turnos_a_oscuras", add: 1}
+  output: "Algo cruje en la oscuridad."
+- hyper_edge_id: "te_pierdes"
+  name: "Perderse en la mina"
+  clique: {verb: "@tick"}
+  when:
+    - {type: "flag_compare", flag: "turnos_a_oscuras", op: "gte", value: 5}
+  operators:
+    - {type: "FLAG", flag: "perdido", value: true}
+  output: "Das un paso en falso y ya no sabes volver. La abuela te encontrará por la mañana."

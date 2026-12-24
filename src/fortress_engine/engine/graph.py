@@ -18,6 +18,7 @@ from fortress_engine.engine.conditions import (
     TARGET,
     Condition,
     all_hold,
+    exclude_each_other,
     flag_is_not_set,
     flag_is_set,
     has_component,
@@ -812,7 +813,7 @@ def order_conflict(a: HyperEdge, b: HyperEdge) -> bool:
 
     They tie in :func:`rule_order`, share verb and target, and some command
     could match both: neither demands a different concrete participant or
-    place, nor the opposite of a flag the other needs.
+    place, nor has a condition that excludes one of the other.
     """
     if a.clique.verb == TICK:
         return False  # they all run
@@ -826,21 +827,11 @@ def order_conflict(a: HyperEdge, b: HyperEdge) -> bool:
         y = getattr(b.clique, field_name)
         if None not in (x, y) and "*" not in (x, y) and x != y:
             return False
-    return not (_needed_flags(a, True) & _needed_flags(b, False)) and not (
-        _needed_flags(a, False) & _needed_flags(b, True)
+    return not any(
+        exclude_each_other(x, y)
+        for x in (*a.clique.conditions(""), *a.when)
+        for y in (*b.clique.conditions(""), *b.when)
     )
-
-
-def _needed_flags(edge: HyperEdge, value: bool) -> set[str]:
-    """Return the flags that must have *value* for *edge* to apply."""
-    kind = "flag_is_set" if value else "flag_is_not_set"
-    return {
-        condition.params["flag"]
-        for condition in (*edge.clique.conditions(""), *edge.when)
-        if not isinstance(condition, dict)
-        and condition.type == kind
-        and "flag" in condition.params
-    }
 
 
 def _is_in_anchor_or_inventory(

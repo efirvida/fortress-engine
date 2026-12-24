@@ -1,0 +1,10 @@
+id: "mina"
+name: "Tres cristales"
+order: 1
+description: "La abuela quiere ver brillar otra vez los tres cristales de la mina. Habla con ella: te irá dando pistas."
+start_anchor: "cabana"
+goal:
+  conditions:
+    - {type: "flag_compare", flag: "cristales", op: "gte", value: 3}
+  output: "Los tres cristales se encienden a la vez y la mina entera brilla. Desde la cabaña, la abuela aplaude."
+carry_over: {inventory: [], flags: []}

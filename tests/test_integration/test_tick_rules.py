@@ -205,3 +205,8 @@ def test_equal_rules_do_not_conflict():
 def test_autoplay_does_not_try_to_say_them(clock):
     domain = ActionDomain(GameRuntime(str(clock.path), "episode-01"))
     assert {a.spec.verb for a in domain.actions if a.spec.kind != "move"} == {"usar", "tomar"}
+
+
+def test_what_is_carried_is_noticed(world):  # noqa: F811
+    world.write("episode-01/actions/a.yaml", [tick("{name} vibra.", subject="pala")])
+    assert world.play("esperar") == ["pala vibra."]

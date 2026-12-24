@@ -1,0 +1,40 @@
+# --- El cofre: al abrirlo, lo que hay dentro pasa a la habitación ------------
+- hyper_edge_id: "abrir_cofre"
+  name: "Abrir el cofre"
+  clique: {subject: "player", verb: "abrir", target: "cofre", instrument: "llave", component: {abierto: false}}
+  operators:
+    - {type: "TRANSFORM", entity: "cofre", component: "abierto", old_value: false, new_value: true}
+    - {type: "TRANSFER", entity: "@all", from_container: "cofre", to_container: "@anchor"}
+  output: "La cerradura cede. Sacas una cuerda y una aceitera."
+- hyper_edge_id: "abrir_cofre_abierto"
+  name: "Abrir el cofre otra vez"
+  clique: {subject: "player", verb: "abrir", target: "cofre", component: {abierto: true}}
+  output: "Ya está abierto, y vacío."
+- hyper_edge_id: "abrir_cofre_no"
+  name: "Abrir el cofre sin llave"
+  priority: -1
+  clique: {subject: "player", verb: "abrir", target: "cofre"}
+  output: "Está cerrado con llave. ¿Has hablado con la abuela?"
+
+# --- La cuerda: COMBINE no hace falta, basta con dejarla atada ---------------
+- hyper_edge_id: "atar_cuerda"
+  name: "Atar la cuerda"
+  clique: {subject: "player", verb: "atar", target: "cuerda", context: "gancho", carries: "cuerda"}
+  operators:
+    - {type: "TRANSFER", entity: "cuerda", from_container: "player", to_container: "gancho"}
+    - {type: "FLAG", flag: "cuerda_atada", value: true}
+  output: "La cuerda cae hasta el fondo del pozo."
+
+# --- La vagoneta: un contenedor que cuenta lo que lleva ----------------------
+- hyper_edge_id: "meter_cristal"
+  name: "Meter un cristal en la vagoneta"
+  clique: {subject: "player", verb: "meter", target: "*", context: "vagoneta", component: {cristal: true}}
+  operators:
+    - {type: "TRANSFER", entity: "*", from_container: "player", to_container: "vagoneta"}
+    - {type: "FLAG", flag: "cristales", add: 1}
+  output: "Dejas {name} en la vagoneta. Van {flag:cristales} de 3."
+- hyper_edge_id: "meter_otra_cosa"
+  name: "Meter otra cosa en la vagoneta"
+  priority: -1
+  clique: {subject: "player", verb: "meter", target: "*", context: "vagoneta"}
+  output: "Esa vagoneta es para los cristales."

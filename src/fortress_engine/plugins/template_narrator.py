@@ -52,6 +52,7 @@ DEFAULT_SPANISH_MESSAGES: dict[str, str] = {
     "error_output.forbids_item": "{passage_name} está sellada.",
     "error_output.requires_flag": "No puedes pasar por {passage_name} aún.",
     "error_output.forbids_flag": "{passage_name} está sellada.",
+    "error_output.condition": "No puedes pasar por {passage_name} aún.",
     "error_output.not_portable": "Usted no puede cargar con eso.",
     "error_output.too_heavy": "Sería demasiado peso.",
     "error_output.entity_not_found": "No se encuentra.",

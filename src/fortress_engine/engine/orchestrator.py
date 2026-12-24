@@ -1154,13 +1154,13 @@ class TurnOrchestrator:
                 if subject in (None, "player", protagonist_id)
                 else subject
             )
-            seen = actor is None or self._share_anchor(actor, protagonist_id)
+            seen = actor is None or self._is_present(actor, protagonist_id)
             executed = self._execute_operators(
                 rule.operators, protagonist_id, report=False
             )
             if executed is None:
                 continue
-            seen = seen or self._share_anchor(str(actor), protagonist_id)
+            seen = seen or self._is_present(str(actor), protagonist_id)
             if rule.output and seen:
                 self._emit(
                     ACTION_OUTPUT,
@@ -1182,11 +1182,11 @@ class TurnOrchestrator:
                 },
             )
 
-    def _share_anchor(self, one: str, other: str) -> bool:
-        """Tell whether two entities are in the same place."""
-        return (
-            self._state.get_entity(one).spatial_anchor
-            == self._state.get_entity(other).spatial_anchor
+    def _is_present(self, entity_id: str, protagonist_id: str) -> bool:
+        """Tell whether the protagonist has *entity_id* around or on them."""
+        return self._state.get_entity(entity_id).spatial_anchor in (
+            protagonist_id,
+            self._state.get_entity(protagonist_id).spatial_anchor,
         )
 
     def _emit_player_death(
