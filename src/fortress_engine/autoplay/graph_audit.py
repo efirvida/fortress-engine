@@ -19,6 +19,7 @@ from collections import deque
 from dataclasses import dataclass, field
 from typing import Any, TYPE_CHECKING
 
+from fortress_engine.engine.conditions import atoms
 from fortress_engine.entities.entity import GoalCondition, GoalConditions
 from fortress_engine.entities.loader import EntityLoader
 
@@ -555,6 +556,11 @@ class GraphAudit:
             for name in (edge.requires_flag, edge.forbids_flag, edge.revealed_by):
                 if name is not None:
                     flags.add(name)
+            flags.update(
+                atom.params["flag"]
+                for atom in atoms(edge.when)
+                if "flag" in atom.params
+            )
         for hyper_edge in hyper_edges:
             for operator in hyper_edge.operators:
                 if not isinstance(operator, dict):

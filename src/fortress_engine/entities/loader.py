@@ -149,12 +149,15 @@ class CliqueYAML(BaseModel):
 
 class HyperEdgeYAML(BaseModel):
     """Pydantic model for hyper edge YAML files."""
+    model_config = ConfigDict(extra="forbid")
+
     hyper_edge_id: str
     name: str
     priority: int
     clique: CliqueYAML
     operators: list[dict[str, Any]] = []
     output: str | None = None
+    when: list[dict[str, Any]] = []
 
 
 class MacroEdgeYAML(BaseModel):
@@ -183,6 +186,7 @@ class MacroEdgeYAML(BaseModel):
     open: bool = True
     crossing_text: str | None = None
     revealed_by: str | None = None
+    when: list[dict[str, Any]] = []
 
 
 class VocabularyYAML(BaseModel):
@@ -262,7 +266,7 @@ def _goal_condition_from_dict(d: dict[str, Any]) -> GoalCondition:
 
 
 def _goal_item_from_dict(item: dict[str, Any]) -> GoalCondition | dict[str, Any]:
-    """Convert a goal entry, recursing into ``and`` / ``or`` nodes."""
+    """Convert a condition, recursing into ``and`` / ``or`` nodes."""
     if "and" in item or "or" in item:
         return {
             key: [_goal_item_from_dict(child) for child in children]
@@ -333,6 +337,7 @@ def _hyper_edge_from_model(m: HyperEdgeYAML) -> HyperEdge:
         clique=_clique_from_model(m.clique),
         operators=list(m.operators),
         output=m.output,
+        when=[_goal_item_from_dict(item) for item in m.when],
     )
 
 
@@ -354,6 +359,7 @@ def _macro_edge_from_model(m: MacroEdgeYAML) -> MacroEdge:
         open=m.open,
         crossing_text=m.crossing_text,
         revealed_by=m.revealed_by,
+        when=[_goal_item_from_dict(item) for item in m.when],
     )
 
 

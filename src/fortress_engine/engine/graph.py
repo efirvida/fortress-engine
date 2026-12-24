@@ -12,6 +12,20 @@ from collections.abc import Iterator
 from dataclasses import dataclass, field
 from typing import Any, TYPE_CHECKING
 
+from fortress_engine.engine.conditions import (
+    ANCHOR,
+    PLAYER,
+    TARGET,
+    Condition,
+    all_hold,
+    flag_is_not_set,
+    flag_is_set,
+    has_component,
+    holds,
+    is_in,
+    is_not_in,
+)
+
 if TYPE_CHECKING:
     from fortress_engine.entities.entity import Entity, ParsedCommand
     from fortress_engine.engine.state import WorldState
@@ -71,6 +85,19 @@ class Clique:
     location: str | None = None
     carries: str | None = None
 
+    def conditions(self, subject_id: str) -> Iterator[Condition]:
+        """Yield what the state fields stand for (tdd.md §4.5)."""
+        if self.location is not None:
+            yield is_in(subject_id, self.location)
+        if self.carries is not None:
+            yield is_in(self.carries, subject_id)
+        if self.flag is not None:
+            yield flag_is_set(self.flag)
+        if self.flag_not is not None:
+            yield flag_is_not_set(self.flag_not)
+        for key, value in (self.component or {}).items():
+            yield has_component(TARGET, key, value)
+
 
 # ---------------------------------------------------------------------------
 # HyperEdge — micro action with a Clique gate
@@ -88,6 +115,7 @@ class HyperEdge:
         clique: Participation predicate.
         operators: List of operator dicts executed when the edge fires.
         output: Narration text emitted after operator execution.
+        when: Further conditions, in the language goals use.
     """
 
     hyper_edge_id: str
@@ -96,6 +124,7 @@ class HyperEdge:
     clique: Clique
     operators: list[dict[str, Any]] = field(default_factory=list)
     output: str | None = None
+    when: list[Condition] = field(default_factory=list)
 
 
 # ---------------------------------------------------------------------------
@@ -145,6 +174,7 @@ class MacroEdge:
             opened during play live in ``WorldState.opened_passages``.
         crossing_text: Text narrated when the passage is crossed.
         revealed_by: World flag that makes a hidden passage appear.
+        when: Further conditions, in the language goals use.
     """
 
     macro_edge_id: str
@@ -163,6 +193,39 @@ class MacroEdge:
     open: bool = True
     crossing_text: str | None = None
     revealed_by: str | None = None
+    when: list[Condition] = field(default_factory=list)
+
+    def gates(self) -> Iterator[tuple[str, dict[str, str], Condition]]:
+        """Yield ``(gate_code, data, condition)`` per gate, in order.
+
+        The text gate is apart: it depends on what the player says.
+        """
+        if self.requires_item is not None:
+            yield (
+                "requires_item",
+                {"required_item": self.requires_item},
+                is_in(self.requires_item, PLAYER),
+            )
+        if self.forbids_item is not None:
+            yield (
+                "forbids_item",
+                {"forbids_item": self.forbids_item},
+                is_not_in(self.forbids_item, PLAYER),
+            )
+        if self.requires_flag is not None:
+            yield (
+                "requires_flag",
+                {"required_flag": self.requires_flag},
+                flag_is_set(self.requires_flag),
+            )
+        if self.forbids_flag is not None:
+            yield (
+                "forbids_flag",
+                {"forbids_flag": self.forbids_flag},
+                flag_is_not_set(self.forbids_flag),
+            )
+        for condition in self.when:
+            yield "condition", {}, condition
 
 
 # ---------------------------------------------------------------------------
@@ -180,9 +243,9 @@ class MacroGateResult:
     Attributes:
         is_valid: ``True`` iff all gates passed.
         is_fatal: ``True`` iff a gate failed AND ``edge.death_message is not None``.
-        gate_code: Empty string when ``is_valid``; otherwise one of the five
-            flat codes: ``text_closed``, ``requires_item``, ``forbids_item``,
-            ``requires_flag``, ``forbids_flag``.
+        gate_code: Empty string when ``is_valid``; otherwise ``text_closed``,
+            ``requires_item``, ``forbids_item``, ``requires_flag``,
+            ``forbids_flag`` or ``condition`` (an entry of ``when``).
         data: Always carries ``passage_name``.  Also carries the relevant
             predicate value (``required_text``, ``required_item``,
             ``forbids_item``, ``required_flag``, ``forbids_flag``) and
@@ -385,6 +448,7 @@ class DualGraphEngine:
         - **flag**: must be ``True``.
         - **flag_not**: must be ``False`` or absent.
         - **component**: target entity ``components[key] == value``.
+        - **when**: every condition of the edge must hold.
         """
         clique = hyper_edge.clique
 
@@ -496,34 +560,11 @@ class DualGraphEngine:
         ):
             return False
 
-        # --- location / carries -----------------------------------------
-        if clique.location not in (None, subject.spatial_anchor):
-            return False
-        if clique.carries is not None and clique.carries not in {
-            e.entity_id for e in state.get_player_inventory(subject_id)
-        }:
-            return False
-
-        # --- flag -------------------------------------------------------
-        if clique.flag is not None:
-            if not state.get_flag(clique.flag):
-                return False
-
-        # --- flag_not ---------------------------------------------------
-        if clique.flag_not is not None:
-            if state.get_flag(clique.flag_not):
-                return False
-
-        # --- component --------------------------------------------------
-        if clique.component is not None:
-            if resolved_target_id is None:
-                return False
-            target_entity = state.get_entity(resolved_target_id)
-            for key, value in clique.component.items():
-                if target_entity.components.get(key) != value:
-                    return False
-
-        return True
+        # --- state ------------------------------------------------------
+        roles = {ANCHOR: subject.spatial_anchor, TARGET: resolved_target_id}
+        return all_hold(
+            (*clique.conditions(subject_id), *hyper_edge.when), state, roles
+        )
 
     def _names_participant(
         self,
@@ -613,7 +654,7 @@ class DualGraphEngine:
         the flat ``gate_code`` and ``data`` fields.
 
         Gates are evaluated uniformly, in order: text gate, item gates,
-        then flag gates.  Semantics are decided by which predicates the
+        flag gates, then ``when``.  Semantics are decided by which predicates the
         world creator sets, never by a connection type name.
 
         A plain edge with no predicates is always passable.
@@ -621,70 +662,30 @@ class DualGraphEngine:
         This is a pure query.  When the right text is said and every other
         gate passes, ``opens`` lists the passages the caller must open.
         """
-        protagonist_id = state.active_protagonist_id
-        inv = set(e.entity_id for e in state.get_player_inventory(protagonist_id))
-
-        is_fatal = edge.death_message is not None
-        passage = edge.passage_name
-
         # Text gate: a closed edge unlocks when the player says the right text.
         text_gate = self.try_text(edge, state, text)
         if not text_gate.is_valid:
             return text_gate
 
-        # Item gates.
-        if edge.requires_item is not None and edge.requires_item not in inv:
-            return MacroGateResult(
-                is_valid=False,
-                is_fatal=is_fatal,
-                gate_code="requires_item",
-                data=_gate_data(
-                    passage_name=passage,
-                    required_item=edge.requires_item,
-                    death_message=edge.death_message,
-                ),
-            )
-        if edge.forbids_item is not None and edge.forbids_item in inv:
-            return MacroGateResult(
-                is_valid=False,
-                is_fatal=is_fatal,
-                gate_code="forbids_item",
-                data=_gate_data(
-                    passage_name=passage,
-                    forbids_item=edge.forbids_item,
-                    death_message=edge.death_message,
-                ),
-            )
-
-        # Flag gates.
-        if edge.requires_flag is not None and not state.get_flag(edge.requires_flag):
-            return MacroGateResult(
-                is_valid=False,
-                is_fatal=is_fatal,
-                gate_code="requires_flag",
-                data=_gate_data(
-                    passage_name=passage,
-                    required_flag=edge.requires_flag,
-                    death_message=edge.death_message,
-                ),
-            )
-        if edge.forbids_flag is not None and state.get_flag(edge.forbids_flag):
-            return MacroGateResult(
-                is_valid=False,
-                is_fatal=is_fatal,
-                gate_code="forbids_flag",
-                data=_gate_data(
-                    passage_name=passage,
-                    forbids_flag=edge.forbids_flag,
-                    death_message=edge.death_message,
-                ),
-            )
+        roles = {ANCHOR: edge.from_anchor}
+        for gate_code, data, condition in edge.gates():
+            if not holds(condition, state, roles):
+                return MacroGateResult(
+                    is_valid=False,
+                    is_fatal=edge.death_message is not None,
+                    gate_code=gate_code,
+                    data=_gate_data(
+                        passage_name=edge.passage_name,
+                        death_message=edge.death_message,
+                        **data,
+                    ),
+                )
 
         return MacroGateResult(
             is_valid=True,
             is_fatal=False,
             gate_code="",
-            data={"passage_name": passage},
+            data={"passage_name": edge.passage_name},
             opens=text_gate.opens,
         )
 

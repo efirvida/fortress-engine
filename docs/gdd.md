@@ -438,7 +438,7 @@ Una Hiper-Arista solo se ejecuta si todos los miembros requeridos de la Clique e
 | `instrument` | La herramienta o arma usada. | Si se especifica, debe estar en el inventario de `subject` o en la anchor. |
 | `context` | Entidad contextual (ej: una segunda entidad `player_controlled` para puzles cooperativos). | Debe satisfacer la misma regla de presencia que `target`. |
 
-> **Abierto:** los predicados conviven hoy en tres dialectos (campos de la clique como `flag`/`flag_not`, predicados de las aristas Macro como `requires_flag`, y condiciones de goal) — ver #84.
+> Los campos `flag`, `flag_not`, `component`, `location` y `carries`, los `requires_*`/`forbids_*` de los pasajes y las metas comparten un solo lenguaje de condiciones. Para lo que no cabe en un campo corto («esta bandera **o** este objeto») está `when` — ver TDD §4.5.
 
 #### Comodín `"*"` para instrument
 

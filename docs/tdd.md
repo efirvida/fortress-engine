@@ -46,6 +46,7 @@ fortress-engine/
 │       │   ├── graph.py
 │       │   ├── state.py
 │       │   ├── operators.py
+│       │   ├── conditions.py
 │       │   ├── goal_evaluator.py
 │       │   └── episode_manager.py
 │       ├── entities/
@@ -174,6 +175,7 @@ class HyperEdge:
     clique: Clique                # Clique de Participación requerida
     operators: list[dict[str, Any]]  # secuencia de operadores atómicos (dicts, se castean a tipos concretos al ejecutar)
     output: str | None            # texto emitido como action_output al ejecutarse
+    when: list                    # más condiciones, todas obligatorias (§4.5)
 ```
 
 **Notas de implementación**:
@@ -212,6 +214,7 @@ class MacroEdge:
     death_message: str | None = None # fatal si un predicado falla; si no → bloqueado
     crossing_text: str | None = None # se narra al cruzar (T10)
     revealed_by: str | None = None   # bandera que hace aparecer el pasaje (T10)
+    when: list = field(default_factory=list)  # más condiciones (§4.5)
     open: bool = True                # estado INICIAL del pasaje; False = cerrado hasta decir requires_text
 ```
 
@@ -911,58 +914,34 @@ class WorldState:
         ...
 ```
 
-### 4.5 `engine/goal_evaluator.py` — Evaluador de Condiciones de Victoria
+### 4.5 `engine/conditions.py` — El lenguaje de condiciones
 
-**Responsabilidad**: Evalúa el árbol de condiciones de victoria de un episodio contra el `WorldState` actual. Soporta los 6 tipos de condiciones atómicas + composición `and`/`or` anidada (PRD 4.9, GDD 2.7).
+Metas, Hiper-Aristas y aristas Macro usan el mismo lenguaje y el mismo evaluador: `holds(condition, state, roles)` y `all_hold(conditions, state, roles)`. Evaluar no cambia nada.
 
-**Dependencias**:
-- `engine/state.py` — `WorldState`
+| Átomo | Se cumple si |
+|---|---|
+| `entity_in_room` (`entity`, `room`) | La entidad está en ese lugar, o la lleva encima si `room` es alguien |
+| `entity_not_in_room` (`entity`, `room`) | No está ahí (también si fue destruida o no existe) |
+| `entity_dead` (`entity`) | Su `spatial_anchor` es `None` |
+| `flag_is_set` / `flag_is_not_set` (`flag`) | La bandera está o no activa; una ausente cuenta como inactiva |
+| `entity_has_component` (`entity`, `component`, `value`) | Tiene ese componente con ese valor exacto; uno ausente nunca coincide |
 
-**Interfaz pública**:
+Se combinan con `{and: [...]}` y `{or: [...]}`, anidados sin límite. Un tipo desconocido nunca se cumple, y `validate` lo señala.
 
-```python
-class GoalEvaluator:
-    def __init__(self, conditions: GoalConditions) -> None:
-        """Inicializa el evaluador con las condiciones de victoria del episodio."""
-        self._conditions = conditions
+**Roles.** `entity` y `room` aceptan `player` (el protagonista activo). En `when` valen además `@anchor` (el lugar del sujeto o el origen del pasaje) y, solo en Hiper-Aristas, `@target` (la entidad sobre la que recae el comando).
 
-    def check(self, state: WorldState) -> bool:
-        """
-        Evalúa si se cumplen las condiciones de victoria.
-        Soporta las condiciones definidas en PRD 4.9 y su composición and/or.
+**`when`.** Hiper-Aristas y aristas Macro aceptan una lista de condiciones que deben cumplirse todas, además de sus campos cortos. En un pasaje, una que falla da el `gate_code` `condition`, y es fatal si hay `death_message`.
 
-        Tipos de condición:
-        - entity_in_room: entity.spatial_anchor == room
-        - entity_not_in_room: entity.spatial_anchor != room (incluye entity destruida)
-        - entity_dead: entity.spatial_anchor is None (TRANSFER a null)
-        - flag_is_set: state.get_flag(flag) == True
-        - flag_is_not_set: state.get_flag(flag) == False
-        - entity_has_component: entity.components[component] == value
-
-        Composición:
-        - {"and": [cond1, cond2, ...]} → todas deben cumplirse
-        - {"or": [cond1, cond2, ...]} → al menos una debe cumplirse
-        """
-        ...
-
-    def _evaluate_condition(self, condition: GoalCondition, state: WorldState) -> bool:
-        """Evalúa una condición atómica."""
-        ...
-
-    def _evaluate_composite(self, node: dict[str, Any], state: WorldState) -> bool:
-        """Evalúa un nodo compuesto (and/or) recursivamente."""
-        ...
-
-    @property
-    def output(self) -> str:
-        """Texto de victoria."""
-        return self._conditions.output
-
-    @property
-    def side_effects(self) -> list[dict]:
-        """Efectos adicionales al cumplir el goal."""
-        return self._conditions.side_effects
+```yaml
+when:
+  - or:
+      - { type: flag_is_set, flag: puente_bajado }
+      - { type: entity_in_room, entity: cuerda, room: player }
 ```
+
+**Campos cortos.** Son abreviaturas que se traducen a estas condiciones (`Clique.conditions()`, `MacroEdge.gates()`): `flag`, `flag_not`, `component`, `location` y `carries` en la clique; `requires_item`, `forbids_item`, `requires_flag` y `forbids_flag` en el pasaje. Quedan fuera los predicados sobre lo que dice el comando (`target`, `instrument*`, `context`, `requires_text`).
+
+`GoalEvaluator` (`engine/goal_evaluator.py`) une las condiciones de un episodio con su texto y efectos finales: `check(state)`, `output` y `side_effects`.
 
 ### 4.6 `engine/episode_manager.py` — Gestor de Episodios
 
@@ -1400,6 +1379,7 @@ class HyperEdgeYAML(BaseModel):
     clique: CliqueYAML
     operators: list[dict[str, Any]] = []
     output: str | None = None
+    when: list[dict[str, Any]] = []
 
 
 class CliqueYAML(BaseModel):

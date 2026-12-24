@@ -6,7 +6,15 @@ from collections import Counter
 from collections.abc import Iterator
 from typing import TYPE_CHECKING, Any
 
-from fortress_engine.engine.goal_evaluator import CONDITION_PARAMS
+from fortress_engine.engine.conditions import (
+    ANCHOR,
+    CONDITION_PARAMS,
+    ENTITY_PARAMS,
+    PLAYER,
+    TARGET,
+    Condition,
+    atoms,
+)
 from fortress_engine.engine.graph import (
     EVERYTHING,
     NOBODY,
@@ -14,7 +22,7 @@ from fortress_engine.engine.graph import (
     same_priority_conflict,
 )
 from fortress_engine.engine.operators import operator_from_dict
-from fortress_engine.entities.entity import Episode, GoalCondition
+from fortress_engine.entities.entity import Episode
 
 if TYPE_CHECKING:
     from fortress_engine.engine.graph import HyperEdge
@@ -118,6 +126,12 @@ def _episode_problems(
                     f"passage '{edge.macro_edge_id}' {field} "
                     f"'{value}' does not exist"
                 )
+        yield from _condition_problems(
+            f"passage '{edge.macro_edge_id}'",
+            edge.when,
+            known,
+            frozenset({PLAYER, ANCHOR}),
+        )
 
     seen: dict[tuple[str, str | None], list[HyperEdge]] = {}
     for he in loader.load_hyper_edges(ep.id):
@@ -133,8 +147,9 @@ def _episode_problems(
         rivals.append(he)
         yield from _action_problems(he, known)
 
-    for item in ep.goal.conditions:
-        yield from _goal_problems(item, known)
+    yield from _condition_problems(
+        "goal", ep.goal.conditions, known, frozenset({PLAYER})
+    )
     for op in ep.goal.side_effects:
         yield from _operator_problems("goal side effect", op, known)
 
@@ -156,6 +171,9 @@ def _action_problems(he: HyperEdge, known: set[str]) -> Iterator[str]:
             yield f"{label} {field} '{value}' does not exist"
     for op in he.operators:
         yield from _operator_problems(label, op, known)
+    yield from _condition_problems(
+        label, he.when, known, frozenset({PLAYER, ANCHOR, TARGET})
+    )
 
 
 def _operator_problems(
@@ -174,23 +192,25 @@ def _operator_problems(
             yield f"{label}: {op['type']} {field} '{value}' does not exist"
 
 
-def _goal_problems(
-    item: GoalCondition | dict[str, Any], known: set[str]
+def _condition_problems(
+    label: str,
+    conditions: list[Condition],
+    known: set[str],
+    roles: frozenset[str],
 ) -> Iterator[str]:
-    """Yield the problems of a goal condition or an and/or node."""
-    if isinstance(item, dict):
-        for children in item.values():
-            for child in children:
-                yield from _goal_problems(child, known)
-        return
-    if item.type not in CONDITION_PARAMS:
-        yield f"goal has unknown condition type '{item.type}'"
-        return
-    for name in CONDITION_PARAMS[item.type]:
-        if name not in item.params:
-            yield f"goal condition '{item.type}' lacks '{name}'"
-        elif name in ("entity", "room") and item.params[name] not in known:
-            yield (
-                f"goal condition '{item.type}' {name} "
-                f"'{item.params[name]}' does not exist"
-            )
+    """Yield the problems of *conditions*, which may name these *roles*."""
+    for atom in atoms(conditions):
+        if atom.type not in CONDITION_PARAMS:
+            yield f"{label} has unknown condition type '{atom.type}'"
+            continue
+        for name in CONDITION_PARAMS[atom.type]:
+            if name not in atom.params:
+                yield f"{label} condition '{atom.type}' lacks '{name}'"
+            elif (
+                name in ENTITY_PARAMS
+                and atom.params[name] not in known | roles
+            ):
+                yield (
+                    f"{label} condition '{atom.type}' {name} "
+                    f"'{atom.params[name]}' does not exist"
+                )
