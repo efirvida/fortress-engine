@@ -94,11 +94,20 @@ def test_slots_belong_to_their_world(repo):
 def test_a_failed_save_changes_nothing(repo):
     a, b = event("a"), event("b")
     head = save(repo, [a])
+    unstorable = event("c", turn=None)  # the column does not take NULL
     with pytest.raises(RepositoryError):
-        save(repo, [b, a], after=head)  # `a` is already stored
+        save(repo, [b, unstorable], after=head)
     assert repo.find_save("w", "1") == SavedGame(head, 1, 1, "f")
     # `b` was not left behind either: it can still be stored.
     assert repo.get_history(save(repo, [b], after=head)) == [a, b]
+
+
+def test_events_already_stored_are_not_written_twice(repo):
+    a, b, c = event("a"), event("b"), event("c")
+    first = save(repo, [a, b])
+    assert save(repo, [a], slot="2") == first - 1
+    assert repo.get_history(save(repo, [a, c], slot="3")) == [a, c]
+    assert repo.get_history(first) == [a, b]
 
 
 def test_a_game_without_events_is_rejected(repo):

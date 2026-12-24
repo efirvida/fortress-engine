@@ -586,6 +586,11 @@ class TurnOrchestrator:
   - **Qué se lee.** El `output`, si el `subject` está donde el protagonista, o lo lleva encima, antes o después de actuar. Ahí `{name}` y `{description}` son los del `subject`, o los del lugar si es el protagonista.
   - Si un operador falla, la regla no hace nada y no se dice nada.
   - No puede tener `target`, `context`, `instrument*` ni `component`: nadie ha nombrado nada. `validate` lo señala.
+- **T12 — Deshacer.** `DESHACER` devuelve la partida a justo antes del último turno que cambió algo del mundo, con su episodio, su protagonista activo y su número de turno.
+  - Los comandos que no cambian nada (mirar, un error, `GUARDAR`) no cuentan como paso.
+  - Se recuerdan los últimos `undo_levels` turnos (`world.yaml`, 10 por defecto) y solo durante la sesión; cargar una partida los olvida. Con 0 el comando no existe.
+  - También deshace una derrota. En `run`, morir no cierra la sesión mientras se pueda deshacer.
+  - Sin nada que deshacer, `error_output` con `nothing_to_undo`.
 
 ```yaml
 - hyper_edge_id: antorcha_se_gasta
@@ -611,6 +616,7 @@ El orquestador intercepta los siguientes comandos antes del parseo normal. Las p
 - `"TERMINAR"` → emite `game_over({ reason: "player_quit" })`.
 - `"CAMBIAR A <nombre>"` → busca entidad `player_controlled` con ese nombre, actualiza `active_protagonist_id`, emite `protagonist_switched` (comando prefijo — se recorta la surface).
 - `"ESPERAR"` → consume un turno (T6) y deja pasar el tiempo (T11).
+- `"DESHACER"` → vuelve a antes del último turno que cambió algo y emite `turn_undone` (T12).
 - `"GRUPO"` → emite `protagonists_listed`.
 
 **Output y binding genéricos (T1c)**:
@@ -1059,12 +1065,12 @@ class EpisodeManager:
         ...
 
     def transition_to_next(
-        self, current_episode_id: str, state: WorldState, current_graph: DualGraphEngine
+        self, current_episode_id: str, state: WorldState
     ) -> DualGraphEngine | None:
         """
         Transiciona al próximo episodio (PRD 4.9, GDD 2.7).
         - Aplica carry_over (inventario y flags).
-        - Descarga el grafo actual.
+        - Deja el grafo anterior intacto: DESHACER puede volver a él (T12).
         - Carga el grafo del próximo episodio.
         - Emite episode_transition, episode_started.
         - Retorna el nuevo DualGraphEngine, o None si no hay próximo episodio.
@@ -1094,10 +1100,6 @@ class EpisodeManager:
         permite consultar episodios no disponibles. ID desconocido: KeyError
         con args == (episode_id,).
         """
-        ...
-
-    def unload_graph(self, graph: DualGraphEngine) -> None:
-        """Libera la memoria del grafo actual."""
         ...
 ```
 
@@ -1300,6 +1302,7 @@ Errores: `RepositoryError` y sus subclases `CorruptEventError(event_id, cause)` 
 
 - **P1 — Una partida es una lista de eventos.** Empieza por `episode_started` y contiene todo lo que cambia el `WorldState`: los 6 eventos de cambio de estado, `episode_started`, `episode_transition` y `protagonist_switched`. `action_resolved` con efectos se guarda como auditoría y el replay lo omite. Un cambio de estado sin evento es un defecto.
 - **P2 — El log solo crece y es una cadena.** Cada evento apunta al anterior y una ranura apunta al último. Cargar una partida antigua y seguir jugando abre una rama; las demás ranuras no cambian.
+- **P2b — Deshacer no borra nada guardado.** La partida vuelve al evento anterior y lo que venga después abre una rama, como al cargar. Un evento ya guardado no se escribe dos veces.
 - **P3 — Se escribe al guardar.** Los eventos esperan en memoria hasta `GUARDAR`, que los escribe junto con la ranura en una sola transacción. Lo no guardado se pierde al salir.
 - **P4 — Cargar es reproducir.** El replay parte de un mundo recién leído, no emite nada por el bus y usa el mismo código que el juego para entrar y salir de episodios. Al terminar se cambian a la vez estado, grafo y meta. No hay snapshots: reproducir cuesta lo que cuesta leer los YAML.
 - **P5 — Los fallos se dicen.** Guardar y cargar son llamadas directas, no handlers del bus: un error emite `error_output` (`save_failed`, `load_failed`, `save_incompatible`, `missing_slot`, `invalid_slot`, `no_repository`), la partida en curso queda como estaba y se puede volver a guardar.
@@ -1961,7 +1964,7 @@ Este flujo describe lo que ocurre cuando el motor carga un mundo (PRD 4.8, GDD 2
 ### Paso a paso
 
 1. **Leer `world.yaml`**
-   - Cargar configuración global: `world_id`, `name`, `language`, `protagonists`, `defeat_flag`, `imports`, `parser`, `narrator`. `world.yaml` NO contiene una lista de episodios.
+   - Cargar configuración global: `world_id`, `name`, `language`, `protagonists`, `defeat_flag`, `undo_levels`, `imports`, `parser`, `narrator`. `world.yaml` NO contiene una lista de episodios.
    - Validar con Pydantic.
    - Los episodios se cargan aparte (`EntityLoader.load_episodes`, `entities/loader.py`), únicamente desde `episodes/*.yaml` (un archivo por episodio).
 

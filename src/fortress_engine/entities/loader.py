@@ -15,7 +15,7 @@ from pathlib import Path
 from typing import Any, cast
 
 import yaml
-from pydantic import BaseModel, ConfigDict, ValidationError, field_validator
+from pydantic import BaseModel, ConfigDict, Field, ValidationError, field_validator
 
 from fortress_engine.entities.entity import (
     CarryOver,
@@ -95,7 +95,8 @@ class WorldYAML(BaseModel):
 
     ``protagonists`` lists the ids of the player-controlled entities, defined
     in ``shared/``; the first one starts active.  ``defeat_flag`` names the
-    flag that means the game is lost (tdd.md §4.1, rule T4).  ``imports``
+    flag that means the game is lost (tdd.md §4.1, rule T4).  ``undo_levels``
+    is how many turns the player can undo, 0 for none (rule T12).  ``imports``
     lists action libraries to add to every episode (tdd.md §3.2).
     """
     world_id: str
@@ -103,6 +104,7 @@ class WorldYAML(BaseModel):
     language: str = "es"
     protagonists: list[str] = []
     defeat_flag: str = "player_dead"
+    undo_levels: int = Field(default=10, ge=0)
     imports: list[str] = []
     parser: str | PluginConfigYAML = PluginConfigYAML(plugin="classic")  # type: ignore[assignment]
     narrator: str | PluginConfigYAML = PluginConfigYAML(plugin="template")  # type: ignore[assignment]

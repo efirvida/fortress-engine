@@ -137,6 +137,7 @@ Señales que no afectan la simulación pero son relevantes para la experiencia d
 |--------|----------------|---------|
 | `game_saved` | Al completar una operación de guardado | `{ save_slot, turn_number }` |
 | `game_loaded` | Al restaurar un estado desde guardado | `{ save_slot, turn_number }` |
+| `turn_undone` | Al deshacer el último turno que cambió algo. `command` es lo que se deshace | `{ command, turn_number }` |
 | `protagonist_switched` | Cuando el jugador ejecuta `CAMBIAR A <nombre>` | `{ from_protagonist_id, to_protagonist_id }` |
 | `save_replay_started` | Al iniciar la reproducción de un event log (load por event sourcing) | `{ save_slot, turn_number }` |
 | `save_replay_ended` | Al finalizar la reproducción del event log | `{ save_slot, turn_number }` |

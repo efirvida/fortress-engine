@@ -89,6 +89,7 @@ class GameRuntime:
         self.state = session.state
         self.bus = session.event_bus
         self.orchestrator = session.orchestrator
+        self.orchestrator.undo_levels = 0  # checkpoints do that job here
         self.graph = self.orchestrator._graph
         self.parser = self.orchestrator._parser
         self.narrator = session.narrator

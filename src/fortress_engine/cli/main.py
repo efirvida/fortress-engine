@@ -222,7 +222,18 @@ def cmd_run(args: argparse.Namespace) -> None:
                 break
 
             # Execute turn
-            bundle.orchestrator.execute_turn(line)
+            orchestrator = bundle.orchestrator
+            orchestrator.execute_turn(line)
+
+            # A death can be undone; leaving and winning end the session.
+            if (
+                ending_events
+                and ending_events[-1].payload.get("reason") == "player_death"
+                and orchestrator.can_undo
+            ):
+                ending_events.clear()
+                undo = orchestrator._system_commands()["undo"][0]
+                print(f"(Escribe {undo.upper()} para volver atrás.)")
     except SystemExit:
         raise
     except Exception as e:

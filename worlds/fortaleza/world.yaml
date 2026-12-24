@@ -21,3 +21,5 @@ narrator:
       game_completed: FIN
 protagonists:
 - hero
+# El juego original no dejaba deshacer.
+undo_levels: 0

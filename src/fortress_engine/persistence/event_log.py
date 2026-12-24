@@ -126,6 +126,15 @@ class EventSourcingSaveSystem:
         if is_persistable(event):
             self._unsaved.append(event)
 
+    def bookmark(self) -> tuple[int | None, list[EngineEvent]]:
+        """Return the current point of the game, for :meth:`go_back`."""
+        return self._head, list(self._unsaved)
+
+    def go_back(self, point: tuple[int | None, list[EngineEvent]]) -> None:
+        """Forget what happened after *point*; what was stored stays stored."""
+        self._head = point[0]
+        self._unsaved = list(point[1])
+
     def save(self, slot: str, turn_number: int) -> None:
         """Store the current game in *slot*.
 

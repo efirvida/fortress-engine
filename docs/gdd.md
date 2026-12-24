@@ -775,7 +775,7 @@ PASO 11: EVALUAR CONDICIONES DE VICTORIA/DERROTA
         to_episode_id: next_episode.id,
         carry_over_applied: transferir_carry_over(episode.carry_over)
       })
-      descargar_grafo_actual()
+      dejar_grafo_actual()
       cargar_grafo(next_episode)
       TELEPORT(jugador, _limbo, next_episode.start_anchor)
       EMITIR episode_started({ episode_id: next_episode.id, ... })
@@ -893,8 +893,8 @@ episodio_actual.completado
   ├─ carry_over.inventory  → ¿qué ítems se transfieren?
   ├─ carry_over.flags      → ¿qué banderas se transfieren?
   │
-  ├─ descargar grafo del episodio actual
-  │   (rooms, ítems, NPCs, Hiper-Aristas se liberan de memoria)
+  ├─ dejar el grafo del episodio actual
+  │   (rooms, ítems, NPCs, Hiper-Aristas dejan de estar activos)
   │
   ├─ cargar grafo del próximo episodio
   │   (nuevas rooms, ítems, NPCs, Hiper-Aristas desde archivos YAML)
@@ -919,7 +919,7 @@ Al cargar un mundo:
 
 Para Fortaleza: solo `episode-01` está disponible al inicio. Al completarlo, `episode-02` se desbloquea y la transición es automática (porque la lista de `episodes` tiene orden secuencial).
 
-**Gestión de memoria**: El motor solo mantiene en memoria el grafo del episodio activo. Durante una transición, el grafo del episodio completado se descarga completamente antes de cargar el grafo del episodio siguiente. Esto:
+**Gestión de memoria**: El grafo activo es siempre el del episodio en curso. Los anteriores se sueltan solos cuando ya no se puede deshacer hasta ellos (tdd.md §4.1, T12).
 - Minimiza el uso de memoria (solo ~55 nodos Macro en el peor caso para Fortaleza)
 - Evita conflictos de identificadores entre episodios (room-01 puede existir en ambos episodios sin colisión)
 - Simplifica el modelo mental: el motor siempre opera sobre un solo grafo de mundo en cada momento
@@ -1263,7 +1263,7 @@ narrator:
 ```
 
 > El cargador (`WorldYAML`) solo lee `world_id`, `name`, `language`, `protagonists`,
-> `defeat_flag`, `imports`, `parser` y `narrator`; las demás claves (`version`, `author`, `description`) son
+> `defeat_flag`, `undo_levels`, `imports`, `parser` y `narrator`; las demás claves (`version`, `author`, `description`) son
 > informativas y se ignoran. Los episodios **no** van en `world.yaml`: cada uno
 > vive en `episodes/<id>.yaml` (ver Paso 9). `max_weight` se define en el
 > protagonista (`shared/player.yaml`, Paso 3), no en `world.yaml`.

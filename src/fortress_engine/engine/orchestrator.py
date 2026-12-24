@@ -12,8 +12,8 @@ always a list — no singleton assumptions.
 from __future__ import annotations
 
 import re
-from dataclasses import replace
-from typing import TYPE_CHECKING
+from dataclasses import dataclass, replace
+from typing import TYPE_CHECKING, Any
 
 from fortress_engine.entities.entity import Entity, ParsedCommand
 from fortress_engine.engine.graph import (
@@ -50,6 +50,7 @@ from fortress_engine.events.event_types import (
     PROTAGONIST_SWITCHED,
     TURN_STARTED,
     TURN_ENDED,
+    TURN_UNDONE,
     EngineEvent,
 )
 from fortress_engine.persistence.repository import (
@@ -93,6 +94,7 @@ DEFAULT_SYSTEM_COMMANDS: dict[str, list[str]] = {
     "group":  ["grupo", "group"],
     "switch": ["cambiar a"],   # prefix command
     "inventory": ["inventario", "inventory"],
+    "undo":   ["deshacer", "undo"],
 }
 
 
@@ -125,6 +127,17 @@ def _parse_save_slot(
     return "1"  # pragma: no cover — only called for save/load commands
 
 
+@dataclass(frozen=True)
+class _Moment:
+    """The game right before a turn, to be able to come back."""
+
+    command: str
+    state: dict[str, Any]
+    graph: DualGraphEngine
+    goal_evaluator: GoalEvaluator
+    bookmark: tuple[int | None, list[EngineEvent]] | None
+
+
 class TurnOrchestrator:
     """Synchronous turn loop: parse → validate → execute → emit → evaluate."""
 
@@ -141,6 +154,7 @@ class TurnOrchestrator:
         vocabulary: "Vocabulary | None" = None,
         world_id: str = "",
         defeat_flag: str = "player_dead",
+        undo_levels: int = 10,
     ) -> None:
         self._state = state
         self._graph = graph
@@ -157,6 +171,9 @@ class TurnOrchestrator:
         # The ambiguous command the next input may clear up (tdd.md §3.7).
         # With the names to choose from, by the value each one stands for.
         self._question: tuple[ParsedCommand, dict[str, str]] | None = None
+        # How many turns can be undone; 0 takes the command away.
+        self.undo_levels = undo_levels
+        self._past: list[_Moment] = []
 
     # ------------------------------------------------------------------
     # Vocabulary accessors
@@ -176,13 +193,15 @@ class TurnOrchestrator:
 
     def _system_commands(self) -> dict[str, list[str]]:
         """Return system command surface map from vocabulary or default."""
-        if self._vocabulary is None or not self._vocabulary.system_commands:
-            return dict(DEFAULT_SYSTEM_COMMANDS)
-        result = dict(self._vocabulary.system_commands)
+        result: dict[str, list[str]] = {}
+        if self._vocabulary is not None:
+            result = dict(self._vocabulary.system_commands)
         # Ensure all canonical kinds are present (fill from defaults)
         for kind, surfaces in DEFAULT_SYSTEM_COMMANDS.items():
             if kind not in result or not result[kind]:
                 result[kind] = list(surfaces)
+        if not self.undo_levels:
+            del result["undo"]
         return result
 
     # ------------------------------------------------------------------
@@ -190,6 +209,65 @@ class TurnOrchestrator:
     # ------------------------------------------------------------------
 
     def execute_turn(self, raw_text: str) -> None:
+        """Run one turn, remembering how to undo it if it changed anything."""
+        if (
+            not self.undo_levels
+            or self._detect_system_command(raw_text) in ("undo", "load")
+        ):
+            self._run_turn(raw_text)
+            return
+        before = _Moment(
+            raw_text.strip(),
+            self._state.to_dict(),
+            self._graph,
+            self._goal_evaluator,
+            self._save_system.bookmark() if self._save_system else None,
+        )
+        self._run_turn(raw_text)
+        after = self._state.to_dict()
+        if after | {"turn_number": 0} != before.state | {"turn_number": 0}:
+            self._past.append(before)
+            del self._past[:-self.undo_levels]
+
+    @property
+    def can_undo(self) -> bool:
+        """Tell whether there is a turn to undo."""
+        return bool(self._past)
+
+    def undo(self) -> bool:
+        """Go back to before the last turn that changed anything."""
+        state = self._state
+        if not self._past:
+            self._emit(
+                ERROR_OUTPUT,
+                {
+                    "error_code": "nothing_to_undo",
+                    "data": {},
+                    "protagonist_id": state.active_protagonist_id,
+                },
+            )
+            return False
+        moment = self._past.pop()
+        was = self._whereabouts()
+        state.replace_with(WorldState.from_dict(moment.state))
+        self._graph = moment.graph
+        self._goal_evaluator = moment.goal_evaluator
+        if self._save_system is not None and moment.bookmark is not None:
+            self._save_system.go_back(moment.bookmark)
+        self._emit(
+            TURN_UNDONE,
+            {"command": moment.command, "turn_number": state.turn_number},
+        )
+        if self._whereabouts() != was:
+            self._show_where()
+        return True
+
+    def _whereabouts(self) -> tuple[str, str | None]:
+        """Return who the player controls and where they are."""
+        hero = self._state.active_protagonist_id
+        return hero, self._state.get_entity(hero).spatial_anchor
+
+    def _run_turn(self, raw_text: str) -> None:
         """Run one complete turn cycle (14 steps)."""
         state = self._state
         protagonists = state.player_controlled_entities
@@ -589,7 +667,7 @@ class TurnOrchestrator:
 
         # Try transitioning to next episode.
         new_graph = self._episode_manager.transition_to_next(
-            self._state.current_episode_id, self._state, self._graph
+            self._state.current_episode_id, self._state
         )
 
         if new_graph is None:
@@ -1002,7 +1080,13 @@ class TurnOrchestrator:
         self._emit(
             GAME_LOADED, {"save_slot": slot, "turn_number": state.turn_number}
         )
-        # Show the player where the game was left.
+        self._past.clear()
+        self._show_where()
+        return True
+
+    def _show_where(self) -> None:
+        """Tell the player where they are after a jump in time."""
+        state = self._state
         anchor = state.get_entity(state.active_protagonist_id).spatial_anchor
         if anchor is not None and state.entity_exists(anchor):
             self._emit(
@@ -1015,7 +1099,6 @@ class TurnOrchestrator:
                     "protagonist_id": state.active_protagonist_id,
                 },
             )
-        return True
 
     def _saving_failed(self, error_code: str, **data: Any) -> bool:
         self._emit(
@@ -1104,6 +1187,10 @@ class TurnOrchestrator:
                         "protagonist_id": protagonist_id,
                     },
                 )
+            return
+
+        if kind == "undo":
+            self.undo()
             return
 
         if kind == "wait":

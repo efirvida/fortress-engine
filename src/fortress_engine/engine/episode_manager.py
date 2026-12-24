@@ -169,7 +169,6 @@ class EpisodeManager:
         self,
         current_episode_id: str,
         state: WorldState,
-        current_graph: DualGraphEngine,
     ) -> DualGraphEngine | None:
         """Transition from *current_episode_id* to the next episode.
 
@@ -192,10 +191,7 @@ class EpisodeManager:
         # 1. Apply the current episode's carry_over.
         self.leave_episode(current_episode_id, state)
 
-        # 2. Unload the current graph.
-        self.unload_graph(current_graph)
-
-        # 3. Emit episode_transition (before loading the new episode).
+        # 2. Emit episode_transition (before loading the new episode).
         self._event_bus.emit(
             EngineEvent.create(
                 EPISODE_TRANSITION,
@@ -288,9 +284,3 @@ class EpisodeManager:
         from fortress_engine.engine.goal_evaluator import GoalEvaluator
 
         return GoalEvaluator(self._episodes[episode_id].goal)
-
-    def unload_graph(self, graph: DualGraphEngine) -> None:
-        """Clear the graph's internal data structures."""
-        graph._anchors.clear()
-        graph._macro_edges.clear()
-        graph._hyper_edges.clear()

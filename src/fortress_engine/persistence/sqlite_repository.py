@@ -67,6 +67,15 @@ class SQLiteWorldStateRepository(WorldStateRepository):
         head = after
         with self._transaction() as session:
             for event in events:
+                # After an undo, events of an earlier save may come again.
+                stored = session.scalar(
+                    select(EventLog.id).where(
+                        EventLog.event_id == str(event.event_id)
+                    )
+                )
+                if stored is not None:
+                    head = stored
+                    continue
                 row = EventLog(
                     parent_id=head,
                     event_id=str(event.event_id),
