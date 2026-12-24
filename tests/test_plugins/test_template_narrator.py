@@ -5,7 +5,7 @@ Verify the data-driven narrator:
   unrelated/unknown events → None,
   idempotent initialize, template overrides,
   language default/override, payload-key fallback,
-  world_state None path, room description lookup,
+  view None path, room description lookup,
   inventory formatting.
 
 All tests follow Strict TDD: RED first (this file), then GREEN.
@@ -13,6 +13,7 @@ All tests follow Strict TDD: RED first (this file), then GREEN.
 
 import pytest
 
+from fortress_engine.engine.perception import perceive
 from fortress_engine.entities.entity import Entity
 from fortress_engine.engine.state import WorldState
 from fortress_engine.events.event_bus import EventBus
@@ -192,7 +193,7 @@ def test_handle_entity_entered():
         },
     )
 
-    result = narrator.handle_event(event, world)
+    result = narrator.handle_event(event, perceive(world))
     assert result is not None
     assert isinstance(result, str)
     assert len(result) > 0
@@ -214,7 +215,7 @@ def test_handle_action_output():
         },
     )
 
-    result = narrator.handle_event(event, world)
+    result = narrator.handle_event(event, perceive(world))
     assert result is not None
     assert "Tomas la llave" in result
 
@@ -235,7 +236,7 @@ def test_handle_error_output():
         },
     )
 
-    result = narrator.handle_event(event, world)
+    result = narrator.handle_event(event, perceive(world))
     assert result is not None
     assert "No entiendes cómo hacer" in result
     assert "xyzzy" in result
@@ -257,7 +258,7 @@ def test_handle_episode_completed():
         },
     )
 
-    result = narrator.handle_event(event, world)
+    result = narrator.handle_event(event, perceive(world))
     assert result is not None
     assert "Victoria" in result
 
@@ -274,7 +275,7 @@ def test_handle_game_over():
         {"reason": "player_death", "turn_number": 1},
     )
 
-    result = narrator.handle_event(event, world)
+    result = narrator.handle_event(event, perceive(world))
     assert result is not None
     assert isinstance(result, str)
     assert len(result) > 0
@@ -292,7 +293,7 @@ def test_handle_system_message():
         {"code": "game_saved", "data": {"slot": "slot_1"}},
     )
 
-    result = narrator.handle_event(event, world)
+    result = narrator.handle_event(event, perceive(world))
     assert result is not None
     assert "Partida guardada" in result
     assert "slot_1" in result
@@ -315,7 +316,7 @@ def test_handle_entity_described():
         },
     )
 
-    result = narrator.handle_event(event, world)
+    result = narrator.handle_event(event, perceive(world))
     assert result is not None
     assert "Una sala oscura" in result
 
@@ -337,7 +338,7 @@ def test_handle_item_examined():
         },
     )
 
-    result = narrator.handle_event(event, world)
+    result = narrator.handle_event(event, perceive(world))
     assert result is not None
     assert "Una llave oxidada" in result
 
@@ -354,7 +355,7 @@ def test_handle_inventory_listed():
         {"items": "Rusty Key, Sword", "protagonist_id": "hero"},
     )
 
-    result = narrator.handle_event(event, world)
+    result = narrator.handle_event(event, perceive(world))
     assert result is not None
     assert isinstance(result, str)
     assert len(result) > 0
@@ -382,7 +383,7 @@ def test_handle_entity_transferred_returns_none():
         },
     )
 
-    result = narrator.handle_event(event, world)
+    result = narrator.handle_event(event, perceive(world))
     assert result is None
 
 
@@ -395,7 +396,7 @@ def test_handle_unknown_event_returns_none():
 
     event = _make_event("garbage_event_type", {})
 
-    result = narrator.handle_event(event, world)
+    result = narrator.handle_event(event, perceive(world))
     assert result is None
 
 
@@ -418,7 +419,7 @@ def test_template_override_game_over():
         {"reason": "player_death", "turn_number": 1},
     )
 
-    result = narrator.handle_event(event, world)
+    result = narrator.handle_event(event, perceive(world))
     assert result is not None
     assert "GAME OVER" in result
 
@@ -437,7 +438,7 @@ def test_template_override_inventory():
         {"items": "Rusty Key", "protagonist_id": "hero"},
     )
 
-    result = narrator.handle_event(event, world)
+    result = narrator.handle_event(event, perceive(world))
     assert result is not None
     assert "Llevas:" in result
 
@@ -459,7 +460,7 @@ def test_action_output_missing_text_falls_back():
         {"hyper_edge_id": "h1", "protagonist_id": "hero"},
     )
 
-    result = narrator.handle_event(event, world)
+    result = narrator.handle_event(event, perceive(world))
     assert result is not None
     assert isinstance(result, str)
     assert len(result) > 0
@@ -477,7 +478,7 @@ def test_error_output_unknown_code_falls_back():
         {"error_code": "bogus_code_xyz", "data": {}, "protagonist_id": "hero"},
     )
 
-    result = narrator.handle_event(event, world)
+    result = narrator.handle_event(event, perceive(world))
     assert result is not None
     assert isinstance(result, str)
     assert len(result) > 0
@@ -499,7 +500,7 @@ def test_entity_entered_missing_entity_name_falls_back():
         },
     )
 
-    result = narrator.handle_event(event, world)
+    result = narrator.handle_event(event, perceive(world))
     assert result is not None
     assert isinstance(result, str)
     assert len(result) > 0
@@ -517,7 +518,7 @@ def test_entity_described_missing_description_falls_back():
         {"entity_id": "room_a", "protagonist_id": "hero"},
     )
 
-    result = narrator.handle_event(event, world)
+    result = narrator.handle_event(event, perceive(world))
     assert result is not None
     assert isinstance(result, str)
     assert len(result) > 0
@@ -535,7 +536,7 @@ def test_episode_completed_missing_victory_text_falls_back():
         {"episode_id": "episode-01", "carry_over": {"inventory": [], "flags": []}},
     )
 
-    result = narrator.handle_event(event, world)
+    result = narrator.handle_event(event, perceive(world))
     assert result is not None
     assert isinstance(result, str)
     assert len(result) > 0
@@ -550,7 +551,7 @@ def test_system_message_missing_code_falls_back():
 
     event = _make_event(SYSTEM_MESSAGE, {})
 
-    result = narrator.handle_event(event, world)
+    result = narrator.handle_event(event, perceive(world))
     assert result is not None
     assert isinstance(result, str)
     assert len(result) > 0
@@ -568,7 +569,7 @@ def test_entity_examined_missing_description_falls_back():
         {"entity_id": "rusty_key", "entity_name": "Rusty Key", "protagonist_id": "hero"},
     )
 
-    result = narrator.handle_event(event, world)
+    result = narrator.handle_event(event, perceive(world))
     assert result is not None
     assert isinstance(result, str)
     assert len(result) > 0
@@ -586,7 +587,7 @@ def test_inventory_listed_missing_items_falls_back():
         {"protagonist_id": "hero"},
     )
 
-    result = narrator.handle_event(event, world)
+    result = narrator.handle_event(event, perceive(world))
     assert result is not None
     assert isinstance(result, str)
     assert len(result) > 0
@@ -597,8 +598,8 @@ def test_inventory_listed_missing_items_falls_back():
 # ===================================================================
 
 
-def test_handle_event_with_world_state_none():
-    """handle_event with world_state=None does not crash and returns text."""
+def test_handle_event_without_a_view():
+    """handle_event with view=None does not crash and returns text."""
     narrator = TemplateNarrator()
     bus = EventBus()
     narrator.initialize(bus)
@@ -614,14 +615,14 @@ def test_handle_event_with_world_state_none():
         },
     )
 
-    result = narrator.handle_event(event, world_state=None)
+    result = narrator.handle_event(event, view=None)
     assert result is not None
     assert isinstance(result, str)
     assert len(result) > 0
 
 
-def test_bus_handler_called_with_none_world_state():
-    """When event is delivered via bus, the handler receives world_state=None
+def test_bus_handler_called_without_a_view():
+    """When event is delivered via bus, the handler receives view=None
     and does not crash."""
     bus = EventBus()
     narrator = TemplateNarrator()
@@ -632,7 +633,7 @@ def test_bus_handler_called_with_none_world_state():
         {"hyper_edge_id": "h1", "text": "Test.", "protagonist_id": "hero"},
     )
 
-    # Emit through bus — the bus handler passes world_state=None
+    # Emit through bus — the bus handler passes view=None
     bus.emit(event)
 
     # Manual call with None should also work
@@ -642,12 +643,12 @@ def test_bus_handler_called_with_none_world_state():
 
 
 # ===================================================================
-# Room description lookup via world_state
+# Room description lookup
 # ===================================================================
 
 
 def test_entity_entered_includes_room_description():
-    """entity_entered uses world_state to look up room description."""
+    """entity_entered carries the room description."""
     narrator = TemplateNarrator()
     world = _make_world()
     bus = EventBus()
@@ -664,7 +665,7 @@ def test_entity_entered_includes_room_description():
         },
     )
 
-    result = narrator.handle_event(event, world)
+    result = narrator.handle_event(event, perceive(world))
     assert result is not None
     # The text should include the room name from the template
     assert isinstance(result, str)
@@ -688,7 +689,7 @@ def test_inventory_listed_formats_items():
         {"items": "Rusty Key, Sword", "protagonist_id": "hero"},
     )
 
-    result = narrator.handle_event(event, world)
+    result = narrator.handle_event(event, perceive(world))
     assert result is not None
     # The result should contain the items
     assert "Rusty Key" in result
@@ -714,7 +715,7 @@ def test_unhandled_narration_event_returns_none():
         {"entity_id": "x", "from_container_id": "a", "to_container_id": "b"},
     )
 
-    result = narrator.handle_event(event, world)
+    result = narrator.handle_event(event, perceive(world))
     assert result is None
 
 
@@ -735,7 +736,7 @@ def test_error_output_by_error_code():
         {"error_code": "too_heavy", "data": {}, "protagonist_id": "hero"},
     )
 
-    result = narrator.handle_event(event, world)
+    result = narrator.handle_event(event, perceive(world))
     assert result is not None
     assert "Sería demasiado peso" in result
 
@@ -752,7 +753,7 @@ def test_error_output_data_placeholders():
         {"error_code": "missing_slot", "data": {"slot": "slot_2"}, "protagonist_id": "hero"},
     )
 
-    result = narrator.handle_event(event, world)
+    result = narrator.handle_event(event, perceive(world))
     assert result is not None
     assert "slot_2" in result
     assert "No hay partida guardada" in result
@@ -770,7 +771,7 @@ def test_error_output_no_message_key():
         {"error_code": "not_portable", "data": {"entity_id": "rock"}, "protagonist_id": "hero"},
     )
 
-    result = narrator.handle_event(event, world)
+    result = narrator.handle_event(event, perceive(world))
     assert result is not None
     assert "Usted no puede cargar con eso" in result
 
@@ -789,7 +790,7 @@ def test_error_output_custom_messages():
         {"error_code": "no_action", "data": {"verb": "xyzzy"}, "protagonist_id": "hero"},
     )
 
-    result = narrator.handle_event(event, world)
+    result = narrator.handle_event(event, perceive(world))
     assert result is not None
     assert "Cannot" in result
     assert "xyzzy" in result
@@ -808,7 +809,7 @@ def test_error_output_format_no_crash():
         {"error_code": "missing_slot", "data": {}, "protagonist_id": "hero"},
     )
 
-    result = narrator.handle_event(event, world)
+    result = narrator.handle_event(event, perceive(world))
     assert result is not None
     assert isinstance(result, str)
     assert len(result) > 0
@@ -831,7 +832,7 @@ def test_system_message_by_code():
         {"code": "game_loaded", "data": {"slot": "slot_2"}},
     )
 
-    result = narrator.handle_event(event, world)
+    result = narrator.handle_event(event, perceive(world))
     assert result is not None
     assert "Partida cargada" in result
     assert "slot_2" in result
@@ -849,7 +850,7 @@ def test_system_message_code_only_no_message_backcompat():
         {"code": "protagonist_switched", "data": {"name": "Hero"}},
     )
 
-    result = narrator.handle_event(event, world)
+    result = narrator.handle_event(event, perceive(world))
     assert result is not None
     assert "Ahora controlas a" in result
     assert "Hero" in result
@@ -867,7 +868,7 @@ def test_system_message_unknown_code_fallback():
         {"code": "unknown_code", "data": {}},
     )
 
-    result = narrator.handle_event(event, world)
+    result = narrator.handle_event(event, perceive(world))
     assert result is not None
     assert isinstance(result, str)
     assert len(result) > 0
@@ -885,7 +886,7 @@ def test_system_message_unknown_code_no_crash_format():
         {"code": "game_saved", "data": {}},
     )
 
-    result = narrator.handle_event(event, world)
+    result = narrator.handle_event(event, perceive(world))
     assert result is not None
     assert isinstance(result, str)
     assert len(result) > 0

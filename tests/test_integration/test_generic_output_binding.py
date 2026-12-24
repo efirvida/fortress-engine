@@ -4,6 +4,7 @@ from copy import deepcopy
 
 import pytest
 
+from fortress_engine.engine.episode_manager import EpisodeManager
 from fortress_engine.engine.goal_evaluator import GoalEvaluator
 from fortress_engine.engine.graph import Clique, DualGraphEngine, HyperEdge
 from fortress_engine.engine.orchestrator import TurnOrchestrator
@@ -39,7 +40,7 @@ def build_turn(output, target=None, operators=None, anchor="deck"):
     orch = TurnOrchestrator(state, graph, bus, ClassicParser(), narrator,
                             GoalEvaluator(GoalConditions(conditions=[
                                 {"type": "flag_is_set", "flag": "never"}
-                            ], output="")), None)
+                            ], output="")), EpisodeManager([], "", bus))
     return orch, state, edge, events
 
 

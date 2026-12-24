@@ -14,7 +14,7 @@ from typing import TYPE_CHECKING
 from fortress_engine.entities.entity import ParsedCommand, ParseProblem
 
 if TYPE_CHECKING:
-    from fortress_engine.engine.state import WorldState
+    from fortress_engine.engine.perception import PerceptionView
 
 
 # ---------------------------------------------------------------------------
@@ -68,7 +68,7 @@ class ParserInterface(ABC):
         ...
 
     @abstractmethod
-    def parse(self, raw_text: str, world_state: WorldState) -> ParsedCommand:
+    def parse(self, raw_text: str, view: PerceptionView) -> ParsedCommand:
         """Parse *raw_text* into a structured command.
 
         Whatever is not understood goes in ``ParsedCommand.problems``; the
@@ -97,7 +97,7 @@ class MinimalParser(ParserInterface):
           from free text: everything after the marker becomes ``text``
           (kept verbatim, stop words included).  ``DECIR`` / ``RESPONDER``
           as the verb put the whole remainder into ``text``.
-        - Subject is resolved from ``world_state.active_protagonist_id``.
+        - Subject is resolved from ``view.protagonist_id``.
         - Context and instrument are always ``None``.
         - Unknown / gibberish input is never rejected — the returned
           ``ParsedCommand`` may have an unknown verb, and the orchestrator
@@ -112,11 +112,11 @@ class MinimalParser(ParserInterface):
         """Return the language code for this parser instance."""
         return self._language
 
-    def parse(self, raw_text: str, world_state: WorldState) -> ParsedCommand:
+    def parse(self, raw_text: str, view: PerceptionView) -> ParsedCommand:
         tokens = raw_text.strip().split()
         if not tokens:
             return ParsedCommand(
-                subject=world_state.active_protagonist_id,
+                subject=view.protagonist_id,
                 verb="",
                 target=None,
                 problems=(ParseProblem("empty", "verb"),),
@@ -148,7 +148,7 @@ class MinimalParser(ParserInterface):
         target = " ".join(target_tokens) if target_tokens else None
 
         return ParsedCommand(
-            subject=world_state.active_protagonist_id,
+            subject=view.protagonist_id,
             verb=verb,
             target=target,
             text=text,

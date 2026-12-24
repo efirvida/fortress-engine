@@ -37,7 +37,7 @@ class _SimpleParser(ParserInterface):
     def language(self) -> str:
         return self._language
 
-    def parse(self, raw_text, world_state):
+    def parse(self, raw_text, view):
         return ParsedCommand(subject="p", verb="v")
 
     @property
@@ -59,7 +59,7 @@ class _SimpleNarrator(NarratorInterface):
     def initialize(self, event_bus):
         pass
 
-    def handle_event(self, event, world_state):
+    def handle_event(self, event, view):
         return "narration"
 
     @property
@@ -77,7 +77,7 @@ class _StrictParserNoKwargs(ParserInterface):
     def language(self) -> str:
         return self._language
 
-    def parse(self, raw_text, world_state):
+    def parse(self, raw_text, view):
         return ParsedCommand(subject="p", verb="v")
 
 
@@ -95,7 +95,7 @@ class _LegacyNoLanguage:
     def language(self) -> str:
         return self._lang
 
-    def parse(self, raw_text, world_state):
+    def parse(self, raw_text, view):
         return ParsedCommand(subject="p", verb="v")
 
 
@@ -114,7 +114,7 @@ class _ParserWithLanguage(ParserInterface):
     def language(self) -> str:
         return self._language
 
-    def parse(self, raw_text, world_state):
+    def parse(self, raw_text, view):
         return ParsedCommand(subject="p", verb="v")
 
 
@@ -135,7 +135,7 @@ class _NarratorWithLanguage(NarratorInterface):
     def initialize(self, event_bus):
         pass
 
-    def handle_event(self, event, world_state):
+    def handle_event(self, event, view):
         return "narration"
 
 
@@ -419,7 +419,7 @@ def test_create_parser_no_warning_when_plugin_language_empty(monkeypatch):
         def language(self) -> str:
             return self._language
 
-        def parse(self, raw_text, world_state):
+        def parse(self, raw_text, view):
             return ParsedCommand(subject="p", verb="v")
 
     monkeypatch.setattr(

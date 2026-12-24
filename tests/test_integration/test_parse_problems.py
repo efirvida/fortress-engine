@@ -4,6 +4,7 @@ from pathlib import Path
 
 import pytest
 
+from fortress_engine.engine.perception import perceive
 from fortress_engine.engine.graph import DualGraphEngine, MacroEdge
 from fortress_engine.engine.state import WorldState
 from fortress_engine.entities.entity import Entity, ParsedCommand, ParseProblem
@@ -106,19 +107,19 @@ def test_the_parser_reports_and_keeps_the_words():
         player_controlled_entities=["h"], active_protagonist_id="h",
     )
     parser = ClassicParser(vocabulary=VOCABULARY)
-    assert parser.parse("usar key con gem a red", state) == ParsedCommand(
+    assert parser.parse("usar key con gem a red", perceive(state)) == ParsedCommand(
         "h", "usar", "key", "a", "gem",
         problems=(
             ParseProblem("ambiguous", "target", "key", ("b", "a")),
             ParseProblem("not_in_scope", "instrument", "gem"),
         ),
     )
-    assert parser.parse("bailar", state).problems == (
+    assert parser.parse("bailar", perceive(state)).problems == (
         ParseProblem("unknown_verb", "verb", "bailar"),
     )
-    assert parser.parse("usar red key", state).problems == ()
+    assert parser.parse("usar red key", perceive(state)).problems == ()
     for some_parser in (parser, MinimalParser()):
-        assert some_parser.parse(" ", state).problems == (ParseProblem("empty", "verb"),)
+        assert some_parser.parse(" ", perceive(state)).problems == (ParseProblem("empty", "verb"),)
 
 
 def test_choosing_a_name():

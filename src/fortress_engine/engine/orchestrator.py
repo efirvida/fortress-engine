@@ -12,6 +12,7 @@ always a list — no singleton assumptions.
 from __future__ import annotations
 
 import re
+from collections import deque
 from dataclasses import dataclass, replace
 from typing import TYPE_CHECKING, Any
 
@@ -27,6 +28,7 @@ from fortress_engine.engine.operators import (
     OperatorResult,
     execute_operator_sequence,
 )
+from fortress_engine.engine.perception import REMEMBERED_TEXTS, perceive
 from fortress_engine.engine.state import WorldState
 from fortress_engine.entities.components import WEIGHT, inventory_capacity
 from fortress_engine.events.event_bus import EventBus
@@ -157,12 +159,12 @@ class TurnOrchestrator:
         undo_levels: int = 10,
     ) -> None:
         self._state = state
+        self._episode_manager = episode_manager
         self._graph = graph
         self._event_bus = event_bus
         self._parser = parser
         self._narrator = narrator
         self._goal_evaluator = goal_evaluator
-        self._episode_manager = episode_manager
         self._save_system = save_system
         self._vocabulary = vocabulary
         self._world_id = world_id
@@ -171,6 +173,8 @@ class TurnOrchestrator:
         # The ambiguous command the next input may clear up (tdd.md §3.7).
         # With the names to choose from, by the value each one stands for.
         self._question: tuple[ParsedCommand, dict[str, str]] | None = None
+        # What the player read last; whoever shows the texts notes them here.
+        self.recent: deque[str] = deque(maxlen=REMEMBERED_TEXTS)
         # How many turns can be undone; 0 takes the command away.
         self.undo_levels = undo_levels
         self._past: list[_Moment] = []
@@ -207,6 +211,15 @@ class TurnOrchestrator:
     # ------------------------------------------------------------------
     # Public entry point
     # ------------------------------------------------------------------
+
+    @property
+    def _graph(self) -> DualGraphEngine:
+        """The graph in play, which the episode manager keeps."""
+        return self._episode_manager.graph  # type: ignore[return-value]
+
+    @_graph.setter
+    def _graph(self, graph: DualGraphEngine) -> None:
+        self._episode_manager.graph = graph
 
     def execute_turn(self, raw_text: str) -> None:
         """Run one turn, remembering how to undo it if it changed anything."""
@@ -902,7 +915,9 @@ class TurnOrchestrator:
         A command always wins: the input counts as an answer only when it
         starts with no known verb.
         """
-        parsed = self._parser.parse(raw_text, self._state)
+        parsed = self._parser.parse(
+            raw_text, perceive(self._state, self._graph, self.recent)
+        )
         if question is None or "unknown_verb" not in {
             problem.code for problem in parsed.problems
         }:

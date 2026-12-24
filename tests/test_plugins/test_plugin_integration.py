@@ -4,6 +4,7 @@ Proves the plugin wiring works end-to-end: parse Spanish input → resolve cliqu
 → execute operators → narrator produces text from events.
 """
 
+from fortress_engine.engine.perception import perceive
 from fortress_engine.entities.entity import Entity
 from fortress_engine.engine.episode_manager import EpisodeManager
 from fortress_engine.engine.goal_evaluator import GoalEvaluator
@@ -230,7 +231,7 @@ def test_full_turn_with_real_parser_and_narrator(tmp_path):
     # Narrator produces text for action_output.
     action_outputs = [e for e in fx.received if e.type == ACTION_OUTPUT]
     assert len(action_outputs) == 1
-    narration = fx.narrator.handle_event(action_outputs[0], fx.state)
+    narration = fx.narrator.handle_event(action_outputs[0], perceive(fx.state))
     assert narration is not None
     assert "Tomas la llave" in narration
 
@@ -248,7 +249,7 @@ def test_movement_with_real_parser_and_narrator(tmp_path):
     entered_events = [e for e in fx.received if e.type == ENTITY_ENTERED]
     assert len(entered_events) == 1
 
-    narration = fx.narrator.handle_event(entered_events[0], fx.state)
+    narration = fx.narrator.handle_event(entered_events[0], perceive(fx.state))
     assert narration is not None
     assert isinstance(narration, str)
     assert len(narration) > 0
@@ -311,7 +312,7 @@ def test_parser_subject_resolution_in_turn(tmp_path):
     fx.state.active_protagonist_id = "sidekick"
 
     # Now the parser should return subject="sidekick"
-    parsed = fx.parser.parse("ir norte", fx.state)
+    parsed = fx.parser.parse("ir norte", perceive(fx.state))
     assert parsed.subject == "sidekick"
 
 
@@ -386,7 +387,7 @@ def test_factory_orchestrator_movement_with_template_narrator(tmp_path):
     assert len(entered_events) == 1
 
     # TemplateNarrator produces text for entity_entered
-    narration = fx.narrator.handle_event(entered_events[0], fx.state)
+    narration = fx.narrator.handle_event(entered_events[0], perceive(fx.state))
     assert narration is not None
     assert isinstance(narration, str)
     assert len(narration) > 0
@@ -418,7 +419,7 @@ def test_factory_orchestrator_integration_turn_structure(tmp_path):
     # TemplateNarrator handles entity_entered and returns non-None text
     entered_events = [e for e in fx.received if e.type == ENTITY_ENTERED]
     assert len(entered_events) == 1
-    narration = fx.narrator.handle_event(entered_events[0], fx.state)
+    narration = fx.narrator.handle_event(entered_events[0], perceive(fx.state))
     assert narration is not None
     assert isinstance(narration, str)
     assert len(narration) > 0
@@ -434,7 +435,7 @@ def test_factory_orchestrator_unknown_command(tmp_path):
     error_events = [e for e in fx.received if e.type == ERROR_OUTPUT]
     assert len(error_events) == 1
 
-    narration = fx.narrator.handle_event(error_events[0], fx.state)
+    narration = fx.narrator.handle_event(error_events[0], perceive(fx.state))
     assert narration is not None
     assert isinstance(narration, str)
 

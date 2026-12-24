@@ -3,7 +3,7 @@
 Follows narrator-template-v1 spec and TDD §4.16.
 Dispatches exactly nine events: entity_entered, action_output, error_output,
 episode_completed, game_over, system_message, entity_described, entity_examined,
-inventory_listed. Uses payload keys, world-state descriptions, then
+inventory_listed. Uses payload keys, event descriptions, then
 deterministic fallbacks. Unrelated events return None.
 """
 
@@ -16,7 +16,7 @@ from fortress_engine.plugins.narrator_interface import NarratorInterface
 if TYPE_CHECKING:
     from fortress_engine.events.event_bus import EventBus
     from fortress_engine.events.event_types import EngineEvent
-    from fortress_engine.engine.state import WorldState
+    from fortress_engine.engine.perception import PerceptionView
 
 
 # ---------------------------------------------------------------------------
@@ -214,7 +214,7 @@ class TemplateNarrator(NarratorInterface):
     # ------------------------------------------------------------------
 
     def handle_event(
-        self, event: EngineEvent, world_state: WorldState | None
+        self, event: EngineEvent, view: PerceptionView | None
     ) -> str | None:
         """Dispatch *event* to the appropriate handler.
 
@@ -226,14 +226,14 @@ class TemplateNarrator(NarratorInterface):
         if handler_name is None:
             return None
         handler = getattr(self, handler_name)
-        return handler(event, world_state)
+        return handler(event, view)
 
     # ------------------------------------------------------------------
     # Handlers — one per event type
     # ------------------------------------------------------------------
 
     def _handle_entity_entered(
-        self, event: EngineEvent, world_state: WorldState | None
+        self, event: EngineEvent, view: PerceptionView | None
     ) -> str:
         payload = event.payload
         entity_name = payload.get("entity_name")
@@ -244,7 +244,7 @@ class TemplateNarrator(NarratorInterface):
         return text
 
     def _handle_action_output(
-        self, event: EngineEvent, world_state: WorldState | None
+        self, event: EngineEvent, view: PerceptionView | None
     ) -> str:
         text = event.payload.get("text")
         if text:
@@ -252,7 +252,7 @@ class TemplateNarrator(NarratorInterface):
         return _FALLBACK_TEXT["action_output"]
 
     def _handle_error_output(
-        self, event: EngineEvent, world_state: WorldState | None
+        self, event: EngineEvent, view: PerceptionView | None
     ) -> str:
         code = event.payload.get("error_code", "")
         data = event.payload.get("data", {}) or {}
@@ -282,7 +282,7 @@ class TemplateNarrator(NarratorInterface):
             return template  # deterministic fallback, no crash
 
     def _handle_episode_completed(
-        self, event: EngineEvent, world_state: WorldState | None
+        self, event: EngineEvent, view: PerceptionView | None
     ) -> str:
         victory_text = event.payload.get("victory_text")
         if victory_text:
@@ -290,7 +290,7 @@ class TemplateNarrator(NarratorInterface):
         return _FALLBACK_TEXT["episode_completed"]
 
     def _handle_episode_started(
-        self, event: EngineEvent, world_state: WorldState | None
+        self, event: EngineEvent, view: PerceptionView | None
     ) -> str:
         return self._templates["episode_started"].format(
             episode_name=event.payload.get("episode_name", ""),
@@ -298,12 +298,12 @@ class TemplateNarrator(NarratorInterface):
         ).strip()
 
     def _handle_game_completed(
-        self, event: EngineEvent, world_state: WorldState | None
+        self, event: EngineEvent, view: PerceptionView | None
     ) -> str:
         return self._templates["game_completed"]
 
     def _handle_game_over(
-        self, event: EngineEvent, world_state: WorldState | None
+        self, event: EngineEvent, view: PerceptionView | None
     ) -> str:
         template = self._templates["game_over"]
         reason = event.payload.get("reason")
@@ -313,7 +313,7 @@ class TemplateNarrator(NarratorInterface):
         return f"{death_message}\n{template}" if death_message else template
 
     def _handle_system_message(
-        self, event: EngineEvent, world_state: WorldState | None
+        self, event: EngineEvent, view: PerceptionView | None
     ) -> str:
         code = event.payload.get("code", "")
         data = event.payload.get("data", {}) or {}
@@ -325,7 +325,7 @@ class TemplateNarrator(NarratorInterface):
             return template  # deterministic fallback, no crash
 
     def _handle_entity_described(
-        self, event: EngineEvent, world_state: WorldState | None
+        self, event: EngineEvent, view: PerceptionView | None
     ) -> str:
         description = event.payload.get("description")
         if description:
@@ -333,7 +333,7 @@ class TemplateNarrator(NarratorInterface):
         return _FALLBACK_TEXT["entity_described"]
 
     def _handle_entity_examined(
-        self, event: EngineEvent, world_state: WorldState | None
+        self, event: EngineEvent, view: PerceptionView | None
     ) -> str:
         description = event.payload.get("description")
         if description:
@@ -341,7 +341,7 @@ class TemplateNarrator(NarratorInterface):
         return _FALLBACK_TEXT["entity_examined"]
 
     def _handle_inventory_listed(
-        self, event: EngineEvent, world_state: WorldState | None
+        self, event: EngineEvent, view: PerceptionView | None
     ) -> str:
         items = event.payload.get("items")
         if items:
@@ -353,7 +353,7 @@ class TemplateNarrator(NarratorInterface):
     # ------------------------------------------------------------------
 
     def _handle_game_saved(
-        self, event: EngineEvent, world_state: WorldState | None
+        self, event: EngineEvent, view: PerceptionView | None
     ) -> str:
         payload = dict(event.payload)
         if "save_slot" in payload and "slot" not in payload:
@@ -361,7 +361,7 @@ class TemplateNarrator(NarratorInterface):
         return self._render_system("game_saved", event, payload)
 
     def _handle_game_loaded(
-        self, event: EngineEvent, world_state: WorldState | None
+        self, event: EngineEvent, view: PerceptionView | None
     ) -> str:
         payload = dict(event.payload)
         if "save_slot" in payload and "slot" not in payload:
@@ -369,17 +369,17 @@ class TemplateNarrator(NarratorInterface):
         return self._render_system("game_loaded", event, payload)
 
     def _handle_turn_undone(
-        self, event: EngineEvent, world_state: WorldState | None
+        self, event: EngineEvent, view: PerceptionView | None
     ) -> str:
         return self._render_system("turn_undone", event)
 
     def _handle_protagonist_switched(
-        self, event: EngineEvent, world_state: WorldState | None
+        self, event: EngineEvent, view: PerceptionView | None
     ) -> str:
         return self._render_system("protagonist_switched", event)
 
     def _handle_passage_opened(
-        self, event: EngineEvent, world_state: WorldState | None
+        self, event: EngineEvent, view: PerceptionView | None
     ) -> str | None:
         # Crossing already tells the story of a passage opened on the way.
         if event.payload.get("crossing", True):
@@ -390,7 +390,7 @@ class TemplateNarrator(NarratorInterface):
         )
 
     def _handle_protagonists_listed(
-        self, event: EngineEvent, world_state: WorldState | None
+        self, event: EngineEvent, view: PerceptionView | None
     ) -> str:
         prots = event.payload.get("protagonists") or []
         names = ", ".join(

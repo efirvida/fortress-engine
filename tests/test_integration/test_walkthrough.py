@@ -11,6 +11,7 @@ Prove the engine-core epic acceptance criteria:
 
 from pathlib import Path
 
+from fortress_engine.engine.perception import perceive
 from fortress_engine.entities.entity import Entity
 from fortress_engine.engine.episode_manager import EpisodeManager
 from fortress_engine.engine.goal_evaluator import GoalEvaluator
@@ -165,7 +166,7 @@ def test_walkthrough_pick_up_item():
     assert "recoges" in outputs[0].payload["text"] or "llave" in outputs[0].payload["text"]
 
     # Narrator produces text for action_output.
-    narration = fx.narrator.handle_event(outputs[0], fx.state)
+    narration = fx.narrator.handle_event(outputs[0], perceive(fx.state))
     assert narration is not None
     assert isinstance(narration, str)
     assert len(narration) > 0
@@ -203,7 +204,7 @@ def test_walkthrough_movement():
     assert entered[0].payload["to_anchor_id"] == "hall"
 
     # Narrator produces text for entity_entered.
-    narration = fx.narrator.handle_event(entered[0], fx.state)
+    narration = fx.narrator.handle_event(entered[0], perceive(fx.state))
     assert narration is not None
     assert isinstance(narration, str)
     assert len(narration) > 0

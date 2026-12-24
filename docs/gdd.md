@@ -657,13 +657,10 @@ PASO 2: ENTRADA DEL JUGADOR
   // `DEFAULT_SYSTEM_COMMANDS`) solo aplican cuando el mundo no los declara.
 
 PASO 3: PARSEO
-  parsed = parser.parse(raw_text, world_state)
+  parsed = parser.parse(raw_text, view)
   // parsed = { subject, verb, target, context, instrument }
-  // world_state incluye:
-  //   - active_protagonist_id: el protagonista que tiene el foco actual
-  //   - entities: diccionario completo de entidades con sus componentes
-  //   - flags: libro de banderas globales
-  //   - current_episode: identificador del episodio activo
+  // view es lo que percibe el protagonista activo (tdd.md §4.14):
+  // su lugar, lo que hay en él, lo que lleva y los pasajes a la vista
 
   EMITIR input_received({ raw_text, protagonist_id })
 
