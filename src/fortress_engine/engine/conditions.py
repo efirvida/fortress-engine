@@ -6,9 +6,11 @@ tdd.md §4.5.  A condition is an atom (:class:`GoalCondition`) or a composite
 
 from __future__ import annotations
 
-from collections.abc import Iterable, Iterator, Mapping
+import operator
+from collections.abc import Callable, Iterable, Iterator, Mapping
 from typing import TYPE_CHECKING, Any, Union
 
+from fortress_engine.entities.components import as_number
 from fortress_engine.entities.entity import GoalCondition
 
 if TYPE_CHECKING:
@@ -24,6 +26,17 @@ CONDITION_PARAMS: dict[str, tuple[str, ...]] = {
     "flag_is_set": ("flag",),
     "flag_is_not_set": ("flag",),
     "entity_has_component": ("entity", "component", "value"),
+    "flag_compare": ("flag", "op", "value"),
+    "component_compare": ("entity", "component", "op", "value"),
+}
+# What ``op`` may be in the comparing atoms.
+COMPARISONS: dict[str, Callable[[Any, Any], bool]] = {
+    "eq": operator.eq,
+    "ne": operator.ne,
+    "lt": operator.lt,
+    "lte": operator.le,
+    "gt": operator.gt,
+    "gte": operator.ge,
 }
 # Parameters that hold an entity id and so accept a role instead.
 ENTITY_PARAMS: tuple[str, ...] = ("entity", "room")
@@ -61,9 +74,13 @@ def holds(
 
     kind = condition.type
     if kind == "flag_is_set":
-        return state.get_flag(condition.params.get("flag", ""))
+        return bool(state.get_flag(condition.params.get("flag", "")))
     if kind == "flag_is_not_set":
         return not state.get_flag(condition.params.get("flag", ""))
+    if kind == "flag_compare":
+        # A flag that is not set counts as 0.
+        flag = state.get_flag(condition.params.get("flag", ""))
+        return _compare(0 if flag is False else flag, condition.params)
 
     known = {PLAYER: state.active_protagonist_id, **(roles or {})}
     params = {
@@ -85,7 +102,22 @@ def holds(
             name in entity.components
             and entity.components[name] == params.get("value")
         )
+    if kind == "component_compare":
+        name = params.get("component")
+        return name in entity.components and _compare(
+            entity.components[name], params
+        )
     return False
+
+
+def _compare(actual: Any, params: Mapping[str, Any]) -> bool:
+    """Compare *actual* with ``value``; only numbers have an order."""
+    op, value = params.get("op"), params.get("value")
+    if op not in COMPARISONS:
+        return False
+    if op not in ("eq", "ne") and None in (as_number(actual), as_number(value)):
+        return False
+    return COMPARISONS[op](actual, value)
 
 
 def _composite_holds(

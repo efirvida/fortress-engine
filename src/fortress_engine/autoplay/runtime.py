@@ -14,6 +14,7 @@ from pathlib import Path
 from typing import Any, Hashable
 
 from fortress_engine.engine.session import build_session
+from fortress_engine.engine.state import FlagValue
 from fortress_engine.entities.entity import ParsedCommand
 from fortress_engine.entities.loader import EntityLoader
 from fortress_engine.events.event_types import (
@@ -51,7 +52,7 @@ class Checkpoint:
     entities: dict[str, tuple[str | None, dict[str, Any]]] = field(
         default_factory=dict
     )
-    flags: dict[str, bool] = field(default_factory=dict)
+    flags: dict[str, FlagValue] = field(default_factory=dict)
     opened_passages: frozenset[str] = frozenset()
     turn_number: int = 0
 
@@ -198,6 +199,6 @@ class GameRuntime:
                 (eid, anchor, _freeze(components))
                 for eid, (anchor, components) in sorted(cp.entities.items())
             ),
-            tuple(sorted(f for f, v in cp.flags.items() if v)),
+            tuple(sorted((f, repr(v)) for f, v in cp.flags.items() if v)),
             tuple(sorted(cp.opened_passages)),
         )

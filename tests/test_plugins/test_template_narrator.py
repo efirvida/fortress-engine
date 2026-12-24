@@ -917,6 +917,7 @@ _ALL_ENGINE_ERROR_CODES: list[str] = [
     "entity_not_in_container",
     "container_not_found",
     "transform_component_missing",
+    "not_a_number",
     "combine_inputs_missing",
     "teleport_entity_not_found",
     "teleport_anchor_not_found",

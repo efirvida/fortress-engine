@@ -531,6 +531,7 @@ Modifica un componente de una entidad sin cambiar su identidad.
 - Cambiar el estado de un ítem: `Reloj de arena` con `state: "volteado"`.
 - Cambiar el mood de un NPC: `mood: "hostile"` → `mood: "happy"`.
 - Marcar una puerta como abierta: `open: false` → `open: true`.
+- Gastar algo poco a poco: `add: -1` sobre `aceite`, en lugar de `old_value` y `new_value` (TDD §3.4).
 
 Si el diseñador necesita un cambio de identidad (ej: "madera" → "cenizas"), debe usar COMBINE en lugar de TRANSFORM.
 
@@ -562,7 +563,7 @@ Toma múltiples entidades de entrada y produce una entidad de salida. Las entrad
 
 #### FLAG
 
-Establece o limpia una bandera global en el Libro de Banderas.
+Establece o limpia una bandera global en el Libro de Banderas. Con `add` cuenta: suma a la bandera, que empieza en 0 (TDD §3.4).
 
 ```yaml
 - type: "FLAG"
@@ -571,16 +572,17 @@ Establece o limpia una bandera global en el Libro de Banderas.
 ```
 
 **Precondiciones**:
-- Ninguna. FLAG siempre se ejecuta.
+- Ninguna al fijar un valor. Con `add`, la bandera debe ser un número o no estar fijada.
 
 **Postcondiciones**:
-- `flag_book[flag]` se establece a `value`.
+- `flag_book[flag]` se establece a `value`, o aumenta en `add`.
 - Se emite `flag_set`.
 
 **Casos de uso**:
 - Registrar la muerte de un enemigo: `FLAG("ciclope_muerto", true)`.
 - Desbloquear una puerta condicional: `FLAG("knows_lab_password", true)`.
 - Marcar progreso en una secuencia de puzles: `FLAG("columna_rota", true)`.
+- Contar turnos, monedas o puntos: `FLAG("monedas", add: 5)`.
 
 Las banderas son el mecanismo principal para modelar estado global y secuencias de puzles. Una Hiper-Arista A establece una bandera; una Hiper-Arista B posterior requiere esa bandera en su clique (`flag: "columna_rota"`).
 

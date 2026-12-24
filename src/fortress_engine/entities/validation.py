@@ -8,6 +8,7 @@ from typing import TYPE_CHECKING, Any
 
 from fortress_engine.engine.conditions import (
     ANCHOR,
+    COMPARISONS,
     CONDITION_PARAMS,
     ENTITY_PARAMS,
     PLAYER,
@@ -210,6 +211,11 @@ def _condition_problems(
         for name in CONDITION_PARAMS[atom.type]:
             if name not in atom.params:
                 yield f"{label} condition '{atom.type}' lacks '{name}'"
+            elif name == "op" and atom.params[name] not in COMPARISONS:
+                yield (
+                    f"{label} condition '{atom.type}' op '{atom.params[name]}' "
+                    f"is not one of {', '.join(COMPARISONS)}"
+                )
             elif (
                 name in ENTITY_PARAMS
                 and atom.params[name] not in known | roles

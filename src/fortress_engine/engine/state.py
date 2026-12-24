@@ -6,7 +6,7 @@ Follows world-state spec §4.4.
 from __future__ import annotations
 
 from dataclasses import dataclass, field, fields
-from typing import Any, TYPE_CHECKING
+from typing import Any, TYPE_CHECKING, Union
 
 from fortress_engine.entities.components import WEIGHT
 
@@ -17,13 +17,17 @@ if TYPE_CHECKING:
 LIMBO_ROOM_ID: str = "_limbo"
 
 
+FlagValue = Union[bool, int, float, str]
+
+
 @dataclass
 class WorldState:
     """Mutable global state at a point in time.
 
     Attributes:
         entities: entity_id → Entity mapping.
-        flag_book: flag_name → bool mapping.
+        flag_book: flag_name → value mapping: ``True``/``False``, or a
+            number or text for whatever the world counts or remembers.
         player_controlled_entities: List of protagonist entity_ids (always
             list-shaped, never a singleton assumption).
         active_protagonist_id: The protagonist currently receiving input focus.
@@ -34,7 +38,7 @@ class WorldState:
     """
 
     entities: dict[str, Entity] = field(default_factory=dict)
-    flag_book: dict[str, bool] = field(default_factory=dict)
+    flag_book: dict[str, FlagValue] = field(default_factory=dict)
     player_controlled_entities: list[str] = field(default_factory=list)
     active_protagonist_id: str = ""
     current_episode_id: str = ""
@@ -63,11 +67,11 @@ class WorldState:
     # Flags
     # -------------------------------------------------------------------
 
-    def set_flag(self, flag: str, value: bool) -> None:
+    def set_flag(self, flag: str, value: FlagValue) -> None:
         """Set (or overwrite) a global flag value."""
         self.flag_book[flag] = value
 
-    def get_flag(self, flag: str) -> bool:
+    def get_flag(self, flag: str) -> FlagValue:
         """Return the flag value, ``False`` if the flag is not set."""
         return self.flag_book.get(flag, False)
 
