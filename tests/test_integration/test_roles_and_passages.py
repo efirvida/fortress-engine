@@ -162,7 +162,7 @@ def test_hidden_passage_appears_with_its_flag(world):
         "usar", "ir hueco", "usar pala", "usar", "ir hueco"
     )
     assert before == "vela"
-    assert crossing == "No entiendes cómo hacer 'ir' aquí."
+    assert crossing == "No ves «hueco» por aquí."
     assert after == "vela, Hueco"
     assert world.where("ana") == "sotano"
 
@@ -186,7 +186,7 @@ def test_opening_does_not_cross(world):
         "Puerta se abre.",  # opening asks for the word, not for the item
         "Puerta ya está abierta.",
         "No puedes pasar por Puerta aún.",
-        "No entiendes cómo hacer 'abrir' aquí.",
+        "No ves «ventana» por aquí.",
     ]
     assert world.where("ana") == "casa"
     assert world.state.opened_passages == {"p1"}

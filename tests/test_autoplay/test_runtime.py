@@ -131,9 +131,9 @@ def test_step_gate_codes(rt: GameRuntime):
     )
 
 
-def test_step_no_action_has_no_gate_code(rt: GameRuntime):
+def test_step_not_understood_has_no_gate_code(rt: GameRuntime):
     res = rt.step("xyzzy")
-    assert (res.ok, res.error_code, res.gate_code) == (False, "no_action", None)
+    assert (res.ok, res.error_code, res.gate_code) == (False, "unknown_verb", None)
     assert res.output == ""
 
 

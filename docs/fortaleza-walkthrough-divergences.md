@@ -23,7 +23,8 @@ pulmones mueren con la Espada, el estómago con el Látigo y el corazón con la 
 3. **Puerta cerrada.** `ir` ante una puerta cerrada explica que hacen falta unas
    palabras mágicas, en vez de «OUCH! Usted se ha golpeado las narices.».
 4. **Nombres ambiguos.** El original elige la primera cosa que encaja; aquí
-   «ir puerta» con varias puertas igual de buenas no elige ninguna.
+   «ir puerta» con varias puertas igual de buenas no elige ninguna. Se lee «No le
+   comprendo.», y basta con escribir después el nombre completo, sin repetir el verbo.
 5. **Antorcha como talismán.** En la Parte I el original acepta cualquier antorcha
    («Antorcha 3» contiene «Antorcha») para la puerta secreta; aquí, solo la Antorcha.
 6. **Regalos.** El original compara el nombre completo; aquí, el objeto en sí.

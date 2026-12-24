@@ -361,10 +361,23 @@ class DualGraphEngine:
     ) -> MacroEdge | None:
         """Find the passage *passage_name* refers to within an anchor.
 
+        ``None`` when none fits, or several do equally well.
+        """
+        fitting = self.passages_named(anchor_id, passage_name, state)
+        return fitting[0] if len(fitting) == 1 else None
+
+    def passages_named(
+        self,
+        anchor_id: str,
+        passage_name: str,
+        state: WorldState | None = None,
+    ) -> list[MacroEdge]:
+        """Return the passages *passage_name* fits best; several when tied.
+
         Names compare without case, diacritics or underscores.  An exact
         name wins; otherwise every word said must be part of the passage's
         name, and the shortest such name wins (``"puerta madera"`` finds
-        ``"Puerta de madera"``).  A tie is ambiguous and returns ``None``.
+        ``"Puerta de madera"``).
 
         With *state*, passages not yet revealed are ignored.
         """
@@ -374,19 +387,17 @@ class DualGraphEngine:
             else self.get_visible_edges(anchor_id, state)
         )
         said = _passage_words(passage_name)
-        for edge in edges:
-            if _passage_words(edge.passage_name) == said:
-                return edge
-        partial = sorted(
-            (
-                (len(_passage_words(edge.passage_name)), i)
-                for i, edge in enumerate(edges)
-                if said and set(said) <= set(_passage_words(edge.passage_name))
-            ),
-        )
-        if not partial or (len(partial) > 1 and partial[0][0] == partial[1][0]):
-            return None
-        return edges[partial[0][1]]
+        names = [(_passage_words(edge.passage_name), edge) for edge in edges]
+        for words, edge in names:
+            if words == said:
+                return [edge]
+        partial = [
+            (len(words), edge)
+            for words, edge in names
+            if said and set(said) <= set(words)
+        ]
+        shortest = min((length for length, _ in partial), default=0)
+        return [edge for length, edge in partial if length == shortest]
 
     def _same_passage_ids(self, edge: MacroEdge) -> tuple[str, ...]:
         """Return the ids of *edge* and of its mirrored edges.
