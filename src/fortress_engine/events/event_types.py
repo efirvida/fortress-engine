@@ -12,7 +12,7 @@ from uuid import UUID, uuid4
 
 
 # ---------------------------------------------------------------------------
-# Event type constants (35 events, 6 categories — 13-event-system.md §2)
+# Event type constants (36 events, 6 categories — 13-event-system.md §2)
 # ---------------------------------------------------------------------------
 
 # World events — §2.1
@@ -58,13 +58,14 @@ ENTITY_DESTROYED: str = "entity_destroyed"
 # Meta-game events — §2.6
 GAME_SAVED: str = "game_saved"
 GAME_LOADED: str = "game_loaded"
+TURN_UNDONE: str = "turn_undone"
 PROTAGONIST_SWITCHED: str = "protagonist_switched"
 SAVE_REPLAY_STARTED: str = "save_replay_started"
 SAVE_REPLAY_ENDED: str = "save_replay_ended"
 
 
 # ---------------------------------------------------------------------------
-# Event categories (35 events in 6 categories — 13-event-system.md §2)
+# Event categories (36 events in 6 categories — 13-event-system.md §2)
 # ---------------------------------------------------------------------------
 
 EVENT_CATEGORIES: dict[str, list[str]] = {
@@ -118,6 +119,7 @@ EVENT_CATEGORIES: dict[str, list[str]] = {
     "meta_game": [
         GAME_SAVED,
         GAME_LOADED,
+        TURN_UNDONE,
         PROTAGONIST_SWITCHED,
         SAVE_REPLAY_STARTED,
         SAVE_REPLAY_ENDED,

@@ -446,7 +446,7 @@ def test_transition_to_next(tmp_path):
 
     # Now transition to episode-02
     received.clear()
-    new_graph = mgr.transition_to_next("episode-01", state, graph)
+    new_graph = mgr.transition_to_next("episode-01", state)
 
     # New graph returned
     assert isinstance(new_graph, DualGraphEngine)
@@ -502,45 +502,8 @@ def test_transition_to_next_returns_none_when_no_next_episode(tmp_path):
     # Start episode-02 directly (which has no next episode).
     graph = mgr.start_episode("episode-02", state)
 
-    result = mgr.transition_to_next("episode-02", state, graph)
+    result = mgr.transition_to_next("episode-02", state)
     assert result is None
-
-
-# ===================================================================
-# unload_graph
-# ===================================================================
-
-
-def test_unload_graph_clears_internals(tmp_path):
-    """unload_graph clears the graph's internal data structures."""
-    from fortress_engine.engine.episode_manager import EpisodeManager
-
-    world = _make_two_episode_world(tmp_path)
-    from fortress_engine.entities.loader import EntityLoader
-
-    loader = EntityLoader(str(world))
-    episodes = loader.load_episodes()
-
-    bus = EventBus()
-    mgr = EpisodeManager(episodes, str(world), bus)
-
-    state = WorldState(
-        entities={"hero": Entity("hero", "player", "Hero", {"max_weight": 40}, None)},
-        player_controlled_entities=["hero"],
-        active_protagonist_id="hero",
-        current_episode_id="",
-    )
-
-    graph = mgr.start_episode("episode-01", state)
-    # Graph has data
-    assert graph.get_edges_from_anchor("room_a") != []
-
-    mgr.unload_graph(graph)
-
-    # After unload, graph internals are empty
-    assert graph.get_edges_from_anchor("room_a") == []
-    # Hyper edges also gone
-    assert graph.get_hyper_edges_for_verb("coger") == []
 
 
 # ===================================================================
@@ -585,7 +548,7 @@ def test_transition_inherits_nothing_implicitly(tmp_path):
     state.get_entity("rusty_key").spatial_anchor = "hero"
     state.opened_passages.add("some_door")
 
-    mgr.transition_to_next("episode-01", state, graph)
+    mgr.transition_to_next("episode-01", state)
 
     assert set(state.entities) == {"hero", "ally", "room_a", "room_b", "rusty_key", "magic_blade"}
     assert state.get_entity("room_a").name == "Another A"
@@ -599,7 +562,7 @@ def test_carried_item_wins_over_homonym_and_keeps_its_contents(tmp_path):
     state.get_entity("rusty_key").spatial_anchor = "ally"
     state.entities["tag"] = Entity("tag", "item", "Tag", {}, "rusty_key")
 
-    mgr.transition_to_next("episode-01", state, graph)
+    mgr.transition_to_next("episode-01", state)
 
     assert state.get_entity("rusty_key").name == "Rusty Key"
     assert state.get_entity("rusty_key").spatial_anchor == "ally"
@@ -610,7 +573,7 @@ def test_carry_over_applies_to_every_protagonist(tmp_path):
     mgr, state, graph = _started(tmp_path, carry=CarryOver([], []))
     state.entities["coin"] = Entity("coin", "item", "Coin", {}, "ally")
 
-    mgr.transition_to_next("episode-01", state, graph)
+    mgr.transition_to_next("episode-01", state)
 
     assert "coin" not in state.entities
 
@@ -619,7 +582,7 @@ def test_all_protagonists_arrive_at_the_next_start_anchor(tmp_path):
     """Even if their old anchor id also exists in the next episode."""
     mgr, state, graph = _started(tmp_path, carry=CarryOver([], []))
 
-    mgr.transition_to_next("episode-01", state, graph)
+    mgr.transition_to_next("episode-01", state)
 
     assert state.get_entity("hero").spatial_anchor == "room_b"
     assert state.get_entity("ally").spatial_anchor == "room_b"

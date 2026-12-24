@@ -170,6 +170,7 @@ def build_session(
         vocabulary=vocabulary,
         world_id=world_config["world_id"],
         defeat_flag=world_config["defeat_flag"],
+        undo_levels=world_config["undo_levels"],
     )
     return GameSession(
         orchestrator=orchestrator,
