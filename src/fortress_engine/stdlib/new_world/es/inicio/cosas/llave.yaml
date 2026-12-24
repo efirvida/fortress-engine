@@ -1,0 +1,5 @@
+entity_id: "llave"
+type: "cosa"
+name: "Llave"
+components: {weight: 1, description: "Pequeña y de hierro."}
+spatial_anchor: "sala"   # dónde está: un lugar, alguien u otra cosa

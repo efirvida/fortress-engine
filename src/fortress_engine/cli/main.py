@@ -14,6 +14,7 @@ from collections.abc import Callable
 from pathlib import Path
 from typing import Any
 
+from fortress_engine.cli import editor
 from fortress_engine.engine.session import GameSession, build_session
 from fortress_engine.entities.loader import EntityLoader
 from fortress_engine.persistence import SQLiteWorldStateRepository
@@ -148,6 +149,8 @@ def main() -> None:
         help="Maximum turn budget (default: 10000)",
     )
 
+    editor.add_parsers(subparsers)
+
     args = parser.parse_args()
 
     if args.command is None:
@@ -165,6 +168,8 @@ def main() -> None:
         cmd_audit_graph(args)
     elif args.command == "solve":
         cmd_solve(args)
+    elif "handler" in args:
+        args.handler(args)
     else:  # pragma: no cover — argparse ensures only known subcommands reach here
         parser.print_help(sys.stderr)
         raise SystemExit(2)

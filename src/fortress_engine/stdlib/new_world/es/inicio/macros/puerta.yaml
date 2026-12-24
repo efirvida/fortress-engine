@@ -1,0 +1,7 @@
+macro_edge_id: "puerta"
+from_anchor: "sala"
+to_anchor: "jardin"
+direction: "bidirectional"
+passage_name: "puerta"
+passage_description: "De madera, con una cerradura."
+requires_flag: "puerta_abierta"   # la pone la acción de actions/puerta.yaml

@@ -1,0 +1,8 @@
+- entity_id: "sala"
+  type: "lugar"
+  name: "la sala"
+  components: {description: "Una sala vacía con una puerta."}
+- entity_id: "jardin"
+  type: "lugar"
+  name: "el jardín"
+  components: {description: "Por fin, aire libre."}

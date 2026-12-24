@@ -1,0 +1,13 @@
+# Sus lugares, cosas, pasajes y acciones están en la carpeta inicio/.
+id: "inicio"
+name: "Inicio"
+order: 1
+description: "Hay una puerta cerrada y una llave a la vista."
+start_anchor: "sala"
+goal:
+  conditions:
+    - {type: "entity_in_room", entity: "player", room: "jardin"}
+  output: "¡Has salido!"
+carry_over: {inventory: [], flags: []}
+hints:   # lo que responde PISTA
+  - texts: ["Esa llave será de algo.", "TOMAR LLAVE, USAR LLAVE, IR PUERTA."]

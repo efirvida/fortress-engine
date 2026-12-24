@@ -145,16 +145,24 @@ terminal, `--load 1` continues that game:
 fortress-engine run worlds/fortaleza --load 1
 ```
 
-To create your own world, start from `worlds/la_mina/`, a short game whose YAML
-files explain themselves: darkness, a lamp that burns out, a chest, a cart that
-fills up. `worlds/el_faro/` shows two protagonists. Copy one, edit it and check it:
+To create your own world, start from a small one that can already be played, add
+pieces to it and check it. `add` refuses whatever would break the world:
 
 ```bash
+fortress-engine new my-world
+fortress-engine add entity my-world cueva --type lugar --name "la cueva"
+fortress-engine add passage my-world grieta --from jardin --to cueva --name grieta
+fortress-engine add action my-world gritar --verb usar --target llave --output "Tintinea."
+fortress-engine list my-world
 fortress-engine validate my-world
 fortress-engine solve my-world      # can it be completed? shows how
 fortress-engine run my-world
 fortress-engine test my-world --walkthrough my-world/walkthrough.txt
 ```
+
+`worlds/la_mina/` is a short game whose YAML files explain themselves: darkness, a
+lamp that burns out, a chest, a cart that fills up. `worlds/el_faro/` shows two
+protagonists.
 
 `imports: ["std/es"]` in `world.yaml` gives a world the basic Spanish actions
 (look, examine, take, drop). Anything the world defines itself goes first.

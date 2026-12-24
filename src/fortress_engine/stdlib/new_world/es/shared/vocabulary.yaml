@@ -1,0 +1,18 @@
+# Qué palabras entiende el juego. Cada verbo, con sus sinónimos.
+language: "es"
+verbs:
+  ir: ["ir", "entrar", "cruzar"]
+  tomar: ["tomar", "coger"]
+  dejar: ["dejar", "soltar"]
+  mirar: ["mirar", "observar"]
+  examinar: ["examinar", "leer"]
+  usar: ["usar"]
+stopwords: ["el", "la", "los", "las", "un", "una", "por", "de", "del", "al"]
+prepositions:
+  instrument: ["con"]
+  recipient: ["a", "en"]
+speech_markers: ["diciendo"]
+speech_verbs: ["decir"]
+movement_verbs: ["ir"]
+all_words: ["todo"]
+carried_first_verbs: ["dejar"]

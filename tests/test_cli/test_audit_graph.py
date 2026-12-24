@@ -303,3 +303,16 @@ def test_strict_accepts_a_clean_world_and_ignores_info(tmp_path):
         with patch("sys.argv", argv), pytest.raises(SystemExit) as exit_info:
             main()
         assert exit_info.value.code == 0
+
+
+def test_the_player_is_known_in_a_goal(tmp_path):
+    world = build_clean_world(tmp_path)
+    _write(world / "episodes" / "episode-01.yaml", _episode(
+        "episode-01", "alpha",
+        '    - {type: "entity_in_room", entity: "player", room: "beta"}\n'
+        '    - {type: "entity_not_in_room", entity: "player", room: "player"}',
+    ))
+    argv = ["fortress-engine", "audit-graph", str(world), "--strict"]
+    with patch("sys.argv", argv), pytest.raises(SystemExit) as exit_info:
+        main()
+    assert exit_info.value.code == 0
