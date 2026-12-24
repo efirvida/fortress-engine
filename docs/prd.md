@@ -86,7 +86,7 @@ Las acciones NO son funciones — son nodos especiales en el Grafo Micro. Una **
 - Esto elimina los `if/else` anidados — la validación se convierte en un problema de pathfinding en el grafo
 
 Cada Hiper-Arista define:
-- **Prioridad**: número entero que determina el orden de evaluación cuando existen múltiples Hiper-Aristas para el mismo verbo y objetivo. Mayor prioridad = se evalúa primero.
+- **Prioridad**: número entero opcional que decide qué Hiper-Arista se evalúa antes. Mayor prioridad = primero; a igual prioridad, la más específica.
 - **Clique de Participación**: conjunto de entidades requeridas y sus roles (`subject`, `target`, `instrument`, `context`). Los predicados de clique incluyen `instrument`, `instrument_not`, `instrument_any`, `flag`, `flag_not`, y `component`.
 - **Secuencia de Operadores Atómicos**: los 5 operadores que se ejecutan si la clique es válida (puede ser una secuencia vacía `[]` si la acción solo produce texto)
 - **Output**: texto que el narrador emite cuando la acción se ejecuta
@@ -236,7 +236,7 @@ El motor carga los datos del mundo escaneando directorios de archivos YAML. El p
 
 6. Valida el grafo completo:
    - Sin referencias colgantes (toda entidad referenciada en cliques, predicados y operadores existe)
-   - Sin prioridades duplicadas para el mismo par (verbo, objetivo) — si dos Hiper-Aristas comparten verbo, objetivo y prioridad, el motor emite una advertencia
+   - Sin empates de orden: si dos Hiper-Aristas podrían responder a lo mismo y nada decide cuál va primero, el motor emite una advertencia
    - Todas las banderas referenciadas en predicados `flag`/`flag_not` están declaradas en `world.yaml` o en algún episodio
    - Todas las habitaciones referenciadas como `start_anchor` existen en los datos de rooms
    - Validación de carry_over: los ítems y banderas referenciados existen en el episodio origen

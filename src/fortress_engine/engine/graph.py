@@ -111,7 +111,8 @@ class HyperEdge:
     Attributes:
         hyper_edge_id: Unique identifier.
         name: Human-readable label.
-        priority: Higher = evaluated first when multiple edges match.
+        priority: Higher = evaluated first; ties go to the more specific
+            edge (see :func:`rule_order`).
         clique: Participation predicate.
         operators: List of operator dicts executed when the edge fires.
         output: Narration text emitted after operator execution.
@@ -296,10 +297,9 @@ class DualGraphEngine:
         self._macro_edges.setdefault(edge.from_anchor, []).append(edge)
 
     def add_hyper_edge(self, hyper_edge: HyperEdge) -> None:
-        """Register a HyperEdge under its verb, priority-descending.
+        """Register a HyperEdge under its verb, in :func:`rule_order`.
 
-        A duplicate ``(verb, target, priority)`` emits a warning but does
-        not block insertion.
+        A tie nothing decides emits a warning but does not block insertion.
         """
         verb = hyper_edge.clique.verb
         edge_list = self._hyper_edges.setdefault(verb, [])
@@ -307,7 +307,7 @@ class DualGraphEngine:
         # Duplicate priority check
         target = hyper_edge.clique.target
         for existing in edge_list:
-            if same_priority_conflict(existing, hyper_edge):
+            if order_conflict(existing, hyper_edge):
                 print(
                     f"[DualGraphEngine] Warning: duplicate priority "
                     f"{hyper_edge.priority} for (verb={verb!r}, "
@@ -316,10 +316,10 @@ class DualGraphEngine:
                 )
                 break
 
-        # Insert maintaining priority descending order
+        # Insert keeping what goes first in front
         idx = 0
         for idx, existing in enumerate(edge_list):
-            if hyper_edge.priority > existing.priority:
+            if rule_order(hyper_edge) > rule_order(existing):
                 break
             idx += 1
         edge_list.insert(idx, hyper_edge)
@@ -770,14 +770,43 @@ def _passage_words(name: str) -> list[str]:
     return _normalize_text(name.replace("_", " ")).split()
 
 
-def same_priority_conflict(a: HyperEdge, b: HyperEdge) -> bool:
+def _how_specific(value: str | None) -> int:
+    """Rank what a rule asks of one participant."""
+    if value is None:
+        return 0
+    if value == "*":
+        return 1
+    return 2 if value in (NOBODY, EVERYTHING, PASSAGE) else 3
+
+
+def rule_order(edge: HyperEdge) -> tuple[int, ...]:
+    """Return the sort key of *edge*: the greatest goes first.
+
+    tdd.md §4.2, rule E5: the priority its author gave, then how much it
+    asks of the target, the instrument and the context, then how many
+    conditions it has.
+    """
+    clique = edge.clique
+    instrument = _how_specific(clique.instrument)
+    if clique.instrument_any or clique.instrument_not is not None:
+        instrument = max(instrument, 1)
+    return (
+        edge.priority,
+        _how_specific(clique.target),
+        instrument,
+        _how_specific(clique.context),
+        sum(1 for _ in clique.conditions("")) + len(edge.when),
+    )
+
+
+def order_conflict(a: HyperEdge, b: HyperEdge) -> bool:
     """Return True when nothing decides which of two edges goes first.
 
-    Edges for the same verb and target need different priorities, unless
-    each one demands a different concrete context, instrument or location:
-    then no command can match both.
+    They tie in :func:`rule_order`, share verb and target, and some command
+    could match both: neither demands a different concrete participant or
+    place, nor the opposite of a flag the other needs.
     """
-    if a.priority != b.priority or (a.clique.verb, a.clique.target) != (
+    if rule_order(a) != rule_order(b) or (a.clique.verb, a.clique.target) != (
         b.clique.verb,
         b.clique.target,
     ):
@@ -787,7 +816,21 @@ def same_priority_conflict(a: HyperEdge, b: HyperEdge) -> bool:
         y = getattr(b.clique, field_name)
         if None not in (x, y) and "*" not in (x, y) and x != y:
             return False
-    return True
+    return not (_needed_flags(a, True) & _needed_flags(b, False)) and not (
+        _needed_flags(a, False) & _needed_flags(b, True)
+    )
+
+
+def _needed_flags(edge: HyperEdge, value: bool) -> set[str]:
+    """Return the flags that must have *value* for *edge* to apply."""
+    kind = "flag_is_set" if value else "flag_is_not_set"
+    return {
+        condition.params["flag"]
+        for condition in (*edge.clique.conditions(""), *edge.when)
+        if not isinstance(condition, dict)
+        and condition.type == kind
+        and "flag" in condition.params
+    }
 
 
 def _is_in_anchor_or_inventory(

@@ -424,7 +424,7 @@ output: |
 
 Cuando existen múltiples Hiper-Aristas con el mismo `verb` y `target`, el motor las evalúa en orden descendente de `priority`. La primera cuya Clique de Participación se forme es la que se ejecuta. Las demás se ignoran.
 
-**Regla**: mayor prioridad = se evalúa primero. Esto permite modelar casos especiales (arma correcta, prioridad 10) y fallbacks (cualquier otra arma, prioridad 0) sin operadores condicionales.
+**Regla**: mayor prioridad = se evalúa primero; a igual prioridad, la regla más específica (TDD §4.2, E5). Esto permite modelar casos especiales (arma correcta) y fallbacks (cualquier otra arma) sin operadores condicionales y, casi siempre, sin escribir `priority`.
 
 #### Clique de Participación
 
@@ -621,7 +621,7 @@ El Orquestador de Turnos es el bucle principal del motor. Coordina el input del 
 
 **Carga del mundo**: Antes de que el ciclo de turnos comience, el motor carga el mundo escaneando recursivamente todos los subdirectorios de datos. La validación de carga incluye:
 - Sin referencias colgantes (toda entidad referenciada existe)
-- Sin prioridades duplicadas para el mismo par (verbo, objetivo) — si dos Hiper-Aristas comparten verbo, objetivo y prioridad, el motor emite una advertencia
+- Sin empates de orden: si dos Hiper-Aristas podrían responder a lo mismo y nada decide cuál va primero (TDD §4.2, E5), el motor emite una advertencia
 - Todas las banderas referenciadas en predicados están declaradas
 - Validación de carry_over: los ítems y banderas existen en el episodio origen
 

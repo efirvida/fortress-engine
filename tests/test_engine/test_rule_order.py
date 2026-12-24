@@ -1,0 +1,78 @@
+"""Which rule goes first when several could answer (tdd.md §4.2, rule E5)."""
+
+import random
+
+import pytest
+
+from fortress_engine.engine.graph import (
+    Clique,
+    DualGraphEngine,
+    HyperEdge,
+    order_conflict,
+)
+from fortress_engine.entities.entity import GoalCondition
+
+
+def rule(edge_id: str, priority: int = 0, when: tuple = (), **clique) -> HyperEdge:
+    return HyperEdge(edge_id, edge_id, priority, Clique(verb="v", **clique), when=list(when))
+
+
+def flag(name: str, value: bool = True) -> GoalCondition:
+    return GoalCondition("flag_is_set" if value else "flag_is_not_set", {"flag": name})
+
+
+FROM_FIRST_TO_LAST = [
+    rule("author says so", 1),
+    rule("tool", target="troll", instrument="axe"),
+    rule("bare hands", target="troll", instrument="@none"),
+    rule("not that one, at night", target="troll", instrument_not="axe", flag="night"),
+    rule("any tool", target="troll", instrument_any=True),
+    rule("to someone", target="troll", context="ana"),
+    rule("two conditions", target="troll", flag="a", when=(flag("b"),)),
+    rule("one condition", target="troll", location="cave"),
+    rule("plain", target="troll"),
+    rule("a passage", target="@passage"),
+    rule("anything", target="*"),
+    rule("nothing asked"),
+    rule("last resort", -1, target="troll", instrument="axe"),
+]
+
+
+@pytest.mark.parametrize("seed", range(5))
+def test_the_specific_goes_first_whatever_the_file_order(seed, capsys):
+    edges = list(FROM_FIRST_TO_LAST)
+    random.Random(seed).shuffle(edges)
+    graph = DualGraphEngine()
+    for edge in edges:
+        graph.add_hyper_edge(edge)
+    assert [e.hyper_edge_id for e in graph.get_hyper_edges_for_verb("v")] == [
+        e.hyper_edge_id for e in FROM_FIRST_TO_LAST
+    ]
+    assert capsys.readouterr() == ("", "")
+
+
+def test_a_full_tie_keeps_the_order_of_arrival():
+    graph = DualGraphEngine()
+    for name in ("first", "second", "third"):
+        graph.add_hyper_edge(rule(name, target="troll"))
+    assert [e.hyper_edge_id for e in graph.get_hyper_edges_for_verb("v")] == [
+        "first", "second", "third",
+    ]
+
+
+@pytest.mark.parametrize("a,b,conflict", [
+    (rule("a", target="x"), rule("b", target="x"), True),
+    (rule("a", target="x"), rule("b", target="y"), False),
+    (rule("a", target="x"), rule("b", 1, target="x"), False),
+    (rule("a", target="x"), rule("b", target="x", flag="f"), False),
+    (rule("a", flag="f"), rule("b", flag="g"), True),
+    (rule("a", flag="f"), rule("b", flag_not="f"), False),
+    (rule("a", flag_not="f"), rule("b", flag="f"), False),
+    (rule("a", flag="f"), rule("b", when=(flag("f", False),)), False),
+    (rule("a", when=({"or": [flag("f")]},)), rule("b", flag_not="f"), True),
+    (rule("a", instrument="x"), rule("b", instrument="y"), False),
+    (rule("a", location="x"), rule("b", location="y"), False),
+])
+def test_when_nothing_decides_between_two(a, b, conflict):
+    assert order_conflict(a, b) is conflict
+    assert order_conflict(b, a) is conflict
