@@ -745,17 +745,15 @@ PASO 9: TURNO DE OTROS PROTAGONISTAS (v1.1)
       ejecutar_accion_en_cola(p)
     // (cerebro autónomo de otros protagonistas es v1.1)
 
-PASO 10: TURNO DE NPCs (v1.1)
-  // En v1.0, los NPCs son reactivos — no tienen turno propio.
-  // En v1.1:
-  EMITIR npc_turn_started({ turn_number })
-  PARA CADA npc CON brain_type == "scripted":
-    acciones_disponibles = graph.get_hyper_edges_for_npc(npc)
-    SI acciones_disponibles NO está vacío:
-      accion = seleccionar_por_prioridad(acciones_disponibles)
-      ejecutar_operadores_de_npc(accion, npc)
-      EMITIR npc_acted({ npc_id, action_id })
-  EMITIR npc_turn_ended({ npcs_acted: N })
+PASO 10: REGLAS DE TURNO (TDD §4.1, T11)
+  // Solo si la acción salió bien y no cumplió ya la meta ni mató al jugador.
+  PARA CADA regla EN graph.get_hyper_edges_for_verb("@tick"):
+    SI el jugador ha muerto: PARAR
+    SI la clique y las condiciones de la regla se cumplen:
+      ejecutar_operadores(regla)
+      EMITIR action_output SI el sujeto está a la vista
+      EMITIR action_resolved
+  // Un NPC con iniciativa es una regla de turno con `subject: <npc>`.
 
 PASO 11: EVALUAR CONDICIONES DE VICTORIA/DERROTA
   episode = world.current_episode

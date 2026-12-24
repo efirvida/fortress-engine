@@ -20,6 +20,7 @@ from fortress_engine.engine.graph import (
     EVERYTHING,
     NOBODY,
     PASSAGE,
+    TICK,
     order_conflict,
 )
 from fortress_engine.engine.operators import operator_from_dict
@@ -32,6 +33,15 @@ if TYPE_CHECKING:
 # Values that name a role resolved during play instead of an entity.
 _ROLES: frozenset[str] = frozenset(
     {"player", "*", "@anchor", NOBODY, EVERYTHING, PASSAGE}
+)
+# Clique fields about what the command says; a rule of the turn has none.
+_SAID_BY_COMMANDS: tuple[str, ...] = (
+    "target",
+    "context",
+    "instrument",
+    "instrument_not",
+    "instrument_any",
+    "component",
 )
 # Operator fields that hold entity ids.
 _OPERATOR_REFS: tuple[str, ...] = (
@@ -174,10 +184,21 @@ def _action_problems(he: HyperEdge, known: set[str]) -> Iterator[str]:
         value = getattr(he.clique, field)
         if value is not None and value not in known | _ROLES:
             yield f"{label} {field} '{value}' does not exist"
+    if he.clique.verb == TICK:
+        for field in _SAID_BY_COMMANDS:
+            if getattr(he.clique, field) not in (None, False):
+                yield f"{label} is a {TICK} rule: it cannot have '{field}'"
     for op in he.operators:
         yield from _operator_problems(label, op, known)
     yield from _condition_problems(
-        label, he.when, known, frozenset({PLAYER, ANCHOR, TARGET})
+        label,
+        he.when,
+        known,
+        frozenset(
+            {PLAYER, ANCHOR}
+            if he.clique.verb == TICK
+            else {PLAYER, ANCHOR, TARGET}
+        ),
     )
 
 

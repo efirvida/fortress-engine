@@ -21,6 +21,7 @@ from fortress_engine.engine.graph import (
     HyperEdge,
     MacroEdge,
     MacroGateResult,
+    TICK,
 )
 from fortress_engine.engine.operators import (
     OperatorResult,
@@ -270,7 +271,11 @@ class TurnOrchestrator:
             )
             return
 
-        candidates = self._graph.get_hyper_edges_for_verb(parsed.verb)
+        candidates = (
+            self._graph.get_hyper_edges_for_verb(parsed.verb)
+            if parsed.verb != TICK
+            else []  # typing it does not make time pass
+        )
 
         # 6. Validate clique for each candidate (priority desc).
         selected: HyperEdge | None = None
@@ -336,8 +341,8 @@ class TurnOrchestrator:
             },
         )
 
-        # 12-14. Goal, defeat, turn_ended.
-        self._finish_action()
+        # 12-14. Rules of the turn, goal, defeat, turn_ended.
+        self._finish_action(time_passes=ops_executed is not None)
 
     # ------------------------------------------------------------------
     # Private: validation
@@ -358,12 +363,14 @@ class TurnOrchestrator:
         operators: list[dict[str, object]],
         protagonist_id: str,
         resolved_target_id: str | None = None,
+        report: bool = True,
     ) -> list[str] | None:
         """Execute a list of operator dicts, all or nothing.
 
         On success emits one state-change event per operator and returns the
         executed operator types.  On failure the state is left untouched, a
-        single error_output is emitted and ``None`` is returned.
+        single error_output is emitted (unless *report* is false: the player
+        did nothing wrong) and ``None`` is returned.
 
         A wildcard operator (``entity: "*"``) is bound to *resolved_target_id*
         so a generic edge (e.g. ``dejar <item>``) acts on the specific entity
@@ -389,6 +396,8 @@ class TurnOrchestrator:
 
         if results and not results[0].success:
             failure = results[0]
+            if not report:
+                return None
             self._emit(
                 ERROR_OUTPUT,
                 {
@@ -1067,8 +1076,8 @@ class TurnOrchestrator:
             return
 
         if kind == "wait":
-            # No-op that consumes a turn.
-            self._end_turn(actions_resolved=0)
+            # The player does nothing, but time passes.
+            self._finish_action(actions_resolved=0)
             return
 
         if kind == "inventory":
@@ -1112,16 +1121,73 @@ class TurnOrchestrator:
     # Private: turn closing (shared by hyper edges and movement)
     # ------------------------------------------------------------------
 
-    def _finish_action(self) -> None:
-        """Close a turn whose action resolved: goal, defeat, turn_ended.
+    def _finish_action(
+        self, time_passes: bool = True, actions_resolved: int = 1
+    ) -> None:
+        """Close a turn: rules of the turn, goal, defeat, turn_ended.
 
         The goal wins over a defeat caused by the same action (rule T5).
         """
+        if time_passes and not self._goal_evaluator.check(self._state):
+            self._run_tick_rules()
         if not self._evaluate_goal() and self._state.get_flag(
             self._defeat_flag
         ):
             self._emit_player_death()
-        self._end_turn(actions_resolved=1)
+        self._end_turn(actions_resolved=actions_resolved)
+
+    def _run_tick_rules(self) -> None:
+        """Run every ``@tick`` rule that applies, in order (rule T11).
+
+        Each one sees what the previous ones changed.  Defeat stops them.
+        """
+        protagonist_id = self._state.active_protagonist_id
+        nothing_said = ParsedCommand(protagonist_id, TICK, None)
+        for rule in self._graph.get_hyper_edges_for_verb(TICK):
+            if self._state.get_flag(self._defeat_flag):
+                return
+            if not self._validate_clique(rule, nothing_said, self._state):
+                continue
+            subject = rule.clique.subject
+            actor = (
+                None
+                if subject in (None, "player", protagonist_id)
+                else subject
+            )
+            seen = actor is None or self._share_anchor(actor, protagonist_id)
+            executed = self._execute_operators(
+                rule.operators, protagonist_id, report=False
+            )
+            if executed is None:
+                continue
+            seen = seen or self._share_anchor(str(actor), protagonist_id)
+            if rule.output and seen:
+                self._emit(
+                    ACTION_OUTPUT,
+                    {
+                        "hyper_edge_id": rule.hyper_edge_id,
+                        "text": self._resolve_output(
+                            rule.output, actor, nothing_said
+                        ),
+                        "protagonist_id": protagonist_id,
+                    },
+                )
+            self._emit(
+                ACTION_RESOLVED,
+                {
+                    "hyper_edge_id": rule.hyper_edge_id,
+                    "operators_executed": executed,
+                    "has_effects": bool(executed),
+                    "protagonist_id": protagonist_id,
+                },
+            )
+
+    def _share_anchor(self, one: str, other: str) -> bool:
+        """Tell whether two entities are in the same place."""
+        return (
+            self._state.get_entity(one).spatial_anchor
+            == self._state.get_entity(other).spatial_anchor
+        )
 
     def _emit_player_death(
         self, data: dict[str, object] | None = None

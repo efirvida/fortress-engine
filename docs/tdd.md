@@ -510,6 +510,7 @@ class TurnOrchestrator:
           9. _execute_operators(selected.operators) → atómico; si todos tienen éxito emite sus eventos de cambio
           10. emit action_output (solo si no hubo fallo y selected.output no vacío; placeholders resueltos, ver abajo)
           11. emit action_resolved
+          11b. Si la acción salió bien: reglas de turno (`@tick`, T11)
           12. _evaluate_goal() → si goal cumplido: transición de episodio o game_completed
           13. Verificar player_dead → game_over  (bandera hard-codeada, ver nota abajo)
           14. avanzar turn_number y emit turn_ended
@@ -578,6 +579,23 @@ class TurnOrchestrator:
 - **T8 — Abrir no es cruzar.** Un verbo de `opening_verbs` evalúa solo la gate de texto del pasaje y, si acierta, lo abre sin mover al protagonista. Fallar al abrir nunca mata, aunque el pasaje tenga `death_message`. Un verbo de `movement_verbs` abre y cruza en el mismo turno. La respuesta es el texto hablado o, si no lo hay, lo que se diga tras la preposición de instrumento (`abrir puerta con Agua`).
 - **T9 — Participantes especiales de una clique.** `@none` (target, context, instrument): el comando no nombra a nadie en ese papel. `@all` (target): el comando dice una de las `all_words`; un operador con `entity: "@all"` actúa sobre todo lo que haya en `from_container` (salvo protagonistas) y falla con `nothing_to_move` si no hay nada. `@passage` (target): el comando nombra un pasaje visible; `{name}` y `{description}` se resuelven contra él. `instrument` junto con `instrument_any` exige ese instrumento y que se lleve encima. `location` exige que el sujeto esté en ese anchor y `carries` que lleve esa entidad, la nombre o no.
 - **T10 — Pasajes.** Se nombran en lenguaje natural: sin distinguir mayúsculas, tildes ni `_`; gana el nombre exacto y, si no, el más corto que contenga todas las palabras dichas; un empate no resuelve. Con `revealed_by`, el pasaje no se puede nombrar ni listar hasta que esa bandera esté activa. `crossing_text` se narra al cruzar, antes de `entity_entered`.
+- **T11 — Lo que ocurre solo.** Las Hiper-Aristas con `verb: "@tick"` son reglas de turno: ningún comando las dispara. Sirven para una antorcha que se gasta, un plazo o un personaje que actúa.
+  - **Cuándo.** Tras cada acción o cruce que sale bien, al abrir un pasaje y al `ESPERAR`. No pasa el tiempo con un comando no entendido, bloqueado o fallido, ni con el resto de comandos de sistema. Si la acción del jugador ya cumple la meta o lo mata, tampoco. Después se comprueban meta y derrota, en ese orden (T5).
+  - **Cuáles.** Todas las que cumplan sus condiciones, no solo la primera, en el orden de E5; cada una ve lo que cambiaron las anteriores. La derrota detiene las que falten. Para que algo ocurra una sola vez, se condiciona a una bandera.
+  - **Quién.** `subject` es opcional y vale `player`. Puede ser cualquier entidad, que no actúa si está destruida. En las condiciones, `@anchor` es el lugar del `subject`; en los operadores, `player` y `@anchor` siguen siendo los del protagonista activo.
+  - **Qué se lee.** El `output`, si el `subject` está donde el protagonista antes o después de actuar. Ahí `{name}` y `{description}` son los del `subject`, o los del lugar si es el protagonista.
+  - Si un operador falla, la regla no hace nada y no se dice nada.
+  - No puede tener `target`, `context`, `instrument*` ni `component`: nadie ha nombrado nada. `validate` lo señala.
+
+```yaml
+- hyper_edge_id: antorcha_se_gasta
+  name: La antorcha se consume
+  clique: { verb: "@tick", carries: antorcha }
+  when:
+    - { type: component_compare, entity: antorcha, component: aceite, op: gt, value: 0 }
+  operators:
+    - { type: TRANSFORM, entity: antorcha, component: aceite, add: -1 }
+```
 
 **Notas**:
 - `_validate_clique` devuelve solo `bool`: el motivo concreto del fallo no se reporta al jugador ni al narrador.
@@ -594,7 +612,7 @@ El orquestador intercepta los siguientes comandos antes del parseo normal. Las p
 - `"CARGAR <slot>"` → `load_game(slot)`: reproduce la partida, emite `game_loaded` y un `entity_entered` que muestra dónde se quedó. Ver §4.11.
 - `"TERMINAR"` → emite `game_over({ reason: "player_quit" })`.
 - `"CAMBIAR A <nombre>"` → busca entidad `player_controlled` con ese nombre, actualiza `active_protagonist_id`, emite `protagonist_switched` (comando prefijo — se recorta la surface).
-- `"ESPERAR"` → no-op que consume un turno (T6).
+- `"ESPERAR"` → consume un turno (T6) y deja pasar el tiempo (T11).
 - `"GRUPO"` → emite `protagonists_listed`.
 
 **Output y binding genéricos (T1c)**:

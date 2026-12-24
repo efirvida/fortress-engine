@@ -35,6 +35,8 @@ if TYPE_CHECKING:
 NOBODY = "@none"
 EVERYTHING = "@all"
 PASSAGE = "@passage"
+# Verb of the rules that run by themselves every turn; no command has it.
+TICK: str = "@tick"
 
 
 # ---------------------------------------------------------------------------
@@ -52,6 +54,7 @@ class Clique:
 
     Attributes:
         subject: Who performs the action ("player" → active protagonist).
+            Optional in an ``"@tick"`` rule.
         verb: Exact verb match required.
         target: Entity acted upon. ``"*"`` matches any entity present.
         context: Optional contextual entity (same presence rules as target).
@@ -468,7 +471,10 @@ class DualGraphEngine:
             return False
 
         # --- resolve subject --------------------------------------------
-        subject_id = self.resolve_special_values(clique.subject, state)
+        declared = clique.subject
+        if declared is None and clique.verb == TICK:
+            declared = PLAYER
+        subject_id = self.resolve_special_values(declared, state)
         if subject_id is None:
             return False
 
@@ -477,6 +483,8 @@ class DualGraphEngine:
             subject = state.get_entity(subject_id)
         except KeyError:
             return False
+        if clique.verb == TICK and subject.spatial_anchor is None:
+            return False  # nobody acts once destroyed
 
         # --- target -----------------------------------------------------
         # resolved_target_id is the entity the clique matched; the component
@@ -806,6 +814,8 @@ def order_conflict(a: HyperEdge, b: HyperEdge) -> bool:
     could match both: neither demands a different concrete participant or
     place, nor the opposite of a flag the other needs.
     """
+    if a.clique.verb == TICK:
+        return False  # they all run
     if rule_order(a) != rule_order(b) or (a.clique.verb, a.clique.target) != (
         b.clique.verb,
         b.clique.target,
