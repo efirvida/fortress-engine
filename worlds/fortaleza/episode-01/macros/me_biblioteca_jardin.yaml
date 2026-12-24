@@ -3,5 +3,5 @@ from_anchor: "biblioteca"
 to_anchor: "jardin"
 direction: "bidirectional"
 passage_name: "libro"
-passage_description: "Un libro mágico"
+passage_description: "Es un libro normal."
 open: true

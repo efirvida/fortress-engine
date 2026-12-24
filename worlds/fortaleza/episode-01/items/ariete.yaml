@@ -3,5 +3,5 @@ type: "item"
 name: "ariete"
 components:
   weight: 30
-  description: "Un ariete de hierro, pesado y contundente. Sirve para derribar la pared solitaria."
+  description: "Demasiado grande y pesado."
 spatial_anchor: "sala_de_armas"

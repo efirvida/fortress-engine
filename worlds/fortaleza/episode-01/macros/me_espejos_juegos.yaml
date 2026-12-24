@@ -1,0 +1,8 @@
+macro_edge_id: "me_espejos_juegos"
+from_anchor: "cuarto_de_espejos"
+to_anchor: "sala_de_juegos"
+direction: "bidirectional"
+passage_name: "escalera"
+passage_description: "Usted trata de ver hasta dónde llega, pero no puede. Está detrás de una puerta de cristal."
+requires_text: "treinta y nueve"
+open: false

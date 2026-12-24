@@ -1,0 +1,9 @@
+entity_id: "troll"
+type: "npc"
+name: "Troll"
+components:
+  description: "Está mirándose en un espejo. Tiene una figura tan repulsiva que usted aparta la vista."
+  is_troll: true
+  wants_item: "polvo_magico"
+  gift_flag: "troll_happy"
+spatial_anchor: "sala_de_banos"

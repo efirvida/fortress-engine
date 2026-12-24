@@ -1,0 +1,8 @@
+macro_edge_id: "me_laboratorio_pasillo"
+from_anchor: "laboratorio_de_la_bestia"
+to_anchor: "pasillo"
+direction: "bidirectional"
+passage_name: "puerta_prohibida"
+passage_description: "Esta puerta está prohibida para los humanos."
+requires_text: "Luz"
+open: false

@@ -63,10 +63,10 @@ class TestFortalezaEpisode1Rooms:
     """Episode 1 rooms load and validate."""
 
     def test_all_rooms_load(self):
-        """All 33 room YAML files load without errors."""
+        """All 50 room YAML files load without errors."""
         loader = EntityLoader(_WORLD_PATH)
         rooms = loader.load_rooms("episode-01")
-        assert len(rooms) == 33, f"Expected 33 rooms, got {len(rooms)}"
+        assert len(rooms) == 50, f"Expected 50 rooms, got {len(rooms)}"
 
     def test_room_ids_are_unique(self):
         """Room entity_ids are unique."""
@@ -469,7 +469,7 @@ class TestFortalezaEpisode1FullLoad:
         assert "npcs" in data
         assert "macro_edges" in data
         assert "hyper_edges" in data
-        assert len(data["rooms"]) == 33
+        assert len(data["rooms"]) == 50
         assert len(data["items"]) >= 40
         assert len(data["npcs"]) >= 20
         assert len(data["macro_edges"]) >= 40

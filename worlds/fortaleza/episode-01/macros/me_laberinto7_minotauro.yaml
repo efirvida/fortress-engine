@@ -1,0 +1,7 @@
+macro_edge_id: "me_laberinto7_minotauro"
+from_anchor: "laberinto_7"
+to_anchor: "sala_del_minotauro"
+direction: "unidirectional"
+passage_name: "puerta_1"
+passage_description: "Es idéntica a las otras dos."
+open: true

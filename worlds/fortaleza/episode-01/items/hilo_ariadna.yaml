@@ -3,5 +3,5 @@ type: "item"
 name: "hilo de Ariadna"
 components:
   weight: 1
-  description: "Un ovillo de hilo interminable. Con él nadie se pierde jamás."
+  description: "Debe tener varios kilómetros de largo."
 spatial_anchor: "sala_de_juegos"

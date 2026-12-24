@@ -1,0 +1,7 @@
+macro_edge_id: "me_bruja_pasillo"
+from_anchor: "alcoba_de_la_bruja"
+to_anchor: "pasillo"
+direction: "bidirectional"
+passage_name: "puerta_vieja"
+passage_description: "Da al pasillo."
+open: true

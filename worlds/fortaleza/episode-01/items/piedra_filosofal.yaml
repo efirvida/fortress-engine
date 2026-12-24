@@ -2,6 +2,6 @@ entity_id: "piedra_filosofal"
 type: "item"
 name: "piedra filosofal"
 components:
-  weight: 2
-  description: "Una piedra rojiza y cálida al tacto. Los alquimistas morirían por ella."
+  weight: 10
+  description: "Usted es el primer humano en ver la quinta escencia."
 spatial_anchor: "laboratorio_de_la_bestia"

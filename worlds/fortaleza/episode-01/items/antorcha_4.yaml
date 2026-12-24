@@ -1,0 +1,7 @@
+entity_id: "antorcha_4"
+type: "item"
+name: "antorcha 4"
+components:
+  weight: 2
+  description: "Es muy brillante."
+spatial_anchor: "sala_del_minotauro"

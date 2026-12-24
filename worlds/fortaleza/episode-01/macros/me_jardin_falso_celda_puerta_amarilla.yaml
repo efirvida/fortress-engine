@@ -1,0 +1,7 @@
+macro_edge_id: "me_jardin_falso_celda_puerta_amarilla"
+from_anchor: "jardin_falso"
+to_anchor: "celda_pequena"
+direction: "unidirectional"
+passage_name: "puerta_amarilla"
+passage_description: "Conduce a la sala de infusiones."
+open: true

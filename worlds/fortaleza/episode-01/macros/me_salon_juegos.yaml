@@ -3,5 +3,5 @@ from_anchor: "salon_de_recepciones"
 to_anchor: "sala_de_juegos"
 direction: "bidirectional"
 passage_name: "puerta_negra"
-passage_description: "Una puerta negra"
+passage_description: "Es muy negra."
 open: true

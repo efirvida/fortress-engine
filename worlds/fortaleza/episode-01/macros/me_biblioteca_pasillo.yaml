@@ -3,6 +3,6 @@ from_anchor: "biblioteca"
 to_anchor: "pasillo"
 direction: "bidirectional"
 passage_name: "puerta"
-passage_description: "Una puerta para gigantes"
-open: false
+passage_description: "Es una puerta para gigantes."
 requires_text: "Nombus Rostomelaris"
+open: false

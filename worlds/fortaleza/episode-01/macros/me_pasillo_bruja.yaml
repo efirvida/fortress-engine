@@ -3,5 +3,5 @@ from_anchor: "pasillo"
 to_anchor: "alcoba_de_la_bruja"
 direction: "bidirectional"
 passage_name: "puerta_vieja"
-passage_description: "Una puerta vieja"
+passage_description: "Es la puerta de las habitaciones de una bruja."
 open: true

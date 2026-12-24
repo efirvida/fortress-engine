@@ -1,7 +1,7 @@
 entity_id: "sala_de_la_bailarina"
 type: "room"
-name: "la sala de la bailarina"
+name: "Salón de cristal"
 components:
-  description: "Una sala con espejos y una bailarina. Ves: puerta_cristal, puerta_triangular."
+  description: "Es como un caleidoscopio gigante. Cada varios segundos las paredes cambian de color y usted siente como si lo hubieran trasladado a otro lugar."
   visited: false
 spatial_anchor: null

@@ -1,0 +1,7 @@
+macro_edge_id: "me_jardin_calabozos"
+from_anchor: "jardin"
+to_anchor: "calabozos"
+direction: "bidirectional"
+passage_name: "puerta_hierro"
+passage_description: "Conduce los calabozos."
+open: true

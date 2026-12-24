@@ -2,7 +2,7 @@ entity_id: "arpia"
 type: "npc"
 name: "Arpía"
 components:
-  description: "Una arpía alada que sobrevuela las infusiones. Sus garras brillan con veneno."
+  description: "Está desayunando. Usted recuerda a su suegra sin darse cuenta."
   is_guard: true
-  lethal_weapon: "daga"
+  lethal_weapon: "espada"
 spatial_anchor: "sala_de_infusiones"

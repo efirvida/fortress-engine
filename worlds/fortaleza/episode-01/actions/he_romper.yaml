@@ -27,7 +27,7 @@
     subject: "player"
     verb: "romper"
     target: "espejo_opaco"
-    instrument: "maza"
+    instrument: "hueso_gato"
   operators:
     - type: "TRANSFORM"
       entity: "espejo_opaco"

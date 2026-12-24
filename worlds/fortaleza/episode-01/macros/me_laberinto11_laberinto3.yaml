@@ -1,0 +1,7 @@
+macro_edge_id: "me_laberinto11_laberinto3"
+from_anchor: "laberinto_11"
+to_anchor: "laberinto_3"
+direction: "bidirectional"
+passage_name: "puerta_1"
+passage_description: "Es idéntica a las otras dos."
+open: true

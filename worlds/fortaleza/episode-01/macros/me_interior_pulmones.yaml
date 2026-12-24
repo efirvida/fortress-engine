@@ -1,0 +1,9 @@
+macro_edge_id: "me_interior_pulmones"
+from_anchor: "interior_de_la_bestia"
+to_anchor: "centro_de_los_pulmones"
+direction: "bidirectional"
+passage_name: "traquea"
+passage_description: "Luce igual que en los libros de biología que había en su escuela."
+requires_item: "talisman_aire"
+open: true
+death_message: "No debio cruzar sin el talisman de aire."

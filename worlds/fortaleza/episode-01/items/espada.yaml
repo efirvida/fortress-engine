@@ -2,6 +2,6 @@ entity_id: "espada"
 type: "item"
 name: "espada"
 components:
-  weight: 8
-  description: "Una espada larga de doble filo, pesada pero perfectamente equilibrada."
+  weight: 5
+  description: "Es muy brillante."
 spatial_anchor: "sala_de_armas"

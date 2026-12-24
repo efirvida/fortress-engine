@@ -2,7 +2,7 @@ entity_id: "atenea"
 type: "npc"
 name: "estatua de Atenea"
 components:
-  description: "Una imponente estatua de mármol de la diosa Atenea. Su postura sugiere que espera recibir algo."
+  description: "Fue hecha por Fidias, siete años después de su muerte. Le falta la lanza."
   is_troll: true
   wants_item: "lanza"
   gift_flag: "atenea_happy"

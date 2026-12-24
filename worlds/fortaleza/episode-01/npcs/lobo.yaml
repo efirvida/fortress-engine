@@ -2,7 +2,7 @@ entity_id: "lobo"
 type: "npc"
 name: "lobo"
 components:
-  description: "Un lobo feroz con ojos como brasas. Gruñe y muestra los colmillos al verte."
+  description: "Es del tamaño de un ternero. La única forma de pasar por la puerta de cristal es matándolo."
   is_guard: true
   lethal_weapon: "latigo"
 spatial_anchor: "sala_de_lobos"

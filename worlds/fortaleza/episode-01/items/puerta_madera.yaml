@@ -2,7 +2,7 @@ entity_id: "puerta_madera"
 type: "item"
 name: "puerta de madera"
 components:
-  weight: 0
+  weight:
   broken: false
-  description: "Una puerta de madera maciza que bloquea el paso al laberinto."
+  description: "Parece muy frágil."
 spatial_anchor: "sala_del_columna"

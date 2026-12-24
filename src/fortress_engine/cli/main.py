@@ -105,7 +105,7 @@ def _build_engine(
         if player_entities:
             hero = player_entities[0]
         else:
-            hero = Entity("hero", "player", "Hero", {"max_weight": 20}, None)
+            hero = Entity("hero", "player", "Hero", {}, None)
 
         # Create protagonist entity at runtime
         state = WorldState(

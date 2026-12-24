@@ -1,7 +1,7 @@
 entity_id: "sala_del_minotauro"
 type: "room"
-name: "la sala del minotauro"
+name: "la cueva del Minotauro"
 components:
-  description: "La sala donde vive el Minotauro. Ves: salida, sendero_dorado."
+  description: "Hay siete antorchas."
   visited: false
 spatial_anchor: null

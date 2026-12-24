@@ -1,0 +1,7 @@
+macro_edge_id: "me_banos_jardin"
+from_anchor: "sala_de_banos"
+to_anchor: "jardin"
+direction: "bidirectional"
+passage_name: "puerta_verde"
+passage_description: "Conduce al jardín."
+open: true

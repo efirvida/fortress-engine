@@ -1,0 +1,8 @@
+macro_edge_id: "me_lobos_bailarina"
+from_anchor: "sala_de_lobos"
+to_anchor: "sala_de_la_bailarina"
+direction: "bidirectional"
+passage_name: "puerta_cristal"
+passage_description: "Es muy delgada."
+requires_text: "Agua"
+open: false

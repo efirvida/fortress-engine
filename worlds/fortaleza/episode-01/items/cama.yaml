@@ -2,7 +2,7 @@ entity_id: "cama"
 type: "item"
 name: "cama"
 components:
-  weight: 0
+  weight:
   broken: false
-  description: "Una cama enorme que esconde una puerta al suelo. Hay que romperla."
+  description: "Es tan fuerte que solo con un hacha podría romperla."
 spatial_anchor: "cuarto_del_guerrero"

@@ -2,7 +2,7 @@ entity_id: "crunch"
 type: "npc"
 name: "Crunch"
 components:
-  description: "Un ogro llamado Crunch que devora todo a su paso. Tiene antojo de un pastel de cerezas."
+  description: "Es muy similar a una boca con patas."
   is_troll: true
   wants_item: "pastel_cerezas"
   gift_flag: "crunch_happy"

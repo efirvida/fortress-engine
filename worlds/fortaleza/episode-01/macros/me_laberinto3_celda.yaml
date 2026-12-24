@@ -1,0 +1,7 @@
+macro_edge_id: "me_laberinto3_celda"
+from_anchor: "laberinto_3"
+to_anchor: "celda_pequena"
+direction: "unidirectional"
+passage_name: "puerta_1"
+passage_description: "Es idéntica a las otras dos."
+open: true

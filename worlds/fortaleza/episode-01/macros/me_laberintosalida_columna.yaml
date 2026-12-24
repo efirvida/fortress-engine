@@ -1,0 +1,7 @@
+macro_edge_id: "me_laberintosalida_columna"
+from_anchor: "laberinto_salida"
+to_anchor: "sala_del_columna"
+direction: "unidirectional"
+passage_name: "salida"
+passage_description: "Conduce a la entrada del laberinto."
+open: true

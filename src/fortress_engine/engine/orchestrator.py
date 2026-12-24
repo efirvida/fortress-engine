@@ -500,6 +500,29 @@ class TurnOrchestrator:
         for key, value in target.components.items():
             values[key] = str(value)
 
+        # ``{contents}`` lists the visible Things in the current room
+        # (co-located entities + passage names), like the original game's
+        # "Usted ve:" listing.
+        anchor_id = self._state.get_entity(
+            self._state.active_protagonist_id
+        ).spatial_anchor
+        if anchor_id is not None:  # pragma: no branch — output always resolves in a room
+            visible_names: list[str] = []
+            for eid, ent in sorted(self._state.entities.items()):
+                if (
+                    ent.spatial_anchor == anchor_id
+                    and eid != self._state.active_protagonist_id
+                    and eid != anchor_id
+                ):
+                    visible_names.append(str(ent.name))
+            for edge in self._graph.get_edges_from_anchor(anchor_id):
+                # Passage names are snake_case; display them humanized.
+                display = edge.passage_name.replace("_", " ")
+                display = display[0].upper() + display[1:] if display else display  # pragma: no branch — names are non-empty
+                if display not in visible_names:
+                    visible_names.append(display)
+            values["contents"] = ", ".join(visible_names)
+
         def _replace(match: re.Match[str]) -> str:
             name = match.group(1)
             return values.get(name, match.group(0))
@@ -674,11 +697,15 @@ class TurnOrchestrator:
         )
 
         # Emit entity_entered.
+        try:
+            entered_room_name = self._state.get_entity(edge.to_anchor).name
+        except KeyError:
+            entered_room_name = edge.to_anchor
         self._emit(
             ENTITY_ENTERED,
             {
                 "entity_id": protagonist_id,
-                "entity_name": protagonist.name,
+                "entity_name": entered_room_name,
                 "from_anchor_id": from_anchor,
                 "to_anchor_id": edge.to_anchor,
                 "protagonist_id": protagonist_id,

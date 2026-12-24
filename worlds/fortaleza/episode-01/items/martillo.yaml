@@ -2,6 +2,6 @@ entity_id: "martillo"
 type: "item"
 name: "martillo"
 components:
-  weight: 4
-  description: "Un martillo de carpintero con la cabeza de hierro mellada."
+  weight: 2
+  description: "Tiene dos mangos y tres cabezas."
 spatial_anchor: "sala_de_la_arana"

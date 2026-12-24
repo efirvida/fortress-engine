@@ -1,7 +1,7 @@
 entity_id: "sala_de_la_arana"
 type: "room"
-name: "la sala de la araña"
+name: "un puente de mármol"
 components:
-  description: "Una sala llena de telarañas con una araña gigante. Ves: estatua_satanas, puerta_oculta, puerta_secreta."
+  description: "Es muy largo y estrecho."
   visited: false
 spatial_anchor: null

@@ -29,6 +29,7 @@ from typing import Any, Callable, Iterable
 from fortress_engine.engine.episode_manager import EpisodeManager
 from fortress_engine.engine.orchestrator import TurnOrchestrator
 from fortress_engine.engine.state import WorldState
+from fortress_engine.entities.components import inventory_capacity
 from fortress_engine.entities.entity import Entity
 from fortress_engine.entities.loader import EntityLoader
 from fortress_engine.events.event_bus import EventBus
@@ -137,7 +138,7 @@ class BlindExplorer:
         players = [e for e in shared if e.type == "player"]
         if not players:
             players = [
-                Entity("hero", "player", "Hero", {"max_weight": 40}, None)
+                Entity("hero", "player", "Hero", {}, None)
             ]
         self.player = players[0]
 
@@ -272,8 +273,8 @@ class BlindExplorer:
     def _current_weight(self) -> int:
         return self.state.get_inventory_weight("hero")
 
-    def _max_weight(self) -> int:
-        return self.state.get_entity("hero").components.get("max_weight", 40)
+    def _max_weight(self) -> int | float | None:
+        return inventory_capacity(self.state.get_entity("hero"))
 
     def _item_weight(self, item_id: str) -> int:
         ent = self.state.entities.get(item_id)
@@ -282,7 +283,7 @@ class BlindExplorer:
                 if e.entity_id == item_id:
                     ent = e
                     break
-        return ent.components.get("weight", 0) if ent else 0
+        return ent.components.get("weight") or 0 if ent else 0
 
     def _drop_for(self, item_id: str) -> None:
         """Drop carried items until *item_id* fits (weight management).
@@ -298,10 +299,13 @@ class BlindExplorer:
         sacrificing a heavy item to carry a lighter one would strand
         exploration.
         """
+        capacity = self._max_weight()
+        if capacity is None:
+            return
         need = self._item_weight(item_id)
         guard = 0
         while (
-            self._current_weight() + need > self._max_weight()
+            self._current_weight() + need > capacity
             and not self.solved
         ):
             guard += 1

@@ -1,0 +1,7 @@
+entity_id: "espejo_banos"
+type: "item"
+name: "espejo"
+components:
+  weight: 20
+  description: "Usted se ve a sí mismo entregándole unos polvos al Troll."
+spatial_anchor: "sala_de_banos"

@@ -2,6 +2,6 @@ entity_id: "balanza"
 type: "item"
 name: "balanza"
 components:
-  weight: 3
-  description: "Una balanza de dos platillos, precisa hasta el último gramo."
+  weight: 1
+  description: "La balanza tiene el plato en forma de mano. La aguja es muy delgada, hecha con varios bigotes de gato trenzados entre sí. "
 spatial_anchor: "patio_interior"

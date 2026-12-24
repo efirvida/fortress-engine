@@ -1,7 +1,7 @@
 entity_id: "sala_del_columna"
 type: "room"
-name: "la sala de la columna"
+name: "la Antesala del Laberinto"
 components:
-  description: "Una sala con una columna de cristal gigante. Ves: cripta, puerta_hierro, puerta_madera, puerta_oculta, puerta_triangular, salida."
+  description: "Es una habitación muy confortable, pero usted siente algo malvado flotando en el aire."
   visited: false
 spatial_anchor: null

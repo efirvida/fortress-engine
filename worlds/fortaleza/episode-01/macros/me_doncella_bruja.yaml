@@ -1,0 +1,7 @@
+macro_edge_id: "me_doncella_bruja"
+from_anchor: "alcoba_de_la_doncella"
+to_anchor: "alcoba_de_la_bruja"
+direction: "bidirectional"
+passage_name: "escaparate"
+passage_description: "Las puertas son doradas."
+open: true

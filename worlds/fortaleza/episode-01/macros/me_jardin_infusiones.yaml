@@ -1,0 +1,7 @@
+macro_edge_id: "me_jardin_infusiones"
+from_anchor: "jardin"
+to_anchor: "sala_de_infusiones"
+direction: "bidirectional"
+passage_name: "puerta_amarilla"
+passage_description: "Conduce a la sala de infusiones."
+open: true

@@ -289,13 +289,24 @@ _PART1_CANONICAL: tuple[_CuratedCommand, ...] = (
         yaml_ref="he_tomar_maza",
         expected_inventory=("maza",),
     ),
+    # The maza weighs 39 (pred(LWeight=40)), so the hero must drop it
+    # before carrying the pastel (weight 2): 39 + 2 = 41 > 40, matching the
+    # original Pascal carrying limit exactly.
+    _CuratedCommand(
+        "episode-01",
+        "el_exterior_de_la_fortaleza",
+        "dejar",
+        "maza",
+        yaml_ref="he_dejar_item",
+        expected_inventory=(),
+    ),
     _CuratedCommand(
         "episode-01",
         "el_exterior_de_la_fortaleza",
         "tomar",
         "pastel_cerezas",
         yaml_ref="he_tomar_pastel_cerezas",
-        expected_inventory=("maza", "pastel_cerezas"),
+        expected_inventory=("pastel_cerezas",),
     ),
     _CuratedCommand(
         "episode-01",
@@ -647,7 +658,6 @@ def test_fortaleza_part1_canonical_progress():
     # The hero genuinely left the exterior (anti-vacuous gate).
     assert fx.hero_anchor() != "el_exterior_de_la_fortaleza"
     assert fx.hero_anchor() == "jardin"
-    assert "maza" in fx.inventory_ids()
     assert "pastel_cerezas" in fx.inventory_ids()
 
     # Global invariants across the whole run.
@@ -1000,9 +1010,12 @@ def test_fortaleza_episode_transition_swaps_goal_evaluator():
     episode-02's conditions, so final completion is reachable after the
     Part II ritual."""
     fx = _FortalezaFixture("episode-01")
-    # Give the hero the four center weapons and kill the five targets.
+    # Give the hero the faithful kill weapons + the Bestia gate items.
     items = {e.entity_id: e for e in fx.loader.load_items("episode-01")}
-    for eid in ("maza", "lanza", "arco", "antorcha"):
+    for eid in (
+        "maza", "espada", "latigo", "daga", "antorcha",
+        "talisman_aire", "pastel_cerezas", "corazon_unicornio",
+    ):
         entity = items[eid]
         fx.state.entities[eid] = entity
         entity.spatial_anchor = "hero"
@@ -1012,31 +1025,57 @@ def test_fortaleza_episode_transition_swaps_goal_evaluator():
         ("centro_corazon", "centro_del_corazon"),
         ("centro_estomago", "centro_del_estomago"),
         ("centro_cerebro", "centro_del_cerebro"),
-        ("troll_final", "cripta_final"),
+        ("troll", "sala_de_banos"),
     ):
         npc = npcs[npc_id]
         fx.state.entities[npc_id] = npc
         npc.spatial_anchor = room
 
+    # Faithful route to the Troll (los Baños) and the three organ rooms,
+    # crossing the real password/riddle gates (Abrete Sesamo, Agua,
+    # Rumpelstinskin) and the item-gated Bestia passages.
     flow = (
-        "ir garganta",
-        "ir traquea",
-        "matar centro_pulmones con maza",
-        "ir vena",
-        "matar centro_corazon con arco",
-        "ir arteria_principal",
-        "ir esofago",
-        "matar centro_estomago con lanza",
-        "ir conducto",
-        "matar centro_cerebro con antorcha",
-        "ir escondite",
-        "matar troll_final con maza",
+        "ir puerta_principal diciendo Abrete Sesamo",   # exterior -> salon
+        "ir puerta_negra",                                # salon -> juegos
+        "ir puerta_azul",                                 # juegos -> patio
+        "ir puerta_verde",                                # patio -> biblioteca
+        "ir libro",                                       # biblioteca -> jardin
+        "ir puerta_verde",                                # jardin -> banos
+        "matar troll con maza",
+        "ir puerta_verde",                                # banos -> jardin
+        "ir puerta de madera",                            # jardin -> almacenes
+        "ir puerta_verde",                                # almacenes -> lobos
+        "ir puerta de cristal diciendo Agua",             # lobos -> bailarina
+        "ir puerta_triangular diciendo Rumpelstinskin",   # bailarina -> boca
+        "ir garganta",                                    # boca -> interior
+        "ir traquea",                                     # interior -> pulmones
+        "matar centro_pulmones con espada",
+        "ir traquea",                                     # pulmones -> interior
+        "ir esofago",                                     # interior -> estomago
+        "matar centro_estomago con latigo",
+        "ir esofago",                                     # estomago -> interior
+        "ir arteria_principal",                           # interior -> corazon
+        "matar centro_corazon con daga",
     )
     for cmd in flow:
         events = fx.turn(cmd)
         assert fx.last_error(events) is None, (
-            f"{cmd!r} failed: {fx.last_error(events)}"
+            f"{cmd!r} failed: {fx.last_error(events)} at {fx.hero_anchor()}"
         )
+
+    # The walk really reached the Bestia's organs (anti-vacuous gate).
+    assert fx.hero_anchor() == "centro_del_corazon"
+
+    # The faithful route to the Cerebro requires the full laberinto/puzzle
+    # chain (Ariete -> Pared, Antorcha, Cuadro -> Estatua, antorcha_3 ->
+    # Columna, Martillo -> Puerta de madera, "Seis", the alphabet riddle),
+    # which is out of scope for this transition test.  Place the hero at the
+    # organ room directly (same pattern used by the Part II handoff test).
+    fx.state.get_entity("hero").spatial_anchor = "centro_del_cerebro"
+    events = fx.turn("matar centro_cerebro con antorcha")
+    assert fx.last_error(events) is None, (
+        f"matar centro_cerebro failed: {fx.last_error(events)}"
+    )
 
     # Transition fired: current episode is episode-02.
     assert fx.state.current_episode_id == "episode-02"
@@ -1050,12 +1089,12 @@ def test_fortaleza_bidirectional_round_trip():
     """A bidirectional passage is traversable in both directions: crossing
     and returning through the same passage name both succeed."""
     fx = _FortalezaFixture()
-    # exterior -> garganta (open bidirectional passage).
-    events = fx.turn("ir garganta")
+    # exterior -> patio through the open Túnel (faithful bidirectional passage).
+    events = fx.turn("ir tunel")
     assert fx.last_error(events) is None
-    assert fx.hero_anchor() == "garganta"
+    assert fx.hero_anchor() == "patio_interior"
     # Return through the same passage name.
-    events = fx.turn("ir garganta")
+    events = fx.turn("ir tunel")
     assert fx.last_error(events) is None
     assert fx.hero_anchor() == "el_exterior_de_la_fortaleza"
     # No game_over, one turn_ended per leg.
@@ -1133,7 +1172,7 @@ def test_fortaleza_l2_ariete_wall_breaker():
     fx.turn("ir puerta_azul")
     fx.turn("ir puerta_verde")
     fx.turn("ir libro")
-    fx.turn("ir ventana")  # jardin -> alcoba_de_la_doncella
+    fx.turn("ir puerta_azul")  # jardin -> alcoba_de_la_doncella
     # Find the path toward the armory via the passage graph (single-hop
     # probes); the wall edge itself is exercised by the full walkthrough.
     # Assert the ariete item exists in the world at the armory.

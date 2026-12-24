@@ -1,0 +1,9 @@
+macro_edge_id: "me_lobos_lobos"
+from_anchor: "sala_de_lobos"
+to_anchor: "sala_de_lobos"
+direction: "unidirectional"
+passage_name: "tunel"
+passage_description: "Parece más acogedor que el túnel del exterior de la fortaleza."
+requires_item:
+death_message: "No debió cruzar desprotegido."
+open: true

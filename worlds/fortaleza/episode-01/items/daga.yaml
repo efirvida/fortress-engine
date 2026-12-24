@@ -2,6 +2,6 @@ entity_id: "daga"
 type: "item"
 name: "daga"
 components:
-  weight: 2
-  description: "Una daga corta y ligera, ideal para un golpe rápido."
+  weight: 3
+  description: "Es afilada como la lengua de la serpiente bíblica."
 spatial_anchor: "sala_de_armas"

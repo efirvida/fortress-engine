@@ -1,7 +1,7 @@
 entity_id: "alcoba_de_la_doncella"
 type: "room"
-name: "la alcoba de la doncella"
+name: "la Alcoba de la doncella"
 components:
-  description: "Un cuarto delicado con cortinas de seda. Ves: escaparate, puerta_oculta, ventana."
+  description: "Es una habitación muy pequeña y húmeda."
   visited: false
 spatial_anchor: null

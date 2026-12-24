@@ -204,8 +204,8 @@ def test_explorer_unknown_world_still_builds():
         (base / "world.yaml").write_text('world_id: "test"\nname: "Test"\n')
         ex = BlindExplorer(base, "ep-01")
         assert ex.anchor() == "r1"
-        # No player entity → default hero with a capacity.
-        assert ex._max_weight() == 40
+        # No player entity → fallback protagonist without a numeric limit.
+        assert ex._max_weight() is None
         # Unknown item weight resolves to 0 (defensive fallback).
         assert ex._item_weight("ghost") == 0
 

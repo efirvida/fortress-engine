@@ -109,13 +109,17 @@ class EpisodeManager:
 
         # Emit entity_entered for the player arriving at start_anchor.
         from fortress_engine.events.event_types import ENTITY_ENTERED
+        try:
+            start_room_name = state.get_entity(episode.start_anchor).name
+        except KeyError:
+            start_room_name = episode.start_anchor
         self._event_bus.emit(
             EngineEvent.create(
                 ENTITY_ENTERED,
                 turn_number=state.turn_number,
                 payload={
                     "entity_id": state.active_protagonist_id,
-                    "entity_name": protagonist.name,
+                    "entity_name": start_room_name,
                     "from_anchor_id": from_anchor,
                     "to_anchor_id": episode.start_anchor,
                     "protagonist_id": state.active_protagonist_id,

@@ -1,0 +1,9 @@
+macro_edge_id: "me_interior_corazon"
+from_anchor: "interior_de_la_bestia"
+to_anchor: "centro_del_corazon"
+direction: "bidirectional"
+passage_name: "arteria_principal"
+passage_description: "Conduce al corazón seguramente."
+requires_item: "corazon_unicornio"
+open: true
+death_message: "No debio cruzar sin el corazon de unicornio."

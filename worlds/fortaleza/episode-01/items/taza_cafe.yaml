@@ -3,5 +3,5 @@ type: "item"
 name: "taza de café"
 components:
   weight: 1
-  description: "Una taza de café humeante y muy cargado. Despertaría hasta a un muerto."
+  description: "Humea."
 spatial_anchor: "sala_de_infusiones"

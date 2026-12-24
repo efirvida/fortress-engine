@@ -89,7 +89,7 @@ class WorldState:
         inventory.  Absent ``WEIGHT`` contributes 0.
         """
         return sum(
-            e.components.get(WEIGHT, 0)
+            e.components.get(WEIGHT) or 0
             for e in self.get_entities_in_container(protagonist_id)
         )
 

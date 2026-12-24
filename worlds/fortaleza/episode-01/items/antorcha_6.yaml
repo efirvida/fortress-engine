@@ -1,0 +1,7 @@
+entity_id: "antorcha_6"
+type: "item"
+name: "antorcha 6"
+components:
+  weight: 2
+  description: "Está apagada."
+spatial_anchor: "sala_del_minotauro"

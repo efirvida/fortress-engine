@@ -1,0 +1,7 @@
+entity_id: "cedro"
+type: "item"
+name: "cedro"
+components:
+  weight: 41
+  description: "Le faltan algunas ramas. Al parecer, alguien las cortó para hacerse una cama."
+spatial_anchor: "jardin"

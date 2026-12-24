@@ -2,6 +2,6 @@ entity_id: "lanza"
 type: "item"
 name: "lanza"
 components:
-  weight: 5
-  description: "Una lanza de asta larga con la punta de hierro afilada."
+  weight: 10
+  description: "Está hecha de piedra."
 spatial_anchor: "sala_de_armas"

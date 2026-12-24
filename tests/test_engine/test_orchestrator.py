@@ -1996,6 +1996,31 @@ def test_execute_turn_output_resolves_to_anchor_fallback(tmp_path):
     assert any(e.type == ACTION_RESOLVED for e in received)
 
 
+def test_resolve_output_contents_placeholder(tmp_path):
+    """``{contents}`` lists visible entities + passage names in the room."""
+    from fortress_engine.engine.orchestrator import TurnOrchestrator
+
+    state, graph, bus, ep_mgr, goal_eval = _setup_orchestrator(tmp_path)
+
+    # The fixture already places `rusty_key` in `room_a` with a `door`
+    # passage to `room_b`.  The hero starts at room_a.
+    orch = TurnOrchestrator(
+        state=state,
+        graph=graph,
+        event_bus=bus,
+        parser=_StubParser(ParsedCommand(subject="hero", verb="mirar", target=None)),
+        narrator=_StubNarrator(),
+        goal_evaluator=goal_eval,
+        episode_manager=ep_mgr,
+    )
+
+    text = orch._resolve_output("Usted ve: {contents}", None)
+    # The item is listed and the passage name is humanized (no underscores).
+    assert "Rusty Key" in text
+    assert "_" not in text
+    assert text.startswith("Usted ve: ")
+
+
 def test_execute_turn_cambiar_a_entity_not_in_state(tmp_path):
     """CAMBIAR A with a player_controlled ID not in entities dict → error with code+data."""
     from fortress_engine.engine.orchestrator import TurnOrchestrator

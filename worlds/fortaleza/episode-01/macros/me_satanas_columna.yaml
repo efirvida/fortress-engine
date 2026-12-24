@@ -1,7 +1,8 @@
 macro_edge_id: "me_satanas_columna"
 from_anchor: "sala_de_la_arana"
 to_anchor: "sala_del_columna"
-direction: "bidirectional"
+direction: "unidirectional"
 passage_name: "puerta_oculta"
-passage_description: "Una puerta oculta"
+passage_description: "Conduce a la antesala del laberinto."
+requires_flag: "satanas_roto"
 open: true

@@ -1,7 +1,7 @@
 entity_id: "centro_del_corazon"
 type: "room"
-name: "el centro del corazón"
+name: "el Corazón de la Bestia"
 components:
-  description: "El centro vital del corazón de la Bestia. Ves: arteria_principal, vena."
+  description: "Todo palpita rítmicamente. Usted siente cómo los latidos se adueñan del lugar, especialmente de su propio corazón."
   visited: false
 spatial_anchor: null

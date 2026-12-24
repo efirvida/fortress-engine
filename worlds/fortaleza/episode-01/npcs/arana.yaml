@@ -2,7 +2,7 @@ entity_id: "arana"
 type: "npc"
 name: "araña"
 components:
-  description: "Una araña gigante que teje sin cesar. Su tela está rota y necesita hilo nuevo urgente."
+  description: "Es un poco mayor que usted."
   is_troll: true
   wants_item: "hilo_ariadna"
   gift_flag: "arana_happy"

@@ -54,7 +54,7 @@
     verb: "preguntar"
     target: "*"
   operators: []
-  output: "No tiene nada que decirte... todavía."
+  output: "No desea hablar con usted."
 
 - hyper_edge_id: "he_pesar_item"
   name: "Pesar un objeto"

@@ -1967,3 +1967,21 @@ def test_open_reverse_edges_no_mirror_is_noop():
     # Must not raise and must not touch anything.
     engine._open_reverse_edges(fwd)
     assert fwd.open is False
+
+
+def test_iter_macro_edges_yields_all_edges_in_insertion_order():
+    from fortress_engine.engine.graph import DualGraphEngine, MacroEdge
+
+    engine = DualGraphEngine()
+    assert list(engine.iter_macro_edges()) == []
+    for anchor in ("a", "b", "c"):
+        engine.add_anchor(_make_entity(anchor, type_="room"))
+    e1 = MacroEdge("e1", "a", "b", "unidirectional", "p1")
+    e2 = MacroEdge("e2", "b", "c", "unidirectional", "p2")
+    e3 = MacroEdge("e3", "a", "c", "unidirectional", "p3")
+    for edge in (e1, e2, e3):
+        engine.add_macro_edge(edge)
+
+    got = list(engine.iter_macro_edges())
+    assert got == [e1, e3, e2]
+    assert all(g is w for g, w in zip(got, [e1, e3, e2]))

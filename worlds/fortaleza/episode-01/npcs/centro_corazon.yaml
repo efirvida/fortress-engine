@@ -2,7 +2,7 @@ entity_id: "centro_corazon"
 type: "npc"
 name: "centro del corazón"
 components:
-  description: "El corazón gigante late con fuerza. Su ritmo sacude toda la cámara."
+  description: "De aquí surge la vida del corazón."
   is_guard: true
-  lethal_weapon: "arco"
+  lethal_weapon: "daga"
 spatial_anchor: "centro_del_corazon"

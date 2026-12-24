@@ -2,7 +2,7 @@ entity_id: "bailarina"
 type: "npc"
 name: "bailarina"
 components:
-  description: "Una bailarina mecánica que no puede moverse. Sus engranajes necesitan una máquina del tiempo para funcionar."
+  description: "Es muy joven."
   is_troll: true
   wants_item: "maquina_tiempo"
   gift_flag: "bailarina_happy"

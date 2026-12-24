@@ -1,0 +1,7 @@
+macro_edge_id: "me_interior_boca"
+from_anchor: "interior_de_la_bestia"
+to_anchor: "boca_de_la_bestia"
+direction: "bidirectional"
+passage_name: "garganta"
+passage_description: "Es roja y carnosa."
+open: true

@@ -1,0 +1,9 @@
+macro_edge_id: "me_interior_estomago"
+from_anchor: "interior_de_la_bestia"
+to_anchor: "centro_del_estomago"
+direction: "bidirectional"
+passage_name: "esofago"
+passage_description: "Parece un túnel."
+requires_item: "pastel_cerezas"
+open: true
+death_message: "No debio cruzar sin el pastel de cerezas."

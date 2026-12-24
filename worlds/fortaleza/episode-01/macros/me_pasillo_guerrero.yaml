@@ -3,5 +3,5 @@ from_anchor: "pasillo"
 to_anchor: "cuarto_del_guerrero"
 direction: "bidirectional"
 passage_name: "puerta_roja"
-passage_description: "Una puerta roja"
+passage_description: "Es la puerta del guerrero."
 open: true

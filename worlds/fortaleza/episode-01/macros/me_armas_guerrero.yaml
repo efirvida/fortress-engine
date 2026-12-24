@@ -1,0 +1,7 @@
+macro_edge_id: "me_armas_guerrero"
+from_anchor: "sala_de_armas"
+to_anchor: "cuarto_del_guerrero"
+direction: "bidirectional"
+passage_name: "puerta"
+passage_description: "Está en el techo."
+open: true

@@ -1,0 +1,9 @@
+macro_edge_id: "me_bailarina_boca"
+from_anchor: "sala_de_la_bailarina"
+to_anchor: "boca_de_la_bestia"
+direction: "bidirectional"
+passage_name: "puerta_triangular"
+passage_description: "Tiene forma de un triángulo de siete lados."
+question: "¿Cuál es el nombre del duende?"
+requires_text: "Rumpelstinskin"
+open: false

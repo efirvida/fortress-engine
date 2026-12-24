@@ -2,6 +2,6 @@ entity_id: "latigo"
 type: "item"
 name: "látigo"
 components:
-  weight: 3
-  description: "Un látigo de cuero trenzado que chasquea en el aire."
+  weight: 2
+  description: "Parece una culebra."
 spatial_anchor: "sala_de_armas"

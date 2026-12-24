@@ -1,0 +1,7 @@
+macro_edge_id: "me_guerrero_pasillo"
+from_anchor: "cuarto_del_guerrero"
+to_anchor: "pasillo"
+direction: "bidirectional"
+passage_name: "puerta_roja"
+passage_description: "Da al pasillo."
+open: true

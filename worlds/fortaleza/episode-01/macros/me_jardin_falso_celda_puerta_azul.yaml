@@ -1,0 +1,7 @@
+macro_edge_id: "me_jardin_falso_celda_puerta_azul"
+from_anchor: "jardin_falso"
+to_anchor: "celda_pequena"
+direction: "unidirectional"
+passage_name: "puerta_azul"
+passage_description: "Debe haber algo hemoso detrás de esta puerta."
+open: true
