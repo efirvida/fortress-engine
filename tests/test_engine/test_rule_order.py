@@ -4,6 +4,7 @@ import random
 
 import pytest
 
+from fortress_engine.engine.conditions import exclude_each_other
 from fortress_engine.engine.graph import (
     Clique,
     DualGraphEngine,
@@ -76,3 +77,42 @@ def test_a_full_tie_keeps_the_order_of_arrival():
 def test_when_nothing_decides_between_two(a, b, conflict):
     assert order_conflict(a, b) is conflict
     assert order_conflict(b, a) is conflict
+
+
+def compare(op: str, value, flag: str = "n") -> GoalCondition:
+    return GoalCondition("flag_compare", {"flag": flag, "op": op, "value": value})
+
+
+def component(value, op: str | None = None, name: str = "c") -> GoalCondition:
+    params = {"entity": "e", "component": name, "value": value}
+    if op is None:
+        return GoalCondition("entity_has_component", params)
+    return GoalCondition("component_compare", {**params, "op": op})
+
+
+@pytest.mark.parametrize("a,b,excluded", [
+    (compare("eq", 0), compare("eq", 1), True),
+    (compare("eq", 1), compare("eq", 1), False),
+    (compare("eq", 0), compare("eq", 1, "m"), False),
+    (compare("lt", 5), compare("gte", 5), True),
+    (compare("lte", 5), compare("gte", 5), False),
+    (compare("gt", 1), compare("lt", 2), False),
+    (compare("gt", 2), compare("lt", 2), True),
+    (compare("ne", 1), compare("ne", 2), False),
+    (compare("ne", 1), compare("eq", 1), True),
+    (compare("eq", "a"), compare("eq", "b"), True),
+    (compare("eq", "a"), compare("ne", "b"), False),
+    (compare("about", 1), compare("eq", 2), False),
+    (flag("n"), compare("eq", 0), True),
+    (flag("n"), flag("n", False), True),
+    (flag("n", False), compare("lt", 3), False),
+    (component(True), component(False), True),
+    (component(1), component(2, "gt"), True),
+    (component(1), component(2, "gt", "other"), False),
+    (component(1), flag("c"), False),
+    (GoalCondition("entity_dead", {"entity": "e"}), component(1), False),
+    ({"and": [flag("n")]}, flag("n", False), False),
+])
+def test_conditions_that_exclude_each_other(a, b, excluded):
+    assert exclude_each_other(a, b) is excluded
+    assert exclude_each_other(b, a) is excluded

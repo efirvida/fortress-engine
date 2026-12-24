@@ -1,0 +1,4 @@
+entity_id: "aprendiz"
+type: "persona"
+name: "Aprendiz"
+components: {description: "Eres tú, con ganas de aprender.", max_weight: 20, portable: false}

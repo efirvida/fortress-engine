@@ -143,6 +143,47 @@ def atoms(conditions: Iterable[Condition]) -> Iterator[GoalCondition]:
             yield condition
 
 
+def exclude_each_other(a: Condition, b: Condition) -> bool:
+    """Tell whether *a* and *b* can never hold at once, as far as one can see.
+
+    Understands atoms about the same flag or the same component; for anything
+    else the answer is ``False``.
+    """
+    first, second = _as_comparison(a), _as_comparison(b)
+    if first is None or second is None or first[0] != second[0]:
+        return False
+    (_, op_a, x), (_, op_b, y) = first, second
+    if as_number(x) is None or as_number(y) is None:
+        return op_a == op_b == "eq" and x != y
+    # Both split the number line at x and y: one point per stretch will do.
+    points = (min(x, y) - 1, x, (x + y) / 2, y, max(x, y) + 1)
+    return not any(
+        COMPARISONS[op_a](p, x) and COMPARISONS[op_b](p, y) for p in points
+    )
+
+
+def _as_comparison(
+    condition: Condition,
+) -> tuple[tuple[Any, ...], str, Any] | None:
+    """Return ``(what, op, value)`` for an atom that is a comparison."""
+    if isinstance(condition, dict):
+        return None
+    params = condition.params
+    flag = ("flag", params.get("flag"))
+    component = (params.get("entity"), params.get("component"))
+    if condition.type == "flag_is_set":
+        return flag, "ne", 0
+    if condition.type == "flag_is_not_set":
+        return flag, "eq", 0
+    if condition.type == "entity_has_component":
+        return component, "eq", params.get("value")
+    if params.get("op") not in COMPARISONS:
+        return None
+    if condition.type == "flag_compare":
+        return flag, params["op"], params.get("value")
+    return component, params["op"], params.get("value")
+
+
 # ---------------------------------------------------------------------------
 # What the short fields of actions and passages stand for
 # ---------------------------------------------------------------------------

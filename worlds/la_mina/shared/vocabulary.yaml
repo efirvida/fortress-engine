@@ -1,0 +1,26 @@
+language: "es"
+verbs:
+  ir: ["ir", "entrar", "cruzar", "bajar", "subir"]
+  tomar: ["tomar", "coger"]
+  dejar: ["dejar", "soltar"]
+  mirar: ["mirar", "observar"]
+  examinar: ["examinar", "leer"]
+  hablar: ["hablar", "preguntar"]
+  abrir: ["abrir"]
+  encender: ["encender", "prender"]
+  apagar: ["apagar"]
+  llenar: ["llenar", "rellenar"]
+  atar: ["atar"]
+  meter: ["meter", "poner", "echar"]
+stopwords: ["el", "la", "los", "las", "un", "una", "por", "de", "del", "al"]
+prepositions:
+  instrument: ["con"]
+  recipient: ["a", "en"]   # «meter cristal en vagoneta», «atar cuerda a gancho»
+speech_markers: ["diciendo"]
+speech_verbs: ["decir"]
+movement_verbs: ["ir"]
+all_words: ["todo"]
+carried_first_verbs: ["dejar", "meter"]
+messages:
+  error_output.condition: "La losa no se mueve. Junto a ella, unos raíles parecen esperar peso en la vagoneta."
+  error_output.requires_flag: "El pozo es hondo. Sin algo por lo que bajar, no."

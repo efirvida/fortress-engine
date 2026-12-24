@@ -611,7 +611,7 @@ Las acciones se agrupan por verbo en listas YAML (17 archivos, 248 Hiper-Aristas
 | **Parser Intencional con IA (V3)** | LLM traduce texto libre a tupla estructurada |
 | **Narrador Inmersivo con IA (V2)** | LLM decora resultados crudos con prosa atmosférica |
 | **Cerebro generativo de NPCs** | LLM selecciona acciones entre las aristas disponibles |
-| **Mundos de ejemplo adicionales** | Un mundo tutorial de 5 habitaciones. El demo pequeño existe: `worlds/el_faro/`, con dos protagonistas, es la prueba de agnosticismo |
+| **Mundos de ejemplo adicionales** | Hechos: `worlds/la_mina/`, corto y comentado para aprender (oscuridad, farol que se gasta, contenedores, contadores y pistas graduales), y `worlds/el_faro/`, con dos protagonistas. |
 | **Visualización de grafos** | Herramienta de debugging para explorar el grafo en tiempo real |
 
 ### 8.4 Won't Have (v1)

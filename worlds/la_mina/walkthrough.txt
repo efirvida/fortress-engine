@@ -1,0 +1,23 @@
+# Recorrido completo de La mina de la abuela.
+mirar
+hablar a abuela
+abrir cofre con llave
+tomar cuerda
+tomar aceitera
+tomar farol
+hablar a abuela
+ir sendero
+encender farol
+mirar
+tomar cristal azul
+meter cristal azul en vagoneta
+atar cuerda a gancho
+llenar farol con aceitera
+ir pozo
+tomar cristal rojo
+ir cuerda
+meter cristal rojo en vagoneta
+ir losa
+tomar cristal verde
+ir losa
+meter cristal verde en vagoneta

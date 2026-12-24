@@ -1,0 +1,9 @@
+# Mundo de aprendizaje: corto, y cada archivo explica lo que hace.
+world_id: "la_mina"
+name: "La mina de la abuela"
+language: "es"
+protagonists: ["aprendiz"]
+defeat_flag: "perdido"
+imports: ["std/es"]   # mirar, examinar, tomar y dejar ya vienen hechos
+parser: "classic"
+narrator: "template"
