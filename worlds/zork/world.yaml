@@ -9,6 +9,9 @@ narrator:
   options:
     templates:
       entity_entered: ''
+      episode_completed: '{victory_text}'
+      game_completed: ''
+      game_over: ''
       episode_started: |-
         {episode_name}
 

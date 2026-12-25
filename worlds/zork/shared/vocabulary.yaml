@@ -6,6 +6,11 @@ verbs:
   - enter
   look:
   - l
+  - stare
+  - gaze
+  - look around
+  - look up
+  - look down
   inventory:
   - i
   take:
@@ -13,25 +18,41 @@ verbs:
   - carry
   - hold
   - pick up
-  drop: []
+  - grab
+  - catch
+  - remove
+  drop:
+  - put down
+  - leave
   put:
   - insert
   - place
-  open: []
+  - stuff
+  - apply
+  open:
+  - open up
   close: []
-  read: []
+  read:
+  - skim
+  - read from
   examine:
   - x
   - describe
   - look at
-  - look in
+  - what
+  - whats
+  - what is
   move: []
   climb: []
   jump:
   - leap
+  - dive
+  - skip
+  - hop
   count: []
   listen:
   - listen to
+  - listen for
   look under: []
   score: []
   wait:
@@ -41,6 +62,7 @@ verbs:
   eat:
   - bite
   - taste
+  - consume
   attack:
   - kill
   - fight
@@ -49,12 +71,17 @@ verbs:
   - slay
   - strike
   - stab
+  - hurt
+  - injure
+  - dispatch
   give:
   - offer
   - feed
+  - donate
   throw:
   - hurl
   - toss
+  - chuck
   talk:
   - talk to
   hello:
@@ -66,26 +93,37 @@ verbs:
   - ulysses
   kiss:
   - smooch
-  kick: []
+  kick:
+  - taunt
   push:
   - press
+  - push on
   wave:
   - brandish
+  - wave at
   raise:
   - lift
+  - raise up
+  - lift up
   lower: []
   smell:
   - sniff
   rub:
   - touch
   - feel
+  - pat
+  - pet
   wake:
   - awake
+  - wake up
+  - surprise
+  - startle
   turn on:
   - switch on
   - light
   - activate
   turn off:
+  - put out
   - switch off
   - extinguish
   - douse
@@ -101,6 +139,8 @@ verbs:
   - unfasten
   - release
   - free
+  - unattach
+  - unhook
   ring:
   - peal
   pray: []
@@ -117,13 +157,24 @@ verbs:
   burn:
   - incinerate
   - ignite
+  - burn down
   break:
   - destroy
   - damage
   - smash
+  - block
+  - break down
+  - destroy down
+  - poke
+  - puncture
   exorcise:
   - banish
   - cast
+  - cast out
+  - drive out
+  - drive away
+  - drive
+  - begone
   drink:
   - imbibe
   - swallow
@@ -135,19 +186,28 @@ verbs:
   - wade
   cross:
   - ford
-  stand: []
+  stand:
+  - stand up
   yell:
   - scream
   - shout
   curse:
   - damn
+  - shit
+  - fuck
   shake: []
   pull:
   - tug
   - yank
+  - pull on
+  - pull up
+  - roll
+  - roll up
   inflate:
+  - inflat
   - pump up
   - blow up
+  - blow in
   deflate: []
   board:
   - embark
@@ -164,6 +224,120 @@ verbs:
   - dig in
   wind:
   - wind up
+  answer:
+  - reply
+  back: []
+  blast: []
+  bug: []
+  chomp:
+  - lose
+  - barf
+  follow:
+  - pursue
+  - chase
+  - come
+  frobozz: []
+  incant:
+  - chant
+  mumble:
+  - sigh
+  repent: []
+  say: []
+  stay: []
+  treasure:
+  - temple
+  win:
+  - winnage
+  wish: []
+  zork: []
+  walk around:
+  - go around
+  verbose: []
+  version: []
+  brush:
+  - clean
+  disenchant: []
+  enchant: []
+  drink from: []
+  hatch: []
+  knock:
+  - knock on
+  - knock at
+  - rap
+  - rap on
+  lean on: []
+  look behind: []
+  look on: []
+  make: []
+  melt:
+  - liquify
+  pick: []
+  play: []
+  pump: []
+  search:
+  - search in
+  send for: []
+  slide: []
+  spin: []
+  spray: []
+  tell:
+  - ask
+  - command
+  wear:
+  - put on
+  jump over:
+  - jump across
+  - jump in
+  - jump from
+  - jump off
+  - leap over
+  - leap across
+  - go over
+  - walk over
+  go through:
+  - walk through
+  - walk in
+  - walk with
+  - walk on
+  - climb with
+  - enter
+  - climb through
+  - go in
+  climb on:
+  - take on
+  - sit on
+  - stand on
+  - sit
+  find:
+  - where is
+  - where
+  - whereis
+  - seek
+  - see
+  - look for
+  - search for
+  cut:
+  - slice
+  - pierce
+  swing:
+  - thrust
+  look in:
+  - look inside
+  - look with
+  - examine in
+  - examine on
+  climb in: []
+  hide: []
+  knock down: []
+  put on top: []
+  climb up:
+  - go up
+  - walk up
+  - run up
+  climb down:
+  - go down
+  - walk down
+  - run down
 stopwords:
 - the
 - a
@@ -194,6 +368,22 @@ carried_first_verbs:
 - throw
 system_commands:
   wait: []
+  inventory: []
+  group: []
+  switch: []
+  hint: []
+  save:
+  - save
+  load:
+  - restore
+  - load
+  saves:
+  - saves
+  quit:
+  - quit
+  - q
+  undo:
+  - undo
 conjunctions:
 - and
 - ','
@@ -229,14 +419,23 @@ directions:
   - southwest
   up:
   - u
+  - climb up
+  - go up
+  - walk up
   down:
   - d
+  - climb down
+  - go down
+  - walk down
   in:
   - enter
   out:
   - exit
   - leave
 messages:
+  system_message.undo_offered: (Type {undo} to go back one turn.)
+  system_message.farewell: Goodbye.
+  error_output.no_room: There's no room.
   error_output.not_in_scope: You can't see any {phrase} here!
   error_output.unknown_verb: I don't know the word "{phrase}".
   error_output.empty: I beg your pardon?

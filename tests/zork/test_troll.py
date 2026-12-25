@@ -35,12 +35,11 @@ BLOWS = {
 
 # (our seed, seed of the original, blows): python -m tests.zork.find_fights
 @pytest.mark.parametrize("ours, theirs, blows", [
-    (46, 2, 2), (107, 3, 1), (382, 7, 2), (26, 9, 2), (20, 11, 1),
-    (77, 23, 2), (101, 24, 2), (303, 31, 2), (2, 38, 2), (580, 50, 2),
-    (554, 53, 2), (329, 84, 2), (23, 93, 2), (227, 109, 2), (456, 192, 3),
-    (154, 194, 3), (205, 231, 2), (529, 274, 2), (349, 323, 2), (575, 343, 2),
-    (4, 430, 2), (178, 453, 2), (317, 469, 3), (300, 522, 2), (171, 531, 3),
-    (51, 839, 3), (0, 890, 3),
+    (589, 2, 2), (434, 5, 2), (25, 9, 2), (33, 11, 1), (245, 18, 2),
+    (20, 24, 2), (433, 26, 3), (35, 27, 1), (79, 28, 2), (347, 31, 2),
+    (15, 38, 2), (56, 61, 3), (45, 93, 2), (267, 112, 3), (599, 139, 1),
+    (44, 305, 1), (498, 343, 2), (526, 356, 3), (23, 453, 2),
+    (256, 522, 2), (254, 530, 3), (352, 578, 3), (164, 706, 2), (276, 814, 3),
 ])
 def test_a_whole_fight(ours, theirs, blows):
     script = [*TO_THE_TROLL, *["attack troll with sword"] * blows,
@@ -55,7 +54,7 @@ def test_what_the_troll_answers():
         "talk to troll,listen to troll,take troll,examine troll,attack lamp,"
         "e,w,n"
     ).split(",")]
-    assert_same_game(script, 5, 1, ignore=BLOWS)
+    assert_same_game(script, 5, 3, ignore=BLOWS)
 
 
 def test_what_nobody_would_fight():

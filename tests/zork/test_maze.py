@@ -24,8 +24,10 @@ def after_the_troll(play, before):
     """Play up to his death; the fight itself is compared elsewhere."""
     for command in [*filter(None, before.split(",")), *TO_THE_TROLL]:
         play(command)
-    while not OVER.search("\n".join(play("attack troll with sword"))):
-        pass
+    for _ in range(30):
+        if OVER.search("\n".join(play("attack troll with sword"))):
+            return
+    raise AssertionError("the troll would not die")
 
 
 @pytest.mark.parametrize("before, script, theirs", [
@@ -48,7 +50,7 @@ def after_the_troll(play, before):
 ], ids=["bones", "curse", "grating", "lunch", "temper", "nemesis"])
 def test_beyond_the_troll(before, script, theirs):
     said: list[str] = []
-    session = build_session(WORLD, output=said.append, seed=OURS)
+    session = build_session(WORLD, output=said.append, seed=AT_LUNCH if before else OURS)
     original = Zork(1, theirs)
 
     def told(text):
@@ -70,8 +72,9 @@ def test_beyond_the_troll(before, script, theirs):
         assert (command, mine(command)) == (command, its(command))
 
 
-# A seed of ours in which the troll dies without leaving a mark.
-OURS = 1
+# A seed of ours in which the troll dies without leaving a mark, and another
+# in which the thief does not show up on the way to lunch.
+OURS, AT_LUNCH = 18, 11
 
 
 def test_what_lies_on_and_in_things():

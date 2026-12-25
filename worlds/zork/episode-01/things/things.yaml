@@ -1922,6 +1922,180 @@
     aliases:
     - gas odor
   spatial_anchor: null
+- entity_id: mountain_range
+  type: thing
+  name: mountain range
+  components:
+    aliases:
+    - impassable flathead mountain range
+    takeable: false
+    here: There is a mountain range here.
+    portable: false
+    hidden: true
+    fresh: false
+    readable: false
+    wanted: false
+  spatial_anchor: mountains
+- entity_id: front_door
+  type: thing
+  name: door
+  components:
+    aliases:
+    - front boarded door
+    takeable: false
+    here: There is a door here.
+    portable: false
+    hidden: true
+    fresh: false
+    readable: false
+    wanted: false
+  spatial_anchor: west_of_house
+- entity_id: wooden_door
+  type: thing
+  name: wooden door
+  components:
+    aliases:
+    - wooden gothic strange west door lettering writing
+    takeable: false
+    here: There is a wooden door here.
+    portable: false
+    hidden: true
+    fresh: false
+    text: The engravings translate to "This space intentionally left blank."
+    readable: true
+    wanted: false
+  spatial_anchor: living_room
+- entity_id: self
+  type: marker
+  name: (self)
+  components:
+    portable: false
+    weight: 0
+    hidden: true
+    takeable: false
+    fresh: false
+    reach_inside: true
+  spatial_anchor: adventurer
+- entity_id: me
+  type: marker
+  name: you
+  components:
+    portable: false
+    weight: 0
+    hidden: true
+    takeable: false
+    fresh: false
+    aliases:
+    - me myself self cretin
+  spatial_anchor: self
+- entity_id: hands
+  type: marker
+  name: pair of hands
+  components:
+    portable: false
+    weight: 0
+    hidden: true
+    takeable: false
+    fresh: false
+    aliases:
+    - bare pair hands hand
+  spatial_anchor: self
+- entity_id: lungs
+  type: marker
+  name: blast of air
+  components:
+    portable: false
+    weight: 0
+    hidden: true
+    takeable: false
+    fresh: false
+    aliases:
+    - lungs air mouth breath
+  spatial_anchor: self
+- entity_id: ground
+  type: marker
+  name: ground
+  components:
+    portable: false
+    weight: 0
+    hidden: true
+    takeable: false
+    fresh: false
+    aliases:
+    - ground dirt floor
+  spatial_anchor: self
+- entity_id: grue
+  type: marker
+  name: lurking grue
+  components:
+    portable: false
+    weight: 0
+    hidden: true
+    takeable: false
+    fresh: false
+    aliases:
+    - lurking sinister hungry silent grue
+  spatial_anchor: self
+- entity_id: sailor
+  type: marker
+  name: sailor
+  components:
+    portable: false
+    weight: 0
+    hidden: true
+    takeable: false
+    fresh: false
+    aliases:
+    - sailor footpad aviator
+  spatial_anchor: self
+- entity_id: blessings
+  type: marker
+  name: blessings
+  components:
+    portable: false
+    weight: 0
+    hidden: true
+    takeable: false
+    fresh: false
+    aliases:
+    - blessings graces
+  spatial_anchor: self
+- entity_id: zorkmid
+  type: marker
+  name: zorkmid
+  components:
+    portable: false
+    weight: 0
+    hidden: true
+    takeable: false
+    fresh: false
+    aliases:
+    - zorkmid
+  spatial_anchor: self
+- entity_id: teeth
+  type: marker
+  name: set of teeth
+  components:
+    portable: false
+    weight: 0
+    hidden: true
+    takeable: false
+    fresh: false
+    aliases:
+    - overboard teeth
+  spatial_anchor: self
+- entity_id: pathobj
+  type: marker
+  name: passage
+  components:
+    portable: false
+    weight: 0
+    hidden: true
+    takeable: false
+    fresh: false
+    aliases:
+    - forest narrow long winding trail path
+  spatial_anchor: self
 - entity_id: halo
   type: marker
   name: (halo)

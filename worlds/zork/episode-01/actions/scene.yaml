@@ -769,6 +769,8 @@
     verb: inventory
     target: '@none'
   when:
-  - type: container_empty
+  - type: container_has_none
     room: player
+    component: takeable
+    value: true
   output: You are empty-handed.

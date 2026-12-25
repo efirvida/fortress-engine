@@ -10,4 +10,6 @@ goal:
   conditions:
   - type: flag_is_set
     flag: won
+  output: 'The ZORK trilogy continues with "ZORK II: The Wizard of Frobozz" and is completed in "ZORK
+    III: The Dungeon Master."'
 carry_over: {}

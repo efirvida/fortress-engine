@@ -17907,12 +17907,12 @@
     subject: player
     verb: pour
     target: water
-    context: halo
+    context: mountain_range
   operators:
   - type: TRANSFER
     entity: water
     to_container: null
-  output: The water spills over the (halo), to the floor, and evaporates.
+  output: The water spills over the mountain range, to the floor, and evaporates.
 - hyper_edge_id: pour_3898
   name: pour_3898
   priority: 9
@@ -17920,10 +17920,318 @@
     subject: player
     verb: pour
     target: global_water
-    context: halo
-  output: The water spills over the (halo), to the floor, and evaporates.
+    context: mountain_range
+  output: The water spills over the mountain range, to the floor, and evaporates.
 - hyper_edge_id: pour_3899
   name: pour_3899
+  priority: 9
+  clique:
+    subject: player
+    verb: pour
+    target: water
+    context: front_door
+  operators:
+  - type: TRANSFER
+    entity: water
+    to_container: null
+  output: The water spills over the door, to the floor, and evaporates.
+- hyper_edge_id: pour_3900
+  name: pour_3900
+  priority: 9
+  clique:
+    subject: player
+    verb: pour
+    target: global_water
+    context: front_door
+  output: The water spills over the door, to the floor, and evaporates.
+- hyper_edge_id: pour_3901
+  name: pour_3901
+  priority: 9
+  clique:
+    subject: player
+    verb: pour
+    target: water
+    context: wooden_door
+  operators:
+  - type: TRANSFER
+    entity: water
+    to_container: null
+  output: The water spills over the wooden door, to the floor, and evaporates.
+- hyper_edge_id: pour_3902
+  name: pour_3902
+  priority: 9
+  clique:
+    subject: player
+    verb: pour
+    target: global_water
+    context: wooden_door
+  output: The water spills over the wooden door, to the floor, and evaporates.
+- hyper_edge_id: pour_3903
+  name: pour_3903
+  priority: 9
+  clique:
+    subject: player
+    verb: pour
+    target: water
+    context: self
+  operators:
+  - type: TRANSFER
+    entity: water
+    to_container: null
+  output: The water spills over the (self), to the floor, and evaporates.
+- hyper_edge_id: pour_3904
+  name: pour_3904
+  priority: 9
+  clique:
+    subject: player
+    verb: pour
+    target: global_water
+    context: self
+  output: The water spills over the (self), to the floor, and evaporates.
+- hyper_edge_id: pour_3905
+  name: pour_3905
+  priority: 9
+  clique:
+    subject: player
+    verb: pour
+    target: water
+    context: me
+  operators:
+  - type: TRANSFER
+    entity: water
+    to_container: null
+  output: The water spills over the you, to the floor, and evaporates.
+- hyper_edge_id: pour_3906
+  name: pour_3906
+  priority: 9
+  clique:
+    subject: player
+    verb: pour
+    target: global_water
+    context: me
+  output: The water spills over the you, to the floor, and evaporates.
+- hyper_edge_id: pour_3907
+  name: pour_3907
+  priority: 9
+  clique:
+    subject: player
+    verb: pour
+    target: water
+    context: hands
+  operators:
+  - type: TRANSFER
+    entity: water
+    to_container: null
+  output: The water spills over the pair of hands, to the floor, and evaporates.
+- hyper_edge_id: pour_3908
+  name: pour_3908
+  priority: 9
+  clique:
+    subject: player
+    verb: pour
+    target: global_water
+    context: hands
+  output: The water spills over the pair of hands, to the floor, and evaporates.
+- hyper_edge_id: pour_3909
+  name: pour_3909
+  priority: 9
+  clique:
+    subject: player
+    verb: pour
+    target: water
+    context: lungs
+  operators:
+  - type: TRANSFER
+    entity: water
+    to_container: null
+  output: The water spills over the blast of air, to the floor, and evaporates.
+- hyper_edge_id: pour_3910
+  name: pour_3910
+  priority: 9
+  clique:
+    subject: player
+    verb: pour
+    target: global_water
+    context: lungs
+  output: The water spills over the blast of air, to the floor, and evaporates.
+- hyper_edge_id: pour_3911
+  name: pour_3911
+  priority: 9
+  clique:
+    subject: player
+    verb: pour
+    target: water
+    context: ground
+  operators:
+  - type: TRANSFER
+    entity: water
+    to_container: null
+  output: The water spills over the ground, to the floor, and evaporates.
+- hyper_edge_id: pour_3912
+  name: pour_3912
+  priority: 9
+  clique:
+    subject: player
+    verb: pour
+    target: global_water
+    context: ground
+  output: The water spills over the ground, to the floor, and evaporates.
+- hyper_edge_id: pour_3913
+  name: pour_3913
+  priority: 9
+  clique:
+    subject: player
+    verb: pour
+    target: water
+    context: grue
+  operators:
+  - type: TRANSFER
+    entity: water
+    to_container: null
+  output: The water spills over the lurking grue, to the floor, and evaporates.
+- hyper_edge_id: pour_3914
+  name: pour_3914
+  priority: 9
+  clique:
+    subject: player
+    verb: pour
+    target: global_water
+    context: grue
+  output: The water spills over the lurking grue, to the floor, and evaporates.
+- hyper_edge_id: pour_3915
+  name: pour_3915
+  priority: 9
+  clique:
+    subject: player
+    verb: pour
+    target: water
+    context: sailor
+  operators:
+  - type: TRANSFER
+    entity: water
+    to_container: null
+  output: The water spills over the sailor, to the floor, and evaporates.
+- hyper_edge_id: pour_3916
+  name: pour_3916
+  priority: 9
+  clique:
+    subject: player
+    verb: pour
+    target: global_water
+    context: sailor
+  output: The water spills over the sailor, to the floor, and evaporates.
+- hyper_edge_id: pour_3917
+  name: pour_3917
+  priority: 9
+  clique:
+    subject: player
+    verb: pour
+    target: water
+    context: blessings
+  operators:
+  - type: TRANSFER
+    entity: water
+    to_container: null
+  output: The water spills over the blessings, to the floor, and evaporates.
+- hyper_edge_id: pour_3918
+  name: pour_3918
+  priority: 9
+  clique:
+    subject: player
+    verb: pour
+    target: global_water
+    context: blessings
+  output: The water spills over the blessings, to the floor, and evaporates.
+- hyper_edge_id: pour_3919
+  name: pour_3919
+  priority: 9
+  clique:
+    subject: player
+    verb: pour
+    target: water
+    context: zorkmid
+  operators:
+  - type: TRANSFER
+    entity: water
+    to_container: null
+  output: The water spills over the zorkmid, to the floor, and evaporates.
+- hyper_edge_id: pour_3920
+  name: pour_3920
+  priority: 9
+  clique:
+    subject: player
+    verb: pour
+    target: global_water
+    context: zorkmid
+  output: The water spills over the zorkmid, to the floor, and evaporates.
+- hyper_edge_id: pour_3921
+  name: pour_3921
+  priority: 9
+  clique:
+    subject: player
+    verb: pour
+    target: water
+    context: teeth
+  operators:
+  - type: TRANSFER
+    entity: water
+    to_container: null
+  output: The water spills over the set of teeth, to the floor, and evaporates.
+- hyper_edge_id: pour_3922
+  name: pour_3922
+  priority: 9
+  clique:
+    subject: player
+    verb: pour
+    target: global_water
+    context: teeth
+  output: The water spills over the set of teeth, to the floor, and evaporates.
+- hyper_edge_id: pour_3923
+  name: pour_3923
+  priority: 9
+  clique:
+    subject: player
+    verb: pour
+    target: water
+    context: pathobj
+  operators:
+  - type: TRANSFER
+    entity: water
+    to_container: null
+  output: The water spills over the passage, to the floor, and evaporates.
+- hyper_edge_id: pour_3924
+  name: pour_3924
+  priority: 9
+  clique:
+    subject: player
+    verb: pour
+    target: global_water
+    context: pathobj
+  output: The water spills over the passage, to the floor, and evaporates.
+- hyper_edge_id: pour_3925
+  name: pour_3925
+  priority: 9
+  clique:
+    subject: player
+    verb: pour
+    target: water
+    context: halo
+  operators:
+  - type: TRANSFER
+    entity: water
+    to_container: null
+  output: The water spills over the (halo), to the floor, and evaporates.
+- hyper_edge_id: pour_3926
+  name: pour_3926
+  priority: 9
+  clique:
+    subject: player
+    verb: pour
+    target: global_water
+    context: halo
+  output: The water spills over the (halo), to the floor, and evaporates.
+- hyper_edge_id: pour_3927
+  name: pour_3927
   priority: 10
   clique:
     subject: player
@@ -17931,8 +18239,8 @@
     target: water
     context: torch
   output: The water evaporates before it gets close.
-- hyper_edge_id: pour_3900
-  name: pour_3900
+- hyper_edge_id: pour_3928
+  name: pour_3928
   priority: 10
   clique:
     subject: player
@@ -17954,8 +18262,8 @@
     old_value: true
     new_value: false
   output: The matchbook is extinguished.
-- hyper_edge_id: pour_3901
-  name: pour_3901
+- hyper_edge_id: pour_3929
+  name: pour_3929
   priority: 10
   clique:
     subject: player
@@ -17977,8 +18285,8 @@
     old_value: true
     new_value: false
   output: The pair of candles is extinguished.
-- hyper_edge_id: pour_3902
-  name: pour_3902
+- hyper_edge_id: pour_3930
+  name: pour_3930
   priority: 11
   clique:
     subject: player
@@ -18001,8 +18309,8 @@
   output: |-
     The water cools the bell and is evaporated.
     The bell appears to have cooled down.
-- hyper_edge_id: put_3903
-  name: put_3903
+- hyper_edge_id: put_3931
+  name: put_3931
   priority: 15
   clique:
     subject: player
@@ -18014,15 +18322,15 @@
     entity: water
     to_container: null
   output: The water leaks out of the {said_context} and evaporates immediately.
-- hyper_edge_id: swim_3904
-  name: swim_3904
+- hyper_edge_id: swim_3932
+  name: swim_3932
   priority: 0
   clique:
     subject: player
     verb: swim
   output: Go jump in a lake!
-- hyper_edge_id: swim_3905
-  name: swim_3905
+- hyper_edge_id: swim_3933
+  name: swim_3933
   priority: 1
   clique:
     subject: player
@@ -18033,24 +18341,24 @@
     component: has_global_water
     value: true
   output: Swimming isn't usually allowed in the .
-- hyper_edge_id: cross_3906
-  name: cross_3906
+- hyper_edge_id: cross_3934
+  name: cross_3934
   priority: 0
   clique:
     subject: player
     verb: cross
     target: '*'
   output: You can't cross that!
-- hyper_edge_id: cross_3907
-  name: cross_3907
+- hyper_edge_id: cross_3935
+  name: cross_3935
   priority: 5
   clique:
     subject: player
     verb: cross
     target: lake
   output: It's too wide to cross.
-- hyper_edge_id: cross_3908
-  name: cross_3908
+- hyper_edge_id: cross_3936
+  name: cross_3936
   priority: 6
   clique:
     subject: player
@@ -18060,32 +18368,32 @@
   - type: flag_is_set
     flag: low_tide
   output: There's not much lake left....
-- hyper_edge_id: cross_3909
-  name: cross_3909
+- hyper_edge_id: cross_3937
+  name: cross_3937
   priority: 5
   clique:
     subject: player
     verb: cross
     target: stream
   output: The other side is a sheer rock cliff.
-- hyper_edge_id: cross_3910
-  name: cross_3910
+- hyper_edge_id: cross_3938
+  name: cross_3938
   priority: 5
   clique:
     subject: player
     verb: cross
     target: chasm
   output: It's too far to jump, and there's no bridge.
-- hyper_edge_id: jump_3911
-  name: jump_3911
+- hyper_edge_id: jump_3939
+  name: jump_3939
   priority: 9
   clique:
     subject: player
     verb: jump
     target: chasm
   output: You look before leaping, and realize that you would never survive.
-- hyper_edge_id: put_3912
-  name: put_3912
+- hyper_edge_id: put_3940
+  name: put_3940
   priority: 16
   clique:
     subject: player
@@ -18104,8 +18412,8 @@
     flag: gone_out
     value: true
   output: The {name} drops out of sight into the chasm.
-- hyper_edge_id: examine_3913
-  name: examine_3913
+- hyper_edge_id: examine_3941
+  name: examine_3941
   priority: 5
   clique:
     subject: player
@@ -18113,8 +18421,8 @@
     target: chimney
     location: studio
   output: The chimney leads upward, and looks climbable.
-- hyper_edge_id: examine_3914
-  name: examine_3914
+- hyper_edge_id: examine_3942
+  name: examine_3942
   priority: 5
   clique:
     subject: player
@@ -18122,16 +18430,16 @@
     target: chimney
     location: kitchen
   output: The chimney leads downward, and looks climbable.
-- hyper_edge_id: plug_3915
-  name: plug_3915
+- hyper_edge_id: plug_3943
+  name: plug_3943
   priority: -1
   clique:
     subject: player
     verb: plug
     target: '*'
   output: This has no effect.
-- hyper_edge_id: jump_3916
-  name: jump_3916
+- hyper_edge_id: jump_3944
+  name: jump_3944
   priority: 4
   clique:
     subject: player
@@ -18150,8 +18458,8 @@
   output: |-
     This was not a very safe place to try jumping.
     You should have looked before you leaped.
-- hyper_edge_id: jump_3917
-  name: jump_3917
+- hyper_edge_id: jump_3945
+  name: jump_3945
   priority: 4
   clique:
     subject: player
@@ -18174,8 +18482,8 @@
   output: |-
     This was not a very safe place to try jumping.
     In the movies, your life would be passing before your eyes.
-- hyper_edge_id: jump_3918
-  name: jump_3918
+- hyper_edge_id: jump_3946
+  name: jump_3946
   priority: 4
   clique:
     subject: player
@@ -18194,8 +18502,8 @@
   output: |-
     This was not a very safe place to try jumping.
     Geronimo...
-- hyper_edge_id: jump_3919
-  name: jump_3919
+- hyper_edge_id: jump_3947
+  name: jump_3947
   priority: 4
   clique:
     subject: player
@@ -18214,8 +18522,8 @@
   output: |-
     This was not a very safe place to try jumping.
     You should have looked before you leaped.
-- hyper_edge_id: jump_3920
-  name: jump_3920
+- hyper_edge_id: jump_3948
+  name: jump_3948
   priority: 4
   clique:
     subject: player
@@ -18238,8 +18546,8 @@
   output: |-
     This was not a very safe place to try jumping.
     In the movies, your life would be passing before your eyes.
-- hyper_edge_id: jump_3921
-  name: jump_3921
+- hyper_edge_id: jump_3949
+  name: jump_3949
   priority: 4
   clique:
     subject: player
@@ -18258,8 +18566,8 @@
   output: |-
     This was not a very safe place to try jumping.
     Geronimo...
-- hyper_edge_id: jump_3922
-  name: jump_3922
+- hyper_edge_id: jump_3950
+  name: jump_3950
   priority: 4
   clique:
     subject: player
@@ -18278,8 +18586,8 @@
   output: |-
     This was not a very safe place to try jumping.
     You should have looked before you leaped.
-- hyper_edge_id: jump_3923
-  name: jump_3923
+- hyper_edge_id: jump_3951
+  name: jump_3951
   priority: 4
   clique:
     subject: player
@@ -18302,8 +18610,8 @@
   output: |-
     This was not a very safe place to try jumping.
     In the movies, your life would be passing before your eyes.
-- hyper_edge_id: jump_3924
-  name: jump_3924
+- hyper_edge_id: jump_3952
+  name: jump_3952
   priority: 4
   clique:
     subject: player
@@ -18322,8 +18630,8 @@
   output: |-
     This was not a very safe place to try jumping.
     Geronimo...
-- hyper_edge_id: jump_3925
-  name: jump_3925
+- hyper_edge_id: jump_3953
+  name: jump_3953
   priority: 4
   clique:
     subject: player
@@ -18344,8 +18652,8 @@
   output: |-
     This was not a very safe place to try jumping.
     You should have looked before you leaped.
-- hyper_edge_id: jump_3926
-  name: jump_3926
+- hyper_edge_id: jump_3954
+  name: jump_3954
   priority: 4
   clique:
     subject: player
@@ -18370,8 +18678,8 @@
   output: |-
     This was not a very safe place to try jumping.
     In the movies, your life would be passing before your eyes.
-- hyper_edge_id: jump_3927
-  name: jump_3927
+- hyper_edge_id: jump_3955
+  name: jump_3955
   priority: 4
   clique:
     subject: player
@@ -18392,8 +18700,8 @@
   output: |-
     This was not a very safe place to try jumping.
     Geronimo...
-- hyper_edge_id: jump_3928
-  name: jump_3928
+- hyper_edge_id: jump_3956
+  name: jump_3956
   priority: 4
   clique:
     subject: player
@@ -18414,8 +18722,8 @@
   output: |-
     This was not a very safe place to try jumping.
     You should have looked before you leaped.
-- hyper_edge_id: jump_3929
-  name: jump_3929
+- hyper_edge_id: jump_3957
+  name: jump_3957
   priority: 4
   clique:
     subject: player
@@ -18440,8 +18748,8 @@
   output: |-
     This was not a very safe place to try jumping.
     In the movies, your life would be passing before your eyes.
-- hyper_edge_id: jump_3930
-  name: jump_3930
+- hyper_edge_id: jump_3958
+  name: jump_3958
   priority: 4
   clique:
     subject: player
@@ -18462,8 +18770,8 @@
   output: |-
     This was not a very safe place to try jumping.
     Geronimo...
-- hyper_edge_id: jump_3931
-  name: jump_3931
+- hyper_edge_id: jump_3959
+  name: jump_3959
   priority: 4
   clique:
     subject: player
@@ -18482,8 +18790,8 @@
   output: |-
     This was not a very safe place to try jumping.
     You should have looked before you leaped.
-- hyper_edge_id: jump_3932
-  name: jump_3932
+- hyper_edge_id: jump_3960
+  name: jump_3960
   priority: 4
   clique:
     subject: player
@@ -18506,8 +18814,8 @@
   output: |-
     This was not a very safe place to try jumping.
     In the movies, your life would be passing before your eyes.
-- hyper_edge_id: jump_3933
-  name: jump_3933
+- hyper_edge_id: jump_3961
+  name: jump_3961
   priority: 4
   clique:
     subject: player
@@ -18526,8 +18834,8 @@
   output: |-
     This was not a very safe place to try jumping.
     Geronimo...
-- hyper_edge_id: jump_3934
-  name: jump_3934
+- hyper_edge_id: jump_3962
+  name: jump_3962
   priority: 4
   clique:
     subject: player
@@ -18546,8 +18854,8 @@
   output: |-
     This was not a very safe place to try jumping.
     You should have looked before you leaped.
-- hyper_edge_id: jump_3935
-  name: jump_3935
+- hyper_edge_id: jump_3963
+  name: jump_3963
   priority: 4
   clique:
     subject: player
@@ -18570,8 +18878,8 @@
   output: |-
     This was not a very safe place to try jumping.
     In the movies, your life would be passing before your eyes.
-- hyper_edge_id: jump_3936
-  name: jump_3936
+- hyper_edge_id: jump_3964
+  name: jump_3964
   priority: 4
   clique:
     subject: player
@@ -18590,8 +18898,8 @@
   output: |-
     This was not a very safe place to try jumping.
     Geronimo...
-- hyper_edge_id: jump_3937
-  name: jump_3937
+- hyper_edge_id: jump_3965
+  name: jump_3965
   priority: 4
   clique:
     subject: player
@@ -18610,8 +18918,8 @@
   output: |-
     This was not a very safe place to try jumping.
     You should have looked before you leaped.
-- hyper_edge_id: jump_3938
-  name: jump_3938
+- hyper_edge_id: jump_3966
+  name: jump_3966
   priority: 4
   clique:
     subject: player
@@ -18634,8 +18942,8 @@
   output: |-
     This was not a very safe place to try jumping.
     In the movies, your life would be passing before your eyes.
-- hyper_edge_id: jump_3939
-  name: jump_3939
+- hyper_edge_id: jump_3967
+  name: jump_3967
   priority: 4
   clique:
     subject: player
@@ -18654,8 +18962,8 @@
   output: |-
     This was not a very safe place to try jumping.
     Geronimo...
-- hyper_edge_id: tick_3940
-  name: tick_3940
+- hyper_edge_id: tick_3968
+  name: tick_3968
   priority: -80000
   clique:
     verb: '@tick'
@@ -18676,470 +18984,6 @@
     flag: laden
     value: false
   output: ''
-- hyper_edge_id: tick_3941
-  name: tick_3941
-  priority: -81000
-  clique:
-    verb: '@tick'
-  when:
-  - type: entity_in_room
-    entity: leaves
-    room: player
-  operators:
-  - type: FLAG
-    flag: burden
-    add: 1
-  - type: FLAG
-    flag: empty_handed
-    value: false
-  output: ''
-- hyper_edge_id: tick_3942
-  name: tick_3942
-  priority: -81000
-  clique:
-    verb: '@tick'
-  when:
-  - type: entity_in_room
-    entity: nest
-    room: player
-  operators:
-  - type: FLAG
-    flag: burden
-    add: 1
-  - type: FLAG
-    flag: empty_handed
-    value: false
-  output: ''
-- hyper_edge_id: tick_3943
-  name: tick_3943
-  priority: -81000
-  clique:
-    verb: '@tick'
-  when:
-  - type: entity_in_room
-    entity: egg
-    room: player
-  operators:
-  - type: FLAG
-    flag: burden
-    add: 1
-  - type: FLAG
-    flag: empty_handed
-    value: false
-  output: ''
-- hyper_edge_id: tick_3944
-  name: tick_3944
-  priority: -81000
-  clique:
-    verb: '@tick'
-  when:
-  - type: entity_in_room
-    entity: canary
-    room: player
-  operators:
-  - type: FLAG
-    flag: burden
-    add: 1
-  - type: FLAG
-    flag: empty_handed
-    value: false
-  output: ''
-- hyper_edge_id: tick_3945
-  name: tick_3945
-  priority: -81000
-  clique:
-    verb: '@tick'
-  when:
-  - type: entity_in_room
-    entity: broken_egg
-    room: player
-  operators:
-  - type: FLAG
-    flag: burden
-    add: 1
-  - type: FLAG
-    flag: empty_handed
-    value: false
-  output: ''
-- hyper_edge_id: tick_3946
-  name: tick_3946
-  priority: -81000
-  clique:
-    verb: '@tick'
-  when:
-  - type: entity_in_room
-    entity: broken_canary
-    room: player
-  operators:
-  - type: FLAG
-    flag: burden
-    add: 1
-  - type: FLAG
-    flag: empty_handed
-    value: false
-  output: ''
-- hyper_edge_id: tick_3947
-  name: tick_3947
-  priority: -81000
-  clique:
-    verb: '@tick'
-  when:
-  - type: entity_in_room
-    entity: advertisement
-    room: player
-  operators:
-  - type: FLAG
-    flag: burden
-    add: 1
-  output: ''
-- hyper_edge_id: tick_3948
-  name: tick_3948
-  priority: -81000
-  clique:
-    verb: '@tick'
-  when:
-  - type: entity_in_room
-    entity: bottle
-    room: player
-  operators:
-  - type: FLAG
-    flag: burden
-    add: 1
-  - type: FLAG
-    flag: empty_handed
-    value: false
-  output: ''
-- hyper_edge_id: tick_3949
-  name: tick_3949
-  priority: -81000
-  clique:
-    verb: '@tick'
-  when:
-  - type: entity_in_room
-    entity: water
-    room: player
-  operators:
-  - type: FLAG
-    flag: burden
-    add: 1
-  output: ''
-- hyper_edge_id: tick_3950
-  name: tick_3950
-  priority: -81000
-  clique:
-    verb: '@tick'
-  when:
-  - type: entity_in_room
-    entity: sandwich_bag
-    room: player
-  operators:
-  - type: FLAG
-    flag: burden
-    add: 1
-  - type: FLAG
-    flag: empty_handed
-    value: false
-  output: ''
-- hyper_edge_id: tick_3951
-  name: tick_3951
-  priority: -81000
-  clique:
-    verb: '@tick'
-  when:
-  - type: entity_in_room
-    entity: lunch
-    room: player
-  operators:
-  - type: FLAG
-    flag: burden
-    add: 1
-  - type: FLAG
-    flag: empty_handed
-    value: false
-  output: ''
-- hyper_edge_id: tick_3952
-  name: tick_3952
-  priority: -81000
-  clique:
-    verb: '@tick'
-  when:
-  - type: entity_in_room
-    entity: garlic
-    room: player
-  operators:
-  - type: FLAG
-    flag: burden
-    add: 1
-  output: ''
-- hyper_edge_id: tick_3953
-  name: tick_3953
-  priority: -81000
-  clique:
-    verb: '@tick'
-  when:
-  - type: entity_in_room
-    entity: sword
-    room: player
-  operators:
-  - type: FLAG
-    flag: burden
-    add: 1
-  - type: FLAG
-    flag: empty_handed
-    value: false
-  output: ''
-- hyper_edge_id: tick_3954
-  name: tick_3954
-  priority: -81000
-  clique:
-    verb: '@tick'
-  when:
-  - type: entity_in_room
-    entity: lamp
-    room: player
-  operators:
-  - type: FLAG
-    flag: burden
-    add: 1
-  - type: FLAG
-    flag: empty_handed
-    value: false
-  output: ''
-- hyper_edge_id: tick_3955
-  name: tick_3955
-  priority: -81000
-  clique:
-    verb: '@tick'
-  when:
-  - type: entity_in_room
-    entity: knife
-    room: player
-  operators:
-  - type: FLAG
-    flag: burden
-    add: 1
-  - type: FLAG
-    flag: empty_handed
-    value: false
-  output: ''
-- hyper_edge_id: tick_3956
-  name: tick_3956
-  priority: -81000
-  clique:
-    verb: '@tick'
-  when:
-  - type: entity_in_room
-    entity: rope
-    room: player
-  operators:
-  - type: FLAG
-    flag: burden
-    add: 1
-  - type: FLAG
-    flag: empty_handed
-    value: false
-  output: ''
-- hyper_edge_id: tick_3957
-  name: tick_3957
-  priority: -81000
-  clique:
-    verb: '@tick'
-  when:
-  - type: entity_in_room
-    entity: axe
-    room: player
-  operators:
-  - type: FLAG
-    flag: burden
-    add: 1
-  - type: FLAG
-    flag: empty_handed
-    value: false
-  output: ''
-- hyper_edge_id: tick_3958
-  name: tick_3958
-  priority: -81000
-  clique:
-    verb: '@tick'
-  when:
-  - type: entity_in_room
-    entity: burned_out_lantern
-    room: player
-  operators:
-  - type: FLAG
-    flag: burden
-    add: 1
-  - type: FLAG
-    flag: empty_handed
-    value: false
-  output: ''
-- hyper_edge_id: tick_3959
-  name: tick_3959
-  priority: -81000
-  clique:
-    verb: '@tick'
-  when:
-  - type: entity_in_room
-    entity: bag_of_coins
-    room: player
-  operators:
-  - type: FLAG
-    flag: burden
-    add: 1
-  - type: FLAG
-    flag: empty_handed
-    value: false
-  output: ''
-- hyper_edge_id: tick_3960
-  name: tick_3960
-  priority: -81000
-  clique:
-    verb: '@tick'
-  when:
-  - type: entity_in_room
-    entity: rusty_knife
-    room: player
-  operators:
-  - type: FLAG
-    flag: burden
-    add: 1
-  - type: FLAG
-    flag: empty_handed
-    value: false
-  output: ''
-- hyper_edge_id: tick_3961
-  name: tick_3961
-  priority: -81000
-  clique:
-    verb: '@tick'
-  when:
-  - type: entity_in_room
-    entity: keys
-    room: player
-  operators:
-  - type: FLAG
-    flag: burden
-    add: 1
-  - type: FLAG
-    flag: empty_handed
-    value: false
-  output: ''
-- hyper_edge_id: tick_3962
-  name: tick_3962
-  priority: -81000
-  clique:
-    verb: '@tick'
-  when:
-  - type: entity_in_room
-    entity: chalice
-    room: player
-  operators:
-  - type: FLAG
-    flag: burden
-    add: 1
-  - type: FLAG
-    flag: empty_handed
-    value: false
-  output: ''
-- hyper_edge_id: tick_3963
-  name: tick_3963
-  priority: -81000
-  clique:
-    verb: '@tick'
-  when:
-  - type: entity_in_room
-    entity: stiletto
-    room: player
-  operators:
-  - type: FLAG
-    flag: burden
-    add: 1
-  - type: FLAG
-    flag: empty_handed
-    value: false
-  output: ''
-- hyper_edge_id: tick_3964
-  name: tick_3964
-  priority: -81000
-  clique:
-    verb: '@tick'
-  when:
-  - type: entity_in_room
-    entity: bell
-    room: player
-  operators:
-  - type: FLAG
-    flag: burden
-    add: 1
-  - type: FLAG
-    flag: empty_handed
-    value: false
-  output: ''
-- hyper_edge_id: tick_3965
-  name: tick_3965
-  priority: -81000
-  clique:
-    verb: '@tick'
-  when:
-  - type: entity_in_room
-    entity: book
-    room: player
-  operators:
-  - type: FLAG
-    flag: burden
-    add: 1
-  - type: FLAG
-    flag: empty_handed
-    value: false
-  output: ''
-- hyper_edge_id: tick_3966
-  name: tick_3966
-  priority: -81000
-  clique:
-    verb: '@tick'
-  when:
-  - type: entity_in_room
-    entity: candles
-    room: player
-  operators:
-  - type: FLAG
-    flag: burden
-    add: 1
-  - type: FLAG
-    flag: empty_handed
-    value: false
-  output: ''
-- hyper_edge_id: tick_3967
-  name: tick_3967
-  priority: -81000
-  clique:
-    verb: '@tick'
-  when:
-  - type: entity_in_room
-    entity: match
-    room: player
-  operators:
-  - type: FLAG
-    flag: burden
-    add: 1
-  output: ''
-- hyper_edge_id: tick_3968
-  name: tick_3968
-  priority: -81000
-  clique:
-    verb: '@tick'
-  when:
-  - type: entity_in_room
-    entity: guide
-    room: player
-  operators:
-  - type: FLAG
-    flag: burden
-    add: 1
-  - type: FLAG
-    flag: empty_handed
-    value: false
-  output: ''
 - hyper_edge_id: tick_3969
   name: tick_3969
   priority: -81000
@@ -19147,7 +18991,7 @@
     verb: '@tick'
   when:
   - type: entity_in_room
-    entity: screwdriver
+    entity: leaves
     room: player
   operators:
   - type: FLAG
@@ -19164,7 +19008,7 @@
     verb: '@tick'
   when:
   - type: entity_in_room
-    entity: wrench
+    entity: nest
     room: player
   operators:
   - type: FLAG
@@ -19181,7 +19025,7 @@
     verb: '@tick'
   when:
   - type: entity_in_room
-    entity: tube
+    entity: egg
     room: player
   operators:
   - type: FLAG
@@ -19198,7 +19042,7 @@
     verb: '@tick'
   when:
   - type: entity_in_room
-    entity: putty
+    entity: canary
     room: player
   operators:
   - type: FLAG
@@ -19215,7 +19059,7 @@
     verb: '@tick'
   when:
   - type: entity_in_room
-    entity: trunk
+    entity: broken_egg
     room: player
   operators:
   - type: FLAG
@@ -19232,7 +19076,7 @@
     verb: '@tick'
   when:
   - type: entity_in_room
-    entity: pump
+    entity: broken_canary
     room: player
   operators:
   - type: FLAG
@@ -19249,15 +19093,12 @@
     verb: '@tick'
   when:
   - type: entity_in_room
-    entity: trident
+    entity: advertisement
     room: player
   operators:
   - type: FLAG
     flag: burden
     add: 1
-  - type: FLAG
-    flag: empty_handed
-    value: false
   output: ''
 - hyper_edge_id: tick_3976
   name: tick_3976
@@ -19266,7 +19107,7 @@
     verb: '@tick'
   when:
   - type: entity_in_room
-    entity: torch
+    entity: bottle
     room: player
   operators:
   - type: FLAG
@@ -19283,7 +19124,21 @@
     verb: '@tick'
   when:
   - type: entity_in_room
-    entity: coffin
+    entity: water
+    room: player
+  operators:
+  - type: FLAG
+    flag: burden
+    add: 1
+  output: ''
+- hyper_edge_id: tick_3978
+  name: tick_3978
+  priority: -81000
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_in_room
+    entity: sandwich_bag
     room: player
   operators:
   - type: FLAG
@@ -19293,20 +19148,6 @@
     flag: empty_handed
     value: false
   output: ''
-- hyper_edge_id: tick_3978
-  name: tick_3978
-  priority: -81000
-  clique:
-    verb: '@tick'
-  when:
-  - type: entity_in_room
-    entity: sceptre
-    room: player
-  operators:
-  - type: FLAG
-    flag: burden
-    add: 1
-  output: ''
 - hyper_edge_id: tick_3979
   name: tick_3979
   priority: -81000
@@ -19314,7 +19155,7 @@
     verb: '@tick'
   when:
   - type: entity_in_room
-    entity: bar
+    entity: lunch
     room: player
   operators:
   - type: FLAG
@@ -19331,15 +19172,12 @@
     verb: '@tick'
   when:
   - type: entity_in_room
-    entity: skull
+    entity: garlic
     room: player
   operators:
   - type: FLAG
     flag: burden
     add: 1
-  - type: FLAG
-    flag: empty_handed
-    value: false
   output: ''
 - hyper_edge_id: tick_3981
   name: tick_3981
@@ -19348,7 +19186,7 @@
     verb: '@tick'
   when:
   - type: entity_in_room
-    entity: inflatable_boat
+    entity: sword
     room: player
   operators:
   - type: FLAG
@@ -19365,7 +19203,7 @@
     verb: '@tick'
   when:
   - type: entity_in_room
-    entity: broken_lamp
+    entity: lamp
     room: player
   operators:
   - type: FLAG
@@ -19382,7 +19220,7 @@
     verb: '@tick'
   when:
   - type: entity_in_room
-    entity: painting
+    entity: knife
     room: player
   operators:
   - type: FLAG
@@ -19399,7 +19237,7 @@
     verb: '@tick'
   when:
   - type: entity_in_room
-    entity: owners_manual
+    entity: rope
     room: player
   operators:
   - type: FLAG
@@ -19416,7 +19254,7 @@
     verb: '@tick'
   when:
   - type: entity_in_room
-    entity: timbers
+    entity: axe
     room: player
   operators:
   - type: FLAG
@@ -19433,7 +19271,7 @@
     verb: '@tick'
   when:
   - type: entity_in_room
-    entity: diamond
+    entity: burned_out_lantern
     room: player
   operators:
   - type: FLAG
@@ -19450,7 +19288,7 @@
     verb: '@tick'
   when:
   - type: entity_in_room
-    entity: jade
+    entity: bag_of_coins
     room: player
   operators:
   - type: FLAG
@@ -19467,7 +19305,7 @@
     verb: '@tick'
   when:
   - type: entity_in_room
-    entity: gunk
+    entity: rusty_knife
     room: player
   operators:
   - type: FLAG
@@ -19484,7 +19322,7 @@
     verb: '@tick'
   when:
   - type: entity_in_room
-    entity: bracelet
+    entity: keys
     room: player
   operators:
   - type: FLAG
@@ -19501,7 +19339,7 @@
     verb: '@tick'
   when:
   - type: entity_in_room
-    entity: coal
+    entity: chalice
     room: player
   operators:
   - type: FLAG
@@ -19518,7 +19356,7 @@
     verb: '@tick'
   when:
   - type: entity_in_room
-    entity: inflated_boat
+    entity: stiletto
     room: player
   operators:
   - type: FLAG
@@ -19535,7 +19373,7 @@
     verb: '@tick'
   when:
   - type: entity_in_room
-    entity: punctured_boat
+    entity: bell
     room: player
   operators:
   - type: FLAG
@@ -19552,7 +19390,7 @@
     verb: '@tick'
   when:
   - type: entity_in_room
-    entity: pot_of_gold
+    entity: book
     room: player
   operators:
   - type: FLAG
@@ -19569,7 +19407,7 @@
     verb: '@tick'
   when:
   - type: entity_in_room
-    entity: buoy
+    entity: candles
     room: player
   operators:
   - type: FLAG
@@ -19586,15 +19424,12 @@
     verb: '@tick'
   when:
   - type: entity_in_room
-    entity: emerald
+    entity: match
     room: player
   operators:
   - type: FLAG
     flag: burden
     add: 1
-  - type: FLAG
-    flag: empty_handed
-    value: false
   output: ''
 - hyper_edge_id: tick_3996
   name: tick_3996
@@ -19603,7 +19438,7 @@
     verb: '@tick'
   when:
   - type: entity_in_room
-    entity: shovel
+    entity: guide
     room: player
   operators:
   - type: FLAG
@@ -19620,7 +19455,7 @@
     verb: '@tick'
   when:
   - type: entity_in_room
-    entity: scarab
+    entity: screwdriver
     room: player
   operators:
   - type: FLAG
@@ -19637,6 +19472,479 @@
     verb: '@tick'
   when:
   - type: entity_in_room
+    entity: wrench
+    room: player
+  operators:
+  - type: FLAG
+    flag: burden
+    add: 1
+  - type: FLAG
+    flag: empty_handed
+    value: false
+  output: ''
+- hyper_edge_id: tick_3999
+  name: tick_3999
+  priority: -81000
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_in_room
+    entity: tube
+    room: player
+  operators:
+  - type: FLAG
+    flag: burden
+    add: 1
+  - type: FLAG
+    flag: empty_handed
+    value: false
+  output: ''
+- hyper_edge_id: tick_4000
+  name: tick_4000
+  priority: -81000
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_in_room
+    entity: putty
+    room: player
+  operators:
+  - type: FLAG
+    flag: burden
+    add: 1
+  - type: FLAG
+    flag: empty_handed
+    value: false
+  output: ''
+- hyper_edge_id: tick_4001
+  name: tick_4001
+  priority: -81000
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_in_room
+    entity: trunk
+    room: player
+  operators:
+  - type: FLAG
+    flag: burden
+    add: 1
+  - type: FLAG
+    flag: empty_handed
+    value: false
+  output: ''
+- hyper_edge_id: tick_4002
+  name: tick_4002
+  priority: -81000
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_in_room
+    entity: pump
+    room: player
+  operators:
+  - type: FLAG
+    flag: burden
+    add: 1
+  - type: FLAG
+    flag: empty_handed
+    value: false
+  output: ''
+- hyper_edge_id: tick_4003
+  name: tick_4003
+  priority: -81000
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_in_room
+    entity: trident
+    room: player
+  operators:
+  - type: FLAG
+    flag: burden
+    add: 1
+  - type: FLAG
+    flag: empty_handed
+    value: false
+  output: ''
+- hyper_edge_id: tick_4004
+  name: tick_4004
+  priority: -81000
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_in_room
+    entity: torch
+    room: player
+  operators:
+  - type: FLAG
+    flag: burden
+    add: 1
+  - type: FLAG
+    flag: empty_handed
+    value: false
+  output: ''
+- hyper_edge_id: tick_4005
+  name: tick_4005
+  priority: -81000
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_in_room
+    entity: coffin
+    room: player
+  operators:
+  - type: FLAG
+    flag: burden
+    add: 1
+  - type: FLAG
+    flag: empty_handed
+    value: false
+  output: ''
+- hyper_edge_id: tick_4006
+  name: tick_4006
+  priority: -81000
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_in_room
+    entity: sceptre
+    room: player
+  operators:
+  - type: FLAG
+    flag: burden
+    add: 1
+  output: ''
+- hyper_edge_id: tick_4007
+  name: tick_4007
+  priority: -81000
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_in_room
+    entity: bar
+    room: player
+  operators:
+  - type: FLAG
+    flag: burden
+    add: 1
+  - type: FLAG
+    flag: empty_handed
+    value: false
+  output: ''
+- hyper_edge_id: tick_4008
+  name: tick_4008
+  priority: -81000
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_in_room
+    entity: skull
+    room: player
+  operators:
+  - type: FLAG
+    flag: burden
+    add: 1
+  - type: FLAG
+    flag: empty_handed
+    value: false
+  output: ''
+- hyper_edge_id: tick_4009
+  name: tick_4009
+  priority: -81000
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_in_room
+    entity: inflatable_boat
+    room: player
+  operators:
+  - type: FLAG
+    flag: burden
+    add: 1
+  - type: FLAG
+    flag: empty_handed
+    value: false
+  output: ''
+- hyper_edge_id: tick_4010
+  name: tick_4010
+  priority: -81000
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_in_room
+    entity: broken_lamp
+    room: player
+  operators:
+  - type: FLAG
+    flag: burden
+    add: 1
+  - type: FLAG
+    flag: empty_handed
+    value: false
+  output: ''
+- hyper_edge_id: tick_4011
+  name: tick_4011
+  priority: -81000
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_in_room
+    entity: painting
+    room: player
+  operators:
+  - type: FLAG
+    flag: burden
+    add: 1
+  - type: FLAG
+    flag: empty_handed
+    value: false
+  output: ''
+- hyper_edge_id: tick_4012
+  name: tick_4012
+  priority: -81000
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_in_room
+    entity: owners_manual
+    room: player
+  operators:
+  - type: FLAG
+    flag: burden
+    add: 1
+  - type: FLAG
+    flag: empty_handed
+    value: false
+  output: ''
+- hyper_edge_id: tick_4013
+  name: tick_4013
+  priority: -81000
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_in_room
+    entity: timbers
+    room: player
+  operators:
+  - type: FLAG
+    flag: burden
+    add: 1
+  - type: FLAG
+    flag: empty_handed
+    value: false
+  output: ''
+- hyper_edge_id: tick_4014
+  name: tick_4014
+  priority: -81000
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_in_room
+    entity: diamond
+    room: player
+  operators:
+  - type: FLAG
+    flag: burden
+    add: 1
+  - type: FLAG
+    flag: empty_handed
+    value: false
+  output: ''
+- hyper_edge_id: tick_4015
+  name: tick_4015
+  priority: -81000
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_in_room
+    entity: jade
+    room: player
+  operators:
+  - type: FLAG
+    flag: burden
+    add: 1
+  - type: FLAG
+    flag: empty_handed
+    value: false
+  output: ''
+- hyper_edge_id: tick_4016
+  name: tick_4016
+  priority: -81000
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_in_room
+    entity: gunk
+    room: player
+  operators:
+  - type: FLAG
+    flag: burden
+    add: 1
+  - type: FLAG
+    flag: empty_handed
+    value: false
+  output: ''
+- hyper_edge_id: tick_4017
+  name: tick_4017
+  priority: -81000
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_in_room
+    entity: bracelet
+    room: player
+  operators:
+  - type: FLAG
+    flag: burden
+    add: 1
+  - type: FLAG
+    flag: empty_handed
+    value: false
+  output: ''
+- hyper_edge_id: tick_4018
+  name: tick_4018
+  priority: -81000
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_in_room
+    entity: coal
+    room: player
+  operators:
+  - type: FLAG
+    flag: burden
+    add: 1
+  - type: FLAG
+    flag: empty_handed
+    value: false
+  output: ''
+- hyper_edge_id: tick_4019
+  name: tick_4019
+  priority: -81000
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_in_room
+    entity: inflated_boat
+    room: player
+  operators:
+  - type: FLAG
+    flag: burden
+    add: 1
+  - type: FLAG
+    flag: empty_handed
+    value: false
+  output: ''
+- hyper_edge_id: tick_4020
+  name: tick_4020
+  priority: -81000
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_in_room
+    entity: punctured_boat
+    room: player
+  operators:
+  - type: FLAG
+    flag: burden
+    add: 1
+  - type: FLAG
+    flag: empty_handed
+    value: false
+  output: ''
+- hyper_edge_id: tick_4021
+  name: tick_4021
+  priority: -81000
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_in_room
+    entity: pot_of_gold
+    room: player
+  operators:
+  - type: FLAG
+    flag: burden
+    add: 1
+  - type: FLAG
+    flag: empty_handed
+    value: false
+  output: ''
+- hyper_edge_id: tick_4022
+  name: tick_4022
+  priority: -81000
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_in_room
+    entity: buoy
+    room: player
+  operators:
+  - type: FLAG
+    flag: burden
+    add: 1
+  - type: FLAG
+    flag: empty_handed
+    value: false
+  output: ''
+- hyper_edge_id: tick_4023
+  name: tick_4023
+  priority: -81000
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_in_room
+    entity: emerald
+    room: player
+  operators:
+  - type: FLAG
+    flag: burden
+    add: 1
+  - type: FLAG
+    flag: empty_handed
+    value: false
+  output: ''
+- hyper_edge_id: tick_4024
+  name: tick_4024
+  priority: -81000
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_in_room
+    entity: shovel
+    room: player
+  operators:
+  - type: FLAG
+    flag: burden
+    add: 1
+  - type: FLAG
+    flag: empty_handed
+    value: false
+  output: ''
+- hyper_edge_id: tick_4025
+  name: tick_4025
+  priority: -81000
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_in_room
+    entity: scarab
+    room: player
+  operators:
+  - type: FLAG
+    flag: burden
+    add: 1
+  - type: FLAG
+    flag: empty_handed
+    value: false
+  output: ''
+- hyper_edge_id: tick_4026
+  name: tick_4026
+  priority: -81000
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_in_room
     entity: map
     room: player
   operators:
@@ -19644,8 +19952,8 @@
     flag: burden
     add: 1
   output: ''
-- hyper_edge_id: tick_3999
-  name: tick_3999
+- hyper_edge_id: tick_4027
+  name: tick_4027
   priority: -81000
   clique:
     verb: '@tick'
@@ -19658,8 +19966,8 @@
     flag: burden
     add: 1
   output: ''
-- hyper_edge_id: tick_4000
-  name: tick_4000
+- hyper_edge_id: tick_4028
+  name: tick_4028
   priority: -81000
   clique:
     verb: '@tick'
@@ -19675,8 +19983,8 @@
     flag: empty_handed
     value: false
   output: ''
-- hyper_edge_id: take_4001
-  name: take_4001
+- hyper_edge_id: take_4029
+  name: take_4029
   priority: 2
   clique:
     subject: player
@@ -19699,8 +20007,8 @@
     component: takeable
     value: true
   output: You're holding too many things already!
-- hyper_edge_id: take_4002
-  name: take_4002
+- hyper_edge_id: take_4030
+  name: take_4030
   priority: 3
   clique:
     subject: player
@@ -19723,8 +20031,8 @@
     component: takeable
     value: true
   output: You're holding too many things already!
-- hyper_edge_id: take_4003
-  name: take_4003
+- hyper_edge_id: take_4031
+  name: take_4031
   priority: 4
   clique:
     subject: player
@@ -19747,8 +20055,8 @@
     component: takeable
     value: true
   output: You're holding too many things already!
-- hyper_edge_id: take_4004
-  name: take_4004
+- hyper_edge_id: take_4032
+  name: take_4032
   priority: 5
   clique:
     subject: player
@@ -19771,8 +20079,8 @@
     component: takeable
     value: true
   output: You're holding too many things already!
-- hyper_edge_id: take_4005
-  name: take_4005
+- hyper_edge_id: take_4033
+  name: take_4033
   priority: 6
   clique:
     subject: player
@@ -19795,8 +20103,8 @@
     component: takeable
     value: true
   output: You're holding too many things already!
-- hyper_edge_id: tick_4006
-  name: tick_4006
+- hyper_edge_id: tick_4034
+  name: tick_4034
   priority: -82000
   clique:
     verb: '@tick'
@@ -19813,8 +20121,8 @@
     flag: laden
     value: true
   output: ''
-- hyper_edge_id: tick_4007
-  name: tick_4007
+- hyper_edge_id: tick_4035
+  name: tick_4035
   priority: -83000
   clique:
     verb: '@tick'
@@ -19838,8 +20146,8 @@
     flag: slim
     value: true
   output: ''
-- hyper_edge_id: turn_4008
-  name: turn_4008
+- hyper_edge_id: turn_4036
+  name: turn_4036
   priority: 130
   clique:
     subject: player
@@ -19848,8 +20156,8 @@
     instrument: '@absent'
   output: You can't see any {said_instrument} here!
   time_passes: false
-- hyper_edge_id: plug_4009
-  name: plug_4009
+- hyper_edge_id: plug_4037
+  name: plug_4037
   priority: 130
   clique:
     subject: player
@@ -19858,8 +20166,8 @@
     instrument: '@absent'
   output: You can't see any {said_instrument} here!
   time_passes: false
-- hyper_edge_id: oil_4010
-  name: oil_4010
+- hyper_edge_id: oil_4038
+  name: oil_4038
   priority: 130
   clique:
     subject: player
@@ -19868,8 +20176,8 @@
     instrument: '@absent'
   output: You can't see any {said_instrument} here!
   time_passes: false
-- hyper_edge_id: rub_4011
-  name: rub_4011
+- hyper_edge_id: rub_4039
+  name: rub_4039
   priority: 130
   clique:
     subject: player
@@ -19878,8 +20186,8 @@
     instrument: '@absent'
   output: You can't see any {said_instrument} here!
   time_passes: false
-- hyper_edge_id: ring_4012
-  name: ring_4012
+- hyper_edge_id: ring_4040
+  name: ring_4040
   priority: 130
   clique:
     subject: player
@@ -19888,8 +20196,8 @@
     instrument: '@absent'
   output: You can't see any {said_instrument} here!
   time_passes: false
-- hyper_edge_id: fill_4013
-  name: fill_4013
+- hyper_edge_id: fill_4041
+  name: fill_4041
   priority: 130
   clique:
     subject: player
@@ -19898,8 +20206,8 @@
     instrument: '@absent'
   output: You can't see any {said_instrument} here!
   time_passes: false
-- hyper_edge_id: break_4014
-  name: break_4014
+- hyper_edge_id: break_4042
+  name: break_4042
   priority: 130
   clique:
     subject: player
@@ -19908,8 +20216,8 @@
     instrument: '@absent'
   output: You can't see any {said_instrument} here!
   time_passes: false
-- hyper_edge_id: turn_on_4015
-  name: turn_on_4015
+- hyper_edge_id: turn_on_4043
+  name: turn_on_4043
   priority: 130
   clique:
     subject: player
@@ -19918,8 +20226,8 @@
     instrument: '@absent'
   output: You don't have that!
   time_passes: false
-- hyper_edge_id: burn_4016
-  name: burn_4016
+- hyper_edge_id: burn_4044
+  name: burn_4044
   priority: 130
   clique:
     subject: player
@@ -19928,8 +20236,8 @@
     instrument: '@absent'
   output: You don't have that!
   time_passes: false
-- hyper_edge_id: put_4017
-  name: put_4017
+- hyper_edge_id: put_4045
+  name: put_4045
   priority: 130
   clique:
     subject: player
@@ -19938,8 +20246,8 @@
     context: '@absent'
   output: You can't see any {said_context} here!
   time_passes: false
-- hyper_edge_id: tie_4018
-  name: tie_4018
+- hyper_edge_id: tie_4046
+  name: tie_4046
   priority: 130
   clique:
     subject: player
@@ -19948,8 +20256,8 @@
     context: '@absent'
   output: You can't see any {said_context} here!
   time_passes: false
-- hyper_edge_id: throw_4019
-  name: throw_4019
+- hyper_edge_id: throw_4047
+  name: throw_4047
   priority: 130
   clique:
     subject: player
@@ -19958,8 +20266,8 @@
     context: '@absent'
   output: You can't see any {said_context} here!
   time_passes: false
-- hyper_edge_id: pour_4020
-  name: pour_4020
+- hyper_edge_id: pour_4048
+  name: pour_4048
   priority: 130
   clique:
     subject: player
@@ -19968,8 +20276,8 @@
     context: '@absent'
   output: You can't see any {said_context} here!
   time_passes: false
-- hyper_edge_id: put_4021
-  name: put_4021
+- hyper_edge_id: put_4049
+  name: put_4049
   priority: 131
   clique:
     subject: player
@@ -19978,8 +20286,8 @@
     context: '@absent'
   output: You don't have that!
   time_passes: false
-- hyper_edge_id: throw_4022
-  name: throw_4022
+- hyper_edge_id: throw_4050
+  name: throw_4050
   priority: 131
   clique:
     subject: player
@@ -19988,8 +20296,8 @@
     context: '@absent'
   output: You don't have that!
   time_passes: false
-- hyper_edge_id: pour_4023
-  name: pour_4023
+- hyper_edge_id: pour_4051
+  name: pour_4051
   priority: 131
   clique:
     subject: player
@@ -19998,8 +20306,8 @@
     context: '@absent'
   output: You don't have that!
   time_passes: false
-- hyper_edge_id: tie_4024
-  name: tie_4024
+- hyper_edge_id: tie_4052
+  name: tie_4052
   priority: 131
   clique:
     subject: player
@@ -20008,8 +20316,8 @@
     context: '@absent'
   output: Those things aren't here!
   time_passes: false
-- hyper_edge_id: turn_4025
-  name: turn_4025
+- hyper_edge_id: turn_4053
+  name: turn_4053
   priority: 131
   clique:
     subject: player
@@ -20018,8 +20326,8 @@
     instrument: '@absent'
   output: Those things aren't here!
   time_passes: false
-- hyper_edge_id: plug_4026
-  name: plug_4026
+- hyper_edge_id: plug_4054
+  name: plug_4054
   priority: 131
   clique:
     subject: player
@@ -20028,8 +20336,8 @@
     instrument: '@absent'
   output: Those things aren't here!
   time_passes: false
-- hyper_edge_id: oil_4027
-  name: oil_4027
+- hyper_edge_id: oil_4055
+  name: oil_4055
   priority: 131
   clique:
     subject: player
@@ -20038,8 +20346,8 @@
     instrument: '@absent'
   output: Those things aren't here!
   time_passes: false
-- hyper_edge_id: rub_4028
-  name: rub_4028
+- hyper_edge_id: rub_4056
+  name: rub_4056
   priority: 131
   clique:
     subject: player
@@ -20048,8 +20356,8 @@
     instrument: '@absent'
   output: Those things aren't here!
   time_passes: false
-- hyper_edge_id: ring_4029
-  name: ring_4029
+- hyper_edge_id: ring_4057
+  name: ring_4057
   priority: 131
   clique:
     subject: player
@@ -20058,8 +20366,8 @@
     instrument: '@absent'
   output: Those things aren't here!
   time_passes: false
-- hyper_edge_id: fill_4030
-  name: fill_4030
+- hyper_edge_id: fill_4058
+  name: fill_4058
   priority: 131
   clique:
     subject: player
@@ -20068,8 +20376,8 @@
     instrument: '@absent'
   output: Those things aren't here!
   time_passes: false
-- hyper_edge_id: break_4031
-  name: break_4031
+- hyper_edge_id: break_4059
+  name: break_4059
   priority: 131
   clique:
     subject: player
@@ -20078,8 +20386,8 @@
     instrument: '@absent'
   output: Those things aren't here!
   time_passes: false
-- hyper_edge_id: burn_4032
-  name: burn_4032
+- hyper_edge_id: burn_4060
+  name: burn_4060
   priority: 131
   clique:
     subject: player
@@ -20088,8 +20396,8 @@
     instrument: '@absent'
   output: Those things aren't here!
   time_passes: false
-- hyper_edge_id: turn_on_4033
-  name: turn_on_4033
+- hyper_edge_id: turn_on_4061
+  name: turn_on_4061
   priority: 131
   clique:
     subject: player
@@ -20098,32 +20406,32 @@
     instrument: '@absent'
   output: Those things aren't here!
   time_passes: false
-- hyper_edge_id: stand_4034
-  name: stand_4034
+- hyper_edge_id: stand_4062
+  name: stand_4062
   priority: 0
   clique:
     subject: player
     verb: stand
     target: '@none'
   output: You are already standing, I think.
-- hyper_edge_id: yell_4035
-  name: yell_4035
+- hyper_edge_id: yell_4063
+  name: yell_4063
   priority: 0
   clique:
     subject: player
     verb: yell
     target: '@none'
   output: Aaaarrrrgggghhhh!
-- hyper_edge_id: curse_4036
-  name: curse_4036
+- hyper_edge_id: curse_4064
+  name: curse_4064
   priority: 0
   clique:
     subject: player
     verb: curse
     target: '@none'
   output: Such language in a high-class establishment like this!
-- hyper_edge_id: shake_4037
-  name: shake_4037
+- hyper_edge_id: shake_4065
+  name: shake_4065
   priority: 0
   clique:
     subject: player
@@ -20135,16 +20443,16 @@
     component: takeable
     value: true
   output: Shaken.
-- hyper_edge_id: shake_4038
-  name: shake_4038
+- hyper_edge_id: shake_4066
+  name: shake_4066
   priority: -1
   clique:
     subject: player
     verb: shake
     target: '*'
   output: You can't take it; thus, you can't shake it!
-- hyper_edge_id: pull_4039
-  name: pull_4039
+- hyper_edge_id: pull_4067
+  name: pull_4067
   priority: 0
   clique:
     subject: player

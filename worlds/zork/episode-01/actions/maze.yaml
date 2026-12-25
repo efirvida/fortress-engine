@@ -1318,7 +1318,7 @@
     thing".
 - hyper_edge_id: give_843
   name: give_843
-  priority: 12
+  priority: 15
   clique:
     subject: player
     verb: give
@@ -1347,7 +1347,7 @@
     anyway?).
 - hyper_edge_id: give_844
   name: give_844
-  priority: 11
+  priority: 14
   clique:
     subject: player
     verb: give
@@ -1362,7 +1362,7 @@
   output: The cyclops apparently is not thirsty and refuses your generous offer.
 - hyper_edge_id: give_845
   name: give_845
-  priority: 12
+  priority: 15
   clique:
     subject: player
     verb: give
@@ -1391,7 +1391,7 @@
     anyway?).
 - hyper_edge_id: give_846
   name: give_846
-  priority: 11
+  priority: 14
   clique:
     subject: player
     verb: give
