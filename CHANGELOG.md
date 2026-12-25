@@ -8,6 +8,8 @@
 - A thing with `reach_inside: true` lets what it holds be seen and used, and
   `{inside}` lists it.
 - What a carried thing holds now weighs too.
+- Vocabularies accept verbs of several words and `directions`, words that alone
+  mean moving; things accept `aliases`.
 
 ## 1.0.0 — 2026-12-24
 

@@ -11,7 +11,7 @@ from dataclasses import dataclass
 from typing import TYPE_CHECKING
 
 from fortress_engine.engine.graph import MacroEdge
-from fortress_engine.entities.components import REACH_INSIDE
+from fortress_engine.entities.components import ALIASES, REACH_INSIDE
 
 if TYPE_CHECKING:
     from fortress_engine.engine.graph import DualGraphEngine
@@ -29,6 +29,7 @@ class Percept:
     entity_id: str
     name: str
     description: str = ""
+    aliases: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -114,4 +115,5 @@ def _percept(entity: Entity) -> Percept:
         entity.entity_id,
         entity.name,
         str(entity.components.get("description") or ""),
+        tuple(map(str, entity.components.get(ALIASES) or ())),
     )
