@@ -45,10 +45,11 @@ ABSENT = "@absent"
 TICK: str = "@tick"
 # Any other verb starting with this presents things in a list.
 RULE_MARK: str = "@"
-# A list in the output of an action: ``{contents:@verb}``, ``{inside:@verb}``.
+# A list in the output of an action: ``{contents:@verb}`` of the place,
+# ``{inside:@verb}`` of the target, ``{carried:@verb}`` of the protagonist.
 # With ``|newest`` what moved last goes first.
 LISTING: re.Pattern[str] = re.compile(
-    r"\n?\{(contents|inside):(@\w+)(\|newest)?\}"
+    r"\n?\{(contents|inside|carried):(@\w+)(\|newest)?\}"
 )
 
 

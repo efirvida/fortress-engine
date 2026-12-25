@@ -1168,7 +1168,7 @@ def test_bidirectional_loading_copies_fields_and_preserves_authored_edges(tmp_pa
         passage_description="Piedra.",
         question="¿Quién?", requires_text="ábrete", requires_item="key",
         forbids_item="sword", requires_flag="ready", forbids_flag="curse",
-        death_message="Has muerto.", open=False,
+        death_message="Has muerto.", refusal="Vete.", open=False,
     )
     reverse = {**forward, "macro_edge_id": "authored", "from_anchor": "b",
                "to_anchor": "a", "passage_description": "Otro lado."}
