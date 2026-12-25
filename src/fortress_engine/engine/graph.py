@@ -364,6 +364,8 @@ class DualGraphEngine:
         self._macro_edges: dict[str, list[MacroEdge]] = {}
         # verb → [HyperEdge (priority desc)]
         self._hyper_edges: dict[str, list[HyperEdge]] = {}
+        # verb → the place of each of those edges, so as not to rank them again
+        self._places: dict[str, list[tuple[int, ...]]] = {}
 
     # -------------------------------------------------------------------
     # Construction
@@ -384,14 +386,12 @@ class DualGraphEngine:
         """
         verb = hyper_edge.clique.verb
         edge_list = self._hyper_edges.setdefault(verb, [])
+        places = self._places.setdefault(verb, [])
 
         # What goes first is in front; ties are together, the oldest first.
-        def backwards(edge: HyperEdge) -> tuple[int, ...]:
-            return tuple(-n for n in rule_order(edge))
-
-        place = backwards(hyper_edge)
-        first = bisect_left(edge_list, place, key=backwards)
-        after = bisect_right(edge_list, place, lo=first, key=backwards)
+        place = tuple(-n for n in rule_order(hyper_edge))
+        first = bisect_left(places, place)
+        after = bisect_right(places, place, lo=first)
 
         # Duplicate priority check
         target = hyper_edge.clique.target
@@ -405,6 +405,7 @@ class DualGraphEngine:
                 )
                 break
         edge_list.insert(after, hyper_edge)
+        places.insert(after, place)
 
     def build_macro_graph(
         self,
@@ -1108,10 +1109,10 @@ def order_conflict(a: HyperEdge, b: HyperEdge) -> bool:
     subjects = (a.clique.subject, b.clique.subject)
     if None not in subjects and subjects[0] != subjects[1]:
         return False
-    if rule_order(a) != rule_order(b) or (a.clique.verb, a.clique.target) != (
+    if (a.clique.verb, a.clique.target) != (
         b.clique.verb,
         b.clique.target,
-    ):
+    ) or rule_order(a) != rule_order(b):
         return False
     for field_name in ("context", "instrument", "location"):
         x = getattr(a.clique, field_name)

@@ -8,8 +8,11 @@ Pydantic is used ONLY at load time — runtime objects are plain dataclasses.
 
 from __future__ import annotations
 
+import gc
 import hashlib
 import re
+from collections.abc import Iterator
+from contextlib import contextmanager
 from dataclasses import dataclass, field as dc_field, replace as dc_replace
 from pathlib import Path
 from typing import Annotated, Any, Literal, cast
@@ -503,6 +506,22 @@ def _load_yaml(path: Path) -> Any:
         raise ValueError(f"Invalid YAML in {path}: {exc}") from exc
 
 
+@contextmanager
+def _nothing_to_collect() -> Iterator[None]:
+    """Keep the garbage collector from walking what is being read.
+
+    Reading only makes objects that stay: with thousands of rules, looking for
+    garbage among them again and again takes longer than reading them.
+    """
+    was_on = gc.isenabled()
+    gc.disable()
+    try:
+        yield
+    finally:
+        if was_on:
+            gc.enable()
+
+
 def _glob_yaml(directory: Path) -> list[Path]:
     """Return all .yaml / .yml files in *directory* (non-recursive)."""
     result = sorted(directory.glob("*.yaml"))
@@ -796,6 +815,7 @@ class EntityLoader:
             existing.add(reverse_key)
         return expanded
 
+    @_nothing_to_collect()
     def load_hyper_edges(self, episode_id: str) -> list[HyperEdge]:
         """Load the actions of an episode, then the ones the world imports.
 

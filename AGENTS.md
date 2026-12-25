@@ -33,6 +33,7 @@ The engine is a grammar. A world defines its own words, verbs, actions, puzzles,
 ```bash
 pip install -e ".[dev]"          # dev install with pytest + Alembic
 pytest                           # run all tests (tests/ mirroring src/)
+pytest -n auto                   # the same, one process per core
 pytest tests/test_engine/        # single package
 pytest -k "test_operators"      # single test pattern
 ```

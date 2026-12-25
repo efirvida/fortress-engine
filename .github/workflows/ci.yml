@@ -30,7 +30,7 @@ jobs:
 
       - name: Run tests with branch coverage
         run: |
-          pytest \
+          pytest -n auto \
             --cov=src/fortress_engine \
             --cov-branch \
             --cov-report=term-missing \
