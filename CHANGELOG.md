@@ -4,6 +4,7 @@
 
 - Operators accept `@target`, `@context` and `@instrument`, the things the command
   names, in any field that holds an entity; conditions accept `@instrument` too.
+- Worlds load several times faster where PyYAML has its C loader.
 - An action with `time_passes: false` answers without spending the turn.
 - The solver understands conditions about `@context`.
 - Nothing can be moved inside itself.
