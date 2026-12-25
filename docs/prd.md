@@ -801,7 +801,7 @@ El motor se comunica con la UI exclusivamente a través de eventos (diseño deta
 
 ## 12. Restricciones
 
-1. **El motor NUNCA debe contener lógica específica de un mundo.** Nada de nombres de habitaciones cableados, objetos hardcodeados, ni soluciones de puzles en el código del motor.
+1. **El motor NUNCA debe contener lógica específica de un mundo.** Nada de nombres de habitaciones cableados, objetos hardcodeados, ni soluciones de puzles en el código del motor. Qué pertenece al mundo y cómo se amplía el motor: TDD §1.3.
 2. **Parser y Narrador son interfaces enchufables.** Cambiar uno no debe afectar al motor ni al otro.
 3. **El formato de datos de mundo debe ser legible por humanos y versionable.** JSON/YAML, no binario. Un diseñador debe poder editar un archivo y ver el cambio al recargar.
 4. **El texto en español de Fortaleza debe preservarse exactamente.** Es el contrato de compatibilidad con la obra original y su comunidad.

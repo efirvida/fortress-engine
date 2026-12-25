@@ -14,33 +14,36 @@
 
 ## Reglas del trabajo
 
-1. **Ninguna regla de Zork entra en el motor.** Lo que falte se añade como capacidad general, probada en un mundo diminuto que no sea Zork.
+1. **Ninguna regla de Zork entra en el motor.** Lo que falte se añade según A1–A6 (`tdd.md` §1.3).
 2. **No se interpreta ZIL en el juego.** Ejecutar el código original dentro del motor daría un Zork perfecto y no probaría nada.
 3. **El texto se queda en inglés**, el del original.
 4. **Fortaleza, La mina y El faro siguen igual**: sus pruebas no cambian.
 5. Una parte está terminada cuando coincide con el árbitro en su solución completa y en paseos al azar, y alguien que no la conoce la termina en la terminal.
 
-## Qué le falta al motor
+## Qué escribe el mundo y qué le falta al motor
 
-Visto al montar la casa blanca con el motor 1.0.0 y al leer las reglas de Zork I:
+Probado en mundos diminutos con el motor 1.0.0. Los límites generales están en `tdd.md` §1.3; aquí, lo que Zork hace con ellos.
 
-| Zork necesita | Hoy | Hace falta |
-|---|---|---|
-| `s`, `south` | «No conozco la palabra» | Direcciones como órdenes |
-| Coger el folleto del buzón abierto | «No ves leaflet» | Alcance y vista dentro de contenedores abiertos o transparentes |
-| Meter X en Y | `validate` lo rechaza | Mover algo a lo que nombra el comando |
-| `turn on lamp`, `look under rug` | Solo entiende `turn lamp on` | Verbos con partícula |
-| `take all`, `take lamp and sword`, `it`, `again`, `then` | No | Órdenes a varias cosas, pronombre, repetir y encadenar |
-| Mensajes del motor en inglés | Salen en español | Mensajes por idioma |
-| Descripciones que cambian con el estado | Un solo texto | Textos con condiciones |
-| Primera visita y visitas breves | No | Descripción según se haya visto |
-| Lámpara, oscuridad y grue | No | Luz: qué se percibe sin ella |
-| Combate, ladrón, mago | No hay azar | Azar con semilla dentro del estado (issue 96) |
-| Puntuación y movimientos | Contadores sueltos | Decidir si basta con contadores |
-| Bote, cubo y globo | No | Estar dentro de algo que se mueve |
-| `robot, go east` | No | Dar órdenes a otro |
+**Lo escribe el mundo, sin tocar el motor:**
 
-Lo que ya sirve: lugares, pasajes con condiciones, contadores, reglas `@tick` para mechas y pilas, partidas guardadas y cambio de episodio.
+- Todos sus verbos, sinónimos, acciones, acertijos y puertas.
+- Los mensajes en inglés (`messages` y las plantillas del narrador).
+- `take all`, con `@all`.
+- Descripciones que cambian: varias reglas de `look` con `when`. Si un lugar combina muchos estados, las reglas se multiplican; se medirá al llegar a la sala de estar.
+- Puntos y movimientos, con contadores y `{flag:puntos}`.
+- La batería de la lámpara y otros relojes, con `@tick`.
+- Estar dentro de algo: un `TELEPORT` a esa cosa. Que se mueva con alguien dentro está por probar.
+
+**Pide ampliar el motor** (en el orden en que aparece al jugar):
+
+1. Direcciones sueltas: `south`, `s`.
+2. Ver y coger lo que hay en el buzón abierto.
+3. `put X in Y` para cualquier Y.
+4. `turn on` y `turn off`.
+5. Oscuridad: que no se pueda tocar lo que no se ve.
+6. `take lamp and sword`, `it`, `again`, `then`.
+7. Azar: el trol y el ladrón.
+8. `robot, go east` (Zork II).
 
 ## Tamaño
 
@@ -48,7 +51,7 @@ Cada juego tiene entre 86 y 110 lugares, entre 121 y 147 objetos y unas 200 ruti
 
 ## Orden
 
-1. **Casa blanca**: del buzón al sótano. Direcciones, contenedores, partículas, inglés, textos con condiciones y luz.
+1. **Casa blanca**: del buzón al sótano. Ampliaciones 1 a 5.
 2. **Zork I completo**: azar, trol, ladrón, tesoros, puntos y bote.
 3. **Zork II**: mago, robot, cubo y globo.
 4. **Zork III**: reglas propias y final.
