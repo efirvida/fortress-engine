@@ -225,6 +225,7 @@ class HyperEdge:
     when: list                    # más condiciones, todas obligatorias (§4.5)
     time_passes: bool | int = True  # si después actúan las reglas de turno (T11)
     refusal: str | None = None    # lo que se dice si los operadores no pueden ejecutarse
+    asks: str | None = None       # el output es una pregunta: palabra entre la orden y la respuesta (E11)
 ```
 
 **Notas de implementación**:
@@ -901,6 +902,7 @@ class DualGraphEngine:
   - Los pasajes no se abren ni se cruzan solos para otro: lo escribe una regla con `target: "@passage"` y `TELEPORT` a `to_anchor: "@passage"`, el sitio al que lleva el pasaje nombrado. Si el pasaje no deja pasar, el operador falla y habla `refusal`.
   - Quien no está al alcance da `not_in_scope`; ninguna regla contesta.
   - `solve` no da órdenes a otros: las cuenta entre lo que no sabe escribir. `available_actions` solo da las del protagonista.
+- **E11 — Preguntar lo que falta.** Una regla con `asks` pregunta con su `output` y espera: si lo siguiente que se escribe no empieza por un verbo, se une a la orden anterior y se da entera. «tomar» → «¿Tomar qué?» → «la vela» es «tomar la vela», con `asks: ""`; con `asks: "con"`, «abrir la puerta» → «¿Con qué?» → «la llave» es «abrir la puerta con la llave». Vale solo para la orden siguiente y no se guarda en la partida.
 - **E9 — Contestar a cualquier orden.** Una regla con `verb: "@any"` contesta a lo que sea que se ordene: a quien duerme, a quien nadie oye. Sirve para no repetir la misma respuesta en cada verbo.
   - Compite con la acción que contestaría normalmente: gana la de mayor `priority` y, a igualdad, la del verbo. Sin acción que conteste, responde ella.
   - Sin `target` contesta incluso a lo que no se entiende, y una sola vez por orden aunque nombre varias cosas. Con `target` (`@none`, `*`, uno concreto) solo a verbos conocidos, como cualquier regla.
@@ -1878,10 +1880,10 @@ class ClassicParser(ParserInterface):
 - `scopes`: dónde busca cada verbo, `around` (el lugar) o `carried` (lo que se lleva). `@instrument` y `@context` lo dicen para esos papeles.
 - `speaking_verbs`, `instrument_verbs`, `recipient_verbs`: qué verbos aceptan palabras, un «con» o un «a». En los demás, eso es parte del nombre.
 - Un verbo puede tener varias palabras (`echar abajo`). Gana el más largo, y sus últimas palabras pueden cerrar la orden: «echar abajo la puerta» y «echar la puerta abajo».
-- `order_separators` (`[luego, "."]`) parte lo escrito en varias órdenes, un turno cada una. Si una falla o acaba el juego, las demás no se dan.
+- `order_separators` (`[luego, "."]`) parte lo escrito en varias órdenes, un turno cada una. Si una falla, no se entiende del todo, acaba en una pregunta (E11) o termina el juego, las demás no se dan.
 - `repeat_words` (`[otra vez]`), solas, dan otra vez la última orden.
 - `pronouns` (`[lo, la]`) son la última cosa que fue objeto de un comando (`PerceptionView.mentioned`), si sigue al alcance. Ni ella ni la última orden se guardan en la partida.
-- `conjunctions` (`[y, ","]`) unen varias cosas para un verbo: «toma la vela y la pala». El parser da un comando por cosa (`ParsedCommand.others`) y el motor los resuelve de uno en uno **en un solo turno**: cada uno con su regla y su respuesta (`vela: Tomada.`, plantilla `about_each`), aunque otro falle; las reglas `@tick` y la meta van una vez, al final. Una cosa cuyo nombre contiene la conjunción sigue siendo una. Solo une objetivos, y no pasajes.
+- `conjunctions` (`[y, ","]`) unen varias cosas para un verbo: «toma la vela y la pala». El parser da un comando por cosa (`ParsedCommand.others`) y el motor los resuelve de uno en uno **en un solo turno**: cada uno con su regla y su respuesta (`vela: Tomada.`, plantilla `about_each`), aunque otro falle; las reglas `@tick` y la meta van una vez, al final. Una cosa cuyo nombre contiene la conjunción sigue siendo una. Solo une objetivos, y no pasajes. Si lo que sigue a la conjunción empieza por un verbo y no es una cosa a la vista, es otra orden, con su propio turno (`ParsedCommand.then`): «toma la vela y ve al norte»; una dirección sola también.
 - `except_words` (`[menos]`) dejan cosas fuera de «todo»: «toma todo menos la vela y la pala» (`ParsedCommand.spared`). Lo que no está al alcance no hace falta excluirlo.
 - `address_marks` (`[","]`) y `address_verbs` (`{decir: [que]}`) parten a quién se habla de lo que debe hacer (E10): «robot, sal» o «di al robot que salga». Lo que empieza por otro verbo o una dirección es una orden normal, así que la coma puede ser también conjunción.
 - **«Todo», cosa por cosa.** Si el mundo escribe reglas del verbo `@each <verbo>`, «todo» con ese verbo son las cosas al alcance que alguna acepta, primero lo último que se movió, y cada una se resuelve como arriba. Si no acepta ninguna, o no hay reglas, responde la regla con `@all`.

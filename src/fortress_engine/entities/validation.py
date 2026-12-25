@@ -236,6 +236,8 @@ def _action_problems(he: HyperEdge, known: set[str]) -> Iterator[str]:
         yield f"{label} is a {he.clique.verb} rule: it cannot have 'time_passes'"
     if lists and he.refusal is not None:
         yield f"{label} is a {he.clique.verb} rule: it cannot have 'refusal'"
+    if (lists and he.asks is not None) or (he.asks is not None and not he.output):
+        yield f"{label} cannot have 'asks': it puts no question to anybody"
     named = {
         role
         for role, who in (

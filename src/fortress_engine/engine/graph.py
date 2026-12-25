@@ -184,6 +184,8 @@ class HyperEdge:
         refusal: What is told when the operators cannot be carried out,
             instead of the reason.  Having failed is then what happens: time
             passes as if it had gone well.
+        asks: Set when the output is a question the player may answer with
+            the missing words alone: what goes between the order and them.
     """
 
     hyper_edge_id: str
@@ -195,6 +197,7 @@ class HyperEdge:
     when: list[Condition] = field(default_factory=list)
     time_passes: bool | int = True
     refusal: str | None = None
+    asks: str | None = None
 
 
 # ---------------------------------------------------------------------------

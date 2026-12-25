@@ -73,6 +73,7 @@ class ParsedCommand:
         others: The same command about each of the other things it names,
               in order: «take the lamp and the sword».
         spared: Entity_ids left out of «everything»: «take all but the sword».
+        then: Another order that came after this one: «take it and go north».
     """
 
     subject: str | None
@@ -85,6 +86,7 @@ class ParsedCommand:
     words: dict[str, str] = field(default_factory=dict)
     others: tuple[ParsedCommand, ...] = ()
     spared: tuple[str, ...] = ()
+    then: str = ""
 
 
 @dataclass

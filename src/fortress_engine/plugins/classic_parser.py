@@ -262,7 +262,11 @@ class ClassicParser(ParserInterface):
         tokens = text.split()
         addressed = self._split_addressed(tokens)
         if addressed is not None:
-            return self._parse_for(*addressed, view)
+            command = self._parse_for(*addressed, view)
+            if command.then:  # the rest is for the same one
+                name = tokens[:len(tokens) - len(addressed[1])]
+                command = replace(command, then=" ".join([*name, command.then]))
+            return command
         if not tokens:
             return ParsedCommand(
                 subject=view.protagonist_id,
@@ -270,6 +274,11 @@ class ClassicParser(ParserInterface):
                 target=None,
                 problems=(ParseProblem("empty", "verb"),),
             )
+
+        cut = self._next_order(tokens, view)
+        if cut is not None:
+            first = self.parse(" ".join(tokens[:cut]), view)
+            return replace(first, then=" ".join(tokens[cut + 1:]))
 
         problems: list[ParseProblem] = []
         if len(tokens) == 1 and tokens[0] in self._directions:
@@ -397,6 +406,39 @@ class ClassicParser(ParserInterface):
                 words={**command.words, "target": " ".join(tokens)},
             ))
         return replace(command, others=tuple(others))
+
+    def _next_order(
+        self, tokens: list[str], view: PerceptionView
+    ) -> int | None:
+        """Return where a conjunction gives way to another order, if it does.
+
+        «take the lamp and go north».  What is said aloud is not looked at,
+        and a thing in sight called like a verb is still a thing.
+        """
+        verb, _ = self._split_verb(tokens)
+        known = verb in self._verb_map or tokens[0] in self._directions
+        if not known or verb in self._speech_verbs:
+            return None
+        for at, word in enumerate(tokens[1:-1], start=1):
+            if word in self._speech_markers:
+                return None
+            if word not in self._conjunctions:
+                continue
+            after = tokens[at + 1:]
+            if after[0] in self._directions:
+                if len(after) == 1 or after[1] in self._conjunctions:
+                    return at
+                continue
+            if self._split_verb(after)[0] not in self._verb_map:
+                continue
+            ends = (i for i, w in enumerate(after) if w in self._conjunctions)
+            lost: list[ParseProblem] = []
+            self._resolve_phrase(
+                "target", after[:next(ends, None)], view, lost, _AROUND_FIRST
+            )
+            if lost:
+                return at
+        return None
 
     def _split_addressed(
         self, tokens: list[str]
