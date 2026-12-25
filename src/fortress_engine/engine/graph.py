@@ -45,10 +45,11 @@ ABSENT = "@absent"
 TICK: str = "@tick"
 # Any other verb starting with this presents things in a list.
 RULE_MARK: str = "@"
-# A list in the output of an action: ``{contents:@verb}``, ``{inside:@verb}``.
+# A list in the output of an action: ``{contents:@verb}`` of the place,
+# ``{inside:@verb}`` of the target, ``{carried:@verb}`` of the protagonist.
 # With ``|newest`` what moved last goes first.
 LISTING: re.Pattern[str] = re.compile(
-    r"\n?\{(contents|inside):(@\w+)(\|newest)?\}"
+    r"\n?\{(contents|inside|carried):(@\w+)(\|newest)?\}"
 )
 
 
@@ -220,6 +221,8 @@ class MacroEdge:
         forbids_flag: World flag that must be ``False``/absent.
         death_message: Fatal consequence; if a gate fails AND this is set,
             the edge kills instead of blocking.
+        refusal: What is told when an item, a flag or a condition blocks the
+            way, instead of the message of the world for that gate.
         open: Whether the passage STARTS open.  Never mutated: passages
             opened during play live in ``WorldState.opened_passages``.
         crossing_text: Text narrated when the passage is crossed.
@@ -242,6 +245,7 @@ class MacroEdge:
     requires_flag: str | None = None
     forbids_flag: str | None = None
     death_message: str | None = None
+    refusal: str | None = None
     open: bool = True
     crossing_text: str | None = None
     revealed_by: str | None = None
@@ -889,6 +893,7 @@ class DualGraphEngine:
                     data=_gate_data(
                         passage_name=edge.passage_name,
                         death_message=edge.death_message,
+                        refusal=edge.refusal,
                         **data,
                     ),
                 )

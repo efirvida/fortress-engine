@@ -599,9 +599,10 @@ class TurnOrchestrator:
         ``{name}`` and ``{description}`` against it.  ``{said_target}`` is
         the target as the player said it, like ``{said_instrument}`` and
         ``{said_context}``; ``{contents}`` and ``{contents_lines}`` list what
-        is in sight, and ``{inside}`` what the target holds; ``{contents:@verb}`` and
-        ``{inside:@verb}`` let the rules of that verb present each thing
-        (see :meth:`_present`), with ``|newest`` the last to move first.
+        is in sight, and ``{inside}`` what the target holds; ``{contents:@verb}``,
+        ``{inside:@verb}`` and ``{carried:@verb}``, what the protagonist
+        carries, let the rules of that verb present each thing (see
+        :meth:`_present`), with ``|newest`` the last to move first.
         A name in capitals gives its text in capitals, and
         ``{flag:name}`` the value of a
         flag, 0 when it is not set.  Unknown placeholders are left untouched.
@@ -679,7 +680,11 @@ class TurnOrchestrator:
             things = (
                 self._graph.sight(anchor_id or "", self._state)
                 if match.group(1) == "contents"
-                else self._state.get_entities_in_container(target.entity_id)
+                else self._state.get_entities_in_container(
+                    target.entity_id
+                    if match.group(1) == "inside"
+                    else self._state.active_protagonist_id
+                )
             )
             listed = [t.entity_id for t in things if isinstance(t, Entity)]
             if match.group(3):

@@ -72,6 +72,14 @@ def test_the_last_to_move_may_go_first(museum):
     ]
 
 
+def test_what_is_carried(museum):
+    museum.write("episode-01/actions/b.yaml", [
+        action("Llevas:\n{carried:@fila}", verb="usar", target="@none")])
+    assert museum.play("usar", "tomar vela", "usar") == [
+        "Llevas:\n  - pala", "Tuyo.", "Llevas:\n  - pala\n  - vela",
+    ]
+
+
 def test_an_empty_list_takes_its_line(museum):
     museum.write("episode-01/actions/a.yaml", [
         action("Nada{contents:@sala}\nfin", verb="mirar", target="@none"),

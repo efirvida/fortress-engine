@@ -276,18 +276,25 @@ class ClassicParser(ParserInterface):
         entity_tokens = self._strip_stopwords(rest)
 
         # --- Preposition routing ----------------------------------------
-        target_tokens, instrument_tokens, context_tokens = \
-            self._route_prepositions(entity_tokens, verb)
+        # A direction alone is where to go, even if it is also a preposition.
+        way = next(
+            (
+                words for words in (rest, entity_tokens)
+                if verb in self._movement_verbs
+                and len(words) == 1 and words[0] in self._directions
+            ),
+            None,
+        )
+        target_tokens, instrument_tokens, context_tokens = (
+            (way, [], []) if way is not None
+            else self._route_prepositions(entity_tokens, verb)
+        )
 
         # --- Entity resolution ------------------------------------------
         target: str | None
         if len(target_tokens) == 1 and target_tokens[0] in self._all_words:
             target = EVERYTHING
-        elif (
-            verb in self._movement_verbs
-            and len(target_tokens) == 1
-            and target_tokens[0] in self._directions
-        ):
+        elif way is not None:
             # A way out, whatever else may be called like it.
             target = self._directions[target_tokens[0]]
             if target not in {_normalize(p.name) for p in view.passages}:

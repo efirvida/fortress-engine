@@ -65,6 +65,16 @@ def test_a_direction_is_moving(ship, command):
     assert ship.play(command) == ["Entras en sotano."]
 
 
+@pytest.mark.parametrize("command", ["dentro", "ir dentro", "en", "ir en"])
+def test_a_direction_may_be_a_preposition_or_a_stopword(ship, command):
+    ship.write("shared/vocabulary.yaml", {
+        **SHIP, "stopwords": ["en"],
+        "prepositions": {"instrument": ["con"], "recipient": ["dentro"]},
+        "directions": {"proa": ["dentro", "en"]},
+    })
+    assert ship.play(command) == ["Entras en sotano."]
+
+
 def test_the_way_keeps_its_conditions(ship):
     ship.write("episode-01/cosas/pala.yaml", thing("pala", "casa"))
     assert ship.play("p") == ["No puedes pasar por proa aún."]

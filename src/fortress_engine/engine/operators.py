@@ -479,14 +479,15 @@ def execute_operator(
         )
 
     # "player" names the active protagonist, as in cliques.
-    op = operator_from_dict(
-        {
-            key: protagonist_id
-            if key in ENTITY_FIELDS and value == "player"
-            else value
-            for key, value in op_data.items()
-        }
-    )
+    bound = {
+        key: protagonist_id
+        if key in ENTITY_FIELDS and value == "player"
+        else value
+        for key, value in op_data.items()
+    }
+    if bound.get("entity") == "@anchor":  # the place itself
+        bound["entity"] = state.get_entity(protagonist_id).spatial_anchor
+    op = operator_from_dict(bound)
 
     if isinstance(op, TransferOp):
         return execute_transfer(state, op, protagonist_id)

@@ -371,7 +371,8 @@ class ActionDomain:
                     pre.add(self._placed(entity, source))
             elif kind == "TRANSFORM" and entity is not None and "add" not in op:
                 key = op.get("component")
-                if op.get("old_value") is not None:
+                # Which place "@anchor" will be is not known here.
+                if op.get("old_value") is not None and entity != ANCHOR:
                     pre.add(("comp", entity, key, repr(op["old_value"])))
                 add.add(("comp", entity, key, repr(op.get("new_value"))))
             elif kind == "COMBINE":

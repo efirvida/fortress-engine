@@ -270,6 +270,7 @@ class MacroEdge:
     requires_flag: str | None = None # bandera que debe estar activa (conditional)
     forbids_flag: str | None = None  # bandera que debe estar inactiva/ausente (conditional)
     death_message: str | None = None # fatal si un predicado falla; si no → bloqueado
+    refusal: str | None = None       # lo que se dice al bloquear, en vez del mensaje general
     crossing_text: str | None = None # se narra al cruzar (T10)
     revealed_by: str | None = None   # bandera que hace aparecer el pasaje (T10)
     when: list = field(default_factory=list)  # más condiciones (§4.5)
@@ -282,6 +283,7 @@ class MacroEdge:
 - Con `open: False` y sin `requires_text`, el pasaje está cerrado pero sin llave: abrirlo o cruzarlo lo abre.
 - La arista es inmutable después de la carga. Los pasajes abiertos durante la partida viven en `WorldState.opened_passages`.
 - **Propagación bidireccional**: el loader expande cada arista `bidirectional` en una copia `<id>_reverse` (dirección opuesta, misma `passage_name`). Es la MISMA puerta vista desde ambos lados: abrir un lado abre también toda arista con el mismo `passage_name` en sentido opuesto.
+- `refusal` es la frase propia del pasaje cuando lo bloquea un ítem, una bandera o `when`. No vale para la gate de texto ni si hay `death_message`. Viaja en `data.refusal` y sale tal cual.
 - `death_message` es el único discriminador entre fatal y bloqueado; el motor nunca interpreta nombres de tipos de conexión.
 
 ### 3.4 Operators
@@ -350,6 +352,7 @@ operators:
 **Notas de implementación**:
 - Los operadores se construyen a partir de los `dicts` en `HyperEdge.operators`. El loader YAML produce dicts; el motor los convierte usando una factory function `operator_from_dict(data: dict) -> Operator`.
 - La validación de peso en `TransferOp` se aplica solo cuando `to_container` es el `entity_id` del protagonista activo (ver PRD 4.4).
+- `entity: "@anchor"` es el lugar mismo donde está el protagonista en ese momento, por ejemplo para un `TRANSFORM` que lo marque como visto.
 - Los valores especiales `"@anchor"` en `from_container` y `to_container` se resuelven al `spatial_anchor` actual del protagonista en tiempo de ejecución. Esto permite edges genéricos de `dejar <item>` / `tomar <item>` que operan sobre el anchor donde está el jugador, sin hardcodear un contenedor (ver GDD 2.4).
 - `CombineOp.output_entity` debe ser una entidad que existe en el grafo, típicamente con `spatial_anchor: "_limbo"` (ver patrón Limbo Room, GDD 2.4).
 - `operator_from_dict` rechaza claves desconocidas con `ValueError`. En `TRANSFER` las claves son `from_container` / `to_container` (`from` / `to` no son válidas).
@@ -1915,7 +1918,7 @@ class TemplateNarrator(NarratorInterface):
 - `greetings` (opción del narrador): `{hora: texto}`. Al empezar se lee el de la última hora ya pasada; antes de la primera, ninguno.
 - `{NOMBRE}` en mayúsculas escribe el valor de `{nombre}` en mayúsculas.
 - Al abrir: `system_message.text_spoken` (lo que se dice), `riddle_solved` (el pasaje tenía pregunta) y `passage_one_way` (no hay vuelta). `error_output.closed_on_crossing` es para quien cruza sin abrir.
-- **Listas con texto propio.** `{contents:@escena}` y `{inside:@escena}` presentan, una por línea, las cosas del lugar o las que contiene el objetivo. Lo que se dice de cada una lo deciden las reglas del verbo `@escena`, que el mundo nombra como quiera: habla la primera que acepta la cosa como `target`, con sus condiciones, prioridad y comodines. Si no hay ninguna, o su texto es vacío, la cosa no aparece; una lista vacía se lleva su salto de línea.
+- **Listas con texto propio.** `{contents:@escena}`, `{inside:@escena}` y `{carried:@escena}` presentan, una por línea, las cosas del lugar, las que contiene el objetivo o las que lleva el protagonista. Lo que se dice de cada una lo deciden las reglas del verbo `@escena`, que el mundo nombra como quiera: habla la primera que acepta la cosa como `target`, con sus condiciones, prioridad y comodines. Si no hay ninguna, o su texto es vacío, la cosa no aparece; una lista vacía se lleva su salto de línea.
   - El texto de una regla puede abrir otra lista (`{inside:@fila}`) para lo que hay dentro. Nada se presenta dentro de su propia presentación.
   - Son verbos que empiezan por `@` (salvo `@tick`): ningún comando los dispara, no llevan operadores, y ni el solucionador ni `available_actions` los ven. `validate` avisa de una lista sin reglas.
   - El orden es el de siempre (§4.4); con `{contents:@escena|newest}`, primero lo último que se movió.

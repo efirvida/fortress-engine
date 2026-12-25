@@ -215,6 +215,7 @@ class MacroEdgeYAML(BaseModel):
     requires_flag: str | None = None
     forbids_flag: str | None = None
     death_message: str | None = None
+    refusal: str | None = None
     open: bool = True
     crossing_text: str | None = None
     revealed_by: str | None = None
@@ -432,6 +433,7 @@ def _macro_edge_from_model(m: MacroEdgeYAML) -> MacroEdge:
         requires_flag=m.requires_flag,
         forbids_flag=m.forbids_flag,
         death_message=m.death_message,
+        refusal=m.refusal,
         open=m.open,
         crossing_text=m.crossing_text,
         revealed_by=m.revealed_by,
