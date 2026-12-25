@@ -8,7 +8,13 @@ from __future__ import annotations
 from dataclasses import dataclass, field, fields
 from typing import Any, TYPE_CHECKING, Union
 
-from fortress_engine.entities.components import POSITION, REACH_INSIDE, WEIGHT
+from fortress_engine.entities.components import (
+    DARK,
+    LIGHT,
+    POSITION,
+    REACH_INSIDE,
+    WEIGHT,
+)
 
 if TYPE_CHECKING:
     from fortress_engine.entities.entity import Entity
@@ -114,6 +120,29 @@ class WorldState:
 
         add(container_id)
         return list(found.values())
+
+    def is_dark(self, place_id: str | None) -> bool:
+        """Tell whether nothing can be made out in *place_id*.
+
+        A ``dark`` place needs something with ``light`` in it, or on one of
+        the protagonists there; what is shut away gives none.
+        """
+        place = self.entities.get(place_id or "")
+        if place is None or place.components.get(DARK) is not True:
+            return False
+        near = self.within_reach(place.entity_id)
+        carriers = [
+            e.entity_id for e in near
+            if e.entity_id in self.player_controlled_entities
+        ]
+        return not any(
+            e.components.get(LIGHT) is True
+            for e in (*near, *(c for p in carriers for c in self.within_reach(p)))
+        )
+
+    def seen_around(self, place_id: str) -> list[Entity]:
+        """Return what can be seen and used in *place_id*: nothing in the dark."""
+        return [] if self.is_dark(place_id) else self.within_reach(place_id)
 
     def holds(self, container_id: str, entity_id: str | None) -> bool:
         """Tell whether *entity_id* is in *container_id*, however deep."""

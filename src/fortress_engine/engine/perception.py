@@ -44,7 +44,8 @@ class PerceptionView:
             used inside it.
         carried: What the protagonist carries, and what can be used inside it.
         passages: Names and descriptions of the passages in sight; whether
-            they can be crossed, or what they ask for, is not told.
+            they can be crossed, or what they ask for, is not told.  In the
+            dark there are none, nor anything around.
         sight: Around and passages together, in the order they are listed.
         recent: The last texts the player read, oldest first.
     """
@@ -75,7 +76,7 @@ def perceive(
         protagonist=_percept(hero),
         place=_percept(place) if place is not None else None,
         around=tuple(
-            _percept(e) for e in state.within_reach(here)
+            _percept(e) for e in state.seen_around(here)
             if e is not hero
         ) if here is not None else (),
         carried=tuple(
@@ -83,7 +84,8 @@ def perceive(
         ),
         passages=tuple(
             _passage(edge) for edge in graph.get_visible_edges(here, state)
-        ) if graph is not None and here is not None else (),
+        ) if graph is not None and here is not None
+        and not state.is_dark(here) else (),
         sight=tuple(
             percept
             for thing in graph.sight(here, state)

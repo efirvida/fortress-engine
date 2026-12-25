@@ -24,6 +24,7 @@ CONDITION_PARAMS: dict[str, tuple[str, ...]] = {
     "entity_not_in_room": ("entity", "room"),
     "entity_dead": ("entity",),
     "container_empty": ("room",),
+    "is_dark": ("room",),
     "flag_is_set": ("flag",),
     "flag_is_not_set": ("flag",),
     "entity_has_component": ("entity", "component", "value"),
@@ -91,6 +92,8 @@ def holds(
     }
     if kind == "container_empty":
         return not state.get_entities_in_container(str(params.get("room")))
+    if kind == "is_dark":
+        return state.is_dark(params.get("room"))
     entity = state.entities.get(params.get("entity"))
     if kind == "entity_not_in_room":
         return entity is None or entity.spatial_anchor != params.get("room")

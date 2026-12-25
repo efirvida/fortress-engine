@@ -75,7 +75,6 @@ Comprobado con mundos diminutos sobre la versión 1.0.0. Al ampliar el motor se 
 | Ver lo que hay dentro de algo sin poder tocarlo (una urna de cristal) | Nada | Un componente como `reach_inside`, solo para ver |
 | Varias cosas en una orden, `it`, repetir, encadenar | `todo` sí se puede | Trabajo del parser |
 | Azar | Nada | Azar con semilla en `WorldState` (issue 96) |
-| Lo que se percibe a oscuras | Reglas que cambian la descripción; las cosas se siguen pudiendo tocar | Condición de percepción del lugar |
 | Dar órdenes a otro (`robot, go south`) | Cambiar de protagonista | Destinatario del comando |
 
 **Deuda conocida.** Dos restos de Fortaleza siguen en el código y no deben imitarse: `percent_of_rest` en `progress_shown`, que es su manera particular de contar el avance, y el vocabulario por defecto del parser clásico, que es el suyo.
@@ -1089,6 +1088,13 @@ class WorldState:
 - Nadie da acceso a lo que lleva encima un protagonista.
 - El solucionador encuentra lo que hay dentro al llegar, pero su estimación no lo prevé.
 
+**A oscuras.** Un lugar con `dark: true` no deja ver ni usar lo que hay en él, salvo que haya algo con `light: true`: en el lugar, en algo abierto de ese lugar o encima de un protagonista que esté allí (`WorldState.is_dark`).
+
+- Lo que se lleva encima se sigue pudiendo usar, también para encenderlo.
+- Los pasajes no se perciben ni se listan, pero quien dice por dónde va puede cruzarlos con sus condiciones.
+- Encender y apagar son `TRANSFORM` de `light`. Lo que pasa a oscuras lo escribe el mundo con la condición `is_dark`, que también vale en reglas `@tick` y pasajes.
+- Las reglas `@tick` de quien esté allí siguen ocurriendo.
+
 **El orden de las cosas.** Cosas y pasajes de un lugar forman una sola lista (`DualGraphEngine.sight`), la que se lee en `{contents}` y en la que se buscan los nombres:
 
 1. Lo que declara una posición (componente `position`, campo `position` del pasaje), por ese número.
@@ -1106,6 +1112,7 @@ Metas, Hiper-Aristas y aristas Macro usan el mismo lenguaje y el mismo evaluador
 | `entity_in_room` (`entity`, `room`) | La entidad está en ese lugar, o la lleva encima si `room` es alguien |
 | `entity_not_in_room` (`entity`, `room`) | No está ahí (también si fue destruida o no existe) |
 | `entity_dead` (`entity`) | Su `spatial_anchor` es `None` |
+| `is_dark` (`room`) | Ahí no se ve nada: es un lugar `dark` sin luz (§4.4) |
 | `container_empty` (`room`) | No hay nada ahí; con `player`, no lleva nada |
 | `flag_is_set` / `flag_is_not_set` (`flag`) | La bandera está o no activa; una ausente cuenta como inactiva, igual que 0 y el texto vacío |
 | `entity_has_component` (`entity`, `component`, `value`) | Tiene ese componente con ese valor exacto; uno ausente nunca coincide |

@@ -448,8 +448,11 @@ class DualGraphEngine:
     ) -> list[Entity | MacroEdge]:
         """Return the entities and passages of *anchor_id*, as listed.
 
-        The active protagonist is left out (tdd.md §4.4).
+        The active protagonist is left out (tdd.md §4.4), and in the dark
+        there is nothing to see.
         """
+        if state.is_dark(anchor_id):
+            return []
         found: list[tuple[tuple[int, float], Entity | MacroEdge]] = [
             (state.listing_order(entity), entity)
             for entity in state.get_entities_in_container(anchor_id)
@@ -717,7 +720,7 @@ class DualGraphEngine:
         )
         around = sorted(
             e.entity_id
-            for e in state.within_reach(hero.spatial_anchor or "")
+            for e in state.seen_around(hero.spatial_anchor or "")
             if e.entity_id != hero.entity_id
         )
 
@@ -1027,7 +1030,8 @@ def _is_in_anchor_or_inventory(
     state: WorldState,
 ) -> bool:
     """Return True if *entity_id* is in the protagonist's anchor or inventory,
-    or inside something there that lets reach inside.
+    or inside something there that lets reach inside.  In the dark, only
+    what they carry.
 
     Also True when the entity **is** the current anchor (``entity_id ==
     protagonist_anchor``).
@@ -1037,6 +1041,8 @@ def _is_in_anchor_or_inventory(
         return True
     return any(
         entity_id == e.entity_id
-        for place in (protagonist_anchor, protagonist_id)
-        for e in state.within_reach(place)
+        for e in (
+            *state.seen_around(protagonist_anchor),
+            *state.within_reach(protagonist_id),
+        )
     )

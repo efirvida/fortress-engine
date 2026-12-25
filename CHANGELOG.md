@@ -10,6 +10,8 @@
 - What a carried thing holds now weighs too.
 - Vocabularies accept verbs of several words and `directions`, words that alone
   mean moving; things accept `aliases`.
+- Places can be `dark`: without something with `light`, only what is carried can be
+  used. The condition `is_dark` lets a world say what happens then.
 
 ## 1.0.0 — 2026-12-24
 

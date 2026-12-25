@@ -40,7 +40,7 @@ Probado en mundos diminutos con el motor 1.0.0. Los límites generales están en
 2. Ver y coger lo que hay en el buzón abierto. **Hecho**: `reach_inside`. Queda ver sin tocar (vitrina cerrada).
 3. `put X in Y` para cualquier Y. **Hecho**: `@context` en los operadores.
 4. `turn on` y `turn off`; `lamp` y `lantern` para la misma cosa. **Hecho**: verbos de varias palabras y `aliases`.
-5. Oscuridad: que no se pueda tocar lo que no se ve.
+5. Oscuridad: que no se pueda tocar lo que no se ve. **Hecho**: `dark`, `light` e `is_dark`.
 6. `take lamp and sword`, `it`, `again`, `then`.
 7. Azar: el trol y el ladrón.
 8. `robot, go east` (Zork II).
