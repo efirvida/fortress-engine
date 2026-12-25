@@ -1,0 +1,34 @@
+title: Text adventures as data
+summary: An engine where a text adventure is a folder of YAML, a terminal interface to play it like any other game, and a way to measure how well a program reasons in a world it has never seen.
+
+<section class="hero">
+<p class="prompt">&gt; look</p>
+<h1>Worlds you play by typing.<br>Built without writing code.</h1>
+<p class="lead">Fortress is an engine for text adventures where a game is a folder of data,
+an interface that plays it in the terminal with pictures, sound and a map, and a
+bench where a program can play blind to show how well it reasons.</p>
+</section>
+
+<div class="doors">
+  <a class="door" href="/play"><b>Play</b><span>Download, unzip, double click. La Fortaleza (1995) and Zork I, II and III, on Windows, macOS and Linux.</span><em>→ for players</em></a>
+  <a class="door" href="/create"><b>Make a game</b><span>Rooms, things, passages and puzzles in YAML. The engine checks the world and proves it can be finished.</span><em>→ for authors</em></a>
+  <a class="door" href="/benchmark"><b>Test a model</b><span>What a person would read goes out, a command comes in. Same world, same seed, same game; one report.</span><em>→ for whoever evaluates AI</em></a>
+</div>
+
+<div class="pair">
+<figure><img src="/img/fortaleza.png" alt="La Fortaleza in the terminal: the story over a picture of the fortress, with panels at the side" width="1420" height="850"><figcaption>La Fortaleza, the 1995 Cuban adventure, with pictures behind the text.</figcaption></figure>
+<figure><img src="/img/zork.png" alt="Zork in the terminal, white on blue, with its score and moves on top" width="1420" height="850"><figcaption>Zork I, II and III. Same program, another skin.</figcaption></figure>
+</div>
+
+<h2>Three pieces</h2>
+<table>
+<tr><th>Piece</th><th>What it is</th></tr>
+<tr><td><a href="https://github.com/efirvida/fortress-engine">fortress-engine</a></td><td>Reads a world, plays it turn by turn and says what happens. It never paints, colours or sounds, and knows no game: every word, rule and text belongs to the world.</td></tr>
+<tr><td><a href="/tui">fortress-tui</a></td><td>The terminal interface: it listens to the engine and adds the atmosphere. One YAML file, the skin, makes it belong to a game.</td></tr>
+<tr><td><a href="https://github.com/efirvida/fortress-games">fortress-games</a></td><td>The games, each in its folder with its skin, pictures and licence.</td></tr>
+</table>
+
+<h2>Why a graph</h2>
+<p>Adventure engines usually write their puzzles as conditions inside code. Here an action is a piece of data that names who has to take part: who acts, on what, with what, where. If they are all there, it happens; if not, it does not. Everything a world does is made of five operations: <code>TRANSFER</code>, <code>TRANSFORM</code>, <code>COMBINE</code>, <code>FLAG</code> and <code>TELEPORT</code>.</p>
+<p>That is why the engine can check a world before anybody plays it, find a way to finish it by search, and let a game as large as Zork — more than six thousand rules in its first part — be only data.</p>
+<p><a class="button" href="/play">Play now</a><a class="button quiet" href="/create">Write a world</a></p>

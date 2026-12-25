@@ -10,9 +10,12 @@ from __future__ import annotations
 
 import gc
 import hashlib
+import pickle
 import re
 from collections.abc import Iterator
 from contextlib import contextmanager
+from functools import cache
+from importlib import metadata
 from dataclasses import dataclass, field as dc_field, replace as dc_replace
 from pathlib import Path
 from typing import Annotated, Any, Literal, cast
@@ -516,6 +519,27 @@ def _load_yaml(path: Path) -> Any:
         raise ValueError(f"Invalid YAML in {path}: {exc}") from exc
 
 
+#: What an episode is made of once read.
+_EPISODE_DATA = {"entities", "macro_edges", "hyper_edges"}
+
+
+@cache
+def _engine_reads() -> str:
+    """Tell one way of reading a world from another: the code that does it."""
+    try:
+        version = metadata.version("fortress-engine")
+    except metadata.PackageNotFoundError:
+        version = ""
+    digest = hashlib.sha256(version.encode())
+    package = Path(__file__).resolve().parent.parent
+    for path in sorted((*package.glob("entities/*.py"), package / "engine" / "graph.py")):
+        try:
+            digest.update(path.read_bytes())
+        except OSError:  # packed where sources are not files: the version says it
+            digest.update(path.name.encode())
+    return digest.hexdigest()
+
+
 @contextmanager
 def _nothing_to_collect() -> Iterator[None]:
     """Keep the garbage collector from walking what is being read.
@@ -573,12 +597,22 @@ class EntityLoader:
     Runtime objects are plain ``@dataclass`` instances.
     """
 
-    def __init__(self, world_path: str) -> None:
+    def __init__(
+        self, world_path: str, cache: str | Path | None = None
+    ) -> None:
+        """Read the world at *world_path*.
+
+        *cache* is a folder where each episode is kept as read, so that the
+        next time it is not read again: a large world starts in a moment.
+        It must be a folder nobody else writes in, since what is kept there
+        is trusted.  Without it nothing is written anywhere.
+        """
         self._world_path = Path(world_path).resolve()
         if not self._world_path.is_dir():
             raise FileNotFoundError(
                 f"World path not found: {self._world_path}"
             )
+        self._cache = None if cache is None else Path(cache)
 
     # -------------------------------------------------------------------
     # World config
@@ -877,12 +911,57 @@ class EntityLoader:
     def load_episode_data(
         self, episode_id: str, episode: Episode
     ) -> dict[str, Any]:
-        """Load all episode data into a dict of entity and edge lists."""
-        return {
+        """Load all episode data into a dict of entity and edge lists.
+
+        With a cache, what was read of this very world by this very engine
+        is used again.
+        """
+        kept = self._kept(episode_id)
+        if kept is not None and kept.is_file():
+            try:
+                with _nothing_to_collect():
+                    found = pickle.loads(kept.read_bytes())
+                if isinstance(found, dict) and set(found) == _EPISODE_DATA:
+                    return found
+            except Exception:  # noqa: BLE001 - whatever is wrong, read again
+                pass
+        data = {
             "entities": self.load_entities(episode_id),
             "macro_edges": self.load_macro_edges(episode_id),
             "hyper_edges": self.load_hyper_edges(episode_id),
         }
+        if kept is not None:
+            self._keep(kept, data)
+        return data
+
+    def _kept(self, episode_id: str) -> Path | None:
+        """Return where *episode_id* is kept as read, if there is a cache.
+
+        The name tells the world, the episode, every file of the world and
+        the engine that read them: any change makes it another one.
+        """
+        if self._cache is None:
+            return None
+        digest = hashlib.sha256(
+            f"{self.fingerprint()}\0{_engine_reads()}".encode()
+        ).hexdigest()[:20]
+        return self._cache / (
+            f"{self._world_path.name}.{episode_id}.{digest}.episode"
+        )
+
+    @staticmethod
+    def _keep(kept: Path, data: dict[str, Any]) -> None:
+        """Write *data* whole or not at all; a cache that fails is no error."""
+        world, episode, _, _ = kept.name.rsplit(".", 3)
+        try:
+            kept.parent.mkdir(parents=True, exist_ok=True)
+            for old in kept.parent.glob(f"{world}.{episode}.*.episode"):
+                old.unlink()
+            partial = kept.with_suffix(".partial")
+            partial.write_bytes(pickle.dumps(data, pickle.HIGHEST_PROTOCOL))
+            partial.replace(kept)
+        except OSError:
+            pass
 
     # -------------------------------------------------------------------
     # Integrity validation

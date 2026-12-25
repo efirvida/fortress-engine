@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+- `fortress-engine bench`: a program plays a world blind, with lines of JSON, and a
+  report tells how it went. `fortress_engine.bench.Arena` does the same from Python.
+  See `docs/benchmark.md`.
+- `cache`: `build_session` and `EntityLoader` may keep each episode as read in a folder,
+  so that a large world starts at once the next time. Off unless asked for.
+- The rules of the turn are tried faster, and so are conditions: about a fifth less
+  time for each turn of a world with thousands of them.
 - A saved game goes on after the world changes, as long as the world still has everything
   that took part in it. Before, any change, even of a text, left it out.
 - `full_progress`: an episode may say how many visited places make 100 %. It replaces

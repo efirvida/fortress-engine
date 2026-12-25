@@ -92,29 +92,33 @@ def holds(
         flag = state.get_flag(condition.params.get("flag", ""))
         return _compare(0 if flag is False else flag, condition.params)
 
-    known = {PLAYER: state.active_protagonist_id, **(roles or {})}
-    params = {
-        name: known.get(value, value) if name in ENTITY_PARAMS else value
-        for name, value in condition.params.items()
-    }
+    params = condition.params
+
+    def named(name: str) -> Any:
+        """Return who the parameter *name* stands for at this moment."""
+        value = params.get(name)
+        if roles and value in roles:
+            return roles[value]
+        return state.active_protagonist_id if value == PLAYER else value
+
     if kind == "container_empty":
-        return not state.get_entities_in_container(str(params.get("room")))
+        return not state.get_entities_in_container(str(named("room")))
     if kind == "container_has_none":
         kind_of = params.get("component"), params.get("value")
         wanted = has_component("@held", *kind_of)
         return kind_of[0] is not None and not any(
             holds(wanted, state, {"@held": held.entity_id})
-            for held in state.get_entities_in_container(str(params.get("room")))
+            for held in state.get_entities_in_container(str(named("room")))
         )
     if kind == "is_dark":
-        return state.is_dark(params.get("room"))
-    entity = state.entities.get(params.get("entity"))
+        return state.is_dark(named("room"))
+    entity = state.entities.get(named("entity"))
     if kind == "entity_not_in_room":
-        return entity is None or entity.spatial_anchor != params.get("room")
+        return entity is None or entity.spatial_anchor != named("room")
     if entity is None:
         return False
     if kind == "entity_in_room":
-        return entity.spatial_anchor == params.get("room")
+        return entity.spatial_anchor == named("room")
     if kind == "entity_dead":
         return entity.spatial_anchor is None
     if kind == "entity_has_component":

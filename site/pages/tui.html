@@ -1,0 +1,67 @@
+title: The interface
+summary: fortress-tui plays any world of Fortress Engine in the terminal. A skin, one YAML file, gives each game its colours, pictures, sounds and title pages.
+
+<h1>The interface</h1>
+<p class="lead">fortress-tui plays any world in the terminal. The engine says what happens; the interface turns it into atmosphere. One YAML file, the skin, makes it belong to a game.</p>
+
+<pre><code>uv tool install git+https://github.com/efirvida/fortress-tui
+fortress-tui                     # choose among the games there are
+fortress-tui path/to/my-world    # or play a folder where it is</code></pre>
+
+<table>
+<tr><th>Option</th><th></th></tr>
+<tr><td><code>--original</code></td><td>Start in the original mode</td></tr>
+<tr><td><code>--pictures WAY</code></td><td><code>sixel</code>, <code>tgp</code>, <code>blocks</code> or <code>none</code> (default: as well as the terminal can)</td></tr>
+<tr><td><code>--skin FILE</code></td><td>Use this skin instead of that of the game</td></tr>
+<tr><td><code>--seed N</code></td><td>Repeat the luck of a game</td></tr>
+<tr><td><code>--saves FILE</code></td><td>Where games are saved</td></tr>
+<tr><td><code>--mute</code>, <code>--no-titles</code></td><td>No sounds; no pages before the episodes</td></tr>
+<tr><td><code>--update</code></td><td>Fetch the game again</td></tr>
+</table>
+
+<h2>A skin</h2>
+<p>Everything in it is optional, and a mistake is told with its reason before the game starts.</p>
+<pre><code># my-world/tui/skin.yaml
+colors: {primary: "#aa0000", accent: "#ffff55", background: "#0a0a0a", foreground: "#c8c8c8"}
+styles: {error_output: "bright_red"}        # any event of the engine
+panels: [place, things, carried, exits, map]
+reveal: told             # panels name only what the story has already told
+counters: {Score: score} # flags of the world, in the top bar
+typed: true              # the story letter by letter
+pictures:
+  inicio:
+    library: pictures/library.webp
+titles:
+  inicio:
+    - {text: "MY GAME", style: "bold red", play: thunder, seconds: 2}
+sounds:
+  thunder:
+    - {noise: [100, 900], times: 80, ms: 4}
+cues:
+  - {event: game_over, where: {reason: player_death}, play: thunder}</code></pre>
+<p>A <b>cue</b> ties any event of the engine to a sound, so any action of a world can have its own. Sounds are square waves, like the speaker of an old PC. <b>Pictures</b> are WebP, PNG or GIF, go behind the text, and sweep into the next one when you move.</p>
+
+<h3>Two modes</h3>
+<p>The <i>enriched</i> one has panels, a map, pictures and typing. The <i>original</i> one (<kbd>F7</kbd>) shows a game as it was when published; what it needs goes under <code>original:</code> in the skin, such as an 80-column sheet of paper.</p>
+<p>The whole reference, with the two real skins as examples, is in the <a href="https://github.com/efirvida/fortress-tui#skins">README</a>.</p>
+
+<h2>Pack your game</h2>
+<p>To give your world to people who will never open a terminal on purpose:</p>
+<pre><code>git clone https://github.com/efirvida/fortress-tui && cd fortress-tui
+uv pip install ".[pack]"
+python packaging/build.py path/to/folder-with-your-games</code></pre>
+<p>It leaves <code>dist/fortress/</code>: a folder with the program, the engine and those games, to zip as it is. Whoever opens it chooses a game and plays. It has to be built on each system it is for; the repository's <a href="https://github.com/efirvida/fortress-tui/blob/master/.github/workflows/release.yml">release workflow</a> does it for Windows, macOS and Linux when a tag is pushed, and publishes on itch.io if you tell it your page.</p>
+
+<h2>Build another interface</h2>
+<p>fortress-tui is one example of the other half of the engine. The rules worth keeping:</p>
+<ol>
+<li>The interface listens to the engine; the engine never knows it exists.</li>
+<li>Only <code>execute_turn</code> changes the game. Everything else reads.</li>
+<li>Give <code>build_session</code> its <code>output</code> from the start: the first episode is announced before you can subscribe to events.</li>
+</ol>
+<pre><code>from fortress_engine.engine.session import build_session
+
+texts = []
+session = build_session("my-world", output=texts.append)
+session.event_bus.subscribe("*", lambda event: print(event.type))
+session.orchestrator.execute_turn("look")</code></pre>

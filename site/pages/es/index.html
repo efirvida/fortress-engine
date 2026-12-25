@@ -1,0 +1,33 @@
+title: Aventuras conversacionales hechas de datos
+summary: Un motor donde una aventura conversacional es una carpeta de YAML, una interfaz de terminal para jugarla como cualquier otro juego, y una forma de medir cómo razona un programa en un mundo que nunca ha visto.
+lang: es
+
+<section class="hero">
+<p class="prompt">&gt; mirar</p>
+<h1>Mundos que se juegan escribiendo.<br>Hechos sin programar.</h1>
+<p class="lead">Fortress es un motor de aventuras conversacionales donde un juego es una carpeta de datos, una interfaz que lo juega en la terminal con imágenes, sonido y mapa, y un banco de pruebas donde un programa juega a ciegas para mostrar cómo razona.</p>
+</section>
+
+<div class="doors">
+  <a class="door" href="/es/jugar"><b>Jugar</b><span>Descargar, descomprimir, doble clic. La Fortaleza (1995) y Zork I, II y III, en Windows, macOS y Linux.</span><em>→ para jugadores</em></a>
+  <a class="door" href="/create"><b>Crear un juego</b><span>Lugares, cosas, pasajes y acertijos en YAML. El motor revisa el mundo y demuestra que se puede terminar. (En inglés)</span><em>→ para autores</em></a>
+  <a class="door" href="/benchmark"><b>Probar un modelo</b><span>Sale lo que leería una persona, entra una orden. Mismo mundo, misma semilla, misma partida; un informe. (En inglés)</span><em>→ para quien evalúa IA</em></a>
+</div>
+
+<div class="pair">
+<figure><img src="/img/fortaleza.png" alt="La Fortaleza en la terminal: el relato sobre una imagen de la fortaleza, con paneles al lado" width="1420" height="850"><figcaption>La Fortaleza, la aventura cubana de 1995, con imágenes tras el texto.</figcaption></figure>
+<figure><img src="/img/zork.png" alt="Zork en la terminal, blanco sobre azul, con su puntuación y movimientos arriba" width="1420" height="850"><figcaption>Zork I, II y III. El mismo programa, otro aspecto.</figcaption></figure>
+</div>
+
+<h2>Tres piezas</h2>
+<table>
+<tr><th>Pieza</th><th>Qué es</th></tr>
+<tr><td><a href="https://github.com/efirvida/fortress-engine">fortress-engine</a></td><td>Lee un mundo, lo juega turno a turno y cuenta lo que pasa. No pinta, no colorea, no suena, y no conoce ningún juego: cada palabra, regla y texto es del mundo.</td></tr>
+<tr><td><a href="/tui">fortress-tui</a></td><td>La interfaz de terminal: escucha al motor y pone la atmósfera. Un archivo YAML hace que sea la de un juego.</td></tr>
+<tr><td><a href="https://github.com/efirvida/fortress-games">fortress-games</a></td><td>Los juegos, cada uno en su carpeta con su aspecto, sus imágenes y su licencia.</td></tr>
+</table>
+
+<h2>Por qué un grafo</h2>
+<p>Los motores de aventuras suelen escribir sus acertijos como condiciones dentro del código. Aquí una acción es un dato que nombra quién tiene que participar: quién actúa, sobre qué, con qué, dónde. Si están todos, ocurre; si no, no. Todo lo que hace un mundo se compone de cinco operaciones: <code>TRANSFER</code>, <code>TRANSFORM</code>, <code>COMBINE</code>, <code>FLAG</code> y <code>TELEPORT</code>.</p>
+<p>Por eso el motor puede revisar un mundo antes de que nadie lo juegue, encontrar por búsqueda cómo terminarlo, y hacer que un juego tan grande como Zork —más de seis mil reglas en su primera parte— sea solo datos.</p>
+<p><a class="button" href="/es/jugar">Jugar ahora</a><a class="button quiet" href="/create">Escribir un mundo</a></p>

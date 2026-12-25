@@ -116,3 +116,19 @@ def component(value, op: str | None = None, name: str = "c") -> GoalCondition:
 def test_conditions_that_exclude_each_other(a, b, excluded):
     assert exclude_each_other(a, b) is excluded
     assert exclude_each_other(b, a) is excluded
+
+
+def test_who_knows_two_rules_tie_does_not_ask_again():
+    plain, urgent = rule("a", target="x"), rule("b", 1, target="x")
+    assert order_conflict(plain, urgent) is False
+    assert order_conflict(plain, urgent, tied=True) is True
+
+
+def test_adding_a_rule_warns_only_of_those_with_its_target(capsys):
+    graph = DualGraphEngine()
+    for name, target in (("a", "x"), ("b", "y"), ("c", "x")):
+        graph.add_hyper_edge(rule(name, target=target))
+    assert capsys.readouterr().err == (
+        "[DualGraphEngine] Warning: duplicate priority 0 for "
+        "(verb='v', target='x')\n"
+    )
