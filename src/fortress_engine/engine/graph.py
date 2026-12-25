@@ -179,6 +179,9 @@ class HyperEdge:
         time_passes: Whether the rules of the turn run after it; ``False``
             for what only answers, like a question back.  A number is how
             many turns go by, unless something is told before.
+        refusal: What is told when the operators cannot be carried out,
+            instead of the reason.  Having failed is then what happens: time
+            passes as if it had gone well.
     """
 
     hyper_edge_id: str
@@ -189,6 +192,7 @@ class HyperEdge:
     output: str | None = None
     when: list[Condition] = field(default_factory=list)
     time_passes: bool | int = True
+    refusal: str | None = None
 
 
 # ---------------------------------------------------------------------------

@@ -12,6 +12,8 @@
   declare which events it `narrates`; the others no longer reach it.
 - An action with `time_passes: false` answers without spending the turn; with a number,
   it lets several go by, until something happens.
+- An action may have its own `refusal`, told when its operators cannot be carried out;
+  failing then takes the time the action takes.
 - The solver understands conditions about `@context`.
 - Nothing can be moved inside itself.
 - Rules of the verb `@any` answer whatever is ordered, understood or not; `{said}` and
