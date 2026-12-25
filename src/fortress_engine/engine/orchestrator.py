@@ -549,6 +549,8 @@ class TurnOrchestrator:
             container = protagonist_id
         elif container == "@anchor":
             container = self._state.get_entity(protagonist_id).spatial_anchor
+            if self._state.is_dark(container):
+                return []
         return [
             {**op_data, "entity": entity.entity_id}
             for entity in self._state.get_entities_in_container(str(container))

@@ -19,6 +19,10 @@ MAX_WEIGHT: str = "max_weight"
 POSITION: str = "position"
 # Other names a thing answers to.
 ALIASES: str = "aliases"
+# True on a place where nothing can be made out without a light, and on
+# whatever gives light.
+DARK: str = "dark"
+LIGHT: str = "light"
 # True while what is inside can be seen and used from outside.
 REACH_INSIDE: str = "reach_inside"
 
