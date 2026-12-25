@@ -903,10 +903,13 @@ class DualGraphEngine:
   - Quien no está al alcance da `not_in_scope`; ninguna regla contesta.
   - `solve` no da órdenes a otros: las cuenta entre lo que no sabe escribir. `available_actions` solo da las del protagonista.
 - **E11 — Preguntar lo que falta.** Una regla con `asks` pregunta con su `output` y espera: si lo siguiente que se escribe no empieza por un verbo, se une a la orden anterior y se da entera. «tomar» → «¿Tomar qué?» → «la vela» es «tomar la vela», con `asks: ""`; con `asks: "con"`, «abrir la puerta» → «¿Con qué?» → «la llave» es «abrir la puerta con la llave». Vale solo para la orden siguiente y no se guarda en la partida.
+- **E12 — Algo lo impide.** Quien da la orden cruza un pasaje sin que intervenga ninguna regla. Pero si una con un verbo de `movement_verbs` y `target: "@passage"` cumple sus condiciones, el pasaje no se cruza: contestan las reglas, en el orden de siempre (E5, E9). Sirve para quien está atado, dormido o perdido, sin repetirlo en cada salida.
+  - Para cruzar de todos modos, la regla usa `TELEPORT` a `to_anchor: "@passage"`, como al mandar a otro (E10).
+  - Los verbos que solo abren (`opening_verbs`) no pasan por aquí. El solver planifica con los pasajes como si nada lo impidiera, y lo descubre al probar la orden en el juego real.
 - **E9 — Contestar a cualquier orden.** Una regla con `verb: "@any"` contesta a lo que sea que se ordene: a quien duerme, a quien nadie oye. Sirve para no repetir la misma respuesta en cada verbo.
   - Compite con la acción que contestaría normalmente: gana la de mayor `priority` y, a igualdad, la del verbo. Sin acción que conteste, responde ella.
   - Sin `target` contesta incluso a lo que no se entiende, y una sola vez por orden aunque nombre varias cosas. Con `target` (`@none`, `*`, uno concreto) solo a verbos conocidos, como cualquier regla.
-  - Van antes los pasajes, los comandos del sistema y la orden vacía.
+  - Van antes los pasajes (salvo E12), los comandos del sistema y la orden vacía.
   - `{said}` es la orden tal como se escribió y `{last_word}` su última palabra.
   - `available_actions` no incluye lo que una de estas reglas impide. El solver prueba las órdenes en el juego real, así que sus soluciones valen, pero no planifica con ellas.
 

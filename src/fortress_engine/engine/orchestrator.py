@@ -465,9 +465,11 @@ class TurnOrchestrator:
                 return
 
         # Check for movement: a movement verb whose target matches a
-        # passage name.
+        # passage name.  A rule about the passage answers before it is
+        # crossed (E12).
         movement_edge = (
-            self._resolve_movement(parsed, anchor_id) if own else None
+            self._resolve_movement(parsed, anchor_id)
+            if own and not self._stopped(parsed) else None
         )
         if movement_edge is not None:
             # _handle_movement closes the turn itself on every path.
@@ -659,6 +661,14 @@ class TurnOrchestrator:
     # ------------------------------------------------------------------
     # Private: validation
     # ------------------------------------------------------------------
+
+    def _stopped(self, parsed: ParsedCommand) -> bool:
+        """Whether a rule about the passage *parsed* names answers instead."""
+        return parsed.verb in self._movement_verbs() and any(
+            rule.clique.target == PASSAGE
+            and self._validate_clique(rule, parsed, self._state)
+            for rule in self._graph.get_hyper_edges_for_verb(parsed.verb)
+        )
 
     def _way_named(
         self, selected: HyperEdge, parsed: ParsedCommand
