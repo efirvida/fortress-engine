@@ -33,6 +33,7 @@ def shed(world):  # noqa: F811
                target="*", instrument="*"),
         action("Usas {name}.", target="*"),
         action("Miras.", verb="mirar", target=None),
+        action("No está.", verb="tomar", target="@absent"),
         action("El paje usa {name}.", subject="paje", target="*"),
         action("El paje mira.", subject="paje", verb="mirar", target=None),
         action("Dices {said}.", verb="dejar", target=None),
@@ -69,6 +70,12 @@ def test_only_the_next_order_answers(shed):
     ("paje, usar vela y usar gato", "El paje usa vela.|No ves «gato» por aquí."),
     ("paje, usar vela y usar vela", "El paje usa vela.|El paje usa vela."),
     ("usar vela y", "Usas vela."),
+    ("usar vela y n", "Usas vela.|Entras en sotano."),
+    ("usar vela y n y usar pala", "Usas vela.|Entras en sotano.|Usas pala."),
+    ("n y usar pala", "Entras en sotano.|Usas pala."),
+    ("usar vela y n pala", "vela: Usas vela.|n pala: No ves «n pala» por aquí."),
+    ("usar y usar vela", "¿Usar qué?"),
+    ("tomar duende y usar vela", "No está."),  # answered, but not done
 ])
 def test_a_conjunction_and_a_verb_start_another_order(shed, order, said):
     assert shed.play(order) == [said]
