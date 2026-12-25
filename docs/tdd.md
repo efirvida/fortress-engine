@@ -895,6 +895,12 @@ class DualGraphEngine:
   - No comprueba si los operadores saldrían bien (por ejemplo, el peso).
   - No incluye los pasajes que cruzar (`get_visible_edges`) ni las reglas `@tick`.
 - **E8 — Cada uno hace lo suyo.** El jugador solo mueve al protagonista activo: una acción con `subject: bruno` no la dispara nadie más, ni estando Bruno delante. Para usarla se cambia de protagonista.
+- **E9 — Contestar a cualquier orden.** Una regla con `verb: "@any"` contesta a lo que sea que se ordene: a quien duerme, a quien nadie oye. Sirve para no repetir la misma respuesta en cada verbo.
+  - Compite con la acción que contestaría normalmente: gana la de mayor `priority` y, a igualdad, la del verbo. Sin acción que conteste, responde ella.
+  - Sin `target` contesta incluso a lo que no se entiende, y una sola vez por orden aunque nombre varias cosas. Con `target` (`@none`, `*`, uno concreto) solo a verbos conocidos, como cualquier regla.
+  - Van antes los pasajes, los comandos del sistema y la orden vacía.
+  - `{said}` es la orden tal como se escribió y `{last_word}` su última palabra.
+  - `available_actions` no incluye lo que una de estas reglas impide. El solver prueba las órdenes en el juego real, así que sus soluciones valen, pero no planifica con ellas.
 
 ### 4.3 `engine/operators.py` — Operadores Atómicos
 
@@ -1948,7 +1954,7 @@ class TemplateNarrator(NarratorInterface):
   - Son verbos que empiezan por `@` (salvo `@tick`): ningún comando los dispara, no llevan operadores, y ni el solucionador ni `available_actions` los ven. `validate` avisa de una lista sin reglas.
   - El orden es el de siempre (§4.4); con `{contents:@escena|newest}`, primero lo último que se movió.
   - Los pasajes no se presentan así.
-- En el texto de una acción: `{contents_lines}` (una cosa por línea) y `{said_target}`, `{said_instrument}`, `{said_context}` (lo que se escribió).
+- En el texto de una acción: `{contents_lines}` (una cosa por línea) y `{said_target}`, `{said_instrument}`, `{said_context}` (lo que se escribió). `{said}` y `{last_word}`, en E9.
 
 **Nota (Epic #3 — plugin factory)**: `TemplateNarrator` expone además la propiedad `language` (default `"es"`). La factory de plugins (`create_narrator`) la inyecta desde el `world.yaml` del mundo para que los mensajes de sistema y las plantillas sigan el idioma del mundo (ver §9.2).
 
