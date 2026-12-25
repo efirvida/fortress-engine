@@ -467,6 +467,7 @@
     verb: unlock
     target: '*'
   output: What do you want to unlock the {said_target} with?
+  asks: with
   time_passes: false
 - hyper_edge_id: lock_213
   name: lock_213
@@ -476,6 +477,7 @@
     verb: lock
     target: '*'
   output: What do you want to lock the {said_target} with?
+  asks: with
   time_passes: false
 - hyper_edge_id: put_214
   name: put_214

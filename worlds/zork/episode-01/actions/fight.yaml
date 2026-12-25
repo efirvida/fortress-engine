@@ -926,6 +926,7 @@
     verb: attack
     target: '*'
   output: What do you want to attack the {said_target} with?
+  asks: with
   time_passes: false
 - hyper_edge_id: attack_308
   name: attack_308

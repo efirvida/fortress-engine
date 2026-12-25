@@ -2292,6 +2292,7 @@
     verb: launch
     target: '@none'
   output: What do you want to launch?
+  asks: ''
   time_passes: false
 - hyper_edge_id: launch_4474
   name: launch_4474
@@ -2467,6 +2468,7 @@
     verb: inflate
     target: inflatable_boat
   output: What do you want to inflate the {said_target} with?
+  asks: with
   time_passes: false
 - hyper_edge_id: inflate_4486
   name: inflate_4486
@@ -2476,6 +2478,7 @@
     verb: inflate
     target: inflated_boat
   output: What do you want to inflate the {said_target} with?
+  asks: with
   time_passes: false
 - hyper_edge_id: inflate_4487
   name: inflate_4487
@@ -2485,6 +2488,7 @@
     verb: inflate
     target: punctured_boat
   output: What do you want to inflate the {said_target} with?
+  asks: with
   time_passes: false
 - hyper_edge_id: inflate_4488
   name: inflate_4488
@@ -2670,6 +2674,7 @@
     verb: fill
     target: inflatable_boat
   output: What do you want to inflate the {said_target} with?
+  asks: with
   time_passes: false
 - hyper_edge_id: fill_4501
   name: fill_4501
@@ -2679,6 +2684,7 @@
     verb: fill
     target: inflated_boat
   output: What do you want to inflate the {said_target} with?
+  asks: with
   time_passes: false
 - hyper_edge_id: fill_4502
   name: fill_4502
@@ -2688,6 +2694,7 @@
     verb: fill
     target: punctured_boat
   output: What do you want to inflate the {said_target} with?
+  asks: with
   time_passes: false
 - hyper_edge_id: fill_4503
   name: fill_4503
@@ -4467,6 +4474,7 @@
     verb: dig
     target: '@none'
   output: What do you want to dig in?
+  asks: in
   time_passes: false
 - hyper_edge_id: dig_4659
   name: dig_4659

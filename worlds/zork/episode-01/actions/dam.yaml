@@ -3100,6 +3100,7 @@
   - type: flag_is_set
     flag: dead
   output: What do you want to attack the {said_target} with?
+  asks: with
   time_passes: false
 - hyper_edge_id: attack_2933
   name: attack_2933
@@ -4150,6 +4151,7 @@
     verb: oil
     target: '*'
   output: What do you want to oil the {said_target} with?
+  asks: with
   time_passes: false
 - hyper_edge_id: oil_3010
   name: oil_3010
@@ -11072,6 +11074,7 @@
     verb: burn
     target: '*'
   output: What do you want to burn the {said_target} with?
+  asks: with
   time_passes: false
 - hyper_edge_id: burn_3366
   name: burn_3366
@@ -14090,6 +14093,7 @@
     verb: attack
     target: ghosts
   output: What do you want to attack the {said_target} with?
+  asks: with
   time_passes: false
 - hyper_edge_id: break_3571
   name: break_3571
@@ -14396,6 +14400,7 @@
     verb: break
     target: '*'
   output: What do you want to break the {said_target} with?
+  asks: with
   time_passes: false
 - hyper_edge_id: break_3590
   name: break_3590

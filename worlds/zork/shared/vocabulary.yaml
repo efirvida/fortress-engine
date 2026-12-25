@@ -393,6 +393,9 @@ system_commands:
 conjunctions:
 - and
 - ','
+except_words:
+- but
+- except
 pronouns:
 - it
 - them

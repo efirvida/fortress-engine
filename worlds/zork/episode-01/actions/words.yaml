@@ -4485,6 +4485,7 @@
     verb: cut
     target: '*'
   output: What do you want to cut the {said_target} with?
+  asks: with
   time_passes: false
 - hyper_edge_id: cut_5645
   name: cut_5645
@@ -5542,6 +5543,7 @@
     verb: hide
     target: '@none'
   output: What do you want to hide?
+  asks: ''
 - hyper_edge_id: hide_5732
   name: hide_5732
   priority: 0

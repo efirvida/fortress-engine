@@ -1,1 +1,821 @@
-[]
+- hyper_edge_id: put_6282
+  name: put_6282
+  priority: -20
+  clique:
+    subject: player
+    verb: put
+    target: '*'
+    context: '@none'
+  output: What do you want to put the {said_target} in?
+  asks: in
+  time_passes: false
+- hyper_edge_id: give_6283
+  name: give_6283
+  priority: -20
+  clique:
+    subject: player
+    verb: give
+    target: '*'
+    context: '@none'
+  output: What do you want to give the {said_target} to?
+  asks: to
+  time_passes: false
+- hyper_edge_id: tie_6284
+  name: tie_6284
+  priority: -20
+  clique:
+    subject: player
+    verb: tie
+    target: '*'
+    context: '@none'
+  output: What do you want to tie the {said_target} to?
+  asks: to
+  time_passes: false
+- hyper_edge_id: climb_6285
+  name: climb_6285
+  priority: -9
+  clique:
+    subject: player
+    verb: climb
+    target: '@none'
+  output: You can't go that way.
+- hyper_edge_id: take_6286
+  name: take_6286
+  priority: -20
+  clique:
+    subject: player
+    verb: take
+    target: '@none'
+  output: What do you want to {said}?
+  asks: ''
+  time_passes: false
+- hyper_edge_id: drop_6287
+  name: drop_6287
+  priority: -20
+  clique:
+    subject: player
+    verb: drop
+    target: '@none'
+  output: What do you want to {said}?
+  asks: ''
+  time_passes: false
+- hyper_edge_id: put_6288
+  name: put_6288
+  priority: -20
+  clique:
+    subject: player
+    verb: put
+    target: '@none'
+  output: What do you want to {said}?
+  asks: ''
+  time_passes: false
+- hyper_edge_id: open_6289
+  name: open_6289
+  priority: -20
+  clique:
+    subject: player
+    verb: open
+    target: '@none'
+  output: What do you want to {said}?
+  asks: ''
+  time_passes: false
+- hyper_edge_id: close_6290
+  name: close_6290
+  priority: -20
+  clique:
+    subject: player
+    verb: close
+    target: '@none'
+  output: What do you want to {said}?
+  asks: ''
+  time_passes: false
+- hyper_edge_id: read_6291
+  name: read_6291
+  priority: -20
+  clique:
+    subject: player
+    verb: read
+    target: '@none'
+  output: What do you want to {said}?
+  asks: ''
+  time_passes: false
+- hyper_edge_id: examine_6292
+  name: examine_6292
+  priority: -20
+  clique:
+    subject: player
+    verb: examine
+    target: '@none'
+  output: What do you want to {said}?
+  asks: ''
+  time_passes: false
+- hyper_edge_id: move_6293
+  name: move_6293
+  priority: -20
+  clique:
+    subject: player
+    verb: move
+    target: '@none'
+  output: What do you want to {said}?
+  asks: ''
+  time_passes: false
+- hyper_edge_id: count_6294
+  name: count_6294
+  priority: -20
+  clique:
+    subject: player
+    verb: count
+    target: '@none'
+  output: What do you want to {said}?
+  asks: ''
+  time_passes: false
+- hyper_edge_id: listen_6295
+  name: listen_6295
+  priority: -20
+  clique:
+    subject: player
+    verb: listen
+    target: '@none'
+  output: What do you want to {said}?
+  asks: ''
+  time_passes: false
+- hyper_edge_id: look_under_6296
+  name: look_under_6296
+  priority: -20
+  clique:
+    subject: player
+    verb: look under
+    target: '@none'
+  output: What do you want to {said}?
+  asks: ''
+  time_passes: false
+- hyper_edge_id: eat_6297
+  name: eat_6297
+  priority: -20
+  clique:
+    subject: player
+    verb: eat
+    target: '@none'
+  output: What do you want to {said}?
+  asks: ''
+  time_passes: false
+- hyper_edge_id: attack_6298
+  name: attack_6298
+  priority: -20
+  clique:
+    subject: player
+    verb: attack
+    target: '@none'
+  output: What do you want to {said}?
+  asks: ''
+  time_passes: false
+- hyper_edge_id: give_6299
+  name: give_6299
+  priority: -20
+  clique:
+    subject: player
+    verb: give
+    target: '@none'
+  output: What do you want to {said}?
+  asks: ''
+  time_passes: false
+- hyper_edge_id: throw_6300
+  name: throw_6300
+  priority: -20
+  clique:
+    subject: player
+    verb: throw
+    target: '@none'
+  output: What do you want to {said}?
+  asks: ''
+  time_passes: false
+- hyper_edge_id: talk_6301
+  name: talk_6301
+  priority: -20
+  clique:
+    subject: player
+    verb: talk
+    target: '@none'
+  output: What do you want to {said}?
+  asks: ''
+  time_passes: false
+- hyper_edge_id: unlock_6302
+  name: unlock_6302
+  priority: -20
+  clique:
+    subject: player
+    verb: unlock
+    target: '@none'
+  output: What do you want to {said}?
+  asks: ''
+  time_passes: false
+- hyper_edge_id: lock_6303
+  name: lock_6303
+  priority: -20
+  clique:
+    subject: player
+    verb: lock
+    target: '@none'
+  output: What do you want to {said}?
+  asks: ''
+  time_passes: false
+- hyper_edge_id: kiss_6304
+  name: kiss_6304
+  priority: -20
+  clique:
+    subject: player
+    verb: kiss
+    target: '@none'
+  output: What do you want to {said}?
+  asks: ''
+  time_passes: false
+- hyper_edge_id: kick_6305
+  name: kick_6305
+  priority: -20
+  clique:
+    subject: player
+    verb: kick
+    target: '@none'
+  output: What do you want to {said}?
+  asks: ''
+  time_passes: false
+- hyper_edge_id: push_6306
+  name: push_6306
+  priority: -20
+  clique:
+    subject: player
+    verb: push
+    target: '@none'
+  output: What do you want to {said}?
+  asks: ''
+  time_passes: false
+- hyper_edge_id: wave_6307
+  name: wave_6307
+  priority: -20
+  clique:
+    subject: player
+    verb: wave
+    target: '@none'
+  output: What do you want to {said}?
+  asks: ''
+  time_passes: false
+- hyper_edge_id: raise_6308
+  name: raise_6308
+  priority: -20
+  clique:
+    subject: player
+    verb: raise
+    target: '@none'
+  output: What do you want to {said}?
+  asks: ''
+  time_passes: false
+- hyper_edge_id: lower_6309
+  name: lower_6309
+  priority: -20
+  clique:
+    subject: player
+    verb: lower
+    target: '@none'
+  output: What do you want to {said}?
+  asks: ''
+  time_passes: false
+- hyper_edge_id: smell_6310
+  name: smell_6310
+  priority: -20
+  clique:
+    subject: player
+    verb: smell
+    target: '@none'
+  output: What do you want to {said}?
+  asks: ''
+  time_passes: false
+- hyper_edge_id: rub_6311
+  name: rub_6311
+  priority: -20
+  clique:
+    subject: player
+    verb: rub
+    target: '@none'
+  output: What do you want to {said}?
+  asks: ''
+  time_passes: false
+- hyper_edge_id: wake_6312
+  name: wake_6312
+  priority: -20
+  clique:
+    subject: player
+    verb: wake
+    target: '@none'
+  output: What do you want to {said}?
+  asks: ''
+  time_passes: false
+- hyper_edge_id: turn_on_6313
+  name: turn_on_6313
+  priority: -20
+  clique:
+    subject: player
+    verb: turn on
+    target: '@none'
+  output: What do you want to {said}?
+  asks: ''
+  time_passes: false
+- hyper_edge_id: turn_off_6314
+  name: turn_off_6314
+  priority: -20
+  clique:
+    subject: player
+    verb: turn off
+    target: '@none'
+  output: What do you want to {said}?
+  asks: ''
+  time_passes: false
+- hyper_edge_id: turn_6315
+  name: turn_6315
+  priority: -20
+  clique:
+    subject: player
+    verb: turn
+    target: '@none'
+  output: What do you want to {said}?
+  asks: ''
+  time_passes: false
+- hyper_edge_id: tie_6316
+  name: tie_6316
+  priority: -20
+  clique:
+    subject: player
+    verb: tie
+    target: '@none'
+  output: What do you want to {said}?
+  asks: ''
+  time_passes: false
+- hyper_edge_id: untie_6317
+  name: untie_6317
+  priority: -20
+  clique:
+    subject: player
+    verb: untie
+    target: '@none'
+  output: What do you want to {said}?
+  asks: ''
+  time_passes: false
+- hyper_edge_id: ring_6318
+  name: ring_6318
+  priority: -20
+  clique:
+    subject: player
+    verb: ring
+    target: '@none'
+  output: What do you want to {said}?
+  asks: ''
+  time_passes: false
+- hyper_edge_id: plug_6319
+  name: plug_6319
+  priority: -20
+  clique:
+    subject: player
+    verb: plug
+    target: '@none'
+  output: What do you want to {said}?
+  asks: ''
+  time_passes: false
+- hyper_edge_id: squeeze_6320
+  name: squeeze_6320
+  priority: -20
+  clique:
+    subject: player
+    verb: squeeze
+    target: '@none'
+  output: What do you want to {said}?
+  asks: ''
+  time_passes: false
+- hyper_edge_id: oil_6321
+  name: oil_6321
+  priority: -20
+  clique:
+    subject: player
+    verb: oil
+    target: '@none'
+  output: What do you want to {said}?
+  asks: ''
+  time_passes: false
+- hyper_edge_id: burn_6322
+  name: burn_6322
+  priority: -20
+  clique:
+    subject: player
+    verb: burn
+    target: '@none'
+  output: What do you want to {said}?
+  asks: ''
+  time_passes: false
+- hyper_edge_id: break_6323
+  name: break_6323
+  priority: -20
+  clique:
+    subject: player
+    verb: break
+    target: '@none'
+  output: What do you want to {said}?
+  asks: ''
+  time_passes: false
+- hyper_edge_id: drink_6324
+  name: drink_6324
+  priority: -20
+  clique:
+    subject: player
+    verb: drink
+    target: '@none'
+  output: What do you want to {said}?
+  asks: ''
+  time_passes: false
+- hyper_edge_id: fill_6325
+  name: fill_6325
+  priority: -20
+  clique:
+    subject: player
+    verb: fill
+    target: '@none'
+  output: What do you want to {said}?
+  asks: ''
+  time_passes: false
+- hyper_edge_id: pour_6326
+  name: pour_6326
+  priority: -20
+  clique:
+    subject: player
+    verb: pour
+    target: '@none'
+  output: What do you want to {said}?
+  asks: ''
+  time_passes: false
+- hyper_edge_id: cross_6327
+  name: cross_6327
+  priority: -20
+  clique:
+    subject: player
+    verb: cross
+    target: '@none'
+  output: What do you want to {said}?
+  asks: ''
+  time_passes: false
+- hyper_edge_id: shake_6328
+  name: shake_6328
+  priority: -20
+  clique:
+    subject: player
+    verb: shake
+    target: '@none'
+  output: What do you want to {said}?
+  asks: ''
+  time_passes: false
+- hyper_edge_id: pull_6329
+  name: pull_6329
+  priority: -20
+  clique:
+    subject: player
+    verb: pull
+    target: '@none'
+  output: What do you want to {said}?
+  asks: ''
+  time_passes: false
+- hyper_edge_id: inflate_6330
+  name: inflate_6330
+  priority: -20
+  clique:
+    subject: player
+    verb: inflate
+    target: '@none'
+  output: What do you want to {said}?
+  asks: ''
+  time_passes: false
+- hyper_edge_id: deflate_6331
+  name: deflate_6331
+  priority: -20
+  clique:
+    subject: player
+    verb: deflate
+    target: '@none'
+  output: What do you want to {said}?
+  asks: ''
+  time_passes: false
+- hyper_edge_id: board_6332
+  name: board_6332
+  priority: -20
+  clique:
+    subject: player
+    verb: board
+    target: '@none'
+  output: What do you want to {said}?
+  asks: ''
+  time_passes: false
+- hyper_edge_id: wind_6333
+  name: wind_6333
+  priority: -20
+  clique:
+    subject: player
+    verb: wind
+    target: '@none'
+  output: What do you want to {said}?
+  asks: ''
+  time_passes: false
+- hyper_edge_id: brush_6334
+  name: brush_6334
+  priority: -20
+  clique:
+    subject: player
+    verb: brush
+    target: '@none'
+  output: What do you want to {said}?
+  asks: ''
+  time_passes: false
+- hyper_edge_id: disenchant_6335
+  name: disenchant_6335
+  priority: -20
+  clique:
+    subject: player
+    verb: disenchant
+    target: '@none'
+  output: What do you want to {said}?
+  asks: ''
+  time_passes: false
+- hyper_edge_id: enchant_6336
+  name: enchant_6336
+  priority: -20
+  clique:
+    subject: player
+    verb: enchant
+    target: '@none'
+  output: What do you want to {said}?
+  asks: ''
+  time_passes: false
+- hyper_edge_id: drink_from_6337
+  name: drink_from_6337
+  priority: -20
+  clique:
+    subject: player
+    verb: drink from
+    target: '@none'
+  output: What do you want to {said}?
+  asks: ''
+  time_passes: false
+- hyper_edge_id: hatch_6338
+  name: hatch_6338
+  priority: -20
+  clique:
+    subject: player
+    verb: hatch
+    target: '@none'
+  output: What do you want to {said}?
+  asks: ''
+  time_passes: false
+- hyper_edge_id: knock_6339
+  name: knock_6339
+  priority: -20
+  clique:
+    subject: player
+    verb: knock
+    target: '@none'
+  output: What do you want to {said}?
+  asks: ''
+  time_passes: false
+- hyper_edge_id: lean_on_6340
+  name: lean_on_6340
+  priority: -20
+  clique:
+    subject: player
+    verb: lean on
+    target: '@none'
+  output: What do you want to {said}?
+  asks: ''
+  time_passes: false
+- hyper_edge_id: look_behind_6341
+  name: look_behind_6341
+  priority: -20
+  clique:
+    subject: player
+    verb: look behind
+    target: '@none'
+  output: What do you want to {said}?
+  asks: ''
+  time_passes: false
+- hyper_edge_id: look_on_6342
+  name: look_on_6342
+  priority: -20
+  clique:
+    subject: player
+    verb: look on
+    target: '@none'
+  output: What do you want to {said}?
+  asks: ''
+  time_passes: false
+- hyper_edge_id: make_6343
+  name: make_6343
+  priority: -20
+  clique:
+    subject: player
+    verb: make
+    target: '@none'
+  output: What do you want to {said}?
+  asks: ''
+  time_passes: false
+- hyper_edge_id: melt_6344
+  name: melt_6344
+  priority: -20
+  clique:
+    subject: player
+    verb: melt
+    target: '@none'
+  output: What do you want to {said}?
+  asks: ''
+  time_passes: false
+- hyper_edge_id: pick_6345
+  name: pick_6345
+  priority: -20
+  clique:
+    subject: player
+    verb: pick
+    target: '@none'
+  output: What do you want to {said}?
+  asks: ''
+  time_passes: false
+- hyper_edge_id: play_6346
+  name: play_6346
+  priority: -20
+  clique:
+    subject: player
+    verb: play
+    target: '@none'
+  output: What do you want to {said}?
+  asks: ''
+  time_passes: false
+- hyper_edge_id: pump_6347
+  name: pump_6347
+  priority: -20
+  clique:
+    subject: player
+    verb: pump
+    target: '@none'
+  output: What do you want to {said}?
+  asks: ''
+  time_passes: false
+- hyper_edge_id: search_6348
+  name: search_6348
+  priority: -20
+  clique:
+    subject: player
+    verb: search
+    target: '@none'
+  output: What do you want to {said}?
+  asks: ''
+  time_passes: false
+- hyper_edge_id: send_for_6349
+  name: send_for_6349
+  priority: -20
+  clique:
+    subject: player
+    verb: send for
+    target: '@none'
+  output: What do you want to {said}?
+  asks: ''
+  time_passes: false
+- hyper_edge_id: slide_6350
+  name: slide_6350
+  priority: -20
+  clique:
+    subject: player
+    verb: slide
+    target: '@none'
+  output: What do you want to {said}?
+  asks: ''
+  time_passes: false
+- hyper_edge_id: spin_6351
+  name: spin_6351
+  priority: -20
+  clique:
+    subject: player
+    verb: spin
+    target: '@none'
+  output: What do you want to {said}?
+  asks: ''
+  time_passes: false
+- hyper_edge_id: spray_6352
+  name: spray_6352
+  priority: -20
+  clique:
+    subject: player
+    verb: spray
+    target: '@none'
+  output: What do you want to {said}?
+  asks: ''
+  time_passes: false
+- hyper_edge_id: tell_6353
+  name: tell_6353
+  priority: -20
+  clique:
+    subject: player
+    verb: tell
+    target: '@none'
+  output: What do you want to {said}?
+  asks: ''
+  time_passes: false
+- hyper_edge_id: wear_6354
+  name: wear_6354
+  priority: -20
+  clique:
+    subject: player
+    verb: wear
+    target: '@none'
+  output: What do you want to {said}?
+  asks: ''
+  time_passes: false
+- hyper_edge_id: jump_over_6355
+  name: jump_over_6355
+  priority: -20
+  clique:
+    subject: player
+    verb: jump over
+    target: '@none'
+  output: What do you want to {said}?
+  asks: ''
+  time_passes: false
+- hyper_edge_id: climb_on_6356
+  name: climb_on_6356
+  priority: -20
+  clique:
+    subject: player
+    verb: climb on
+    target: '@none'
+  output: What do you want to {said}?
+  asks: ''
+  time_passes: false
+- hyper_edge_id: find_6357
+  name: find_6357
+  priority: -20
+  clique:
+    subject: player
+    verb: find
+    target: '@none'
+  output: What do you want to {said}?
+  asks: ''
+  time_passes: false
+- hyper_edge_id: cut_6358
+  name: cut_6358
+  priority: -20
+  clique:
+    subject: player
+    verb: cut
+    target: '@none'
+  output: What do you want to {said}?
+  asks: ''
+  time_passes: false
+- hyper_edge_id: swing_6359
+  name: swing_6359
+  priority: -20
+  clique:
+    subject: player
+    verb: swing
+    target: '@none'
+  output: What do you want to {said}?
+  asks: ''
+  time_passes: false
+- hyper_edge_id: look_in_6360
+  name: look_in_6360
+  priority: -20
+  clique:
+    subject: player
+    verb: look in
+    target: '@none'
+  output: What do you want to {said}?
+  asks: ''
+  time_passes: false
+- hyper_edge_id: climb_in_6361
+  name: climb_in_6361
+  priority: -20
+  clique:
+    subject: player
+    verb: climb in
+    target: '@none'
+  output: What do you want to {said}?
+  asks: ''
+  time_passes: false
+- hyper_edge_id: knock_down_6362
+  name: knock_down_6362
+  priority: -20
+  clique:
+    subject: player
+    verb: knock down
+    target: '@none'
+  output: What do you want to {said}?
+  asks: ''
+  time_passes: false
+- hyper_edge_id: put_on_top_6363
+  name: put_on_top_6363
+  priority: -20
+  clique:
+    subject: player
+    verb: put on top
+    target: '@none'
+  output: What do you want to {said}?
+  asks: ''
+  time_passes: false

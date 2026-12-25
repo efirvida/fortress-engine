@@ -2,7 +2,7 @@
 
 **Para qué.** Comprobar que el motor no está escrito a la medida de Fortaleza. Los tres Zork serán un mundo, `worlds/zork`, con tres episodios.
 
-**Estado.** Zork I está completo: se termina con los 350 puntos y responde como el original en los recorridos comparados. Zork II y III están por hacer.
+**Estado.** Zork I está completo: se termina con los 350 puntos y responde como el original en los recorridos comparados. Un jugador aislado, que solo tenía la terminal, lo terminó con 350 puntos en 956 movimientos. Zork II y III están por hacer.
 
 ## Fuentes y licencia
 
@@ -64,12 +64,12 @@ Probado en mundos diminutos con el motor 1.0.0. Los límites generales están en
 5. Oscuridad: que no se pueda tocar lo que no se ve. **Hecho**: `dark`, `light` e `is_dark`.
 6. Una frase propia por cada cosa al mirar. **Hecho**: listas con reglas (`{contents:@verbo|newest}`, porque Zork pone primero lo último que se soltó).
 7. Una frase propia en cada salida negada. **Hecho**: `refusal`.
-8. `it`, `again`, `then`. **Hecho**: `pronouns`, `repeat_words`, `order_separators`. `take lamp and sword` y `take all`, cosa por cosa: **hecho**, con `conjunctions` y `@each`. Queda `all but`.
+8. `it`, `again`, `then`. **Hecho**: `pronouns`, `repeat_words`, `order_separators`. `take lamp and sword` y `take all`, cosa por cosa: **hecho**, con `conjunctions` y `@each`. `all but`: **hecho**, con `except_words`. Contestar a «What do you want to take?»: **hecho**, con `asks`.
 9. Azar: el trol y el ladrón. **Hecho**: `FLAG` con `roll`.
 10. Lo que cabe en un recipiente. **Hecho**: `max_weight` en cualquier cosa.
 11. Una acción que falla con su propia frase y gasta el turno. **Hecho**: `refusal` en las acciones.
 12. Reglas para cualquier orden (la sala ruidosa, estar muerto). **Hecho**: `@any`.
-13. `robot, go east` (Zork II).
+13. `robot, go east` (Zork II). **Hecho** en el motor: `address_marks`.
 
 ## Tamaño
 
