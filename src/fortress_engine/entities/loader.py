@@ -12,7 +12,7 @@ import hashlib
 import re
 from dataclasses import dataclass, field as dc_field, replace as dc_replace
 from pathlib import Path
-from typing import Any, Literal, cast
+from typing import Annotated, Any, Literal, cast
 
 import yaml
 from pydantic import BaseModel, ConfigDict, Field, ValidationError, field_validator, model_validator
@@ -190,7 +190,7 @@ class HyperEdgeYAML(BaseModel):
     operators: list[dict[str, Any]] = []
     output: str | None = None
     when: list[dict[str, Any]] = []
-    time_passes: bool = True
+    time_passes: bool | Annotated[int, Field(ge=1)] = True
 
 
 class MacroEdgeYAML(BaseModel):
