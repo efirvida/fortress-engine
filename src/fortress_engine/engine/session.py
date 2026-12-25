@@ -78,6 +78,7 @@ def build_session(
     single_episode: bool = False,
     output: Callable[[str], None] | None = None,
     repository: WorldStateRepository | None = None,
+    seed: int = 0,
 ) -> GameSession:
     """Load the world at *world_path* and start *episode_id*.
 
@@ -89,6 +90,7 @@ def build_session(
         output: Receives every text the narrator produces, including the ones
             emitted while the episode starts.
         repository: Where games are saved; without it saving is unavailable.
+        seed: Where luck starts; the same one repeats the same game.
     """
     loader = EntityLoader(str(world_path))
     world_config = loader.load_world_config()
@@ -131,6 +133,7 @@ def build_session(
             entities={p.entity_id: p for p in protagonists},
             player_controlled_entities=ids,
             active_protagonist_id=ids[0],
+            chance=str(seed),
         )
 
     state = new_state()

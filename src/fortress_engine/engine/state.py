@@ -5,6 +5,8 @@ Follows world-state spec §4.4.
 
 from __future__ import annotations
 
+import hashlib
+
 from dataclasses import dataclass, field, fields
 from typing import Any, TYPE_CHECKING, Union
 
@@ -44,6 +46,8 @@ class WorldState:
         arrivals: Ids of the entities moved during play, the last one last:
             they are listed after what was already there (tdd.md §4.4).
         visited: Anchors where a protagonist has been in this episode.
+        chance: Where all luck comes from; each :meth:`roll` changes it.  The
+            same one always gives the same numbers.
     """
 
     entities: dict[str, Entity] = field(default_factory=dict)
@@ -55,6 +59,12 @@ class WorldState:
     opened_passages: set[str] = field(default_factory=set)
     arrivals: list[str] = field(default_factory=list)
     visited: set[str] = field(default_factory=set)
+    chance: str = "0"
+
+    def roll(self, sides: int) -> int:
+        """Return a number from 1 to *sides*, the next one by chance."""
+        self.chance = hashlib.sha256(self.chance.encode()).hexdigest()
+        return int(self.chance, 16) % sides + 1
 
     # -------------------------------------------------------------------
     # Entity access
@@ -229,6 +239,7 @@ class WorldState:
             "opened_passages": sorted(self.opened_passages),
             "arrivals": list(self.arrivals),
             "visited": sorted(self.visited),
+            "chance": self.chance,
         }
 
     @classmethod
@@ -270,6 +281,7 @@ class WorldState:
             opened_passages=set(data.get("opened_passages", [])),
             arrivals=list(data.get("arrivals", [])),
             visited=set(data.get("visited", [])),
+            chance=data.get("chance", "0"),
         )
 
 

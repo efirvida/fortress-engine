@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import re
 from collections import deque
+from collections.abc import Iterator
 from dataclasses import dataclass, replace
 from typing import TYPE_CHECKING, Any
 
@@ -23,6 +24,7 @@ from fortress_engine.engine.graph import (
     HyperEdge,
     MacroEdge,
     MacroGateResult,
+    EACH,
     LISTING,
     RULE_MARK,
     TICK,
@@ -184,6 +186,14 @@ class TurnOrchestrator:
         # The ambiguous command the next input may clear up (tdd.md §3.7).
         # With the names to choose from, by the value each one stands for.
         self._question: tuple[ParsedCommand, dict[str, str]] | None = None
+        # The last order given, to repeat it, and the last thing named by one:
+        # what a pronoun stands for.  Like the question, they are not saved.
+        self._last_order: str | None = None
+        self._mentioned: str | None = None
+        # Which of several things the turn is about right now.
+        self._about: str | None = None
+        # True once the turn failed or ended the game.
+        self._interrupted = False
         # What the player read last; whoever shows the texts notes them here.
         self.recent: deque[str] = deque(maxlen=REMEMBERED_TEXTS)
         # How many turns can be undone; 0 takes the command away.
@@ -237,6 +247,36 @@ class TurnOrchestrator:
         self._episode_manager.graph = graph
 
     def execute_turn(self, raw_text: str) -> None:
+        """Run a turn for each order of *raw_text*, until one goes wrong."""
+        for order in self._orders(raw_text):
+            self._interrupted = False
+            self._take_turn(order)
+            if self._interrupted:
+                break
+
+    def _orders(self, raw_text: str) -> Iterator[str]:
+        """Yield the orders of *raw_text*, as the vocabulary splits them.
+
+        One that only asks to repeat is the last one given again.
+        """
+        words = self._vocabulary
+        orders = [raw_text]
+        if words is not None and words.order_separators:
+            splits = "|".join(
+                rf"\b{re.escape(word)}\b" if word.isalnum() else re.escape(word)
+                for word in words.order_separators
+            )
+            parts = re.split(splits, raw_text, flags=re.IGNORECASE)
+            orders = [part for part in parts if part.strip()] or orders
+        repeats = {w.lower() for w in words.repeat_words} if words else set()
+        for order in orders:
+            if order.strip().lower() in repeats:
+                order = self._last_order or order
+            else:
+                self._last_order = order
+            yield order
+
+    def _take_turn(self, raw_text: str) -> None:
         """Run one turn, remembering how to undo it if it changed anything."""
         if (
             not self.undo_levels
@@ -384,6 +424,81 @@ class TurnOrchestrator:
             )
             return
 
+        # 6-11. Act: on one thing or, one by one, on each of several.
+        commands = self._one_by_one(parsed)
+        results: list[bool | None] = []
+        for command in commands:
+            self._about = (
+                self._name_of(command) if len(commands) > 1
+                or command is not parsed else None
+            )
+            results.append(self._act(command, protagonist_id, anchor_id))
+            if state.get_flag(self._defeat_flag):
+                break
+        self._about = None
+        resolved = [passes for passes in results if passes is not None]
+        if not resolved:
+            self._end_turn(actions_resolved=0)
+            return
+
+        # 12-14. Rules of the turn, goal, defeat, turn_ended.
+        self._finish_action(
+            time_passes=any(resolved), actions_resolved=len(resolved)
+        )
+
+    def _one_by_one(self, parsed: ParsedCommand) -> list[ParsedCommand]:
+        """Return a command for each thing *parsed* is about.
+
+        «Everything» is a single command, unless the world has rules of
+        ``@each <verb>``: then it is each thing in reach they accept, the
+        last to move first.
+        """
+        if parsed.target != EVERYTHING:
+            return [replace(parsed, others=()), *parsed.others] if (
+                parsed.others
+            ) else [parsed]
+        state = self._state
+        hero = state.get_entity(state.active_protagonist_id)
+        choosing = EACH + parsed.verb
+        rules = self._graph.get_hyper_edges_for_verb(choosing)
+        reach = [
+            thing.entity_id
+            for thing in (
+                *state.seen_around(hero.spatial_anchor or ""),
+                *state.within_reach(hero.entity_id),
+            )
+            if rules and thing.entity_id not in state.player_controlled_entities
+        ]
+        reach.sort(key=lambda thing: (
+            -state.arrivals.index(thing) if thing in state.arrivals else 1
+        ))
+        each = [
+            replace(parsed, target=thing, words={
+                **parsed.words, "target": state.get_entity(thing).name,
+            })
+            for thing in reach
+        ]
+        return [
+            command for command in each
+            if any(
+                self._validate_clique(r, replace(command, verb=choosing), state)
+                for r in rules
+            )
+        ] or [parsed]
+
+    def _name_of(self, command: ParsedCommand) -> str:
+        """Return the name of what *command* is about, or what was said."""
+        thing = self._state.entities.get(command.target or "")
+        return thing.name if thing else command.words["target"]
+
+    def _act(
+        self, parsed: ParsedCommand, protagonist_id: str, anchor_id: str
+    ) -> bool | None:
+        """Run the action that answers *parsed* (steps 6 to 11).
+
+        Returns whether time passes, or ``None`` when nothing answered.
+        """
+        state = self._state
         candidates = (
             self._graph.get_hyper_edges_for_verb(parsed.verb)
             if not parsed.verb.startswith(RULE_MARK)
@@ -402,8 +517,7 @@ class TurnOrchestrator:
             self._explain_no_action(
                 parsed, candidates, protagonist_id, anchor_id
             )
-            self._end_turn(actions_resolved=0)
-            return
+            return None
 
         # 8. Emit action_attempted.
         self._emit(
@@ -456,8 +570,7 @@ class TurnOrchestrator:
             },
         )
 
-        # 12-14. Rules of the turn, goal, defeat, turn_ended.
-        self._finish_action(time_passes=ops_executed is not None)
+        return ops_executed is not None
 
     # ------------------------------------------------------------------
     # Private: validation
@@ -1017,9 +1130,12 @@ class TurnOrchestrator:
         A command always wins: the input counts as an answer only when it
         starts with no known verb.
         """
+        view = perceive(self._state, self._graph, self.recent)
         parsed = self._parser.parse(
-            raw_text, perceive(self._state, self._graph, self.recent)
+            raw_text, replace(view, mentioned=self._mentioned)
         )
+        if parsed.target in self._state.entities:
+            self._mentioned = parsed.target
         if question is None or "unknown_verb" not in {
             problem.code for problem in parsed.problems
         }:
@@ -1542,6 +1658,10 @@ class TurnOrchestrator:
         protagonist_id: str | None = None,
     ) -> EngineEvent:
         """Create and emit an EngineEvent through the bus."""
+        if event_type in (ERROR_OUTPUT, GAME_OVER, GAME_COMPLETED):
+            self._interrupted = True
+        if self._about and event_type in (ACTION_OUTPUT, ERROR_OUTPUT):
+            payload = {**payload, "about": self._about}
         pid = protagonist_id or self._state.active_protagonist_id
         event = EngineEvent.create(
             event_type=event_type,

@@ -380,7 +380,7 @@ class ActionDomain:
                     pre.add(("here", source))
                     add.add(("gone", source))
                 add.add(("here", op.get("output_entity")))
-            elif kind == "FLAG" and (op.get("value") or op.get("add")):
+            elif kind == "FLAG" and any(op.get(k) for k in ("value", "add", "roll")):
                 add.add(("flag", op.get("flag")))
                 if op.get("add"):
                     add.add(("count", op.get("flag")))

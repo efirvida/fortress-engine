@@ -73,8 +73,7 @@ Comprobado con mundos diminutos sobre la versión 1.0.0. Al ampliar el motor se 
 | Lo que no se puede expresar | Mientras tanto | Pieza que falta |
 |---|---|---|
 | Ver lo que hay dentro de algo sin poder tocarlo (una urna de cristal) | Nada | Un componente como `reach_inside`, solo para ver |
-| Varias cosas en una orden, `it`, repetir, encadenar | `todo` sí se puede | Trabajo del parser |
-| Azar | Nada | Azar con semilla en `WorldState` (issue 96) |
+| Excluir cosas de «todo» (`take all but sack`) | Nombrar las que sí | Palabras de excepción en el parser |
 | Dar órdenes a otro (`robot, go south`) | Cambiar de protagonista | Destinatario del comando |
 
 **Deuda conocida.** Dos restos de Fortaleza siguen en el código y no deben imitarse: `percent_of_rest` en `progress_shown`, que es su manera particular de contar el avance, y el vocabulario por defecto del parser clásico, que es el suyo.
@@ -341,6 +340,13 @@ class TeleportOp:
 Operator = Union[TransferOp, TransformOp, CombineOp, FlagOp, TeleportOp]
 ```
 
+**Azar.** `FLAG` con `roll: 6` deja en la bandera un número del 1 al 6; no admite `value` ni `add`. Las reglas siguientes lo miran con `flag_compare`: así se escriben un golpe que a veces falla o un personaje que vaga.
+
+- Toda la suerte sale de `WorldState.chance`: la misma semilla y las mismas órdenes dan la misma partida. `run` elige una nueva cada vez; `run --seed N` y `build_session(seed=N)` la fijan.
+- Se guarda y se deshace con el resto: volver atrás y repetir la orden da el mismo número. El evento `flag_set` lleva el número y la suerte que queda (`chance`), así que reproducir no vuelve a tirar. Una partida guardada antes de la primera tirada no recuerda su semilla.
+- Si los operadores de una acción fallan, su tirada no cuenta.
+- El solucionador juega con la semilla 0. Que termine una partida demuestra que se puede ganar, no que se gane siempre.
+
 **Contar.** `add` suma (o resta, si es negativo) en vez de fijar un valor, y no admite `value`, `old_value` ni `new_value`. En `FLAG`, una bandera sin fijar vale 0; en `TRANSFORM`, el componente tiene que ser ya un número. Sumar a algo que no es un número, `true` incluido, falla con `not_a_number`. El evento lleva el resultado ya calculado, así que reproducir una partida no vuelve a sumar.
 
 ```yaml
@@ -375,6 +381,7 @@ class WorldState:
     opened_passages: set[str] = field(default_factory=set)  # macro_edge_ids abiertos durante la partida
     arrivals: list[str] = field(default_factory=list)       # lo que cambió de sitio, en orden (§4.4)
     visited: set[str] = field(default_factory=set)          # lugares donde ha estado un protagonista
+    chance: str = "0"                                       # de donde sale el azar (§3.4)
 
     def get_entity(self, entity_id: str) -> 'Entity':
         """Retorna la entidad por ID. Lanza KeyError si no existe."""
@@ -667,7 +674,7 @@ class TurnOrchestrator:
   - También deshace una derrota. En `run`, morir no cierra la sesión mientras se pueda deshacer.
   - Sin nada que deshacer, `error_output` con `nothing_to_undo`.
 - **T13 — Determinismo.** Un mundo y una lista de comandos dan siempre los mismos eventos, en el mismo orden y con los mismos datos (salvo `event_id` y la hora).
-  - El motor no usa azar, ni reloj, ni el orden de un conjunto para decidir nada. Si algún día hace falta azar, su semilla vivirá en `WorldState` (#96).
+  - El motor no usa reloj, ni el orden de un conjunto, para decidir nada. El azar solo entra con `roll` (§3.4) y sale de `WorldState.chance`.
   - Un plugin puede no ser determinista, pero solo decide qué se entiende y cómo se cuenta. Al cargar una partida se aplican los cambios guardados: nunca se le vuelve a preguntar.
 
 ```yaml
@@ -1034,6 +1041,7 @@ class WorldState:
     turn_number: int = 0
     arrivals: list[str] = field(default_factory=list)
     visited: set[str] = field(default_factory=set)
+    chance: str = "0"
 
     def move(self, entity_id: str, anchor_id: str | None) -> None:
         """Cambia de sitio una entidad. Es la única forma de hacerlo en juego."""
@@ -1844,6 +1852,11 @@ class ClassicParser(ParserInterface):
 - `scopes`: dónde busca cada verbo, `around` (el lugar) o `carried` (lo que se lleva). `@instrument` y `@context` lo dicen para esos papeles.
 - `speaking_verbs`, `instrument_verbs`, `recipient_verbs`: qué verbos aceptan palabras, un «con» o un «a». En los demás, eso es parte del nombre.
 - Un verbo puede tener varias palabras (`echar abajo`). Gana el más largo, y sus últimas palabras pueden cerrar la orden: «echar abajo la puerta» y «echar la puerta abajo».
+- `order_separators` (`[luego, "."]`) parte lo escrito en varias órdenes, un turno cada una. Si una falla o acaba el juego, las demás no se dan.
+- `repeat_words` (`[otra vez]`), solas, dan otra vez la última orden.
+- `pronouns` (`[lo, la]`) son la última cosa que fue objeto de un comando (`PerceptionView.mentioned`), si sigue al alcance. Ni ella ni la última orden se guardan en la partida.
+- `conjunctions` (`[y, ","]`) unen varias cosas para un verbo: «toma la vela y la pala». El parser da un comando por cosa (`ParsedCommand.others`) y el motor los resuelve de uno en uno **en un solo turno**: cada uno con su regla y su respuesta (`vela: Tomada.`, plantilla `about_each`), aunque otro falle; las reglas `@tick` y la meta van una vez, al final. Una cosa cuyo nombre contiene la conjunción sigue siendo una. Solo une objetivos, y no pasajes.
+- **«Todo», cosa por cosa.** Si el mundo escribe reglas del verbo `@each <verbo>`, «todo» con ese verbo son las cosas al alcance que alguna acepta, primero lo último que se movió, y cada una se resuelve como arriba. Si no acepta ninguna, o no hay reglas, responde la regla con `@all`.
 - `directions`: `{norte: [n]}` hace que «norte» o «n», solos o tras un verbo de movimiento, sean cruzar el pasaje de ese nombre, con sus condiciones. Si no lo hay, la orden no nombra a nadie y una regla con `@absent` puede contestar.
 - El componente `aliases` de una cosa es la lista de sus otros nombres. El nombre exacto gana al alias exacto; dos cosas con el mismo alias en el mismo sitio son `ambiguous`.
 - `strip_speech`: también se quitan las stopwords de lo que se dice.

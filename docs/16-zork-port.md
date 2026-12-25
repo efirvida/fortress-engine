@@ -43,8 +43,8 @@ Probado en mundos diminutos con el motor 1.0.0. Los límites generales están en
 5. Oscuridad: que no se pueda tocar lo que no se ve. **Hecho**: `dark`, `light` e `is_dark`.
 6. Una frase propia por cada cosa al mirar. **Hecho**: listas con reglas (`{contents:@verbo|newest}`, porque Zork pone primero lo último que se soltó).
 7. Una frase propia en cada salida negada. **Hecho**: `refusal`.
-8. `take lamp and sword`, `it`, `again`, `then`.
-9. Azar: el trol y el ladrón.
+8. `it`, `again`, `then`. **Hecho**: `pronouns`, `repeat_words`, `order_separators`. `take lamp and sword` y `take all`, cosa por cosa: **hecho**, con `conjunctions` y `@each`. Queda `all but`.
+9. Azar: el trol y el ladrón. **Hecho**: `FLAG` con `roll`.
 10. `robot, go east` (Zork II).
 
 ## Tamaño
