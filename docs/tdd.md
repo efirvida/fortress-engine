@@ -2552,6 +2552,7 @@ dependencies = [
 dev = [
     "pytest>=8.0",
     "pytest-cov>=5.0",
+    "pytest-xdist>=3.6",
     "alembic>=1.13",
 ]
 
@@ -2576,6 +2577,7 @@ python_files = "test_*.py"
 - **SQLAlchemy ≥2.0**: ORM para persistencia. Abstrae el backend de base de datos. SQLite en v1.0, migrable a PostgreSQL en el futuro.
 - **pytest ≥8.0**: framework de testing estándar.
 - **pytest-cov**: cobertura de código.
+- **pytest-xdist**: reparte las pruebas entre procesos (`pytest -n auto`).
 - **Alembic**: migraciones de esquema de base de datos (v1.1+, opcional en MVP).
 
 ---

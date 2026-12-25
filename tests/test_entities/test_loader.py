@@ -1315,3 +1315,43 @@ def test_load_episodes_answers_yaml_in_subdirectory_is_not_exempt(tmp_path):
         "episode-01",
         "episode-02",
     ]
+
+
+# ===================================================================
+# Reading and the garbage collector
+# ===================================================================
+
+
+@pytest.mark.parametrize("was_on", [True, False])
+@pytest.mark.parametrize("broken", [True, False])
+def test_reading_actions_leaves_the_collector_as_it_was(
+    tmp_path, monkeypatch, was_on, broken
+):
+    import gc
+
+    from fortress_engine.entities import loader
+
+    base = _minimal_world(tmp_path)
+    if broken:
+        _write_yaml(base / "episode-01" / "actions" / "bad.yaml", "a: [")
+    while_reading = []
+    read = loader._load_yaml
+
+    def spy(path):
+        while_reading.append(gc.isenabled())
+        return read(path)
+
+    monkeypatch.setattr(loader, "_load_yaml", spy)
+    before = gc.isenabled()
+    (gc.enable if was_on else gc.disable)()
+    try:
+        if broken:
+            with pytest.raises(ValueError, match="^Invalid YAML in "):
+                loader.EntityLoader(str(base)).load_hyper_edges("episode-01")
+        else:
+            loader.EntityLoader(str(base)).load_hyper_edges("episode-01")
+        after = gc.isenabled()
+    finally:
+        (gc.enable if before else gc.disable)()
+    assert after is was_on
+    assert while_reading and not any(while_reading)
