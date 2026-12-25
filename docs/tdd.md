@@ -235,6 +235,7 @@ class HyperEdge:
 - **Binding wildcard de operadores**: un operador con `entity: "*"` en una Hiper-Arista cuyo clique matcheó por wildcard se une al `entity_id` concreto que el jugador nombró. Ejemplo: el edge genérico `dejar <item>` con `target: "*"` y operador `TRANSFER entity: "*" from_container: "hero" to_container: "@anchor"` mueve el item exacto que el jugador dijo. Si no hay target resuelto, el operador queda sin cambios y falla con `entity_not_found` (nunca crashea).
 - **Lo que nombra el comando**: `@target`, `@context` y `@instrument` valen en cualquier campo de un operador que guarde una entidad. Así `TRANSFER entity: "*" from_container: player to_container: "@context"` mete lo que sea en lo que sea. `validate` los rechaza si la clique no garantiza que haya alguien en ese papel, y en las reglas `@tick`, metas y efectos sin comando.
 - Nada puede acabar dentro de sí mismo, ni a través de otras cosas: el `TRANSFER` falla con `inside_itself`. Con `@all`, el destino no forma parte de «todo».
+- **Lo que cabe.** Cualquier entidad con `max_weight` admite dentro hasta ese peso, contando lo que ya contiene; si no cabe, el `TRANSFER` falla con `no_room`. Sin `max_weight` cabe todo. Dárselo a otro protagonista no mira su límite: solo cuenta el del que está activo. `validate` rechaza un `weight` o un `max_weight` que no sea un número.
 - El orden lo decide la regla E5 (§4.2): primero `priority`, después lo específica que es cada regla. Esto reemplaza la lógica `if/else` (PRD 4.3): basta con definir varias Hiper-Aristas con el mismo par `(verb, target)`.
 - `operators` se almacena como `list[dict]` en el dataclass porque los datos vienen de YAML. El motor los convierte a los tipos concretos (`TransferOp`, `TransformOp`, etc.) al ejecutarlos.
 
@@ -940,6 +941,7 @@ def execute_transfer(
       1. Si existe límite y entity.weight > player.max_weight → error_code: "not_portable" + data.
       2. Si existe límite y sum(inventory_items.weight) + entity.weight > player.max_weight → error_code: "too_heavy" + data.
       3. Si entity.portable == false → error: entidad no portable.
+    - Si to_container es cualquier otra cosa con max_weight y no cabe → error_code: "no_room" + data.
     - entity debe existir en from_container.
 
     Postcondiciones:
