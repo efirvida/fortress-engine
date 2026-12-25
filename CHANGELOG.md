@@ -5,6 +5,7 @@
 - The games are now in their own repository, `fortress-games`: La Fortaleza, and Zork
   I, II and III as one adventure. Here stay the worlds that explain and test the engine.
 - `credits` in `world.yaml`: whose the game is, shown before its first text.
+- Changing the look an interface keeps in the folder of a world does not outdate saves.
 - The map comparator knows the rooms of worlds that name their folders otherwise.
 - Large worlds load faster: a third less work with the thousands of rules of Zork.
 - The text of an episode's goal takes the same marks as a rule's, such as `{flag:points}`.

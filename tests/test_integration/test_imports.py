@@ -93,6 +93,21 @@ def test_changing_a_library_changes_the_world(world):  # noqa: F811
     assert loader.fingerprint() != before
 
 
+def test_what_an_interface_keeps_there_is_not_the_world(world):  # noqa: F811
+    loader = EntityLoader(str(world.path))
+    before = loader.fingerprint()
+    world.write("tui/skin.yaml", {"colors": {}})
+    world.write("tests/a.yaml", {})
+    assert loader.fingerprint() == before
+    known = {before}
+    for name in ("episode-01/rooms/new.yaml", "shared/new.yaml", "episodes/new.yaml"):
+        world.write(name, [] if "episodes" not in name else {
+            "id": "episode-07", "name": "Otro", "order": 7, "start_anchor": "casa",
+            "goal": {"conditions": []}, "carry_over": {}})
+        known.add(loader.fingerprint())
+    assert len(known) == 4
+
+
 def test_a_world_that_imports_std_can_be_copied_anywhere(tmp_path):
     copied = Path(shutil.copytree(FARO, tmp_path / "far" / "away"))
     assert yaml.safe_load((copied / "world.yaml").read_text())["imports"] == ["std/es"]
