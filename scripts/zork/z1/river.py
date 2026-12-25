@@ -47,7 +47,7 @@ for t_,pre in (('@none','(magic boat)\n'),(B,'')):
 rule('launch','What do you want to launch?','@none',free=True); rule('launch',"That's pretty weird.",'*')
 # Air.
 I_,P_='inflatable_boat','punctured_boat'; AIR='The boat inflates and appears seaworthy.'
-fill_=[mv(I_,None),mv(B,'@anchor')]; pump_=dict(instrument='pump',instrument_any=True)
+fill_=[mv(I_,None),mv(B,'@anchor')]; pump_=dict(instrument='pump')
 for v_ in ('inflate','fill'):
     for pre,k_,w_,p_ in (('',pump_,[],30),('(with the hand-held air pump)\n',{},[IN_HAND('pump')],20)):
         rule(v_,pre+'The boat must be on the ground to be inflated.',I_,[*w_,notin(I_,'@anchor')],p=p_+2,**k_)

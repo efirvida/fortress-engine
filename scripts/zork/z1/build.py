@@ -208,7 +208,7 @@ for v in ('@scene','examine'):
     for t_ in ('kitchen_table','attic_table','altar','pedestal'):
         rule(v,'{inside:@fresh}\nSitting on the {name} is:\n{inside:@listed|newest}',t_,p=13); rule(v,'{inside:@fresh}',t_,[ALLNEW],p=16)
     rule(v,'{inside:@fresh}\n{inside:@scene|newest}','kitchen_table',SURE,p=14)
-    rule(v,'Your collection of treasures consists of:\n{inside:@listed|newest}','trophy_case',p=13)
+    rule(v,'{inside:@fresh}\nYour collection of treasures consists of:\n{inside:@listed|newest}','trophy_case',p=13)
 rule('@scene','','trophy_case',[filled],p=14); rule('examine','The {name} is empty.','trophy_case',[filled],p=14)
 rule('examine','There\'s nothing on the {name}.','kitchen_table',[filled],p=17); rule('examine','There\'s nothing on the {name}.','attic_table',[filled],p=17)
 rule('@listed','','*',[has('@target','fresh',True)],p=9)
@@ -563,6 +563,7 @@ for v,t in START.items():
     rule(v,"You don't have the {name}.",'*',p=-1,context='*')
 pick('hello',["Hello.","Good day.","Nice weather we've been having lately.","Goodbye."],'@none')
 for v_ in ('give','drop','throw','put'): rule(v_,"You don't have that!",'@absent',p=9,free=True)
+rule('throw',"(at the you)\nYou don't have that!",'@absent',p=10,free=True,context='@none')
 ACTORS=('troll','cyclops','thief')
 rule('hello','It\'s a well known fact that only schizophrenics say "Hello" to a {name}.','*',p=-1)
 for a_ in ACTORS: rule('hello','The {name} bows his head to you in greeting.',a_)
@@ -655,6 +656,18 @@ rule('kiss',"I'd sooner kiss a pig.",'*',p=-1); rule('wake',"The {name} isn't sl
 for a_ in ACTORS: rule('wake',"He's wide awake, or haven't you noticed...",a_)
 rule('wait','Time passes...','@none',free=3); rule('xyzzy','A hollow voice says "Fool."','@none')
 rule('eat',"I don't think that the {name} would agree with you.",'*',p=-1)
+for t_,x_ in (('lunch','Thank you very much. It really hit the spot.'),('garlic',"What the heck! You won't make friends this way, but nobody around here is too friendly anyhow. Gulp!")):
+    rule('eat',"You're not holding that.",t_,p=8); rule('eat','(Taken)\n'+x_,t_,[isin(t_,'sandwich_bag'),isin('sandwich_bag','@anchor')],[mv(t_,None)],p=11); rule('eat','(Taken)\n'+x_,t_,[isin(t_,'@anchor')],[mv(t_,None)],p=10)
+    rule('eat',x_,t_,[{'or':[isin(t_,'player'),*({'and':[isin(t_,b_),isin(b_,'player')]} for b_ in ('sandwich_bag','large_bag','raised_basket'))]}],[mv(t_,None)],p=9)
+HURL="A terrific throw! The {name} hits you squarely in the head. Normally, this wouldn't do much damage, but by incredible mischance, you fall over backwards trying to duck, and break your neck, justice being swift and merciful in the Great Underground Empire."
+SMASH='The bottle hits the far wall and shatters.'
+rule('throw','Thrown.','*',[isin('@target','player')],[mv('*','@anchor')],p=1,context='*')
+for at_,pre_ in ((dict(context='@none'),'(at the you)\n'),(dict(context='me'),''),(dict(context='*'),None)):
+    p_=2 if pre_ is None else 5
+    if pre_ is not None:
+        rule('throw',pre_+"You don't have that!",'*',p=2,**at_); rule('throw',pre_+HURL,'*',[isin('@target','player')],[mv('*','@anchor'),setf('dying')],p=3,**at_)
+    rule('throw',(pre_ or '')+SMASH,'bottle',[isin('bottle','player')],[mv('bottle',None)],p=p_,**at_)
+    rule('throw',(pre_ or '')+SMASH+'\nThe water spills to the floor and evaporates.','bottle',[isin('bottle','player'),isin('water','bottle')],[mv('water',None),mv('bottle',None)],p=p_+1,**at_)
 exec((S/'words.py').read_text())
 save('talk')
 NO="You can't do that."

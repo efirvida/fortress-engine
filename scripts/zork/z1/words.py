@@ -82,7 +82,7 @@ for w_ in ARMS:
 # Swinging
 word('swing','Whoosh!','*',['thrust']); rule('swing',"I've known strange people, but fighting a {said_context}?",'*',context='*')
 # In, on, under and behind
-word('look in',"You can't look inside a {name}.",'*',['look inside','look with','examine in','examine on'])
+word('look in',"You can't look inside a {name}.",'*',['look inside','look through','look out','peer through','look with','examine in','examine on'])
 rule('climb','You can\'t do that!','*',p=-9); rule('climb in','You have a theory on how to board a {name}, perhaps?','*'); MORE['climb in']=[]; rule('look','','*',ops=[setf('look_again')])
 rule('look in','The {name} is closed.','*',[has('@target','reach_inside',False)],p=1)
 rule('look in','The {name} contains:\n{inside:@listed|newest}','*',[has('@target','reach_inside',True)],p=2)

@@ -74,8 +74,9 @@ rule('@tick','',ops=[setf('lit')],p=-70); rule('@tick','',when=[DARK],ops=[setf(
 rule('@tick','',when=[isin('player','lower_shaft'),on('lit'),off('light_shaft')],ops=[setf('light_shaft'),add('score',13)],p=-72)
 # Everything, one by one.
 ON_TOP=[o_['entity_id'] for o_ in objs if 'SURFACEBIT' in T.get(o_['entity_id'].upper().replace('_','-'),{}).get('FLAGS',[])]
-rule('@each take','','*',[has('@target','wanted',True),{'or':[isin('@target','@anchor'),*(isin('@target',t_) for t_ in ON_TOP)]}])
-for v_ in ('drop','put','give','throw'): rule('@each '+v_,'','*',[isin('@target','player'),notin('@target','void'),has('@target','takeable',True)])
+rule('@each take','','*',[has('@target','wanted',True),isin('@target','@context')],context='*')
+rule('@each take','','*',[has('@target','wanted',True),{'or':[isin('@target','@anchor'),*(isin('@target',t_) for t_ in ON_TOP)]}],context='@none')
+for v_ in ('drop','put','give'): rule('@each '+v_,'','*',[isin('@target','player'),notin('@target','void'),has('@target','takeable',True)])
 rule('take',"There's nothing here you can take.",'@all')
-for v_ in ('drop','throw'): rule(v_,"You don't have that!",'@all')
+rule('drop',"You don't have that!",'@all'); rule('throw','(at the you)\nYou can\'t use multiple direct objects with "throw".','@all')
 save('mine')

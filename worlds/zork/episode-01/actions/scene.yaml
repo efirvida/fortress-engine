@@ -435,6 +435,7 @@
     verb: '@scene'
     target: trophy_case
   output: |-
+    {inside:@fresh}
     Your collection of treasures consists of:
     {inside:@listed|newest}
 - hyper_edge_id: examine_28
@@ -562,6 +563,7 @@
     verb: examine
     target: trophy_case
   output: |-
+    {inside:@fresh}
     Your collection of treasures consists of:
     {inside:@listed|newest}
 - hyper_edge_id: scene_38

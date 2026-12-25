@@ -11709,29 +11709,33 @@
     target: '@absent'
   output: You don't have that!
   time_passes: false
-- hyper_edge_id: hello_731
-  name: hello_731
+- hyper_edge_id: throw_731
+  name: throw_731
+  priority: 10
+  clique:
+    subject: player
+    verb: throw
+    target: '@absent'
+    context: '@none'
+  output: |-
+    (at the you)
+    You don't have that!
+  time_passes: false
+- hyper_edge_id: hello_732
+  name: hello_732
   priority: -1
   clique:
     subject: player
     verb: hello
     target: '*'
   output: It's a well known fact that only schizophrenics say "Hello" to a {name}.
-- hyper_edge_id: hello_732
-  name: hello_732
-  priority: 0
-  clique:
-    subject: player
-    verb: hello
-    target: troll
-  output: The {name} bows his head to you in greeting.
 - hyper_edge_id: hello_733
   name: hello_733
   priority: 0
   clique:
     subject: player
     verb: hello
-    target: cyclops
+    target: troll
   output: The {name} bows his head to you in greeting.
 - hyper_edge_id: hello_734
   name: hello_734
@@ -11739,10 +11743,18 @@
   clique:
     subject: player
     verb: hello
+    target: cyclops
+  output: The {name} bows his head to you in greeting.
+- hyper_edge_id: hello_735
+  name: hello_735
+  priority: 0
+  clique:
+    subject: player
+    verb: hello
     target: thief
   output: The {name} bows his head to you in greeting.
-- hyper_edge_id: jump_735
-  name: jump_735
+- hyper_edge_id: jump_736
+  name: jump_736
   priority: 0
   clique:
     subject: player
@@ -11754,8 +11766,8 @@
     op: lte
     value: 15
   output: Very good. Now you can go to the second grade.
-- hyper_edge_id: jump_736
-  name: jump_736
+- hyper_edge_id: jump_737
+  name: jump_737
   priority: 0
   clique:
     subject: player
@@ -11771,8 +11783,8 @@
     op: lte
     value: 30
   output: Are you enjoying yourself?
-- hyper_edge_id: jump_737
-  name: jump_737
+- hyper_edge_id: jump_738
+  name: jump_738
   priority: 0
   clique:
     subject: player
@@ -11788,8 +11800,8 @@
     op: lte
     value: 45
   output: Wheeeeeeeeee!!!!!
-- hyper_edge_id: jump_738
-  name: jump_738
+- hyper_edge_id: jump_739
+  name: jump_739
   priority: 0
   clique:
     subject: player
@@ -11801,8 +11813,8 @@
     op: gt
     value: 45
   output: Do you expect me to applaud?
-- hyper_edge_id: kick_739
-  name: kick_739
+- hyper_edge_id: kick_740
+  name: kick_740
   priority: -1
   clique:
     subject: player
@@ -11814,8 +11826,8 @@
     op: lte
     value: 20
   output: Kicking the {name} doesn't seem to work.
-- hyper_edge_id: kick_740
-  name: kick_740
+- hyper_edge_id: kick_741
+  name: kick_741
   priority: -1
   clique:
     subject: player
@@ -11831,8 +11843,8 @@
     op: lte
     value: 40
   output: Kicking the {name} isn't notably helpful.
-- hyper_edge_id: kick_741
-  name: kick_741
+- hyper_edge_id: kick_742
+  name: kick_742
   priority: -1
   clique:
     subject: player
@@ -11844,8 +11856,8 @@
     op: gt
     value: 40
   output: Kicking the {name} has no effect.
-- hyper_edge_id: push_742
-  name: push_742
+- hyper_edge_id: push_743
+  name: push_743
   priority: -1
   clique:
     subject: player
@@ -11857,8 +11869,8 @@
     op: lte
     value: 20
   output: Pushing the {name} doesn't seem to work.
-- hyper_edge_id: push_743
-  name: push_743
+- hyper_edge_id: push_744
+  name: push_744
   priority: -1
   clique:
     subject: player
@@ -11874,8 +11886,8 @@
     op: lte
     value: 40
   output: Pushing the {name} isn't notably helpful.
-- hyper_edge_id: push_744
-  name: push_744
+- hyper_edge_id: push_745
+  name: push_745
   priority: -1
   clique:
     subject: player
@@ -11887,8 +11899,8 @@
     op: gt
     value: 40
   output: Pushing the {name} has no effect.
-- hyper_edge_id: rub_745
-  name: rub_745
+- hyper_edge_id: rub_746
+  name: rub_746
   priority: -1
   clique:
     subject: player
@@ -11900,8 +11912,8 @@
     op: lte
     value: 20
   output: Fiddling with the {name} doesn't seem to work.
-- hyper_edge_id: rub_746
-  name: rub_746
+- hyper_edge_id: rub_747
+  name: rub_747
   priority: -1
   clique:
     subject: player
@@ -11917,8 +11929,8 @@
     op: lte
     value: 40
   output: Fiddling with the {name} isn't notably helpful.
-- hyper_edge_id: rub_747
-  name: rub_747
+- hyper_edge_id: rub_748
+  name: rub_748
   priority: -1
   clique:
     subject: player
@@ -11930,8 +11942,8 @@
     op: gt
     value: 40
   output: Fiddling with the {name} has no effect.
-- hyper_edge_id: wave_748
-  name: wave_748
+- hyper_edge_id: wave_749
+  name: wave_749
   priority: -1
   clique:
     subject: player
@@ -11943,8 +11955,8 @@
     op: lte
     value: 20
   output: Waving the {name} doesn't seem to work.
-- hyper_edge_id: wave_749
-  name: wave_749
+- hyper_edge_id: wave_750
+  name: wave_750
   priority: -1
   clique:
     subject: player
@@ -11960,8 +11972,8 @@
     op: lte
     value: 40
   output: Waving the {name} isn't notably helpful.
-- hyper_edge_id: wave_750
-  name: wave_750
+- hyper_edge_id: wave_751
+  name: wave_751
   priority: -1
   clique:
     subject: player
@@ -11973,8 +11985,8 @@
     op: gt
     value: 40
   output: Waving the {name} has no effect.
-- hyper_edge_id: raise_751
-  name: raise_751
+- hyper_edge_id: raise_752
+  name: raise_752
   priority: -1
   clique:
     subject: player
@@ -11986,23 +11998,6 @@
     op: lte
     value: 20
   output: Playing in this way with the {name} doesn't seem to work.
-- hyper_edge_id: raise_752
-  name: raise_752
-  priority: -1
-  clique:
-    subject: player
-    verb: raise
-    target: '*'
-  when:
-  - type: flag_compare
-    flag: quip
-    op: gt
-    value: 20
-  - type: flag_compare
-    flag: quip
-    op: lte
-    value: 40
-  output: Playing in this way with the {name} isn't notably helpful.
 - hyper_edge_id: raise_753
   name: raise_753
   priority: -1
@@ -12014,10 +12009,27 @@
   - type: flag_compare
     flag: quip
     op: gt
+    value: 20
+  - type: flag_compare
+    flag: quip
+    op: lte
+    value: 40
+  output: Playing in this way with the {name} isn't notably helpful.
+- hyper_edge_id: raise_754
+  name: raise_754
+  priority: -1
+  clique:
+    subject: player
+    verb: raise
+    target: '*'
+  when:
+  - type: flag_compare
+    flag: quip
+    op: gt
     value: 40
   output: Playing in this way with the {name} has no effect.
-- hyper_edge_id: lower_754
-  name: lower_754
+- hyper_edge_id: lower_755
+  name: lower_755
   priority: -1
   clique:
     subject: player
@@ -12029,8 +12041,8 @@
     op: lte
     value: 20
   output: Playing in this way with the {name} doesn't seem to work.
-- hyper_edge_id: lower_755
-  name: lower_755
+- hyper_edge_id: lower_756
+  name: lower_756
   priority: -1
   clique:
     subject: player
@@ -12046,8 +12058,8 @@
     op: lte
     value: 40
   output: Playing in this way with the {name} isn't notably helpful.
-- hyper_edge_id: lower_756
-  name: lower_756
+- hyper_edge_id: lower_757
+  name: lower_757
   priority: -1
   clique:
     subject: player
@@ -12059,16 +12071,16 @@
     op: gt
     value: 40
   output: Playing in this way with the {name} has no effect.
-- hyper_edge_id: listen_757
-  name: listen_757
+- hyper_edge_id: listen_758
+  name: listen_758
   priority: -1
   clique:
     subject: player
     verb: listen
     target: '*'
   output: The {name} makes no sound.
-- hyper_edge_id: smell_758
-  name: smell_758
+- hyper_edge_id: smell_759
+  name: smell_759
   priority: -1
   clique:
     subject: player

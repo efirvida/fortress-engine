@@ -127,8 +127,10 @@ for t_ in ('@none','*'): rule('@any',"You can't even do that.",t_,[D],p=99,free=
 rule('pray','If you pray enough, your prayers may be answered.','@none'); rule('pray','','@none',ops=[tp('player','forest_1')],p=1,location='south_temple')
 # ---- mirrors
 for a_,b_ in ((1,2),(2,1)):
-    m_=f'mirror_{a_}'; to_=f'mirror_room_{b_}'
-    rule('rub','There is a rumble from deep within the earth and the room shakes.',m_,[off('mirror_mung')],[tp('player',to_),mv('eye',to_),setf('quake')],p=5)
+    m_=f'mirror_{a_}'
+    for from_,to_ in (('mirror_room_1','mirror_room_2'),('mirror_room_2','mirror_room_1')):  # the mirrors change rooms too
+        rule('rub','There is a rumble from deep within the earth and the room shakes.',m_,[off('mirror_mung')],[tp('player',to_),mv('eye',to_),setf('quake')],p=5,location=from_)
+    rule('look in','The mirror is broken into many pieces.',m_,[on('mirror_mung')],p=9); rule('look in','There is an ugly person staring back at you.',m_,p=8)
     rule('rub','You feel a faint tingling transmitted through the {said_instrument}.',m_,[off('mirror_mung')],p=6,instrument='*')
     rule('examine','The mirror is broken into many pieces.',m_,[on('mirror_mung')],p=9); rule('examine','There is an ugly person staring back at you.',m_,p=8)
     rule('take','The mirror is many times your size. Give up.',m_,p=5)
@@ -241,6 +243,7 @@ for t_ in (*BURNS,'book'): rule('turn on','If you wish to burn the {name}, you s
 spent=FL('oil','gte',385)
 rule('turn on',"A burned-out lamp won't light.",'lamp',[spent],p=9); rule('turn off','The lamp has already burned out.','lamp',[spent],p=9); rule('examine','The lamp has burned out.','lamp',[spent],p=12)
 rule('throw','The lamp has smashed into the floor, and the light has gone out.','lamp',[IN_HAND('lamp')],[mv('lamp',None),mv('broken_lamp','@anchor'),setf('gone_out')],p=15)
+rule('throw','(at the you)\nThe lamp has smashed into the floor, and the light has gone out.','lamp',[IN_HAND('lamp')],[mv('lamp',None),mv('broken_lamp','@anchor'),setf('gone_out')],p=16,context='@none')
 # ---- temple and Hades
 for v_,t_ in (('open','The book is already open to page 569.'),('close','As hard as you try, the book cannot be closed.'),('turn','Beside page 569, there is only one other page with any legible printing on it. Most of it is unreadable, but the subject seems to be the banishment of evil. Apparently, certain noises, lights, and prayers are efficacious in this regard.')): rule(v_,t_,'book',p=25)
 rule('open','The gold coffin opens.\n'+T['SCEPTRE']['FDESC'],'coffin',[has('coffin','reach_inside',False),isin('sceptre','coffin'),has('sceptre','fresh',True)],[chg('coffin','reach_inside',False,True)],p=7)
