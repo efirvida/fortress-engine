@@ -174,7 +174,7 @@ def _episode_problems(
         yield from _action_problems(he, known)
     verbs = {verb for verb, _ in seen}
     for he in loader.load_hyper_edges(ep.id):
-        for _, verb, _ in LISTING.findall(he.output or ""):
+        for _, verb, _ in LISTING.findall(f"{he.output}{he.refusal}"):
             if verb not in verbs - {TICK}:
                 yield (
                     f"action '{he.hyper_edge_id}' lists with '{verb}', "
@@ -216,6 +216,8 @@ def _action_problems(he: HyperEdge, known: set[str]) -> Iterator[str]:
         yield f"{label} is a {he.clique.verb} rule: it cannot have operators"
     if lists and he.time_passes is not True:
         yield f"{label} is a {he.clique.verb} rule: it cannot have 'time_passes'"
+    if lists and he.refusal is not None:
+        yield f"{label} is a {he.clique.verb} rule: it cannot have 'refusal'"
     named = {
         role
         for role, who in (
