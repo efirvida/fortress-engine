@@ -207,6 +207,7 @@
     description: ''
     has_kitchen_window: true
     has_chimney: true
+    has_stairs: true
     seen: false
     visited: false
     dim: false
@@ -217,6 +218,7 @@
   name: Attic
   components:
     description: This is the attic. The only exit is a stairway leading down.
+    has_stairs: true
     seen: false
     dark: true
     visited: false
@@ -228,6 +230,7 @@
   name: Living Room
   components:
     description: ''
+    has_stairs: true
     seen: false
     visited: false
     dim: false
@@ -239,6 +242,8 @@
   components:
     description: You are in a dark and damp cellar with a narrow passageway leading north, and a crawlway
       to the south. On the west is the bottom of a steep metal ramp which is unclimbable.
+    has_slide: true
+    has_stairs: true
     seen: false
     dark: true
     visited: false
@@ -276,6 +281,7 @@
   components:
     description: This is a narrow east-west passageway. There is a narrow stairway leading down at the
       north end of the room.
+    has_stairs: true
     seen: false
     dark: true
     visited: false
@@ -527,6 +533,7 @@
   name: Cyclops Room
   components:
     description: ''
+    has_stairs: true
     seen: false
     dark: true
     visited: false
@@ -551,6 +558,8 @@
   components:
     description: This is a large room, whose east wall is solid granite. A number of discarded bags, which
       crumble at your touch, are scattered about on the floor. There is an exit down a staircase.
+    has_stairs: true
+    has_granite_wall: true
     seen: false
     dark: true
     visited: false
@@ -614,6 +623,7 @@
   name: Deep Canyon
   components:
     description: ''
+    has_stairs: true
     seen: false
     dark: true
     visited: false
@@ -638,6 +648,7 @@
   name: Loud Room
   components:
     description: ''
+    has_stairs: true
     seen: false
     dark: true
     visited: false
@@ -662,6 +673,7 @@
     description: A chasm runs southwest to northeast and the path follows it. You are on the south side
       of the chasm, where a crack opens into a passage.
     has_crack: true
+    has_stairs: true
     has_chasm: true
     seen: false
     dark: true
@@ -685,6 +697,7 @@
   name: Torch Room
   components:
     description: ''
+    has_stairs: true
     seen: false
     dark: true
     visited: false
@@ -698,6 +711,8 @@
     description: This is the north end of a large temple. On the east wall is an ancient inscription,
       probably a prayer in a long-forgotten language. Below the prayer is a staircase leading down. The
       west wall is solid granite. The exit to the north end of the room is through huge marble pillars.
+    has_stairs: true
+    has_granite_wall: true
     seen: false
     visited: false
     dim: false
@@ -721,6 +736,7 @@
   components:
     description: This is a room which looks like an Egyptian tomb. There is an ascending staircase to
       the west.
+    has_stairs: true
     seen: false
     dark: true
     visited: false
@@ -753,6 +769,7 @@
   name: Cave
   components:
     description: This is a tiny cave with entrances west and north, and a staircase leading down.
+    has_stairs: true
     seen: false
     dark: true
     visited: false
@@ -765,6 +782,7 @@
   components:
     description: This is a tiny cave with entrances west and north, and a dark, forbidding staircase leading
       down.
+    has_stairs: true
     seen: false
     dark: true
     visited: false
@@ -823,6 +841,7 @@
   components:
     description: This is an ancient room, long under water. There is an exit to the south and a staircase
       leading up.
+    has_stairs: true
     seen: false
     dark: true
     visited: false
@@ -885,6 +904,7 @@
   components:
     description: ''
     has_global_water: true
+    has_stairs: true
     has_lake: true
     seen: false
     dark: true
@@ -970,6 +990,217 @@
     dim: false
     dull: true
   spatial_anchor: null
+- entity_id: mine_entrance
+  type: room
+  name: Mine Entrance
+  components:
+    description: You are standing at the entrance of what might have been a coal mine. The shaft enters
+      the west wall, and there is another exit on the south end of the room.
+    seen: false
+    dark: true
+    visited: false
+    dim: true
+    dull: true
+  spatial_anchor: null
+- entity_id: squeeky_room
+  type: room
+  name: Squeaky Room
+  components:
+    description: You are in a small room. Strange squeaky sounds may be heard coming from the passage
+      at the north end. You may also escape to the east.
+    seen: false
+    dark: true
+    visited: false
+    dim: true
+    dull: true
+  spatial_anchor: null
+- entity_id: bat_room
+  type: room
+  name: Bat Room
+  components:
+    description: You are in a small room which has doors only to the east and south.
+    seen: false
+    dark: true
+    visited: false
+    dim: true
+    dull: true
+  spatial_anchor: null
+- entity_id: shaft_room
+  type: room
+  name: Shaft Room
+  components:
+    description: This is a large room, in the middle of which is a small shaft descending through the
+      floor into darkness below. To the west and the north are exits from this room. Constructed over
+      the top of the shaft is a metal framework to which a heavy iron chain is attached.
+    has_chain: true
+    seen: false
+    dark: true
+    visited: false
+    dim: true
+    dull: true
+  spatial_anchor: null
+- entity_id: smelly_room
+  type: room
+  name: Smelly Room
+  components:
+    description: This is a small nondescript room. However, from the direction of a small descending staircase
+      a foul odor can be detected. To the south is a narrow tunnel.
+    has_stairs: true
+    has_gas: true
+    seen: false
+    dark: true
+    visited: false
+    dim: true
+    dull: true
+  spatial_anchor: null
+- entity_id: gas_room
+  type: room
+  name: Gas Room
+  components:
+    description: This is a small room which smells strongly of coal gas. There is a short climb up some
+      stairs and a narrow tunnel leading east.
+    has_stairs: true
+    has_gas: true
+    seen: false
+    dark: true
+    visited: false
+    dim: true
+    dull: true
+  spatial_anchor: null
+- entity_id: ladder_top
+  type: room
+  name: Ladder Top
+  components:
+    description: This is a very small room. In the corner is a rickety wooden ladder, leading downward.
+      It might be safe to descend. There is also a staircase leading upward.
+    has_ladder: true
+    has_stairs: true
+    seen: false
+    dark: true
+    visited: false
+    dim: true
+    dull: true
+  spatial_anchor: null
+- entity_id: ladder_bottom
+  type: room
+  name: Ladder Bottom
+  components:
+    description: This is a rather wide room. On one side is the bottom of a narrow wooden ladder. To the
+      west and the south are passages leaving the room.
+    has_ladder: true
+    seen: false
+    dark: true
+    visited: false
+    dim: true
+    dull: true
+  spatial_anchor: null
+- entity_id: dead_end_5
+  type: room
+  name: Dead End
+  components:
+    description: You have come to a dead end in the mine.
+    seen: false
+    dark: true
+    visited: false
+    dim: true
+    dull: true
+  spatial_anchor: null
+- entity_id: timber_room
+  type: room
+  name: Timber Room
+  components:
+    description: This is a long and narrow passage, which is cluttered with broken timbers. A wide passage
+      comes from the east and turns at the west end of the room into a very narrow passageway. From the
+      west comes a strong draft.
+    seen: false
+    dark: true
+    visited: false
+    dim: true
+    dull: true
+  spatial_anchor: null
+- entity_id: lower_shaft
+  type: room
+  name: Drafty Room
+  components:
+    description: This is a small drafty room in which is the bottom of a long shaft. To the south is a
+      passageway and to the east a very narrow passage. In the shaft can be seen a heavy iron chain.
+    has_chain: true
+    seen: false
+    dark: true
+    visited: false
+    dim: true
+    dull: true
+  spatial_anchor: null
+- entity_id: machine_room
+  type: room
+  name: Machine Room
+  components:
+    description: ''
+    seen: false
+    dark: true
+    visited: false
+    dim: true
+    dull: true
+  spatial_anchor: null
+- entity_id: mine_1
+  type: room
+  name: Coal Mine
+  components:
+    description: This is a nondescript part of a coal mine.
+    seen: false
+    dark: true
+    visited: false
+    dim: true
+    dull: true
+  spatial_anchor: null
+- entity_id: mine_2
+  type: room
+  name: Coal Mine
+  components:
+    description: This is a nondescript part of a coal mine.
+    seen: false
+    dark: true
+    visited: false
+    dim: true
+    dull: true
+  spatial_anchor: null
+- entity_id: mine_3
+  type: room
+  name: Coal Mine
+  components:
+    description: This is a nondescript part of a coal mine.
+    seen: false
+    dark: true
+    visited: false
+    dim: true
+    dull: true
+  spatial_anchor: null
+- entity_id: mine_4
+  type: room
+  name: Coal Mine
+  components:
+    description: This is a nondescript part of a coal mine.
+    seen: false
+    dark: true
+    visited: false
+    dim: true
+    dull: true
+  spatial_anchor: null
+- entity_id: slide_room
+  type: room
+  name: Slide Room
+  components:
+    description: This is a small chamber, which appears to have been part of a coal mine. On the south
+      wall of the chamber the letters "Granite Wall" are etched in the rock. To the east is a long passage,
+      and there is a steep metal slide twisting downward. To the north is a small opening.
+    has_slide: true
+    has_granite_wall: true
+    seen: false
+    dark: true
+    visited: false
+    dim: true
+    dull: true
+  spatial_anchor: null
 - entity_id: sandy_cave
   type: room
   name: Sandy Cave
@@ -988,145 +1219,6 @@
       The beach is narrow due to the presence of the White Cliffs. The river canyon opens here and sunlight
       shines in from above. A rainbow crosses over the falls to the east and a narrow path continues to
       the southwest.
-    seen: false
-    visited: false
-    dim: true
-    dull: true
-  spatial_anchor: null
-- entity_id: mine_entrance
-  type: room
-  name: Mine Entrance
-  components:
-    description: You are standing at the entrance of what might have been a coal mine. The shaft enters
-      the west wall, and there is another exit on the south end of the room.
-    seen: false
-    visited: false
-    dim: true
-    dull: true
-  spatial_anchor: null
-- entity_id: squeeky_room
-  type: room
-  name: Squeaky Room
-  components:
-    description: You are in a small room. Strange squeaky sounds may be heard coming from the passage
-      at the north end. You may also escape to the east.
-    seen: false
-    visited: false
-    dim: true
-    dull: true
-  spatial_anchor: null
-- entity_id: shaft_room
-  type: room
-  name: Shaft Room
-  components:
-    description: This is a large room, in the middle of which is a small shaft descending through the
-      floor into darkness below. To the west and the north are exits from this room. Constructed over
-      the top of the shaft is a metal framework to which a heavy iron chain is attached.
-    seen: false
-    visited: false
-    dim: true
-    dull: true
-  spatial_anchor: null
-- entity_id: smelly_room
-  type: room
-  name: Smelly Room
-  components:
-    description: This is a small nondescript room. However, from the direction of a small descending staircase
-      a foul odor can be detected. To the south is a narrow tunnel.
-    seen: false
-    visited: false
-    dim: true
-    dull: true
-  spatial_anchor: null
-- entity_id: ladder_top
-  type: room
-  name: Ladder Top
-  components:
-    description: This is a very small room. In the corner is a rickety wooden ladder, leading downward.
-      It might be safe to descend. There is also a staircase leading upward.
-    seen: false
-    visited: false
-    dim: true
-    dull: true
-  spatial_anchor: null
-- entity_id: ladder_bottom
-  type: room
-  name: Ladder Bottom
-  components:
-    description: This is a rather wide room. On one side is the bottom of a narrow wooden ladder. To the
-      west and the south are passages leaving the room.
-    seen: false
-    visited: false
-    dim: true
-    dull: true
-  spatial_anchor: null
-- entity_id: dead_end_5
-  type: room
-  name: Dead End
-  components:
-    description: You have come to a dead end in the mine.
-    seen: false
-    visited: false
-    dim: true
-    dull: true
-  spatial_anchor: null
-- entity_id: machine_room
-  type: room
-  name: Machine Room
-  components:
-    description: ''
-    seen: false
-    visited: false
-    dim: true
-    dull: true
-  spatial_anchor: null
-- entity_id: mine_1
-  type: room
-  name: Coal Mine
-  components:
-    description: This is a nondescript part of a coal mine.
-    seen: false
-    visited: false
-    dim: true
-    dull: true
-  spatial_anchor: null
-- entity_id: mine_2
-  type: room
-  name: Coal Mine
-  components:
-    description: This is a nondescript part of a coal mine.
-    seen: false
-    visited: false
-    dim: true
-    dull: true
-  spatial_anchor: null
-- entity_id: mine_3
-  type: room
-  name: Coal Mine
-  components:
-    description: This is a nondescript part of a coal mine.
-    seen: false
-    visited: false
-    dim: true
-    dull: true
-  spatial_anchor: null
-- entity_id: mine_4
-  type: room
-  name: Coal Mine
-  components:
-    description: This is a nondescript part of a coal mine.
-    seen: false
-    visited: false
-    dim: true
-    dull: true
-  spatial_anchor: null
-- entity_id: slide_room
-  type: room
-  name: Slide Room
-  components:
-    description: This is a small chamber, which appears to have been part of a coal mine. On the south
-      wall of the chamber the letters "Granite Wall" are etched in the rock. To the east is a long passage,
-      and there is a steep metal slide twisting downward. To the north is a small opening.
     seen: false
     visited: false
     dim: true

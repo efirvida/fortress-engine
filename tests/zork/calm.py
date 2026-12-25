@@ -5,6 +5,7 @@ compared order by order.  ``python -m tests.zork.calm [name ...]`` looks for the
 seeds of the walks where chance still has a say.
 """
 
+import re
 import sys
 
 from fortress_engine.engine.session import build_session
@@ -15,6 +16,11 @@ ARMED = (
     "s,e,open window,in,take bottle,open bottle,w,take lamp,take sword,"
     "turn on lamp,e,u,take rope,d,w,move rug,open trap door,d,n"
 ).split(",")
+
+AGAIN = "Now, let's take a look here..."
+
+# These need garlic instead of the bottle.
+MINERS = {"the bat", "the ladder", "the machine", "the torch", "the match", "the basket"}
 
 # name: (seed of the original, our seed, orders from the troll's room)
 WALKS = {
@@ -94,6 +100,50 @@ WALKS = {
         drop rope,drop bottle,s,s,look,e,take painting,look,n,look,
         read manual,take manual,u,drop manual,drop sword,u,look,d,
         drop painting,d,w,d"""),
+    "everything": (1, 1, """
+        drop all,take sword and lamp,drop sword and lamp,take all,
+        take all,look,drop all"""),
+    "the bat": (1, 1, """
+        drop rope,e,e,e,echo,u,e,n,n,take screwdriver,s,s,s,sw,s,s,
+        s,rub mirror,n,w,read granite wall,take granite wall,examine slide,n,
+        w,n,look,examine bat,take bat,attack bat with sword,talk to bat,
+        break bat with sword,take jade,e,look,take chain,examine chain,
+        raise chain,take basket,examine basket,put screwdriver in basket,
+        put sword in basket,look,lower basket,look,take basket,
+        put lamp in basket,examine basket,look in basket,raise basket,
+        examine basket,open basket,close basket,look in basket,open basket,
+        take sword,take screwdriver,d,n,smell gas,smell odor,examine gas,
+        climb stairs,d,take bracelet,look,u"""),
+    "the ladder": (1, 1, """
+        drop rope,e,e,e,echo,u,e,n,n,take screwdriver,s,s,s,sw,s,s,
+        s,rub mirror,n,w,n,w,n,e,n,d,e,ne,se,sw,d,look,
+        examine ladder,climb ladder,d,climb ladder,d,s,take coal,n,w,
+        take timber,look,w,drop all,w,look,e,take lamp,w,take screwdriver,
+        w,look,e,drop screwdriver,w,look"""),
+    "the machine": (1, 1, """
+        drop sword,e,e,e,echo,u,e,n,n,take screwdriver,s,s,s,sw,s,se,
+        e,tie rope to railing,d,take torch,s,s,d,n,rub mirror,n,w,n,w,
+        n,e,put screwdriver in basket,put torch in basket,lower basket,n,d,
+        take bracelet,e,ne,se,sw,d,d,s,take coal,n,u,u,n,e,s,n,u,s,
+        raise basket,put coal in basket,lower basket,n,d,e,ne,se,sw,d,d,
+        w,drop all,w,score,look,take torch,take coal,take screwdriver,s,
+        look,examine machine,take machine,close machine,open machine,
+        open machine,turn switch,turn switch with torch,turn on machine,
+        put coal in machine,look,turn switch with screwdriver,close lid,
+        turn switch with torch,turn switch with screwdriver,look,open lid,look,
+        take diamond,put torch in machine,close machine,look"""),
+    "the torch": (1, 1, """
+        drop sword,e,e,se,e,tie rope to railing,d,take torch,s,s,d,n,
+        rub mirror,n,w,n,w,n,e,n,d,look"""),
+    "the match": (1, 1, """
+        drop sword,drop rope,e,e,e,echo,u,e,n,take matches,n,take tube,
+        open tube,squeeze tube,s,s,s,sw,s,s,s,rub mirror,n,w,n,w,n,e,
+        n,light match,wait,wait,d,light match"""),
+    "the basket": (1, 1, """
+        drop sword,drop rope,e,e,e,echo,u,e,n,n,take screwdriver,
+        take wrench,s,s,s,sw,s,s,s,rub mirror,n,w,n,w,n,e,
+        put wrench in basket,put screwdriver in basket,put lamp in basket,
+        lower basket,look,raise basket,raise basket,take lamp,look"""),
 }
 
 
@@ -120,7 +170,17 @@ def _clock(z: Zork) -> int:
     raise LookupError("the clock")
 
 
-def theirs(seed: int):
+def heard(text: str) -> list[str]:
+    """The lines of *text*, but for how many moves were made.
+
+    Where a death leaves one's things is a matter of luck.
+    """
+    told_ = lines(re.sub(r"in \d+ moves", "in some moves", text))
+    dead = [i for i, line in enumerate(told_) if line.startswith(AGAIN)]
+    return told_[:dead[0]] if dead else told_
+
+
+def theirs(seed: int, before=ARMED):
     """Return the original, calm, as something that answers orders."""
     z = Zork(1, seed)
     z.put(_clock(z) + 12, 0)
@@ -132,17 +192,17 @@ def theirs(seed: int):
 
     def play(order: str) -> list[str]:
         assert not z.over
-        return lines(z.play(order))
+        return heard(z.play(order))
 
-    for order in ARMED:
+    for order in before:
         play(order)
     return play
 
 
-def ours(seed: int, world=WORLD):
+def ours(seed: int, before=ARMED):
     """Return our game, calm, as something that answers orders."""
     said: list[str] = []
-    session = build_session(world, output=said.append, seed=seed)
+    session = build_session(WORLD, output=said.append, seed=seed)
     for one in ("troll", "axe", "thief", "prowler"):
         session.state.entities[one].spatial_anchor = None
     for flag in ("troll_flag", "thief_off", "thief_dead"):
@@ -151,15 +211,23 @@ def ours(seed: int, world=WORLD):
     def play(order: str) -> list[str]:
         said.clear()
         session.orchestrator.execute_turn(order)
-        return lines("\n".join(said))
+        return heard("\n".join(said))
 
-    for order in ARMED:
+    for order in before:
         play(order)
     return play
 
 
 def orders(name: str) -> list[str]:
     return [o.strip() for o in WALKS[name][2].split(",")]
+
+
+def armed(name: str) -> list[str]:
+    """What comes before the walk *name*."""
+    if name not in MINERS:
+        return ARMED
+    return [{"take bottle": "open sack", "open bottle": "take garlic"}.get(o, o)
+            for o in ARMED]
 
 
 def told(play, name: str) -> list[tuple[str, list[str]]]:
@@ -170,7 +238,8 @@ def find(name: str, most: int = 40) -> tuple[int, int] | None:
     """Return two seeds with which both games tell the same."""
     seen: list = []
     for seed in range(1, most):
-        seen.append((told(theirs(seed), name), told(ours(seed), name)))
+        seen.append(tuple(
+            told(game(seed, armed(name)), name) for game in (theirs, ours)))
         for i, (one, _) in enumerate(seen, 1):
             for j, (_, other) in enumerate(seen, 1):
                 if one == other:

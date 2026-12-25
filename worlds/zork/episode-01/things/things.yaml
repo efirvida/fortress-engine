@@ -9,6 +9,7 @@
     fresh: false
     weight: 25
     readable: false
+    wanted: true
   spatial_anchor: grating_clearing
 - entity_id: nest
   type: thing
@@ -22,6 +23,7 @@
     fresh: true
     weight: 5
     readable: false
+    wanted: true
     reach_inside: true
     opens: false
   spatial_anchor: up_a_tree
@@ -40,6 +42,7 @@
     fresh: true
     weight: 5
     readable: false
+    wanted: true
     reach_inside: false
     opens: false
   spatial_anchor: nest
@@ -57,6 +60,7 @@
     fresh: true
     weight: 5
     readable: false
+    wanted: true
   spatial_anchor: egg
 - entity_id: broken_egg
   type: thing
@@ -69,6 +73,7 @@
     fresh: false
     weight: 5
     readable: false
+    wanted: true
     reach_inside: true
     opens: false
   spatial_anchor: null
@@ -87,6 +92,7 @@
     fresh: true
     weight: 5
     readable: false
+    wanted: true
   spatial_anchor: broken_egg
 - entity_id: mailbox
   type: thing
@@ -99,6 +105,7 @@
     portable: false
     fresh: false
     readable: false
+    wanted: true
     reach_inside: false
     opens: true
   spatial_anchor: west_of_house
@@ -117,6 +124,7 @@
 
       ZORK is a game of adventure, danger, and low cunning. In it you will explore some of the most amazing territory ever seen by mortals. No computer should be without one!"
     readable: true
+    wanted: true
   spatial_anchor: mailbox
 - entity_id: kitchen_table
   type: thing
@@ -130,6 +138,7 @@
     hidden: true
     fresh: false
     readable: false
+    wanted: false
     reach_inside: true
     opens: false
   spatial_anchor: kitchen
@@ -145,6 +154,7 @@
     fresh: true
     weight: 5
     readable: false
+    wanted: true
     reach_inside: true
     opens: false
     position: 1
@@ -161,6 +171,7 @@
     fresh: false
     weight: 4
     readable: false
+    wanted: true
   spatial_anchor: bottle
 - entity_id: sandwich_bag
   type: thing
@@ -175,6 +186,7 @@
     fresh: true
     weight: 9
     readable: false
+    wanted: true
     reach_inside: false
     opens: true
     position: 2
@@ -190,6 +202,7 @@
     fresh: false
     weight: 5
     readable: false
+    wanted: true
     position: 1
   spatial_anchor: sandwich_bag
 - entity_id: garlic
@@ -203,6 +216,7 @@
     fresh: false
     weight: 4
     readable: false
+    wanted: true
     position: 0
   spatial_anchor: sandwich_bag
 - entity_id: trophy_case
@@ -217,6 +231,7 @@
     hidden: true
     fresh: false
     readable: false
+    wanted: true
     reach_inside: true
     opens: true
   spatial_anchor: living_room
@@ -232,6 +247,7 @@
     fresh: true
     weight: 30
     readable: false
+    wanted: true
     position: 1
   spatial_anchor: living_room
 - entity_id: lamp
@@ -246,6 +262,7 @@
     fresh: true
     weight: 15
     readable: false
+    wanted: true
     light: false
     position: 2
   spatial_anchor: living_room
@@ -261,6 +278,7 @@
     hidden: true
     fresh: false
     readable: false
+    wanted: true
   spatial_anchor: living_room
 - entity_id: trap_door
   type: thing
@@ -274,6 +292,7 @@
     hidden: true
     fresh: false
     readable: false
+    wanted: false
   spatial_anchor: null
 - entity_id: attic_table
   type: thing
@@ -287,6 +306,7 @@
     hidden: true
     fresh: false
     readable: false
+    wanted: false
     reach_inside: true
     opens: false
   spatial_anchor: attic
@@ -302,6 +322,7 @@
     fresh: true
     weight: 5
     readable: false
+    wanted: true
   spatial_anchor: attic_table
 - entity_id: rope
   type: thing
@@ -315,6 +336,7 @@
     fresh: true
     weight: 10
     readable: false
+    wanted: true
     hidden: false
   spatial_anchor: attic
 - entity_id: troll
@@ -328,6 +350,7 @@
     portable: false
     fresh: false
     readable: false
+    wanted: true
     reach_inside: true
     opens: false
   spatial_anchor: troll_room
@@ -343,6 +366,7 @@
     fresh: false
     weight: 25
     readable: false
+    wanted: true
   spatial_anchor: troll
 - entity_id: cyclops
   type: thing
@@ -356,6 +380,7 @@
     hidden: true
     fresh: false
     readable: false
+    wanted: true
   spatial_anchor: cyclops_room
 - entity_id: bones
   type: thing
@@ -369,6 +394,7 @@
     hidden: true
     fresh: false
     readable: false
+    wanted: true
   spatial_anchor: maze_5
 - entity_id: burned_out_lantern
   type: thing
@@ -382,6 +408,7 @@
     fresh: true
     weight: 20
     readable: false
+    wanted: true
     position: 2
   spatial_anchor: maze_5
 - entity_id: bag_of_coins
@@ -396,6 +423,7 @@
     fresh: false
     weight: 15
     readable: false
+    wanted: true
     position: 4
   spatial_anchor: maze_5
 - entity_id: rusty_knife
@@ -410,6 +438,7 @@
     fresh: true
     weight: 20
     readable: false
+    wanted: true
     position: 1
   spatial_anchor: maze_5
 - entity_id: keys
@@ -423,6 +452,7 @@
     fresh: false
     weight: 10
     readable: false
+    wanted: true
     position: 3
   spatial_anchor: maze_5
 - entity_id: chalice
@@ -436,6 +466,7 @@
     fresh: false
     weight: 10
     readable: false
+    wanted: true
     reach_inside: false
     opens: true
   spatial_anchor: treasure_room
@@ -451,6 +482,7 @@
     portable: false
     fresh: false
     readable: false
+    wanted: true
     reach_inside: true
     opens: false
   spatial_anchor: null
@@ -466,6 +498,7 @@
     fresh: false
     weight: 10
     readable: false
+    wanted: true
   spatial_anchor: thief
 - entity_id: large_bag
   type: thing
@@ -480,6 +513,7 @@
     hidden: true
     fresh: false
     readable: false
+    wanted: true
   spatial_anchor: thief
 - entity_id: bell
   type: thing
@@ -492,6 +526,7 @@
     fresh: false
     weight: 5
     readable: false
+    wanted: true
   spatial_anchor: north_temple
 - entity_id: book
   type: thing
@@ -516,6 +551,7 @@
       Unto the land of the dead shalt thou be sent at last.
       Surely thou shalt repent of thy cunning.
     readable: true
+    wanted: true
     reach_inside: false
     opens: false
   spatial_anchor: altar
@@ -531,6 +567,7 @@
     fresh: true
     weight: 10
     readable: false
+    wanted: true
     light: true
   spatial_anchor: south_temple
 - entity_id: hot_bell
@@ -544,6 +581,7 @@
     portable: false
     fresh: false
     readable: false
+    wanted: true
   spatial_anchor: null
 - entity_id: ghosts
   type: thing
@@ -557,6 +595,7 @@
     hidden: true
     fresh: false
     readable: false
+    wanted: false
   spatial_anchor: entrance_to_hades
 - entity_id: match
   type: thing
@@ -580,6 +619,7 @@
 
       GUE Tech can't promise these fantastic results to everyone. But when you earn your degree from GUE Tech, your future will be brighter.
     readable: true
+    wanted: true
     light: false
   spatial_anchor: dam_lobby
 - entity_id: guide
@@ -607,6 +647,7 @@
       \ you on a guided tour of the facilities:\n\n        1) You start your tour here in the Dam Lobby.\
       \ You will notice on your right that...."
     readable: true
+    wanted: true
   spatial_anchor: dam_lobby
 - entity_id: bolt
   type: thing
@@ -620,6 +661,7 @@
     hidden: true
     fresh: false
     readable: false
+    wanted: true
   spatial_anchor: dam_room
 - entity_id: bubble
   type: thing
@@ -633,6 +675,7 @@
     hidden: true
     fresh: false
     readable: false
+    wanted: true
   spatial_anchor: dam_room
 - entity_id: blue_button
   type: thing
@@ -646,6 +689,7 @@
     hidden: true
     fresh: false
     readable: false
+    wanted: false
   spatial_anchor: maintenance_room
 - entity_id: red_button
   type: thing
@@ -659,6 +703,7 @@
     hidden: true
     fresh: false
     readable: false
+    wanted: false
   spatial_anchor: maintenance_room
 - entity_id: brown_button
   type: thing
@@ -672,6 +717,7 @@
     hidden: true
     fresh: false
     readable: false
+    wanted: false
   spatial_anchor: maintenance_room
 - entity_id: yellow_button
   type: thing
@@ -685,6 +731,7 @@
     hidden: true
     fresh: false
     readable: false
+    wanted: false
   spatial_anchor: maintenance_room
 - entity_id: tool_chest
   type: thing
@@ -697,6 +744,7 @@
     portable: false
     fresh: false
     readable: false
+    wanted: true
     reach_inside: true
     opens: false
     position: 4
@@ -712,6 +760,7 @@
     fresh: false
     weight: 5
     readable: false
+    wanted: true
     position: 3
   spatial_anchor: maintenance_room
 - entity_id: wrench
@@ -725,6 +774,7 @@
     fresh: false
     weight: 10
     readable: false
+    wanted: true
     position: 1
   spatial_anchor: maintenance_room
 - entity_id: tube
@@ -739,6 +789,7 @@
     weight: 5
     text: "---> Frobozz Magic Gunk Company <---\n\t  All-Purpose Gunk"
     readable: true
+    wanted: true
     reach_inside: false
     opens: true
     position: 2
@@ -754,6 +805,7 @@
     fresh: false
     weight: 6
     readable: false
+    wanted: true
   spatial_anchor: tube
 - entity_id: leak
   type: thing
@@ -767,6 +819,7 @@
     hidden: true
     fresh: false
     readable: false
+    wanted: false
   spatial_anchor: null
 - entity_id: dam
   type: thing
@@ -780,6 +833,7 @@
     hidden: true
     fresh: false
     readable: false
+    wanted: true
   spatial_anchor: dam_room
 - entity_id: control_panel
   type: thing
@@ -793,6 +847,7 @@
     hidden: true
     fresh: false
     readable: false
+    wanted: false
   spatial_anchor: dam_room
 - entity_id: trunk
   type: thing
@@ -806,6 +861,7 @@
     fresh: true
     weight: 35
     readable: false
+    wanted: true
   spatial_anchor: deep
 - entity_id: pump
   type: thing
@@ -818,6 +874,7 @@
     fresh: false
     weight: 5
     readable: false
+    wanted: true
   spatial_anchor: reservoir_north
 - entity_id: trident
   type: thing
@@ -831,6 +888,7 @@
     fresh: true
     weight: 20
     readable: false
+    wanted: true
   spatial_anchor: atlantis_room
 - entity_id: mirror_1
   type: thing
@@ -844,6 +902,7 @@
     hidden: true
     fresh: false
     readable: false
+    wanted: true
   spatial_anchor: mirror_room_1
 - entity_id: mirror_2
   type: thing
@@ -857,6 +916,7 @@
     hidden: true
     fresh: false
     readable: false
+    wanted: true
   spatial_anchor: mirror_room_2
 - entity_id: pedestal
   type: thing
@@ -870,6 +930,7 @@
     hidden: true
     fresh: false
     readable: false
+    wanted: false
     reach_inside: true
     opens: false
   spatial_anchor: torch_room
@@ -885,6 +946,7 @@
     fresh: true
     weight: 20
     readable: false
+    wanted: true
     light: true
   spatial_anchor: pedestal
 - entity_id: railing
@@ -899,6 +961,7 @@
     hidden: true
     fresh: false
     readable: false
+    wanted: false
   spatial_anchor: dome_room
 - entity_id: altar
   type: thing
@@ -912,6 +975,7 @@
     hidden: true
     fresh: false
     readable: false
+    wanted: false
     reach_inside: true
     opens: false
   spatial_anchor: south_temple
@@ -931,6 +995,7 @@
       final verse consigns trespassers to the land of the dead. All evidence indicates that the beliefs
       of the ancient Zorkers were obscure.
     readable: true
+    wanted: false
   spatial_anchor: north_temple
 - entity_id: coffin
   type: thing
@@ -943,6 +1008,7 @@
     fresh: false
     weight: 55
     readable: false
+    wanted: true
     reach_inside: false
     opens: true
   spatial_anchor: egypt_room
@@ -959,6 +1025,7 @@
     fresh: true
     weight: 3
     readable: false
+    wanted: true
   spatial_anchor: coffin
 - entity_id: engravings
   type: thing
@@ -975,6 +1042,7 @@
       are excerpts illustrating the major religious tenets of that time. Unfortunately, a later age seems
       to have considered them blasphemous and just as skillfully excised them.
     readable: true
+    wanted: false
   spatial_anchor: engravings_cave
 - entity_id: bar
   type: thing
@@ -987,6 +1055,7 @@
     fresh: false
     weight: 20
     readable: false
+    wanted: true
   spatial_anchor: loud_room
 - entity_id: skull
   type: thing
@@ -1001,6 +1070,7 @@
     fresh: true
     weight: 5
     readable: false
+    wanted: true
   spatial_anchor: land_of_living_dead
 - entity_id: inflatable_boat
   type: thing
@@ -1013,6 +1083,7 @@
     fresh: false
     weight: 20
     readable: false
+    wanted: true
   spatial_anchor: dam_base
 - entity_id: broken_lamp
   type: thing
@@ -1025,6 +1096,7 @@
     fresh: false
     weight: 5
     readable: false
+    wanted: true
   spatial_anchor: null
 - entity_id: painting
   type: thing
@@ -1039,6 +1111,7 @@
     fresh: true
     weight: 15
     readable: false
+    wanted: true
   spatial_anchor: gallery
 - entity_id: owners_manual
   type: thing
@@ -1056,7 +1129,160 @@
 
       You are the privileged owner of ZORK I: The Great Underground Empire, a self-contained and self-maintaining universe. If used and maintained in accordance with normal operating practices for small universes, ZORK will provide many months of trouble-free operation.
     readable: true
+    wanted: true
   spatial_anchor: studio
+- entity_id: lowered_basket
+  type: thing
+  name: basket
+  components:
+    aliases:
+    - lowered cage dumbwaiter basket
+    takeable: false
+    here: From the chain is suspended a basket.
+    portable: false
+    fresh: false
+    readable: false
+    wanted: true
+  spatial_anchor: lower_shaft
+- entity_id: raised_basket
+  type: thing
+  name: basket
+  components:
+    aliases:
+    - cage dumbwaiter basket
+    takeable: false
+    here: At the end of the chain is a basket.
+    portable: false
+    fresh: false
+    readable: false
+    wanted: true
+    reach_inside: true
+    opens: false
+    shut: false
+  spatial_anchor: shaft_room
+- entity_id: bat
+  type: thing
+  name: bat
+  components:
+    aliases:
+    - vampire deranged bat vampire
+    takeable: false
+    here: There is a bat here.
+    portable: false
+    fresh: false
+    readable: false
+    wanted: true
+    position: 2
+  spatial_anchor: bat_room
+- entity_id: timbers
+  type: thing
+  name: broken timber
+  components:
+    aliases:
+    - wooden broken timbers pile
+    takeable: true
+    here: There is a broken timber here.
+    fresh: false
+    weight: 50
+    readable: false
+    wanted: true
+  spatial_anchor: timber_room
+- entity_id: diamond
+  type: thing
+  name: huge diamond
+  components:
+    aliases:
+    - huge enormous diamond treasure
+    takeable: true
+    here: There is an enormous diamond (perfectly cut) here.
+    fresh: false
+    weight: 5
+    readable: false
+    wanted: true
+  spatial_anchor: null
+- entity_id: jade
+  type: thing
+  name: jade figurine
+  components:
+    aliases:
+    - exquisite jade figurine treasure
+    takeable: true
+    here: There is an exquisite jade figurine here.
+    fresh: false
+    weight: 10
+    readable: false
+    wanted: true
+    position: 1
+  spatial_anchor: bat_room
+- entity_id: machine
+  type: thing
+  name: machine
+  components:
+    aliases:
+    - machine pdp10 dryer lid
+    takeable: false
+    here: There is a machine here.
+    portable: false
+    hidden: true
+    fresh: false
+    readable: false
+    wanted: true
+    reach_inside: false
+    opens: true
+  spatial_anchor: machine_room
+- entity_id: gunk
+  type: thing
+  name: small piece of vitreous slag
+  components:
+    aliases:
+    - small vitreous gunk piece slag
+    takeable: true
+    here: There is a small piece of vitreous slag here.
+    fresh: false
+    weight: 10
+    readable: false
+    wanted: true
+  spatial_anchor: null
+- entity_id: bracelet
+  type: thing
+  name: sapphire-encrusted bracelet
+  components:
+    aliases:
+    - sapphire bracelet jewel sapphire treasure
+    takeable: true
+    here: There is a sapphire-encrusted bracelet here.
+    fresh: false
+    weight: 10
+    readable: false
+    wanted: true
+  spatial_anchor: gas_room
+- entity_id: coal
+  type: thing
+  name: small pile of coal
+  components:
+    aliases:
+    - small coal pile heap
+    takeable: true
+    here: There is a small pile of coal here.
+    fresh: false
+    weight: 20
+    readable: false
+    wanted: true
+  spatial_anchor: dead_end_5
+- entity_id: machine_switch
+  type: thing
+  name: switch
+  components:
+    aliases:
+    - switch
+    takeable: false
+    here: There is a switch here.
+    portable: false
+    hidden: true
+    fresh: false
+    readable: false
+    wanted: false
+  spatial_anchor: machine_room
 - entity_id: trap_door_below
   type: thing
   name: trap door
@@ -1069,6 +1295,7 @@
     hidden: true
     fresh: false
     readable: false
+    wanted: false
   spatial_anchor: cellar
 - entity_id: white_house
   type: thing
@@ -1082,6 +1309,7 @@
     hidden: true
     fresh: false
     readable: false
+    wanted: false
   spatial_anchor: west_of_house
 - entity_id: board
   type: thing
@@ -1095,6 +1323,7 @@
     hidden: true
     fresh: false
     readable: false
+    wanted: false
   spatial_anchor: west_of_house
 - entity_id: forest
   type: thing
@@ -1108,6 +1337,7 @@
     hidden: true
     fresh: false
     readable: false
+    wanted: false
   spatial_anchor: west_of_house
 - entity_id: tree
   type: thing
@@ -1121,6 +1351,7 @@
     hidden: true
     fresh: false
     readable: false
+    wanted: false
   spatial_anchor: null
 - entity_id: boarded_window
   type: thing
@@ -1134,6 +1365,7 @@
     hidden: true
     fresh: false
     readable: false
+    wanted: false
   spatial_anchor: null
 - entity_id: kitchen_window
   type: thing
@@ -1147,6 +1379,7 @@
     hidden: true
     fresh: false
     readable: false
+    wanted: false
   spatial_anchor: null
 - entity_id: climbable_cliff
   type: thing
@@ -1160,6 +1393,7 @@
     hidden: true
     fresh: false
     readable: false
+    wanted: false
   spatial_anchor: null
 - entity_id: bodies
   type: thing
@@ -1173,6 +1407,7 @@
     hidden: true
     fresh: false
     readable: false
+    wanted: true
   spatial_anchor: null
 - entity_id: global_water
   type: thing
@@ -1186,6 +1421,7 @@
     fresh: false
     hidden: true
     readable: false
+    wanted: false
   spatial_anchor: null
 - entity_id: crack
   type: thing
@@ -1199,6 +1435,7 @@
     hidden: true
     fresh: false
     readable: false
+    wanted: false
   spatial_anchor: null
 - entity_id: chimney
   type: thing
@@ -1212,6 +1449,63 @@
     hidden: true
     fresh: false
     readable: false
+    wanted: false
+  spatial_anchor: null
+- entity_id: stairs
+  type: thing
+  name: stairs
+  components:
+    aliases:
+    - stone dark marble forbidding steep stairs steps staircase stairway
+    takeable: false
+    here: There is a stairs here.
+    portable: false
+    hidden: true
+    fresh: false
+    readable: false
+    wanted: false
+  spatial_anchor: null
+- entity_id: ladder
+  type: thing
+  name: wooden ladder
+  components:
+    aliases:
+    - wooden rickety narrow ladder
+    takeable: false
+    here: There is a wooden ladder here.
+    portable: false
+    hidden: true
+    fresh: false
+    readable: false
+    wanted: false
+  spatial_anchor: null
+- entity_id: slide
+  type: thing
+  name: chute
+  components:
+    aliases:
+    - steep metal twisting chute ramp slide
+    takeable: false
+    here: There is a chute here.
+    portable: false
+    fresh: false
+    hidden: true
+    readable: false
+    wanted: false
+  spatial_anchor: null
+- entity_id: granite_wall
+  type: thing
+  name: granite wall
+  components:
+    aliases:
+    - granite wall
+    takeable: false
+    here: There is a granite wall here.
+    portable: false
+    fresh: false
+    hidden: true
+    readable: false
+    wanted: false
   spatial_anchor: null
 - entity_id: grate
   type: thing
@@ -1225,6 +1519,7 @@
     hidden: true
     fresh: false
     readable: false
+    wanted: false
   spatial_anchor: grating_room
 - entity_id: prowler
   type: marker
@@ -1247,6 +1542,15 @@
 - entity_id: deep
   type: marker
   name: (deep)
+  components:
+    portable: false
+    hidden: true
+    takeable: false
+    fresh: false
+  spatial_anchor: null
+- entity_id: void
+  type: marker
+  name: (void)
   components:
     portable: false
     hidden: true
@@ -1321,6 +1625,30 @@
     here: ''
     aliases:
     - paint
+  spatial_anchor: null
+- entity_id: chain
+  type: thing
+  name: chain
+  components:
+    portable: false
+    hidden: true
+    takeable: false
+    fresh: false
+    here: ''
+    aliases:
+    - chain
+  spatial_anchor: null
+- entity_id: gas
+  type: thing
+  name: gas
+  components:
+    portable: false
+    hidden: true
+    takeable: false
+    fresh: false
+    here: ''
+    aliases:
+    - gas odor
   spatial_anchor: null
 - entity_id: halo
   type: marker
