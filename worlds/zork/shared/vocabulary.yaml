@@ -145,8 +145,25 @@ verbs:
   pull:
   - tug
   - yank
-  inflate: []
+  inflate:
+  - pump up
+  - blow up
   deflate: []
+  board:
+  - embark
+  - get in
+  - get into
+  - sit in
+  disembark:
+  - get out
+  - get off
+  - get up
+  launch: []
+  dig:
+  - excavate
+  - dig in
+  wind:
+  - wind up
 stopwords:
 - the
 - a
@@ -191,6 +208,7 @@ all_words:
 - all
 - everything
 directions:
+  land: []
   north:
   - n
   south:

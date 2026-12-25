@@ -1,5 +1,5 @@
-- hyper_edge_id: turn_on_143
-  name: turn_on_143
+- hyper_edge_id: turn_on_150
+  name: turn_on_150
   priority: 1
   clique:
     subject: player
@@ -11,8 +11,8 @@
     component: light
     value: true
   output: It is already on.
-- hyper_edge_id: turn_on_144
-  name: turn_on_144
+- hyper_edge_id: turn_on_151
+  name: turn_on_151
   priority: 0
   clique:
     subject: player
@@ -30,8 +30,8 @@
     old_value: false
     new_value: true
   output: The brass lantern is now on.
-- hyper_edge_id: turn_on_145
-  name: turn_on_145
+- hyper_edge_id: turn_on_152
+  name: turn_on_152
   priority: 2
   clique:
     subject: player
@@ -54,16 +54,16 @@
     flag: look_again
     value: true
   output: The brass lantern is now on.
-- hyper_edge_id: turn_on_146
-  name: turn_on_146
+- hyper_edge_id: turn_on_153
+  name: turn_on_153
   priority: -3
   clique:
     subject: player
     verb: turn on
     target: '*'
   output: You can't turn that on.
-- hyper_edge_id: turn_off_147
-  name: turn_off_147
+- hyper_edge_id: turn_off_154
+  name: turn_off_154
   priority: 1
   clique:
     subject: player
@@ -84,24 +84,24 @@
     flag: light_out
     value: true
   output: The brass lantern is now off.
-- hyper_edge_id: turn_off_148
-  name: turn_off_148
+- hyper_edge_id: turn_off_155
+  name: turn_off_155
   priority: 0
   clique:
     subject: player
     verb: turn off
     target: lamp
   output: It is already off.
-- hyper_edge_id: turn_off_149
-  name: turn_off_149
+- hyper_edge_id: turn_off_156
+  name: turn_off_156
   priority: -1
   clique:
     subject: player
     verb: turn off
     target: '*'
   output: You can't turn that off.
-- hyper_edge_id: tick_150
-  name: tick_150
+- hyper_edge_id: tick_157
+  name: tick_157
   priority: 41000
   clique:
     verb: '@tick'
@@ -122,12 +122,13 @@
     old_value: false
     new_value: true
   output: |-
-    {name}
+    {name}{contents:@aboard}
     {description}{contents:@room}
     {contents:@fresh}
     {contents:@scene|newest}
-- hyper_edge_id: tick_151
-  name: tick_151
+    {contents:@vessel}
+- hyper_edge_id: tick_158
+  name: tick_158
   priority: 40000
   clique:
     verb: '@tick'
@@ -139,12 +140,13 @@
     flag: look_again
     value: false
   output: |-
-    {name}
+    {name}{contents:@aboard}
     {description}{contents:@room}
     {contents:@fresh}
     {contents:@scene|newest}
-- hyper_edge_id: tick_152
-  name: tick_152
+    {contents:@vessel}
+- hyper_edge_id: tick_159
+  name: tick_159
   priority: 41000
   clique:
     verb: '@tick'
@@ -158,8 +160,8 @@
     flag: light_out
     value: false
   output: It is now pitch black.
-- hyper_edge_id: tick_153
-  name: tick_153
+- hyper_edge_id: tick_160
+  name: tick_160
   priority: 40000
   clique:
     verb: '@tick'

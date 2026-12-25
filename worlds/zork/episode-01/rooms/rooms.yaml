@@ -2,7 +2,7 @@
   type: room
   name: West of House
   components:
-    description: You are standing in an open field west of a white house, with a boarded front door.
+    description: ''
     has_white_house: true
     has_board: true
     has_forest: true
@@ -60,6 +60,7 @@
   components:
     description: This is a forest, with trees in all directions. To the east, there appears to be sunlight.
     has_tree: true
+    has_songbird: true
     has_white_house: true
     has_forest: true
     seen: false
@@ -73,6 +74,7 @@
   components:
     description: This is a dimly lit forest, with large trees all around.
     has_tree: true
+    has_songbird: true
     has_white_house: true
     has_forest: true
     seen: false
@@ -86,6 +88,7 @@
   components:
     description: This is a dimly lit forest, with large trees all around.
     has_tree: true
+    has_songbird: true
     has_white_house: true
     has_forest: true
     seen: false
@@ -112,6 +115,7 @@
     description: This is a path winding through a dimly lit forest. The path heads north-south here. One
       particularly large tree with some low branches stands at the edge of the path.
     has_tree: true
+    has_songbird: true
     has_white_house: true
     has_forest: true
     seen: false
@@ -127,6 +131,7 @@
       branch above you is above your reach.
     has_tree: true
     has_forest: true
+    has_songbird: true
     has_white_house: true
     seen: false
     visited: false
@@ -151,6 +156,7 @@
     description: You are in a small clearing in a well marked forest path that extends to the east and
       west.
     has_tree: true
+    has_songbird: true
     has_white_house: true
     has_forest: true
     seen: false
@@ -169,6 +175,8 @@
       from a great dark cavern. To the west and south can be seen an immense forest, stretching for miles
       around. A path leads northwest. It is possible to climb down into the canyon from here.
     has_climbable_cliff: true
+    has_river: true
+    has_rainbow: true
     seen: false
     visited: false
     dim: false
@@ -182,6 +190,7 @@
       that the main flow from Aragain Falls twists along a passage which it is impossible for you to enter.
       Below you is the canyon bottom. Above you is more cliff, which appears climbable.
     has_climbable_cliff: true
+    has_river: true
     seen: false
     visited: false
     dim: false
@@ -195,6 +204,7 @@
       part of the runoff of Aragain Falls flows by below. To the north is a narrow path.
     has_global_water: true
     has_climbable_cliff: true
+    has_river: true
     seen: false
     visited: false
     dim: false
@@ -985,6 +995,7 @@
       The river Frigid is flowing by here. Along the river are the White Cliffs which seem to form giant
       walls stretching from north to south along the shores of the river as it winds its way downstream.'
     has_global_water: true
+    has_river: true
     seen: false
     visited: false
     dim: false
@@ -1201,14 +1212,179 @@
     dim: true
     dull: true
   spatial_anchor: null
+- entity_id: stone_barrow
+  type: room
+  name: Stone Barrow
+  components:
+    description: You are standing in front of a massive barrow of stone. In the east face is a huge stone
+      door which is open. You cannot see into the dark of the tomb.
+    seen: false
+    visited: false
+    dim: false
+    dull: true
+  spatial_anchor: null
+- entity_id: river_1
+  type: room
+  name: Frigid River
+  components:
+    description: You are on the Frigid River in the vicinity of the Dam. The river flows quietly here.
+      There is a landing on the west shore.
+    has_global_water: true
+    has_river: true
+    seen: false
+    visited: false
+    dim: false
+    dull: true
+  spatial_anchor: null
+- entity_id: river_2
+  type: room
+  name: Frigid River
+  components:
+    description: The river turns a corner here making it impossible to see the Dam. The White Cliffs loom
+      on the east bank and large rocks prevent landing on the west.
+    has_global_water: true
+    has_river: true
+    seen: false
+    dark: true
+    visited: false
+    dim: true
+    dull: true
+  spatial_anchor: null
+- entity_id: river_3
+  type: room
+  name: Frigid River
+  components:
+    description: The river descends here into a valley. There is a narrow beach on the west shore below
+      the cliffs. In the distance a faint rumbling can be heard.
+    has_global_water: true
+    has_river: true
+    seen: false
+    dark: true
+    visited: false
+    dim: true
+    dull: true
+  spatial_anchor: null
+- entity_id: white_cliffs_north
+  type: room
+  name: White Cliffs Beach
+  components:
+    description: You are on a narrow strip of beach which runs along the base of the White Cliffs. There
+      is a narrow path heading south along the Cliffs and a tight passage leading west into the cliffs
+      themselves.
+    has_global_water: true
+    has_white_cliff: true
+    has_river: true
+    seen: false
+    dark: true
+    visited: false
+    dim: true
+    dull: true
+  spatial_anchor: null
+- entity_id: white_cliffs_south
+  type: room
+  name: White Cliffs Beach
+  components:
+    description: You are on a rocky, narrow strip of beach beside the Cliffs. A narrow path leads north
+      along the shore.
+    has_global_water: true
+    has_white_cliff: true
+    has_river: true
+    seen: false
+    dark: true
+    visited: false
+    dim: true
+    dull: true
+  spatial_anchor: null
+- entity_id: river_4
+  type: room
+  name: Frigid River
+  components:
+    description: The river is running faster here and the sound ahead appears to be that of rushing water.
+      On the east shore is a sandy beach. A small area of beach can also be seen below the cliffs on the
+      west shore.
+    has_global_water: true
+    has_river: true
+    seen: false
+    dark: true
+    visited: false
+    dim: true
+    dull: true
+  spatial_anchor: null
+- entity_id: river_5
+  type: room
+  name: Frigid River
+  components:
+    description: The sound of rushing water is nearly unbearable here. On the east shore is a large landing
+      area.
+    has_global_water: true
+    has_river: true
+    seen: false
+    visited: false
+    dim: false
+    dull: true
+  spatial_anchor: null
+- entity_id: shore
+  type: room
+  name: Shore
+  components:
+    description: You are on the east shore of the river. The water here seems somewhat treacherous. A
+      path travels from north to south here, the south end quickly turning around a sharp corner.
+    has_global_water: true
+    has_river: true
+    seen: false
+    visited: false
+    dim: false
+    dull: true
+  spatial_anchor: null
+- entity_id: sandy_beach
+  type: room
+  name: Sandy Beach
+  components:
+    description: You are on a large sandy beach on the east shore of the river, which is flowing quickly
+      by. A path runs beside the river to the south here, and a passage is partially buried in sand to
+      the northeast.
+    has_global_water: true
+    has_river: true
+    seen: false
+    dark: true
+    visited: false
+    dim: true
+    dull: true
+  spatial_anchor: null
 - entity_id: sandy_cave
   type: room
   name: Sandy Cave
   components:
     description: This is a sand-filled cave whose exit is to the southwest.
     seen: false
+    dark: true
     visited: false
     dim: true
+    dull: true
+  spatial_anchor: null
+- entity_id: aragain_falls
+  type: room
+  name: Aragain Falls
+  components:
+    description: ''
+    has_global_water: true
+    has_river: true
+    has_rainbow: true
+    seen: false
+    visited: false
+    dim: false
+    dull: true
+  spatial_anchor: null
+- entity_id: on_rainbow
+  type: room
+  name: On the Rainbow
+  components:
+    description: You are on top of a rainbow (I bet you never thought you would walk on a rainbow), with
+      a magnificent view of the Falls. The rainbow travels east-west here.
+    has_rainbow: true
+    seen: false
+    visited: false
+    dim: false
     dull: true
   spatial_anchor: null
 - entity_id: end_of_rainbow
@@ -1219,8 +1395,24 @@
       The beach is narrow due to the presence of the White Cliffs. The river canyon opens here and sunlight
       shines in from above. A rainbow crosses over the falls to the east and a narrow path continues to
       the southwest.
+    has_global_water: true
+    has_rainbow: true
+    has_river: true
     seen: false
     visited: false
-    dim: true
+    dim: false
+    dull: true
+  spatial_anchor: null
+- entity_id: inside_the_barrow
+  type: room
+  name: Inside the Barrow
+  components:
+    description: |-
+      As you enter the barrow, the door closes inexorably behind you. Around you it is dark, but ahead is an enormous cavern, brightly lit. Through its center runs a wide stream. Spanning the stream is a small wooden footbridge, and beyond a path leads into a dark tunnel. Above the bridge, floating in the air, is a large sign. It reads:  All ye who stand before this bridge have completed a great and perilous adventure which has tested your wit and courage. You have mastered the first part of the ZORK trilogy. Those who pass over this bridge must be prepared to undertake an even greater adventure that will severely test your skill and bravery!
+
+      The ZORK trilogy continues with "ZORK II: The Wizard of Frobozz" and is completed in "ZORK III: The Dungeon Master."
+    seen: false
+    visited: false
+    dim: false
     dull: true
   spatial_anchor: null

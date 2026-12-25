@@ -1,5 +1,5 @@
-- hyper_edge_id: room_3646
-  name: room_3646
+- hyper_edge_id: room_4038
+  name: room_4038
   priority: 1
   clique:
     subject: player
@@ -15,8 +15,8 @@
     which is reminiscent of a clothes dryer. On its face is a switch which is labelled "START". The switch
     does not appear to be manipulable by any human hand (unless the fingers are about 1/16 by 1/4 inch).
     On the front of the machine is a large lid, which is open.
-- hyper_edge_id: room_3647
-  name: room_3647
+- hyper_edge_id: room_4039
+  name: room_4039
   priority: 0
   clique:
     subject: player
@@ -27,8 +27,8 @@
     which is reminiscent of a clothes dryer. On its face is a switch which is labelled "START". The switch
     does not appear to be manipulable by any human hand (unless the fingers are about 1/16 by 1/4 inch).
     On the front of the machine is a large lid, which is closed.
-- hyper_edge_id: scene_3648
-  name: scene_3648
+- hyper_edge_id: scene_4040
+  name: scene_4040
   priority: 20
   clique:
     subject: player
@@ -44,16 +44,16 @@
       room: '@anchor'
   output: In the corner of the room on the ceiling is a large vampire bat who is obviously deranged and
     holding his nose.
-- hyper_edge_id: scene_3649
-  name: scene_3649
+- hyper_edge_id: scene_4041
+  name: scene_4041
   priority: 19
   clique:
     subject: player
     verb: '@scene'
     target: bat
   output: A large vampire bat, hanging from the ceiling, swoops down at you!
-- hyper_edge_id: tick_3650
-  name: tick_3650
+- hyper_edge_id: tick_4042
+  name: tick_4042
   priority: 54000
   clique:
     verb: '@tick'
@@ -91,8 +91,8 @@
         Fweep!
 
     The bat grabs you by the scruff of your neck and lifts you away....
-- hyper_edge_id: tick_3651
-  name: tick_3651
+- hyper_edge_id: tick_4043
+  name: tick_4043
   priority: 53500
   clique:
     verb: '@tick'
@@ -129,17 +129,18 @@
     flag: drop
     roll: 8
   output: |
-    {name}
+    {name}{contents:@aboard}
     {description}{contents:@room}
     {contents:@fresh}
     {contents:@scene|newest}
+    {contents:@vessel}
         Fweep!
         Fweep!
         Fweep!
 
     The bat grabs you by the scruff of your neck and lifts you away....
-- hyper_edge_id: tick_3652
-  name: tick_3652
+- hyper_edge_id: tick_4044
+  name: tick_4044
   priority: 53000
   clique:
     verb: '@tick'
@@ -171,17 +172,18 @@
     flag: drop
     roll: 8
   output: |
-    {name}
+    {name}{contents:@aboard}
     {description}{contents:@room}
     {contents:@fresh}
     {contents:@scene|newest}
+    {contents:@vessel}
         Fweep!
         Fweep!
         Fweep!
 
     The bat grabs you by the scruff of your neck and lifts you away....
-- hyper_edge_id: tick_3653
-  name: tick_3653
+- hyper_edge_id: tick_4045
+  name: tick_4045
   priority: 52900
   clique:
     verb: '@tick'
@@ -203,8 +205,8 @@
     flag: snatched
     value: false
   output: ''
-- hyper_edge_id: tick_3654
-  name: tick_3654
+- hyper_edge_id: tick_4046
+  name: tick_4046
   priority: 52900
   clique:
     verb: '@tick'
@@ -226,8 +228,8 @@
     flag: snatched
     value: false
   output: ''
-- hyper_edge_id: tick_3655
-  name: tick_3655
+- hyper_edge_id: tick_4047
+  name: tick_4047
   priority: 52900
   clique:
     verb: '@tick'
@@ -249,8 +251,8 @@
     flag: snatched
     value: false
   output: ''
-- hyper_edge_id: tick_3656
-  name: tick_3656
+- hyper_edge_id: tick_4048
+  name: tick_4048
   priority: 52900
   clique:
     verb: '@tick'
@@ -272,8 +274,8 @@
     flag: snatched
     value: false
   output: ''
-- hyper_edge_id: tick_3657
-  name: tick_3657
+- hyper_edge_id: tick_4049
+  name: tick_4049
   priority: 52900
   clique:
     verb: '@tick'
@@ -295,8 +297,8 @@
     flag: snatched
     value: false
   output: ''
-- hyper_edge_id: tick_3658
-  name: tick_3658
+- hyper_edge_id: tick_4050
+  name: tick_4050
   priority: 52900
   clique:
     verb: '@tick'
@@ -318,8 +320,8 @@
     flag: snatched
     value: false
   output: ''
-- hyper_edge_id: tick_3659
-  name: tick_3659
+- hyper_edge_id: tick_4051
+  name: tick_4051
   priority: 52900
   clique:
     verb: '@tick'
@@ -341,8 +343,8 @@
     flag: snatched
     value: false
   output: ''
-- hyper_edge_id: tick_3660
-  name: tick_3660
+- hyper_edge_id: tick_4052
+  name: tick_4052
   priority: 52900
   clique:
     verb: '@tick'
@@ -364,16 +366,16 @@
     flag: snatched
     value: false
   output: ''
-- hyper_edge_id: take_3661
-  name: take_3661
+- hyper_edge_id: take_4053
+  name: take_4053
   priority: 40
   clique:
     subject: player
     verb: take
     target: bat
   output: You can't reach him; he's on the ceiling.
-- hyper_edge_id: take_3662
-  name: take_3662
+- hyper_edge_id: take_4054
+  name: take_4054
   priority: 41
   clique:
     subject: player
@@ -399,8 +401,8 @@
         Fweep!
 
     The bat grabs you by the scruff of your neck and lifts you away....
-- hyper_edge_id: attack_3663
-  name: attack_3663
+- hyper_edge_id: attack_4055
+  name: attack_4055
   priority: 40
   clique:
     subject: player
@@ -409,8 +411,8 @@
     instrument: '*'
     instrument_any: true
   output: You can't reach him; he's on the ceiling.
-- hyper_edge_id: attack_3664
-  name: attack_3664
+- hyper_edge_id: attack_4056
+  name: attack_4056
   priority: 41
   clique:
     subject: player
@@ -438,8 +440,8 @@
         Fweep!
 
     The bat grabs you by the scruff of your neck and lifts you away....
-- hyper_edge_id: break_3665
-  name: break_3665
+- hyper_edge_id: break_4057
+  name: break_4057
   priority: 40
   clique:
     subject: player
@@ -448,8 +450,8 @@
     instrument: '*'
     instrument_any: true
   output: You can't reach him; he's on the ceiling.
-- hyper_edge_id: break_3666
-  name: break_3666
+- hyper_edge_id: break_4058
+  name: break_4058
   priority: 41
   clique:
     subject: player
@@ -477,8 +479,8 @@
         Fweep!
 
     The bat grabs you by the scruff of your neck and lifts you away....
-- hyper_edge_id: talk_3667
-  name: talk_3667
+- hyper_edge_id: talk_4059
+  name: talk_4059
   priority: 40
   clique:
     subject: player
@@ -492,8 +494,8 @@
         Fweep!
 
     The bat pauses for a moment, perhaps thinking that you should reread the manual.
-- hyper_edge_id: tick_3668
-  name: tick_3668
+- hyper_edge_id: tick_4060
+  name: tick_4060
   priority: -90000
   clique:
     verb: '@tick'
@@ -510,8 +512,8 @@
     entity: white_house
     to_container: '@anchor'
   output: ''
-- hyper_edge_id: tick_3669
-  name: tick_3669
+- hyper_edge_id: tick_4061
+  name: tick_4061
   priority: -90000
   clique:
     verb: '@tick'
@@ -528,8 +530,8 @@
     entity: board
     to_container: '@anchor'
   output: ''
-- hyper_edge_id: tick_3670
-  name: tick_3670
+- hyper_edge_id: tick_4062
+  name: tick_4062
   priority: -90000
   clique:
     verb: '@tick'
@@ -546,8 +548,8 @@
     entity: forest
     to_container: '@anchor'
   output: ''
-- hyper_edge_id: tick_3671
-  name: tick_3671
+- hyper_edge_id: tick_4063
+  name: tick_4063
   priority: -90000
   clique:
     verb: '@tick'
@@ -564,8 +566,8 @@
     entity: tree
     to_container: '@anchor'
   output: ''
-- hyper_edge_id: tick_3672
-  name: tick_3672
+- hyper_edge_id: tick_4064
+  name: tick_4064
   priority: -90000
   clique:
     verb: '@tick'
@@ -582,8 +584,8 @@
     entity: boarded_window
     to_container: '@anchor'
   output: ''
-- hyper_edge_id: tick_3673
-  name: tick_3673
+- hyper_edge_id: tick_4065
+  name: tick_4065
   priority: -90000
   clique:
     verb: '@tick'
@@ -600,8 +602,8 @@
     entity: kitchen_window
     to_container: '@anchor'
   output: ''
-- hyper_edge_id: tick_3674
-  name: tick_3674
+- hyper_edge_id: tick_4066
+  name: tick_4066
   priority: -90000
   clique:
     verb: '@tick'
@@ -618,8 +620,8 @@
     entity: climbable_cliff
     to_container: '@anchor'
   output: ''
-- hyper_edge_id: tick_3675
-  name: tick_3675
+- hyper_edge_id: tick_4067
+  name: tick_4067
   priority: -90000
   clique:
     verb: '@tick'
@@ -636,8 +638,8 @@
     entity: bodies
     to_container: '@anchor'
   output: ''
-- hyper_edge_id: tick_3676
-  name: tick_3676
+- hyper_edge_id: tick_4068
+  name: tick_4068
   priority: -90000
   clique:
     verb: '@tick'
@@ -654,8 +656,8 @@
     entity: global_water
     to_container: '@anchor'
   output: ''
-- hyper_edge_id: tick_3677
-  name: tick_3677
+- hyper_edge_id: tick_4069
+  name: tick_4069
   priority: -90000
   clique:
     verb: '@tick'
@@ -672,8 +674,8 @@
     entity: crack
     to_container: '@anchor'
   output: ''
-- hyper_edge_id: tick_3678
-  name: tick_3678
+- hyper_edge_id: tick_4070
+  name: tick_4070
   priority: -90000
   clique:
     verb: '@tick'
@@ -690,8 +692,8 @@
     entity: chimney
     to_container: '@anchor'
   output: ''
-- hyper_edge_id: tick_3679
-  name: tick_3679
+- hyper_edge_id: tick_4071
+  name: tick_4071
   priority: -90000
   clique:
     verb: '@tick'
@@ -708,8 +710,8 @@
     entity: stairs
     to_container: '@anchor'
   output: ''
-- hyper_edge_id: tick_3680
-  name: tick_3680
+- hyper_edge_id: tick_4072
+  name: tick_4072
   priority: -90000
   clique:
     verb: '@tick'
@@ -726,8 +728,8 @@
     entity: ladder
     to_container: '@anchor'
   output: ''
-- hyper_edge_id: tick_3681
-  name: tick_3681
+- hyper_edge_id: tick_4073
+  name: tick_4073
   priority: -90000
   clique:
     verb: '@tick'
@@ -744,8 +746,8 @@
     entity: slide
     to_container: '@anchor'
   output: ''
-- hyper_edge_id: tick_3682
-  name: tick_3682
+- hyper_edge_id: tick_4074
+  name: tick_4074
   priority: -90000
   clique:
     verb: '@tick'
@@ -762,8 +764,80 @@
     entity: granite_wall
     to_container: '@anchor'
   output: ''
-- hyper_edge_id: tick_3683
-  name: tick_3683
+- hyper_edge_id: tick_4075
+  name: tick_4075
+  priority: -90000
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_has_component
+    entity: '@anchor'
+    component: has_river
+    value: true
+  - type: entity_not_in_room
+    entity: river
+    room: '@anchor'
+  operators:
+  - type: TRANSFER
+    entity: river
+    to_container: '@anchor'
+  output: ''
+- hyper_edge_id: tick_4076
+  name: tick_4076
+  priority: -90000
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_has_component
+    entity: '@anchor'
+    component: has_rainbow
+    value: true
+  - type: entity_not_in_room
+    entity: rainbow
+    room: '@anchor'
+  operators:
+  - type: TRANSFER
+    entity: rainbow
+    to_container: '@anchor'
+  output: ''
+- hyper_edge_id: tick_4077
+  name: tick_4077
+  priority: -90000
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_has_component
+    entity: '@anchor'
+    component: has_white_cliff
+    value: true
+  - type: entity_not_in_room
+    entity: white_cliff
+    room: '@anchor'
+  operators:
+  - type: TRANSFER
+    entity: white_cliff
+    to_container: '@anchor'
+  output: ''
+- hyper_edge_id: tick_4078
+  name: tick_4078
+  priority: -90000
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_has_component
+    entity: '@anchor'
+    component: has_songbird
+    value: true
+  - type: entity_not_in_room
+    entity: songbird
+    room: '@anchor'
+  operators:
+  - type: TRANSFER
+    entity: songbird
+    to_container: '@anchor'
+  output: ''
+- hyper_edge_id: tick_4079
+  name: tick_4079
   priority: -90000
   clique:
     verb: '@tick'
@@ -780,8 +854,8 @@
     entity: chain
     to_container: '@anchor'
   output: ''
-- hyper_edge_id: tick_3684
-  name: tick_3684
+- hyper_edge_id: tick_4080
+  name: tick_4080
   priority: -90000
   clique:
     verb: '@tick'
@@ -798,8 +872,8 @@
     entity: chasm
     to_container: '@anchor'
   output: ''
-- hyper_edge_id: tick_3685
-  name: tick_3685
+- hyper_edge_id: tick_4081
+  name: tick_4081
   priority: -90000
   clique:
     verb: '@tick'
@@ -816,8 +890,8 @@
     entity: gas
     to_container: '@anchor'
   output: ''
-- hyper_edge_id: tick_3686
-  name: tick_3686
+- hyper_edge_id: tick_4082
+  name: tick_4082
   priority: -90000
   clique:
     verb: '@tick'
@@ -834,8 +908,8 @@
     entity: gate
     to_container: '@anchor'
   output: ''
-- hyper_edge_id: tick_3687
-  name: tick_3687
+- hyper_edge_id: tick_4083
+  name: tick_4083
   priority: -90000
   clique:
     verb: '@tick'
@@ -852,8 +926,8 @@
     entity: lake
     to_container: '@anchor'
   output: ''
-- hyper_edge_id: tick_3688
-  name: tick_3688
+- hyper_edge_id: tick_4084
+  name: tick_4084
   priority: -90000
   clique:
     verb: '@tick'
@@ -870,8 +944,8 @@
     entity: paint
     to_container: '@anchor'
   output: ''
-- hyper_edge_id: tick_3689
-  name: tick_3689
+- hyper_edge_id: tick_4085
+  name: tick_4085
   priority: -90000
   clique:
     verb: '@tick'
@@ -888,8 +962,8 @@
     entity: stream
     to_container: '@anchor'
   output: ''
-- hyper_edge_id: raise_3690
-  name: raise_3690
+- hyper_edge_id: raise_4086
+  name: raise_4086
   priority: 95
   clique:
     subject: player
@@ -907,8 +981,8 @@
     entity: lowered_basket
     to_container: lower_shaft
   output: The basket is raised to the top of the shaft.
-- hyper_edge_id: lower_3691
-  name: lower_3691
+- hyper_edge_id: lower_4087
+  name: lower_4087
   priority: 95
   clique:
     subject: player
@@ -929,8 +1003,8 @@
     flag: light_out
     value: true
   output: The basket is lowered to the bottom of the shaft.
-- hyper_edge_id: raise_3692
-  name: raise_3692
+- hyper_edge_id: raise_4088
+  name: raise_4088
   priority: 95
   clique:
     subject: player
@@ -951,8 +1025,8 @@
     flag: light_out
     value: true
   output: The basket is raised to the top of the shaft.
-- hyper_edge_id: lower_3693
-  name: lower_3693
+- hyper_edge_id: lower_4089
+  name: lower_4089
   priority: 95
   clique:
     subject: player
@@ -970,8 +1044,8 @@
     entity: lowered_basket
     to_container: shaft_room
   output: The basket is lowered to the bottom of the shaft.
-- hyper_edge_id: raise_3694
-  name: raise_3694
+- hyper_edge_id: raise_4090
+  name: raise_4090
   priority: 94
   clique:
     subject: player
@@ -983,8 +1057,8 @@
     op: lte
     value: 20
   output: Look around.
-- hyper_edge_id: raise_3695
-  name: raise_3695
+- hyper_edge_id: raise_4091
+  name: raise_4091
   priority: 94
   clique:
     subject: player
@@ -1000,8 +1074,8 @@
     op: lte
     value: 40
   output: Too late for that.
-- hyper_edge_id: raise_3696
-  name: raise_3696
+- hyper_edge_id: raise_4092
+  name: raise_4092
   priority: 94
   clique:
     subject: player
@@ -1013,8 +1087,8 @@
     op: gt
     value: 40
   output: Have your eyes checked.
-- hyper_edge_id: lower_3697
-  name: lower_3697
+- hyper_edge_id: lower_4093
+  name: lower_4093
   priority: 94
   clique:
     subject: player
@@ -1026,8 +1100,8 @@
     op: lte
     value: 20
   output: Look around.
-- hyper_edge_id: lower_3698
-  name: lower_3698
+- hyper_edge_id: lower_4094
+  name: lower_4094
   priority: 94
   clique:
     subject: player
@@ -1043,8 +1117,8 @@
     op: lte
     value: 40
   output: Too late for that.
-- hyper_edge_id: lower_3699
-  name: lower_3699
+- hyper_edge_id: lower_4095
+  name: lower_4095
   priority: 94
   clique:
     subject: player
@@ -1056,8 +1130,8 @@
     op: gt
     value: 40
   output: Have your eyes checked.
-- hyper_edge_id: raise_3700
-  name: raise_3700
+- hyper_edge_id: raise_4096
+  name: raise_4096
   priority: 94
   clique:
     subject: player
@@ -1069,8 +1143,8 @@
     op: lte
     value: 20
   output: Look around.
-- hyper_edge_id: raise_3701
-  name: raise_3701
+- hyper_edge_id: raise_4097
+  name: raise_4097
   priority: 94
   clique:
     subject: player
@@ -1086,8 +1160,8 @@
     op: lte
     value: 40
   output: Too late for that.
-- hyper_edge_id: raise_3702
-  name: raise_3702
+- hyper_edge_id: raise_4098
+  name: raise_4098
   priority: 94
   clique:
     subject: player
@@ -1099,8 +1173,8 @@
     op: gt
     value: 40
   output: Have your eyes checked.
-- hyper_edge_id: lower_3703
-  name: lower_3703
+- hyper_edge_id: lower_4099
+  name: lower_4099
   priority: 94
   clique:
     subject: player
@@ -1112,8 +1186,8 @@
     op: lte
     value: 20
   output: Look around.
-- hyper_edge_id: lower_3704
-  name: lower_3704
+- hyper_edge_id: lower_4100
+  name: lower_4100
   priority: 94
   clique:
     subject: player
@@ -1129,8 +1203,8 @@
     op: lte
     value: 40
   output: Too late for that.
-- hyper_edge_id: lower_3705
-  name: lower_3705
+- hyper_edge_id: lower_4101
+  name: lower_4101
   priority: 94
   clique:
     subject: player
@@ -1142,16 +1216,16 @@
     op: gt
     value: 40
   output: Have your eyes checked.
-- hyper_edge_id: take_3706
-  name: take_3706
+- hyper_edge_id: take_4102
+  name: take_4102
   priority: 20
   clique:
     subject: player
     verb: take
     target: raised_basket
   output: The cage is securely fastened to the iron chain.
-- hyper_edge_id: open_3707
-  name: open_3707
+- hyper_edge_id: open_4103
+  name: open_4103
   priority: 21
   clique:
     subject: player
@@ -1169,16 +1243,16 @@
     old_value: true
     new_value: false
   output: Opened.
-- hyper_edge_id: open_3708
-  name: open_3708
+- hyper_edge_id: open_4104
+  name: open_4104
   priority: 20
   clique:
     subject: player
     verb: open
     target: raised_basket
   output: It is already open.
-- hyper_edge_id: close_3709
-  name: close_3709
+- hyper_edge_id: close_4105
+  name: close_4105
   priority: 21
   clique:
     subject: player
@@ -1196,16 +1270,16 @@
     old_value: false
     new_value: true
   output: Closed.
-- hyper_edge_id: close_3710
-  name: close_3710
+- hyper_edge_id: close_4106
+  name: close_4106
   priority: 20
   clique:
     subject: player
     verb: close
     target: raised_basket
   output: It is already closed.
-- hyper_edge_id: put_3711
-  name: put_3711
+- hyper_edge_id: put_4107
+  name: put_4107
   priority: 16
   clique:
     subject: player
@@ -1218,8 +1292,8 @@
     component: shut
     value: true
   output: The basket isn't open.
-- hyper_edge_id: read_3712
-  name: read_3712
+- hyper_edge_id: read_4108
+  name: read_4108
   priority: 20
   clique:
     subject: player
@@ -1227,8 +1301,8 @@
     target: granite_wall
     location: slide_room
   output: It only SAYS "Granite Wall".
-- hyper_edge_id: find_3713
-  name: find_3713
+- hyper_edge_id: find_4109
+  name: find_4109
   priority: 20
   clique:
     subject: player
@@ -1236,8 +1310,8 @@
     target: granite_wall
     location: slide_room
   output: It only SAYS "Granite Wall".
-- hyper_edge_id: take_3714
-  name: take_3714
+- hyper_edge_id: take_4110
+  name: take_4110
   priority: 20
   clique:
     subject: player
@@ -1245,16 +1319,16 @@
     target: granite_wall
     location: slide_room
   output: The wall isn't granite.
-- hyper_edge_id: take_3715
-  name: take_3715
+- hyper_edge_id: take_4111
+  name: take_4111
   priority: 19
   clique:
     subject: player
     verb: take
     target: granite_wall
   output: It's solid granite.
-- hyper_edge_id: raise_3716
-  name: raise_3716
+- hyper_edge_id: raise_4112
+  name: raise_4112
   priority: 20
   clique:
     subject: player
@@ -1262,16 +1336,16 @@
     target: granite_wall
     location: slide_room
   output: The wall isn't granite.
-- hyper_edge_id: raise_3717
-  name: raise_3717
+- hyper_edge_id: raise_4113
+  name: raise_4113
   priority: 19
   clique:
     subject: player
     verb: raise
     target: granite_wall
   output: It's solid granite.
-- hyper_edge_id: lower_3718
-  name: lower_3718
+- hyper_edge_id: lower_4114
+  name: lower_4114
   priority: 20
   clique:
     subject: player
@@ -1279,24 +1353,24 @@
     target: granite_wall
     location: slide_room
   output: The wall isn't granite.
-- hyper_edge_id: lower_3719
-  name: lower_3719
+- hyper_edge_id: lower_4115
+  name: lower_4115
   priority: 19
   clique:
     subject: player
     verb: lower
     target: granite_wall
   output: It's solid granite.
-- hyper_edge_id: any_3720
-  name: any_3720
+- hyper_edge_id: any_4116
+  name: any_4116
   priority: 90
   clique:
     subject: player
     verb: '@any'
     target: lowered_basket
   output: The basket is at the other end of the chain.
-- hyper_edge_id: put_3721
-  name: put_3721
+- hyper_edge_id: put_4117
+  name: put_4117
   priority: 90
   clique:
     subject: player
@@ -1304,56 +1378,56 @@
     target: '*'
     context: lowered_basket
   output: The basket is at the other end of the chain.
-- hyper_edge_id: take_3722
-  name: take_3722
+- hyper_edge_id: take_4118
+  name: take_4118
   priority: 20
   clique:
     subject: player
     verb: take
     target: chain
   output: The chain is secure.
-- hyper_edge_id: move_3723
-  name: move_3723
+- hyper_edge_id: move_4119
+  name: move_4119
   priority: 20
   clique:
     subject: player
     verb: move
     target: chain
   output: The chain is secure.
-- hyper_edge_id: raise_3724
-  name: raise_3724
+- hyper_edge_id: raise_4120
+  name: raise_4120
   priority: 20
   clique:
     subject: player
     verb: raise
     target: chain
   output: Perhaps you should do that to the basket.
-- hyper_edge_id: lower_3725
-  name: lower_3725
+- hyper_edge_id: lower_4121
+  name: lower_4121
   priority: 20
   clique:
     subject: player
     verb: lower
     target: chain
   output: Perhaps you should do that to the basket.
-- hyper_edge_id: examine_3726
-  name: examine_3726
+- hyper_edge_id: examine_4122
+  name: examine_4122
   priority: 20
   clique:
     subject: player
     verb: examine
     target: chain
   output: The chain secures a basket within the shaft.
-- hyper_edge_id: smell_3727
-  name: smell_3727
+- hyper_edge_id: smell_4123
+  name: smell_4123
   priority: 20
   clique:
     subject: player
     verb: smell
     target: gas
   output: It smells like coal gas in here.
-- hyper_edge_id: climb_3728
-  name: climb_3728
+- hyper_edge_id: climb_4124
+  name: climb_4124
   priority: 0
   clique:
     subject: player
@@ -1365,8 +1439,8 @@
     entity: player
     to_anchor: attic
   output: ''
-- hyper_edge_id: climb_3729
-  name: climb_3729
+- hyper_edge_id: climb_4125
+  name: climb_4125
   priority: 0
   clique:
     subject: player
@@ -1374,8 +1448,8 @@
     target: stairs
     location: attic
   output: You can't do that!
-- hyper_edge_id: climb_3730
-  name: climb_3730
+- hyper_edge_id: climb_4126
+  name: climb_4126
   priority: 0
   clique:
     subject: player
@@ -1383,8 +1457,8 @@
     target: stairs
     location: living_room
   output: You can't do that!
-- hyper_edge_id: climb_3731
-  name: climb_3731
+- hyper_edge_id: climb_4127
+  name: climb_4127
   priority: 0
   clique:
     subject: player
@@ -1396,8 +1470,8 @@
     entity: player
     to_anchor: living_room
   output: ''
-- hyper_edge_id: climb_3732
-  name: climb_3732
+- hyper_edge_id: climb_4128
+  name: climb_4128
   priority: 0
   clique:
     subject: player
@@ -1405,8 +1479,8 @@
     target: stairs
     location: ew_passage
   output: You can't do that!
-- hyper_edge_id: climb_3733
-  name: climb_3733
+- hyper_edge_id: climb_4129
+  name: climb_4129
   priority: 0
   clique:
     subject: player
@@ -1418,8 +1492,8 @@
     entity: player
     to_anchor: treasure_room
   output: ''
-- hyper_edge_id: climb_3734
-  name: climb_3734
+- hyper_edge_id: climb_4130
+  name: climb_4130
   priority: 0
   clique:
     subject: player
@@ -1427,8 +1501,8 @@
     target: stairs
     location: treasure_room
   output: You can't do that!
-- hyper_edge_id: climb_3735
-  name: climb_3735
+- hyper_edge_id: climb_4131
+  name: climb_4131
   priority: 0
   clique:
     subject: player
@@ -1436,8 +1510,8 @@
     target: stairs
     location: deep_canyon
   output: You can't do that!
-- hyper_edge_id: climb_3736
-  name: climb_3736
+- hyper_edge_id: climb_4132
+  name: climb_4132
   priority: 0
   clique:
     subject: player
@@ -1449,8 +1523,8 @@
     entity: player
     to_anchor: deep_canyon
   output: ''
-- hyper_edge_id: climb_3737
-  name: climb_3737
+- hyper_edge_id: climb_4133
+  name: climb_4133
   priority: 0
   clique:
     subject: player
@@ -1462,8 +1536,8 @@
     entity: player
     to_anchor: ew_passage
   output: ''
-- hyper_edge_id: climb_3738
-  name: climb_3738
+- hyper_edge_id: climb_4134
+  name: climb_4134
   priority: 0
   clique:
     subject: player
@@ -1471,8 +1545,8 @@
     target: stairs
     location: torch_room
   output: The stairs don't lead upward.
-- hyper_edge_id: climb_3739
-  name: climb_3739
+- hyper_edge_id: climb_4135
+  name: climb_4135
   priority: 0
   clique:
     subject: player
@@ -1484,8 +1558,8 @@
     entity: player
     to_anchor: torch_room
   output: ''
-- hyper_edge_id: climb_3740
-  name: climb_3740
+- hyper_edge_id: climb_4136
+  name: climb_4136
   priority: 0
   clique:
     subject: player
@@ -1497,8 +1571,8 @@
     entity: player
     to_anchor: north_temple
   output: ''
-- hyper_edge_id: climb_3741
-  name: climb_3741
+- hyper_edge_id: climb_4137
+  name: climb_4137
   priority: 0
   clique:
     subject: player
@@ -1506,8 +1580,8 @@
     target: stairs
     location: small_cave
   output: You can't do that!
-- hyper_edge_id: climb_3742
-  name: climb_3742
+- hyper_edge_id: climb_4138
+  name: climb_4138
   priority: 0
   clique:
     subject: player
@@ -1515,8 +1589,8 @@
     target: stairs
     location: tiny_cave
   output: You can't do that!
-- hyper_edge_id: climb_3743
-  name: climb_3743
+- hyper_edge_id: climb_4139
+  name: climb_4139
   priority: 0
   clique:
     subject: player
@@ -1528,8 +1602,8 @@
     entity: player
     to_anchor: small_cave
   output: ''
-- hyper_edge_id: climb_3744
-  name: climb_3744
+- hyper_edge_id: climb_4140
+  name: climb_4140
   priority: 0
   clique:
     subject: player
@@ -1537,8 +1611,8 @@
     target: stairs
     location: reservoir_north
   output: You can't do that!
-- hyper_edge_id: climb_3745
-  name: climb_3745
+- hyper_edge_id: climb_4141
+  name: climb_4141
   priority: 0
   clique:
     subject: player
@@ -1546,8 +1620,8 @@
     target: stairs
     location: smelly_room
   output: You can't do that!
-- hyper_edge_id: climb_3746
-  name: climb_3746
+- hyper_edge_id: climb_4142
+  name: climb_4142
   priority: 0
   clique:
     subject: player
@@ -1559,8 +1633,8 @@
     entity: player
     to_anchor: smelly_room
   output: ''
-- hyper_edge_id: climb_3747
-  name: climb_3747
+- hyper_edge_id: climb_4143
+  name: climb_4143
   priority: 0
   clique:
     subject: player
@@ -1568,8 +1642,8 @@
     target: stairs
     location: ladder_top
   output: The stairs don't lead upward.
-- hyper_edge_id: climb_3748
-  name: climb_3748
+- hyper_edge_id: climb_4144
+  name: climb_4144
   priority: 0
   clique:
     subject: player
@@ -1577,8 +1651,8 @@
     target: ladder
     location: ladder_top
   output: The wooden ladder doesn't lead upward.
-- hyper_edge_id: climb_3749
-  name: climb_3749
+- hyper_edge_id: climb_4145
+  name: climb_4145
   priority: 0
   clique:
     subject: player
@@ -1590,16 +1664,16 @@
     entity: player
     to_anchor: ladder_top
   output: ''
-- hyper_edge_id: go_3750
-  name: go_3750
+- hyper_edge_id: go_4146
+  name: go_4146
   priority: 5
   clique:
     subject: player
     verb: go
     target: stairs
   output: You should say whether you want to go up or down.
-- hyper_edge_id: climb_3751
-  name: climb_3751
+- hyper_edge_id: climb_4147
+  name: climb_4147
   priority: 5
   clique:
     subject: player
@@ -1611,8 +1685,8 @@
     entity: player
     to_anchor: cellar
   output: You tumble down the slide....
-- hyper_edge_id: climb_3752
-  name: climb_3752
+- hyper_edge_id: climb_4148
+  name: climb_4148
   priority: 5
   clique:
     subject: player
@@ -1620,8 +1694,8 @@
     target: slide
     location: cellar
   output: You try to ascend the ramp, but it is impossible, and you slide back down.
-- hyper_edge_id: go_3753
-  name: go_3753
+- hyper_edge_id: go_4149
+  name: go_4149
   priority: 5
   clique:
     subject: player
@@ -1633,8 +1707,8 @@
     entity: player
     to_anchor: cellar
   output: You tumble down the slide....
-- hyper_edge_id: go_3754
-  name: go_3754
+- hyper_edge_id: go_4150
+  name: go_4150
   priority: 5
   clique:
     subject: player
@@ -1642,8 +1716,8 @@
     target: slide
     location: cellar
   output: You try to ascend the ramp, but it is impossible, and you slide back down.
-- hyper_edge_id: put_3755
-  name: put_3755
+- hyper_edge_id: put_4151
+  name: put_4151
   priority: 16
   clique:
     subject: player
@@ -1659,8 +1733,8 @@
     entity: '*'
     to_container: cellar
   output: The {name} falls into the slide and is gone.
-- hyper_edge_id: put_3756
-  name: put_3756
+- hyper_edge_id: put_4152
+  name: put_4152
   priority: 15
   clique:
     subject: player
@@ -1677,8 +1751,8 @@
     op: lte
     value: 15
   output: A valiant attempt.
-- hyper_edge_id: put_3757
-  name: put_3757
+- hyper_edge_id: put_4153
+  name: put_4153
   priority: 15
   clique:
     subject: player
@@ -1699,8 +1773,8 @@
     op: lte
     value: 30
   output: You can't be serious.
-- hyper_edge_id: put_3758
-  name: put_3758
+- hyper_edge_id: put_4154
+  name: put_4154
   priority: 15
   clique:
     subject: player
@@ -1721,8 +1795,8 @@
     op: lte
     value: 45
   output: An interesting idea...
-- hyper_edge_id: put_3759
-  name: put_3759
+- hyper_edge_id: put_4155
+  name: put_4155
   priority: 15
   clique:
     subject: player
@@ -1739,16 +1813,16 @@
     op: gt
     value: 45
   output: What a concept!
-- hyper_edge_id: take_3760
-  name: take_3760
+- hyper_edge_id: take_4156
+  name: take_4156
   priority: 20
   clique:
     subject: player
     verb: take
     target: machine
   output: It is far too large to carry.
-- hyper_edge_id: open_3761
-  name: open_3761
+- hyper_edge_id: open_4157
+  name: open_4157
   priority: 22
   clique:
     subject: player
@@ -1764,8 +1838,8 @@
     op: lte
     value: 20
   output: Look around.
-- hyper_edge_id: open_3762
-  name: open_3762
+- hyper_edge_id: open_4158
+  name: open_4158
   priority: 22
   clique:
     subject: player
@@ -1785,8 +1859,8 @@
     op: lte
     value: 40
   output: Too late for that.
-- hyper_edge_id: open_3763
-  name: open_3763
+- hyper_edge_id: open_4159
+  name: open_4159
   priority: 22
   clique:
     subject: player
@@ -1802,8 +1876,8 @@
     op: gt
     value: 40
   output: Have your eyes checked.
-- hyper_edge_id: open_3764
-  name: open_3764
+- hyper_edge_id: open_4160
+  name: open_4160
   priority: 21
   clique:
     subject: player
@@ -1819,8 +1893,8 @@
     old_value: false
     new_value: true
   output: The lid opens.
-- hyper_edge_id: open_3765
-  name: open_3765
+- hyper_edge_id: open_4161
+  name: open_4161
   priority: 20
   clique:
     subject: player
@@ -1833,8 +1907,8 @@
     old_value: false
     new_value: true
   output: The lid opens, revealing {inside:@a}.
-- hyper_edge_id: scene_3766
-  name: scene_3766
+- hyper_edge_id: scene_4162
+  name: scene_4162
   priority: 14
   clique:
     subject: player
@@ -1848,8 +1922,8 @@
   output: |-
     The machine contains:
     {inside:@listed|newest}
-- hyper_edge_id: scene_3767
-  name: scene_3767
+- hyper_edge_id: scene_4163
+  name: scene_4163
   priority: 15
   clique:
     subject: player
@@ -1863,8 +1937,8 @@
   - type: container_empty
     room: machine
   output: ''
-- hyper_edge_id: close_3768
-  name: close_3768
+- hyper_edge_id: close_4164
+  name: close_4164
   priority: 21
   clique:
     subject: player
@@ -1882,8 +1956,8 @@
     old_value: true
     new_value: false
   output: The lid closes.
-- hyper_edge_id: close_3769
-  name: close_3769
+- hyper_edge_id: close_4165
+  name: close_4165
   priority: 20
   clique:
     subject: player
@@ -1895,8 +1969,8 @@
     op: lte
     value: 20
   output: Look around.
-- hyper_edge_id: close_3770
-  name: close_3770
+- hyper_edge_id: close_4166
+  name: close_4166
   priority: 20
   clique:
     subject: player
@@ -1912,8 +1986,8 @@
     op: lte
     value: 40
   output: Too late for that.
-- hyper_edge_id: close_3771
-  name: close_3771
+- hyper_edge_id: close_4167
+  name: close_4167
   priority: 20
   clique:
     subject: player
@@ -1925,16 +1999,16 @@
     op: gt
     value: 40
   output: Have your eyes checked.
-- hyper_edge_id: turn_on_3772
-  name: turn_on_3772
+- hyper_edge_id: turn_on_4168
+  name: turn_on_4168
   priority: 20
   clique:
     subject: player
     verb: turn on
     target: machine
   output: It's not clear how to turn it on with your bare hands.
-- hyper_edge_id: turn_3773
-  name: turn_3773
+- hyper_edge_id: turn_4169
+  name: turn_4169
   priority: 21
   clique:
     subject: player
@@ -1943,8 +2017,8 @@
     instrument: leaves
     instrument_any: true
   output: It seems that a pile of leaves won't do.
-- hyper_edge_id: turn_3774
-  name: turn_3774
+- hyper_edge_id: turn_4170
+  name: turn_4170
   priority: 21
   clique:
     subject: player
@@ -1953,8 +2027,8 @@
     instrument: nest
     instrument_any: true
   output: It seems that a bird's nest won't do.
-- hyper_edge_id: turn_3775
-  name: turn_3775
+- hyper_edge_id: turn_4171
+  name: turn_4171
   priority: 21
   clique:
     subject: player
@@ -1963,8 +2037,8 @@
     instrument: egg
     instrument_any: true
   output: It seems that a jewel-encrusted egg won't do.
-- hyper_edge_id: turn_3776
-  name: turn_3776
+- hyper_edge_id: turn_4172
+  name: turn_4172
   priority: 21
   clique:
     subject: player
@@ -1973,8 +2047,8 @@
     instrument: canary
     instrument_any: true
   output: It seems that a golden clockwork canary won't do.
-- hyper_edge_id: turn_3777
-  name: turn_3777
+- hyper_edge_id: turn_4173
+  name: turn_4173
   priority: 21
   clique:
     subject: player
@@ -1983,8 +2057,8 @@
     instrument: broken_egg
     instrument_any: true
   output: It seems that a broken jewel-encrusted egg won't do.
-- hyper_edge_id: turn_3778
-  name: turn_3778
+- hyper_edge_id: turn_4174
+  name: turn_4174
   priority: 21
   clique:
     subject: player
@@ -1993,8 +2067,8 @@
     instrument: broken_canary
     instrument_any: true
   output: It seems that a broken clockwork canary won't do.
-- hyper_edge_id: turn_3779
-  name: turn_3779
+- hyper_edge_id: turn_4175
+  name: turn_4175
   priority: 21
   clique:
     subject: player
@@ -2003,8 +2077,8 @@
     instrument: advertisement
     instrument_any: true
   output: It seems that a leaflet won't do.
-- hyper_edge_id: turn_3780
-  name: turn_3780
+- hyper_edge_id: turn_4176
+  name: turn_4176
   priority: 21
   clique:
     subject: player
@@ -2013,8 +2087,8 @@
     instrument: bottle
     instrument_any: true
   output: It seems that a glass bottle won't do.
-- hyper_edge_id: turn_3781
-  name: turn_3781
+- hyper_edge_id: turn_4177
+  name: turn_4177
   priority: 21
   clique:
     subject: player
@@ -2023,8 +2097,8 @@
     instrument: water
     instrument_any: true
   output: It seems that a quantity of water won't do.
-- hyper_edge_id: turn_3782
-  name: turn_3782
+- hyper_edge_id: turn_4178
+  name: turn_4178
   priority: 21
   clique:
     subject: player
@@ -2033,8 +2107,8 @@
     instrument: sandwich_bag
     instrument_any: true
   output: It seems that a brown sack won't do.
-- hyper_edge_id: turn_3783
-  name: turn_3783
+- hyper_edge_id: turn_4179
+  name: turn_4179
   priority: 21
   clique:
     subject: player
@@ -2043,8 +2117,8 @@
     instrument: lunch
     instrument_any: true
   output: It seems that a lunch won't do.
-- hyper_edge_id: turn_3784
-  name: turn_3784
+- hyper_edge_id: turn_4180
+  name: turn_4180
   priority: 21
   clique:
     subject: player
@@ -2053,8 +2127,8 @@
     instrument: garlic
     instrument_any: true
   output: It seems that a clove of garlic won't do.
-- hyper_edge_id: turn_3785
-  name: turn_3785
+- hyper_edge_id: turn_4181
+  name: turn_4181
   priority: 21
   clique:
     subject: player
@@ -2063,8 +2137,8 @@
     instrument: sword
     instrument_any: true
   output: It seems that a sword won't do.
-- hyper_edge_id: turn_3786
-  name: turn_3786
+- hyper_edge_id: turn_4182
+  name: turn_4182
   priority: 21
   clique:
     subject: player
@@ -2073,8 +2147,8 @@
     instrument: lamp
     instrument_any: true
   output: It seems that a brass lantern won't do.
-- hyper_edge_id: turn_3787
-  name: turn_3787
+- hyper_edge_id: turn_4183
+  name: turn_4183
   priority: 21
   clique:
     subject: player
@@ -2083,8 +2157,8 @@
     instrument: knife
     instrument_any: true
   output: It seems that a nasty knife won't do.
-- hyper_edge_id: turn_3788
-  name: turn_3788
+- hyper_edge_id: turn_4184
+  name: turn_4184
   priority: 21
   clique:
     subject: player
@@ -2093,8 +2167,8 @@
     instrument: rope
     instrument_any: true
   output: It seems that a rope won't do.
-- hyper_edge_id: turn_3789
-  name: turn_3789
+- hyper_edge_id: turn_4185
+  name: turn_4185
   priority: 21
   clique:
     subject: player
@@ -2103,8 +2177,8 @@
     instrument: axe
     instrument_any: true
   output: It seems that a bloody axe won't do.
-- hyper_edge_id: turn_3790
-  name: turn_3790
+- hyper_edge_id: turn_4186
+  name: turn_4186
   priority: 21
   clique:
     subject: player
@@ -2113,8 +2187,8 @@
     instrument: burned_out_lantern
     instrument_any: true
   output: It seems that a burned-out lantern won't do.
-- hyper_edge_id: turn_3791
-  name: turn_3791
+- hyper_edge_id: turn_4187
+  name: turn_4187
   priority: 21
   clique:
     subject: player
@@ -2123,8 +2197,8 @@
     instrument: bag_of_coins
     instrument_any: true
   output: It seems that a leather bag of coins won't do.
-- hyper_edge_id: turn_3792
-  name: turn_3792
+- hyper_edge_id: turn_4188
+  name: turn_4188
   priority: 21
   clique:
     subject: player
@@ -2133,8 +2207,8 @@
     instrument: rusty_knife
     instrument_any: true
   output: It seems that a rusty knife won't do.
-- hyper_edge_id: turn_3793
-  name: turn_3793
+- hyper_edge_id: turn_4189
+  name: turn_4189
   priority: 21
   clique:
     subject: player
@@ -2143,8 +2217,8 @@
     instrument: keys
     instrument_any: true
   output: It seems that a skeleton key won't do.
-- hyper_edge_id: turn_3794
-  name: turn_3794
+- hyper_edge_id: turn_4190
+  name: turn_4190
   priority: 21
   clique:
     subject: player
@@ -2153,8 +2227,8 @@
     instrument: chalice
     instrument_any: true
   output: It seems that a chalice won't do.
-- hyper_edge_id: turn_3795
-  name: turn_3795
+- hyper_edge_id: turn_4191
+  name: turn_4191
   priority: 21
   clique:
     subject: player
@@ -2163,8 +2237,8 @@
     instrument: stiletto
     instrument_any: true
   output: It seems that a stiletto won't do.
-- hyper_edge_id: turn_3796
-  name: turn_3796
+- hyper_edge_id: turn_4192
+  name: turn_4192
   priority: 21
   clique:
     subject: player
@@ -2173,8 +2247,8 @@
     instrument: bell
     instrument_any: true
   output: It seems that a brass bell won't do.
-- hyper_edge_id: turn_3797
-  name: turn_3797
+- hyper_edge_id: turn_4193
+  name: turn_4193
   priority: 21
   clique:
     subject: player
@@ -2183,8 +2257,8 @@
     instrument: book
     instrument_any: true
   output: It seems that a black book won't do.
-- hyper_edge_id: turn_3798
-  name: turn_3798
+- hyper_edge_id: turn_4194
+  name: turn_4194
   priority: 21
   clique:
     subject: player
@@ -2193,8 +2267,8 @@
     instrument: candles
     instrument_any: true
   output: It seems that a pair of candles won't do.
-- hyper_edge_id: turn_3799
-  name: turn_3799
+- hyper_edge_id: turn_4195
+  name: turn_4195
   priority: 21
   clique:
     subject: player
@@ -2203,8 +2277,8 @@
     instrument: match
     instrument_any: true
   output: It seems that a matchbook won't do.
-- hyper_edge_id: turn_3800
-  name: turn_3800
+- hyper_edge_id: turn_4196
+  name: turn_4196
   priority: 21
   clique:
     subject: player
@@ -2213,8 +2287,8 @@
     instrument: guide
     instrument_any: true
   output: It seems that a tour guidebook won't do.
-- hyper_edge_id: turn_3801
-  name: turn_3801
+- hyper_edge_id: turn_4197
+  name: turn_4197
   priority: 21
   clique:
     subject: player
@@ -2223,8 +2297,8 @@
     instrument: screwdriver
     instrument_any: true
   output: It seems that a screwdriver won't do.
-- hyper_edge_id: turn_3802
-  name: turn_3802
+- hyper_edge_id: turn_4198
+  name: turn_4198
   priority: 21
   clique:
     subject: player
@@ -2233,8 +2307,8 @@
     instrument: wrench
     instrument_any: true
   output: It seems that a wrench won't do.
-- hyper_edge_id: turn_3803
-  name: turn_3803
+- hyper_edge_id: turn_4199
+  name: turn_4199
   priority: 21
   clique:
     subject: player
@@ -2243,8 +2317,8 @@
     instrument: tube
     instrument_any: true
   output: It seems that a tube won't do.
-- hyper_edge_id: turn_3804
-  name: turn_3804
+- hyper_edge_id: turn_4200
+  name: turn_4200
   priority: 21
   clique:
     subject: player
@@ -2253,8 +2327,8 @@
     instrument: putty
     instrument_any: true
   output: It seems that a viscous material won't do.
-- hyper_edge_id: turn_3805
-  name: turn_3805
+- hyper_edge_id: turn_4201
+  name: turn_4201
   priority: 21
   clique:
     subject: player
@@ -2263,8 +2337,8 @@
     instrument: trunk
     instrument_any: true
   output: It seems that a trunk of jewels won't do.
-- hyper_edge_id: turn_3806
-  name: turn_3806
+- hyper_edge_id: turn_4202
+  name: turn_4202
   priority: 21
   clique:
     subject: player
@@ -2273,8 +2347,8 @@
     instrument: pump
     instrument_any: true
   output: It seems that a hand-held air pump won't do.
-- hyper_edge_id: turn_3807
-  name: turn_3807
+- hyper_edge_id: turn_4203
+  name: turn_4203
   priority: 21
   clique:
     subject: player
@@ -2283,8 +2357,8 @@
     instrument: trident
     instrument_any: true
   output: It seems that a crystal trident won't do.
-- hyper_edge_id: turn_3808
-  name: turn_3808
+- hyper_edge_id: turn_4204
+  name: turn_4204
   priority: 21
   clique:
     subject: player
@@ -2293,8 +2367,8 @@
     instrument: torch
     instrument_any: true
   output: It seems that a torch won't do.
-- hyper_edge_id: turn_3809
-  name: turn_3809
+- hyper_edge_id: turn_4205
+  name: turn_4205
   priority: 21
   clique:
     subject: player
@@ -2303,8 +2377,8 @@
     instrument: coffin
     instrument_any: true
   output: It seems that a gold coffin won't do.
-- hyper_edge_id: turn_3810
-  name: turn_3810
+- hyper_edge_id: turn_4206
+  name: turn_4206
   priority: 21
   clique:
     subject: player
@@ -2313,8 +2387,8 @@
     instrument: sceptre
     instrument_any: true
   output: It seems that a sceptre won't do.
-- hyper_edge_id: turn_3811
-  name: turn_3811
+- hyper_edge_id: turn_4207
+  name: turn_4207
   priority: 21
   clique:
     subject: player
@@ -2323,8 +2397,8 @@
     instrument: bar
     instrument_any: true
   output: It seems that a platinum bar won't do.
-- hyper_edge_id: turn_3812
-  name: turn_3812
+- hyper_edge_id: turn_4208
+  name: turn_4208
   priority: 21
   clique:
     subject: player
@@ -2333,8 +2407,8 @@
     instrument: skull
     instrument_any: true
   output: It seems that a crystal skull won't do.
-- hyper_edge_id: turn_3813
-  name: turn_3813
+- hyper_edge_id: turn_4209
+  name: turn_4209
   priority: 21
   clique:
     subject: player
@@ -2343,8 +2417,8 @@
     instrument: inflatable_boat
     instrument_any: true
   output: It seems that a pile of plastic won't do.
-- hyper_edge_id: turn_3814
-  name: turn_3814
+- hyper_edge_id: turn_4210
+  name: turn_4210
   priority: 21
   clique:
     subject: player
@@ -2353,8 +2427,8 @@
     instrument: broken_lamp
     instrument_any: true
   output: It seems that a broken lantern won't do.
-- hyper_edge_id: turn_3815
-  name: turn_3815
+- hyper_edge_id: turn_4211
+  name: turn_4211
   priority: 21
   clique:
     subject: player
@@ -2363,8 +2437,8 @@
     instrument: painting
     instrument_any: true
   output: It seems that a painting won't do.
-- hyper_edge_id: turn_3816
-  name: turn_3816
+- hyper_edge_id: turn_4212
+  name: turn_4212
   priority: 21
   clique:
     subject: player
@@ -2373,8 +2447,8 @@
     instrument: owners_manual
     instrument_any: true
   output: It seems that a ZORK owner's manual won't do.
-- hyper_edge_id: turn_3817
-  name: turn_3817
+- hyper_edge_id: turn_4213
+  name: turn_4213
   priority: 21
   clique:
     subject: player
@@ -2383,8 +2457,8 @@
     instrument: timbers
     instrument_any: true
   output: It seems that a broken timber won't do.
-- hyper_edge_id: turn_3818
-  name: turn_3818
+- hyper_edge_id: turn_4214
+  name: turn_4214
   priority: 21
   clique:
     subject: player
@@ -2393,8 +2467,8 @@
     instrument: diamond
     instrument_any: true
   output: It seems that a huge diamond won't do.
-- hyper_edge_id: turn_3819
-  name: turn_3819
+- hyper_edge_id: turn_4215
+  name: turn_4215
   priority: 21
   clique:
     subject: player
@@ -2403,8 +2477,8 @@
     instrument: jade
     instrument_any: true
   output: It seems that a jade figurine won't do.
-- hyper_edge_id: turn_3820
-  name: turn_3820
+- hyper_edge_id: turn_4216
+  name: turn_4216
   priority: 21
   clique:
     subject: player
@@ -2413,8 +2487,8 @@
     instrument: gunk
     instrument_any: true
   output: It seems that a small piece of vitreous slag won't do.
-- hyper_edge_id: turn_3821
-  name: turn_3821
+- hyper_edge_id: turn_4217
+  name: turn_4217
   priority: 21
   clique:
     subject: player
@@ -2423,8 +2497,8 @@
     instrument: bracelet
     instrument_any: true
   output: It seems that a sapphire-encrusted bracelet won't do.
-- hyper_edge_id: turn_3822
-  name: turn_3822
+- hyper_edge_id: turn_4218
+  name: turn_4218
   priority: 21
   clique:
     subject: player
@@ -2433,8 +2507,108 @@
     instrument: coal
     instrument_any: true
   output: It seems that a small pile of coal won't do.
-- hyper_edge_id: turn_3823
-  name: turn_3823
+- hyper_edge_id: turn_4219
+  name: turn_4219
+  priority: 21
+  clique:
+    subject: player
+    verb: turn
+    target: machine_switch
+    instrument: inflated_boat
+    instrument_any: true
+  output: It seems that a magic boat won't do.
+- hyper_edge_id: turn_4220
+  name: turn_4220
+  priority: 21
+  clique:
+    subject: player
+    verb: turn
+    target: machine_switch
+    instrument: punctured_boat
+    instrument_any: true
+  output: It seems that a punctured boat won't do.
+- hyper_edge_id: turn_4221
+  name: turn_4221
+  priority: 21
+  clique:
+    subject: player
+    verb: turn
+    target: machine_switch
+    instrument: pot_of_gold
+    instrument_any: true
+  output: It seems that a pot of gold won't do.
+- hyper_edge_id: turn_4222
+  name: turn_4222
+  priority: 21
+  clique:
+    subject: player
+    verb: turn
+    target: machine_switch
+    instrument: buoy
+    instrument_any: true
+  output: It seems that a red buoy won't do.
+- hyper_edge_id: turn_4223
+  name: turn_4223
+  priority: 21
+  clique:
+    subject: player
+    verb: turn
+    target: machine_switch
+    instrument: emerald
+    instrument_any: true
+  output: It seems that a large emerald won't do.
+- hyper_edge_id: turn_4224
+  name: turn_4224
+  priority: 21
+  clique:
+    subject: player
+    verb: turn
+    target: machine_switch
+    instrument: shovel
+    instrument_any: true
+  output: It seems that a shovel won't do.
+- hyper_edge_id: turn_4225
+  name: turn_4225
+  priority: 21
+  clique:
+    subject: player
+    verb: turn
+    target: machine_switch
+    instrument: scarab
+    instrument_any: true
+  output: It seems that a beautiful jeweled scarab won't do.
+- hyper_edge_id: turn_4226
+  name: turn_4226
+  priority: 21
+  clique:
+    subject: player
+    verb: turn
+    target: machine_switch
+    instrument: map
+    instrument_any: true
+  output: It seems that a ancient map won't do.
+- hyper_edge_id: turn_4227
+  name: turn_4227
+  priority: 21
+  clique:
+    subject: player
+    verb: turn
+    target: machine_switch
+    instrument: boat_label
+    instrument_any: true
+  output: It seems that a tan label won't do.
+- hyper_edge_id: turn_4228
+  name: turn_4228
+  priority: 21
+  clique:
+    subject: player
+    verb: turn
+    target: machine_switch
+    instrument: bauble
+    instrument_any: true
+  output: It seems that a beautiful brass bauble won't do.
+- hyper_edge_id: turn_4229
+  name: turn_4229
   priority: 24
   clique:
     subject: player
@@ -2448,8 +2622,8 @@
     component: reach_inside
     value: true
   output: The machine doesn't seem to want to do anything.
-- hyper_edge_id: turn_3824
-  name: turn_3824
+- hyper_edge_id: turn_4230
+  name: turn_4230
   priority: 23
   clique:
     subject: player
@@ -2463,8 +2637,8 @@
     value: true
   output: The machine comes to life (figuratively) with a dazzling display of colored lights and bizarre
     noises. After a few moments, the excitement abates.
-- hyper_edge_id: turn_on_3825
-  name: turn_on_3825
+- hyper_edge_id: turn_on_4231
+  name: turn_on_4231
   priority: 21
   clique:
     subject: player
@@ -2473,8 +2647,8 @@
     instrument: leaves
     instrument_any: true
   output: It seems that a pile of leaves won't do.
-- hyper_edge_id: turn_on_3826
-  name: turn_on_3826
+- hyper_edge_id: turn_on_4232
+  name: turn_on_4232
   priority: 21
   clique:
     subject: player
@@ -2483,8 +2657,8 @@
     instrument: nest
     instrument_any: true
   output: It seems that a bird's nest won't do.
-- hyper_edge_id: turn_on_3827
-  name: turn_on_3827
+- hyper_edge_id: turn_on_4233
+  name: turn_on_4233
   priority: 21
   clique:
     subject: player
@@ -2493,8 +2667,8 @@
     instrument: egg
     instrument_any: true
   output: It seems that a jewel-encrusted egg won't do.
-- hyper_edge_id: turn_on_3828
-  name: turn_on_3828
+- hyper_edge_id: turn_on_4234
+  name: turn_on_4234
   priority: 21
   clique:
     subject: player
@@ -2503,8 +2677,8 @@
     instrument: canary
     instrument_any: true
   output: It seems that a golden clockwork canary won't do.
-- hyper_edge_id: turn_on_3829
-  name: turn_on_3829
+- hyper_edge_id: turn_on_4235
+  name: turn_on_4235
   priority: 21
   clique:
     subject: player
@@ -2513,8 +2687,8 @@
     instrument: broken_egg
     instrument_any: true
   output: It seems that a broken jewel-encrusted egg won't do.
-- hyper_edge_id: turn_on_3830
-  name: turn_on_3830
+- hyper_edge_id: turn_on_4236
+  name: turn_on_4236
   priority: 21
   clique:
     subject: player
@@ -2523,8 +2697,8 @@
     instrument: broken_canary
     instrument_any: true
   output: It seems that a broken clockwork canary won't do.
-- hyper_edge_id: turn_on_3831
-  name: turn_on_3831
+- hyper_edge_id: turn_on_4237
+  name: turn_on_4237
   priority: 21
   clique:
     subject: player
@@ -2533,8 +2707,8 @@
     instrument: advertisement
     instrument_any: true
   output: It seems that a leaflet won't do.
-- hyper_edge_id: turn_on_3832
-  name: turn_on_3832
+- hyper_edge_id: turn_on_4238
+  name: turn_on_4238
   priority: 21
   clique:
     subject: player
@@ -2543,8 +2717,8 @@
     instrument: bottle
     instrument_any: true
   output: It seems that a glass bottle won't do.
-- hyper_edge_id: turn_on_3833
-  name: turn_on_3833
+- hyper_edge_id: turn_on_4239
+  name: turn_on_4239
   priority: 21
   clique:
     subject: player
@@ -2553,8 +2727,8 @@
     instrument: water
     instrument_any: true
   output: It seems that a quantity of water won't do.
-- hyper_edge_id: turn_on_3834
-  name: turn_on_3834
+- hyper_edge_id: turn_on_4240
+  name: turn_on_4240
   priority: 21
   clique:
     subject: player
@@ -2563,8 +2737,8 @@
     instrument: sandwich_bag
     instrument_any: true
   output: It seems that a brown sack won't do.
-- hyper_edge_id: turn_on_3835
-  name: turn_on_3835
+- hyper_edge_id: turn_on_4241
+  name: turn_on_4241
   priority: 21
   clique:
     subject: player
@@ -2573,8 +2747,8 @@
     instrument: lunch
     instrument_any: true
   output: It seems that a lunch won't do.
-- hyper_edge_id: turn_on_3836
-  name: turn_on_3836
+- hyper_edge_id: turn_on_4242
+  name: turn_on_4242
   priority: 21
   clique:
     subject: player
@@ -2583,8 +2757,8 @@
     instrument: garlic
     instrument_any: true
   output: It seems that a clove of garlic won't do.
-- hyper_edge_id: turn_on_3837
-  name: turn_on_3837
+- hyper_edge_id: turn_on_4243
+  name: turn_on_4243
   priority: 21
   clique:
     subject: player
@@ -2593,8 +2767,8 @@
     instrument: sword
     instrument_any: true
   output: It seems that a sword won't do.
-- hyper_edge_id: turn_on_3838
-  name: turn_on_3838
+- hyper_edge_id: turn_on_4244
+  name: turn_on_4244
   priority: 21
   clique:
     subject: player
@@ -2603,8 +2777,8 @@
     instrument: lamp
     instrument_any: true
   output: It seems that a brass lantern won't do.
-- hyper_edge_id: turn_on_3839
-  name: turn_on_3839
+- hyper_edge_id: turn_on_4245
+  name: turn_on_4245
   priority: 21
   clique:
     subject: player
@@ -2613,8 +2787,8 @@
     instrument: knife
     instrument_any: true
   output: It seems that a nasty knife won't do.
-- hyper_edge_id: turn_on_3840
-  name: turn_on_3840
+- hyper_edge_id: turn_on_4246
+  name: turn_on_4246
   priority: 21
   clique:
     subject: player
@@ -2623,8 +2797,8 @@
     instrument: rope
     instrument_any: true
   output: It seems that a rope won't do.
-- hyper_edge_id: turn_on_3841
-  name: turn_on_3841
+- hyper_edge_id: turn_on_4247
+  name: turn_on_4247
   priority: 21
   clique:
     subject: player
@@ -2633,8 +2807,8 @@
     instrument: axe
     instrument_any: true
   output: It seems that a bloody axe won't do.
-- hyper_edge_id: turn_on_3842
-  name: turn_on_3842
+- hyper_edge_id: turn_on_4248
+  name: turn_on_4248
   priority: 21
   clique:
     subject: player
@@ -2643,8 +2817,8 @@
     instrument: burned_out_lantern
     instrument_any: true
   output: It seems that a burned-out lantern won't do.
-- hyper_edge_id: turn_on_3843
-  name: turn_on_3843
+- hyper_edge_id: turn_on_4249
+  name: turn_on_4249
   priority: 21
   clique:
     subject: player
@@ -2653,8 +2827,8 @@
     instrument: bag_of_coins
     instrument_any: true
   output: It seems that a leather bag of coins won't do.
-- hyper_edge_id: turn_on_3844
-  name: turn_on_3844
+- hyper_edge_id: turn_on_4250
+  name: turn_on_4250
   priority: 21
   clique:
     subject: player
@@ -2663,8 +2837,8 @@
     instrument: rusty_knife
     instrument_any: true
   output: It seems that a rusty knife won't do.
-- hyper_edge_id: turn_on_3845
-  name: turn_on_3845
+- hyper_edge_id: turn_on_4251
+  name: turn_on_4251
   priority: 21
   clique:
     subject: player
@@ -2673,8 +2847,8 @@
     instrument: keys
     instrument_any: true
   output: It seems that a skeleton key won't do.
-- hyper_edge_id: turn_on_3846
-  name: turn_on_3846
+- hyper_edge_id: turn_on_4252
+  name: turn_on_4252
   priority: 21
   clique:
     subject: player
@@ -2683,8 +2857,8 @@
     instrument: chalice
     instrument_any: true
   output: It seems that a chalice won't do.
-- hyper_edge_id: turn_on_3847
-  name: turn_on_3847
+- hyper_edge_id: turn_on_4253
+  name: turn_on_4253
   priority: 21
   clique:
     subject: player
@@ -2693,8 +2867,8 @@
     instrument: stiletto
     instrument_any: true
   output: It seems that a stiletto won't do.
-- hyper_edge_id: turn_on_3848
-  name: turn_on_3848
+- hyper_edge_id: turn_on_4254
+  name: turn_on_4254
   priority: 21
   clique:
     subject: player
@@ -2703,8 +2877,8 @@
     instrument: bell
     instrument_any: true
   output: It seems that a brass bell won't do.
-- hyper_edge_id: turn_on_3849
-  name: turn_on_3849
+- hyper_edge_id: turn_on_4255
+  name: turn_on_4255
   priority: 21
   clique:
     subject: player
@@ -2713,8 +2887,8 @@
     instrument: book
     instrument_any: true
   output: It seems that a black book won't do.
-- hyper_edge_id: turn_on_3850
-  name: turn_on_3850
+- hyper_edge_id: turn_on_4256
+  name: turn_on_4256
   priority: 21
   clique:
     subject: player
@@ -2723,8 +2897,8 @@
     instrument: candles
     instrument_any: true
   output: It seems that a pair of candles won't do.
-- hyper_edge_id: turn_on_3851
-  name: turn_on_3851
+- hyper_edge_id: turn_on_4257
+  name: turn_on_4257
   priority: 21
   clique:
     subject: player
@@ -2733,8 +2907,8 @@
     instrument: match
     instrument_any: true
   output: It seems that a matchbook won't do.
-- hyper_edge_id: turn_on_3852
-  name: turn_on_3852
+- hyper_edge_id: turn_on_4258
+  name: turn_on_4258
   priority: 21
   clique:
     subject: player
@@ -2743,8 +2917,8 @@
     instrument: guide
     instrument_any: true
   output: It seems that a tour guidebook won't do.
-- hyper_edge_id: turn_on_3853
-  name: turn_on_3853
+- hyper_edge_id: turn_on_4259
+  name: turn_on_4259
   priority: 21
   clique:
     subject: player
@@ -2753,8 +2927,8 @@
     instrument: screwdriver
     instrument_any: true
   output: It seems that a screwdriver won't do.
-- hyper_edge_id: turn_on_3854
-  name: turn_on_3854
+- hyper_edge_id: turn_on_4260
+  name: turn_on_4260
   priority: 21
   clique:
     subject: player
@@ -2763,8 +2937,8 @@
     instrument: wrench
     instrument_any: true
   output: It seems that a wrench won't do.
-- hyper_edge_id: turn_on_3855
-  name: turn_on_3855
+- hyper_edge_id: turn_on_4261
+  name: turn_on_4261
   priority: 21
   clique:
     subject: player
@@ -2773,8 +2947,8 @@
     instrument: tube
     instrument_any: true
   output: It seems that a tube won't do.
-- hyper_edge_id: turn_on_3856
-  name: turn_on_3856
+- hyper_edge_id: turn_on_4262
+  name: turn_on_4262
   priority: 21
   clique:
     subject: player
@@ -2783,8 +2957,8 @@
     instrument: putty
     instrument_any: true
   output: It seems that a viscous material won't do.
-- hyper_edge_id: turn_on_3857
-  name: turn_on_3857
+- hyper_edge_id: turn_on_4263
+  name: turn_on_4263
   priority: 21
   clique:
     subject: player
@@ -2793,8 +2967,8 @@
     instrument: trunk
     instrument_any: true
   output: It seems that a trunk of jewels won't do.
-- hyper_edge_id: turn_on_3858
-  name: turn_on_3858
+- hyper_edge_id: turn_on_4264
+  name: turn_on_4264
   priority: 21
   clique:
     subject: player
@@ -2803,8 +2977,8 @@
     instrument: pump
     instrument_any: true
   output: It seems that a hand-held air pump won't do.
-- hyper_edge_id: turn_on_3859
-  name: turn_on_3859
+- hyper_edge_id: turn_on_4265
+  name: turn_on_4265
   priority: 21
   clique:
     subject: player
@@ -2813,8 +2987,8 @@
     instrument: trident
     instrument_any: true
   output: It seems that a crystal trident won't do.
-- hyper_edge_id: turn_on_3860
-  name: turn_on_3860
+- hyper_edge_id: turn_on_4266
+  name: turn_on_4266
   priority: 21
   clique:
     subject: player
@@ -2823,8 +2997,8 @@
     instrument: torch
     instrument_any: true
   output: It seems that a torch won't do.
-- hyper_edge_id: turn_on_3861
-  name: turn_on_3861
+- hyper_edge_id: turn_on_4267
+  name: turn_on_4267
   priority: 21
   clique:
     subject: player
@@ -2833,8 +3007,8 @@
     instrument: coffin
     instrument_any: true
   output: It seems that a gold coffin won't do.
-- hyper_edge_id: turn_on_3862
-  name: turn_on_3862
+- hyper_edge_id: turn_on_4268
+  name: turn_on_4268
   priority: 21
   clique:
     subject: player
@@ -2843,8 +3017,8 @@
     instrument: sceptre
     instrument_any: true
   output: It seems that a sceptre won't do.
-- hyper_edge_id: turn_on_3863
-  name: turn_on_3863
+- hyper_edge_id: turn_on_4269
+  name: turn_on_4269
   priority: 21
   clique:
     subject: player
@@ -2853,8 +3027,8 @@
     instrument: bar
     instrument_any: true
   output: It seems that a platinum bar won't do.
-- hyper_edge_id: turn_on_3864
-  name: turn_on_3864
+- hyper_edge_id: turn_on_4270
+  name: turn_on_4270
   priority: 21
   clique:
     subject: player
@@ -2863,8 +3037,8 @@
     instrument: skull
     instrument_any: true
   output: It seems that a crystal skull won't do.
-- hyper_edge_id: turn_on_3865
-  name: turn_on_3865
+- hyper_edge_id: turn_on_4271
+  name: turn_on_4271
   priority: 21
   clique:
     subject: player
@@ -2873,8 +3047,8 @@
     instrument: inflatable_boat
     instrument_any: true
   output: It seems that a pile of plastic won't do.
-- hyper_edge_id: turn_on_3866
-  name: turn_on_3866
+- hyper_edge_id: turn_on_4272
+  name: turn_on_4272
   priority: 21
   clique:
     subject: player
@@ -2883,8 +3057,8 @@
     instrument: broken_lamp
     instrument_any: true
   output: It seems that a broken lantern won't do.
-- hyper_edge_id: turn_on_3867
-  name: turn_on_3867
+- hyper_edge_id: turn_on_4273
+  name: turn_on_4273
   priority: 21
   clique:
     subject: player
@@ -2893,8 +3067,8 @@
     instrument: painting
     instrument_any: true
   output: It seems that a painting won't do.
-- hyper_edge_id: turn_on_3868
-  name: turn_on_3868
+- hyper_edge_id: turn_on_4274
+  name: turn_on_4274
   priority: 21
   clique:
     subject: player
@@ -2903,8 +3077,8 @@
     instrument: owners_manual
     instrument_any: true
   output: It seems that a ZORK owner's manual won't do.
-- hyper_edge_id: turn_on_3869
-  name: turn_on_3869
+- hyper_edge_id: turn_on_4275
+  name: turn_on_4275
   priority: 21
   clique:
     subject: player
@@ -2913,8 +3087,8 @@
     instrument: timbers
     instrument_any: true
   output: It seems that a broken timber won't do.
-- hyper_edge_id: turn_on_3870
-  name: turn_on_3870
+- hyper_edge_id: turn_on_4276
+  name: turn_on_4276
   priority: 21
   clique:
     subject: player
@@ -2923,8 +3097,8 @@
     instrument: diamond
     instrument_any: true
   output: It seems that a huge diamond won't do.
-- hyper_edge_id: turn_on_3871
-  name: turn_on_3871
+- hyper_edge_id: turn_on_4277
+  name: turn_on_4277
   priority: 21
   clique:
     subject: player
@@ -2933,8 +3107,8 @@
     instrument: jade
     instrument_any: true
   output: It seems that a jade figurine won't do.
-- hyper_edge_id: turn_on_3872
-  name: turn_on_3872
+- hyper_edge_id: turn_on_4278
+  name: turn_on_4278
   priority: 21
   clique:
     subject: player
@@ -2943,8 +3117,8 @@
     instrument: gunk
     instrument_any: true
   output: It seems that a small piece of vitreous slag won't do.
-- hyper_edge_id: turn_on_3873
-  name: turn_on_3873
+- hyper_edge_id: turn_on_4279
+  name: turn_on_4279
   priority: 21
   clique:
     subject: player
@@ -2953,8 +3127,8 @@
     instrument: bracelet
     instrument_any: true
   output: It seems that a sapphire-encrusted bracelet won't do.
-- hyper_edge_id: turn_on_3874
-  name: turn_on_3874
+- hyper_edge_id: turn_on_4280
+  name: turn_on_4280
   priority: 21
   clique:
     subject: player
@@ -2963,8 +3137,108 @@
     instrument: coal
     instrument_any: true
   output: It seems that a small pile of coal won't do.
-- hyper_edge_id: turn_on_3875
-  name: turn_on_3875
+- hyper_edge_id: turn_on_4281
+  name: turn_on_4281
+  priority: 21
+  clique:
+    subject: player
+    verb: turn on
+    target: machine
+    instrument: inflated_boat
+    instrument_any: true
+  output: It seems that a magic boat won't do.
+- hyper_edge_id: turn_on_4282
+  name: turn_on_4282
+  priority: 21
+  clique:
+    subject: player
+    verb: turn on
+    target: machine
+    instrument: punctured_boat
+    instrument_any: true
+  output: It seems that a punctured boat won't do.
+- hyper_edge_id: turn_on_4283
+  name: turn_on_4283
+  priority: 21
+  clique:
+    subject: player
+    verb: turn on
+    target: machine
+    instrument: pot_of_gold
+    instrument_any: true
+  output: It seems that a pot of gold won't do.
+- hyper_edge_id: turn_on_4284
+  name: turn_on_4284
+  priority: 21
+  clique:
+    subject: player
+    verb: turn on
+    target: machine
+    instrument: buoy
+    instrument_any: true
+  output: It seems that a red buoy won't do.
+- hyper_edge_id: turn_on_4285
+  name: turn_on_4285
+  priority: 21
+  clique:
+    subject: player
+    verb: turn on
+    target: machine
+    instrument: emerald
+    instrument_any: true
+  output: It seems that a large emerald won't do.
+- hyper_edge_id: turn_on_4286
+  name: turn_on_4286
+  priority: 21
+  clique:
+    subject: player
+    verb: turn on
+    target: machine
+    instrument: shovel
+    instrument_any: true
+  output: It seems that a shovel won't do.
+- hyper_edge_id: turn_on_4287
+  name: turn_on_4287
+  priority: 21
+  clique:
+    subject: player
+    verb: turn on
+    target: machine
+    instrument: scarab
+    instrument_any: true
+  output: It seems that a beautiful jeweled scarab won't do.
+- hyper_edge_id: turn_on_4288
+  name: turn_on_4288
+  priority: 21
+  clique:
+    subject: player
+    verb: turn on
+    target: machine
+    instrument: map
+    instrument_any: true
+  output: It seems that a ancient map won't do.
+- hyper_edge_id: turn_on_4289
+  name: turn_on_4289
+  priority: 21
+  clique:
+    subject: player
+    verb: turn on
+    target: machine
+    instrument: boat_label
+    instrument_any: true
+  output: It seems that a tan label won't do.
+- hyper_edge_id: turn_on_4290
+  name: turn_on_4290
+  priority: 21
+  clique:
+    subject: player
+    verb: turn on
+    target: machine
+    instrument: bauble
+    instrument_any: true
+  output: It seems that a beautiful brass bauble won't do.
+- hyper_edge_id: turn_on_4291
+  name: turn_on_4291
   priority: 24
   clique:
     subject: player
@@ -2978,8 +3252,8 @@
     component: reach_inside
     value: true
   output: The machine doesn't seem to want to do anything.
-- hyper_edge_id: turn_on_3876
-  name: turn_on_3876
+- hyper_edge_id: turn_on_4292
+  name: turn_on_4292
   priority: 23
   clique:
     subject: player
@@ -2993,8 +3267,8 @@
     value: true
   output: The machine comes to life (figuratively) with a dazzling display of colored lights and bizarre
     noises. After a few moments, the excitement abates.
-- hyper_edge_id: tick_3877
-  name: tick_3877
+- hyper_edge_id: tick_4293
+  name: tick_4293
   priority: 88000
   clique:
     verb: '@tick'
@@ -3015,8 +3289,8 @@
     flag: pressing
     value: false
   output: ''
-- hyper_edge_id: tick_3878
-  name: tick_3878
+- hyper_edge_id: tick_4294
+  name: tick_4294
   priority: 87000
   clique:
     verb: '@tick'
@@ -3029,8 +3303,8 @@
     from_container: machine
     to_container: void
   output: ''
-- hyper_edge_id: tick_3879
-  name: tick_3879
+- hyper_edge_id: tick_4295
+  name: tick_4295
   priority: 86000
   clique:
     verb: '@tick'
@@ -3045,8 +3319,8 @@
     flag: pressing
     value: false
   output: ''
-- hyper_edge_id: any_3880
-  name: any_3880
+- hyper_edge_id: any_4296
+  name: any_4296
   priority: 95
   clique:
     subject: player
@@ -3057,8 +3331,8 @@
     entity: gunk
     to_container: null
   output: The slag was rather insubstantial, and crumbles into dust at your touch.
-- hyper_edge_id: tick_3881
-  name: tick_3881
+- hyper_edge_id: tick_4297
+  name: tick_4297
   priority: -70000
   clique:
     verb: '@tick'
@@ -3067,8 +3341,8 @@
     flag: lit
     value: true
   output: ''
-- hyper_edge_id: tick_3882
-  name: tick_3882
+- hyper_edge_id: tick_4298
+  name: tick_4298
   priority: -71000
   clique:
     verb: '@tick'
@@ -3080,8 +3354,8 @@
     flag: lit
     value: false
   output: ''
-- hyper_edge_id: tick_3883
-  name: tick_3883
+- hyper_edge_id: tick_4299
+  name: tick_4299
   priority: -72000
   clique:
     verb: '@tick'
@@ -3101,8 +3375,8 @@
     flag: score
     add: 13
   output: ''
-- hyper_edge_id: each_take_3884
-  name: each_take_3884
+- hyper_edge_id: each_take_4300
+  name: each_take_4300
   priority: 0
   clique:
     subject: player
@@ -3130,8 +3404,8 @@
       entity: '@target'
       room: altar
   output: ''
-- hyper_edge_id: each_drop_3885
-  name: each_drop_3885
+- hyper_edge_id: each_drop_4301
+  name: each_drop_4301
   priority: 0
   clique:
     subject: player
@@ -3142,8 +3416,8 @@
     entity: '@target'
     room: player
   output: ''
-- hyper_edge_id: each_put_3886
-  name: each_put_3886
+- hyper_edge_id: each_put_4302
+  name: each_put_4302
   priority: 0
   clique:
     subject: player
@@ -3154,8 +3428,8 @@
     entity: '@target'
     room: player
   output: ''
-- hyper_edge_id: each_give_3887
-  name: each_give_3887
+- hyper_edge_id: each_give_4303
+  name: each_give_4303
   priority: 0
   clique:
     subject: player
@@ -3166,8 +3440,8 @@
     entity: '@target'
     room: player
   output: ''
-- hyper_edge_id: each_throw_3888
-  name: each_throw_3888
+- hyper_edge_id: each_throw_4304
+  name: each_throw_4304
   priority: 0
   clique:
     subject: player
@@ -3178,24 +3452,24 @@
     entity: '@target'
     room: player
   output: ''
-- hyper_edge_id: take_3889
-  name: take_3889
+- hyper_edge_id: take_4305
+  name: take_4305
   priority: 0
   clique:
     subject: player
     verb: take
     target: '@all'
   output: There's nothing here you can take.
-- hyper_edge_id: drop_3890
-  name: drop_3890
+- hyper_edge_id: drop_4306
+  name: drop_4306
   priority: 0
   clique:
     subject: player
     verb: drop
     target: '@all'
   output: You don't have that!
-- hyper_edge_id: throw_3891
-  name: throw_3891
+- hyper_edge_id: throw_4307
+  name: throw_4307
   priority: 0
   clique:
     subject: player

@@ -9,7 +9,7 @@ import re
 import sys
 
 from fortress_engine.engine.session import build_session
-from tests.zork.test_white_house import WORLD, lines
+from tests.zork.test_white_house import SONG, WORLD, lines
 from tests.zork.zmachine import CHILD, PARENT, SIBLING, Zork
 
 ARMED = (
@@ -144,6 +144,85 @@ WALKS = {
         take wrench,s,s,s,sw,s,s,s,rub mirror,n,w,n,w,n,e,
         put wrench in basket,put screwdriver in basket,put lamp in basket,
         lower basket,look,raise basket,raise basket,take lamp,look"""),
+    "the boat": (1, 1, """
+        drop bottle,drop sword,e,e,e,echo,u,e,n,n,take wrench,
+        push yellow button,s,s,turn bolt with wrench,drop wrench,w,wait,wait,
+        wait,wait,wait,wait,n,n,take pump,s,s,e,d,look,inflate boat,
+        examine boat,inflate boat with lamp,take boat,inflate boat with pump,
+        drop boat,inflate boat with pump,look,inflate boat,read label,look,
+        launch,board boat,look,i,take boat,drop pump,look,take pump,n,e,
+        land,north,open boat,close boat,deflate boat,get out,board boat,
+        launch,look,take label,drop label,up,east,n,wait,wait,launch,land"""),
+    "the sand": (1, 1, """
+        drop bottle,drop sword,e,e,e,echo,u,e,n,n,take wrench,
+        push yellow button,s,s,turn bolt with wrench,drop wrench,w,wait,wait,
+        wait,wait,wait,wait,n,n,take pump,s,s,e,d,inflate boat,
+        board boat,launch,wait,wait,wait,wait,launch,east,look,get out,
+        take shovel,ne,dig,dig sand,dig in sand with lamp,dig sand with shovel,
+        dig sand with shovel,dig sand with shovel,dig sand with shovel,look,
+        take scarab,sw,examine buoy,put pump in river,put rope in river,south,
+        south,look,cross rainbow,west,down,n,n,take boat,s,drop boat,
+        deflate boat,look,take plastic"""),
+    "the buoy": (1, 1, """
+        drop bottle,drop sword,e,e,e,echo,u,e,n,n,take wrench,
+        push yellow button,s,s,turn bolt with wrench,drop wrench,w,wait,wait,
+        wait,wait,wait,wait,n,n,take pump,s,s,e,d,inflate boat,
+        board boat,launch,wait,wait,wait,wait,take buoy,east,open buoy,
+        open buoy,take emerald,look,out,take shovel,drop shovel,open buoy,
+        deflate boat,take emerald,close buoy,score,read label,i"""),
+    "the cliffs": (1, 1, """
+        drop bottle,drop sword,e,e,e,echo,u,e,n,n,take wrench,
+        push yellow button,s,s,turn bolt with wrench,drop wrench,w,wait,wait,
+        wait,wait,wait,wait,n,n,take pump,s,s,e,d,inflate boat,
+        board boat,launch,wait,wait,wait,wait,west,look,get out,take boat,
+        look,n,drop boat,n,s,west,e,look,launch,board boat,launch,e,n"""),
+    "the lake": (1, 1, """
+        drop bottle,drop sword,e,e,e,echo,u,e,n,n,take wrench,
+        push yellow button,s,s,turn bolt with wrench,drop wrench,w,wait,wait,
+        wait,wait,wait,wait,n,n,take pump,s,s,e,d,inflate boat,
+        take boat,u,take wrench,turn bolt with wrench,drop wrench,w,drop boat,
+        board boat,launch,wait,wait,look,launch,west,look,west,land,e,
+        look,n,look,launch,south,out,n,look,e,w,board boat,launch,north"""),
+    "the empty lake": (1, 1, """
+        drop bottle,drop sword,e,e,e,echo,u,e,n,n,take wrench,
+        push yellow button,s,s,turn bolt with wrench,drop wrench,w,wait,wait,
+        wait,wait,wait,wait,n,n,take pump,s,s,e,d,inflate boat,
+        take boat,u,take wrench,w,drop boat,board boat,launch,n,s,out,w,
+        look,w,launch"""),
+    "the torch's light": (1, 1, """
+        drop bottle,drop sword,e,e,se,e,tie rope to railing,d,take torch,s,
+        s,d,n,n,n,e,echo,u,e,n,n,take wrench,push yellow button,s,s,
+        turn bolt with wrench,drop wrench,w,wait,wait,wait,wait,wait,wait,
+        n,n,take pump,s,s,e,d,inflate boat,drop torch,look"""),
+    "the rainbow": (1, 1, """
+        drop bottle,drop sword,e,e,se,e,tie rope to railing,d,s,e,
+        take coffin,open coffin,take sceptre,w,drop coffin,s,pray,s,n,e,d,
+        d,n,look,ne,cross rainbow,wave sceptre,look,take pot,wave sceptre,
+        wave sceptre,look,cross rainbow,look,cross rainbow,ne,look,
+        cross rainbow,look,e,wave sceptre,west,wave sceptre,w,wave sceptre"""),
+    "the fading rainbow": (1, 1, """
+        drop bottle,drop sword,e,e,se,e,tie rope to railing,d,s,e,
+        take coffin,open coffin,take sceptre,w,drop coffin,s,pray,s,n,e,d,
+        d,n,wave sceptre,drop pump,take pot,ne,drop pot,e,wave sceptre,
+        wave sceptre,w,look,drop lamp,look"""),
+    "the puncture": (1, 1, """
+        drop bottle,drop rope,e,e,e,echo,u,e,n,n,take wrench,
+        push yellow button,s,s,turn bolt with wrench,drop wrench,w,wait,wait,
+        wait,wait,wait,wait,n,n,take pump,s,s,e,n,n,take tube,
+        open tube,squeeze tube,s,s,d,inflate boat with pump,board boat,look,
+        examine boat,inflate boat with pump,plug boat with lamp,
+        plug boat with gunk,look,inflate boat with pump,put sword in boat,look,
+        board boat,take sword,look,drop sword,look,i"""),
+    "the sword aboard": (1, 1, """
+        drop bottle,drop rope,e,e,e,echo,u,e,n,n,take wrench,
+        push yellow button,s,s,turn bolt with wrench,drop wrench,w,wait,wait,
+        wait,wait,wait,wait,n,n,take pump,s,s,e,d,inflate boat,
+        put sword in boat,board boat,launch,take sword,attack boat with sword"""),
+    "the sharp drop": (1, 1, """
+        drop bottle,e,e,e,echo,u,e,n,n,take wrench,push yellow button,s,
+        s,turn bolt with wrench,drop wrench,w,wait,wait,wait,wait,wait,
+        wait,n,n,take pump,s,s,e,d,inflate boat,put sword in boat,look,
+        take sword,drop sword,board boat,launch,drop rope,look,out"""),
 }
 
 
@@ -173,9 +252,10 @@ def _clock(z: Zork) -> int:
 def heard(text: str) -> list[str]:
     """The lines of *text*, but for how many moves were made.
 
-    Where a death leaves one's things is a matter of luck.
+    When a bird sings and where a death leaves one's things is a matter of luck.
     """
-    told_ = lines(re.sub(r"in \d+ moves", "in some moves", text))
+    told_ = [line for line in lines(re.sub(r"in \d+ moves", "in some moves", text))
+             if line != SONG]
     dead = [i for i, line in enumerate(told_) if line.startswith(AGAIN)]
     return told_[:dead[0]] if dead else told_
 

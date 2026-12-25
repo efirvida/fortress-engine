@@ -941,7 +941,7 @@
     aliases:
     - flaming ivory torch ivory treasure
     takeable: true
-    here: There is a torch here.
+    here: There is a torch here (providing light).
     first: Sitting on the pedestal is a flaming torch, made of ivory.
     fresh: true
     weight: 20
@@ -1283,6 +1283,204 @@
     readable: false
     wanted: false
   spatial_anchor: machine_room
+- entity_id: inflated_boat
+  type: thing
+  name: magic boat
+  components:
+    aliases:
+    - inflat magic plastic seaworthy boat raft
+    takeable: true
+    here: There is a magic boat here.
+    fresh: false
+    weight: 20
+    readable: false
+    wanted: true
+    reach_inside: true
+    opens: false
+  spatial_anchor: null
+- entity_id: punctured_boat
+  type: thing
+  name: punctured boat
+  components:
+    aliases:
+    - plastic puncture large boat pile plastic
+    takeable: true
+    here: There is a punctured boat here.
+    fresh: false
+    weight: 20
+    readable: false
+    wanted: true
+  spatial_anchor: null
+- entity_id: pot_of_gold
+  type: thing
+  name: pot of gold
+  components:
+    aliases:
+    - gold pot gold treasure
+    takeable: true
+    here: There is a pot of gold here.
+    first: At the end of the rainbow is a pot of gold.
+    fresh: true
+    weight: 15
+    readable: false
+    wanted: true
+  spatial_anchor: null
+- entity_id: buoy
+  type: thing
+  name: red buoy
+  components:
+    aliases:
+    - red buoy
+    takeable: true
+    here: There is a red buoy here.
+    first: There is a red buoy here (probably a warning).
+    fresh: true
+    weight: 10
+    readable: false
+    wanted: true
+    reach_inside: false
+    opens: true
+  spatial_anchor: river_4
+- entity_id: emerald
+  type: thing
+  name: large emerald
+  components:
+    aliases:
+    - large emerald treasure
+    takeable: true
+    here: There is a large emerald here.
+    fresh: false
+    weight: 5
+    readable: false
+    wanted: true
+  spatial_anchor: buoy
+- entity_id: shovel
+  type: thing
+  name: shovel
+  components:
+    aliases:
+    - shovel tool tools
+    takeable: true
+    here: There is a shovel here.
+    fresh: false
+    weight: 15
+    readable: false
+    wanted: true
+  spatial_anchor: sandy_beach
+- entity_id: sand
+  type: thing
+  name: sand
+  components:
+    aliases:
+    - sand
+    takeable: false
+    here: There is a sand here.
+    portable: false
+    hidden: true
+    fresh: false
+    readable: false
+    wanted: false
+  spatial_anchor: sandy_cave
+- entity_id: scarab
+  type: thing
+  name: beautiful jeweled scarab
+  components:
+    aliases:
+    - beauti carved jeweled scarab bug beetle treasure
+    takeable: true
+    here: There is a beautiful jeweled scarab here.
+    fresh: false
+    weight: 8
+    readable: false
+    wanted: true
+  spatial_anchor: null
+- entity_id: map
+  type: thing
+  name: ancient map
+  components:
+    aliases:
+    - antique old ancient parchment map
+    takeable: true
+    here: There is a ancient map here.
+    first: In the trophy case is an ancient parchment which appears to be a map.
+    fresh: true
+    weight: 2
+    text: The map shows a forest with three clearings. The largest clearing contains a house. Three paths
+      leave the large clearing. One of these paths, leading southwest, is marked "To Stone Barrow".
+    readable: true
+    wanted: true
+  spatial_anchor: null
+- entity_id: boat_label
+  type: thing
+  name: tan label
+  components:
+    aliases:
+    - tan fine label fineprint print
+    takeable: true
+    here: There is a tan label here.
+    fresh: false
+    weight: 2
+    text: |2-
+        !!!!FROBOZZ MAGIC BOAT COMPANY!!!!
+
+      Hello, Sailor!
+
+      Instructions for use:
+
+         To get into a body of water, say "Launch".
+         To get to shore, say "Land" or the direction in which you want to maneuver the boat.
+
+      Warranty:
+
+        This boat is guaranteed against all defects for a period of 76 milliseconds from date of purchase or until first used, whichever comes first.
+
+      Warning:
+         This boat is made of thin plastic.
+         Good Luck!
+    readable: true
+    wanted: true
+  spatial_anchor: inflated_boat
+- entity_id: bauble
+  type: thing
+  name: beautiful brass bauble
+  components:
+    aliases:
+    - brass beauti bauble treasure
+    takeable: true
+    here: There is a beautiful brass bauble here.
+    fresh: false
+    weight: 5
+    readable: false
+    wanted: true
+  spatial_anchor: null
+- entity_id: barrow
+  type: thing
+  name: stone barrow
+  components:
+    aliases:
+    - massive stone barrow tomb
+    takeable: false
+    here: There is a stone barrow here.
+    portable: false
+    hidden: true
+    fresh: false
+    readable: false
+    wanted: false
+  spatial_anchor: stone_barrow
+- entity_id: barrow_door
+  type: thing
+  name: stone door
+  components:
+    aliases:
+    - huge stone door
+    takeable: false
+    here: There is a stone door here.
+    portable: false
+    hidden: true
+    fresh: false
+    readable: false
+    wanted: false
+  spatial_anchor: stone_barrow
 - entity_id: trap_door_below
   type: thing
   name: trap door
@@ -1504,6 +1702,62 @@
     portable: false
     fresh: false
     hidden: true
+    readable: false
+    wanted: false
+  spatial_anchor: null
+- entity_id: river
+  type: thing
+  name: river
+  components:
+    aliases:
+    - frigid river
+    takeable: false
+    here: There is a river here.
+    portable: false
+    hidden: true
+    fresh: false
+    readable: false
+    wanted: false
+  spatial_anchor: null
+- entity_id: rainbow
+  type: thing
+  name: rainbow
+  components:
+    aliases:
+    - rainbow
+    takeable: false
+    here: There is a rainbow here.
+    portable: false
+    hidden: true
+    fresh: false
+    readable: false
+    wanted: false
+  spatial_anchor: null
+- entity_id: white_cliff
+  type: thing
+  name: white cliffs
+  components:
+    aliases:
+    - white cliff cliffs
+    takeable: false
+    here: There is a white cliffs here.
+    portable: false
+    hidden: true
+    fresh: false
+    readable: false
+    wanted: false
+  spatial_anchor: null
+- entity_id: songbird
+  type: thing
+  name: songbird
+  components:
+    aliases:
+    - song bird songbird
+    takeable: false
+    here: There is a songbird here.
+    portable: false
+    hidden: true
+    fresh: false
     readable: false
     wanted: false
   spatial_anchor: null

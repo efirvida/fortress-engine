@@ -1,5 +1,5 @@
-- hyper_edge_id: room_172
-  name: room_172
+- hyper_edge_id: room_179
+  name: room_179
   priority: 2
   clique:
     subject: player
@@ -12,8 +12,8 @@
   output: |-
     You are in a clearing, with a forest surrounding you on all sides. A path leads south.
     There is an open grating, descending into darkness.
-- hyper_edge_id: room_173
-  name: room_173
+- hyper_edge_id: room_180
+  name: room_180
   priority: 1
   clique:
     subject: player
@@ -26,8 +26,8 @@
   output: |-
     You are in a clearing, with a forest surrounding you on all sides. A path leads south.
     There is a grating securely fastened into the ground.
-- hyper_edge_id: room_174
-  name: room_174
+- hyper_edge_id: room_181
+  name: room_181
   priority: 0
   clique:
     subject: player
@@ -35,8 +35,8 @@
     target: eye
     location: grating_clearing
   output: You are in a clearing, with a forest surrounding you on all sides. A path leads south.
-- hyper_edge_id: tick_175
-  name: tick_175
+- hyper_edge_id: tick_182
+  name: tick_182
   priority: 90000
   clique:
     verb: '@tick'
@@ -49,8 +49,8 @@
     entity: grate
     to_container: grating_room
   output: ''
-- hyper_edge_id: tick_176
-  name: tick_176
+- hyper_edge_id: tick_183
+  name: tick_183
   priority: 90000
   clique:
     verb: '@tick'
@@ -65,8 +65,8 @@
     entity: grate
     to_container: grating_clearing
   output: ''
-- hyper_edge_id: take_177
-  name: take_177
+- hyper_edge_id: take_184
+  name: take_184
   priority: 5
   clique:
     subject: player
@@ -89,8 +89,8 @@
     In disturbing the pile of leaves, a grating is revealed.
     Taken.
   refusal: Your load is too heavy.
-- hyper_edge_id: move_178
-  name: move_178
+- hyper_edge_id: move_185
+  name: move_185
   priority: 5
   clique:
     subject: player
@@ -109,24 +109,24 @@
   output: |-
     Done.
     In disturbing the pile of leaves, a grating is revealed.
-- hyper_edge_id: move_179
-  name: move_179
+- hyper_edge_id: move_186
+  name: move_186
   priority: 4
   clique:
     subject: player
     verb: move
     target: leaves
   output: Done.
-- hyper_edge_id: count_180
-  name: count_180
+- hyper_edge_id: count_187
+  name: count_187
   priority: 0
   clique:
     subject: player
     verb: count
     target: leaves
   output: There are 69,105 leaves here.
-- hyper_edge_id: look_under_181
-  name: look_under_181
+- hyper_edge_id: look_under_188
+  name: look_under_188
   priority: 5
   clique:
     subject: player
@@ -137,16 +137,16 @@
     flag: grate_revealed
   output: Underneath the pile of leaves is a grating. As you release the leaves, the grating is once again
     concealed from view.
-- hyper_edge_id: look_under_182
-  name: look_under_182
+- hyper_edge_id: look_under_189
+  name: look_under_189
   priority: 0
   clique:
     subject: player
     verb: look under
     target: '*'
   output: There is nothing but dust there.
-- hyper_edge_id: open_183
-  name: open_183
+- hyper_edge_id: open_190
+  name: open_190
   priority: 9
   clique:
     subject: player
@@ -156,8 +156,8 @@
   - type: flag_is_not_set
     flag: unlocked
   output: The grating is locked.
-- hyper_edge_id: close_184
-  name: close_184
+- hyper_edge_id: close_191
+  name: close_191
   priority: 9
   clique:
     subject: player
@@ -167,8 +167,8 @@
   - type: flag_is_not_set
     flag: unlocked
   output: The grating is locked.
-- hyper_edge_id: open_185
-  name: open_185
+- hyper_edge_id: open_192
+  name: open_192
   priority: 8
   clique:
     subject: player
@@ -182,8 +182,8 @@
     op: lte
     value: 20
   output: Look around.
-- hyper_edge_id: open_186
-  name: open_186
+- hyper_edge_id: open_193
+  name: open_193
   priority: 8
   clique:
     subject: player
@@ -201,8 +201,8 @@
     op: lte
     value: 40
   output: Too late for that.
-- hyper_edge_id: open_187
-  name: open_187
+- hyper_edge_id: open_194
+  name: open_194
   priority: 8
   clique:
     subject: player
@@ -216,8 +216,8 @@
     op: gt
     value: 40
   output: Have your eyes checked.
-- hyper_edge_id: close_188
-  name: close_188
+- hyper_edge_id: close_195
+  name: close_195
   priority: 8
   clique:
     subject: player
@@ -231,8 +231,8 @@
     op: lte
     value: 20
   output: Look around.
-- hyper_edge_id: close_189
-  name: close_189
+- hyper_edge_id: close_196
+  name: close_196
   priority: 8
   clique:
     subject: player
@@ -250,8 +250,8 @@
     op: lte
     value: 40
   output: Too late for that.
-- hyper_edge_id: close_190
-  name: close_190
+- hyper_edge_id: close_197
+  name: close_197
   priority: 8
   clique:
     subject: player
@@ -265,8 +265,8 @@
     op: gt
     value: 40
   output: Have your eyes checked.
-- hyper_edge_id: open_191
-  name: open_191
+- hyper_edge_id: open_198
+  name: open_198
   priority: 7
   clique:
     subject: player
@@ -294,8 +294,8 @@
   output: |-
     The grating opens to reveal trees above you.
     A pile of leaves falls onto your head and to the ground.
-- hyper_edge_id: open_192
-  name: open_192
+- hyper_edge_id: open_199
+  name: open_199
   priority: 6
   clique:
     subject: player
@@ -311,8 +311,8 @@
     old_value: true
     new_value: false
   output: The grating opens to reveal trees above you.
-- hyper_edge_id: close_193
-  name: close_193
+- hyper_edge_id: close_200
+  name: close_200
   priority: 6
   clique:
     subject: player
@@ -328,8 +328,8 @@
     old_value: false
     new_value: true
   output: The grating is closed.
-- hyper_edge_id: examine_194
-  name: examine_194
+- hyper_edge_id: examine_201
+  name: examine_201
   priority: 5
   clique:
     subject: player
@@ -339,8 +339,8 @@
   - type: flag_is_set
     flag: grate_open
   output: The grating is open.
-- hyper_edge_id: unlock_195
-  name: unlock_195
+- hyper_edge_id: unlock_202
+  name: unlock_202
   priority: 5
   clique:
     subject: player
@@ -354,8 +354,8 @@
     flag: unlocked
     value: true
   output: The grate is unlocked.
-- hyper_edge_id: unlock_196
-  name: unlock_196
+- hyper_edge_id: unlock_203
+  name: unlock_203
   priority: 3
   clique:
     subject: player
@@ -373,8 +373,8 @@
   output: |-
     (with the skeleton key)
     The grate is unlocked.
-- hyper_edge_id: lock_197
-  name: lock_197
+- hyper_edge_id: lock_204
+  name: lock_204
   priority: 3
   clique:
     subject: player
@@ -392,8 +392,8 @@
   output: |-
     (with the skeleton key)
     The grate is locked.
-- hyper_edge_id: unlock_198
-  name: unlock_198
+- hyper_edge_id: unlock_205
+  name: unlock_205
   priority: 5
   clique:
     subject: player
@@ -403,8 +403,8 @@
     instrument_any: true
     location: grating_clearing
   output: You can't reach the lock from here.
-- hyper_edge_id: unlock_199
-  name: unlock_199
+- hyper_edge_id: unlock_206
+  name: unlock_206
   priority: 4
   clique:
     subject: player
@@ -413,8 +413,8 @@
     instrument: '*'
     instrument_any: true
   output: Can you unlock a grating with a {said_instrument}?
-- hyper_edge_id: unlock_200
-  name: unlock_200
+- hyper_edge_id: unlock_207
+  name: unlock_207
   priority: -1
   clique:
     subject: player
@@ -423,8 +423,8 @@
     instrument: '*'
     instrument_any: true
   output: It doesn't seem to work.
-- hyper_edge_id: lock_201
-  name: lock_201
+- hyper_edge_id: lock_208
+  name: lock_208
   priority: 5
   clique:
     subject: player
@@ -438,8 +438,8 @@
     flag: unlocked
     value: false
   output: The grate is locked.
-- hyper_edge_id: lock_202
-  name: lock_202
+- hyper_edge_id: lock_209
+  name: lock_209
   priority: 5
   clique:
     subject: player
@@ -449,8 +449,8 @@
     instrument: keys
     instrument_any: true
   output: You can't lock it from this side.
-- hyper_edge_id: lock_203
-  name: lock_203
+- hyper_edge_id: lock_210
+  name: lock_210
   priority: -1
   clique:
     subject: player
@@ -459,8 +459,8 @@
     instrument: '*'
     instrument_any: true
   output: It doesn't seem to work.
-- hyper_edge_id: unlock_204
-  name: unlock_204
+- hyper_edge_id: unlock_211
+  name: unlock_211
   priority: -2
   clique:
     subject: player
@@ -468,8 +468,8 @@
     target: '*'
   output: What do you want to unlock the {said_target} with?
   time_passes: false
-- hyper_edge_id: lock_205
-  name: lock_205
+- hyper_edge_id: lock_212
+  name: lock_212
   priority: -2
   clique:
     subject: player
@@ -477,8 +477,8 @@
     target: '*'
   output: What do you want to lock the {said_target} with?
   time_passes: false
-- hyper_edge_id: put_206
-  name: put_206
+- hyper_edge_id: put_213
+  name: put_213
   priority: 13
   clique:
     subject: player
@@ -490,8 +490,8 @@
     entity: leaves
     room: player
   output: It won't fit through the grating.
-- hyper_edge_id: put_207
-  name: put_207
+- hyper_edge_id: put_214
+  name: put_214
   priority: 13
   clique:
     subject: player
@@ -503,8 +503,8 @@
     entity: sword
     room: player
   output: It won't fit through the grating.
-- hyper_edge_id: put_208
-  name: put_208
+- hyper_edge_id: put_215
+  name: put_215
   priority: 13
   clique:
     subject: player
@@ -516,8 +516,8 @@
     entity: axe
     room: player
   output: It won't fit through the grating.
-- hyper_edge_id: put_209
-  name: put_209
+- hyper_edge_id: put_216
+  name: put_216
   priority: 13
   clique:
     subject: player
@@ -529,8 +529,8 @@
     entity: trunk
     room: player
   output: It won't fit through the grating.
-- hyper_edge_id: put_210
-  name: put_210
+- hyper_edge_id: put_217
+  name: put_217
   priority: 13
   clique:
     subject: player
@@ -542,8 +542,8 @@
     entity: coffin
     room: player
   output: It won't fit through the grating.
-- hyper_edge_id: put_211
-  name: put_211
+- hyper_edge_id: put_218
+  name: put_218
   priority: 13
   clique:
     subject: player
@@ -555,8 +555,8 @@
     entity: timbers
     room: player
   output: It won't fit through the grating.
-- hyper_edge_id: put_212
-  name: put_212
+- hyper_edge_id: put_219
+  name: put_219
   priority: 12
   clique:
     subject: player
@@ -572,8 +572,8 @@
     entity: '*'
     to_container: grating_room
   output: The {name} goes through the grating into the darkness below.
-- hyper_edge_id: examine_213
-  name: examine_213
+- hyper_edge_id: examine_220
+  name: examine_220
   priority: 5
   clique:
     subject: player
@@ -583,8 +583,8 @@
   - type: flag_is_not_set
     flag: grate_open
   output: The grating is closed.
-- hyper_edge_id: climb_214
-  name: climb_214
+- hyper_edge_id: climb_221
+  name: climb_221
   priority: 0
   clique:
     subject: player
@@ -599,8 +599,8 @@
     entity: player
     to_anchor: up_a_tree
   output: ''
-- hyper_edge_id: jump_215
-  name: jump_215
+- hyper_edge_id: jump_222
+  name: jump_222
   priority: 5
   clique:
     subject: player
@@ -612,8 +612,8 @@
     entity: player
     to_anchor: path
   output: In a feat of unaccustomed daring, you manage to land on your feet without killing yourself.
-- hyper_edge_id: drop_216
-  name: drop_216
+- hyper_edge_id: drop_223
+  name: drop_223
   priority: 6
   clique:
     subject: player
@@ -638,8 +638,8 @@
     entity: broken_egg
     to_container: path
   output: The nest falls to the ground, and the egg spills out of it, seriously damaged.
-- hyper_edge_id: drop_217
-  name: drop_217
+- hyper_edge_id: drop_224
+  name: drop_224
   priority: 6
   clique:
     subject: player
@@ -662,8 +662,8 @@
     eyes are empty, and its silver beak is crumpled. Through a cracked crystal window below its left wing
     you can see the remains of intricate machinery. It is not clear what result winding it would have,
     as the mainspring seems sprung.
-- hyper_edge_id: drop_218
-  name: drop_218
+- hyper_edge_id: drop_225
+  name: drop_225
   priority: 5
   clique:
     subject: player
@@ -679,16 +679,16 @@
     entity: '*'
     to_container: path
   output: The {name} falls to the ground.
-- hyper_edge_id: open_219
-  name: open_219
+- hyper_edge_id: open_226
+  name: open_226
   priority: 5
   clique:
     subject: player
     verb: open
     target: egg
   output: You have neither the tools nor the expertise.
-- hyper_edge_id: examine_220
-  name: examine_220
+- hyper_edge_id: examine_227
+  name: examine_227
   priority: 1
   clique:
     subject: player
@@ -700,8 +700,8 @@
     component: reach_inside
     value: false
   output: The {name} is closed.
-- hyper_edge_id: examine_221
-  name: examine_221
+- hyper_edge_id: examine_228
+  name: examine_228
   priority: 3
   clique:
     subject: player
@@ -715,8 +715,8 @@
   - type: container_empty
     room: '@target'
   output: The {name} is empty.
-- hyper_edge_id: examine_222
-  name: examine_222
+- hyper_edge_id: examine_229
+  name: examine_229
   priority: 1
   clique:
     subject: player
@@ -731,8 +731,8 @@
     {inside:@fresh}
     The {name} contains:
     {inside:@listed|newest}
-- hyper_edge_id: examine_223
-  name: examine_223
+- hyper_edge_id: examine_230
+  name: examine_230
   priority: 2
   clique:
     subject: player
@@ -748,8 +748,8 @@
     component: fresh
     value: false
   output: '{inside:@fresh}'
-- hyper_edge_id: examine_224
-  name: examine_224
+- hyper_edge_id: examine_231
+  name: examine_231
   priority: 0
   clique:
     subject: player
@@ -757,48 +757,48 @@
     target: white_house
   output: The house is a beautiful colonial house which is painted white. It is clear that the owners
     must have been extremely wealthy.
-- hyper_edge_id: open_225
-  name: open_225
+- hyper_edge_id: open_232
+  name: open_232
   priority: 5
   clique:
     subject: player
     verb: open
     target: white_house
   output: I can't see how to get in from here.
-- hyper_edge_id: go_226
-  name: go_226
+- hyper_edge_id: go_233
+  name: go_233
   priority: 0
   clique:
     subject: player
     verb: go
     target: white_house
   output: I can't see how to get in from here.
-- hyper_edge_id: examine_227
-  name: examine_227
+- hyper_edge_id: examine_234
+  name: examine_234
   priority: 0
   clique:
     subject: player
     verb: examine
     target: board
   output: The boards are securely fastened.
-- hyper_edge_id: take_228
-  name: take_228
+- hyper_edge_id: take_235
+  name: take_235
   priority: 0
   clique:
     subject: player
     verb: take
     target: board
   output: The boards are securely fastened.
-- hyper_edge_id: open_229
-  name: open_229
+- hyper_edge_id: open_236
+  name: open_236
   priority: 5
   clique:
     subject: player
     verb: open
     target: boarded_window
   output: The windows are boarded and can't be opened.
-- hyper_edge_id: listen_230
-  name: listen_230
+- hyper_edge_id: listen_237
+  name: listen_237
   priority: 0
   clique:
     subject: player
