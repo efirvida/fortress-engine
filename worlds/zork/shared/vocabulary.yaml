@@ -64,7 +64,8 @@ verbs:
   diagnose: []
   odysseus:
   - ulysses
-  kiss: []
+  kiss:
+  - smooch
   kick: []
   push:
   - press
@@ -88,6 +89,64 @@ verbs:
   - switch off
   - extinguish
   - douse
+  - blow out
+  turn:
+  - set
+  - flip
+  tie:
+  - fasten
+  - attach
+  - secure
+  untie:
+  - unfasten
+  - release
+  - free
+  ring:
+  - peal
+  pray: []
+  echo: []
+  plug:
+  - glue
+  - patch
+  - repair
+  - fix
+  squeeze: []
+  oil:
+  - lubricate
+  - grease
+  burn:
+  - incinerate
+  - ignite
+  break:
+  - destroy
+  - damage
+  - smash
+  exorcise:
+  - banish
+  - cast
+  drink:
+  - imbibe
+  - swallow
+  fill: []
+  pour:
+  - spill
+  swim:
+  - bathe
+  - wade
+  cross:
+  - ford
+  stand: []
+  yell:
+  - scream
+  - shout
+  curse:
+  - damn
+  shake: []
+  pull:
+  - tug
+  - yank
+  inflate: []
+  deflate: []
 stopwords:
 - the
 - a
@@ -108,6 +167,7 @@ speech_markers: []
 speech_verbs: []
 movement_verbs:
 - go
+- climb
 carried_first_verbs:
 - give
 - drop

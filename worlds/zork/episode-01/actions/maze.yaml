@@ -1,5 +1,5 @@
-- hyper_edge_id: take_636
-  name: take_636
+- hyper_edge_id: take_709
+  name: take_709
   priority: 8
   clique:
     subject: player
@@ -12,8 +12,8 @@
   output: A ghost appears in the room and is appalled at your desecration of the remains of a fellow adventurer.
     He casts a curse on your valuables and banishes them to the Land of the Living Dead. The ghost leaves,
     muttering obscenities.
-- hyper_edge_id: move_637
-  name: move_637
+- hyper_edge_id: move_710
+  name: move_710
   priority: 8
   clique:
     subject: player
@@ -26,8 +26,8 @@
   output: A ghost appears in the room and is appalled at your desecration of the remains of a fellow adventurer.
     He casts a curse on your valuables and banishes them to the Land of the Living Dead. The ghost leaves,
     muttering obscenities.
-- hyper_edge_id: kiss_638
-  name: kiss_638
+- hyper_edge_id: kiss_711
+  name: kiss_711
   priority: 8
   clique:
     subject: player
@@ -40,8 +40,8 @@
   output: A ghost appears in the room and is appalled at your desecration of the remains of a fellow adventurer.
     He casts a curse on your valuables and banishes them to the Land of the Living Dead. The ghost leaves,
     muttering obscenities.
-- hyper_edge_id: rub_639
-  name: rub_639
+- hyper_edge_id: rub_712
+  name: rub_712
   priority: 8
   clique:
     subject: player
@@ -54,8 +54,8 @@
   output: A ghost appears in the room and is appalled at your desecration of the remains of a fellow adventurer.
     He casts a curse on your valuables and banishes them to the Land of the Living Dead. The ghost leaves,
     muttering obscenities.
-- hyper_edge_id: attack_640
-  name: attack_640
+- hyper_edge_id: attack_713
+  name: attack_713
   priority: 9
   clique:
     subject: player
@@ -68,8 +68,8 @@
   output: A ghost appears in the room and is appalled at your desecration of the remains of a fellow adventurer.
     He casts a curse on your valuables and banishes them to the Land of the Living Dead. The ghost leaves,
     muttering obscenities.
-- hyper_edge_id: attack_641
-  name: attack_641
+- hyper_edge_id: attack_714
+  name: attack_714
   priority: 9
   clique:
     subject: player
@@ -83,8 +83,8 @@
   output: A ghost appears in the room and is appalled at your desecration of the remains of a fellow adventurer.
     He casts a curse on your valuables and banishes them to the Land of the Living Dead. The ghost leaves,
     muttering obscenities.
-- hyper_edge_id: tick_642
-  name: tick_642
+- hyper_edge_id: tick_715
+  name: tick_715
   priority: 88000
   clique:
     verb: '@tick'
@@ -99,8 +99,8 @@
     entity: egg
     to_container: land_of_living_dead
   output: ''
-- hyper_edge_id: tick_643
-  name: tick_643
+- hyper_edge_id: tick_716
+  name: tick_716
   priority: 88000
   clique:
     verb: '@tick'
@@ -115,8 +115,8 @@
     entity: egg
     to_container: land_of_living_dead
   output: ''
-- hyper_edge_id: tick_644
-  name: tick_644
+- hyper_edge_id: tick_717
+  name: tick_717
   priority: 88000
   clique:
     verb: '@tick'
@@ -131,8 +131,8 @@
     entity: canary
     to_container: land_of_living_dead
   output: ''
-- hyper_edge_id: tick_645
-  name: tick_645
+- hyper_edge_id: tick_718
+  name: tick_718
   priority: 88000
   clique:
     verb: '@tick'
@@ -147,8 +147,8 @@
     entity: canary
     to_container: land_of_living_dead
   output: ''
-- hyper_edge_id: tick_646
-  name: tick_646
+- hyper_edge_id: tick_719
+  name: tick_719
   priority: 88000
   clique:
     verb: '@tick'
@@ -163,8 +163,8 @@
     entity: broken_egg
     to_container: land_of_living_dead
   output: ''
-- hyper_edge_id: tick_647
-  name: tick_647
+- hyper_edge_id: tick_720
+  name: tick_720
   priority: 88000
   clique:
     verb: '@tick'
@@ -179,8 +179,8 @@
     entity: broken_egg
     to_container: land_of_living_dead
   output: ''
-- hyper_edge_id: tick_648
-  name: tick_648
+- hyper_edge_id: tick_721
+  name: tick_721
   priority: 88000
   clique:
     verb: '@tick'
@@ -195,8 +195,8 @@
     entity: broken_canary
     to_container: land_of_living_dead
   output: ''
-- hyper_edge_id: tick_649
-  name: tick_649
+- hyper_edge_id: tick_722
+  name: tick_722
   priority: 88000
   clique:
     verb: '@tick'
@@ -211,8 +211,8 @@
     entity: broken_canary
     to_container: land_of_living_dead
   output: ''
-- hyper_edge_id: tick_650
-  name: tick_650
+- hyper_edge_id: tick_723
+  name: tick_723
   priority: 88000
   clique:
     verb: '@tick'
@@ -227,8 +227,8 @@
     entity: bag_of_coins
     to_container: land_of_living_dead
   output: ''
-- hyper_edge_id: tick_651
-  name: tick_651
+- hyper_edge_id: tick_724
+  name: tick_724
   priority: 88000
   clique:
     verb: '@tick'
@@ -243,8 +243,8 @@
     entity: bag_of_coins
     to_container: land_of_living_dead
   output: ''
-- hyper_edge_id: tick_652
-  name: tick_652
+- hyper_edge_id: tick_725
+  name: tick_725
   priority: 88000
   clique:
     verb: '@tick'
@@ -259,8 +259,8 @@
     entity: chalice
     to_container: land_of_living_dead
   output: ''
-- hyper_edge_id: tick_653
-  name: tick_653
+- hyper_edge_id: tick_726
+  name: tick_726
   priority: 88000
   clique:
     verb: '@tick'
@@ -275,8 +275,264 @@
     entity: chalice
     to_container: land_of_living_dead
   output: ''
-- hyper_edge_id: tick_654
-  name: tick_654
+- hyper_edge_id: tick_727
+  name: tick_727
+  priority: 88000
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: cursed
+  - type: entity_in_room
+    entity: trunk
+    room: player
+  operators:
+  - type: TRANSFER
+    entity: trunk
+    to_container: land_of_living_dead
+  output: ''
+- hyper_edge_id: tick_728
+  name: tick_728
+  priority: 88000
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: cursed
+  - type: entity_in_room
+    entity: trunk
+    room: maze_5
+  operators:
+  - type: TRANSFER
+    entity: trunk
+    to_container: land_of_living_dead
+  output: ''
+- hyper_edge_id: tick_729
+  name: tick_729
+  priority: 88000
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: cursed
+  - type: entity_in_room
+    entity: trident
+    room: player
+  operators:
+  - type: TRANSFER
+    entity: trident
+    to_container: land_of_living_dead
+  output: ''
+- hyper_edge_id: tick_730
+  name: tick_730
+  priority: 88000
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: cursed
+  - type: entity_in_room
+    entity: trident
+    room: maze_5
+  operators:
+  - type: TRANSFER
+    entity: trident
+    to_container: land_of_living_dead
+  output: ''
+- hyper_edge_id: tick_731
+  name: tick_731
+  priority: 88000
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: cursed
+  - type: entity_in_room
+    entity: torch
+    room: player
+  operators:
+  - type: TRANSFER
+    entity: torch
+    to_container: land_of_living_dead
+  output: ''
+- hyper_edge_id: tick_732
+  name: tick_732
+  priority: 88000
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: cursed
+  - type: entity_in_room
+    entity: torch
+    room: maze_5
+  operators:
+  - type: TRANSFER
+    entity: torch
+    to_container: land_of_living_dead
+  output: ''
+- hyper_edge_id: tick_733
+  name: tick_733
+  priority: 88000
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: cursed
+  - type: entity_in_room
+    entity: coffin
+    room: player
+  operators:
+  - type: TRANSFER
+    entity: coffin
+    to_container: land_of_living_dead
+  output: ''
+- hyper_edge_id: tick_734
+  name: tick_734
+  priority: 88000
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: cursed
+  - type: entity_in_room
+    entity: coffin
+    room: maze_5
+  operators:
+  - type: TRANSFER
+    entity: coffin
+    to_container: land_of_living_dead
+  output: ''
+- hyper_edge_id: tick_735
+  name: tick_735
+  priority: 88000
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: cursed
+  - type: entity_in_room
+    entity: sceptre
+    room: player
+  operators:
+  - type: TRANSFER
+    entity: sceptre
+    to_container: land_of_living_dead
+  output: ''
+- hyper_edge_id: tick_736
+  name: tick_736
+  priority: 88000
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: cursed
+  - type: entity_in_room
+    entity: sceptre
+    room: maze_5
+  operators:
+  - type: TRANSFER
+    entity: sceptre
+    to_container: land_of_living_dead
+  output: ''
+- hyper_edge_id: tick_737
+  name: tick_737
+  priority: 88000
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: cursed
+  - type: entity_in_room
+    entity: bar
+    room: player
+  operators:
+  - type: TRANSFER
+    entity: bar
+    to_container: land_of_living_dead
+  output: ''
+- hyper_edge_id: tick_738
+  name: tick_738
+  priority: 88000
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: cursed
+  - type: entity_in_room
+    entity: bar
+    room: maze_5
+  operators:
+  - type: TRANSFER
+    entity: bar
+    to_container: land_of_living_dead
+  output: ''
+- hyper_edge_id: tick_739
+  name: tick_739
+  priority: 88000
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: cursed
+  - type: entity_in_room
+    entity: skull
+    room: player
+  operators:
+  - type: TRANSFER
+    entity: skull
+    to_container: land_of_living_dead
+  output: ''
+- hyper_edge_id: tick_740
+  name: tick_740
+  priority: 88000
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: cursed
+  - type: entity_in_room
+    entity: skull
+    room: maze_5
+  operators:
+  - type: TRANSFER
+    entity: skull
+    to_container: land_of_living_dead
+  output: ''
+- hyper_edge_id: tick_741
+  name: tick_741
+  priority: 88000
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: cursed
+  - type: entity_in_room
+    entity: painting
+    room: player
+  operators:
+  - type: TRANSFER
+    entity: painting
+    to_container: land_of_living_dead
+  output: ''
+- hyper_edge_id: tick_742
+  name: tick_742
+  priority: 88000
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: cursed
+  - type: entity_in_room
+    entity: painting
+    room: maze_5
+  operators:
+  - type: TRANSFER
+    entity: painting
+    to_container: land_of_living_dead
+  output: ''
+- hyper_edge_id: tick_743
+  name: tick_743
   priority: 87000
   clique:
     verb: '@tick'
@@ -288,8 +544,8 @@
     flag: cursed
     value: false
   output: ''
-- hyper_edge_id: take_655
-  name: take_655
+- hyper_edge_id: take_744
+  name: take_744
   priority: 6
   clique:
     subject: player
@@ -315,8 +571,9 @@
   output: |-
     As you touch the rusty knife, your sword gives a single pulse of blinding blue light.
     Taken.
-- hyper_edge_id: take_656
-  name: take_656
+  refusal: Your load is too heavy.
+- hyper_edge_id: take_745
+  name: take_745
   priority: 5
   clique:
     subject: player
@@ -336,8 +593,9 @@
   output: |-
     As you touch the rusty knife, your sword gives a single pulse of blinding blue light.
     Taken.
-- hyper_edge_id: attack_657
-  name: attack_657
+  refusal: Your load is too heavy.
+- hyper_edge_id: attack_746
+  name: attack_746
   priority: 20
   clique:
     subject: player
@@ -355,32 +613,32 @@
   output: As the knife approaches its victim, your mind is submerged by an overmastering will. Slowly,
     your hand turns, until the rusty blade is an inch from your neck. The knife seems to sing as it savagely
     slits your throat.
-- hyper_edge_id: open_658
-  name: open_658
+- hyper_edge_id: open_747
+  name: open_747
   priority: 6
   clique:
     subject: player
     verb: open
     target: bag_of_coins
   output: The coins are safely inside; there's no need to do that.
-- hyper_edge_id: close_659
-  name: close_659
+- hyper_edge_id: close_748
+  name: close_748
   priority: 6
   clique:
     subject: player
     verb: close
     target: bag_of_coins
   output: The coins are safely inside; there's no need to do that.
-- hyper_edge_id: examine_660
-  name: examine_660
+- hyper_edge_id: examine_749
+  name: examine_749
   priority: 6
   clique:
     subject: player
     verb: examine
     target: bag_of_coins
   output: There are lots of coins in there.
-- hyper_edge_id: put_661
-  name: put_661
+- hyper_edge_id: put_750
+  name: put_750
   priority: 14
   clique:
     subject: player
@@ -388,8 +646,8 @@
     target: '*'
     context: bag_of_coins
   output: Don't be silly. It wouldn't be a {said_context} anymore.
-- hyper_edge_id: room_662
-  name: room_662
+- hyper_edge_id: room_751
+  name: room_751
   priority: 5
   clique:
     subject: player
@@ -402,8 +660,8 @@
   output: |-
     This room has an exit on the northwest, and a staircase leading up.
     The east wall, previously solid, now has a cyclops-sized opening in it.
-- hyper_edge_id: room_663
-  name: room_663
+- hyper_edge_id: room_752
+  name: room_752
   priority: 4
   clique:
     subject: player
@@ -416,8 +674,8 @@
   output: |-
     This room has an exit on the northwest, and a staircase leading up.
     The cyclops is sleeping blissfully at the foot of the stairs.
-- hyper_edge_id: room_664
-  name: room_664
+- hyper_edge_id: room_753
+  name: room_753
   priority: 3
   clique:
     subject: player
@@ -430,8 +688,8 @@
   output: |-
     This room has an exit on the northwest, and a staircase leading up.
     The cyclops, having eaten the hot peppers, appears to be gasping. His enflamed tongue protrudes from his man-sized mouth.
-- hyper_edge_id: room_665
-  name: room_665
+- hyper_edge_id: room_754
+  name: room_754
   priority: 2
   clique:
     subject: player
@@ -446,8 +704,8 @@
   output: |-
     This room has an exit on the northwest, and a staircase leading up.
     The cyclops is standing in the corner, eyeing you closely. I don't think he likes you very much. He looks extremely hungry, even for a cyclops.
-- hyper_edge_id: room_666
-  name: room_666
+- hyper_edge_id: room_755
+  name: room_755
   priority: 0
   clique:
     subject: player
@@ -457,8 +715,8 @@
   output: |-
     This room has an exit on the northwest, and a staircase leading up.
     A cyclops, who looks prepared to eat horses (much less mere adventurers), blocks the staircase. From his state of health, and the bloodstains on the walls, you gather that he is not very friendly, though he likes people.
-- hyper_edge_id: odysseus_667
-  name: odysseus_667
+- hyper_edge_id: odysseus_756
+  name: odysseus_756
   priority: 1
   clique:
     subject: player
@@ -480,16 +738,16 @@
     to_container: null
   output: The cyclops, hearing the name of his father's deadly nemesis, flees the room by knocking down
     the wall on the east of the room.
-- hyper_edge_id: odysseus_668
-  name: odysseus_668
+- hyper_edge_id: odysseus_757
+  name: odysseus_757
   priority: 0
   clique:
     subject: player
     verb: odysseus
     target: '@none'
   output: Wasn't he a sailor?
-- hyper_edge_id: talk_669
-  name: talk_669
+- hyper_edge_id: talk_758
+  name: talk_758
   priority: 2
   clique:
     subject: player
@@ -499,16 +757,16 @@
   - type: flag_is_set
     flag: cyclops_flag
   output: No use talking to him. He's fast asleep.
-- hyper_edge_id: talk_670
-  name: talk_670
+- hyper_edge_id: talk_759
+  name: talk_759
   priority: 1
   clique:
     subject: player
     verb: talk
     target: cyclops
   output: The {name} pauses for a moment, perhaps thinking that you should reread the manual.
-- hyper_edge_id: talk_671
-  name: talk_671
+- hyper_edge_id: talk_760
+  name: talk_760
   priority: -1
   clique:
     subject: player
@@ -516,8 +774,8 @@
     target: '*'
   output: You can't talk to the {name}!
   time_passes: false
-- hyper_edge_id: examine_672
-  name: examine_672
+- hyper_edge_id: examine_761
+  name: examine_761
   priority: 9
   clique:
     subject: player
@@ -527,16 +785,16 @@
   - type: flag_is_set
     flag: cyclops_flag
   output: The cyclops is sleeping like a baby, albeit a very ugly one.
-- hyper_edge_id: examine_673
-  name: examine_673
+- hyper_edge_id: examine_762
+  name: examine_762
   priority: 8
   clique:
     subject: player
     verb: examine
     target: cyclops
   output: A hungry cyclops is standing at the foot of the stairs.
-- hyper_edge_id: attack_674
-  name: attack_674
+- hyper_edge_id: attack_763
+  name: attack_763
   priority: 19
   clique:
     subject: player
@@ -555,8 +813,8 @@
     flag: fed
     value: false
   output: The cyclops yawns and stares at the thing that woke him up.
-- hyper_edge_id: attack_675
-  name: attack_675
+- hyper_edge_id: attack_764
+  name: attack_764
   priority: 18
   clique:
     subject: player
@@ -569,8 +827,8 @@
     flag: hungry
     value: true
   output: The cyclops shrugs but otherwise ignores your pitiful attempt.
-- hyper_edge_id: attack_676
-  name: attack_676
+- hyper_edge_id: attack_765
+  name: attack_765
   priority: 15
   clique:
     subject: player
@@ -592,8 +850,8 @@
   output: |-
     (with the sword)
     The cyclops yawns and stares at the thing that woke him up.
-- hyper_edge_id: attack_677
-  name: attack_677
+- hyper_edge_id: attack_766
+  name: attack_766
   priority: 14
   clique:
     subject: player
@@ -610,8 +868,8 @@
   output: |-
     (with the sword)
     The cyclops shrugs but otherwise ignores your pitiful attempt.
-- hyper_edge_id: attack_678
-  name: attack_678
+- hyper_edge_id: attack_767
+  name: attack_767
   priority: 13
   clique:
     subject: player
@@ -633,8 +891,8 @@
   output: |-
     (with the nasty knife)
     The cyclops yawns and stares at the thing that woke him up.
-- hyper_edge_id: attack_679
-  name: attack_679
+- hyper_edge_id: attack_768
+  name: attack_768
   priority: 12
   clique:
     subject: player
@@ -651,8 +909,8 @@
   output: |-
     (with the nasty knife)
     The cyclops shrugs but otherwise ignores your pitiful attempt.
-- hyper_edge_id: attack_680
-  name: attack_680
+- hyper_edge_id: attack_769
+  name: attack_769
   priority: 11
   clique:
     subject: player
@@ -674,8 +932,8 @@
   output: |-
     (with the bloody axe)
     The cyclops yawns and stares at the thing that woke him up.
-- hyper_edge_id: attack_681
-  name: attack_681
+- hyper_edge_id: attack_770
+  name: attack_770
   priority: 10
   clique:
     subject: player
@@ -692,8 +950,8 @@
   output: |-
     (with the bloody axe)
     The cyclops shrugs but otherwise ignores your pitiful attempt.
-- hyper_edge_id: wake_682
-  name: wake_682
+- hyper_edge_id: wake_771
+  name: wake_771
   priority: 2
   clique:
     subject: player
@@ -710,8 +968,8 @@
     flag: fed
     value: false
   output: The cyclops yawns and stares at the thing that woke him up.
-- hyper_edge_id: throw_683
-  name: throw_683
+- hyper_edge_id: throw_772
+  name: throw_772
   priority: 9
   clique:
     subject: player
@@ -732,8 +990,8 @@
     flag: hungry
     value: true
   output: The cyclops shrugs but otherwise ignores your pitiful attempt.
-- hyper_edge_id: take_684
-  name: take_684
+- hyper_edge_id: take_773
+  name: take_773
   priority: 6
   clique:
     subject: player
@@ -743,16 +1001,16 @@
   - type: flag_is_not_set
     flag: cyclops_flag
   output: The cyclops doesn't take kindly to being grabbed.
-- hyper_edge_id: listen_685
-  name: listen_685
+- hyper_edge_id: listen_774
+  name: listen_774
   priority: 2
   clique:
     subject: player
     verb: listen
     target: cyclops
   output: You can hear his stomach rumbling.
-- hyper_edge_id: give_686
-  name: give_686
+- hyper_edge_id: give_775
+  name: give_775
   priority: 9
   clique:
     subject: player
@@ -763,8 +1021,8 @@
   - type: flag_is_not_set
     flag: cyclops_flag
   output: The cyclops is not so stupid as to eat THAT!
-- hyper_edge_id: give_687
-  name: give_687
+- hyper_edge_id: give_776
+  name: give_776
   priority: 10
   clique:
     subject: player
@@ -775,8 +1033,8 @@
   - type: flag_is_not_set
     flag: cyclops_flag
   output: The cyclops may be hungry, but there is a limit.
-- hyper_edge_id: give_688
-  name: give_688
+- hyper_edge_id: give_777
+  name: give_777
   priority: 12
   clique:
     subject: player
@@ -805,8 +1063,8 @@
   output: The cyclops says "Mmm Mmm. I love hot peppers! But oh, could I use a drink. Perhaps I could
     drink the blood of that thing." From the gleam in his eye, it could be surmised that you are "that
     thing".
-- hyper_edge_id: give_689
-  name: give_689
+- hyper_edge_id: give_778
+  name: give_778
   priority: 11
   clique:
     subject: player
@@ -834,8 +1092,8 @@
   output: The cyclops says "Mmm Mmm. I love hot peppers! But oh, could I use a drink. Perhaps I could
     drink the blood of that thing." From the gleam in his eye, it could be surmised that you are "that
     thing".
-- hyper_edge_id: give_690
-  name: give_690
+- hyper_edge_id: give_779
+  name: give_779
   priority: 12
   clique:
     subject: player
@@ -863,8 +1121,8 @@
   output: The cyclops takes the bottle, checks that it's open, and drinks the water. A moment later, he
     lets out a yawn that nearly blows you over, and then falls fast asleep (what did you put in that drink,
     anyway?).
-- hyper_edge_id: give_691
-  name: give_691
+- hyper_edge_id: give_780
+  name: give_780
   priority: 11
   clique:
     subject: player
@@ -878,8 +1136,8 @@
     entity: water
     room: bottle
   output: The cyclops apparently is not thirsty and refuses your generous offer.
-- hyper_edge_id: give_692
-  name: give_692
+- hyper_edge_id: give_781
+  name: give_781
   priority: 12
   clique:
     subject: player
@@ -907,8 +1165,8 @@
   output: The cyclops takes the bottle, checks that it's open, and drinks the water. A moment later, he
     lets out a yawn that nearly blows you over, and then falls fast asleep (what did you put in that drink,
     anyway?).
-- hyper_edge_id: give_693
-  name: give_693
+- hyper_edge_id: give_782
+  name: give_782
   priority: 11
   clique:
     subject: player
@@ -922,8 +1180,8 @@
     entity: water
     room: bottle
   output: The cyclops apparently is not thirsty and refuses your generous offer.
-- hyper_edge_id: tick_694
-  name: tick_694
+- hyper_edge_id: tick_783
+  name: tick_783
   priority: 7000
   clique:
     verb: '@tick'
@@ -936,8 +1194,8 @@
     flag: hungry
     value: false
   output: ''
-- hyper_edge_id: tick_695
-  name: tick_695
+- hyper_edge_id: tick_784
+  name: tick_784
   priority: 7000
   clique:
     verb: '@tick'
@@ -949,6 +1207,8 @@
     flag: cyclops_flag
   - type: flag_is_not_set
     flag: dying
+  - type: flag_is_not_set
+    flag: dead
   - type: flag_compare
     flag: wrath
     op: gte
@@ -958,8 +1218,8 @@
     flag: hungry
     value: true
   output: ''
-- hyper_edge_id: tick_696
-  name: tick_696
+- hyper_edge_id: tick_785
+  name: tick_785
   priority: 6000
   clique:
     verb: '@tick'
@@ -971,6 +1231,8 @@
     flag: cyclops_flag
   - type: flag_is_not_set
     flag: dying
+  - type: flag_is_not_set
+    flag: dead
   - type: flag_is_set
     flag: hungry
   - type: flag_compare
@@ -986,8 +1248,8 @@
     value: false
   output: The cyclops, tired of all of your games and trickery, grabs you firmly. As he licks his chops,
     he says "Mmm. Just like Mom used to make 'em." It's nice to be appreciated.
-- hyper_edge_id: tick_697
-  name: tick_697
+- hyper_edge_id: tick_786
+  name: tick_786
   priority: 5000
   clique:
     verb: '@tick'
@@ -999,6 +1261,8 @@
     flag: cyclops_flag
   - type: flag_is_not_set
     flag: dying
+  - type: flag_is_not_set
+    flag: dead
   - type: flag_is_set
     flag: hungry
   - type: flag_compare
@@ -1013,8 +1277,8 @@
     flag: hungry
     value: false
   output: The cyclops seems somewhat agitated.
-- hyper_edge_id: tick_698
-  name: tick_698
+- hyper_edge_id: tick_787
+  name: tick_787
   priority: 5000
   clique:
     verb: '@tick'
@@ -1026,6 +1290,8 @@
     flag: cyclops_flag
   - type: flag_is_not_set
     flag: dying
+  - type: flag_is_not_set
+    flag: dead
   - type: flag_is_set
     flag: hungry
   - type: flag_compare
@@ -1040,8 +1306,8 @@
     flag: hungry
     value: false
   output: The cyclops appears to be getting more agitated.
-- hyper_edge_id: tick_699
-  name: tick_699
+- hyper_edge_id: tick_788
+  name: tick_788
   priority: 5000
   clique:
     verb: '@tick'
@@ -1053,6 +1319,8 @@
     flag: cyclops_flag
   - type: flag_is_not_set
     flag: dying
+  - type: flag_is_not_set
+    flag: dead
   - type: flag_is_set
     flag: hungry
   - type: flag_compare
@@ -1067,8 +1335,8 @@
     flag: hungry
     value: false
   output: The cyclops is moving about the room, looking for something.
-- hyper_edge_id: tick_700
-  name: tick_700
+- hyper_edge_id: tick_789
+  name: tick_789
   priority: 5000
   clique:
     verb: '@tick'
@@ -1080,6 +1348,8 @@
     flag: cyclops_flag
   - type: flag_is_not_set
     flag: dying
+  - type: flag_is_not_set
+    flag: dead
   - type: flag_is_set
     flag: hungry
   - type: flag_compare
@@ -1094,8 +1364,8 @@
     flag: hungry
     value: false
   output: The cyclops was looking for salt and pepper. No doubt they are condiments for his upcoming snack.
-- hyper_edge_id: tick_701
-  name: tick_701
+- hyper_edge_id: tick_790
+  name: tick_790
   priority: 5000
   clique:
     verb: '@tick'
@@ -1107,6 +1377,8 @@
     flag: cyclops_flag
   - type: flag_is_not_set
     flag: dying
+  - type: flag_is_not_set
+    flag: dead
   - type: flag_is_set
     flag: hungry
   - type: flag_compare
@@ -1121,8 +1393,8 @@
     flag: hungry
     value: false
   output: The cyclops is moving toward you in an unfriendly manner.
-- hyper_edge_id: tick_702
-  name: tick_702
+- hyper_edge_id: tick_791
+  name: tick_791
   priority: 5000
   clique:
     verb: '@tick'
@@ -1134,6 +1406,8 @@
     flag: cyclops_flag
   - type: flag_is_not_set
     flag: dying
+  - type: flag_is_not_set
+    flag: dead
   - type: flag_is_set
     flag: hungry
   - type: flag_compare

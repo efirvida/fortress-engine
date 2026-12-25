@@ -21,8 +21,31 @@
     {description}{contents:@room}
     {contents:@fresh}
     {contents:@scene|newest}
-- hyper_edge_id: tick_3
-  name: tick_3
+- hyper_edge_id: look_3
+  name: look_3
+  priority: 1
+  clique:
+    subject: player
+    verb: look
+    target: '@none'
+  when:
+  - type: entity_has_component
+    entity: '@anchor'
+    component: seen
+    value: false
+  operators:
+  - type: TRANSFORM
+    entity: '@anchor'
+    component: seen
+    old_value: false
+    new_value: true
+  output: |-
+    {name}
+    {description}{contents:@room}
+    {contents:@fresh}
+    {contents:@scene|newest}
+- hyper_edge_id: tick_4
+  name: tick_4
   priority: 70000
   clique:
     verb: '@tick'
@@ -36,8 +59,8 @@
   - type: is_dark
     room: '@anchor'
   output: You have moved into a dark place.
-- hyper_edge_id: tick_4
-  name: tick_4
+- hyper_edge_id: tick_5
+  name: tick_5
   priority: 52000
   clique:
     verb: '@tick'
@@ -55,8 +78,8 @@
     entity: eye
     to_container: '@anchor'
   output: It is pitch black. You are likely to be eaten by a grue.
-- hyper_edge_id: tick_5
-  name: tick_5
+- hyper_edge_id: tick_6
+  name: tick_6
   priority: 51000
   clique:
     verb: '@tick'
@@ -80,8 +103,8 @@
     {description}{contents:@room}
     {contents:@fresh}
     {contents:@scene|newest}
-- hyper_edge_id: tick_6
-  name: tick_6
+- hyper_edge_id: tick_7
+  name: tick_7
   priority: 51000
   clique:
     verb: '@tick'
@@ -110,8 +133,8 @@
     {description}{contents:@room}
     {contents:@fresh}
     {contents:@scene|newest}
-- hyper_edge_id: tick_7
-  name: tick_7
+- hyper_edge_id: tick_8
+  name: tick_8
   priority: 50000
   clique:
     verb: '@tick'
@@ -130,8 +153,8 @@
     {name}
     {contents:@fresh}
     {contents:@scene|newest}
-- hyper_edge_id: fresh_8
-  name: fresh_8
+- hyper_edge_id: fresh_9
+  name: fresh_9
   priority: 1
   clique:
     subject: player
@@ -151,8 +174,8 @@
     {inside:@fresh}
     The {name} contains:
     {inside:@listed|newest}
-- hyper_edge_id: fresh_9
-  name: fresh_9
+- hyper_edge_id: fresh_10
+  name: fresh_10
   priority: 2
   clique:
     subject: player
@@ -174,8 +197,8 @@
   output: |-
     {first}
     {inside:@fresh}
-- hyper_edge_id: fresh_10
-  name: fresh_10
+- hyper_edge_id: fresh_11
+  name: fresh_11
   priority: 0
   clique:
     subject: player
@@ -187,8 +210,8 @@
     component: fresh
     value: true
   output: '{first}'
-- hyper_edge_id: scene_11
-  name: scene_11
+- hyper_edge_id: scene_12
+  name: scene_12
   priority: 1
   clique:
     subject: player
@@ -204,8 +227,8 @@
     {inside:@fresh}
     The {name} contains:
     {inside:@listed|newest}
-- hyper_edge_id: scene_12
-  name: scene_12
+- hyper_edge_id: scene_13
+  name: scene_13
   priority: 2
   clique:
     subject: player
@@ -223,27 +246,27 @@
   output: |-
     {here}
     {inside:@fresh}
-- hyper_edge_id: scene_13
-  name: scene_13
+- hyper_edge_id: scene_14
+  name: scene_14
   priority: 0
   clique:
     subject: player
     verb: '@scene'
     target: '*'
   output: '{here}'
-- hyper_edge_id: scene_14
-  name: scene_14
-  priority: 13
-  clique:
-    subject: player
-    verb: '@scene'
-    target: kitchen_table
-  output: |-
-    {inside:@fresh}
-    Sitting on the {name} is:
-    {inside:@listed|newest}
 - hyper_edge_id: scene_15
   name: scene_15
+  priority: 13
+  clique:
+    subject: player
+    verb: '@scene'
+    target: kitchen_table
+  output: |-
+    {inside:@fresh}
+    Sitting on the {name} is:
+    {inside:@listed|newest}
+- hyper_edge_id: scene_16
+  name: scene_16
   priority: 16
   clique:
     subject: player
@@ -255,8 +278,8 @@
     component: fresh
     value: false
   output: '{inside:@fresh}'
-- hyper_edge_id: scene_16
-  name: scene_16
+- hyper_edge_id: scene_17
+  name: scene_17
   priority: 13
   clique:
     subject: player
@@ -266,8 +289,8 @@
     {inside:@fresh}
     Sitting on the {name} is:
     {inside:@listed|newest}
-- hyper_edge_id: scene_17
-  name: scene_17
+- hyper_edge_id: scene_18
+  name: scene_18
   priority: 16
   clique:
     subject: player
@@ -279,39 +302,87 @@
     component: fresh
     value: false
   output: '{inside:@fresh}'
-- hyper_edge_id: scene_18
-  name: scene_18
-  priority: 14
-  clique:
-    subject: player
-    verb: '@scene'
-    target: kitchen_table
-  when:
-  - type: entity_in_room
-    entity: bottle
-    room: kitchen_table
-  - type: entity_has_component
-    entity: bottle
-    component: fresh
-    value: true
-  - type: entity_in_room
-    entity: water
-    room: bottle
-  output: |-
-    {inside:@fresh}
-    {inside:@scene|newest}
 - hyper_edge_id: scene_19
   name: scene_19
   priority: 13
   clique:
     subject: player
     verb: '@scene'
+    target: altar
+  output: |-
+    {inside:@fresh}
+    Sitting on the {name} is:
+    {inside:@listed|newest}
+- hyper_edge_id: scene_20
+  name: scene_20
+  priority: 16
+  clique:
+    subject: player
+    verb: '@scene'
+    target: altar
+  when:
+  - type: container_has_none
+    room: '@target'
+    component: fresh
+    value: false
+  output: '{inside:@fresh}'
+- hyper_edge_id: scene_21
+  name: scene_21
+  priority: 13
+  clique:
+    subject: player
+    verb: '@scene'
+    target: pedestal
+  output: |-
+    {inside:@fresh}
+    Sitting on the {name} is:
+    {inside:@listed|newest}
+- hyper_edge_id: scene_22
+  name: scene_22
+  priority: 16
+  clique:
+    subject: player
+    verb: '@scene'
+    target: pedestal
+  when:
+  - type: container_has_none
+    room: '@target'
+    component: fresh
+    value: false
+  output: '{inside:@fresh}'
+- hyper_edge_id: scene_23
+  name: scene_23
+  priority: 14
+  clique:
+    subject: player
+    verb: '@scene'
+    target: kitchen_table
+  when:
+  - type: entity_in_room
+    entity: bottle
+    room: kitchen_table
+  - type: entity_has_component
+    entity: bottle
+    component: fresh
+    value: true
+  - type: entity_in_room
+    entity: water
+    room: bottle
+  output: |-
+    {inside:@fresh}
+    {inside:@scene|newest}
+- hyper_edge_id: scene_24
+  name: scene_24
+  priority: 13
+  clique:
+    subject: player
+    verb: '@scene'
     target: trophy_case
   output: |-
     Your collection of treasures consists of:
     {inside:@listed|newest}
-- hyper_edge_id: examine_20
-  name: examine_20
+- hyper_edge_id: examine_25
+  name: examine_25
   priority: 13
   clique:
     subject: player
@@ -321,8 +392,8 @@
     {inside:@fresh}
     Sitting on the {name} is:
     {inside:@listed|newest}
-- hyper_edge_id: examine_21
-  name: examine_21
+- hyper_edge_id: examine_26
+  name: examine_26
   priority: 16
   clique:
     subject: player
@@ -334,8 +405,8 @@
     component: fresh
     value: false
   output: '{inside:@fresh}'
-- hyper_edge_id: examine_22
-  name: examine_22
+- hyper_edge_id: examine_27
+  name: examine_27
   priority: 13
   clique:
     subject: player
@@ -345,8 +416,8 @@
     {inside:@fresh}
     Sitting on the {name} is:
     {inside:@listed|newest}
-- hyper_edge_id: examine_23
-  name: examine_23
+- hyper_edge_id: examine_28
+  name: examine_28
   priority: 16
   clique:
     subject: player
@@ -358,8 +429,56 @@
     component: fresh
     value: false
   output: '{inside:@fresh}'
-- hyper_edge_id: examine_24
-  name: examine_24
+- hyper_edge_id: examine_29
+  name: examine_29
+  priority: 13
+  clique:
+    subject: player
+    verb: examine
+    target: altar
+  output: |-
+    {inside:@fresh}
+    Sitting on the {name} is:
+    {inside:@listed|newest}
+- hyper_edge_id: examine_30
+  name: examine_30
+  priority: 16
+  clique:
+    subject: player
+    verb: examine
+    target: altar
+  when:
+  - type: container_has_none
+    room: '@target'
+    component: fresh
+    value: false
+  output: '{inside:@fresh}'
+- hyper_edge_id: examine_31
+  name: examine_31
+  priority: 13
+  clique:
+    subject: player
+    verb: examine
+    target: pedestal
+  output: |-
+    {inside:@fresh}
+    Sitting on the {name} is:
+    {inside:@listed|newest}
+- hyper_edge_id: examine_32
+  name: examine_32
+  priority: 16
+  clique:
+    subject: player
+    verb: examine
+    target: pedestal
+  when:
+  - type: container_has_none
+    room: '@target'
+    component: fresh
+    value: false
+  output: '{inside:@fresh}'
+- hyper_edge_id: examine_33
+  name: examine_33
   priority: 14
   clique:
     subject: player
@@ -379,8 +498,8 @@
   output: |-
     {inside:@fresh}
     {inside:@scene|newest}
-- hyper_edge_id: examine_25
-  name: examine_25
+- hyper_edge_id: examine_34
+  name: examine_34
   priority: 13
   clique:
     subject: player
@@ -389,8 +508,8 @@
   output: |-
     Your collection of treasures consists of:
     {inside:@listed|newest}
-- hyper_edge_id: scene_26
-  name: scene_26
+- hyper_edge_id: scene_35
+  name: scene_35
   priority: 14
   clique:
     subject: player
@@ -400,8 +519,8 @@
   - type: container_empty
     room: '@target'
   output: ''
-- hyper_edge_id: examine_27
-  name: examine_27
+- hyper_edge_id: examine_36
+  name: examine_36
   priority: 14
   clique:
     subject: player
@@ -411,8 +530,8 @@
   - type: container_empty
     room: '@target'
   output: The {name} is empty.
-- hyper_edge_id: examine_28
-  name: examine_28
+- hyper_edge_id: examine_37
+  name: examine_37
   priority: 17
   clique:
     subject: player
@@ -422,8 +541,8 @@
   - type: container_empty
     room: '@target'
   output: There's nothing on the {name}.
-- hyper_edge_id: examine_29
-  name: examine_29
+- hyper_edge_id: examine_38
+  name: examine_38
   priority: 17
   clique:
     subject: player
@@ -433,8 +552,8 @@
   - type: container_empty
     room: '@target'
   output: There's nothing on the {name}.
-- hyper_edge_id: listed_30
-  name: listed_30
+- hyper_edge_id: listed_39
+  name: listed_39
   priority: 9
   clique:
     subject: player
@@ -446,8 +565,8 @@
     component: fresh
     value: true
   output: ''
-- hyper_edge_id: listed_31
-  name: listed_31
+- hyper_edge_id: listed_40
+  name: listed_40
   priority: 1
   clique:
     subject: player
@@ -462,8 +581,8 @@
       A {name}
       The {name} contains:
     {inside:@held2|newest}
-- hyper_edge_id: listed_32
-  name: listed_32
+- hyper_edge_id: listed_41
+  name: listed_41
   priority: 2
   clique:
     subject: player
@@ -473,8 +592,8 @@
   - type: container_empty
     room: '@target'
   output: '  A {name}'
-- hyper_edge_id: listed_33
-  name: listed_33
+- hyper_edge_id: listed_42
+  name: listed_42
   priority: 3
   clique:
     subject: player
@@ -486,16 +605,16 @@
     component: light
     value: true
   output: '  A {name} (providing light)'
-- hyper_edge_id: listed_34
-  name: listed_34
+- hyper_edge_id: listed_43
+  name: listed_43
   priority: 0
   clique:
     subject: player
     verb: '@listed'
     target: '*'
   output: '  A {name}'
-- hyper_edge_id: scene_35
-  name: scene_35
+- hyper_edge_id: scene_44
+  name: scene_44
   priority: 9
   clique:
     subject: player
@@ -507,8 +626,8 @@
     component: hidden
     value: true
   output: ''
-- hyper_edge_id: scene_36
-  name: scene_36
+- hyper_edge_id: scene_45
+  name: scene_45
   priority: 8
   clique:
     subject: player
@@ -520,8 +639,8 @@
     component: fresh
     value: true
   output: ''
-- hyper_edge_id: held_37
-  name: held_37
+- hyper_edge_id: held_46
+  name: held_46
   priority: 1
   clique:
     subject: player
@@ -536,16 +655,16 @@
       A {name}
       The {name} contains:
     {inside:@held2|newest}
-- hyper_edge_id: held2_38
-  name: held2_38
+- hyper_edge_id: held2_47
+  name: held2_47
   priority: 0
   clique:
     subject: player
     verb: '@held2'
     target: '*'
   output: '    A {name}'
-- hyper_edge_id: held_39
-  name: held_39
+- hyper_edge_id: held_48
+  name: held_48
   priority: 2
   clique:
     subject: player
@@ -555,8 +674,8 @@
   - type: container_empty
     room: '@target'
   output: '  A {name}'
-- hyper_edge_id: held_40
-  name: held_40
+- hyper_edge_id: held_49
+  name: held_49
   priority: 3
   clique:
     subject: player
@@ -568,16 +687,16 @@
     component: light
     value: true
   output: '  A {name} (providing light)'
-- hyper_edge_id: held_41
-  name: held_41
+- hyper_edge_id: held_50
+  name: held_50
   priority: 0
   clique:
     subject: player
     verb: '@held'
     target: '*'
   output: '  A {name}'
-- hyper_edge_id: inventory_42
-  name: inventory_42
+- hyper_edge_id: inventory_51
+  name: inventory_51
   priority: 0
   clique:
     subject: player
@@ -586,8 +705,8 @@
   output: |-
     You are carrying:
     {carried:@held|newest}
-- hyper_edge_id: inventory_43
-  name: inventory_43
+- hyper_edge_id: inventory_52
+  name: inventory_52
   priority: 1
   clique:
     subject: player

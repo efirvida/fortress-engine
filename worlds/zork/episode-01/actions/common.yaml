@@ -1,13 +1,13 @@
-- hyper_edge_id: go_51
-  name: go_51
+- hyper_edge_id: go_60
+  name: go_60
   priority: 0
   clique:
     subject: player
     verb: go
     target: '@absent'
   output: You can't go that way.
-- hyper_edge_id: tick_52
-  name: tick_52
+- hyper_edge_id: tick_61
+  name: tick_61
   priority: 90000
   clique:
     verb: '@tick'
@@ -24,8 +24,8 @@
     entity: white_house
     to_container: '@anchor'
   output: ''
-- hyper_edge_id: tick_53
-  name: tick_53
+- hyper_edge_id: tick_62
+  name: tick_62
   priority: 90000
   clique:
     verb: '@tick'
@@ -42,8 +42,8 @@
     entity: board
     to_container: '@anchor'
   output: ''
-- hyper_edge_id: tick_54
-  name: tick_54
+- hyper_edge_id: tick_63
+  name: tick_63
   priority: 90000
   clique:
     verb: '@tick'
@@ -60,8 +60,8 @@
     entity: forest
     to_container: '@anchor'
   output: ''
-- hyper_edge_id: tick_55
-  name: tick_55
+- hyper_edge_id: tick_64
+  name: tick_64
   priority: 90000
   clique:
     verb: '@tick'
@@ -78,8 +78,8 @@
     entity: tree
     to_container: '@anchor'
   output: ''
-- hyper_edge_id: tick_56
-  name: tick_56
+- hyper_edge_id: tick_65
+  name: tick_65
   priority: 90000
   clique:
     verb: '@tick'
@@ -96,8 +96,8 @@
     entity: boarded_window
     to_container: '@anchor'
   output: ''
-- hyper_edge_id: tick_57
-  name: tick_57
+- hyper_edge_id: tick_66
+  name: tick_66
   priority: 90000
   clique:
     verb: '@tick'
@@ -114,8 +114,8 @@
     entity: kitchen_window
     to_container: '@anchor'
   output: ''
-- hyper_edge_id: tick_58
-  name: tick_58
+- hyper_edge_id: tick_67
+  name: tick_67
   priority: 90000
   clique:
     verb: '@tick'
@@ -132,8 +132,170 @@
     entity: climbable_cliff
     to_container: '@anchor'
   output: ''
-- hyper_edge_id: take_59
-  name: take_59
+- hyper_edge_id: tick_68
+  name: tick_68
+  priority: 90000
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_has_component
+    entity: '@anchor'
+    component: has_bodies
+    value: true
+  - type: entity_not_in_room
+    entity: bodies
+    room: '@anchor'
+  operators:
+  - type: TRANSFER
+    entity: bodies
+    to_container: '@anchor'
+  output: ''
+- hyper_edge_id: tick_69
+  name: tick_69
+  priority: 90000
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_has_component
+    entity: '@anchor'
+    component: has_global_water
+    value: true
+  - type: entity_not_in_room
+    entity: global_water
+    room: '@anchor'
+  operators:
+  - type: TRANSFER
+    entity: global_water
+    to_container: '@anchor'
+  output: ''
+- hyper_edge_id: tick_70
+  name: tick_70
+  priority: 90000
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_has_component
+    entity: '@anchor'
+    component: has_crack
+    value: true
+  - type: entity_not_in_room
+    entity: crack
+    room: '@anchor'
+  operators:
+  - type: TRANSFER
+    entity: crack
+    to_container: '@anchor'
+  output: ''
+- hyper_edge_id: tick_71
+  name: tick_71
+  priority: 90000
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_has_component
+    entity: '@anchor'
+    component: has_chimney
+    value: true
+  - type: entity_not_in_room
+    entity: chimney
+    room: '@anchor'
+  operators:
+  - type: TRANSFER
+    entity: chimney
+    to_container: '@anchor'
+  output: ''
+- hyper_edge_id: tick_72
+  name: tick_72
+  priority: 90000
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_has_component
+    entity: '@anchor'
+    component: has_chasm
+    value: true
+  - type: entity_not_in_room
+    entity: chasm
+    room: '@anchor'
+  operators:
+  - type: TRANSFER
+    entity: chasm
+    to_container: '@anchor'
+  output: ''
+- hyper_edge_id: tick_73
+  name: tick_73
+  priority: 90000
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_has_component
+    entity: '@anchor'
+    component: has_gate
+    value: true
+  - type: entity_not_in_room
+    entity: gate
+    room: '@anchor'
+  operators:
+  - type: TRANSFER
+    entity: gate
+    to_container: '@anchor'
+  output: ''
+- hyper_edge_id: tick_74
+  name: tick_74
+  priority: 90000
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_has_component
+    entity: '@anchor'
+    component: has_lake
+    value: true
+  - type: entity_not_in_room
+    entity: lake
+    room: '@anchor'
+  operators:
+  - type: TRANSFER
+    entity: lake
+    to_container: '@anchor'
+  output: ''
+- hyper_edge_id: tick_75
+  name: tick_75
+  priority: 90000
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_has_component
+    entity: '@anchor'
+    component: has_paint
+    value: true
+  - type: entity_not_in_room
+    entity: paint
+    room: '@anchor'
+  operators:
+  - type: TRANSFER
+    entity: paint
+    to_container: '@anchor'
+  output: ''
+- hyper_edge_id: tick_76
+  name: tick_76
+  priority: 90000
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_has_component
+    entity: '@anchor'
+    component: has_stream
+    value: true
+  - type: entity_not_in_room
+    entity: stream
+    room: '@anchor'
+  operators:
+  - type: TRANSFER
+    entity: stream
+    to_container: '@anchor'
+  output: ''
+- hyper_edge_id: take_77
+  name: take_77
   priority: 9
   clique:
     subject: player
@@ -144,8 +306,8 @@
     entity: '@target'
     room: player
   output: You already have that!
-- hyper_edge_id: take_60
-  name: take_60
+- hyper_edge_id: take_78
+  name: take_78
   priority: 1
   clique:
     subject: player
@@ -170,8 +332,9 @@
     old_value: true
     new_value: false
   output: Taken.
-- hyper_edge_id: take_61
-  name: take_61
+  refusal: Your load is too heavy.
+- hyper_edge_id: take_79
+  name: take_79
   priority: 0
   clique:
     subject: player
@@ -187,8 +350,62 @@
     entity: '*'
     to_container: player
   output: Taken.
-- hyper_edge_id: take_62
-  name: take_62
+  refusal: Your load is too heavy.
+- hyper_edge_id: take_80
+  name: take_80
+  priority: 1
+  clique:
+    subject: player
+    verb: take
+    target: '*'
+  when:
+  - type: entity_has_component
+    entity: '@target'
+    component: takeable
+    value: true
+  - type: entity_has_component
+    entity: '@target'
+    component: fresh
+    value: true
+  - type: flag_compare
+    flag: wounds
+    op: gte
+    value: 1
+  operators:
+  - type: TRANSFER
+    entity: '*'
+    to_container: player
+  - type: TRANSFORM
+    entity: '*'
+    component: fresh
+    old_value: true
+    new_value: false
+  output: Taken.
+  refusal: Your load is too heavy, especially in light of your condition.
+- hyper_edge_id: take_81
+  name: take_81
+  priority: 0
+  clique:
+    subject: player
+    verb: take
+    target: '*'
+  when:
+  - type: entity_has_component
+    entity: '@target'
+    component: takeable
+    value: true
+  - type: flag_compare
+    flag: wounds
+    op: gte
+    value: 1
+  operators:
+  - type: TRANSFER
+    entity: '*'
+    to_container: player
+  output: Taken.
+  refusal: Your load is too heavy, especially in light of your condition.
+- hyper_edge_id: take_82
+  name: take_82
   priority: -1
   clique:
     subject: player
@@ -200,8 +417,8 @@
     op: lte
     value: 15
   output: A valiant attempt.
-- hyper_edge_id: take_63
-  name: take_63
+- hyper_edge_id: take_83
+  name: take_83
   priority: -1
   clique:
     subject: player
@@ -217,8 +434,8 @@
     op: lte
     value: 30
   output: You can't be serious.
-- hyper_edge_id: take_64
-  name: take_64
+- hyper_edge_id: take_84
+  name: take_84
   priority: -1
   clique:
     subject: player
@@ -234,8 +451,8 @@
     op: lte
     value: 45
   output: An interesting idea...
-- hyper_edge_id: take_65
-  name: take_65
+- hyper_edge_id: take_85
+  name: take_85
   priority: -1
   clique:
     subject: player
@@ -247,8 +464,8 @@
     op: gt
     value: 45
   output: What a concept!
-- hyper_edge_id: take_66
-  name: take_66
+- hyper_edge_id: take_86
+  name: take_86
   priority: 10
   clique:
     subject: player
@@ -259,24 +476,24 @@
     entity: water
     room: bottle
   output: It's in the bottle. Perhaps you should take that instead.
-- hyper_edge_id: take_67
-  name: take_67
+- hyper_edge_id: take_87
+  name: take_87
   priority: 0
   clique:
     subject: player
     verb: take
     target: trophy_case
   output: The trophy case is securely fastened to the wall.
-- hyper_edge_id: take_68
-  name: take_68
+- hyper_edge_id: take_88
+  name: take_88
   priority: 0
   clique:
     subject: player
     verb: take
     target: rug
   output: The rug is extremely heavy and cannot be carried.
-- hyper_edge_id: drop_69
-  name: drop_69
+- hyper_edge_id: drop_89
+  name: drop_89
   priority: 0
   clique:
     subject: player
@@ -291,16 +508,16 @@
     entity: '*'
     to_container: '@anchor'
   output: Dropped.
-- hyper_edge_id: drop_70
-  name: drop_70
+- hyper_edge_id: drop_90
+  name: drop_90
   priority: -1
   clique:
     subject: player
     verb: drop
     target: '*'
-  output: You're not carrying the {name}.
-- hyper_edge_id: put_71
-  name: put_71
+  output: You don't have the {name}.
+- hyper_edge_id: put_91
+  name: put_91
   priority: 0
   clique:
     subject: player
@@ -317,8 +534,8 @@
     entity: '*'
     to_container: '@context'
   output: Done.
-- hyper_edge_id: put_72
-  name: put_72
+- hyper_edge_id: put_92
+  name: put_92
   priority: -2
   clique:
     subject: player
@@ -326,8 +543,8 @@
     target: '*'
     context: '*'
   output: You can't do that.
-- hyper_edge_id: put_73
-  name: put_73
+- hyper_edge_id: put_93
+  name: put_93
   priority: -1
   clique:
     subject: player
@@ -340,8 +557,8 @@
     component: opens
     value: true
   output: The {said_context} isn't open.
-- hyper_edge_id: open_74
-  name: open_74
+- hyper_edge_id: open_94
+  name: open_94
   priority: 3
   clique:
     subject: player
@@ -357,8 +574,8 @@
     component: reach_inside
     value: true
   output: It is already open.
-- hyper_edge_id: open_75
-  name: open_75
+- hyper_edge_id: open_95
+  name: open_95
   priority: 2
   clique:
     subject: player
@@ -378,8 +595,8 @@
     old_value: false
     new_value: true
   output: Opened.
-- hyper_edge_id: open_76
-  name: open_76
+- hyper_edge_id: open_96
+  name: open_96
   priority: 6
   clique:
     subject: player
@@ -408,8 +625,8 @@
     old_value: true
     new_value: false
   output: Opened.
-- hyper_edge_id: open_77
-  name: open_77
+- hyper_edge_id: open_97
+  name: open_97
   priority: 1
   clique:
     subject: player
@@ -427,8 +644,8 @@
     old_value: false
     new_value: true
   output: Opening the {name} reveals {inside:@a}.
-- hyper_edge_id: open_78
-  name: open_78
+- hyper_edge_id: open_98
+  name: open_98
   priority: 5
   clique:
     subject: player
@@ -455,24 +672,24 @@
     old_value: true
     new_value: false
   output: Opening the {name} reveals {inside:@a}.
-- hyper_edge_id: open_79
-  name: open_79
+- hyper_edge_id: open_99
+  name: open_99
   priority: -1
   clique:
     subject: player
     verb: open
     target: '*'
   output: You must tell me how to do that to a {name}.
-- hyper_edge_id: a_80
-  name: a_80
+- hyper_edge_id: a_100
+  name: a_100
   priority: 0
   clique:
     subject: player
     verb: '@a'
     target: '*'
   output: a {name}
-- hyper_edge_id: open_81
-  name: open_81
+- hyper_edge_id: open_101
+  name: open_101
   priority: 2
   clique:
     subject: player
@@ -496,8 +713,8 @@
     old_value: false
     new_value: true
   output: Opening the brown sack reveals a clove of garlic, and a lunch.
-- hyper_edge_id: open_82
-  name: open_82
+- hyper_edge_id: open_102
+  name: open_102
   priority: 6
   clique:
     subject: player
@@ -530,8 +747,8 @@
     old_value: true
     new_value: false
   output: Opening the brown sack reveals a clove of garlic, and a lunch.
-- hyper_edge_id: put_83
-  name: put_83
+- hyper_edge_id: put_103
+  name: put_103
   priority: 3
   clique:
     subject: player
@@ -547,8 +764,8 @@
     component: reach_inside
     value: true
   output: You don't have the {name}.
-- hyper_edge_id: close_84
-  name: close_84
+- hyper_edge_id: close_104
+  name: close_104
   priority: 1
   clique:
     subject: player
@@ -570,8 +787,8 @@
     old_value: true
     new_value: false
   output: Closed.
-- hyper_edge_id: close_85
-  name: close_85
+- hyper_edge_id: close_105
+  name: close_105
   priority: 0
   clique:
     subject: player
@@ -583,40 +800,40 @@
     component: opens
     value: true
   output: It is already closed.
-- hyper_edge_id: close_86
-  name: close_86
+- hyper_edge_id: close_106
+  name: close_106
   priority: -1
   clique:
     subject: player
     verb: close
     target: '*'
   output: You must tell me how to do that to a {name}.
-- hyper_edge_id: read_87
-  name: read_87
+- hyper_edge_id: read_107
+  name: read_107
   priority: 0
   clique:
     subject: player
     verb: read
     target: advertisement
   output: '{text}'
-- hyper_edge_id: examine_88
-  name: examine_88
+- hyper_edge_id: examine_108
+  name: examine_108
   priority: 0
   clique:
     subject: player
     verb: examine
     target: advertisement
   output: '{text}'
-- hyper_edge_id: read_89
-  name: read_89
+- hyper_edge_id: read_109
+  name: read_109
   priority: -1
   clique:
     subject: player
     verb: read
     target: '*'
   output: How does one read a {name}?
-- hyper_edge_id: examine_90
-  name: examine_90
+- hyper_edge_id: examine_110
+  name: examine_110
   priority: -1
   clique:
     subject: player

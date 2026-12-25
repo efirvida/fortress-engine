@@ -193,6 +193,7 @@
   components:
     description: You are beneath the walls of the river canyon which may be climbable here. The lesser
       part of the runoff of Aragain Falls flows by below. To the north is a narrow path.
+    has_global_water: true
     has_climbable_cliff: true
     seen: false
     visited: false
@@ -205,6 +206,7 @@
   components:
     description: ''
     has_kitchen_window: true
+    has_chimney: true
     seen: false
     visited: false
     dim: false
@@ -261,6 +263,7 @@
   components:
     description: You are on the east edge of a chasm, the bottom of which cannot be seen. A narrow passage
       goes north, and the path you are on continues to the east.
+    has_chasm: true
     seen: false
     dark: true
     visited: false
@@ -561,6 +564,7 @@
     description: You have entered the Land of the Living Dead. Thousands of lost souls can be heard weeping
       and moaning. In the corner are stacked the remains of dozens of previous adventurers less fortunate
       than yourself. A passage exits to the north.
+    has_bodies: true
     seen: false
     visited: false
     dim: false
@@ -574,7 +578,7 @@
       taste. The vandals left through either the north or west exits.
     seen: false
     visited: false
-    dim: true
+    dim: false
     dull: true
   spatial_anchor: null
 - entity_id: studio
@@ -585,132 +589,10 @@
       paints of 69 different colors. Strangely enough, nothing of value is hanging here. At the south
       end of the room is an open door (also covered with paint). A dark and narrow chimney leads up from
       a fireplace; although you might be able to get up it, it seems unlikely you could get back down.
+    has_chimney: true
+    has_paint: true
     seen: false
-    visited: false
-    dim: true
-    dull: true
-  spatial_anchor: null
-- entity_id: reservoir_south
-  type: room
-  name: Reservoir South
-  components:
-    description: ''
-    seen: false
-    visited: false
-    dim: true
-    dull: true
-  spatial_anchor: null
-- entity_id: reservoir_north
-  type: room
-  name: Reservoir North
-  components:
-    description: ''
-    seen: false
-    visited: false
-    dim: true
-    dull: true
-  spatial_anchor: null
-- entity_id: stream_view
-  type: room
-  name: Stream View
-  components:
-    description: You are standing on a path beside a gently flowing stream. The path follows the stream,
-      which flows from west to east.
-    seen: false
-    visited: false
-    dim: true
-    dull: true
-  spatial_anchor: null
-- entity_id: mirror_room_1
-  type: room
-  name: Mirror Room
-  components:
-    description: ''
-    seen: false
-    visited: false
-    dim: true
-    dull: true
-  spatial_anchor: null
-- entity_id: mirror_room_2
-  type: room
-  name: Mirror Room
-  components:
-    description: ''
-    seen: false
-    visited: false
-    dim: true
-    dull: true
-  spatial_anchor: null
-- entity_id: small_cave
-  type: room
-  name: Cave
-  components:
-    description: This is a tiny cave with entrances west and north, and a staircase leading down.
-    seen: false
-    visited: false
-    dim: true
-    dull: true
-  spatial_anchor: null
-- entity_id: tiny_cave
-  type: room
-  name: Cave
-  components:
-    description: This is a tiny cave with entrances west and north, and a dark, forbidding staircase leading
-      down.
-    seen: false
-    visited: false
-    dim: true
-    dull: true
-  spatial_anchor: null
-- entity_id: cold_passage
-  type: room
-  name: Cold Passage
-  components:
-    description: This is a cold and damp corridor where a long east-west passageway turns into a southward
-      path.
-    seen: false
-    visited: false
-    dim: true
-    dull: true
-  spatial_anchor: null
-- entity_id: narrow_passage
-  type: room
-  name: Narrow Passage
-  components:
-    description: This is a long and narrow corridor where a long north-south passageway briefly narrows
-      even further.
-    seen: false
-    visited: false
-    dim: true
-    dull: true
-  spatial_anchor: null
-- entity_id: winding_passage
-  type: room
-  name: Winding Passage
-  components:
-    description: This is a winding passage. It seems that there are only exits on the east and north.
-    seen: false
-    visited: false
-    dim: true
-    dull: true
-  spatial_anchor: null
-- entity_id: twisting_passage
-  type: room
-  name: Twisting Passage
-  components:
-    description: This is a winding passage. It seems that there are only exits on the east and north.
-    seen: false
-    visited: false
-    dim: true
-    dull: true
-  spatial_anchor: null
-- entity_id: atlantis_room
-  type: room
-  name: Atlantis Room
-  components:
-    description: This is an ancient room, long under water. There is an exit to the south and a staircase
-      leading up.
-    seen: false
+    dark: true
     visited: false
     dim: true
     dull: true
@@ -722,6 +604,7 @@
     description: This is a circular stone room with passages in all directions. Several of them have unfortunately
       been blocked by cave-ins.
     seen: false
+    dark: true
     visited: false
     dim: true
     dull: true
@@ -732,6 +615,7 @@
   components:
     description: ''
     seen: false
+    dark: true
     visited: false
     dim: true
     dull: true
@@ -742,7 +626,9 @@
   components:
     description: This cave has exits to the west and east, and narrows to a crack toward the south. The
       earth is particularly damp here.
+    has_crack: true
     seen: false
+    dark: true
     visited: false
     dim: true
     dull: true
@@ -753,6 +639,7 @@
   components:
     description: ''
     seen: false
+    dark: true
     visited: false
     dim: true
     dull: true
@@ -763,6 +650,7 @@
   components:
     description: This is a high north-south passage, which forks to the northeast.
     seen: false
+    dark: true
     visited: false
     dim: true
     dull: true
@@ -773,38 +661,10 @@
   components:
     description: A chasm runs southwest to northeast and the path follows it. You are on the south side
       of the chasm, where a crack opens into a passage.
+    has_crack: true
+    has_chasm: true
     seen: false
-    visited: false
-    dim: true
-    dull: true
-  spatial_anchor: null
-- entity_id: entrance_to_hades
-  type: room
-  name: Entrance to Hades
-  components:
-    description: ''
-    seen: false
-    visited: false
-    dim: true
-    dull: true
-  spatial_anchor: null
-- entity_id: engravings_cave
-  type: room
-  name: Engravings Cave
-  components:
-    description: You have entered a low cave with passages leading northwest and east.
-    seen: false
-    visited: false
-    dim: true
-    dull: true
-  spatial_anchor: null
-- entity_id: egypt_room
-  type: room
-  name: Egyptian Room
-  components:
-    description: This is a room which looks like an Egyptian tomb. There is an ascending staircase to
-      the west.
-    seen: false
+    dark: true
     visited: false
     dim: true
     dull: true
@@ -815,6 +675,7 @@
   components:
     description: ''
     seen: false
+    dark: true
     visited: false
     dim: true
     dull: true
@@ -825,6 +686,236 @@
   components:
     description: ''
     seen: false
+    dark: true
+    visited: false
+    dim: true
+    dull: true
+  spatial_anchor: null
+- entity_id: north_temple
+  type: room
+  name: Temple
+  components:
+    description: This is the north end of a large temple. On the east wall is an ancient inscription,
+      probably a prayer in a long-forgotten language. Below the prayer is a staircase leading down. The
+      west wall is solid granite. The exit to the north end of the room is through huge marble pillars.
+    seen: false
+    visited: false
+    dim: false
+    dull: true
+  spatial_anchor: null
+- entity_id: south_temple
+  type: room
+  name: Altar
+  components:
+    description: This is the south end of a large temple. In front of you is what appears to be an altar.
+      In one corner is a small hole in the floor which leads into darkness. You probably could not get
+      back up it.
+    seen: false
+    visited: false
+    dim: false
+    dull: true
+  spatial_anchor: null
+- entity_id: egypt_room
+  type: room
+  name: Egyptian Room
+  components:
+    description: This is a room which looks like an Egyptian tomb. There is an ascending staircase to
+      the west.
+    seen: false
+    dark: true
+    visited: false
+    dim: true
+    dull: true
+  spatial_anchor: null
+- entity_id: mirror_room_1
+  type: room
+  name: Mirror Room
+  components:
+    description: ''
+    seen: false
+    dark: true
+    visited: false
+    dim: true
+    dull: true
+  spatial_anchor: null
+- entity_id: mirror_room_2
+  type: room
+  name: Mirror Room
+  components:
+    description: ''
+    seen: false
+    visited: false
+    dim: false
+    dull: true
+  spatial_anchor: null
+- entity_id: small_cave
+  type: room
+  name: Cave
+  components:
+    description: This is a tiny cave with entrances west and north, and a staircase leading down.
+    seen: false
+    dark: true
+    visited: false
+    dim: true
+    dull: true
+  spatial_anchor: null
+- entity_id: tiny_cave
+  type: room
+  name: Cave
+  components:
+    description: This is a tiny cave with entrances west and north, and a dark, forbidding staircase leading
+      down.
+    seen: false
+    dark: true
+    visited: false
+    dim: true
+    dull: true
+  spatial_anchor: null
+- entity_id: cold_passage
+  type: room
+  name: Cold Passage
+  components:
+    description: This is a cold and damp corridor where a long east-west passageway turns into a southward
+      path.
+    seen: false
+    dark: true
+    visited: false
+    dim: true
+    dull: true
+  spatial_anchor: null
+- entity_id: narrow_passage
+  type: room
+  name: Narrow Passage
+  components:
+    description: This is a long and narrow corridor where a long north-south passageway briefly narrows
+      even further.
+    seen: false
+    dark: true
+    visited: false
+    dim: true
+    dull: true
+  spatial_anchor: null
+- entity_id: winding_passage
+  type: room
+  name: Winding Passage
+  components:
+    description: This is a winding passage. It seems that there are only exits on the east and north.
+    seen: false
+    dark: true
+    visited: false
+    dim: true
+    dull: true
+  spatial_anchor: null
+- entity_id: twisting_passage
+  type: room
+  name: Twisting Passage
+  components:
+    description: This is a winding passage. It seems that there are only exits on the east and north.
+    seen: false
+    dark: true
+    visited: false
+    dim: true
+    dull: true
+  spatial_anchor: null
+- entity_id: atlantis_room
+  type: room
+  name: Atlantis Room
+  components:
+    description: This is an ancient room, long under water. There is an exit to the south and a staircase
+      leading up.
+    seen: false
+    dark: true
+    visited: false
+    dim: true
+    dull: true
+  spatial_anchor: null
+- entity_id: entrance_to_hades
+  type: room
+  name: Entrance to Hades
+  components:
+    description: ''
+    has_bodies: true
+    has_gate: true
+    seen: false
+    visited: false
+    dim: false
+    dull: true
+  spatial_anchor: null
+- entity_id: engravings_cave
+  type: room
+  name: Engravings Cave
+  components:
+    description: You have entered a low cave with passages leading northwest and east.
+    seen: false
+    dark: true
+    visited: false
+    dim: true
+    dull: true
+  spatial_anchor: null
+- entity_id: reservoir_south
+  type: room
+  name: Reservoir South
+  components:
+    description: ''
+    has_global_water: true
+    has_lake: true
+    has_chasm: true
+    seen: false
+    dark: true
+    visited: false
+    dim: true
+    dull: true
+  spatial_anchor: null
+- entity_id: reservoir
+  type: room
+  name: Reservoir
+  components:
+    description: ''
+    has_global_water: true
+    has_stream: true
+    seen: false
+    dark: true
+    visited: false
+    dim: true
+    dull: true
+  spatial_anchor: null
+- entity_id: reservoir_north
+  type: room
+  name: Reservoir North
+  components:
+    description: ''
+    has_global_water: true
+    has_lake: true
+    seen: false
+    dark: true
+    visited: false
+    dim: true
+    dull: true
+  spatial_anchor: null
+- entity_id: stream_view
+  type: room
+  name: Stream View
+  components:
+    description: You are standing on a path beside a gently flowing stream. The path follows the stream,
+      which flows from west to east.
+    has_global_water: true
+    has_stream: true
+    seen: false
+    dark: true
+    visited: false
+    dim: true
+    dull: true
+  spatial_anchor: null
+- entity_id: in_stream
+  type: room
+  name: Stream
+  components:
+    description: You are on the gently flowing stream. The upstream route is too narrow to navigate, and
+      the downstream route is invisible due to twisting walls. There is a narrow beach to land on.
+    has_global_water: true
+    has_stream: true
+    seen: false
+    dark: true
     visited: false
     dim: true
     dull: true
@@ -834,9 +925,10 @@
   name: Dam
   components:
     description: ''
+    has_global_water: true
     seen: false
     visited: false
-    dim: true
+    dim: false
     dull: true
   spatial_anchor: null
 - entity_id: dam_lobby
@@ -848,7 +940,7 @@
       the top of the dam.
     seen: false
     visited: false
-    dim: true
+    dim: false
     dull: true
   spatial_anchor: null
 - entity_id: maintenance_room
@@ -860,8 +952,22 @@
       front of you is a group of buttons colored blue, yellow, brown, and red. There are doorways to the
       west and south.'
     seen: false
+    dark: true
     visited: false
     dim: true
+    dull: true
+  spatial_anchor: null
+- entity_id: dam_base
+  type: room
+  name: Dam Base
+  components:
+    description: 'You are at the base of Flood Control Dam #3, which looms above you and to the north.
+      The river Frigid is flowing by here. Along the river are the White Cliffs which seem to form giant
+      walls stretching from north to south along the shores of the river as it winds its way downstream.'
+    has_global_water: true
+    seen: false
+    visited: false
+    dim: false
     dull: true
   spatial_anchor: null
 - entity_id: sandy_cave

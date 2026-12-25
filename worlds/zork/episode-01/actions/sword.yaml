@@ -1,5 +1,5 @@
-- hyper_edge_id: tick_128
-  name: tick_128
+- hyper_edge_id: tick_148
+  name: tick_148
   priority: 13000
   clique:
     verb: '@tick'
@@ -8,8 +8,8 @@
     flag: danger
     value: 0
   output: ''
-- hyper_edge_id: tick_129
-  name: tick_129
+- hyper_edge_id: tick_149
+  name: tick_149
   priority: 12000
   clique:
     verb: '@tick'
@@ -25,8 +25,8 @@
     flag: danger
     value: 1
   output: ''
-- hyper_edge_id: tick_130
-  name: tick_130
+- hyper_edge_id: tick_150
+  name: tick_150
   priority: 12000
   clique:
     verb: '@tick'
@@ -42,8 +42,8 @@
     flag: danger
     value: 1
   output: ''
-- hyper_edge_id: tick_131
-  name: tick_131
+- hyper_edge_id: tick_151
+  name: tick_151
   priority: 12000
   clique:
     verb: '@tick'
@@ -59,8 +59,8 @@
     flag: danger
     value: 1
   output: ''
-- hyper_edge_id: tick_132
-  name: tick_132
+- hyper_edge_id: tick_152
+  name: tick_152
   priority: 11000
   clique:
     verb: '@tick'
@@ -76,8 +76,8 @@
     flag: danger
     value: 2
   output: ''
-- hyper_edge_id: tick_133
-  name: tick_133
+- hyper_edge_id: tick_153
+  name: tick_153
   priority: 12000
   clique:
     verb: '@tick'
@@ -93,8 +93,8 @@
     flag: danger
     value: 1
   output: ''
-- hyper_edge_id: tick_134
-  name: tick_134
+- hyper_edge_id: tick_154
+  name: tick_154
   priority: 12000
   clique:
     verb: '@tick'
@@ -110,8 +110,8 @@
     flag: danger
     value: 1
   output: ''
-- hyper_edge_id: tick_135
-  name: tick_135
+- hyper_edge_id: tick_155
+  name: tick_155
   priority: 11000
   clique:
     verb: '@tick'
@@ -127,8 +127,59 @@
     flag: danger
     value: 2
   output: ''
-- hyper_edge_id: tick_136
-  name: tick_136
+- hyper_edge_id: tick_156
+  name: tick_156
+  priority: 12000
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_in_room
+    entity: player
+    room: tiny_cave
+  - type: entity_in_room
+    entity: ghosts
+    room: entrance_to_hades
+  operators:
+  - type: FLAG
+    flag: danger
+    value: 1
+  output: ''
+- hyper_edge_id: tick_157
+  name: tick_157
+  priority: 12000
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_in_room
+    entity: player
+    room: land_of_living_dead
+  - type: entity_in_room
+    entity: ghosts
+    room: entrance_to_hades
+  operators:
+  - type: FLAG
+    flag: danger
+    value: 1
+  output: ''
+- hyper_edge_id: tick_158
+  name: tick_158
+  priority: 11000
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_in_room
+    entity: player
+    room: entrance_to_hades
+  - type: entity_in_room
+    entity: ghosts
+    room: entrance_to_hades
+  operators:
+  - type: FLAG
+    flag: danger
+    value: 2
+  output: ''
+- hyper_edge_id: tick_159
+  name: tick_159
   priority: 11000
   clique:
     verb: '@tick'
@@ -141,8 +192,8 @@
     flag: danger
     value: 2
   output: ''
-- hyper_edge_id: tick_137
-  name: tick_137
+- hyper_edge_id: tick_160
+  name: tick_160
   priority: 10000
   clique:
     verb: '@tick'
@@ -166,8 +217,8 @@
     flag: glow
     value: 2
   output: Your sword has begun to glow very brightly.
-- hyper_edge_id: tick_138
-  name: tick_138
+- hyper_edge_id: tick_161
+  name: tick_161
   priority: 10000
   clique:
     verb: '@tick'
@@ -191,8 +242,8 @@
     flag: glow
     value: 1
   output: Your sword is glowing with a faint blue glow.
-- hyper_edge_id: tick_139
-  name: tick_139
+- hyper_edge_id: tick_162
+  name: tick_162
   priority: 10000
   clique:
     verb: '@tick'
