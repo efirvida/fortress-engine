@@ -294,7 +294,21 @@
     here: A nasty-looking troll, brandishing a bloody axe, blocks all passages out of the room.
     portable: false
     fresh: false
+    reach_inside: true
+    opens: false
   spatial_anchor: troll_room
+- entity_id: axe
+  type: thing
+  name: bloody axe
+  components:
+    aliases:
+    - bloody axe ax
+    takeable: true
+    here: There is a bloody axe here.
+    hidden: false
+    fresh: false
+    weight: 25
+  spatial_anchor: troll
 - entity_id: trap_door_below
   type: thing
   name: trap door

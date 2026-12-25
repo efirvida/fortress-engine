@@ -204,3 +204,12 @@
     seen: false
     dark: true
   spatial_anchor: null
+- entity_id: ew_passage
+  type: room
+  name: East-West Passage
+  components:
+    description: This is a narrow east-west passageway. There is a narrow stairway leading down at the
+      north end of the room.
+    seen: false
+    dark: true
+  spatial_anchor: null

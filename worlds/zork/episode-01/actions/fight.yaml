@@ -1,0 +1,7863 @@
+- hyper_edge_id: attack_124
+  name: attack_124
+  priority: 5
+  clique:
+    subject: player
+    verb: attack
+    target: troll
+    instrument: sword
+    instrument_any: true
+  operators:
+  - type: FLAG
+    flag: die
+    roll: 9
+  - type: FLAG
+    flag: word
+    roll: 60
+  - type: FLAG
+    flag: quarter
+    roll: 4
+  - type: FLAG
+    flag: blow
+    value: sword
+  - type: FLAG
+    flag: weapon
+    value: sword
+  - type: FLAG
+    flag: troll_angry
+    value: true
+  output: ''
+- hyper_edge_id: attack_125
+  name: attack_125
+  priority: 4
+  clique:
+    subject: player
+    verb: attack
+    target: troll
+  when:
+  - type: entity_in_room
+    entity: sword
+    room: player
+  operators:
+  - type: FLAG
+    flag: die
+    roll: 9
+  - type: FLAG
+    flag: word
+    roll: 60
+  - type: FLAG
+    flag: quarter
+    roll: 4
+  - type: FLAG
+    flag: blow
+    value: sword
+  - type: FLAG
+    flag: weapon
+    value: sword
+  - type: FLAG
+    flag: troll_angry
+    value: true
+  output: (with the sword)
+- hyper_edge_id: attack_126
+  name: attack_126
+  priority: 5
+  clique:
+    subject: player
+    verb: attack
+    target: troll
+    instrument: knife
+    instrument_any: true
+  operators:
+  - type: FLAG
+    flag: die
+    roll: 9
+  - type: FLAG
+    flag: word
+    roll: 60
+  - type: FLAG
+    flag: quarter
+    roll: 4
+  - type: FLAG
+    flag: blow
+    value: knife
+  - type: FLAG
+    flag: weapon
+    value: nasty knife
+  - type: FLAG
+    flag: troll_angry
+    value: true
+  output: ''
+- hyper_edge_id: attack_127
+  name: attack_127
+  priority: 3
+  clique:
+    subject: player
+    verb: attack
+    target: troll
+  when:
+  - type: entity_in_room
+    entity: knife
+    room: player
+  operators:
+  - type: FLAG
+    flag: die
+    roll: 9
+  - type: FLAG
+    flag: word
+    roll: 60
+  - type: FLAG
+    flag: quarter
+    roll: 4
+  - type: FLAG
+    flag: blow
+    value: knife
+  - type: FLAG
+    flag: weapon
+    value: nasty knife
+  - type: FLAG
+    flag: troll_angry
+    value: true
+  output: (with the nasty knife)
+- hyper_edge_id: attack_128
+  name: attack_128
+  priority: 5
+  clique:
+    subject: player
+    verb: attack
+    target: troll
+    instrument: axe
+    instrument_any: true
+  operators:
+  - type: FLAG
+    flag: die
+    roll: 9
+  - type: FLAG
+    flag: word
+    roll: 60
+  - type: FLAG
+    flag: quarter
+    roll: 4
+  - type: FLAG
+    flag: blow
+    value: axe
+  - type: FLAG
+    flag: weapon
+    value: bloody axe
+  - type: FLAG
+    flag: troll_angry
+    value: true
+  output: ''
+- hyper_edge_id: attack_129
+  name: attack_129
+  priority: 2
+  clique:
+    subject: player
+    verb: attack
+    target: troll
+  when:
+  - type: entity_in_room
+    entity: axe
+    room: player
+  operators:
+  - type: FLAG
+    flag: die
+    roll: 9
+  - type: FLAG
+    flag: word
+    roll: 60
+  - type: FLAG
+    flag: quarter
+    roll: 4
+  - type: FLAG
+    flag: blow
+    value: axe
+  - type: FLAG
+    flag: weapon
+    value: bloody axe
+  - type: FLAG
+    flag: troll_angry
+    value: true
+  output: (with the bloody axe)
+- hyper_edge_id: attack_130
+  name: attack_130
+  priority: 6
+  clique:
+    subject: player
+    verb: attack
+    target: troll
+    instrument: leaves
+    instrument_any: true
+  output: Trying to attack the {name} with a pile of leaves is suicidal.
+- hyper_edge_id: attack_131
+  name: attack_131
+  priority: 6
+  clique:
+    subject: player
+    verb: attack
+    target: troll
+    instrument: nest
+    instrument_any: true
+  output: Trying to attack the {name} with a bird's nest is suicidal.
+- hyper_edge_id: attack_132
+  name: attack_132
+  priority: 6
+  clique:
+    subject: player
+    verb: attack
+    target: troll
+    instrument: egg
+    instrument_any: true
+  output: Trying to attack the {name} with a jewel-encrusted egg is suicidal.
+- hyper_edge_id: attack_133
+  name: attack_133
+  priority: 6
+  clique:
+    subject: player
+    verb: attack
+    target: troll
+    instrument: canary
+    instrument_any: true
+  output: Trying to attack the {name} with a golden clockwork canary is suicidal.
+- hyper_edge_id: attack_134
+  name: attack_134
+  priority: 6
+  clique:
+    subject: player
+    verb: attack
+    target: troll
+    instrument: broken_egg
+    instrument_any: true
+  output: Trying to attack the {name} with a broken jewel-encrusted egg is suicidal.
+- hyper_edge_id: attack_135
+  name: attack_135
+  priority: 6
+  clique:
+    subject: player
+    verb: attack
+    target: troll
+    instrument: broken_canary
+    instrument_any: true
+  output: Trying to attack the {name} with a broken clockwork canary is suicidal.
+- hyper_edge_id: attack_136
+  name: attack_136
+  priority: 6
+  clique:
+    subject: player
+    verb: attack
+    target: troll
+    instrument: advertisement
+    instrument_any: true
+  output: Trying to attack the {name} with a leaflet is suicidal.
+- hyper_edge_id: attack_137
+  name: attack_137
+  priority: 6
+  clique:
+    subject: player
+    verb: attack
+    target: troll
+    instrument: bottle
+    instrument_any: true
+  output: Trying to attack the {name} with a glass bottle is suicidal.
+- hyper_edge_id: attack_138
+  name: attack_138
+  priority: 6
+  clique:
+    subject: player
+    verb: attack
+    target: troll
+    instrument: water
+    instrument_any: true
+  output: Trying to attack the {name} with a quantity of water is suicidal.
+- hyper_edge_id: attack_139
+  name: attack_139
+  priority: 6
+  clique:
+    subject: player
+    verb: attack
+    target: troll
+    instrument: sandwich_bag
+    instrument_any: true
+  output: Trying to attack the {name} with a brown sack is suicidal.
+- hyper_edge_id: attack_140
+  name: attack_140
+  priority: 6
+  clique:
+    subject: player
+    verb: attack
+    target: troll
+    instrument: lunch
+    instrument_any: true
+  output: Trying to attack the {name} with a lunch is suicidal.
+- hyper_edge_id: attack_141
+  name: attack_141
+  priority: 6
+  clique:
+    subject: player
+    verb: attack
+    target: troll
+    instrument: garlic
+    instrument_any: true
+  output: Trying to attack the {name} with a clove of garlic is suicidal.
+- hyper_edge_id: attack_142
+  name: attack_142
+  priority: 6
+  clique:
+    subject: player
+    verb: attack
+    target: troll
+    instrument: lamp
+    instrument_any: true
+  output: Trying to attack the {name} with a brass lantern is suicidal.
+- hyper_edge_id: attack_143
+  name: attack_143
+  priority: 6
+  clique:
+    subject: player
+    verb: attack
+    target: troll
+    instrument: rope
+    instrument_any: true
+  output: Trying to attack the {name} with a rope is suicidal.
+- hyper_edge_id: attack_144
+  name: attack_144
+  priority: 4
+  clique:
+    subject: player
+    verb: attack
+    target: '*'
+    instrument: '*'
+    instrument_any: true
+  output: I've known strange people, but fighting a {name}?
+- hyper_edge_id: attack_145
+  name: attack_145
+  priority: 8
+  clique:
+    subject: player
+    verb: attack
+    target: '*'
+    instrument: '@absent'
+  output: You don't have that!
+  time_passes: false
+- hyper_edge_id: attack_146
+  name: attack_146
+  priority: -1
+  clique:
+    subject: player
+    verb: attack
+    target: '*'
+  output: What do you want to attack the {said_target} with?
+  time_passes: false
+- hyper_edge_id: attack_147
+  name: attack_147
+  priority: 7
+  clique:
+    subject: player
+    verb: attack
+    target: '*'
+    instrument: sword
+  when:
+  - type: entity_not_in_room
+    entity: sword
+    room: player
+  output: You don't have the sword.
+  time_passes: false
+- hyper_edge_id: attack_148
+  name: attack_148
+  priority: 7
+  clique:
+    subject: player
+    verb: attack
+    target: '*'
+    instrument: knife
+  when:
+  - type: entity_not_in_room
+    entity: knife
+    room: player
+  output: You don't have the nasty knife.
+  time_passes: false
+- hyper_edge_id: attack_149
+  name: attack_149
+  priority: 7
+  clique:
+    subject: player
+    verb: attack
+    target: '*'
+    instrument: axe
+  when:
+  - type: entity_not_in_room
+    entity: axe
+    room: player
+  output: You don't have the bloody axe.
+  time_passes: false
+- hyper_edge_id: attack_150
+  name: attack_150
+  priority: 3
+  clique:
+    subject: player
+    verb: attack
+    target: '*'
+  when:
+  - type: entity_in_room
+    entity: sword
+    room: player
+  output: |-
+    (with the sword)
+    I've known strange people, but fighting a {name}?
+- hyper_edge_id: attack_151
+  name: attack_151
+  priority: 2
+  clique:
+    subject: player
+    verb: attack
+    target: '*'
+  when:
+  - type: entity_in_room
+    entity: knife
+    room: player
+  output: |-
+    (with the nasty knife)
+    I've known strange people, but fighting a {name}?
+- hyper_edge_id: attack_152
+  name: attack_152
+  priority: 1
+  clique:
+    subject: player
+    verb: attack
+    target: '*'
+  when:
+  - type: entity_in_room
+    entity: axe
+    room: player
+  output: |-
+    (with the bloody axe)
+    I've known strange people, but fighting a {name}?
+- hyper_edge_id: tick_153
+  name: tick_153
+  priority: 39
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: blow
+  - type: flag_is_set
+    flag: dizzy
+  operators:
+  - type: FLAG
+    flag: dizzy
+    value: false
+  - type: FLAG
+    flag: hit
+    value: 9
+  output: You are still recovering from that last blow, so your attack is ineffective.
+- hyper_edge_id: tick_154
+  name: tick_154
+  priority: 38
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: blow
+  - type: flag_is_set
+    flag: troll_out
+  operators:
+  - type: FLAG
+    flag: hit
+    value: 3
+  - type: FLAG
+    flag: silent
+    value: true
+  output: 'The unconscious troll cannot defend himself: He dies.'
+- hyper_edge_id: tick_155
+  name: tick_155
+  priority: 38
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: blow
+  - type: flag_is_not_set
+    flag: troll_out
+  - type: entity_not_in_room
+    entity: axe
+    room: troll
+  operators:
+  - type: FLAG
+    flag: hit
+    value: 3
+  - type: FLAG
+    flag: silent
+    value: true
+  output: 'The unarmed troll cannot defend himself: He dies.'
+- hyper_edge_id: tick_156
+  name: tick_156
+  priority: 37
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: blow
+  - type: flag_compare
+    flag: might
+    op: lte
+    value: -1
+  - type: flag_compare
+    flag: blow
+    op: eq
+    value: sword
+  - type: flag_compare
+    flag: hit
+    op: eq
+    value: 0
+  - type: flag_compare
+    flag: die
+    op: gte
+    value: 1
+  - type: flag_compare
+    flag: die
+    op: lte
+    value: 4
+  operators:
+  - type: FLAG
+    flag: hit
+    value: 1
+  output: ''
+- hyper_edge_id: tick_157
+  name: tick_157
+  priority: 37
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: blow
+  - type: flag_compare
+    flag: might
+    op: lte
+    value: -1
+  - type: flag_compare
+    flag: blow
+    op: eq
+    value: sword
+  - type: flag_compare
+    flag: hit
+    op: eq
+    value: 0
+  - type: flag_compare
+    flag: die
+    op: gte
+    value: 5
+  - type: flag_compare
+    flag: die
+    op: lte
+    value: 6
+  operators:
+  - type: FLAG
+    flag: hit
+    value: 6
+  output: ''
+- hyper_edge_id: tick_158
+  name: tick_158
+  priority: 37
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: blow
+  - type: flag_compare
+    flag: might
+    op: lte
+    value: -1
+  - type: flag_compare
+    flag: blow
+    op: eq
+    value: sword
+  - type: flag_compare
+    flag: hit
+    op: eq
+    value: 0
+  - type: flag_compare
+    flag: die
+    op: gte
+    value: 7
+  - type: flag_compare
+    flag: die
+    op: lte
+    value: 8
+  operators:
+  - type: FLAG
+    flag: hit
+    value: 2
+  output: ''
+- hyper_edge_id: tick_159
+  name: tick_159
+  priority: 37
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: blow
+  - type: flag_compare
+    flag: might
+    op: lte
+    value: -1
+  - type: flag_compare
+    flag: blow
+    op: eq
+    value: sword
+  - type: flag_compare
+    flag: hit
+    op: eq
+    value: 0
+  - type: flag_compare
+    flag: die
+    op: gte
+    value: 9
+  - type: flag_compare
+    flag: die
+    op: lte
+    value: 9
+  operators:
+  - type: FLAG
+    flag: hit
+    value: 3
+  output: ''
+- hyper_edge_id: tick_160
+  name: tick_160
+  priority: 37
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: blow
+  - type: flag_compare
+    flag: might
+    op: lte
+    value: -1
+  - type: flag_compare
+    flag: blow
+    op: ne
+    value: sword
+  - type: flag_is_set
+    flag: troll_hurt
+  - type: flag_compare
+    flag: hit
+    op: eq
+    value: 0
+  - type: flag_compare
+    flag: die
+    op: gte
+    value: 1
+  - type: flag_compare
+    flag: die
+    op: lte
+    value: 4
+  operators:
+  - type: FLAG
+    flag: hit
+    value: 1
+  output: ''
+- hyper_edge_id: tick_161
+  name: tick_161
+  priority: 37
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: blow
+  - type: flag_compare
+    flag: might
+    op: lte
+    value: -1
+  - type: flag_compare
+    flag: blow
+    op: ne
+    value: sword
+  - type: flag_is_set
+    flag: troll_hurt
+  - type: flag_compare
+    flag: hit
+    op: eq
+    value: 0
+  - type: flag_compare
+    flag: die
+    op: gte
+    value: 5
+  - type: flag_compare
+    flag: die
+    op: lte
+    value: 6
+  operators:
+  - type: FLAG
+    flag: hit
+    value: 6
+  output: ''
+- hyper_edge_id: tick_162
+  name: tick_162
+  priority: 37
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: blow
+  - type: flag_compare
+    flag: might
+    op: lte
+    value: -1
+  - type: flag_compare
+    flag: blow
+    op: ne
+    value: sword
+  - type: flag_is_set
+    flag: troll_hurt
+  - type: flag_compare
+    flag: hit
+    op: eq
+    value: 0
+  - type: flag_compare
+    flag: die
+    op: gte
+    value: 7
+  - type: flag_compare
+    flag: die
+    op: lte
+    value: 8
+  operators:
+  - type: FLAG
+    flag: hit
+    value: 2
+  output: ''
+- hyper_edge_id: tick_163
+  name: tick_163
+  priority: 37
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: blow
+  - type: flag_compare
+    flag: might
+    op: lte
+    value: -1
+  - type: flag_compare
+    flag: blow
+    op: ne
+    value: sword
+  - type: flag_is_set
+    flag: troll_hurt
+  - type: flag_compare
+    flag: hit
+    op: eq
+    value: 0
+  - type: flag_compare
+    flag: die
+    op: gte
+    value: 9
+  - type: flag_compare
+    flag: die
+    op: lte
+    value: 9
+  operators:
+  - type: FLAG
+    flag: hit
+    value: 3
+  output: ''
+- hyper_edge_id: tick_164
+  name: tick_164
+  priority: 37
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: blow
+  - type: flag_compare
+    flag: might
+    op: lte
+    value: -1
+  - type: flag_compare
+    flag: blow
+    op: ne
+    value: sword
+  - type: flag_is_not_set
+    flag: troll_hurt
+  - type: flag_compare
+    flag: hit
+    op: eq
+    value: 0
+  - type: flag_compare
+    flag: die
+    op: gte
+    value: 1
+  - type: flag_compare
+    flag: die
+    op: lte
+    value: 5
+  operators:
+  - type: FLAG
+    flag: hit
+    value: 1
+  output: ''
+- hyper_edge_id: tick_165
+  name: tick_165
+  priority: 37
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: blow
+  - type: flag_compare
+    flag: might
+    op: lte
+    value: -1
+  - type: flag_compare
+    flag: blow
+    op: ne
+    value: sword
+  - type: flag_is_not_set
+    flag: troll_hurt
+  - type: flag_compare
+    flag: hit
+    op: eq
+    value: 0
+  - type: flag_compare
+    flag: die
+    op: gte
+    value: 6
+  - type: flag_compare
+    flag: die
+    op: lte
+    value: 7
+  operators:
+  - type: FLAG
+    flag: hit
+    value: 6
+  output: ''
+- hyper_edge_id: tick_166
+  name: tick_166
+  priority: 37
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: blow
+  - type: flag_compare
+    flag: might
+    op: lte
+    value: -1
+  - type: flag_compare
+    flag: blow
+    op: ne
+    value: sword
+  - type: flag_is_not_set
+    flag: troll_hurt
+  - type: flag_compare
+    flag: hit
+    op: eq
+    value: 0
+  - type: flag_compare
+    flag: die
+    op: gte
+    value: 8
+  - type: flag_compare
+    flag: die
+    op: lte
+    value: 9
+  operators:
+  - type: FLAG
+    flag: hit
+    value: 4
+  output: ''
+- hyper_edge_id: tick_167
+  name: tick_167
+  priority: 37
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: blow
+  - type: flag_compare
+    flag: might
+    op: eq
+    value: 0
+  - type: flag_compare
+    flag: blow
+    op: eq
+    value: sword
+  - type: flag_compare
+    flag: hit
+    op: eq
+    value: 0
+  - type: flag_compare
+    flag: die
+    op: gte
+    value: 1
+  - type: flag_compare
+    flag: die
+    op: lte
+    value: 3
+  operators:
+  - type: FLAG
+    flag: hit
+    value: 1
+  output: ''
+- hyper_edge_id: tick_168
+  name: tick_168
+  priority: 37
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: blow
+  - type: flag_compare
+    flag: might
+    op: eq
+    value: 0
+  - type: flag_compare
+    flag: blow
+    op: eq
+    value: sword
+  - type: flag_compare
+    flag: hit
+    op: eq
+    value: 0
+  - type: flag_compare
+    flag: die
+    op: gte
+    value: 4
+  - type: flag_compare
+    flag: die
+    op: lte
+    value: 5
+  operators:
+  - type: FLAG
+    flag: hit
+    value: 6
+  output: ''
+- hyper_edge_id: tick_169
+  name: tick_169
+  priority: 37
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: blow
+  - type: flag_compare
+    flag: might
+    op: eq
+    value: 0
+  - type: flag_compare
+    flag: blow
+    op: eq
+    value: sword
+  - type: flag_compare
+    flag: hit
+    op: eq
+    value: 0
+  - type: flag_compare
+    flag: die
+    op: gte
+    value: 6
+  - type: flag_compare
+    flag: die
+    op: lte
+    value: 7
+  operators:
+  - type: FLAG
+    flag: hit
+    value: 2
+  output: ''
+- hyper_edge_id: tick_170
+  name: tick_170
+  priority: 37
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: blow
+  - type: flag_compare
+    flag: might
+    op: eq
+    value: 0
+  - type: flag_compare
+    flag: blow
+    op: eq
+    value: sword
+  - type: flag_compare
+    flag: hit
+    op: eq
+    value: 0
+  - type: flag_compare
+    flag: die
+    op: gte
+    value: 8
+  - type: flag_compare
+    flag: die
+    op: lte
+    value: 9
+  operators:
+  - type: FLAG
+    flag: hit
+    value: 3
+  output: ''
+- hyper_edge_id: tick_171
+  name: tick_171
+  priority: 37
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: blow
+  - type: flag_compare
+    flag: might
+    op: eq
+    value: 0
+  - type: flag_compare
+    flag: blow
+    op: ne
+    value: sword
+  - type: flag_is_set
+    flag: troll_hurt
+  - type: flag_compare
+    flag: hit
+    op: eq
+    value: 0
+  - type: flag_compare
+    flag: die
+    op: gte
+    value: 1
+  - type: flag_compare
+    flag: die
+    op: lte
+    value: 3
+  operators:
+  - type: FLAG
+    flag: hit
+    value: 1
+  output: ''
+- hyper_edge_id: tick_172
+  name: tick_172
+  priority: 37
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: blow
+  - type: flag_compare
+    flag: might
+    op: eq
+    value: 0
+  - type: flag_compare
+    flag: blow
+    op: ne
+    value: sword
+  - type: flag_is_set
+    flag: troll_hurt
+  - type: flag_compare
+    flag: hit
+    op: eq
+    value: 0
+  - type: flag_compare
+    flag: die
+    op: gte
+    value: 4
+  - type: flag_compare
+    flag: die
+    op: lte
+    value: 5
+  operators:
+  - type: FLAG
+    flag: hit
+    value: 6
+  output: ''
+- hyper_edge_id: tick_173
+  name: tick_173
+  priority: 37
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: blow
+  - type: flag_compare
+    flag: might
+    op: eq
+    value: 0
+  - type: flag_compare
+    flag: blow
+    op: ne
+    value: sword
+  - type: flag_is_set
+    flag: troll_hurt
+  - type: flag_compare
+    flag: hit
+    op: eq
+    value: 0
+  - type: flag_compare
+    flag: die
+    op: gte
+    value: 6
+  - type: flag_compare
+    flag: die
+    op: lte
+    value: 7
+  operators:
+  - type: FLAG
+    flag: hit
+    value: 2
+  output: ''
+- hyper_edge_id: tick_174
+  name: tick_174
+  priority: 37
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: blow
+  - type: flag_compare
+    flag: might
+    op: eq
+    value: 0
+  - type: flag_compare
+    flag: blow
+    op: ne
+    value: sword
+  - type: flag_is_set
+    flag: troll_hurt
+  - type: flag_compare
+    flag: hit
+    op: eq
+    value: 0
+  - type: flag_compare
+    flag: die
+    op: gte
+    value: 8
+  - type: flag_compare
+    flag: die
+    op: lte
+    value: 9
+  operators:
+  - type: FLAG
+    flag: hit
+    value: 3
+  output: ''
+- hyper_edge_id: tick_175
+  name: tick_175
+  priority: 37
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: blow
+  - type: flag_compare
+    flag: might
+    op: eq
+    value: 0
+  - type: flag_compare
+    flag: blow
+    op: ne
+    value: sword
+  - type: flag_is_not_set
+    flag: troll_hurt
+  - type: flag_compare
+    flag: hit
+    op: eq
+    value: 0
+  - type: flag_compare
+    flag: die
+    op: gte
+    value: 1
+  - type: flag_compare
+    flag: die
+    op: lte
+    value: 3
+  operators:
+  - type: FLAG
+    flag: hit
+    value: 1
+  output: ''
+- hyper_edge_id: tick_176
+  name: tick_176
+  priority: 37
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: blow
+  - type: flag_compare
+    flag: might
+    op: eq
+    value: 0
+  - type: flag_compare
+    flag: blow
+    op: ne
+    value: sword
+  - type: flag_is_not_set
+    flag: troll_hurt
+  - type: flag_compare
+    flag: hit
+    op: eq
+    value: 0
+  - type: flag_compare
+    flag: die
+    op: gte
+    value: 4
+  - type: flag_compare
+    flag: die
+    op: lte
+    value: 5
+  operators:
+  - type: FLAG
+    flag: hit
+    value: 6
+  output: ''
+- hyper_edge_id: tick_177
+  name: tick_177
+  priority: 37
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: blow
+  - type: flag_compare
+    flag: might
+    op: eq
+    value: 0
+  - type: flag_compare
+    flag: blow
+    op: ne
+    value: sword
+  - type: flag_is_not_set
+    flag: troll_hurt
+  - type: flag_compare
+    flag: hit
+    op: eq
+    value: 0
+  - type: flag_compare
+    flag: die
+    op: gte
+    value: 6
+  - type: flag_compare
+    flag: die
+    op: lte
+    value: 8
+  operators:
+  - type: FLAG
+    flag: hit
+    value: 4
+  output: ''
+- hyper_edge_id: tick_178
+  name: tick_178
+  priority: 37
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: blow
+  - type: flag_compare
+    flag: might
+    op: eq
+    value: 0
+  - type: flag_compare
+    flag: blow
+    op: ne
+    value: sword
+  - type: flag_is_not_set
+    flag: troll_hurt
+  - type: flag_compare
+    flag: hit
+    op: eq
+    value: 0
+  - type: flag_compare
+    flag: die
+    op: gte
+    value: 9
+  - type: flag_compare
+    flag: die
+    op: lte
+    value: 9
+  operators:
+  - type: FLAG
+    flag: hit
+    value: 2
+  output: ''
+- hyper_edge_id: tick_179
+  name: tick_179
+  priority: 37
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: blow
+  - type: flag_compare
+    flag: might
+    op: eq
+    value: 1
+  - type: flag_compare
+    flag: blow
+    op: eq
+    value: sword
+  - type: flag_compare
+    flag: hit
+    op: eq
+    value: 0
+  - type: flag_compare
+    flag: die
+    op: gte
+    value: 1
+  - type: flag_compare
+    flag: die
+    op: lte
+    value: 2
+  operators:
+  - type: FLAG
+    flag: hit
+    value: 1
+  output: ''
+- hyper_edge_id: tick_180
+  name: tick_180
+  priority: 37
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: blow
+  - type: flag_compare
+    flag: might
+    op: eq
+    value: 1
+  - type: flag_compare
+    flag: blow
+    op: eq
+    value: sword
+  - type: flag_compare
+    flag: hit
+    op: eq
+    value: 0
+  - type: flag_compare
+    flag: die
+    op: gte
+    value: 3
+  - type: flag_compare
+    flag: die
+    op: lte
+    value: 4
+  operators:
+  - type: FLAG
+    flag: hit
+    value: 6
+  output: ''
+- hyper_edge_id: tick_181
+  name: tick_181
+  priority: 37
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: blow
+  - type: flag_compare
+    flag: might
+    op: eq
+    value: 1
+  - type: flag_compare
+    flag: blow
+    op: eq
+    value: sword
+  - type: flag_compare
+    flag: hit
+    op: eq
+    value: 0
+  - type: flag_compare
+    flag: die
+    op: gte
+    value: 5
+  - type: flag_compare
+    flag: die
+    op: lte
+    value: 6
+  operators:
+  - type: FLAG
+    flag: hit
+    value: 2
+  output: ''
+- hyper_edge_id: tick_182
+  name: tick_182
+  priority: 37
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: blow
+  - type: flag_compare
+    flag: might
+    op: eq
+    value: 1
+  - type: flag_compare
+    flag: blow
+    op: eq
+    value: sword
+  - type: flag_compare
+    flag: hit
+    op: eq
+    value: 0
+  - type: flag_compare
+    flag: die
+    op: gte
+    value: 7
+  - type: flag_compare
+    flag: die
+    op: lte
+    value: 9
+  operators:
+  - type: FLAG
+    flag: hit
+    value: 3
+  output: ''
+- hyper_edge_id: tick_183
+  name: tick_183
+  priority: 37
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: blow
+  - type: flag_compare
+    flag: might
+    op: eq
+    value: 1
+  - type: flag_compare
+    flag: blow
+    op: ne
+    value: sword
+  - type: flag_is_set
+    flag: troll_hurt
+  - type: flag_compare
+    flag: hit
+    op: eq
+    value: 0
+  - type: flag_compare
+    flag: die
+    op: gte
+    value: 1
+  - type: flag_compare
+    flag: die
+    op: lte
+    value: 2
+  operators:
+  - type: FLAG
+    flag: hit
+    value: 1
+  output: ''
+- hyper_edge_id: tick_184
+  name: tick_184
+  priority: 37
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: blow
+  - type: flag_compare
+    flag: might
+    op: eq
+    value: 1
+  - type: flag_compare
+    flag: blow
+    op: ne
+    value: sword
+  - type: flag_is_set
+    flag: troll_hurt
+  - type: flag_compare
+    flag: hit
+    op: eq
+    value: 0
+  - type: flag_compare
+    flag: die
+    op: gte
+    value: 3
+  - type: flag_compare
+    flag: die
+    op: lte
+    value: 4
+  operators:
+  - type: FLAG
+    flag: hit
+    value: 6
+  output: ''
+- hyper_edge_id: tick_185
+  name: tick_185
+  priority: 37
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: blow
+  - type: flag_compare
+    flag: might
+    op: eq
+    value: 1
+  - type: flag_compare
+    flag: blow
+    op: ne
+    value: sword
+  - type: flag_is_set
+    flag: troll_hurt
+  - type: flag_compare
+    flag: hit
+    op: eq
+    value: 0
+  - type: flag_compare
+    flag: die
+    op: gte
+    value: 5
+  - type: flag_compare
+    flag: die
+    op: lte
+    value: 6
+  operators:
+  - type: FLAG
+    flag: hit
+    value: 2
+  output: ''
+- hyper_edge_id: tick_186
+  name: tick_186
+  priority: 37
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: blow
+  - type: flag_compare
+    flag: might
+    op: eq
+    value: 1
+  - type: flag_compare
+    flag: blow
+    op: ne
+    value: sword
+  - type: flag_is_set
+    flag: troll_hurt
+  - type: flag_compare
+    flag: hit
+    op: eq
+    value: 0
+  - type: flag_compare
+    flag: die
+    op: gte
+    value: 7
+  - type: flag_compare
+    flag: die
+    op: lte
+    value: 9
+  operators:
+  - type: FLAG
+    flag: hit
+    value: 3
+  output: ''
+- hyper_edge_id: tick_187
+  name: tick_187
+  priority: 37
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: blow
+  - type: flag_compare
+    flag: might
+    op: eq
+    value: 1
+  - type: flag_compare
+    flag: blow
+    op: ne
+    value: sword
+  - type: flag_is_not_set
+    flag: troll_hurt
+  - type: flag_compare
+    flag: hit
+    op: eq
+    value: 0
+  - type: flag_compare
+    flag: die
+    op: gte
+    value: 1
+  - type: flag_compare
+    flag: die
+    op: lte
+    value: 2
+  operators:
+  - type: FLAG
+    flag: hit
+    value: 1
+  output: ''
+- hyper_edge_id: tick_188
+  name: tick_188
+  priority: 37
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: blow
+  - type: flag_compare
+    flag: might
+    op: eq
+    value: 1
+  - type: flag_compare
+    flag: blow
+    op: ne
+    value: sword
+  - type: flag_is_not_set
+    flag: troll_hurt
+  - type: flag_compare
+    flag: hit
+    op: eq
+    value: 0
+  - type: flag_compare
+    flag: die
+    op: gte
+    value: 3
+  - type: flag_compare
+    flag: die
+    op: lte
+    value: 4
+  operators:
+  - type: FLAG
+    flag: hit
+    value: 6
+  output: ''
+- hyper_edge_id: tick_189
+  name: tick_189
+  priority: 37
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: blow
+  - type: flag_compare
+    flag: might
+    op: eq
+    value: 1
+  - type: flag_compare
+    flag: blow
+    op: ne
+    value: sword
+  - type: flag_is_not_set
+    flag: troll_hurt
+  - type: flag_compare
+    flag: hit
+    op: eq
+    value: 0
+  - type: flag_compare
+    flag: die
+    op: gte
+    value: 5
+  - type: flag_compare
+    flag: die
+    op: lte
+    value: 7
+  operators:
+  - type: FLAG
+    flag: hit
+    value: 4
+  output: ''
+- hyper_edge_id: tick_190
+  name: tick_190
+  priority: 37
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: blow
+  - type: flag_compare
+    flag: might
+    op: eq
+    value: 1
+  - type: flag_compare
+    flag: blow
+    op: ne
+    value: sword
+  - type: flag_is_not_set
+    flag: troll_hurt
+  - type: flag_compare
+    flag: hit
+    op: eq
+    value: 0
+  - type: flag_compare
+    flag: die
+    op: gte
+    value: 8
+  - type: flag_compare
+    flag: die
+    op: lte
+    value: 8
+  operators:
+  - type: FLAG
+    flag: hit
+    value: 2
+  output: ''
+- hyper_edge_id: tick_191
+  name: tick_191
+  priority: 37
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: blow
+  - type: flag_compare
+    flag: might
+    op: eq
+    value: 1
+  - type: flag_compare
+    flag: blow
+    op: ne
+    value: sword
+  - type: flag_is_not_set
+    flag: troll_hurt
+  - type: flag_compare
+    flag: hit
+    op: eq
+    value: 0
+  - type: flag_compare
+    flag: die
+    op: gte
+    value: 9
+  - type: flag_compare
+    flag: die
+    op: lte
+    value: 9
+  operators:
+  - type: FLAG
+    flag: hit
+    value: 3
+  output: ''
+- hyper_edge_id: tick_192
+  name: tick_192
+  priority: 37
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: blow
+  - type: flag_compare
+    flag: might
+    op: gte
+    value: 2
+  - type: flag_compare
+    flag: blow
+    op: eq
+    value: sword
+  - type: flag_compare
+    flag: hit
+    op: eq
+    value: 0
+  - type: flag_compare
+    flag: die
+    op: gte
+    value: 1
+  - type: flag_compare
+    flag: die
+    op: lte
+    value: 2
+  operators:
+  - type: FLAG
+    flag: hit
+    value: 1
+  output: ''
+- hyper_edge_id: tick_193
+  name: tick_193
+  priority: 37
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: blow
+  - type: flag_compare
+    flag: might
+    op: gte
+    value: 2
+  - type: flag_compare
+    flag: blow
+    op: eq
+    value: sword
+  - type: flag_compare
+    flag: hit
+    op: eq
+    value: 0
+  - type: flag_compare
+    flag: die
+    op: gte
+    value: 3
+  - type: flag_compare
+    flag: die
+    op: lte
+    value: 4
+  operators:
+  - type: FLAG
+    flag: hit
+    value: 6
+  output: ''
+- hyper_edge_id: tick_194
+  name: tick_194
+  priority: 37
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: blow
+  - type: flag_compare
+    flag: might
+    op: gte
+    value: 2
+  - type: flag_compare
+    flag: blow
+    op: eq
+    value: sword
+  - type: flag_compare
+    flag: hit
+    op: eq
+    value: 0
+  - type: flag_compare
+    flag: die
+    op: gte
+    value: 5
+  - type: flag_compare
+    flag: die
+    op: lte
+    value: 6
+  operators:
+  - type: FLAG
+    flag: hit
+    value: 2
+  output: ''
+- hyper_edge_id: tick_195
+  name: tick_195
+  priority: 37
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: blow
+  - type: flag_compare
+    flag: might
+    op: gte
+    value: 2
+  - type: flag_compare
+    flag: blow
+    op: eq
+    value: sword
+  - type: flag_compare
+    flag: hit
+    op: eq
+    value: 0
+  - type: flag_compare
+    flag: die
+    op: gte
+    value: 7
+  - type: flag_compare
+    flag: die
+    op: lte
+    value: 9
+  operators:
+  - type: FLAG
+    flag: hit
+    value: 3
+  output: ''
+- hyper_edge_id: tick_196
+  name: tick_196
+  priority: 37
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: blow
+  - type: flag_compare
+    flag: might
+    op: gte
+    value: 2
+  - type: flag_compare
+    flag: blow
+    op: ne
+    value: sword
+  - type: flag_is_set
+    flag: troll_hurt
+  - type: flag_compare
+    flag: hit
+    op: eq
+    value: 0
+  - type: flag_compare
+    flag: die
+    op: gte
+    value: 1
+  - type: flag_compare
+    flag: die
+    op: lte
+    value: 2
+  operators:
+  - type: FLAG
+    flag: hit
+    value: 1
+  output: ''
+- hyper_edge_id: tick_197
+  name: tick_197
+  priority: 37
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: blow
+  - type: flag_compare
+    flag: might
+    op: gte
+    value: 2
+  - type: flag_compare
+    flag: blow
+    op: ne
+    value: sword
+  - type: flag_is_set
+    flag: troll_hurt
+  - type: flag_compare
+    flag: hit
+    op: eq
+    value: 0
+  - type: flag_compare
+    flag: die
+    op: gte
+    value: 3
+  - type: flag_compare
+    flag: die
+    op: lte
+    value: 4
+  operators:
+  - type: FLAG
+    flag: hit
+    value: 6
+  output: ''
+- hyper_edge_id: tick_198
+  name: tick_198
+  priority: 37
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: blow
+  - type: flag_compare
+    flag: might
+    op: gte
+    value: 2
+  - type: flag_compare
+    flag: blow
+    op: ne
+    value: sword
+  - type: flag_is_set
+    flag: troll_hurt
+  - type: flag_compare
+    flag: hit
+    op: eq
+    value: 0
+  - type: flag_compare
+    flag: die
+    op: gte
+    value: 5
+  - type: flag_compare
+    flag: die
+    op: lte
+    value: 6
+  operators:
+  - type: FLAG
+    flag: hit
+    value: 2
+  output: ''
+- hyper_edge_id: tick_199
+  name: tick_199
+  priority: 37
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: blow
+  - type: flag_compare
+    flag: might
+    op: gte
+    value: 2
+  - type: flag_compare
+    flag: blow
+    op: ne
+    value: sword
+  - type: flag_is_set
+    flag: troll_hurt
+  - type: flag_compare
+    flag: hit
+    op: eq
+    value: 0
+  - type: flag_compare
+    flag: die
+    op: gte
+    value: 7
+  - type: flag_compare
+    flag: die
+    op: lte
+    value: 9
+  operators:
+  - type: FLAG
+    flag: hit
+    value: 3
+  output: ''
+- hyper_edge_id: tick_200
+  name: tick_200
+  priority: 37
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: blow
+  - type: flag_compare
+    flag: might
+    op: gte
+    value: 2
+  - type: flag_compare
+    flag: blow
+    op: ne
+    value: sword
+  - type: flag_is_not_set
+    flag: troll_hurt
+  - type: flag_compare
+    flag: hit
+    op: eq
+    value: 0
+  - type: flag_compare
+    flag: die
+    op: gte
+    value: 1
+  - type: flag_compare
+    flag: die
+    op: lte
+    value: 1
+  operators:
+  - type: FLAG
+    flag: hit
+    value: 1
+  output: ''
+- hyper_edge_id: tick_201
+  name: tick_201
+  priority: 37
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: blow
+  - type: flag_compare
+    flag: might
+    op: gte
+    value: 2
+  - type: flag_compare
+    flag: blow
+    op: ne
+    value: sword
+  - type: flag_is_not_set
+    flag: troll_hurt
+  - type: flag_compare
+    flag: hit
+    op: eq
+    value: 0
+  - type: flag_compare
+    flag: die
+    op: gte
+    value: 2
+  - type: flag_compare
+    flag: die
+    op: lte
+    value: 3
+  operators:
+  - type: FLAG
+    flag: hit
+    value: 6
+  output: ''
+- hyper_edge_id: tick_202
+  name: tick_202
+  priority: 37
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: blow
+  - type: flag_compare
+    flag: might
+    op: gte
+    value: 2
+  - type: flag_compare
+    flag: blow
+    op: ne
+    value: sword
+  - type: flag_is_not_set
+    flag: troll_hurt
+  - type: flag_compare
+    flag: hit
+    op: eq
+    value: 0
+  - type: flag_compare
+    flag: die
+    op: gte
+    value: 4
+  - type: flag_compare
+    flag: die
+    op: lte
+    value: 6
+  operators:
+  - type: FLAG
+    flag: hit
+    value: 4
+  output: ''
+- hyper_edge_id: tick_203
+  name: tick_203
+  priority: 37
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: blow
+  - type: flag_compare
+    flag: might
+    op: gte
+    value: 2
+  - type: flag_compare
+    flag: blow
+    op: ne
+    value: sword
+  - type: flag_is_not_set
+    flag: troll_hurt
+  - type: flag_compare
+    flag: hit
+    op: eq
+    value: 0
+  - type: flag_compare
+    flag: die
+    op: gte
+    value: 7
+  - type: flag_compare
+    flag: die
+    op: lte
+    value: 7
+  operators:
+  - type: FLAG
+    flag: hit
+    value: 2
+  output: ''
+- hyper_edge_id: tick_204
+  name: tick_204
+  priority: 37
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: blow
+  - type: flag_compare
+    flag: might
+    op: gte
+    value: 2
+  - type: flag_compare
+    flag: blow
+    op: ne
+    value: sword
+  - type: flag_is_not_set
+    flag: troll_hurt
+  - type: flag_compare
+    flag: hit
+    op: eq
+    value: 0
+  - type: flag_compare
+    flag: die
+    op: gte
+    value: 8
+  - type: flag_compare
+    flag: die
+    op: lte
+    value: 9
+  operators:
+  - type: FLAG
+    flag: hit
+    value: 3
+  output: ''
+- hyper_edge_id: tick_205
+  name: tick_205
+  priority: 36
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: blow
+  - type: flag_compare
+    flag: hit
+    op: eq
+    value: 6
+  - type: flag_compare
+    flag: quarter
+    op: eq
+    value: 1
+  operators:
+  - type: FLAG
+    flag: hit
+    value: 7
+  output: ''
+- hyper_edge_id: tick_206
+  name: tick_206
+  priority: 35
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: blow
+  - type: flag_is_not_set
+    flag: silent
+  - type: flag_compare
+    flag: hit
+    op: eq
+    value: 1
+  - type: flag_compare
+    flag: word
+    op: gte
+    value: 1
+  - type: flag_compare
+    flag: word
+    op: lte
+    value: 10
+  output: Your {flag:weapon} misses the troll by an inch.
+- hyper_edge_id: tick_207
+  name: tick_207
+  priority: 35
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: blow
+  - type: flag_is_not_set
+    flag: silent
+  - type: flag_compare
+    flag: hit
+    op: eq
+    value: 1
+  - type: flag_compare
+    flag: word
+    op: gte
+    value: 11
+  - type: flag_compare
+    flag: word
+    op: lte
+    value: 20
+  output: A good slash, but it misses the troll by a mile.
+- hyper_edge_id: tick_208
+  name: tick_208
+  priority: 35
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: blow
+  - type: flag_is_not_set
+    flag: silent
+  - type: flag_compare
+    flag: hit
+    op: eq
+    value: 1
+  - type: flag_compare
+    flag: word
+    op: gte
+    value: 21
+  - type: flag_compare
+    flag: word
+    op: lte
+    value: 30
+  output: You charge, but the troll jumps nimbly aside.
+- hyper_edge_id: tick_209
+  name: tick_209
+  priority: 35
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: blow
+  - type: flag_is_not_set
+    flag: silent
+  - type: flag_compare
+    flag: hit
+    op: eq
+    value: 1
+  - type: flag_compare
+    flag: word
+    op: gte
+    value: 31
+  - type: flag_compare
+    flag: word
+    op: lte
+    value: 40
+  output: Clang! Crash! The troll parries.
+- hyper_edge_id: tick_210
+  name: tick_210
+  priority: 35
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: blow
+  - type: flag_is_not_set
+    flag: silent
+  - type: flag_compare
+    flag: hit
+    op: eq
+    value: 1
+  - type: flag_compare
+    flag: word
+    op: gte
+    value: 41
+  - type: flag_compare
+    flag: word
+    op: lte
+    value: 50
+  output: A quick stroke, but the troll is on guard.
+- hyper_edge_id: tick_211
+  name: tick_211
+  priority: 35
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: blow
+  - type: flag_is_not_set
+    flag: silent
+  - type: flag_compare
+    flag: hit
+    op: eq
+    value: 1
+  - type: flag_compare
+    flag: word
+    op: gte
+    value: 51
+  - type: flag_compare
+    flag: word
+    op: lte
+    value: 60
+  output: A good stroke, but it's too slow; the troll dodges.
+- hyper_edge_id: tick_212
+  name: tick_212
+  priority: 35
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: blow
+  - type: flag_is_not_set
+    flag: silent
+  - type: flag_compare
+    flag: hit
+    op: eq
+    value: 2
+  - type: flag_compare
+    flag: word
+    op: gte
+    value: 1
+  - type: flag_compare
+    flag: word
+    op: lte
+    value: 12
+  output: Your {flag:weapon} crashes down, knocking the troll into dreamland.
+- hyper_edge_id: tick_213
+  name: tick_213
+  priority: 35
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: blow
+  - type: flag_is_not_set
+    flag: silent
+  - type: flag_compare
+    flag: hit
+    op: eq
+    value: 2
+  - type: flag_compare
+    flag: word
+    op: gte
+    value: 13
+  - type: flag_compare
+    flag: word
+    op: lte
+    value: 24
+  output: The troll is battered into unconsciousness.
+- hyper_edge_id: tick_214
+  name: tick_214
+  priority: 35
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: blow
+  - type: flag_is_not_set
+    flag: silent
+  - type: flag_compare
+    flag: hit
+    op: eq
+    value: 2
+  - type: flag_compare
+    flag: word
+    op: gte
+    value: 25
+  - type: flag_compare
+    flag: word
+    op: lte
+    value: 36
+  output: A furious exchange, and the troll is knocked out!
+- hyper_edge_id: tick_215
+  name: tick_215
+  priority: 35
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: blow
+  - type: flag_is_not_set
+    flag: silent
+  - type: flag_compare
+    flag: hit
+    op: eq
+    value: 2
+  - type: flag_compare
+    flag: word
+    op: gte
+    value: 37
+  - type: flag_compare
+    flag: word
+    op: lte
+    value: 48
+  output: The haft of your {flag:weapon} knocks out the troll.
+- hyper_edge_id: tick_216
+  name: tick_216
+  priority: 35
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: blow
+  - type: flag_is_not_set
+    flag: silent
+  - type: flag_compare
+    flag: hit
+    op: eq
+    value: 2
+  - type: flag_compare
+    flag: word
+    op: gte
+    value: 49
+  - type: flag_compare
+    flag: word
+    op: lte
+    value: 60
+  output: The troll is knocked out!
+- hyper_edge_id: tick_217
+  name: tick_217
+  priority: 35
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: blow
+  - type: flag_is_not_set
+    flag: silent
+  - type: flag_compare
+    flag: hit
+    op: eq
+    value: 3
+  - type: flag_compare
+    flag: word
+    op: gte
+    value: 1
+  - type: flag_compare
+    flag: word
+    op: lte
+    value: 20
+  output: It's curtains for the troll as your {flag:weapon} removes his head.
+- hyper_edge_id: tick_218
+  name: tick_218
+  priority: 35
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: blow
+  - type: flag_is_not_set
+    flag: silent
+  - type: flag_compare
+    flag: hit
+    op: eq
+    value: 3
+  - type: flag_compare
+    flag: word
+    op: gte
+    value: 21
+  - type: flag_compare
+    flag: word
+    op: lte
+    value: 40
+  output: 'The fatal blow strikes the troll square in the heart: He dies.'
+- hyper_edge_id: tick_219
+  name: tick_219
+  priority: 35
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: blow
+  - type: flag_is_not_set
+    flag: silent
+  - type: flag_compare
+    flag: hit
+    op: eq
+    value: 3
+  - type: flag_compare
+    flag: word
+    op: gte
+    value: 41
+  - type: flag_compare
+    flag: word
+    op: lte
+    value: 60
+  output: The troll takes a fatal blow and slumps to the floor dead.
+- hyper_edge_id: tick_220
+  name: tick_220
+  priority: 35
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: blow
+  - type: flag_is_not_set
+    flag: silent
+  - type: flag_compare
+    flag: hit
+    op: eq
+    value: 4
+  - type: flag_compare
+    flag: word
+    op: gte
+    value: 1
+  - type: flag_compare
+    flag: word
+    op: lte
+    value: 15
+  output: The troll is struck on the arm; blood begins to trickle down.
+- hyper_edge_id: tick_221
+  name: tick_221
+  priority: 35
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: blow
+  - type: flag_is_not_set
+    flag: silent
+  - type: flag_compare
+    flag: hit
+    op: eq
+    value: 4
+  - type: flag_compare
+    flag: word
+    op: gte
+    value: 16
+  - type: flag_compare
+    flag: word
+    op: lte
+    value: 30
+  output: Your {flag:weapon} pinks the troll on the wrist, but it's not serious.
+- hyper_edge_id: tick_222
+  name: tick_222
+  priority: 35
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: blow
+  - type: flag_is_not_set
+    flag: silent
+  - type: flag_compare
+    flag: hit
+    op: eq
+    value: 4
+  - type: flag_compare
+    flag: word
+    op: gte
+    value: 31
+  - type: flag_compare
+    flag: word
+    op: lte
+    value: 45
+  output: Your stroke lands, but it was only the flat of the blade.
+- hyper_edge_id: tick_223
+  name: tick_223
+  priority: 35
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: blow
+  - type: flag_is_not_set
+    flag: silent
+  - type: flag_compare
+    flag: hit
+    op: eq
+    value: 4
+  - type: flag_compare
+    flag: word
+    op: gte
+    value: 46
+  - type: flag_compare
+    flag: word
+    op: lte
+    value: 60
+  output: The blow lands, making a shallow gash in the troll's arm!
+- hyper_edge_id: tick_224
+  name: tick_224
+  priority: 35
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: blow
+  - type: flag_is_not_set
+    flag: silent
+  - type: flag_compare
+    flag: hit
+    op: eq
+    value: 5
+  - type: flag_compare
+    flag: word
+    op: gte
+    value: 1
+  - type: flag_compare
+    flag: word
+    op: lte
+    value: 15
+  output: The troll receives a deep gash in his side.
+- hyper_edge_id: tick_225
+  name: tick_225
+  priority: 35
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: blow
+  - type: flag_is_not_set
+    flag: silent
+  - type: flag_compare
+    flag: hit
+    op: eq
+    value: 5
+  - type: flag_compare
+    flag: word
+    op: gte
+    value: 16
+  - type: flag_compare
+    flag: word
+    op: lte
+    value: 30
+  output: A savage blow on the thigh! The troll is stunned but can still fight!
+- hyper_edge_id: tick_226
+  name: tick_226
+  priority: 35
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: blow
+  - type: flag_is_not_set
+    flag: silent
+  - type: flag_compare
+    flag: hit
+    op: eq
+    value: 5
+  - type: flag_compare
+    flag: word
+    op: gte
+    value: 31
+  - type: flag_compare
+    flag: word
+    op: lte
+    value: 45
+  output: Slash! Your blow lands! That one hit an artery, it could be serious!
+- hyper_edge_id: tick_227
+  name: tick_227
+  priority: 35
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: blow
+  - type: flag_is_not_set
+    flag: silent
+  - type: flag_compare
+    flag: hit
+    op: eq
+    value: 5
+  - type: flag_compare
+    flag: word
+    op: gte
+    value: 46
+  - type: flag_compare
+    flag: word
+    op: lte
+    value: 60
+  output: Slash! Your stroke connects! This could be serious!
+- hyper_edge_id: tick_228
+  name: tick_228
+  priority: 35
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: blow
+  - type: flag_is_not_set
+    flag: silent
+  - type: flag_compare
+    flag: hit
+    op: eq
+    value: 6
+  - type: flag_compare
+    flag: word
+    op: gte
+    value: 1
+  - type: flag_compare
+    flag: word
+    op: lte
+    value: 12
+  output: The troll is staggered, and drops to his knees.
+- hyper_edge_id: tick_229
+  name: tick_229
+  priority: 35
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: blow
+  - type: flag_is_not_set
+    flag: silent
+  - type: flag_compare
+    flag: hit
+    op: eq
+    value: 6
+  - type: flag_compare
+    flag: word
+    op: gte
+    value: 13
+  - type: flag_compare
+    flag: word
+    op: lte
+    value: 24
+  output: The troll is momentarily disoriented and can't fight back.
+- hyper_edge_id: tick_230
+  name: tick_230
+  priority: 35
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: blow
+  - type: flag_is_not_set
+    flag: silent
+  - type: flag_compare
+    flag: hit
+    op: eq
+    value: 6
+  - type: flag_compare
+    flag: word
+    op: gte
+    value: 25
+  - type: flag_compare
+    flag: word
+    op: lte
+    value: 36
+  output: The force of your blow knocks the troll back, stunned.
+- hyper_edge_id: tick_231
+  name: tick_231
+  priority: 35
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: blow
+  - type: flag_is_not_set
+    flag: silent
+  - type: flag_compare
+    flag: hit
+    op: eq
+    value: 6
+  - type: flag_compare
+    flag: word
+    op: gte
+    value: 37
+  - type: flag_compare
+    flag: word
+    op: lte
+    value: 48
+  output: The troll is confused and can't fight back.
+- hyper_edge_id: tick_232
+  name: tick_232
+  priority: 35
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: blow
+  - type: flag_is_not_set
+    flag: silent
+  - type: flag_compare
+    flag: hit
+    op: eq
+    value: 6
+  - type: flag_compare
+    flag: word
+    op: gte
+    value: 49
+  - type: flag_compare
+    flag: word
+    op: lte
+    value: 60
+  output: The quickness of your thrust knocks the troll back, stunned.
+- hyper_edge_id: tick_233
+  name: tick_233
+  priority: 35
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: blow
+  - type: flag_is_not_set
+    flag: silent
+  - type: flag_compare
+    flag: hit
+    op: eq
+    value: 7
+  - type: flag_compare
+    flag: word
+    op: gte
+    value: 1
+  - type: flag_compare
+    flag: word
+    op: lte
+    value: 30
+  output: The troll's weapon is knocked to the floor, leaving him unarmed.
+- hyper_edge_id: tick_234
+  name: tick_234
+  priority: 35
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: blow
+  - type: flag_is_not_set
+    flag: silent
+  - type: flag_compare
+    flag: hit
+    op: eq
+    value: 7
+  - type: flag_compare
+    flag: word
+    op: gte
+    value: 31
+  - type: flag_compare
+    flag: word
+    op: lte
+    value: 60
+  output: The troll is disarmed by a subtle feint past his guard.
+- hyper_edge_id: tick_235
+  name: tick_235
+  priority: 34
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: blow
+  - type: flag_compare
+    flag: hit
+    op: eq
+    value: 2
+  - type: entity_in_room
+    entity: axe
+    room: troll
+  operators:
+  - type: TRANSFER
+    entity: axe
+    to_container: troll_room
+  output: ''
+- hyper_edge_id: tick_236
+  name: tick_236
+  priority: 33
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: blow
+  - type: flag_compare
+    flag: hit
+    op: eq
+    value: 2
+  operators:
+  - type: FLAG
+    flag: troll_out
+    value: true
+  - type: FLAG
+    flag: troll_flag
+    value: true
+  - type: FLAG
+    flag: troll_angry
+    value: false
+  - type: FLAG
+    flag: stirring
+    value: 0
+  output: ''
+- hyper_edge_id: tick_237
+  name: tick_237
+  priority: 33
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: blow
+  - type: flag_compare
+    flag: hit
+    op: eq
+    value: 6
+  operators:
+  - type: FLAG
+    flag: troll_dizzy
+    value: true
+  output: ''
+- hyper_edge_id: tick_238
+  name: tick_238
+  priority: 33
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: blow
+  - type: flag_compare
+    flag: hit
+    op: eq
+    value: 7
+  operators:
+  - type: TRANSFER
+    entity: axe
+    to_container: troll_room
+  output: ''
+- hyper_edge_id: tick_239
+  name: tick_239
+  priority: 33
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: blow
+  - type: flag_compare
+    flag: hit
+    op: eq
+    value: 4
+  operators:
+  - type: FLAG
+    flag: troll_hurt
+    value: true
+  output: ''
+- hyper_edge_id: tick_240
+  name: tick_240
+  priority: 32
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_compare
+    flag: blow
+    op: eq
+    value: sword
+  - type: flag_compare
+    flag: hit
+    op: lt
+    value: 9
+  operators:
+  - type: FLAG
+    flag: troll_hurt
+    value: true
+  output: ''
+- hyper_edge_id: tick_241
+  name: tick_241
+  priority: 32
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: blow
+  - type: flag_compare
+    flag: hit
+    op: eq
+    value: 3
+  - type: entity_in_room
+    entity: axe
+    room: troll
+  operators:
+  - type: TRANSFER
+    entity: axe
+    to_container: troll_room
+  output: ''
+- hyper_edge_id: tick_242
+  name: tick_242
+  priority: 31
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: blow
+  - type: flag_compare
+    flag: hit
+    op: eq
+    value: 3
+  operators:
+  - type: TRANSFER
+    entity: troll
+    to_container: null
+  - type: FLAG
+    flag: troll_flag
+    value: true
+  - type: FLAG
+    flag: troll_angry
+    value: false
+  - type: FLAG
+    flag: troll_out
+    value: false
+  output: Almost as soon as the troll breathes his last breath, a cloud of sinister black fog envelops
+    him, and when the fog lifts, the carcass has disappeared.
+- hyper_edge_id: tick_243
+  name: tick_243
+  priority: 30
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: blow
+  operators:
+  - type: FLAG
+    flag: hit
+    value: 0
+  - type: FLAG
+    flag: silent
+    value: false
+  - type: FLAG
+    flag: blow
+    value: false
+  output: ''
+- hyper_edge_id: tick_244
+  name: tick_244
+  priority: 31
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_compare
+    flag: blow
+    op: eq
+    value: sword
+  operators:
+  - type: FLAG
+    flag: sworded
+    value: true
+  output: ''
+- hyper_edge_id: tick_245
+  name: tick_245
+  priority: 8
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_in_room
+    entity: troll
+    room: troll_room
+  - type: entity_in_room
+    entity: player
+    room: troll_room
+  - type: flag_is_not_set
+    flag: dying
+  operators:
+  - type: FLAG
+    flag: die
+    roll: 9
+  - type: FLAG
+    flag: word
+    roll: 60
+  - type: FLAG
+    flag: quarter
+    roll: 4
+  - type: FLAG
+    flag: chance
+    roll: 100
+  - type: FLAG
+    flag: busy
+    value: false
+  output: ''
+- hyper_edge_id: tick_246
+  name: tick_246
+  priority: 7
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_in_room
+    entity: troll
+    room: troll_room
+  - type: entity_in_room
+    entity: player
+    room: troll_room
+  - type: flag_is_not_set
+    flag: dying
+  - type: flag_is_set
+    flag: troll_out
+  - type: flag_compare
+    flag: stirring
+    op: eq
+    value: 1
+  - type: flag_compare
+    flag: chance
+    op: gte
+    value: 1
+  - type: flag_compare
+    flag: chance
+    op: lte
+    value: 25
+  operators:
+  - type: FLAG
+    flag: stirring
+    value: 9
+  output: The troll stirs, quickly resuming a fighting stance.
+- hyper_edge_id: tick_247
+  name: tick_247
+  priority: 7
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_in_room
+    entity: troll
+    room: troll_room
+  - type: entity_in_room
+    entity: player
+    room: troll_room
+  - type: flag_is_not_set
+    flag: dying
+  - type: flag_is_set
+    flag: troll_out
+  - type: flag_compare
+    flag: stirring
+    op: eq
+    value: 2
+  - type: flag_compare
+    flag: chance
+    op: gte
+    value: 1
+  - type: flag_compare
+    flag: chance
+    op: lte
+    value: 50
+  operators:
+  - type: FLAG
+    flag: stirring
+    value: 9
+  output: The troll stirs, quickly resuming a fighting stance.
+- hyper_edge_id: tick_248
+  name: tick_248
+  priority: 7
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_in_room
+    entity: troll
+    room: troll_room
+  - type: entity_in_room
+    entity: player
+    room: troll_room
+  - type: flag_is_not_set
+    flag: dying
+  - type: flag_is_set
+    flag: troll_out
+  - type: flag_compare
+    flag: stirring
+    op: eq
+    value: 3
+  - type: flag_compare
+    flag: chance
+    op: gte
+    value: 1
+  - type: flag_compare
+    flag: chance
+    op: lte
+    value: 75
+  operators:
+  - type: FLAG
+    flag: stirring
+    value: 9
+  output: The troll stirs, quickly resuming a fighting stance.
+- hyper_edge_id: tick_249
+  name: tick_249
+  priority: 7
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_in_room
+    entity: troll
+    room: troll_room
+  - type: entity_in_room
+    entity: player
+    room: troll_room
+  - type: flag_is_not_set
+    flag: dying
+  - type: flag_is_set
+    flag: troll_out
+  - type: flag_compare
+    flag: stirring
+    op: eq
+    value: 4
+  - type: flag_compare
+    flag: chance
+    op: gte
+    value: 1
+  - type: flag_compare
+    flag: chance
+    op: lte
+    value: 100
+  operators:
+  - type: FLAG
+    flag: stirring
+    value: 9
+  output: The troll stirs, quickly resuming a fighting stance.
+- hyper_edge_id: tick_250
+  name: tick_250
+  priority: 6
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_in_room
+    entity: troll
+    room: troll_room
+  - type: entity_in_room
+    entity: player
+    room: troll_room
+  - type: flag_is_not_set
+    flag: dying
+  - type: flag_is_set
+    flag: troll_out
+  - type: flag_compare
+    flag: stirring
+    op: lte
+    value: 4
+  operators:
+  - type: FLAG
+    flag: stirring
+    add: 1
+  output: ''
+- hyper_edge_id: tick_251
+  name: tick_251
+  priority: 5
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: troll_out
+  - type: flag_compare
+    flag: stirring
+    op: eq
+    value: 9
+  - type: entity_in_room
+    entity: axe
+    room: troll_room
+  operators:
+  - type: TRANSFER
+    entity: axe
+    to_container: troll
+  output: ''
+- hyper_edge_id: tick_252
+  name: tick_252
+  priority: 4
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: troll_out
+  - type: flag_compare
+    flag: stirring
+    op: eq
+    value: 9
+  operators:
+  - type: FLAG
+    flag: troll_out
+    value: false
+  - type: FLAG
+    flag: troll_flag
+    value: false
+  - type: FLAG
+    flag: stirring
+    value: 0
+  - type: FLAG
+    flag: troll_angry
+    value: true
+  - type: FLAG
+    flag: busy
+    value: true
+  output: ''
+- hyper_edge_id: tick_253
+  name: tick_253
+  priority: 5
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_in_room
+    entity: troll
+    room: troll_room
+  - type: entity_in_room
+    entity: player
+    room: troll_room
+  - type: flag_is_not_set
+    flag: dying
+  - type: flag_is_not_set
+    flag: troll_out
+  - type: flag_is_not_set
+    flag: troll_angry
+  - type: flag_compare
+    flag: chance
+    op: gte
+    value: 1
+  - type: flag_compare
+    flag: chance
+    op: lte
+    value: 33
+  operators:
+  - type: FLAG
+    flag: troll_angry
+    value: true
+  - type: FLAG
+    flag: chance
+    roll: 100
+  output: ''
+- hyper_edge_id: tick_254
+  name: tick_254
+  priority: 3
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_in_room
+    entity: troll
+    room: troll_room
+  - type: entity_in_room
+    entity: player
+    room: troll_room
+  - type: flag_is_not_set
+    flag: dying
+  - type: flag_is_not_set
+    flag: troll_out
+  - type: flag_is_set
+    flag: troll_angry
+  - type: flag_is_not_set
+    flag: busy
+  - type: entity_in_room
+    entity: axe
+    room: troll_room
+  - type: flag_compare
+    flag: chance
+    op: gte
+    value: 1
+  - type: flag_compare
+    flag: chance
+    op: lte
+    value: 75
+  operators:
+  - type: TRANSFER
+    entity: axe
+    to_container: troll
+  - type: FLAG
+    flag: busy
+    value: true
+  output: The troll, angered and humiliated, recovers his weapon. He appears to have an axe to grind with
+    you.
+- hyper_edge_id: tick_255
+  name: tick_255
+  priority: 2
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_in_room
+    entity: troll
+    room: troll_room
+  - type: entity_in_room
+    entity: player
+    room: troll_room
+  - type: flag_is_not_set
+    flag: dying
+  - type: flag_is_not_set
+    flag: troll_out
+  - type: flag_is_set
+    flag: troll_angry
+  - type: flag_is_not_set
+    flag: busy
+  - type: entity_not_in_room
+    entity: axe
+    room: troll
+  operators:
+  - type: FLAG
+    flag: busy
+    value: true
+  output: The troll, disarmed, cowers in terror, pleading for his life in the guttural tongue of the trolls.
+- hyper_edge_id: tick_256
+  name: tick_256
+  priority: 1
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_in_room
+    entity: troll
+    room: troll_room
+  - type: entity_in_room
+    entity: player
+    room: troll_room
+  - type: flag_is_not_set
+    flag: dying
+  - type: flag_is_not_set
+    flag: troll_out
+  - type: flag_is_set
+    flag: troll_angry
+  - type: flag_is_not_set
+    flag: busy
+  operators:
+  - type: FLAG
+    flag: dizzy
+    value: false
+  - type: FLAG
+    flag: weapon
+    value: ''
+  output: ''
+- hyper_edge_id: tick_257
+  name: tick_257
+  priority: 0
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_in_room
+    entity: troll
+    room: troll_room
+  - type: entity_in_room
+    entity: player
+    room: troll_room
+  - type: flag_is_not_set
+    flag: dying
+  - type: flag_is_not_set
+    flag: troll_out
+  - type: flag_is_set
+    flag: troll_angry
+  - type: flag_is_not_set
+    flag: busy
+  - type: flag_is_set
+    flag: troll_dizzy
+  operators:
+  - type: FLAG
+    flag: troll_dizzy
+    value: false
+  - type: FLAG
+    flag: busy
+    value: true
+  output: The troll slowly regains his feet.
+- hyper_edge_id: tick_258
+  name: tick_258
+  priority: -1
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_in_room
+    entity: troll
+    room: troll_room
+  - type: entity_in_room
+    entity: player
+    room: troll_room
+  - type: flag_is_not_set
+    flag: dying
+  - type: flag_is_not_set
+    flag: troll_out
+  - type: flag_is_set
+    flag: troll_angry
+  - type: flag_is_not_set
+    flag: busy
+  - type: entity_in_room
+    entity: axe
+    room: player
+  operators:
+  - type: FLAG
+    flag: weapon
+    value: bloody axe
+  output: ''
+- hyper_edge_id: tick_259
+  name: tick_259
+  priority: -2
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_in_room
+    entity: troll
+    room: troll_room
+  - type: entity_in_room
+    entity: player
+    room: troll_room
+  - type: flag_is_not_set
+    flag: dying
+  - type: flag_is_not_set
+    flag: troll_out
+  - type: flag_is_set
+    flag: troll_angry
+  - type: flag_is_not_set
+    flag: busy
+  - type: entity_in_room
+    entity: knife
+    room: player
+  operators:
+  - type: FLAG
+    flag: weapon
+    value: nasty knife
+  output: ''
+- hyper_edge_id: tick_260
+  name: tick_260
+  priority: -3
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_in_room
+    entity: troll
+    room: troll_room
+  - type: entity_in_room
+    entity: player
+    room: troll_room
+  - type: flag_is_not_set
+    flag: dying
+  - type: flag_is_not_set
+    flag: troll_out
+  - type: flag_is_set
+    flag: troll_angry
+  - type: flag_is_not_set
+    flag: busy
+  - type: entity_in_room
+    entity: sword
+    room: player
+  operators:
+  - type: FLAG
+    flag: weapon
+    value: sword
+  output: ''
+- hyper_edge_id: tick_261
+  name: tick_261
+  priority: -4
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_in_room
+    entity: troll
+    room: troll_room
+  - type: entity_in_room
+    entity: player
+    room: troll_room
+  - type: flag_is_not_set
+    flag: dying
+  - type: flag_is_not_set
+    flag: troll_out
+  - type: flag_is_set
+    flag: troll_angry
+  - type: flag_is_not_set
+    flag: busy
+  - type: flag_compare
+    flag: might
+    op: lte
+    value: -1
+  - type: flag_is_set
+    flag: troll_hurt
+  - type: flag_compare
+    flag: wound
+    op: eq
+    value: 0
+  - type: flag_compare
+    flag: die
+    op: gte
+    value: 1
+  - type: flag_compare
+    flag: die
+    op: lte
+    value: 4
+  operators:
+  - type: FLAG
+    flag: wound
+    value: 1
+  output: ''
+- hyper_edge_id: tick_262
+  name: tick_262
+  priority: -4
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_in_room
+    entity: troll
+    room: troll_room
+  - type: entity_in_room
+    entity: player
+    room: troll_room
+  - type: flag_is_not_set
+    flag: dying
+  - type: flag_is_not_set
+    flag: troll_out
+  - type: flag_is_set
+    flag: troll_angry
+  - type: flag_is_not_set
+    flag: busy
+  - type: flag_compare
+    flag: might
+    op: lte
+    value: -1
+  - type: flag_is_set
+    flag: troll_hurt
+  - type: flag_compare
+    flag: wound
+    op: eq
+    value: 0
+  - type: flag_compare
+    flag: die
+    op: gte
+    value: 5
+  - type: flag_compare
+    flag: die
+    op: lte
+    value: 6
+  operators:
+  - type: FLAG
+    flag: wound
+    value: 6
+  output: ''
+- hyper_edge_id: tick_263
+  name: tick_263
+  priority: -4
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_in_room
+    entity: troll
+    room: troll_room
+  - type: entity_in_room
+    entity: player
+    room: troll_room
+  - type: flag_is_not_set
+    flag: dying
+  - type: flag_is_not_set
+    flag: troll_out
+  - type: flag_is_set
+    flag: troll_angry
+  - type: flag_is_not_set
+    flag: busy
+  - type: flag_compare
+    flag: might
+    op: lte
+    value: -1
+  - type: flag_is_set
+    flag: troll_hurt
+  - type: flag_compare
+    flag: wound
+    op: eq
+    value: 0
+  - type: flag_compare
+    flag: die
+    op: gte
+    value: 7
+  - type: flag_compare
+    flag: die
+    op: lte
+    value: 8
+  operators:
+  - type: FLAG
+    flag: wound
+    value: 2
+  output: ''
+- hyper_edge_id: tick_264
+  name: tick_264
+  priority: -4
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_in_room
+    entity: troll
+    room: troll_room
+  - type: entity_in_room
+    entity: player
+    room: troll_room
+  - type: flag_is_not_set
+    flag: dying
+  - type: flag_is_not_set
+    flag: troll_out
+  - type: flag_is_set
+    flag: troll_angry
+  - type: flag_is_not_set
+    flag: busy
+  - type: flag_compare
+    flag: might
+    op: lte
+    value: -1
+  - type: flag_is_set
+    flag: troll_hurt
+  - type: flag_compare
+    flag: wound
+    op: eq
+    value: 0
+  - type: flag_compare
+    flag: die
+    op: gte
+    value: 9
+  - type: flag_compare
+    flag: die
+    op: lte
+    value: 9
+  operators:
+  - type: FLAG
+    flag: wound
+    value: 3
+  output: ''
+- hyper_edge_id: tick_265
+  name: tick_265
+  priority: -4
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_in_room
+    entity: troll
+    room: troll_room
+  - type: entity_in_room
+    entity: player
+    room: troll_room
+  - type: flag_is_not_set
+    flag: dying
+  - type: flag_is_not_set
+    flag: troll_out
+  - type: flag_is_set
+    flag: troll_angry
+  - type: flag_is_not_set
+    flag: busy
+  - type: flag_compare
+    flag: might
+    op: lte
+    value: -1
+  - type: flag_is_not_set
+    flag: troll_hurt
+  - type: flag_is_set
+    flag: sworded
+  - type: flag_compare
+    flag: wound
+    op: eq
+    value: 0
+  - type: flag_compare
+    flag: die
+    op: gte
+    value: 1
+  - type: flag_compare
+    flag: die
+    op: lte
+    value: 4
+  operators:
+  - type: FLAG
+    flag: wound
+    value: 1
+  output: ''
+- hyper_edge_id: tick_266
+  name: tick_266
+  priority: -4
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_in_room
+    entity: troll
+    room: troll_room
+  - type: entity_in_room
+    entity: player
+    room: troll_room
+  - type: flag_is_not_set
+    flag: dying
+  - type: flag_is_not_set
+    flag: troll_out
+  - type: flag_is_set
+    flag: troll_angry
+  - type: flag_is_not_set
+    flag: busy
+  - type: flag_compare
+    flag: might
+    op: lte
+    value: -1
+  - type: flag_is_not_set
+    flag: troll_hurt
+  - type: flag_is_set
+    flag: sworded
+  - type: flag_compare
+    flag: wound
+    op: eq
+    value: 0
+  - type: flag_compare
+    flag: die
+    op: gte
+    value: 5
+  - type: flag_compare
+    flag: die
+    op: lte
+    value: 6
+  operators:
+  - type: FLAG
+    flag: wound
+    value: 6
+  output: ''
+- hyper_edge_id: tick_267
+  name: tick_267
+  priority: -4
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_in_room
+    entity: troll
+    room: troll_room
+  - type: entity_in_room
+    entity: player
+    room: troll_room
+  - type: flag_is_not_set
+    flag: dying
+  - type: flag_is_not_set
+    flag: troll_out
+  - type: flag_is_set
+    flag: troll_angry
+  - type: flag_is_not_set
+    flag: busy
+  - type: flag_compare
+    flag: might
+    op: lte
+    value: -1
+  - type: flag_is_not_set
+    flag: troll_hurt
+  - type: flag_is_set
+    flag: sworded
+  - type: flag_compare
+    flag: wound
+    op: eq
+    value: 0
+  - type: flag_compare
+    flag: die
+    op: gte
+    value: 7
+  - type: flag_compare
+    flag: die
+    op: lte
+    value: 8
+  operators:
+  - type: FLAG
+    flag: wound
+    value: 2
+  output: ''
+- hyper_edge_id: tick_268
+  name: tick_268
+  priority: -4
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_in_room
+    entity: troll
+    room: troll_room
+  - type: entity_in_room
+    entity: player
+    room: troll_room
+  - type: flag_is_not_set
+    flag: dying
+  - type: flag_is_not_set
+    flag: troll_out
+  - type: flag_is_set
+    flag: troll_angry
+  - type: flag_is_not_set
+    flag: busy
+  - type: flag_compare
+    flag: might
+    op: lte
+    value: -1
+  - type: flag_is_not_set
+    flag: troll_hurt
+  - type: flag_is_set
+    flag: sworded
+  - type: flag_compare
+    flag: wound
+    op: eq
+    value: 0
+  - type: flag_compare
+    flag: die
+    op: gte
+    value: 9
+  - type: flag_compare
+    flag: die
+    op: lte
+    value: 9
+  operators:
+  - type: FLAG
+    flag: wound
+    value: 3
+  output: ''
+- hyper_edge_id: tick_269
+  name: tick_269
+  priority: -4
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_in_room
+    entity: troll
+    room: troll_room
+  - type: entity_in_room
+    entity: player
+    room: troll_room
+  - type: flag_is_not_set
+    flag: dying
+  - type: flag_is_not_set
+    flag: troll_out
+  - type: flag_is_set
+    flag: troll_angry
+  - type: flag_is_not_set
+    flag: busy
+  - type: flag_compare
+    flag: might
+    op: lte
+    value: -1
+  - type: flag_is_not_set
+    flag: troll_hurt
+  - type: flag_is_not_set
+    flag: sworded
+  - type: flag_compare
+    flag: wound
+    op: eq
+    value: 0
+  - type: flag_compare
+    flag: die
+    op: gte
+    value: 1
+  - type: flag_compare
+    flag: die
+    op: lte
+    value: 3
+  operators:
+  - type: FLAG
+    flag: wound
+    value: 1
+  output: ''
+- hyper_edge_id: tick_270
+  name: tick_270
+  priority: -4
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_in_room
+    entity: troll
+    room: troll_room
+  - type: entity_in_room
+    entity: player
+    room: troll_room
+  - type: flag_is_not_set
+    flag: dying
+  - type: flag_is_not_set
+    flag: troll_out
+  - type: flag_is_set
+    flag: troll_angry
+  - type: flag_is_not_set
+    flag: busy
+  - type: flag_compare
+    flag: might
+    op: lte
+    value: -1
+  - type: flag_is_not_set
+    flag: troll_hurt
+  - type: flag_is_not_set
+    flag: sworded
+  - type: flag_compare
+    flag: wound
+    op: eq
+    value: 0
+  - type: flag_compare
+    flag: die
+    op: gte
+    value: 4
+  - type: flag_compare
+    flag: die
+    op: lte
+    value: 5
+  operators:
+  - type: FLAG
+    flag: wound
+    value: 6
+  output: ''
+- hyper_edge_id: tick_271
+  name: tick_271
+  priority: -4
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_in_room
+    entity: troll
+    room: troll_room
+  - type: entity_in_room
+    entity: player
+    room: troll_room
+  - type: flag_is_not_set
+    flag: dying
+  - type: flag_is_not_set
+    flag: troll_out
+  - type: flag_is_set
+    flag: troll_angry
+  - type: flag_is_not_set
+    flag: busy
+  - type: flag_compare
+    flag: might
+    op: lte
+    value: -1
+  - type: flag_is_not_set
+    flag: troll_hurt
+  - type: flag_is_not_set
+    flag: sworded
+  - type: flag_compare
+    flag: wound
+    op: eq
+    value: 0
+  - type: flag_compare
+    flag: die
+    op: gte
+    value: 6
+  - type: flag_compare
+    flag: die
+    op: lte
+    value: 7
+  operators:
+  - type: FLAG
+    flag: wound
+    value: 2
+  output: ''
+- hyper_edge_id: tick_272
+  name: tick_272
+  priority: -4
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_in_room
+    entity: troll
+    room: troll_room
+  - type: entity_in_room
+    entity: player
+    room: troll_room
+  - type: flag_is_not_set
+    flag: dying
+  - type: flag_is_not_set
+    flag: troll_out
+  - type: flag_is_set
+    flag: troll_angry
+  - type: flag_is_not_set
+    flag: busy
+  - type: flag_compare
+    flag: might
+    op: lte
+    value: -1
+  - type: flag_is_not_set
+    flag: troll_hurt
+  - type: flag_is_not_set
+    flag: sworded
+  - type: flag_compare
+    flag: wound
+    op: eq
+    value: 0
+  - type: flag_compare
+    flag: die
+    op: gte
+    value: 8
+  - type: flag_compare
+    flag: die
+    op: lte
+    value: 9
+  operators:
+  - type: FLAG
+    flag: wound
+    value: 3
+  output: ''
+- hyper_edge_id: tick_273
+  name: tick_273
+  priority: -4
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_in_room
+    entity: troll
+    room: troll_room
+  - type: entity_in_room
+    entity: player
+    room: troll_room
+  - type: flag_is_not_set
+    flag: dying
+  - type: flag_is_not_set
+    flag: troll_out
+  - type: flag_is_set
+    flag: troll_angry
+  - type: flag_is_not_set
+    flag: busy
+  - type: flag_compare
+    flag: might
+    op: eq
+    value: 0
+  - type: flag_is_set
+    flag: troll_hurt
+  - type: flag_compare
+    flag: wound
+    op: eq
+    value: 0
+  - type: flag_compare
+    flag: die
+    op: gte
+    value: 1
+  - type: flag_compare
+    flag: die
+    op: lte
+    value: 5
+  operators:
+  - type: FLAG
+    flag: wound
+    value: 1
+  output: ''
+- hyper_edge_id: tick_274
+  name: tick_274
+  priority: -4
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_in_room
+    entity: troll
+    room: troll_room
+  - type: entity_in_room
+    entity: player
+    room: troll_room
+  - type: flag_is_not_set
+    flag: dying
+  - type: flag_is_not_set
+    flag: troll_out
+  - type: flag_is_set
+    flag: troll_angry
+  - type: flag_is_not_set
+    flag: busy
+  - type: flag_compare
+    flag: might
+    op: eq
+    value: 0
+  - type: flag_is_set
+    flag: troll_hurt
+  - type: flag_compare
+    flag: wound
+    op: eq
+    value: 0
+  - type: flag_compare
+    flag: die
+    op: gte
+    value: 6
+  - type: flag_compare
+    flag: die
+    op: lte
+    value: 7
+  operators:
+  - type: FLAG
+    flag: wound
+    value: 6
+  output: ''
+- hyper_edge_id: tick_275
+  name: tick_275
+  priority: -4
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_in_room
+    entity: troll
+    room: troll_room
+  - type: entity_in_room
+    entity: player
+    room: troll_room
+  - type: flag_is_not_set
+    flag: dying
+  - type: flag_is_not_set
+    flag: troll_out
+  - type: flag_is_set
+    flag: troll_angry
+  - type: flag_is_not_set
+    flag: busy
+  - type: flag_compare
+    flag: might
+    op: eq
+    value: 0
+  - type: flag_is_set
+    flag: troll_hurt
+  - type: flag_compare
+    flag: wound
+    op: eq
+    value: 0
+  - type: flag_compare
+    flag: die
+    op: gte
+    value: 8
+  - type: flag_compare
+    flag: die
+    op: lte
+    value: 9
+  operators:
+  - type: FLAG
+    flag: wound
+    value: 4
+  output: ''
+- hyper_edge_id: tick_276
+  name: tick_276
+  priority: -4
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_in_room
+    entity: troll
+    room: troll_room
+  - type: entity_in_room
+    entity: player
+    room: troll_room
+  - type: flag_is_not_set
+    flag: dying
+  - type: flag_is_not_set
+    flag: troll_out
+  - type: flag_is_set
+    flag: troll_angry
+  - type: flag_is_not_set
+    flag: busy
+  - type: flag_compare
+    flag: might
+    op: eq
+    value: 0
+  - type: flag_is_not_set
+    flag: troll_hurt
+  - type: flag_is_set
+    flag: sworded
+  - type: flag_compare
+    flag: wound
+    op: eq
+    value: 0
+  - type: flag_compare
+    flag: die
+    op: gte
+    value: 1
+  - type: flag_compare
+    flag: die
+    op: lte
+    value: 5
+  operators:
+  - type: FLAG
+    flag: wound
+    value: 1
+  output: ''
+- hyper_edge_id: tick_277
+  name: tick_277
+  priority: -4
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_in_room
+    entity: troll
+    room: troll_room
+  - type: entity_in_room
+    entity: player
+    room: troll_room
+  - type: flag_is_not_set
+    flag: dying
+  - type: flag_is_not_set
+    flag: troll_out
+  - type: flag_is_set
+    flag: troll_angry
+  - type: flag_is_not_set
+    flag: busy
+  - type: flag_compare
+    flag: might
+    op: eq
+    value: 0
+  - type: flag_is_not_set
+    flag: troll_hurt
+  - type: flag_is_set
+    flag: sworded
+  - type: flag_compare
+    flag: wound
+    op: eq
+    value: 0
+  - type: flag_compare
+    flag: die
+    op: gte
+    value: 6
+  - type: flag_compare
+    flag: die
+    op: lte
+    value: 7
+  operators:
+  - type: FLAG
+    flag: wound
+    value: 6
+  output: ''
+- hyper_edge_id: tick_278
+  name: tick_278
+  priority: -4
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_in_room
+    entity: troll
+    room: troll_room
+  - type: entity_in_room
+    entity: player
+    room: troll_room
+  - type: flag_is_not_set
+    flag: dying
+  - type: flag_is_not_set
+    flag: troll_out
+  - type: flag_is_set
+    flag: troll_angry
+  - type: flag_is_not_set
+    flag: busy
+  - type: flag_compare
+    flag: might
+    op: eq
+    value: 0
+  - type: flag_is_not_set
+    flag: troll_hurt
+  - type: flag_is_set
+    flag: sworded
+  - type: flag_compare
+    flag: wound
+    op: eq
+    value: 0
+  - type: flag_compare
+    flag: die
+    op: gte
+    value: 8
+  - type: flag_compare
+    flag: die
+    op: lte
+    value: 9
+  operators:
+  - type: FLAG
+    flag: wound
+    value: 4
+  output: ''
+- hyper_edge_id: tick_279
+  name: tick_279
+  priority: -4
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_in_room
+    entity: troll
+    room: troll_room
+  - type: entity_in_room
+    entity: player
+    room: troll_room
+  - type: flag_is_not_set
+    flag: dying
+  - type: flag_is_not_set
+    flag: troll_out
+  - type: flag_is_set
+    flag: troll_angry
+  - type: flag_is_not_set
+    flag: busy
+  - type: flag_compare
+    flag: might
+    op: eq
+    value: 0
+  - type: flag_is_not_set
+    flag: troll_hurt
+  - type: flag_is_not_set
+    flag: sworded
+  - type: flag_compare
+    flag: wound
+    op: eq
+    value: 0
+  - type: flag_compare
+    flag: die
+    op: gte
+    value: 1
+  - type: flag_compare
+    flag: die
+    op: lte
+    value: 3
+  operators:
+  - type: FLAG
+    flag: wound
+    value: 1
+  output: ''
+- hyper_edge_id: tick_280
+  name: tick_280
+  priority: -4
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_in_room
+    entity: troll
+    room: troll_room
+  - type: entity_in_room
+    entity: player
+    room: troll_room
+  - type: flag_is_not_set
+    flag: dying
+  - type: flag_is_not_set
+    flag: troll_out
+  - type: flag_is_set
+    flag: troll_angry
+  - type: flag_is_not_set
+    flag: busy
+  - type: flag_compare
+    flag: might
+    op: eq
+    value: 0
+  - type: flag_is_not_set
+    flag: troll_hurt
+  - type: flag_is_not_set
+    flag: sworded
+  - type: flag_compare
+    flag: wound
+    op: eq
+    value: 0
+  - type: flag_compare
+    flag: die
+    op: gte
+    value: 4
+  - type: flag_compare
+    flag: die
+    op: lte
+    value: 5
+  operators:
+  - type: FLAG
+    flag: wound
+    value: 6
+  output: ''
+- hyper_edge_id: tick_281
+  name: tick_281
+  priority: -4
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_in_room
+    entity: troll
+    room: troll_room
+  - type: entity_in_room
+    entity: player
+    room: troll_room
+  - type: flag_is_not_set
+    flag: dying
+  - type: flag_is_not_set
+    flag: troll_out
+  - type: flag_is_set
+    flag: troll_angry
+  - type: flag_is_not_set
+    flag: busy
+  - type: flag_compare
+    flag: might
+    op: eq
+    value: 0
+  - type: flag_is_not_set
+    flag: troll_hurt
+  - type: flag_is_not_set
+    flag: sworded
+  - type: flag_compare
+    flag: wound
+    op: eq
+    value: 0
+  - type: flag_compare
+    flag: die
+    op: gte
+    value: 6
+  - type: flag_compare
+    flag: die
+    op: lte
+    value: 8
+  operators:
+  - type: FLAG
+    flag: wound
+    value: 4
+  output: ''
+- hyper_edge_id: tick_282
+  name: tick_282
+  priority: -4
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_in_room
+    entity: troll
+    room: troll_room
+  - type: entity_in_room
+    entity: player
+    room: troll_room
+  - type: flag_is_not_set
+    flag: dying
+  - type: flag_is_not_set
+    flag: troll_out
+  - type: flag_is_set
+    flag: troll_angry
+  - type: flag_is_not_set
+    flag: busy
+  - type: flag_compare
+    flag: might
+    op: eq
+    value: 0
+  - type: flag_is_not_set
+    flag: troll_hurt
+  - type: flag_is_not_set
+    flag: sworded
+  - type: flag_compare
+    flag: wound
+    op: eq
+    value: 0
+  - type: flag_compare
+    flag: die
+    op: gte
+    value: 9
+  - type: flag_compare
+    flag: die
+    op: lte
+    value: 9
+  operators:
+  - type: FLAG
+    flag: wound
+    value: 2
+  output: ''
+- hyper_edge_id: tick_283
+  name: tick_283
+  priority: -4
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_in_room
+    entity: troll
+    room: troll_room
+  - type: entity_in_room
+    entity: player
+    room: troll_room
+  - type: flag_is_not_set
+    flag: dying
+  - type: flag_is_not_set
+    flag: troll_out
+  - type: flag_is_set
+    flag: troll_angry
+  - type: flag_is_not_set
+    flag: busy
+  - type: flag_compare
+    flag: might
+    op: eq
+    value: 1
+  - type: flag_is_set
+    flag: troll_hurt
+  - type: flag_compare
+    flag: wound
+    op: eq
+    value: 0
+  - type: flag_compare
+    flag: die
+    op: gte
+    value: 1
+  - type: flag_compare
+    flag: die
+    op: lte
+    value: 5
+  operators:
+  - type: FLAG
+    flag: wound
+    value: 1
+  output: ''
+- hyper_edge_id: tick_284
+  name: tick_284
+  priority: -4
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_in_room
+    entity: troll
+    room: troll_room
+  - type: entity_in_room
+    entity: player
+    room: troll_room
+  - type: flag_is_not_set
+    flag: dying
+  - type: flag_is_not_set
+    flag: troll_out
+  - type: flag_is_set
+    flag: troll_angry
+  - type: flag_is_not_set
+    flag: busy
+  - type: flag_compare
+    flag: might
+    op: eq
+    value: 1
+  - type: flag_is_set
+    flag: troll_hurt
+  - type: flag_compare
+    flag: wound
+    op: eq
+    value: 0
+  - type: flag_compare
+    flag: die
+    op: gte
+    value: 6
+  - type: flag_compare
+    flag: die
+    op: lte
+    value: 7
+  operators:
+  - type: FLAG
+    flag: wound
+    value: 6
+  output: ''
+- hyper_edge_id: tick_285
+  name: tick_285
+  priority: -4
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_in_room
+    entity: troll
+    room: troll_room
+  - type: entity_in_room
+    entity: player
+    room: troll_room
+  - type: flag_is_not_set
+    flag: dying
+  - type: flag_is_not_set
+    flag: troll_out
+  - type: flag_is_set
+    flag: troll_angry
+  - type: flag_is_not_set
+    flag: busy
+  - type: flag_compare
+    flag: might
+    op: eq
+    value: 1
+  - type: flag_is_set
+    flag: troll_hurt
+  - type: flag_compare
+    flag: wound
+    op: eq
+    value: 0
+  - type: flag_compare
+    flag: die
+    op: gte
+    value: 8
+  - type: flag_compare
+    flag: die
+    op: lte
+    value: 9
+  operators:
+  - type: FLAG
+    flag: wound
+    value: 4
+  output: ''
+- hyper_edge_id: tick_286
+  name: tick_286
+  priority: -4
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_in_room
+    entity: troll
+    room: troll_room
+  - type: entity_in_room
+    entity: player
+    room: troll_room
+  - type: flag_is_not_set
+    flag: dying
+  - type: flag_is_not_set
+    flag: troll_out
+  - type: flag_is_set
+    flag: troll_angry
+  - type: flag_is_not_set
+    flag: busy
+  - type: flag_compare
+    flag: might
+    op: eq
+    value: 1
+  - type: flag_is_not_set
+    flag: troll_hurt
+  - type: flag_is_set
+    flag: sworded
+  - type: flag_compare
+    flag: wound
+    op: eq
+    value: 0
+  - type: flag_compare
+    flag: die
+    op: gte
+    value: 1
+  - type: flag_compare
+    flag: die
+    op: lte
+    value: 5
+  operators:
+  - type: FLAG
+    flag: wound
+    value: 1
+  output: ''
+- hyper_edge_id: tick_287
+  name: tick_287
+  priority: -4
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_in_room
+    entity: troll
+    room: troll_room
+  - type: entity_in_room
+    entity: player
+    room: troll_room
+  - type: flag_is_not_set
+    flag: dying
+  - type: flag_is_not_set
+    flag: troll_out
+  - type: flag_is_set
+    flag: troll_angry
+  - type: flag_is_not_set
+    flag: busy
+  - type: flag_compare
+    flag: might
+    op: eq
+    value: 1
+  - type: flag_is_not_set
+    flag: troll_hurt
+  - type: flag_is_set
+    flag: sworded
+  - type: flag_compare
+    flag: wound
+    op: eq
+    value: 0
+  - type: flag_compare
+    flag: die
+    op: gte
+    value: 6
+  - type: flag_compare
+    flag: die
+    op: lte
+    value: 7
+  operators:
+  - type: FLAG
+    flag: wound
+    value: 6
+  output: ''
+- hyper_edge_id: tick_288
+  name: tick_288
+  priority: -4
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_in_room
+    entity: troll
+    room: troll_room
+  - type: entity_in_room
+    entity: player
+    room: troll_room
+  - type: flag_is_not_set
+    flag: dying
+  - type: flag_is_not_set
+    flag: troll_out
+  - type: flag_is_set
+    flag: troll_angry
+  - type: flag_is_not_set
+    flag: busy
+  - type: flag_compare
+    flag: might
+    op: eq
+    value: 1
+  - type: flag_is_not_set
+    flag: troll_hurt
+  - type: flag_is_set
+    flag: sworded
+  - type: flag_compare
+    flag: wound
+    op: eq
+    value: 0
+  - type: flag_compare
+    flag: die
+    op: gte
+    value: 8
+  - type: flag_compare
+    flag: die
+    op: lte
+    value: 9
+  operators:
+  - type: FLAG
+    flag: wound
+    value: 4
+  output: ''
+- hyper_edge_id: tick_289
+  name: tick_289
+  priority: -4
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_in_room
+    entity: troll
+    room: troll_room
+  - type: entity_in_room
+    entity: player
+    room: troll_room
+  - type: flag_is_not_set
+    flag: dying
+  - type: flag_is_not_set
+    flag: troll_out
+  - type: flag_is_set
+    flag: troll_angry
+  - type: flag_is_not_set
+    flag: busy
+  - type: flag_compare
+    flag: might
+    op: eq
+    value: 1
+  - type: flag_is_not_set
+    flag: troll_hurt
+  - type: flag_is_not_set
+    flag: sworded
+  - type: flag_compare
+    flag: wound
+    op: eq
+    value: 0
+  - type: flag_compare
+    flag: die
+    op: gte
+    value: 1
+  - type: flag_compare
+    flag: die
+    op: lte
+    value: 4
+  operators:
+  - type: FLAG
+    flag: wound
+    value: 1
+  output: ''
+- hyper_edge_id: tick_290
+  name: tick_290
+  priority: -4
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_in_room
+    entity: troll
+    room: troll_room
+  - type: entity_in_room
+    entity: player
+    room: troll_room
+  - type: flag_is_not_set
+    flag: dying
+  - type: flag_is_not_set
+    flag: troll_out
+  - type: flag_is_set
+    flag: troll_angry
+  - type: flag_is_not_set
+    flag: busy
+  - type: flag_compare
+    flag: might
+    op: eq
+    value: 1
+  - type: flag_is_not_set
+    flag: troll_hurt
+  - type: flag_is_not_set
+    flag: sworded
+  - type: flag_compare
+    flag: wound
+    op: eq
+    value: 0
+  - type: flag_compare
+    flag: die
+    op: gte
+    value: 5
+  - type: flag_compare
+    flag: die
+    op: lte
+    value: 6
+  operators:
+  - type: FLAG
+    flag: wound
+    value: 6
+  output: ''
+- hyper_edge_id: tick_291
+  name: tick_291
+  priority: -4
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_in_room
+    entity: troll
+    room: troll_room
+  - type: entity_in_room
+    entity: player
+    room: troll_room
+  - type: flag_is_not_set
+    flag: dying
+  - type: flag_is_not_set
+    flag: troll_out
+  - type: flag_is_set
+    flag: troll_angry
+  - type: flag_is_not_set
+    flag: busy
+  - type: flag_compare
+    flag: might
+    op: eq
+    value: 1
+  - type: flag_is_not_set
+    flag: troll_hurt
+  - type: flag_is_not_set
+    flag: sworded
+  - type: flag_compare
+    flag: wound
+    op: eq
+    value: 0
+  - type: flag_compare
+    flag: die
+    op: gte
+    value: 7
+  - type: flag_compare
+    flag: die
+    op: lte
+    value: 8
+  operators:
+  - type: FLAG
+    flag: wound
+    value: 4
+  output: ''
+- hyper_edge_id: tick_292
+  name: tick_292
+  priority: -4
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_in_room
+    entity: troll
+    room: troll_room
+  - type: entity_in_room
+    entity: player
+    room: troll_room
+  - type: flag_is_not_set
+    flag: dying
+  - type: flag_is_not_set
+    flag: troll_out
+  - type: flag_is_set
+    flag: troll_angry
+  - type: flag_is_not_set
+    flag: busy
+  - type: flag_compare
+    flag: might
+    op: eq
+    value: 1
+  - type: flag_is_not_set
+    flag: troll_hurt
+  - type: flag_is_not_set
+    flag: sworded
+  - type: flag_compare
+    flag: wound
+    op: eq
+    value: 0
+  - type: flag_compare
+    flag: die
+    op: gte
+    value: 9
+  - type: flag_compare
+    flag: die
+    op: lte
+    value: 9
+  operators:
+  - type: FLAG
+    flag: wound
+    value: 5
+  output: ''
+- hyper_edge_id: tick_293
+  name: tick_293
+  priority: -4
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_in_room
+    entity: troll
+    room: troll_room
+  - type: entity_in_room
+    entity: player
+    room: troll_room
+  - type: flag_is_not_set
+    flag: dying
+  - type: flag_is_not_set
+    flag: troll_out
+  - type: flag_is_set
+    flag: troll_angry
+  - type: flag_is_not_set
+    flag: busy
+  - type: flag_compare
+    flag: might
+    op: gte
+    value: 2
+  - type: flag_is_set
+    flag: troll_hurt
+  - type: flag_compare
+    flag: wound
+    op: eq
+    value: 0
+  - type: flag_compare
+    flag: die
+    op: gte
+    value: 1
+  - type: flag_compare
+    flag: die
+    op: lte
+    value: 5
+  operators:
+  - type: FLAG
+    flag: wound
+    value: 1
+  output: ''
+- hyper_edge_id: tick_294
+  name: tick_294
+  priority: -4
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_in_room
+    entity: troll
+    room: troll_room
+  - type: entity_in_room
+    entity: player
+    room: troll_room
+  - type: flag_is_not_set
+    flag: dying
+  - type: flag_is_not_set
+    flag: troll_out
+  - type: flag_is_set
+    flag: troll_angry
+  - type: flag_is_not_set
+    flag: busy
+  - type: flag_compare
+    flag: might
+    op: gte
+    value: 2
+  - type: flag_is_set
+    flag: troll_hurt
+  - type: flag_compare
+    flag: wound
+    op: eq
+    value: 0
+  - type: flag_compare
+    flag: die
+    op: gte
+    value: 6
+  - type: flag_compare
+    flag: die
+    op: lte
+    value: 7
+  operators:
+  - type: FLAG
+    flag: wound
+    value: 6
+  output: ''
+- hyper_edge_id: tick_295
+  name: tick_295
+  priority: -4
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_in_room
+    entity: troll
+    room: troll_room
+  - type: entity_in_room
+    entity: player
+    room: troll_room
+  - type: flag_is_not_set
+    flag: dying
+  - type: flag_is_not_set
+    flag: troll_out
+  - type: flag_is_set
+    flag: troll_angry
+  - type: flag_is_not_set
+    flag: busy
+  - type: flag_compare
+    flag: might
+    op: gte
+    value: 2
+  - type: flag_is_set
+    flag: troll_hurt
+  - type: flag_compare
+    flag: wound
+    op: eq
+    value: 0
+  - type: flag_compare
+    flag: die
+    op: gte
+    value: 8
+  - type: flag_compare
+    flag: die
+    op: lte
+    value: 9
+  operators:
+  - type: FLAG
+    flag: wound
+    value: 4
+  output: ''
+- hyper_edge_id: tick_296
+  name: tick_296
+  priority: -4
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_in_room
+    entity: troll
+    room: troll_room
+  - type: entity_in_room
+    entity: player
+    room: troll_room
+  - type: flag_is_not_set
+    flag: dying
+  - type: flag_is_not_set
+    flag: troll_out
+  - type: flag_is_set
+    flag: troll_angry
+  - type: flag_is_not_set
+    flag: busy
+  - type: flag_compare
+    flag: might
+    op: gte
+    value: 2
+  - type: flag_is_not_set
+    flag: troll_hurt
+  - type: flag_is_set
+    flag: sworded
+  - type: flag_compare
+    flag: wound
+    op: eq
+    value: 0
+  - type: flag_compare
+    flag: die
+    op: gte
+    value: 1
+  - type: flag_compare
+    flag: die
+    op: lte
+    value: 5
+  operators:
+  - type: FLAG
+    flag: wound
+    value: 1
+  output: ''
+- hyper_edge_id: tick_297
+  name: tick_297
+  priority: -4
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_in_room
+    entity: troll
+    room: troll_room
+  - type: entity_in_room
+    entity: player
+    room: troll_room
+  - type: flag_is_not_set
+    flag: dying
+  - type: flag_is_not_set
+    flag: troll_out
+  - type: flag_is_set
+    flag: troll_angry
+  - type: flag_is_not_set
+    flag: busy
+  - type: flag_compare
+    flag: might
+    op: gte
+    value: 2
+  - type: flag_is_not_set
+    flag: troll_hurt
+  - type: flag_is_set
+    flag: sworded
+  - type: flag_compare
+    flag: wound
+    op: eq
+    value: 0
+  - type: flag_compare
+    flag: die
+    op: gte
+    value: 6
+  - type: flag_compare
+    flag: die
+    op: lte
+    value: 7
+  operators:
+  - type: FLAG
+    flag: wound
+    value: 6
+  output: ''
+- hyper_edge_id: tick_298
+  name: tick_298
+  priority: -4
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_in_room
+    entity: troll
+    room: troll_room
+  - type: entity_in_room
+    entity: player
+    room: troll_room
+  - type: flag_is_not_set
+    flag: dying
+  - type: flag_is_not_set
+    flag: troll_out
+  - type: flag_is_set
+    flag: troll_angry
+  - type: flag_is_not_set
+    flag: busy
+  - type: flag_compare
+    flag: might
+    op: gte
+    value: 2
+  - type: flag_is_not_set
+    flag: troll_hurt
+  - type: flag_is_set
+    flag: sworded
+  - type: flag_compare
+    flag: wound
+    op: eq
+    value: 0
+  - type: flag_compare
+    flag: die
+    op: gte
+    value: 8
+  - type: flag_compare
+    flag: die
+    op: lte
+    value: 9
+  operators:
+  - type: FLAG
+    flag: wound
+    value: 4
+  output: ''
+- hyper_edge_id: tick_299
+  name: tick_299
+  priority: -4
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_in_room
+    entity: troll
+    room: troll_room
+  - type: entity_in_room
+    entity: player
+    room: troll_room
+  - type: flag_is_not_set
+    flag: dying
+  - type: flag_is_not_set
+    flag: troll_out
+  - type: flag_is_set
+    flag: troll_angry
+  - type: flag_is_not_set
+    flag: busy
+  - type: flag_compare
+    flag: might
+    op: gte
+    value: 2
+  - type: flag_is_not_set
+    flag: troll_hurt
+  - type: flag_is_not_set
+    flag: sworded
+  - type: flag_compare
+    flag: wound
+    op: eq
+    value: 0
+  - type: flag_compare
+    flag: die
+    op: gte
+    value: 1
+  - type: flag_compare
+    flag: die
+    op: lte
+    value: 5
+  operators:
+  - type: FLAG
+    flag: wound
+    value: 1
+  output: ''
+- hyper_edge_id: tick_300
+  name: tick_300
+  priority: -4
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_in_room
+    entity: troll
+    room: troll_room
+  - type: entity_in_room
+    entity: player
+    room: troll_room
+  - type: flag_is_not_set
+    flag: dying
+  - type: flag_is_not_set
+    flag: troll_out
+  - type: flag_is_set
+    flag: troll_angry
+  - type: flag_is_not_set
+    flag: busy
+  - type: flag_compare
+    flag: might
+    op: gte
+    value: 2
+  - type: flag_is_not_set
+    flag: troll_hurt
+  - type: flag_is_not_set
+    flag: sworded
+  - type: flag_compare
+    flag: wound
+    op: eq
+    value: 0
+  - type: flag_compare
+    flag: die
+    op: gte
+    value: 6
+  - type: flag_compare
+    flag: die
+    op: lte
+    value: 7
+  operators:
+  - type: FLAG
+    flag: wound
+    value: 6
+  output: ''
+- hyper_edge_id: tick_301
+  name: tick_301
+  priority: -4
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_in_room
+    entity: troll
+    room: troll_room
+  - type: entity_in_room
+    entity: player
+    room: troll_room
+  - type: flag_is_not_set
+    flag: dying
+  - type: flag_is_not_set
+    flag: troll_out
+  - type: flag_is_set
+    flag: troll_angry
+  - type: flag_is_not_set
+    flag: busy
+  - type: flag_compare
+    flag: might
+    op: gte
+    value: 2
+  - type: flag_is_not_set
+    flag: troll_hurt
+  - type: flag_is_not_set
+    flag: sworded
+  - type: flag_compare
+    flag: wound
+    op: eq
+    value: 0
+  - type: flag_compare
+    flag: die
+    op: gte
+    value: 8
+  - type: flag_compare
+    flag: die
+    op: lte
+    value: 9
+  operators:
+  - type: FLAG
+    flag: wound
+    value: 4
+  output: ''
+- hyper_edge_id: tick_302
+  name: tick_302
+  priority: -12
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: sworded
+  operators:
+  - type: FLAG
+    flag: sworded
+    value: false
+  output: ''
+- hyper_edge_id: tick_303
+  name: tick_303
+  priority: -5
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_in_room
+    entity: troll
+    room: troll_room
+  - type: entity_in_room
+    entity: player
+    room: troll_room
+  - type: flag_is_not_set
+    flag: dying
+  - type: flag_is_not_set
+    flag: troll_out
+  - type: flag_is_set
+    flag: troll_angry
+  - type: flag_is_not_set
+    flag: busy
+  - type: flag_compare
+    flag: wound
+    op: eq
+    value: 6
+  - type: flag_compare
+    flag: quarter
+    op: eq
+    value: 1
+  - type: flag_compare
+    flag: weapon
+    op: ne
+    value: ''
+  operators:
+  - type: FLAG
+    flag: wound
+    value: 7
+  output: ''
+- hyper_edge_id: tick_304
+  name: tick_304
+  priority: -6
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_in_room
+    entity: troll
+    room: troll_room
+  - type: entity_in_room
+    entity: player
+    room: troll_room
+  - type: flag_is_not_set
+    flag: dying
+  - type: flag_is_not_set
+    flag: troll_out
+  - type: flag_is_set
+    flag: troll_angry
+  - type: flag_is_not_set
+    flag: busy
+  - type: flag_compare
+    flag: wound
+    op: eq
+    value: 1
+  - type: flag_compare
+    flag: word
+    op: gte
+    value: 1
+  - type: flag_compare
+    flag: word
+    op: lte
+    value: 15
+  output: The troll swings his axe, but it misses.
+- hyper_edge_id: tick_305
+  name: tick_305
+  priority: -6
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_in_room
+    entity: troll
+    room: troll_room
+  - type: entity_in_room
+    entity: player
+    room: troll_room
+  - type: flag_is_not_set
+    flag: dying
+  - type: flag_is_not_set
+    flag: troll_out
+  - type: flag_is_set
+    flag: troll_angry
+  - type: flag_is_not_set
+    flag: busy
+  - type: flag_compare
+    flag: wound
+    op: eq
+    value: 1
+  - type: flag_compare
+    flag: word
+    op: gte
+    value: 16
+  - type: flag_compare
+    flag: word
+    op: lte
+    value: 30
+  output: The troll's axe barely misses your ear.
+- hyper_edge_id: tick_306
+  name: tick_306
+  priority: -6
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_in_room
+    entity: troll
+    room: troll_room
+  - type: entity_in_room
+    entity: player
+    room: troll_room
+  - type: flag_is_not_set
+    flag: dying
+  - type: flag_is_not_set
+    flag: troll_out
+  - type: flag_is_set
+    flag: troll_angry
+  - type: flag_is_not_set
+    flag: busy
+  - type: flag_compare
+    flag: wound
+    op: eq
+    value: 1
+  - type: flag_compare
+    flag: word
+    op: gte
+    value: 31
+  - type: flag_compare
+    flag: word
+    op: lte
+    value: 45
+  output: The axe sweeps past as you jump aside.
+- hyper_edge_id: tick_307
+  name: tick_307
+  priority: -6
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_in_room
+    entity: troll
+    room: troll_room
+  - type: entity_in_room
+    entity: player
+    room: troll_room
+  - type: flag_is_not_set
+    flag: dying
+  - type: flag_is_not_set
+    flag: troll_out
+  - type: flag_is_set
+    flag: troll_angry
+  - type: flag_is_not_set
+    flag: busy
+  - type: flag_compare
+    flag: wound
+    op: eq
+    value: 1
+  - type: flag_compare
+    flag: word
+    op: gte
+    value: 46
+  - type: flag_compare
+    flag: word
+    op: lte
+    value: 60
+  output: The axe crashes against the rock, throwing sparks!
+- hyper_edge_id: tick_308
+  name: tick_308
+  priority: -6
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_in_room
+    entity: troll
+    room: troll_room
+  - type: entity_in_room
+    entity: player
+    room: troll_room
+  - type: flag_is_not_set
+    flag: dying
+  - type: flag_is_not_set
+    flag: troll_out
+  - type: flag_is_set
+    flag: troll_angry
+  - type: flag_is_not_set
+    flag: busy
+  - type: flag_compare
+    flag: wound
+    op: eq
+    value: 2
+  - type: flag_compare
+    flag: word
+    op: gte
+    value: 1
+  - type: flag_compare
+    flag: word
+    op: lte
+    value: 60
+  output: The flat of the troll's axe hits you delicately on the head, knocking you out.
+- hyper_edge_id: tick_309
+  name: tick_309
+  priority: -6
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_in_room
+    entity: troll
+    room: troll_room
+  - type: entity_in_room
+    entity: player
+    room: troll_room
+  - type: flag_is_not_set
+    flag: dying
+  - type: flag_is_not_set
+    flag: troll_out
+  - type: flag_is_set
+    flag: troll_angry
+  - type: flag_is_not_set
+    flag: busy
+  - type: flag_compare
+    flag: wound
+    op: eq
+    value: 3
+  - type: flag_compare
+    flag: word
+    op: gte
+    value: 1
+  - type: flag_compare
+    flag: word
+    op: lte
+    value: 20
+  output: The troll neatly removes your head.
+- hyper_edge_id: tick_310
+  name: tick_310
+  priority: -6
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_in_room
+    entity: troll
+    room: troll_room
+  - type: entity_in_room
+    entity: player
+    room: troll_room
+  - type: flag_is_not_set
+    flag: dying
+  - type: flag_is_not_set
+    flag: troll_out
+  - type: flag_is_set
+    flag: troll_angry
+  - type: flag_is_not_set
+    flag: busy
+  - type: flag_compare
+    flag: wound
+    op: eq
+    value: 3
+  - type: flag_compare
+    flag: word
+    op: gte
+    value: 21
+  - type: flag_compare
+    flag: word
+    op: lte
+    value: 40
+  output: The troll's axe stroke cleaves you from the nave to the chops.
+- hyper_edge_id: tick_311
+  name: tick_311
+  priority: -6
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_in_room
+    entity: troll
+    room: troll_room
+  - type: entity_in_room
+    entity: player
+    room: troll_room
+  - type: flag_is_not_set
+    flag: dying
+  - type: flag_is_not_set
+    flag: troll_out
+  - type: flag_is_set
+    flag: troll_angry
+  - type: flag_is_not_set
+    flag: busy
+  - type: flag_compare
+    flag: wound
+    op: eq
+    value: 3
+  - type: flag_compare
+    flag: word
+    op: gte
+    value: 41
+  - type: flag_compare
+    flag: word
+    op: lte
+    value: 60
+  output: The troll's axe removes your head.
+- hyper_edge_id: tick_312
+  name: tick_312
+  priority: -6
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_in_room
+    entity: troll
+    room: troll_room
+  - type: entity_in_room
+    entity: player
+    room: troll_room
+  - type: flag_is_not_set
+    flag: dying
+  - type: flag_is_not_set
+    flag: troll_out
+  - type: flag_is_set
+    flag: troll_angry
+  - type: flag_is_not_set
+    flag: busy
+  - type: flag_compare
+    flag: wound
+    op: eq
+    value: 4
+  - type: flag_compare
+    flag: word
+    op: gte
+    value: 1
+  - type: flag_compare
+    flag: word
+    op: lte
+    value: 15
+  output: The axe gets you right in the side. Ouch!
+- hyper_edge_id: tick_313
+  name: tick_313
+  priority: -6
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_in_room
+    entity: troll
+    room: troll_room
+  - type: entity_in_room
+    entity: player
+    room: troll_room
+  - type: flag_is_not_set
+    flag: dying
+  - type: flag_is_not_set
+    flag: troll_out
+  - type: flag_is_set
+    flag: troll_angry
+  - type: flag_is_not_set
+    flag: busy
+  - type: flag_compare
+    flag: wound
+    op: eq
+    value: 4
+  - type: flag_compare
+    flag: word
+    op: gte
+    value: 16
+  - type: flag_compare
+    flag: word
+    op: lte
+    value: 30
+  output: The flat of the troll's axe skins across your forearm.
+- hyper_edge_id: tick_314
+  name: tick_314
+  priority: -6
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_in_room
+    entity: troll
+    room: troll_room
+  - type: entity_in_room
+    entity: player
+    room: troll_room
+  - type: flag_is_not_set
+    flag: dying
+  - type: flag_is_not_set
+    flag: troll_out
+  - type: flag_is_set
+    flag: troll_angry
+  - type: flag_is_not_set
+    flag: busy
+  - type: flag_compare
+    flag: wound
+    op: eq
+    value: 4
+  - type: flag_compare
+    flag: word
+    op: gte
+    value: 31
+  - type: flag_compare
+    flag: word
+    op: lte
+    value: 45
+  output: The troll's swing almost knocks you over as you barely parry in time.
+- hyper_edge_id: tick_315
+  name: tick_315
+  priority: -6
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_in_room
+    entity: troll
+    room: troll_room
+  - type: entity_in_room
+    entity: player
+    room: troll_room
+  - type: flag_is_not_set
+    flag: dying
+  - type: flag_is_not_set
+    flag: troll_out
+  - type: flag_is_set
+    flag: troll_angry
+  - type: flag_is_not_set
+    flag: busy
+  - type: flag_compare
+    flag: wound
+    op: eq
+    value: 4
+  - type: flag_compare
+    flag: word
+    op: gte
+    value: 46
+  - type: flag_compare
+    flag: word
+    op: lte
+    value: 60
+  output: The troll swings his axe, and it nicks your arm as you dodge.
+- hyper_edge_id: tick_316
+  name: tick_316
+  priority: -6
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_in_room
+    entity: troll
+    room: troll_room
+  - type: entity_in_room
+    entity: player
+    room: troll_room
+  - type: flag_is_not_set
+    flag: dying
+  - type: flag_is_not_set
+    flag: troll_out
+  - type: flag_is_set
+    flag: troll_angry
+  - type: flag_is_not_set
+    flag: busy
+  - type: flag_compare
+    flag: wound
+    op: eq
+    value: 5
+  - type: flag_compare
+    flag: word
+    op: gte
+    value: 1
+  - type: flag_compare
+    flag: word
+    op: lte
+    value: 20
+  output: The troll charges, and his axe slashes you on your {flag:weapon} arm.
+- hyper_edge_id: tick_317
+  name: tick_317
+  priority: -6
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_in_room
+    entity: troll
+    room: troll_room
+  - type: entity_in_room
+    entity: player
+    room: troll_room
+  - type: flag_is_not_set
+    flag: dying
+  - type: flag_is_not_set
+    flag: troll_out
+  - type: flag_is_set
+    flag: troll_angry
+  - type: flag_is_not_set
+    flag: busy
+  - type: flag_compare
+    flag: wound
+    op: eq
+    value: 5
+  - type: flag_compare
+    flag: word
+    op: gte
+    value: 21
+  - type: flag_compare
+    flag: word
+    op: lte
+    value: 40
+  output: An axe stroke makes a deep wound in your leg.
+- hyper_edge_id: tick_318
+  name: tick_318
+  priority: -6
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_in_room
+    entity: troll
+    room: troll_room
+  - type: entity_in_room
+    entity: player
+    room: troll_room
+  - type: flag_is_not_set
+    flag: dying
+  - type: flag_is_not_set
+    flag: troll_out
+  - type: flag_is_set
+    flag: troll_angry
+  - type: flag_is_not_set
+    flag: busy
+  - type: flag_compare
+    flag: wound
+    op: eq
+    value: 5
+  - type: flag_compare
+    flag: word
+    op: gte
+    value: 41
+  - type: flag_compare
+    flag: word
+    op: lte
+    value: 60
+  output: The troll's axe swings down, gashing your shoulder.
+- hyper_edge_id: tick_319
+  name: tick_319
+  priority: -6
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_in_room
+    entity: troll
+    room: troll_room
+  - type: entity_in_room
+    entity: player
+    room: troll_room
+  - type: flag_is_not_set
+    flag: dying
+  - type: flag_is_not_set
+    flag: troll_out
+  - type: flag_is_set
+    flag: troll_angry
+  - type: flag_is_not_set
+    flag: busy
+  - type: flag_compare
+    flag: wound
+    op: eq
+    value: 6
+  - type: flag_compare
+    flag: word
+    op: gte
+    value: 1
+  - type: flag_compare
+    flag: word
+    op: lte
+    value: 15
+  output: The troll hits you with a glancing blow, and you are momentarily stunned.
+- hyper_edge_id: tick_320
+  name: tick_320
+  priority: -6
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_in_room
+    entity: troll
+    room: troll_room
+  - type: entity_in_room
+    entity: player
+    room: troll_room
+  - type: flag_is_not_set
+    flag: dying
+  - type: flag_is_not_set
+    flag: troll_out
+  - type: flag_is_set
+    flag: troll_angry
+  - type: flag_is_not_set
+    flag: busy
+  - type: flag_compare
+    flag: wound
+    op: eq
+    value: 6
+  - type: flag_compare
+    flag: word
+    op: gte
+    value: 16
+  - type: flag_compare
+    flag: word
+    op: lte
+    value: 30
+  output: The troll swings; the blade turns on your armor but crashes broadside into your head.
+- hyper_edge_id: tick_321
+  name: tick_321
+  priority: -6
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_in_room
+    entity: troll
+    room: troll_room
+  - type: entity_in_room
+    entity: player
+    room: troll_room
+  - type: flag_is_not_set
+    flag: dying
+  - type: flag_is_not_set
+    flag: troll_out
+  - type: flag_is_set
+    flag: troll_angry
+  - type: flag_is_not_set
+    flag: busy
+  - type: flag_compare
+    flag: wound
+    op: eq
+    value: 6
+  - type: flag_compare
+    flag: word
+    op: gte
+    value: 31
+  - type: flag_compare
+    flag: word
+    op: lte
+    value: 45
+  output: You stagger back under a hail of axe strokes.
+- hyper_edge_id: tick_322
+  name: tick_322
+  priority: -6
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_in_room
+    entity: troll
+    room: troll_room
+  - type: entity_in_room
+    entity: player
+    room: troll_room
+  - type: flag_is_not_set
+    flag: dying
+  - type: flag_is_not_set
+    flag: troll_out
+  - type: flag_is_set
+    flag: troll_angry
+  - type: flag_is_not_set
+    flag: busy
+  - type: flag_compare
+    flag: wound
+    op: eq
+    value: 6
+  - type: flag_compare
+    flag: word
+    op: gte
+    value: 46
+  - type: flag_compare
+    flag: word
+    op: lte
+    value: 60
+  output: The troll's mighty blow drops you to your knees.
+- hyper_edge_id: tick_323
+  name: tick_323
+  priority: -6
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_in_room
+    entity: troll
+    room: troll_room
+  - type: entity_in_room
+    entity: player
+    room: troll_room
+  - type: flag_is_not_set
+    flag: dying
+  - type: flag_is_not_set
+    flag: troll_out
+  - type: flag_is_set
+    flag: troll_angry
+  - type: flag_is_not_set
+    flag: busy
+  - type: flag_compare
+    flag: wound
+    op: eq
+    value: 7
+  - type: flag_compare
+    flag: word
+    op: gte
+    value: 1
+  - type: flag_compare
+    flag: word
+    op: lte
+    value: 20
+  output: The axe hits your {flag:weapon} and knocks it spinning.
+- hyper_edge_id: tick_324
+  name: tick_324
+  priority: -6
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_in_room
+    entity: troll
+    room: troll_room
+  - type: entity_in_room
+    entity: player
+    room: troll_room
+  - type: flag_is_not_set
+    flag: dying
+  - type: flag_is_not_set
+    flag: troll_out
+  - type: flag_is_set
+    flag: troll_angry
+  - type: flag_is_not_set
+    flag: busy
+  - type: flag_compare
+    flag: wound
+    op: eq
+    value: 7
+  - type: flag_compare
+    flag: word
+    op: gte
+    value: 21
+  - type: flag_compare
+    flag: word
+    op: lte
+    value: 40
+  output: The troll swings, you parry, but the force of his blow knocks your {flag:weapon} away.
+- hyper_edge_id: tick_325
+  name: tick_325
+  priority: -6
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_in_room
+    entity: troll
+    room: troll_room
+  - type: entity_in_room
+    entity: player
+    room: troll_room
+  - type: flag_is_not_set
+    flag: dying
+  - type: flag_is_not_set
+    flag: troll_out
+  - type: flag_is_set
+    flag: troll_angry
+  - type: flag_is_not_set
+    flag: busy
+  - type: flag_compare
+    flag: wound
+    op: eq
+    value: 7
+  - type: flag_compare
+    flag: word
+    op: gte
+    value: 41
+  - type: flag_compare
+    flag: word
+    op: lte
+    value: 60
+  output: The axe knocks your {flag:weapon} out of your hand. It falls to the floor.
+- hyper_edge_id: tick_326
+  name: tick_326
+  priority: -7
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_compare
+    flag: wound
+    op: eq
+    value: 4
+  operators:
+  - type: FLAG
+    flag: might
+    add: -1
+  - type: FLAG
+    flag: wounds
+    add: 1
+  - type: TRANSFORM
+    entity: player
+    component: max_weight
+    add: -10
+  output: ''
+- hyper_edge_id: tick_327
+  name: tick_327
+  priority: -7
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_compare
+    flag: wound
+    op: eq
+    value: 5
+  operators:
+  - type: FLAG
+    flag: might
+    add: -2
+  - type: FLAG
+    flag: wounds
+    add: 2
+  - type: TRANSFORM
+    entity: player
+    component: max_weight
+    add: -20
+  output: ''
+- hyper_edge_id: tick_328
+  name: tick_328
+  priority: -7
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_compare
+    flag: wound
+    op: eq
+    value: 6
+  operators:
+  - type: FLAG
+    flag: dizzy
+    value: true
+  output: ''
+- hyper_edge_id: tick_329
+  name: tick_329
+  priority: -7
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_compare
+    flag: wound
+    op: eq
+    value: 7
+  - type: flag_compare
+    flag: weapon
+    op: eq
+    value: sword
+  - type: entity_in_room
+    entity: sword
+    room: player
+  operators:
+  - type: TRANSFER
+    entity: sword
+    to_container: troll_room
+  - type: FLAG
+    flag: lost
+    value: sword
+  output: ''
+- hyper_edge_id: tick_330
+  name: tick_330
+  priority: -7
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_compare
+    flag: wound
+    op: eq
+    value: 7
+  - type: flag_compare
+    flag: weapon
+    op: eq
+    value: nasty knife
+  - type: entity_in_room
+    entity: knife
+    room: player
+  operators:
+  - type: TRANSFER
+    entity: knife
+    to_container: troll_room
+  - type: FLAG
+    flag: lost
+    value: nasty knife
+  output: ''
+- hyper_edge_id: tick_331
+  name: tick_331
+  priority: -7
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_compare
+    flag: wound
+    op: eq
+    value: 7
+  - type: flag_compare
+    flag: weapon
+    op: eq
+    value: bloody axe
+  - type: entity_in_room
+    entity: axe
+    room: player
+  operators:
+  - type: TRANSFER
+    entity: axe
+    to_container: troll_room
+  - type: FLAG
+    flag: lost
+    value: bloody axe
+  output: ''
+- hyper_edge_id: tick_332
+  name: tick_332
+  priority: -8
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: lost
+  - type: entity_in_room
+    entity: sword
+    room: player
+  operators:
+  - type: FLAG
+    flag: lost
+    value: false
+  output: Fortunately, you still have a sword.
+- hyper_edge_id: tick_333
+  name: tick_333
+  priority: -8
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: lost
+  - type: entity_in_room
+    entity: knife
+    room: player
+  operators:
+  - type: FLAG
+    flag: lost
+    value: false
+  output: Fortunately, you still have a nasty knife.
+- hyper_edge_id: tick_334
+  name: tick_334
+  priority: -8
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: lost
+  - type: entity_in_room
+    entity: axe
+    room: player
+  operators:
+  - type: FLAG
+    flag: lost
+    value: false
+  output: Fortunately, you still have a bloody axe.
+- hyper_edge_id: tick_335
+  name: tick_335
+  priority: -9
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_compare
+    flag: wound
+    op: eq
+    value: 3
+  operators:
+  - type: FLAG
+    flag: dying
+    value: true
+  output: It appears that that last blow was too much for you. I'm afraid you are dead.
+- hyper_edge_id: tick_336
+  name: tick_336
+  priority: -10
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_compare
+    flag: wound
+    op: gte
+    value: 4
+  - type: flag_compare
+    flag: might
+    op: lte
+    value: -2
+  - type: flag_is_not_set
+    flag: dying
+  operators:
+  - type: FLAG
+    flag: dying
+    value: true
+  output: It appears that that last blow was too much for you. I'm afraid you are dead.
+- hyper_edge_id: tick_337
+  name: tick_337
+  priority: -11
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_compare
+    flag: wound
+    op: gte
+    value: 1
+  operators:
+  - type: FLAG
+    flag: wound
+    value: 0
+  - type: FLAG
+    flag: lost
+    value: false
+  - type: FLAG
+    flag: cure
+    value: 0
+  output: ''
+- hyper_edge_id: tick_338
+  name: tick_338
+  priority: -12
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_in_room
+    entity: troll
+    room: troll_room
+  - type: entity_not_in_room
+    entity: player
+    room: troll_room
+  - type: entity_in_room
+    entity: axe
+    room: troll_room
+  operators:
+  - type: TRANSFER
+    entity: axe
+    to_container: troll
+  output: ''
+- hyper_edge_id: tick_339
+  name: tick_339
+  priority: -12
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_in_room
+    entity: troll
+    room: troll_room
+  - type: entity_not_in_room
+    entity: player
+    room: troll_room
+  - type: flag_is_set
+    flag: troll_out
+  operators:
+  - type: FLAG
+    flag: troll_out
+    value: false
+  - type: FLAG
+    flag: troll_flag
+    value: false
+  - type: FLAG
+    flag: stirring
+    value: 0
+  output: ''
+- hyper_edge_id: tick_340
+  name: tick_340
+  priority: -13
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_in_room
+    entity: troll
+    room: troll_room
+  - type: entity_not_in_room
+    entity: player
+    room: troll_room
+  operators:
+  - type: FLAG
+    flag: troll_angry
+    value: false
+  - type: FLAG
+    flag: troll_dizzy
+    value: false
+  output: ''
+- hyper_edge_id: tick_341
+  name: tick_341
+  priority: -14
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_compare
+    flag: wounds
+    op: gte
+    value: 1
+  operators:
+  - type: FLAG
+    flag: cure
+    add: 1
+  output: ''
+- hyper_edge_id: tick_342
+  name: tick_342
+  priority: -15
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_compare
+    flag: cure
+    op: gte
+    value: 30
+  operators:
+  - type: FLAG
+    flag: cure
+    value: 0
+  - type: FLAG
+    flag: might
+    add: 1
+  - type: FLAG
+    flag: wounds
+    add: -1
+  - type: TRANSFORM
+    entity: player
+    component: max_weight
+    add: 10
+  output: ''
+- hyper_edge_id: tick_343
+  name: tick_343
+  priority: 78
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_compare
+    flag: score
+    op: gte
+    value: 70
+  - type: flag_compare
+    flag: tier
+    op: lt
+    value: 1
+  operators:
+  - type: FLAG
+    flag: tier
+    add: 1
+  - type: FLAG
+    flag: might
+    add: 1
+  output: ''
+- hyper_edge_id: tick_344
+  name: tick_344
+  priority: 78
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_compare
+    flag: score
+    op: lt
+    value: 70
+  - type: flag_compare
+    flag: tier
+    op: gte
+    value: 1
+  operators:
+  - type: FLAG
+    flag: tier
+    add: -1
+  - type: FLAG
+    flag: might
+    add: -1
+  output: ''
+- hyper_edge_id: tick_345
+  name: tick_345
+  priority: 78
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_compare
+    flag: score
+    op: gte
+    value: 140
+  - type: flag_compare
+    flag: tier
+    op: lt
+    value: 2
+  operators:
+  - type: FLAG
+    flag: tier
+    add: 1
+  - type: FLAG
+    flag: might
+    add: 1
+  output: ''
+- hyper_edge_id: tick_346
+  name: tick_346
+  priority: 78
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_compare
+    flag: score
+    op: lt
+    value: 140
+  - type: flag_compare
+    flag: tier
+    op: gte
+    value: 2
+  operators:
+  - type: FLAG
+    flag: tier
+    add: -1
+  - type: FLAG
+    flag: might
+    add: -1
+  output: ''
+- hyper_edge_id: tick_347
+  name: tick_347
+  priority: 78
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_compare
+    flag: score
+    op: gte
+    value: 210
+  - type: flag_compare
+    flag: tier
+    op: lt
+    value: 3
+  operators:
+  - type: FLAG
+    flag: tier
+    add: 1
+  - type: FLAG
+    flag: might
+    add: 1
+  output: ''
+- hyper_edge_id: tick_348
+  name: tick_348
+  priority: 78
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_compare
+    flag: score
+    op: lt
+    value: 210
+  - type: flag_compare
+    flag: tier
+    op: gte
+    value: 3
+  operators:
+  - type: FLAG
+    flag: tier
+    add: -1
+  - type: FLAG
+    flag: might
+    add: -1
+  output: ''
+- hyper_edge_id: tick_349
+  name: tick_349
+  priority: 78
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_compare
+    flag: score
+    op: gte
+    value: 280
+  - type: flag_compare
+    flag: tier
+    op: lt
+    value: 4
+  operators:
+  - type: FLAG
+    flag: tier
+    add: 1
+  - type: FLAG
+    flag: might
+    add: 1
+  output: ''
+- hyper_edge_id: tick_350
+  name: tick_350
+  priority: 78
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_compare
+    flag: score
+    op: lt
+    value: 280
+  - type: flag_compare
+    flag: tier
+    op: gte
+    value: 4
+  operators:
+  - type: FLAG
+    flag: tier
+    add: -1
+  - type: FLAG
+    flag: might
+    add: -1
+  output: ''
+- hyper_edge_id: tick_351
+  name: tick_351
+  priority: 78
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_compare
+    flag: score
+    op: gte
+    value: 350
+  - type: flag_compare
+    flag: tier
+    op: lt
+    value: 5
+  operators:
+  - type: FLAG
+    flag: tier
+    add: 1
+  - type: FLAG
+    flag: might
+    add: 1
+  output: ''
+- hyper_edge_id: tick_352
+  name: tick_352
+  priority: 78
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_compare
+    flag: score
+    op: lt
+    value: 350
+  - type: flag_compare
+    flag: tier
+    op: gte
+    value: 5
+  operators:
+  - type: FLAG
+    flag: tier
+    add: -1
+  - type: FLAG
+    flag: might
+    add: -1
+  output: ''
+- hyper_edge_id: tick_353
+  name: tick_353
+  priority: -20
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: dying
+  - type: flag_compare
+    flag: deaths
+    op: gte
+    value: 2
+  operators:
+  - type: FLAG
+    flag: lost_game
+    value: true
+  output: You clearly are a suicidal maniac. We don't allow psychotics in the cave, since they may harm
+    other adventurers. Your remains will be installed in the Land of the Living Dead, where your fellow
+    adventurers may gloat over them.
+- hyper_edge_id: tick_354
+  name: tick_354
+  priority: -21
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: dying
+  - type: flag_is_not_set
+    flag: lost_game
+  operators:
+  - type: FLAG
+    flag: deaths
+    add: 1
+  - type: FLAG
+    flag: score
+    add: -10
+  - type: FLAG
+    flag: reborn
+    value: true
+  - type: FLAG
+    flag: dying
+    value: false
+  - type: FLAG
+    flag: might
+    value: -1
+  - type: FLAG
+    flag: place
+    roll: 8
+  output: |-
+    ****  You have died  ****
+
+    Now, let's take a look here... Well, you probably deserve another chance. I can't quite fix you up completely, but you can't have everything.
+- hyper_edge_id: tick_355
+  name: tick_355
+  priority: -22
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: reborn
+  - type: flag_compare
+    flag: tier
+    op: eq
+    value: 0
+  operators:
+  - type: FLAG
+    flag: wounds
+    value: 1
+  output: ''
+- hyper_edge_id: tick_356
+  name: tick_356
+  priority: -22
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: reborn
+  - type: flag_compare
+    flag: tier
+    op: eq
+    value: 1
+  operators:
+  - type: FLAG
+    flag: wounds
+    value: 2
+  output: ''
+- hyper_edge_id: tick_357
+  name: tick_357
+  priority: -22
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: reborn
+  - type: flag_compare
+    flag: tier
+    op: eq
+    value: 2
+  operators:
+  - type: FLAG
+    flag: wounds
+    value: 3
+  output: ''
+- hyper_edge_id: tick_358
+  name: tick_358
+  priority: -22
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: reborn
+  - type: flag_compare
+    flag: tier
+    op: eq
+    value: 3
+  operators:
+  - type: FLAG
+    flag: wounds
+    value: 4
+  output: ''
+- hyper_edge_id: tick_359
+  name: tick_359
+  priority: -22
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: reborn
+  - type: flag_compare
+    flag: tier
+    op: eq
+    value: 4
+  operators:
+  - type: FLAG
+    flag: wounds
+    value: 5
+  output: ''
+- hyper_edge_id: tick_360
+  name: tick_360
+  priority: -22
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: reborn
+  - type: flag_compare
+    flag: tier
+    op: eq
+    value: 5
+  operators:
+  - type: FLAG
+    flag: wounds
+    value: 6
+  output: ''
+- hyper_edge_id: tick_361
+  name: tick_361
+  priority: -22
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: reborn
+  - type: entity_in_room
+    entity: lamp
+    room: player
+  operators:
+  - type: TRANSFER
+    entity: lamp
+    to_container: living_room
+  output: ''
+- hyper_edge_id: tick_362
+  name: tick_362
+  priority: -22
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: reborn
+  operators:
+  - type: FLAG
+    flag: scatter
+    value: 0
+  output: ''
+- hyper_edge_id: tick_363
+  name: tick_363
+  priority: -23
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: reborn
+  - type: entity_in_room
+    entity: leaves
+    room: player
+  operators:
+  - type: TRANSFER
+    entity: leaves
+    to_container: west_of_house
+  output: ''
+- hyper_edge_id: tick_364
+  name: tick_364
+  priority: -23
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: reborn
+  - type: entity_in_room
+    entity: nest
+    room: player
+  operators:
+  - type: TRANSFER
+    entity: nest
+    to_container: forest_2
+  output: ''
+- hyper_edge_id: tick_365
+  name: tick_365
+  priority: -23
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: reborn
+  - type: entity_in_room
+    entity: egg
+    room: player
+  operators:
+  - type: TRANSFER
+    entity: egg
+    to_container: canyon_view
+  output: ''
+- hyper_edge_id: tick_366
+  name: tick_366
+  priority: -23
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: reborn
+  - type: entity_in_room
+    entity: canary
+    room: player
+  operators:
+  - type: TRANSFER
+    entity: canary
+    to_container: forest_1
+  output: ''
+- hyper_edge_id: tick_367
+  name: tick_367
+  priority: -23
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: reborn
+  - type: entity_in_room
+    entity: broken_egg
+    room: player
+  operators:
+  - type: TRANSFER
+    entity: broken_egg
+    to_container: grating_clearing
+  output: ''
+- hyper_edge_id: tick_368
+  name: tick_368
+  priority: -23
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: reborn
+  - type: entity_in_room
+    entity: broken_canary
+    room: player
+  operators:
+  - type: TRANSFER
+    entity: broken_canary
+    to_container: south_of_house
+  output: ''
+- hyper_edge_id: tick_369
+  name: tick_369
+  priority: -23
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: reborn
+  - type: entity_in_room
+    entity: advertisement
+    room: player
+  operators:
+  - type: TRANSFER
+    entity: advertisement
+    to_container: clearing
+  output: ''
+- hyper_edge_id: tick_370
+  name: tick_370
+  priority: -23
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: reborn
+  - type: entity_in_room
+    entity: bottle
+    room: player
+  operators:
+  - type: TRANSFER
+    entity: bottle
+    to_container: east_of_house
+  output: ''
+- hyper_edge_id: tick_371
+  name: tick_371
+  priority: -23
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: reborn
+  - type: entity_in_room
+    entity: water
+    room: player
+  operators:
+  - type: TRANSFER
+    entity: water
+    to_container: path
+  output: ''
+- hyper_edge_id: tick_372
+  name: tick_372
+  priority: -23
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: reborn
+  - type: entity_in_room
+    entity: sandwich_bag
+    room: player
+  operators:
+  - type: TRANSFER
+    entity: sandwich_bag
+    to_container: north_of_house
+  output: ''
+- hyper_edge_id: tick_373
+  name: tick_373
+  priority: -23
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: reborn
+  - type: entity_in_room
+    entity: lunch
+    room: player
+  operators:
+  - type: TRANSFER
+    entity: lunch
+    to_container: forest_3
+  output: ''
+- hyper_edge_id: tick_374
+  name: tick_374
+  priority: -23
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: reborn
+  - type: entity_in_room
+    entity: garlic
+    room: player
+  operators:
+  - type: TRANSFER
+    entity: garlic
+    to_container: west_of_house
+  output: ''
+- hyper_edge_id: tick_375
+  name: tick_375
+  priority: -23
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: reborn
+  - type: entity_in_room
+    entity: sword
+    room: player
+  operators:
+  - type: TRANSFER
+    entity: sword
+    to_container: forest_2
+  output: ''
+- hyper_edge_id: tick_376
+  name: tick_376
+  priority: -23
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: reborn
+  - type: entity_in_room
+    entity: knife
+    room: player
+  operators:
+  - type: TRANSFER
+    entity: knife
+    to_container: canyon_view
+  output: ''
+- hyper_edge_id: tick_377
+  name: tick_377
+  priority: -23
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: reborn
+  - type: entity_in_room
+    entity: rope
+    room: player
+  operators:
+  - type: TRANSFER
+    entity: rope
+    to_container: forest_1
+  output: ''
+- hyper_edge_id: tick_378
+  name: tick_378
+  priority: -23
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: reborn
+  - type: entity_in_room
+    entity: axe
+    room: player
+  operators:
+  - type: TRANSFER
+    entity: axe
+    to_container: grating_clearing
+  output: ''
+- hyper_edge_id: tick_379
+  name: tick_379
+  priority: -24
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: reborn
+  operators:
+  - type: TELEPORT
+    entity: player
+    to_anchor: forest_1
+  - type: TELEPORT
+    entity: eye
+    to_anchor: forest_1
+  - type: FLAG
+    flag: reborn
+    value: false
+  - type: FLAG
+    flag: glow_strong
+    value: false
+  - type: FLAG
+    flag: glow_faint
+    value: false
+  - type: FLAG
+    flag: newborn
+    value: true
+  output: ''
+- hyper_edge_id: tick_380
+  name: tick_380
+  priority: -25
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: newborn
+  operators:
+  - type: FLAG
+    flag: newborn
+    value: false
+  output: |-
+    {name}
+    {description}{contents:@room}
+    {contents:@fresh}
+    {contents:@scene|newest}
+- hyper_edge_id: go_381
+  name: go_381
+  priority: 5
+  clique:
+    subject: player
+    verb: go
+    target: '@absent'
+  when:
+  - type: is_dark
+    room: '@anchor'
+  operators:
+  - type: FLAG
+    flag: groping
+    value: true
+  output: ''
+- hyper_edge_id: tick_382
+  name: tick_382
+  priority: 75
+  clique:
+    verb: '@tick'
+  when:
+  - type: is_dark
+    room: '@anchor'
+  operators:
+  - type: FLAG
+    flag: grue
+    roll: 100
+  output: ''
+- hyper_edge_id: tick_383
+  name: tick_383
+  priority: 74
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: groping
+  - type: flag_compare
+    flag: grue
+    op: lte
+    value: 80
+  operators:
+  - type: FLAG
+    flag: groping
+    value: false
+  - type: FLAG
+    flag: dying
+    value: true
+  output: Oh, no! You have walked into the slavering fangs of a lurking grue!
+- hyper_edge_id: tick_384
+  name: tick_384
+  priority: 73
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: groping
+  operators:
+  - type: FLAG
+    flag: groping
+    value: false
+  output: You can't go that way.
+- hyper_edge_id: tick_385
+  name: tick_385
+  priority: 72
+  clique:
+    verb: '@tick'
+  when:
+  - and:
+    - type: entity_not_in_room
+      entity: eye
+      room: '@anchor'
+    - type: flag_is_not_set
+      flag: dying
+  - type: is_dark
+    room: '@anchor'
+  - type: flag_is_set
+    flag: was_dark
+  - type: flag_compare
+    flag: grue
+    op: lte
+    value: 80
+  operators:
+  - type: FLAG
+    flag: dying
+    value: true
+  output: Oh, no! A lurking grue slithered into the room and devoured you!
+- hyper_edge_id: tick_386
+  name: tick_386
+  priority: -30
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: was_dark
+  operators:
+  - type: FLAG
+    flag: was_dark
+    value: false
+  output: ''
+- hyper_edge_id: tick_387
+  name: tick_387
+  priority: -31
+  clique:
+    verb: '@tick'
+  when:
+  - type: is_dark
+    room: '@anchor'
+  operators:
+  - type: FLAG
+    flag: was_dark
+    value: true
+  output: ''
+- hyper_edge_id: scene_388
+  name: scene_388
+  priority: 12
+  clique:
+    subject: player
+    verb: '@scene'
+    target: troll
+  when:
+  - type: flag_is_set
+    flag: troll_out
+  output: An unconscious troll is sprawled on the floor. All passages out of the room are open.
+- hyper_edge_id: scene_389
+  name: scene_389
+  priority: 11
+  clique:
+    subject: player
+    verb: '@scene'
+    target: troll
+  when:
+  - type: entity_in_room
+    entity: axe
+    room: troll
+  output: A nasty-looking troll, brandishing a bloody axe, blocks all passages out of the room.
+- hyper_edge_id: scene_390
+  name: scene_390
+  priority: 10
+  clique:
+    subject: player
+    verb: '@scene'
+    target: troll
+  output: A pathetically babbling troll is here.
+- hyper_edge_id: examine_391
+  name: examine_391
+  priority: 12
+  clique:
+    subject: player
+    verb: examine
+    target: troll
+  when:
+  - type: flag_is_set
+    flag: troll_out
+  output: An unconscious troll is sprawled on the floor. All passages out of the room are open.
+- hyper_edge_id: examine_392
+  name: examine_392
+  priority: 11
+  clique:
+    subject: player
+    verb: examine
+    target: troll
+  when:
+  - type: entity_in_room
+    entity: axe
+    room: troll
+  output: A nasty-looking troll, brandishing a bloody axe, blocks all passages out of the room.
+- hyper_edge_id: examine_393
+  name: examine_393
+  priority: 10
+  clique:
+    subject: player
+    verb: examine
+    target: troll
+  output: A pathetically babbling troll is here.
+- hyper_edge_id: take_394
+  name: take_394
+  priority: 10
+  clique:
+    subject: player
+    verb: take
+    target: axe
+  when:
+  - type: entity_in_room
+    entity: axe
+    room: troll
+  output: The troll swings it out of your reach.
+- hyper_edge_id: take_395
+  name: take_395
+  priority: 10
+  clique:
+    subject: player
+    verb: take
+    target: axe
+  when:
+  - type: entity_in_room
+    entity: troll
+    room: '@anchor'
+  - type: entity_in_room
+    entity: axe
+    room: '@anchor'
+  - type: flag_is_not_set
+    flag: troll_flag
+  output: The bloody axe seems white-hot. You can't hold on to it.
+- hyper_edge_id: take_396
+  name: take_396
+  priority: 5
+  clique:
+    subject: player
+    verb: take
+    target: troll
+  output: The troll spits in your face, grunting "Better luck next time" in a rather barbarous accent.
+- hyper_edge_id: move_397
+  name: move_397
+  priority: 5
+  clique:
+    subject: player
+    verb: move
+    target: troll
+  output: The troll spits in your face, grunting "Better luck next time" in a rather barbarous accent.
+- hyper_edge_id: listen_398
+  name: listen_398
+  priority: 0
+  clique:
+    subject: player
+    verb: listen
+    target: troll
+  output: Every so often the troll says something, probably uncomplimentary, in his guttural tongue.
+- hyper_edge_id: talk_399
+  name: talk_399
+  priority: 0
+  clique:
+    subject: player
+    verb: talk
+    target: troll
+  output: The troll isn't much of a conversationalist.
+- hyper_edge_id: give_400
+  name: give_400
+  priority: 6
+  clique:
+    subject: player
+    verb: give
+    target: axe
+    context: troll
+  when:
+  - type: entity_in_room
+    entity: axe
+    room: player
+  operators:
+  - type: TRANSFER
+    entity: axe
+    to_container: troll
+  - type: FLAG
+    flag: troll_angry
+    value: true
+  output: The troll scratches his head in confusion, then takes the axe.
+- hyper_edge_id: give_401
+  name: give_401
+  priority: 3
+  clique:
+    subject: player
+    verb: give
+    target: '*'
+    context: troll
+  when:
+  - type: entity_in_room
+    entity: '@target'
+    room: player
+  operators:
+  - type: TRANSFER
+    entity: '*'
+    to_container: null
+  output: The troll, who is not overly proud, graciously accepts the gift and not having the most discriminating
+    tastes, gleefully eats it.
+- hyper_edge_id: give_402
+  name: give_402
+  priority: 5
+  clique:
+    subject: player
+    verb: give
+    target: sword
+    context: troll
+  when:
+  - type: entity_in_room
+    entity: sword
+    room: player
+  operators:
+  - type: TRANSFER
+    entity: sword
+    to_container: troll_room
+  - type: FLAG
+    flag: gift
+    roll: 5
+  - type: FLAG
+    flag: given
+    value: sword
+  - type: FLAG
+    flag: how
+    value: give
+  output: ''
+- hyper_edge_id: tick_403
+  name: tick_403
+  priority: 29
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_compare
+    flag: given
+    op: eq
+    value: sword
+  - type: flag_compare
+    flag: how
+    op: eq
+    value: give
+  - type: flag_compare
+    flag: gift
+    op: eq
+    value: 1
+  operators:
+  - type: TRANSFER
+    entity: sword
+    to_container: null
+  - type: TRANSFER
+    entity: axe
+    to_container: troll_room
+  - type: TRANSFER
+    entity: troll
+    to_container: null
+  - type: FLAG
+    flag: troll_flag
+    value: true
+  - type: FLAG
+    flag: given
+    value: false
+  output: The troll, who is not overly proud, graciously accepts the gift and eats it hungrily. Poor troll,
+    he dies from an internal hemorrhage and his carcass disappears in a sinister black fog.
+- hyper_edge_id: tick_404
+  name: tick_404
+  priority: 28
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_compare
+    flag: given
+    op: eq
+    value: sword
+  - type: flag_compare
+    flag: how
+    op: eq
+    value: give
+  operators:
+  - type: FLAG
+    flag: given
+    value: false
+  - type: FLAG
+    flag: troll_angry
+    value: true
+  output: The troll, who is not overly proud, graciously accepts the gift and, being for the moment sated,
+    throws it back. Fortunately, the troll has poor control, and the sword falls to the floor. He does
+    not look pleased.
+- hyper_edge_id: give_405
+  name: give_405
+  priority: 5
+  clique:
+    subject: player
+    verb: give
+    target: knife
+    context: troll
+  when:
+  - type: entity_in_room
+    entity: knife
+    room: player
+  operators:
+  - type: TRANSFER
+    entity: knife
+    to_container: troll_room
+  - type: FLAG
+    flag: gift
+    roll: 5
+  - type: FLAG
+    flag: given
+    value: nasty knife
+  - type: FLAG
+    flag: how
+    value: give
+  output: ''
+- hyper_edge_id: tick_406
+  name: tick_406
+  priority: 29
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_compare
+    flag: given
+    op: eq
+    value: nasty knife
+  - type: flag_compare
+    flag: how
+    op: eq
+    value: give
+  - type: flag_compare
+    flag: gift
+    op: eq
+    value: 1
+  operators:
+  - type: TRANSFER
+    entity: knife
+    to_container: null
+  - type: TRANSFER
+    entity: axe
+    to_container: troll_room
+  - type: TRANSFER
+    entity: troll
+    to_container: null
+  - type: FLAG
+    flag: troll_flag
+    value: true
+  - type: FLAG
+    flag: given
+    value: false
+  output: The troll, who is not overly proud, graciously accepts the gift and eats it hungrily. Poor troll,
+    he dies from an internal hemorrhage and his carcass disappears in a sinister black fog.
+- hyper_edge_id: tick_407
+  name: tick_407
+  priority: 28
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_compare
+    flag: given
+    op: eq
+    value: nasty knife
+  - type: flag_compare
+    flag: how
+    op: eq
+    value: give
+  operators:
+  - type: FLAG
+    flag: given
+    value: false
+  - type: FLAG
+    flag: troll_angry
+    value: true
+  output: The troll, who is not overly proud, graciously accepts the gift and, being for the moment sated,
+    throws it back. Fortunately, the troll has poor control, and the nasty knife falls to the floor. He
+    does not look pleased.
+- hyper_edge_id: give_408
+  name: give_408
+  priority: -1
+  clique:
+    subject: player
+    verb: give
+    target: '*'
+    context: '*'
+  output: You don't have the {name}.
+- hyper_edge_id: throw_409
+  name: throw_409
+  priority: 6
+  clique:
+    subject: player
+    verb: throw
+    target: axe
+    context: troll
+  when:
+  - type: entity_in_room
+    entity: axe
+    room: player
+  operators:
+  - type: TRANSFER
+    entity: axe
+    to_container: troll
+  - type: FLAG
+    flag: troll_angry
+    value: true
+  output: The troll scratches his head in confusion, then takes the axe.
+- hyper_edge_id: throw_410
+  name: throw_410
+  priority: 3
+  clique:
+    subject: player
+    verb: throw
+    target: '*'
+    context: troll
+  when:
+  - type: entity_in_room
+    entity: '@target'
+    room: player
+  operators:
+  - type: TRANSFER
+    entity: '*'
+    to_container: null
+  output: The troll, who is remarkably coordinated, catches the {name} and not having the most discriminating
+    tastes, gleefully eats it.
+- hyper_edge_id: throw_411
+  name: throw_411
+  priority: 5
+  clique:
+    subject: player
+    verb: throw
+    target: sword
+    context: troll
+  when:
+  - type: entity_in_room
+    entity: sword
+    room: player
+  operators:
+  - type: TRANSFER
+    entity: sword
+    to_container: troll_room
+  - type: FLAG
+    flag: gift
+    roll: 5
+  - type: FLAG
+    flag: given
+    value: sword
+  - type: FLAG
+    flag: how
+    value: throw
+  output: ''
+- hyper_edge_id: tick_412
+  name: tick_412
+  priority: 29
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_compare
+    flag: given
+    op: eq
+    value: sword
+  - type: flag_compare
+    flag: how
+    op: eq
+    value: throw
+  - type: flag_compare
+    flag: gift
+    op: eq
+    value: 1
+  operators:
+  - type: TRANSFER
+    entity: sword
+    to_container: null
+  - type: TRANSFER
+    entity: axe
+    to_container: troll_room
+  - type: TRANSFER
+    entity: troll
+    to_container: null
+  - type: FLAG
+    flag: troll_flag
+    value: true
+  - type: FLAG
+    flag: given
+    value: false
+  output: The troll, who is remarkably coordinated, catches the sword and eats it hungrily. Poor troll,
+    he dies from an internal hemorrhage and his carcass disappears in a sinister black fog.
+- hyper_edge_id: tick_413
+  name: tick_413
+  priority: 28
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_compare
+    flag: given
+    op: eq
+    value: sword
+  - type: flag_compare
+    flag: how
+    op: eq
+    value: throw
+  operators:
+  - type: FLAG
+    flag: given
+    value: false
+  - type: FLAG
+    flag: troll_angry
+    value: true
+  output: The troll, who is remarkably coordinated, catches the sword and, being for the moment sated,
+    throws it back. Fortunately, the troll has poor control, and the sword falls to the floor. He does
+    not look pleased.
+- hyper_edge_id: throw_414
+  name: throw_414
+  priority: 5
+  clique:
+    subject: player
+    verb: throw
+    target: knife
+    context: troll
+  when:
+  - type: entity_in_room
+    entity: knife
+    room: player
+  operators:
+  - type: TRANSFER
+    entity: knife
+    to_container: troll_room
+  - type: FLAG
+    flag: gift
+    roll: 5
+  - type: FLAG
+    flag: given
+    value: nasty knife
+  - type: FLAG
+    flag: how
+    value: throw
+  output: ''
+- hyper_edge_id: tick_415
+  name: tick_415
+  priority: 29
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_compare
+    flag: given
+    op: eq
+    value: nasty knife
+  - type: flag_compare
+    flag: how
+    op: eq
+    value: throw
+  - type: flag_compare
+    flag: gift
+    op: eq
+    value: 1
+  operators:
+  - type: TRANSFER
+    entity: knife
+    to_container: null
+  - type: TRANSFER
+    entity: axe
+    to_container: troll_room
+  - type: TRANSFER
+    entity: troll
+    to_container: null
+  - type: FLAG
+    flag: troll_flag
+    value: true
+  - type: FLAG
+    flag: given
+    value: false
+  output: The troll, who is remarkably coordinated, catches the nasty knife and eats it hungrily. Poor
+    troll, he dies from an internal hemorrhage and his carcass disappears in a sinister black fog.
+- hyper_edge_id: tick_416
+  name: tick_416
+  priority: 28
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_compare
+    flag: given
+    op: eq
+    value: nasty knife
+  - type: flag_compare
+    flag: how
+    op: eq
+    value: throw
+  operators:
+  - type: FLAG
+    flag: given
+    value: false
+  - type: FLAG
+    flag: troll_angry
+    value: true
+  output: The troll, who is remarkably coordinated, catches the nasty knife and, being for the moment
+    sated, throws it back. Fortunately, the troll has poor control, and the nasty knife falls to the floor.
+    He does not look pleased.
+- hyper_edge_id: throw_417
+  name: throw_417
+  priority: -1
+  clique:
+    subject: player
+    verb: throw
+    target: '*'
+    context: '*'
+  output: You don't have the {name}.
+- hyper_edge_id: hello_418
+  name: hello_418
+  priority: 0
+  clique:
+    subject: player
+    verb: hello
+    target: '@none'
+  output: Goodbye.

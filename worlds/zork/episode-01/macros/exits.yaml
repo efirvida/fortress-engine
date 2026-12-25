@@ -28,8 +28,7 @@
   to_anchor: west_of_house
   direction: unidirectional
   passage_name: east
-  requires_flag: never
-  refusal: The door is boarded and you can't remove the boards.
+  crossing_text: The door is boarded and you can't remove the boards.
 - macro_edge_id: north_of_house_sw
   from_anchor: north_of_house
   to_anchor: west_of_house
@@ -60,8 +59,7 @@
   to_anchor: north_of_house
   direction: unidirectional
   passage_name: south
-  requires_flag: never
-  refusal: The windows are all boarded.
+  crossing_text: The windows are all boarded.
 - macro_edge_id: south_of_house_west
   from_anchor: south_of_house
   to_anchor: west_of_house
@@ -92,8 +90,7 @@
   to_anchor: south_of_house
   direction: unidirectional
   passage_name: north
-  requires_flag: never
-  refusal: The windows are all boarded.
+  crossing_text: The windows are all boarded.
 - macro_edge_id: east_of_house_north
   from_anchor: east_of_house
   to_anchor: north_of_house
@@ -124,22 +121,31 @@
   to_anchor: kitchen
   direction: unidirectional
   passage_name: west
-  requires_flag: window_open
-  refusal: The kitchen window is closed.
+  revealed_by: window_open
+- macro_edge_id: east_of_house_west_shut
+  from_anchor: east_of_house
+  to_anchor: east_of_house
+  direction: unidirectional
+  passage_name: west
+  crossing_text: The kitchen window is closed.
 - macro_edge_id: east_of_house_in
   from_anchor: east_of_house
   to_anchor: kitchen
   direction: unidirectional
   passage_name: in
-  requires_flag: window_open
-  refusal: The kitchen window is closed.
+  revealed_by: window_open
+- macro_edge_id: east_of_house_in_shut
+  from_anchor: east_of_house
+  to_anchor: east_of_house
+  direction: unidirectional
+  passage_name: in
+  crossing_text: The kitchen window is closed.
 - macro_edge_id: forest_1_up
   from_anchor: forest_1
   to_anchor: forest_1
   direction: unidirectional
   passage_name: up
-  requires_flag: never
-  refusal: There is no tree here suitable for climbing.
+  crossing_text: There is no tree here suitable for climbing.
 - macro_edge_id: forest_1_north
   from_anchor: forest_1
   to_anchor: grating_clearing
@@ -160,22 +166,19 @@
   to_anchor: forest_1
   direction: unidirectional
   passage_name: west
-  requires_flag: never
-  refusal: You would need a machete to go further west.
+  crossing_text: You would need a machete to go further west.
 - macro_edge_id: forest_2_up
   from_anchor: forest_2
   to_anchor: forest_2
   direction: unidirectional
   passage_name: up
-  requires_flag: never
-  refusal: There is no tree here suitable for climbing.
+  crossing_text: There is no tree here suitable for climbing.
 - macro_edge_id: forest_2_north
   from_anchor: forest_2
   to_anchor: forest_2
   direction: unidirectional
   passage_name: north
-  requires_flag: never
-  refusal: The forest becomes impenetrable to the north.
+  crossing_text: The forest becomes impenetrable to the north.
 - macro_edge_id: forest_2_east
   from_anchor: forest_2
   to_anchor: mountains
@@ -196,8 +199,7 @@
   to_anchor: forest_3
   direction: unidirectional
   passage_name: up
-  requires_flag: never
-  refusal: There is no tree here suitable for climbing.
+  crossing_text: There is no tree here suitable for climbing.
 - macro_edge_id: forest_3_north
   from_anchor: forest_3
   to_anchor: clearing
@@ -208,15 +210,13 @@
   to_anchor: forest_3
   direction: unidirectional
   passage_name: east
-  requires_flag: never
-  refusal: The rank undergrowth prevents eastward movement.
+  crossing_text: The rank undergrowth prevents eastward movement.
 - macro_edge_id: forest_3_south
   from_anchor: forest_3
   to_anchor: forest_3
   direction: unidirectional
   passage_name: south
-  requires_flag: never
-  refusal: Storm-tossed trees block your way.
+  crossing_text: Storm-tossed trees block your way.
 - macro_edge_id: forest_3_west
   from_anchor: forest_3
   to_anchor: forest_1
@@ -232,8 +232,7 @@
   to_anchor: mountains
   direction: unidirectional
   passage_name: up
-  requires_flag: never
-  refusal: The mountains are impassable.
+  crossing_text: The mountains are impassable.
 - macro_edge_id: mountains_north
   from_anchor: mountains
   to_anchor: forest_2
@@ -244,8 +243,7 @@
   to_anchor: mountains
   direction: unidirectional
   passage_name: east
-  requires_flag: never
-  refusal: The mountains are impassable.
+  crossing_text: The mountains are impassable.
 - macro_edge_id: mountains_south
   from_anchor: mountains
   to_anchor: forest_2
@@ -291,15 +289,13 @@
   to_anchor: up_a_tree
   direction: unidirectional
   passage_name: up
-  requires_flag: never
-  refusal: You cannot climb any higher.
+  crossing_text: You cannot climb any higher.
 - macro_edge_id: grating_clearing_north
   from_anchor: grating_clearing
   to_anchor: grating_clearing
   direction: unidirectional
   passage_name: north
-  requires_flag: never
-  refusal: The forest becomes impenetrable to the north.
+  crossing_text: The forest becomes impenetrable to the north.
 - macro_edge_id: grating_clearing_east
   from_anchor: grating_clearing
   to_anchor: forest_2
@@ -320,8 +316,7 @@
   to_anchor: clearing
   direction: unidirectional
   passage_name: up
-  requires_flag: never
-  refusal: There is no tree here suitable for climbing.
+  crossing_text: There is no tree here suitable for climbing.
 - macro_edge_id: clearing_east
   from_anchor: clearing
   to_anchor: canyon_view
@@ -367,8 +362,7 @@
   to_anchor: canyon_view
   direction: unidirectional
   passage_name: south
-  requires_flag: never
-  refusal: Storm-tossed trees block your way.
+  crossing_text: Storm-tossed trees block your way.
 - macro_edge_id: cliff_middle_up
   from_anchor: cliff_middle
   to_anchor: canyon_view
@@ -389,8 +383,13 @@
   to_anchor: east_of_house
   direction: unidirectional
   passage_name: east
-  requires_flag: window_open
-  refusal: The kitchen window is closed.
+  revealed_by: window_open
+- macro_edge_id: kitchen_east_shut
+  from_anchor: kitchen
+  to_anchor: kitchen
+  direction: unidirectional
+  passage_name: east
+  crossing_text: The kitchen window is closed.
 - macro_edge_id: kitchen_west
   from_anchor: kitchen
   to_anchor: living_room
@@ -401,8 +400,13 @@
   to_anchor: east_of_house
   direction: unidirectional
   passage_name: out
-  requires_flag: window_open
-  refusal: The kitchen window is closed.
+  revealed_by: window_open
+- macro_edge_id: kitchen_out_shut
+  from_anchor: kitchen
+  to_anchor: kitchen
+  direction: unidirectional
+  passage_name: out
+  crossing_text: The kitchen window is closed.
 - macro_edge_id: kitchen_up
   from_anchor: kitchen
   to_anchor: attic
@@ -413,8 +417,7 @@
   to_anchor: kitchen
   direction: unidirectional
   passage_name: down
-  requires_flag: never
-  refusal: Only Santa Claus climbs down chimneys.
+  crossing_text: Only Santa Claus climbs down chimneys.
 - macro_edge_id: attic_down
   from_anchor: attic
   to_anchor: kitchen
@@ -430,8 +433,7 @@
   to_anchor: living_room
   direction: unidirectional
   passage_name: west
-  requires_flag: never
-  refusal: The door is nailed shut.
+  crossing_text: The door is nailed shut.
 - macro_edge_id: cellar_north
   from_anchor: cellar
   to_anchor: troll_room
@@ -447,15 +449,19 @@
   to_anchor: living_room
   direction: unidirectional
   passage_name: up
-  requires_flag: trap_open
-  refusal: The trap door is closed.
+  revealed_by: trap_open
+- macro_edge_id: cellar_up_shut
+  from_anchor: cellar
+  to_anchor: cellar
+  direction: unidirectional
+  passage_name: up
+  crossing_text: The trap door is closed.
 - macro_edge_id: cellar_west
   from_anchor: cellar
   to_anchor: cellar
   direction: unidirectional
   passage_name: west
-  requires_flag: never
-  refusal: You try to ascend the ramp, but it is impossible, and you slide back down.
+  crossing_text: You try to ascend the ramp, but it is impossible, and you slide back down.
 - macro_edge_id: troll_room_south
   from_anchor: troll_room
   to_anchor: cellar
@@ -463,18 +469,22 @@
   passage_name: south
 - macro_edge_id: troll_room_east
   from_anchor: troll_room
+  to_anchor: ew_passage
+  direction: unidirectional
+  passage_name: east
+  revealed_by: troll_flag
+- macro_edge_id: troll_room_east_shut
+  from_anchor: troll_room
   to_anchor: troll_room
   direction: unidirectional
   passage_name: east
-  requires_flag: never
-  refusal: The troll fends you off with a menacing gesture.
+  crossing_text: The troll fends you off with a menacing gesture.
 - macro_edge_id: troll_room_west
   from_anchor: troll_room
   to_anchor: troll_room
   direction: unidirectional
   passage_name: west
-  requires_flag: never
-  refusal: The troll fends you off with a menacing gesture.
+  crossing_text: The troll fends you off with a menacing gesture.
 - macro_edge_id: east_of_chasm_north
   from_anchor: east_of_chasm
   to_anchor: cellar
@@ -485,13 +495,22 @@
   to_anchor: east_of_chasm
   direction: unidirectional
   passage_name: down
-  requires_flag: never
-  refusal: The chasm probably leads straight to the infernal regions.
+  crossing_text: The chasm probably leads straight to the infernal regions.
+- macro_edge_id: ew_passage_west
+  from_anchor: ew_passage
+  to_anchor: troll_room
+  direction: unidirectional
+  passage_name: west
 - macro_edge_id: living_room_down
   from_anchor: living_room
   to_anchor: cellar
   direction: unidirectional
   passage_name: down
-  requires_flag: trap_open
-  refusal: The trap door is closed.
+  revealed_by: trap_open
+- macro_edge_id: living_room_down_shut
+  from_anchor: living_room
+  to_anchor: living_room
+  direction: unidirectional
+  passage_name: down
   revealed_by: rug_moved
+  crossing_text: The trap door is closed.

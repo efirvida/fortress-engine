@@ -1,5 +1,5 @@
-- hyper_edge_id: room_91
-  name: room_91
+- hyper_edge_id: room_94
+  name: room_94
   priority: 2
   clique:
     subject: player
@@ -12,8 +12,8 @@
   output: |-
     You are in a clearing, with a forest surrounding you on all sides. A path leads south.
     There is an open grating, descending into darkness.
-- hyper_edge_id: room_92
-  name: room_92
+- hyper_edge_id: room_95
+  name: room_95
   priority: 1
   clique:
     subject: player
@@ -26,8 +26,8 @@
   output: |-
     You are in a clearing, with a forest surrounding you on all sides. A path leads south.
     There is a grating securely fastened into the ground.
-- hyper_edge_id: room_93
-  name: room_93
+- hyper_edge_id: room_96
+  name: room_96
   priority: 0
   clique:
     subject: player
@@ -35,8 +35,8 @@
     target: eye
     location: grating_clearing
   output: You are in a clearing, with a forest surrounding you on all sides. A path leads south.
-- hyper_edge_id: take_94
-  name: take_94
+- hyper_edge_id: take_97
+  name: take_97
   priority: 5
   clique:
     subject: player
@@ -58,8 +58,8 @@
   output: |-
     In disturbing the pile of leaves, a grating is revealed.
     Taken.
-- hyper_edge_id: move_95
-  name: move_95
+- hyper_edge_id: move_98
+  name: move_98
   priority: 5
   clique:
     subject: player
@@ -78,24 +78,24 @@
   output: |-
     Done.
     In disturbing the pile of leaves, a grating is revealed.
-- hyper_edge_id: move_96
-  name: move_96
+- hyper_edge_id: move_99
+  name: move_99
   priority: 4
   clique:
     subject: player
     verb: move
     target: leaves
   output: Done.
-- hyper_edge_id: count_97
-  name: count_97
+- hyper_edge_id: count_100
+  name: count_100
   priority: 0
   clique:
     subject: player
     verb: count
     target: leaves
   output: There are 69,105 leaves here.
-- hyper_edge_id: look_under_98
-  name: look_under_98
+- hyper_edge_id: look_under_101
+  name: look_under_101
   priority: 5
   clique:
     subject: player
@@ -106,32 +106,32 @@
     flag: grate_revealed
   output: Underneath the pile of leaves is a grating. As you release the leaves, the grating is once again
     concealed from view.
-- hyper_edge_id: look_under_99
-  name: look_under_99
+- hyper_edge_id: look_under_102
+  name: look_under_102
   priority: 0
   clique:
     subject: player
     verb: look under
     target: '*'
   output: There is nothing but dust there.
-- hyper_edge_id: open_100
-  name: open_100
+- hyper_edge_id: open_103
+  name: open_103
   priority: 5
   clique:
     subject: player
     verb: open
     target: grate
   output: The grating is locked.
-- hyper_edge_id: close_101
-  name: close_101
+- hyper_edge_id: close_104
+  name: close_104
   priority: 5
   clique:
     subject: player
     verb: close
     target: grate
   output: The grating is locked.
-- hyper_edge_id: examine_102
-  name: examine_102
+- hyper_edge_id: examine_105
+  name: examine_105
   priority: 5
   clique:
     subject: player
@@ -141,8 +141,8 @@
   - type: flag_is_not_set
     flag: grate_open
   output: The grating is closed.
-- hyper_edge_id: climb_103
-  name: climb_103
+- hyper_edge_id: climb_106
+  name: climb_106
   priority: 0
   clique:
     subject: player
@@ -157,8 +157,8 @@
     entity: player
     to_anchor: up_a_tree
   output: ''
-- hyper_edge_id: jump_104
-  name: jump_104
+- hyper_edge_id: jump_107
+  name: jump_107
   priority: 5
   clique:
     subject: player
@@ -170,8 +170,8 @@
     entity: player
     to_anchor: path
   output: In a feat of unaccustomed daring, you manage to land on your feet without killing yourself.
-- hyper_edge_id: drop_105
-  name: drop_105
+- hyper_edge_id: drop_108
+  name: drop_108
   priority: 6
   clique:
     subject: player
@@ -196,8 +196,8 @@
     entity: broken_egg
     to_container: path
   output: The nest falls to the ground, and the egg spills out of it, seriously damaged.
-- hyper_edge_id: drop_106
-  name: drop_106
+- hyper_edge_id: drop_109
+  name: drop_109
   priority: 6
   clique:
     subject: player
@@ -220,8 +220,8 @@
     eyes are empty, and its silver beak is crumpled. Through a cracked crystal window below its left wing
     you can see the remains of intricate machinery. It is not clear what result winding it would have,
     as the mainspring seems sprung.
-- hyper_edge_id: drop_107
-  name: drop_107
+- hyper_edge_id: drop_110
+  name: drop_110
   priority: 5
   clique:
     subject: player
@@ -237,16 +237,16 @@
     entity: '*'
     to_container: path
   output: The {name} falls to the ground.
-- hyper_edge_id: open_108
-  name: open_108
+- hyper_edge_id: open_111
+  name: open_111
   priority: 5
   clique:
     subject: player
     verb: open
     target: egg
   output: You have neither the tools nor the expertise.
-- hyper_edge_id: examine_109
-  name: examine_109
+- hyper_edge_id: examine_112
+  name: examine_112
   priority: 1
   clique:
     subject: player
@@ -258,8 +258,8 @@
     component: reach_inside
     value: false
   output: The {name} is closed.
-- hyper_edge_id: examine_110
-  name: examine_110
+- hyper_edge_id: examine_113
+  name: examine_113
   priority: 2
   clique:
     subject: player
@@ -273,8 +273,8 @@
   - type: container_empty
     room: '@target'
   output: The {name} is empty.
-- hyper_edge_id: examine_111
-  name: examine_111
+- hyper_edge_id: examine_114
+  name: examine_114
   priority: 1
   clique:
     subject: player
@@ -288,8 +288,8 @@
   output: |-
     {inside:@fresh}
     {inside:@inside}
-- hyper_edge_id: inside_112
-  name: inside_112
+- hyper_edge_id: inside_115
+  name: inside_115
   priority: 9
   clique:
     subject: player
@@ -301,16 +301,16 @@
     component: fresh
     value: true
   output: ''
-- hyper_edge_id: inside_113
-  name: inside_113
+- hyper_edge_id: inside_116
+  name: inside_116
   priority: 0
   clique:
     subject: player
     verb: '@inside'
     target: '*'
   output: '  A {name}'
-- hyper_edge_id: examine_114
-  name: examine_114
+- hyper_edge_id: examine_117
+  name: examine_117
   priority: 0
   clique:
     subject: player
@@ -318,48 +318,48 @@
     target: white_house
   output: The house is a beautiful colonial house which is painted white. It is clear that the owners
     must have been extremely wealthy.
-- hyper_edge_id: open_115
-  name: open_115
+- hyper_edge_id: open_118
+  name: open_118
   priority: 5
   clique:
     subject: player
     verb: open
     target: white_house
   output: I can't see how to get in from here.
-- hyper_edge_id: go_116
-  name: go_116
+- hyper_edge_id: go_119
+  name: go_119
   priority: 0
   clique:
     subject: player
     verb: go
     target: white_house
   output: I can't see how to get in from here.
-- hyper_edge_id: examine_117
-  name: examine_117
+- hyper_edge_id: examine_120
+  name: examine_120
   priority: 0
   clique:
     subject: player
     verb: examine
     target: board
   output: The boards are securely fastened.
-- hyper_edge_id: take_118
-  name: take_118
+- hyper_edge_id: take_121
+  name: take_121
   priority: 0
   clique:
     subject: player
     verb: take
     target: board
   output: The boards are securely fastened.
-- hyper_edge_id: open_119
-  name: open_119
+- hyper_edge_id: open_122
+  name: open_122
   priority: 5
   clique:
     subject: player
     verb: open
     target: boarded_window
   output: The windows are boarded and can't be opened.
-- hyper_edge_id: listen_120
-  name: listen_120
+- hyper_edge_id: listen_123
+  name: listen_123
   priority: 0
   clique:
     subject: player

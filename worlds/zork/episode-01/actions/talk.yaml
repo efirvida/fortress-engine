@@ -1,5 +1,5 @@
-- hyper_edge_id: tick_121
-  name: tick_121
+- hyper_edge_id: tick_419
+  name: tick_419
   priority: -90
   clique:
     verb: '@tick'
@@ -8,8 +8,8 @@
     flag: moves
     add: 1
   output: ''
-- hyper_edge_id: tick_122
-  name: tick_122
+- hyper_edge_id: tick_420
+  name: tick_420
   priority: 80
   clique:
     verb: '@tick'
@@ -27,8 +27,8 @@
     flag: score
     add: 5
   output: ''
-- hyper_edge_id: tick_123
-  name: tick_123
+- hyper_edge_id: tick_421
+  name: tick_421
   priority: 80
   clique:
     verb: '@tick'
@@ -46,8 +46,8 @@
     flag: score
     add: 6
   output: ''
-- hyper_edge_id: tick_124
-  name: tick_124
+- hyper_edge_id: tick_422
+  name: tick_422
   priority: 80
   clique:
     verb: '@tick'
@@ -65,8 +65,8 @@
     flag: score
     add: 10
   output: ''
-- hyper_edge_id: tick_125
-  name: tick_125
+- hyper_edge_id: tick_423
+  name: tick_423
   priority: 80
   clique:
     verb: '@tick'
@@ -84,8 +84,8 @@
     flag: score
     add: 25
   output: ''
-- hyper_edge_id: score_126
-  name: score_126
+- hyper_edge_id: score_424
+  name: score_424
   priority: 0
   clique:
     subject: player
@@ -99,8 +99,8 @@
   output: |-
     Your score is {flag:score} (total of 350 points), in {flag:moves} moves.
     This gives you the rank of Beginner.
-- hyper_edge_id: score_127
-  name: score_127
+- hyper_edge_id: score_425
+  name: score_425
   priority: 26
   clique:
     subject: player
@@ -114,8 +114,8 @@
   output: |-
     Your score is {flag:score} (total of 350 points), in {flag:moves} moves.
     This gives you the rank of Amateur Adventurer.
-- hyper_edge_id: score_128
-  name: score_128
+- hyper_edge_id: score_426
+  name: score_426
   priority: 51
   clique:
     subject: player
@@ -129,8 +129,8 @@
   output: |-
     Your score is {flag:score} (total of 350 points), in {flag:moves} moves.
     This gives you the rank of Novice Adventurer.
-- hyper_edge_id: score_129
-  name: score_129
+- hyper_edge_id: score_427
+  name: score_427
   priority: 101
   clique:
     subject: player
@@ -144,8 +144,8 @@
   output: |-
     Your score is {flag:score} (total of 350 points), in {flag:moves} moves.
     This gives you the rank of Junior Adventurer.
-- hyper_edge_id: score_130
-  name: score_130
+- hyper_edge_id: score_428
+  name: score_428
   priority: 201
   clique:
     subject: player
@@ -159,8 +159,8 @@
   output: |-
     Your score is {flag:score} (total of 350 points), in {flag:moves} moves.
     This gives you the rank of Adventurer.
-- hyper_edge_id: score_131
-  name: score_131
+- hyper_edge_id: score_429
+  name: score_429
   priority: 301
   clique:
     subject: player
@@ -174,8 +174,8 @@
   output: |-
     Your score is {flag:score} (total of 350 points), in {flag:moves} moves.
     This gives you the rank of Master.
-- hyper_edge_id: score_132
-  name: score_132
+- hyper_edge_id: score_430
+  name: score_430
   priority: 331
   clique:
     subject: player
@@ -189,8 +189,8 @@
   output: |-
     Your score is {flag:score} (total of 350 points), in {flag:moves} moves.
     This gives you the rank of Wizard.
-- hyper_edge_id: score_133
-  name: score_133
+- hyper_edge_id: score_431
+  name: score_431
   priority: 350
   clique:
     subject: player
@@ -204,24 +204,24 @@
   output: |-
     Your score is {flag:score} (total of 350 points), in {flag:moves} moves.
     This gives you the rank of Master Adventurer.
-- hyper_edge_id: wait_134
-  name: wait_134
+- hyper_edge_id: wait_432
+  name: wait_432
   priority: 0
   clique:
     subject: player
     verb: wait
     target: '@none'
   output: Time passes...
-- hyper_edge_id: xyzzy_135
-  name: xyzzy_135
+- hyper_edge_id: xyzzy_433
+  name: xyzzy_433
   priority: 0
   clique:
     subject: player
     verb: xyzzy
     target: '@none'
   output: A hollow voice says "Fool."
-- hyper_edge_id: eat_136
-  name: eat_136
+- hyper_edge_id: eat_434
+  name: eat_434
   priority: -1
   clique:
     subject: player

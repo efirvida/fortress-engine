@@ -1,6 +1,7 @@
 world_id: zork
 name: Zork
 language: en
+defeat_flag: lost_game
 description: An adaptation of Zork I, II and III, whose source code Microsoft published under the MIT
   licence. Not an official product.
 narrator:

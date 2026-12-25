@@ -40,25 +40,27 @@ s,e,e,s,e,look,u,w,s,e,look,d,d,look,u,u,w,nw,xyzzy,listen to forest,eat house
 """.replace("\n", "").split(",")
 
 
-def assert_same_game(script, seed):
+def assert_same_game(script, seed, ours=0, ignore=(SONG,)):
     """Play *script* in both and compare what each command answers."""
     said: list[str] = []
-    session = build_session(WORLD, output=said.append)
+    session = build_session(WORLD, output=said.append, seed=ours)
     original = Zork(1, seed)
     for command in script:
         said.clear()
         session.orchestrator.execute_turn(command)
         # The song bird sings by chance: each game has its own luck.
-        theirs = [ln for ln in lines(original.play(command))
-                  if ln != SONG]
-        assert (command, lines("\n".join(said))) == (command, theirs)
+        mine, theirs = (
+            [ln for ln in lines(text) if ln not in ignore]
+            for text in ("\n".join(said), original.play(command))
+        )
+        assert (command, mine) == (command, theirs)
 
 
-# Seeds in which neither the thief nor the troll's blows, still to come, show up.
+# Seeds in which the troll does not strike (ours is always 1).
 @pytest.mark.parametrize("seed", [50, 63, 110])
 def test_from_the_mailbox_to_the_cellar(seed):
     assert len(SCRIPT) == 49
-    assert_same_game(SCRIPT, seed)
+    assert_same_game(SCRIPT, seed, 1)
 
 
 def test_the_forest_and_the_canyon():

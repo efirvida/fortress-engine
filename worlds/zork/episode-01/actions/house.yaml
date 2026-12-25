@@ -129,9 +129,12 @@
   - type: entity_in_room
     entity: player
     room: cellar
-  - type: entity_not_in_room
-    entity: eye
-    room: '@anchor'
+  - and:
+    - type: entity_not_in_room
+      entity: eye
+      room: '@anchor'
+    - type: flag_is_not_set
+      flag: dying
   - type: flag_is_set
     flag: trap_open
   - type: flag_is_not_set

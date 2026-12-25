@@ -4,11 +4,17 @@
   clique:
     verb: '@tick'
   when:
-  - type: entity_in_room
-    entity: sword
-    room: player
+  - and:
+    - type: entity_in_room
+      entity: sword
+      room: player
+    - type: flag_is_not_set
+      flag: dying
   - type: entity_in_room
     entity: player
+    room: troll_room
+  - type: entity_in_room
+    entity: troll
     room: troll_room
   - type: flag_is_not_set
     flag: glow_strong
@@ -26,12 +32,18 @@
   clique:
     verb: '@tick'
   when:
-  - type: entity_in_room
-    entity: sword
-    room: player
+  - and:
+    - type: entity_in_room
+      entity: sword
+      room: player
+    - type: flag_is_not_set
+      flag: dying
   - type: entity_in_room
     entity: player
     room: cellar
+  - type: entity_in_room
+    entity: troll
+    room: troll_room
   - type: flag_is_not_set
     flag: glow_faint
   operators:
@@ -42,3 +54,75 @@
     flag: glow_strong
     value: false
   output: Your sword is glowing with a faint blue glow.
+- hyper_edge_id: tick_91
+  name: tick_91
+  priority: 10
+  clique:
+    verb: '@tick'
+  when:
+  - and:
+    - type: entity_in_room
+      entity: sword
+      room: player
+    - type: flag_is_not_set
+      flag: dying
+  - type: entity_in_room
+    entity: player
+    room: ew_passage
+  - type: entity_in_room
+    entity: troll
+    room: troll_room
+  - type: flag_is_not_set
+    flag: glow_faint
+  operators:
+  - type: FLAG
+    flag: glow_faint
+    value: true
+  - type: FLAG
+    flag: glow_strong
+    value: false
+  output: Your sword is glowing with a faint blue glow.
+- hyper_edge_id: tick_92
+  name: tick_92
+  priority: 9
+  clique:
+    verb: '@tick'
+  when:
+  - and:
+    - type: entity_in_room
+      entity: sword
+      room: player
+    - type: flag_is_not_set
+      flag: dying
+  - type: flag_is_set
+    flag: glow_faint
+  - type: entity_not_in_room
+    entity: troll
+    room: troll_room
+  operators:
+  - type: FLAG
+    flag: glow_faint
+    value: false
+  output: Your sword is no longer glowing.
+- hyper_edge_id: tick_93
+  name: tick_93
+  priority: 9
+  clique:
+    verb: '@tick'
+  when:
+  - and:
+    - type: entity_in_room
+      entity: sword
+      room: player
+    - type: flag_is_not_set
+      flag: dying
+  - type: flag_is_set
+    flag: glow_strong
+  - type: entity_not_in_room
+    entity: troll
+    room: troll_room
+  operators:
+  - type: FLAG
+    flag: glow_strong
+    value: false
+  output: Your sword is no longer glowing.

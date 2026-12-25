@@ -41,6 +41,24 @@ verbs:
   eat:
   - bite
   - taste
+  attack:
+  - kill
+  - fight
+  - hit
+  - murder
+  - slay
+  - strike
+  - stab
+  give:
+  - offer
+  - feed
+  throw:
+  - hurl
+  - toss
+  talk:
+  - talk to
+  hello:
+  - hi
   turn on:
   - switch on
   - light
@@ -53,7 +71,6 @@ stopwords:
 - the
 - a
 - an
-- to
 prepositions:
   instrument:
   - with
@@ -64,6 +81,8 @@ prepositions:
   - inside
   - 'on'
   - onto
+  - to
+  - at
 speech_markers: []
 speech_verbs: []
 movement_verbs:
@@ -115,5 +134,7 @@ messages:
   error_output.not_in_scope: You can't see any {phrase} here!
   error_output.unknown_verb: I don't know the word "{phrase}".
   error_output.empty: I beg your pardon?
+  error_output.needs_instrument: What do you want to {verb} the {target} with?
+  error_output.wrong_instrument: You don't have the {instrument}.
   error_output.too_heavy: Your load is too heavy.
   error_output.inside_itself: How can you do that?

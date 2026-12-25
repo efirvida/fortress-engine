@@ -27,9 +27,12 @@
   clique:
     verb: '@tick'
   when:
-  - type: entity_not_in_room
-    entity: eye
-    room: '@anchor'
+  - and:
+    - type: entity_not_in_room
+      entity: eye
+      room: '@anchor'
+    - type: flag_is_not_set
+      flag: dying
   - type: is_dark
     room: '@anchor'
   output: You have moved into a dark place.
@@ -39,9 +42,12 @@
   clique:
     verb: '@tick'
   when:
-  - type: entity_not_in_room
-    entity: eye
-    room: '@anchor'
+  - and:
+    - type: entity_not_in_room
+      entity: eye
+      room: '@anchor'
+    - type: flag_is_not_set
+      flag: dying
   - type: is_dark
     room: '@anchor'
   operators:
@@ -55,9 +61,12 @@
   clique:
     verb: '@tick'
   when:
-  - type: entity_not_in_room
-    entity: eye
-    room: '@anchor'
+  - and:
+    - type: entity_not_in_room
+      entity: eye
+      room: '@anchor'
+    - type: flag_is_not_set
+      flag: dying
   - type: entity_has_component
     entity: '@anchor'
     component: seen
@@ -82,9 +91,12 @@
   clique:
     verb: '@tick'
   when:
-  - type: entity_not_in_room
-    entity: eye
-    room: '@anchor'
+  - and:
+    - type: entity_not_in_room
+      entity: eye
+      room: '@anchor'
+    - type: flag_is_not_set
+      flag: dying
   operators:
   - type: TRANSFER
     entity: eye
