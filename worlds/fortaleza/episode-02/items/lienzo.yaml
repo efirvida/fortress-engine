@@ -1,9 +1,0 @@
-entity_id: lienzo
-type: item
-name: Lienzo
-components:
-  position: 1
-  description: Es un cuadro muy extraño. Tiene dibujadas tres líneas que se cortan entre sí en puntos
-    distintos.
-  weight: 8
-spatial_anchor: cuarto_de_un_pintor

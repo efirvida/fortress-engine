@@ -1,9 +1,0 @@
-entity_id: muneco_diabolico
-type: item
-name: Muñeco diabólico
-components:
-  position: 1
-  description: Es un artefacto de brujería. Representa a un hombre joven y tiene un alfiler clavado
-    en una pierna.
-  weight: 2
-spatial_anchor: sastreria

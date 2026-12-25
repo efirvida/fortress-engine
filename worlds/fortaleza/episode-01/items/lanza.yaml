@@ -1,8 +1,0 @@
-entity_id: lanza
-type: item
-name: Lanza
-components:
-  position: 1
-  description: Está hecha de piedra.
-  weight: 10
-spatial_anchor: sala_de_armas

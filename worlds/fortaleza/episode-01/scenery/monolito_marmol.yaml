@@ -1,9 +1,0 @@
-entity_id: monolito_marmol
-type: scenery
-name: Monolito de mármol
-components:
-  position: 0
-  description: Es muy oscuro, pero a usted le parece que hay algo vivo en su interior.
-  portable: false
-  breakable: true
-spatial_anchor: salon_de_recepciones

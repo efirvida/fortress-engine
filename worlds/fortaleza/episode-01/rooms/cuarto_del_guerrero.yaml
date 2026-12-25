@@ -1,5 +1,0 @@
-entity_id: cuarto_del_guerrero
-type: room
-name: el Cuarto del guerrero
-components:
-  description: El cuarto está muy ordenado. A usted le sorprende que no hayan armas.

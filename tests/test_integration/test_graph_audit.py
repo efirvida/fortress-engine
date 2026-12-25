@@ -1,19 +1,16 @@
 """Integration tests for the autoplay graph audit against real worlds.
 
 - ``worlds/_test_minimal`` audits clean (zero findings).
-- ``worlds/fortaleza`` episodes audit without crashing; assertions are
-  structural and category-only because the world is mid-rewrite and exact
-  findings must never be pinned here.
+- The example worlds audit without errors.
 """
 
 from __future__ import annotations
 
-from pathlib import Path
+import pytest
 
 from fortress_engine.autoplay import AuditReport, GraphAudit
 from fortress_engine.entities.loader import EntityLoader
 
-_WORLD_PATH = "worlds/fortaleza"
 _MINIMAL_PATH = "worlds/_test_minimal"
 
 _SEVERITY_ORDER = {"ERROR": 0, "WARN": 1, "INFO": 2}
@@ -80,42 +77,13 @@ class TestMinimalWorldAudit:
         assert payload["declared_rooms"] == ["cell", "hall"]
 
 
-class TestFortalezaAudit:
-    """Fortaleza episodes audit without crashing; no pinned findings."""
-
-    def test_episode_01_audits_without_crash(self) -> None:
-        report = _audit(_WORLD_PATH, "episode-01")
-        assert report.episode == "episode-01"
-        assert report.declared_rooms
-        assert report.passages
-        _assert_structural_invariants(report)
-
-    def test_episode_01_start_anchor_is_reachable(self) -> None:
-        loader = EntityLoader(_WORLD_PATH)
-        episode = next(ep for ep in loader.load_episodes() if ep.id == "episode-01")
-        report = _audit(_WORLD_PATH, "episode-01")
-        assert episode.start_anchor in report.reachable_rooms
-
-    def test_episode_02_audits_without_crash(self) -> None:
-        report = _audit(_WORLD_PATH, "episode-02")
-        assert report.episode == "episode-02"
-        assert report.declared_rooms
-        _assert_structural_invariants(report)
-
-    def test_episode_02_start_anchor_is_reachable(self) -> None:
-        loader = EntityLoader(_WORLD_PATH)
-        episode = next(ep for ep in loader.load_episodes() if ep.id == "episode-02")
-        report = _audit(_WORLD_PATH, "episode-02")
-        assert episode.start_anchor in report.reachable_rooms
-
-    def test_fortaleza_rooms_are_under_documented_catalog(self) -> None:
-        """Categories must never drift beyond the 11-finding catalog."""
-        for episode_id in ("episode-01", "episode-02"):
-            report = _audit(_WORLD_PATH, episode_id)
-            for finding in report.findings:
-                assert finding.category in _CATEGORY_CATALOG
-
-    def test_fortaleza_fixture_dirs_exist(self) -> None:
-        """Guard against path drift in the smoke worlds."""
-        assert Path(_WORLD_PATH).is_dir()
-        assert Path(_MINIMAL_PATH).is_dir()
+@pytest.mark.parametrize("world, episode_id, rooms", [
+    ("el_faro", "noche", 5), ("la_mina", "mina", 4),
+])
+def test_the_example_worlds_audit_without_errors(world, episode_id, rooms):
+    report = _audit(f"worlds/{world}", episode_id)
+    assert report.episode == episode_id
+    assert len(report.declared_rooms) == rooms
+    assert report.passages
+    assert [f for f in report.findings if f.severity == "ERROR"] == []
+    _assert_structural_invariants(report)

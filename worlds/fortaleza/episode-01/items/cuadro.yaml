@@ -1,8 +1,0 @@
-entity_id: cuadro
-type: item
-name: Cuadro
-components:
-  position: 2
-  description: Está completamente pintado de negro.
-  weight: 10
-spatial_anchor: alcoba_de_la_doncella

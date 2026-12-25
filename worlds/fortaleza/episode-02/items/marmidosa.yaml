@@ -1,9 +1,0 @@
-entity_id: marmidosa
-type: item
-name: Marmidosa
-components:
-  position: 1
-  description: Es algo más allá de la comprensión humana. Usted se siente orgulloso de haberla encontrado
-    antes del Hechicero, que lleva siglos buscándola.
-  weight: 5
-spatial_anchor: cueva_de_cristal

@@ -1,9 +1,0 @@
-entity_id: ebano
-type: scenery
-name: Ebano
-components:
-  position: 1
-  description: Es muy alto.
-  portable: false
-  breakable: true
-spatial_anchor: exterior_de_la_torre_de_cristal

@@ -1,8 +1,0 @@
-entity_id: anillo_de_oro
-type: item
-name: Anillo de oro
-components:
-  position: 2
-  description: El anillo es sencillo. Solo un aro, sin ningún tipo de adorno.
-  weight: 1
-spatial_anchor: habitacion_de_los_tesoros

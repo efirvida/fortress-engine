@@ -1,9 +1,0 @@
-- macro_edge_id: me_sastreria_puerta_tela
-  open: false
-  position: 0
-  from_anchor: sastreria
-  to_anchor: jardines_del_hechicero
-  direction: unidirectional
-  passage_name: Puerta de Tela
-  passage_description: La tela de la puerta es tan dura como cualquier acero.
-  crossing_text: Usted regresa al jardín.

@@ -26,6 +26,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Callable, Iterable
 
+from fortress_engine.autoplay.graph_audit import split_rooms
 from fortress_engine.engine.session import build_session
 from fortress_engine.engine.state import WorldState
 from fortress_engine.entities.components import inventory_capacity
@@ -224,7 +225,7 @@ class BlindExplorer:
     def _item_weight(self, item_id: str) -> int:
         ent = self.state.entities.get(item_id)
         if ent is None:
-            for e in self.loader.load_items(self.episode_id):
+            for e in self.loader.load_entities(self.episode_id):
                 if e.entity_id == item_id:
                     ent = e
                     break
@@ -981,9 +982,11 @@ class MapComparator:
         comp.items_found = discovery.found_items
         comp.npcs_found = discovery.found_npcs
 
-        comp.declared_rooms = {
-            e.entity_id for e in self.loader.load_rooms(self.episode_id)
-        }
+        episode = next(
+            e for e in self.loader.load_episodes() if e.id == self.episode_id
+        )
+        rooms, _ = split_rooms(self.loader, episode)
+        comp.declared_rooms = {room.entity_id for room in rooms}
         comp.unreachable_rooms = sorted(
             comp.declared_rooms - discovery.visited_rooms
         )

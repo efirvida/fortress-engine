@@ -1,8 +1,0 @@
-entity_id: rosario
-type: item
-name: Rosario
-components:
-  position: 2
-  description: Es un rosario bastante común.
-  weight: 1
-spatial_anchor: catedral

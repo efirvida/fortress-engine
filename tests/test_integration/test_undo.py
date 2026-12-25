@@ -6,7 +6,6 @@ import pytest
 
 from fortress_engine.cli.main import main
 from fortress_engine.engine.session import build_session
-from fortress_engine.entities.loader import EntityLoader
 from fortress_engine.persistence import SQLiteWorldStateRepository
 from tests.test_integration.test_roles_and_passages import (  # noqa: F401
     VOCABULARY,
@@ -15,12 +14,13 @@ from tests.test_integration.test_roles_and_passages import (  # noqa: F401
     thing,
     world,
 )
-from tests.test_integration.test_save_and_load import (
+from tests.test_integration.test_save_and_load import (  # noqa: F401
     FARO,
     WORLDS,
     Game,
     assert_replay_matches,
     commands,
+    two_parts,
 )
 
 MINE = WORLDS / "la_mina"
@@ -114,20 +114,20 @@ def test_a_question_does_not_survive_an_undo(world):  # noqa: F811
     ]
 
 
-def test_undoing_the_step_into_the_next_episode():
-    session = build_session(WORLDS / "fortaleza")
+def test_undoing_the_step_into_the_next_episode(two_parts):  # noqa: F811
+    session = build_session(two_parts)
     session.orchestrator.undo_levels = 1
-    for command in commands(WORLDS / "fortaleza", "walkthrough-1.txt"):
+    for command in commands(FARO, "walkthrough.txt"):
         first_graph = session.orchestrator._graph
         before = session.state.to_dict()
         session.orchestrator.execute_turn(command)
-    assert session.state.current_episode_id == "episode-02"
+    assert session.state.current_episode_id == "dia"
     assert session.orchestrator.undo() is True
     assert session.state.to_dict() == before
-    assert session.state.current_episode_id == "episode-01"
+    assert session.state.current_episode_id == "noche"
     assert session.orchestrator._graph is first_graph
     session.orchestrator.execute_turn(command)
-    assert session.state.current_episode_id == "episode-02"
+    assert session.state.current_episode_id == "dia"
 
 
 def test_a_world_may_not_allow_it(world):  # noqa: F811
@@ -138,7 +138,6 @@ def test_a_world_may_not_allow_it(world):  # noqa: F811
     world.write("world.yaml", {**config, "undo_levels": -1})
     with pytest.raises(ValueError, match="undo_levels"):
         world.problems()
-    assert EntityLoader(str(WORLDS / "fortaleza")).load_world_config()["undo_levels"] == 0
 
 
 def _run(world_path, lines, capsys) -> list[str]:

@@ -1,9 +1,0 @@
-- macro_edge_id: me_sala_de_banos_puerta_verde
-  open: false
-  position: 0
-  from_anchor: sala_de_banos
-  to_anchor: jardin
-  direction: unidirectional
-  passage_name: Puerta verde
-  passage_description: Conduce al jardín.
-  crossing_text: Usted entra al jardín.

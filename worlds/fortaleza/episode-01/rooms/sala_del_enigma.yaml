@@ -1,6 +1,0 @@
-entity_id: sala_del_enigma
-type: room
-name: el Salón de los elegidos
-components:
-  description: 'Usted se enorgullece: muy pocas personas han llegado hasta este salón. El cerebro
-    de la Bestia está detrás de la puerta.'

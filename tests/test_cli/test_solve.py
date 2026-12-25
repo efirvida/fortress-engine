@@ -330,42 +330,18 @@ class TestSolveIntegration:
 
 
 # ===================================================================
-# Fortaleza smoke (no pinned findings)
+# The example worlds
 # ===================================================================
 
 
-class TestSolveFortalezaSmoke:
-    """Solve the real worlds/fortaleza episodes — no crash, structured output.
-    A small budget is enough to exercise the real world."""
-
-    @pytest.mark.slow
-    def test_fortaleza_episode_01_no_crash(self, capsys):
-        world = Path("worlds/fortaleza")
-        if not (world / "world.yaml").is_file():
-            pytest.skip("worlds/fortaleza not available")
-        code, captured = _run_cli(
-            ["solve", str(world), "--episode", "episode-01", "--json", "--max-turns", "1000"], capsys
-        )
-        assert code in (0, 1)
-        payload = json.loads(captured.out)
-        assert payload["episode"] == "episode-01"
-        assert isinstance(payload["completable"], bool)
-        assert isinstance(payload["walkthrough"], list)
-        assert isinstance(payload["total_turns"], int)
-        assert isinstance(payload["stuck_rooms"], list)
-        assert isinstance(payload["unsatisfiable_gates"], list)
-        assert isinstance(payload["static_errors"], list)
-
-    @pytest.mark.slow
-    def test_fortaleza_episode_02_no_crash(self, capsys):
-        world = Path("worlds/fortaleza")
-        if not (world / "world.yaml").is_file():
-            pytest.skip("worlds/fortaleza not available")
-        code, captured = _run_cli(
-            ["solve", str(world), "--episode", "episode-02", "--json", "--max-turns", "1000"], capsys
-        )
-        assert code in (0, 1)
-        payload = json.loads(captured.out)
-        assert payload["episode"] == "episode-02"
-        assert isinstance(payload["completable"], bool)
-        assert isinstance(payload["walkthrough"], list)
+@pytest.mark.parametrize("world, episode_id", [("el_faro", "noche"), ("la_mina", "mina")])
+def test_the_example_worlds_can_be_completed(world, episode_id, capsys):
+    code, captured = _run_cli(
+        ["solve", f"worlds/{world}", "--episode", episode_id, "--json"], capsys
+    )
+    assert code == 0
+    payload = json.loads(captured.out)
+    assert payload["episode"] == episode_id
+    assert payload["completable"] is True
+    assert payload["walkthrough"]
+    assert payload["static_errors"] == []

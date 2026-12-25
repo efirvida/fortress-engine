@@ -934,7 +934,7 @@ Fortaleza es el primer mundo que valida el motor. No es el producto — es la pr
 ### 3.1 Estructura de Archivos
 
 ```
-worlds/fortaleza/
+fortress-games/fortaleza/
 ├── world.yaml                    # Metadatos globales, idioma, configuración de plugins, lista de episodios
 ├── episodes/
 │   ├── episode-01.yaml           # Parte I: goal, carry_over, configuración
@@ -1198,7 +1198,7 @@ El motor debe cumplir tres contratos con la obra original:
 
 #### 1. El walkthrough debe ser ejecutable
 
-Cada comando documentado en `worlds/fortaleza/walkthrough-1.txt` y `walkthrough-2.txt` debe producir el mismo resultado en el motor que en el original. Esto incluye:
+Cada comando documentado en `fortress-games/fortaleza/walkthrough-1.txt` y `walkthrough-2.txt` debe producir el mismo resultado en el motor que en el original. Esto incluye:
 
 - Moverse entre las 88 habitaciones usando las mismas puertas y contraseñas.
 - Resolver los 93 puzles con las mismas secuencias de acciones.
@@ -1207,7 +1207,7 @@ Cada comando documentado en `worlds/fortaleza/walkthrough-1.txt` y `walkthrough-
 
 #### 2. Cada puzzle debe ser resoluble
 
-Cada puzzle documentado en `docs/04-puzzles.md` debe ser resoluble con las mismas acciones que en el original. Las dependencias entre puzles (documentadas en `docs/10-puzzle-dependencies.md`) deben preservarse.
+Cada puzzle documentado en `fortress-games/fortaleza/docs/04-puzzles.md` debe ser resoluble con las mismas acciones que en el original. Las dependencias entre puzles (documentadas en `fortress-games/fortaleza/docs/10-puzzle-dependencies.md`) deben preservarse.
 
 #### 3. Las ~22,000 palabras de texto deben preservarse exactamente
 
@@ -1226,7 +1226,7 @@ Cada palabra del texto original —descripciones de habitaciones, diálogos de N
 | **Palabras de texto** | ~11,000 | ~11,000 | ~22,000 |
 | **Episodios** | 1 (episode-01) | 1 (episode-02, secuencial) | 2 |
 
-Nota sobre la estimación de Hiper-Aristas: cada puzzle se descompone en múltiples acciones (dar, interrogar con/sin regalo, matar con/sin arma correcta, romper, tomar, dejar). La estimación original era ~450; las acciones genéricas con comodín (`target: "*"`, `@anchor`) la reducen mucho. La fidelidad la verifica `tests/original/` y la partida completa, `test_fortaleza_game.py`.
+Nota sobre la estimación de Hiper-Aristas: cada puzzle se descompone en múltiples acciones (dar, interrogar con/sin regalo, matar con/sin arma correcta, romper, tomar, dejar). La estimación original era ~450; las acciones genéricas con comodín (`target: "*"`, `@anchor`) la reducen mucho. La fidelidad la verifica `fortress-games/fortaleza/tests/` y la partida completa, `test_fortaleza_game.py`.
 
 ---
 
@@ -1476,11 +1476,11 @@ El TDD ya existe (`tdd.md`) y resolvió la mayoría de las decisiones que este G
 | `prd.md` | Product Requirements Document v2.0 |
 | `docs/12-engine-gap-analysis.md` | Análisis de brechas entre PRD y Fortaleza; resolvió los gaps CRÍTICOS |
 | `docs/13-event-system.md` | Diseño del sistema de eventos: bus síncrono, taxonomía, contratos |
-| `docs/06-mechanics.md` | Mecánicas del juego original (inventario, combate, movimiento, guardado) |
-| `docs/08-room-graph.md` | Grafo completo de conexiones entre las 88 habitaciones |
-| `docs/09-walkthrough.md` | Walkthrough completo comando por comando (ambas partes) |
-| `docs/04-puzzles.md` | Los 93 puzles con mecánicas y soluciones |
-| `docs/10-puzzle-dependencies.md` | Grafo de dependencias entre puzles |
+| `fortress-games/fortaleza/docs/06-mechanics.md` | Mecánicas del juego original (inventario, combate, movimiento, guardado) |
+| `fortress-games/fortaleza/docs/08-room-graph.md` | Grafo completo de conexiones entre las 88 habitaciones |
+| `fortress-games/fortaleza/docs/09-walkthrough.md` | Walkthrough completo comando por comando (ambas partes) |
+| `fortress-games/fortaleza/docs/04-puzzles.md` | Los 93 puzles con mecánicas y soluciones |
+| `fortress-games/fortaleza/docs/10-puzzle-dependencies.md` | Grafo de dependencias entre puzles |
 
 ---
 

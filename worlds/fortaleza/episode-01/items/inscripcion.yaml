@@ -1,9 +1,0 @@
-entity_id: inscripcion
-type: item
-name: Inscripción
-components:
-  position: 2
-  description: 'Dice: "Cuando hayas llegado casi al final, tendrás que regresar, a no ser que hayas
-    hablado con el murciélago.'
-  weight: 10
-spatial_anchor: sala_de_juegos

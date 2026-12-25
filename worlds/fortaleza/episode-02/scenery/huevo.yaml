@@ -1,9 +1,0 @@
-entity_id: huevo
-type: scenery
-name: Huevo
-components:
-  position: 2
-  description: Por el tamaño debe ser el huevo de un dinosaurio. Y de uno grande.
-  portable: false
-  breakable: true
-spatial_anchor: comedor

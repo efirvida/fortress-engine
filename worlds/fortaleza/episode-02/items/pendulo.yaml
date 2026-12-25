@@ -1,8 +1,0 @@
-entity_id: pendulo
-type: item
-name: Péndulo
-components:
-  position: 3
-  description: El péndulo oscila levemente, colgado de un punto invisible del espacio.
-  weight: 3
-spatial_anchor: choza_del_sabio

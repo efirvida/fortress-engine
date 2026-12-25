@@ -1,8 +1,0 @@
-entity_id: maquina_tiempo
-type: item
-name: Máquina del tiempo
-components:
-  position: 3
-  description: Es muy parecida a una máquina de moler carne.
-  weight: 3
-spatial_anchor: laboratorio_de_la_bestia

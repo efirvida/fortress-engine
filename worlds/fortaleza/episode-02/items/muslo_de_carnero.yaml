@@ -1,8 +1,0 @@
-entity_id: muslo_de_carnero
-type: item
-name: Muslo de carnero
-components:
-  position: 2
-  description: Más bien parece el muslo de una persona.
-  weight: 10
-spatial_anchor: cocina

@@ -1,8 +1,0 @@
-entity_id: rosa
-type: item
-name: Rosa
-components:
-  position: 1
-  description: Es más hermosa que todas las doncellas que usted no ha visto.
-  weight: 1
-spatial_anchor: sala_de_banos

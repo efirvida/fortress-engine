@@ -1,8 +1,0 @@
-entity_id: grabado
-type: item
-name: Grabado
-components:
-  position: 3
-  description: En el grabado está usted, hablando con una muchacha.
-  weight: 3
-spatial_anchor: cuarto_del_guerrero

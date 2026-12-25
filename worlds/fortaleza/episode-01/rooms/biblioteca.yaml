@@ -1,5 +1,0 @@
-entity_id: biblioteca
-type: room
-name: la Biblioteca
-components:
-  description: Hay miles de libros en este lugar. Todos tienen alguna hoja marcada con una servilleta.

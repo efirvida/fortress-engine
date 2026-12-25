@@ -4,7 +4,7 @@
 
 **Python 3.11+** interactive fiction engine. `src/` layout (PEP 517), package name `fortress-engine`.
 
-Version 1.0.0 is released. **The project is the engine; each game is a world** in `worlds/` (Fortaleza is one of them). Implementation follows the docs; see the Testing hard gate below.
+Version 1.0.0 is released. **The project is the engine; each game is a world.** The games (La Fortaleza, Zork) live in the [fortress-games](https://github.com/efirvida/fortress-games) repository; `worlds/` has only the small ones that explain and test the engine. Implementation follows the docs; see the Testing hard gate below.
 
 ## World or engine? (MANDATORY)
 
@@ -12,7 +12,7 @@ The engine is a grammar. A world defines its own words, verbs, actions, puzzles,
 
 **Adding a game**
 
-1. Create `worlds/<game>/` and write everything there. Do not touch `src/`.
+1. Create `<game>/` in the `fortress-games` repository and write everything there, with its licence, tests and `tui/`. Do not touch `src/`.
 2. When something does not work, first ask whether the world declared it. A missing word or rule is **not** an engine limit.
 3. To claim an engine limit, prove it: a tiny world, the real parser, and no way to write it. Check the "Qué falta hoy" table in §1.3 first. Never state a limit from a single failed attempt.
 
@@ -26,13 +26,13 @@ The engine is a grammar. A world defines its own words, verbs, actions, puzzles,
 - `validate` checks it; its state lives in `WorldState` (save, undo, replay); the solver and audit understand it or say they do not.
 - Test it in a tiny world that is not the game that asked for it. Update §1.3 in the same commit, removing the row from the table.
 
-**Porting a published game**: keep the original as a referee under `tests/` and compare command by command; never run the original's code inside the engine. `credits` in `world.yaml` names its authors and licence, says the rights stay with them, and lists what differs from the original. See `docs/16-zork-port.md`.
+**Porting a published game**: keep the original as a referee under the `tests/` of the game and compare command by command; never run the original's code inside the engine. `credits` in `world.yaml` names its authors and licence, says the rights stay with them, and lists what differs from the original. What the engine can do is corrected, not explained as a difference. See `zork/docs/16-zork-port.md` there.
 
 ## Quick commands
 
 ```bash
-pip install -e ".[dev]"          # dev install with pytest + Alembic
-pytest                           # run all tests (tests/ mirroring src/)
+uv sync --extra dev               # or: pip install -e ".[dev]"
+uv run pytest                    # run all tests (tests/ mirroring src/)
 pytest -n auto                   # the same, one process per core
 pytest tests/test_engine/        # single package
 pytest -k "test_operators"      # single test pattern
@@ -63,7 +63,7 @@ Implementation authority lives in three Spanish docs. Read them before writing c
 
 The TDD's class names are **suggestions** — you can rename them, but preserve the architecture, public interfaces, and separation of responsibilities.
 
-The files `docs/01-*.md` to `docs/11-*.md` contain the analysis of the original Fortaleza game (88 rooms, 120+ items, 50 NPCs, 93 puzzles, 37 verbs, walkthrough). `docs/original-source/` preserves the Turbo Pascal source as reference — it's not part of this engine.
+The analysis of the original Fortaleza game and its Turbo Pascal source are in `fortaleza/docs/` of `fortress-games`.
 
 ## Architecture constants
 
@@ -95,4 +95,4 @@ Core: `pyyaml>=6.0`, `pydantic>=2.0`, `sqlalchemy>=2.0`. Dev extras: `pytest>=8.
 - Don't serialize Pydantic models into the event log — convert to plain dicts first.
 - Don't log narrative events (`action_output`, `entity_entered`) to the event sourcing log. Only events with `has_effects: true`.
 - Don't write game logic as conditionals. Every action must be a HyperEdge with a Clique.
-- Don't edit `docs/original-source/` files — they're preserved as-is for reference.
+- Don't add games here, nor tests that need one: write a tiny world.

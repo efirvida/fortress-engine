@@ -1,9 +1,0 @@
-- macro_edge_id: me_sala_de_armas_puerta
-  open: false
-  position: 6
-  from_anchor: sala_de_armas
-  to_anchor: cuarto_del_guerrero
-  direction: unidirectional
-  passage_name: Puerta
-  passage_description: Está en el techo.
-  crossing_text: Usted regresa al cuarto del guerrero.

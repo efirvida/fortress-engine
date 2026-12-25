@@ -1,8 +1,0 @@
-entity_id: saltador
-type: item
-name: Saltador
-components:
-  position: 2
-  description: Es un tronco de abeto con un resorte en el extremo inferior.
-  weight: 7
-spatial_anchor: cuarto_de_juguetes

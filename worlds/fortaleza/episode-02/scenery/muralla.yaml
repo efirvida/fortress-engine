@@ -1,9 +1,0 @@
-entity_id: muralla
-type: scenery
-name: Muralla
-components:
-  position: 2
-  description: Al lado de esta, la Gran Muralla China es el juego de un niño en la arena.
-  portable: false
-  breakable: true
-spatial_anchor: otra_orilla_del_rio_negro

@@ -1,6 +1,0 @@
-entity_id: sala_de_juegos
-type: room
-name: la Sala de juegos
-components:
-  description: Usted trata de imagainar cómo eran los juegos del salón. Hay doce mesas y cada una
-    tiene doce erizos.

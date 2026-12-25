@@ -1,8 +1,0 @@
-entity_id: martillo
-type: item
-name: Martillo
-components:
-  position: 1
-  description: Tiene dos mangos y tres cabezas.
-  weight: 2
-spatial_anchor: sala_de_la_arana

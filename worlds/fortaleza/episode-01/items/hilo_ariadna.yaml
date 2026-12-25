@@ -1,8 +1,0 @@
-entity_id: hilo_ariadna
-type: item
-name: Hilo de Ariadna
-components:
-  position: 5
-  description: Debe tener varios kilómetros de largo.
-  weight: 1
-spatial_anchor: sala_de_juegos

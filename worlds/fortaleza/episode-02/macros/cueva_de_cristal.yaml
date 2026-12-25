@@ -1,8 +1,0 @@
-- macro_edge_id: me_cueva_de_cristal_grieta
-  position: 0
-  from_anchor: cueva_de_cristal
-  to_anchor: fondo_del_lago
-  direction: unidirectional
-  passage_name: Grieta
-  passage_description: Es la salida de la Cueva de Cristal.
-  crossing_text: Usted sale de la Cueva de Cristal.

@@ -1,8 +1,0 @@
-entity_id: cigarro
-type: item
-name: Cigarro
-components:
-  position: 3
-  description: Está encendido.
-  weight: 1
-spatial_anchor: sala_de_infusiones

@@ -1,9 +1,0 @@
-entity_id: retrato
-type: item
-name: Retrato
-components:
-  position: 3
-  description: 'Es de Hitchcock (un anacronismo). Usted recuerda instintivamente algunas películas
-    que le erizaron la piel: Psicosis, Vértigo y Los treinta y nueve escalones.'
-  weight: 1
-spatial_anchor: salon_de_recepciones

@@ -1,8 +1,0 @@
-entity_id: botella_de_vino
-type: item
-name: Botella de vino
-components:
-  position: 2
-  description: Parece una botella de agua sucia.
-  weight: 3
-spatial_anchor: cuarto_del_lenador

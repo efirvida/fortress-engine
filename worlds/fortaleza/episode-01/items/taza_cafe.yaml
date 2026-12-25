@@ -1,8 +1,0 @@
-entity_id: taza_cafe
-type: item
-name: Taza de café
-components:
-  position: 2
-  description: Humea.
-  weight: 1
-spatial_anchor: sala_de_infusiones

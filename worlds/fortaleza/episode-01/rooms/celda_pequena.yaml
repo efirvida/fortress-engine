@@ -1,5 +1,0 @@
-entity_id: celda_pequena
-type: room
-name: celda pequeña
-components:
-  description: No hay forma alguna de salir.

@@ -28,3 +28,6 @@ Thumbs.db
 .coverage
 htmlcov/
 coverage.json
+
+# A library: whoever uses it chooses the versions.
+uv.lock

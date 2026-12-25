@@ -1,8 +1,0 @@
-entity_id: arco
-type: item
-name: Arco
-components:
-  position: 2
-  description: Es el arco de Odiseo.
-  weight: 5
-spatial_anchor: sala_de_armas

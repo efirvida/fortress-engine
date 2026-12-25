@@ -1,8 +1,0 @@
-entity_id: esqueleto_de_murcielago
-type: item
-name: Esqueleto de Murciélago
-components:
-  position: 3
-  description: Usted se alegra de que sea solo el esqueleto. Mide tres metros de ala a ala.
-  weight: 7
-spatial_anchor: catacumbas
