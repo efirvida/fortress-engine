@@ -50,6 +50,7 @@ ANCHOR = "@anchor"  # where the subject is
 TARGET = "@target"  # the entity the command acts on (actions only)
 CONTEXT = "@context"  # who else the command names (actions only)
 INSTRUMENT = "@instrument"  # what the command is done with (actions only)
+SUBJECT = "@subject"  # who was told to do it, or the protagonist (actions only)
 # In operators ANCHOR is always the protagonist's place; this one, the subject's.
 SUBJECT_ANCHOR = "@subject_anchor"  # rules of the turn only
 

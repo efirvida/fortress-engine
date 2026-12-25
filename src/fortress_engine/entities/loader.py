@@ -249,6 +249,10 @@ class VocabularyYAML(BaseModel):
     ``repeat_words`` alone give the last one again, and ``pronouns`` stand
     for the last thing a command was about.  ``conjunctions`` join several
     things for the same verb.
+
+    Orders to others: a name before one of ``address_marks``, or between one
+    of ``address_verbs`` and a mark or one of its own words, is who has to do
+    the rest.
     """
     model_config = ConfigDict(extra="forbid")
 
@@ -275,6 +279,15 @@ class VocabularyYAML(BaseModel):
     repeat_words: list[str] = []
     pronouns: list[str] = []
     conjunctions: list[str] = []
+    address_marks: list[str] = []
+    address_verbs: dict[str, list[str]] = {}
+
+    @model_validator(mode="after")
+    def _address_verbs_exist(self) -> VocabularyYAML:
+        unknown = set(self.address_verbs) - set(self.verbs)
+        if unknown:
+            raise ValueError(f"unknown address verbs: {sorted(unknown)}")
+        return self
 
     @model_validator(mode="after")
     def _pronouns_are_heard(self) -> VocabularyYAML:
@@ -335,6 +348,8 @@ class Vocabulary:
     repeat_words: list[str] = dc_field(default_factory=list)
     pronouns: list[str] = dc_field(default_factory=list)
     conjunctions: list[str] = dc_field(default_factory=list)
+    address_marks: list[str] = dc_field(default_factory=list)
+    address_verbs: dict[str, list[str]] = dc_field(default_factory=dict)
 
 
 # ---------------------------------------------------------------------------
@@ -632,6 +647,8 @@ class EntityLoader:
             repeat_words=list(v.repeat_words),
             pronouns=list(v.pronouns),
             conjunctions=list(v.conjunctions),
+            address_marks=list(v.address_marks),
+            address_verbs={k: list(w) for k, w in v.address_verbs.items()},
         )
 
     # -------------------------------------------------------------------
