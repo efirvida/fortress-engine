@@ -4,7 +4,29 @@
 
 **Python 3.11+** interactive fiction engine. `src/` layout (PEP 517), package name `fortress-engine`.
 
-The engine-core foundation is implemented (entity model, event system, world state, 5 atomic operators, dual graph, goal evaluator, world loader, turn orchestrator, episode manager) with tests at >99% branch coverage. Implementation follows the docs; see the Testing hard gate below.
+Version 1.0.0 is released. **The project is the engine; each game is a world** in `worlds/` (Fortaleza is one of them). Implementation follows the docs; see the Testing hard gate below.
+
+## World or engine? (MANDATORY)
+
+The engine is a grammar. A world defines its own words, verbs, actions, puzzles, gates, links, texts and language in YAML. The normative rules are A1–A6 in `docs/tdd.md` §1.3; read them before adding a game or touching `src/`.
+
+**Adding a game**
+
+1. Create `worlds/<game>/` and write everything there. Do not touch `src/`.
+2. When something does not work, first ask whether the world declared it. A missing word or rule is **not** an engine limit.
+3. To claim an engine limit, prove it: a tiny world, the real parser, and no way to write it. Check the "Qué falta hoy" table in §1.3 first. Never state a limit from a single failed attempt.
+
+**Where a change goes** — the first that works: world data → shared library (`stdlib/`) → parser or narrator plugin → engine.
+
+**Extending the engine** — only when it cannot be expressed, or the same rule must be repeated for every thing in the world:
+
+- Take the smallest piece: an existing role where it is not accepted yet, then a parameter, a condition, a vocabulary option, new state. Never a sixth operator.
+- Name and explain it without mentioning any game. If you cannot, it belongs to the world.
+- Optional, and off by default: existing worlds and their tests stay unchanged.
+- `validate` checks it; its state lives in `WorldState` (save, undo, replay); the solver and audit understand it or say they do not.
+- Test it in a tiny world that is not the game that asked for it. Update §1.3 in the same commit, removing the row from the table.
+
+**Porting a published game**: keep the original as a referee under `tests/` and compare command by command; never run the original's code inside the engine. See `docs/16-zork-port.md`.
 
 ## Quick commands
 
@@ -15,7 +37,7 @@ pytest tests/test_engine/        # single package
 pytest -k "test_operators"      # single test pattern
 ```
 
-There is no CI, no lint/typecheck config, no codegen, and no database yet. Alembic is installed but not initialized (MVP uses `Base.metadata.create_all`).
+CI runs the tests and the coverage gate on every pull request. There is no lint/typecheck config and no codegen. Saved games use SQLite through SQLAlchemy (`Base.metadata.create_all`); Alembic is installed but not initialized.
 
 ## Testing hard gate (MANDATORY — whole project)
 
@@ -40,7 +62,7 @@ Implementation authority lives in three Spanish docs. Read them before writing c
 
 The TDD's class names are **suggestions** — you can rename them, but preserve the architecture, public interfaces, and separation of responsibilities.
 
-The `docs/01-11/` directory contains complete analysis of the original Fortaleza game (88 rooms, 120+ items, 50 NPCs, 93 puzzles, 37 verbs, walkthrough). `docs/original-source/` preserves the Turbo Pascal source as reference — it's not part of this engine.
+The files `docs/01-*.md` to `docs/11-*.md` contain the analysis of the original Fortaleza game (88 rooms, 120+ items, 50 NPCs, 93 puzzles, 37 verbs, walkthrough). `docs/original-source/` preserves the Turbo Pascal source as reference — it's not part of this engine.
 
 ## Architecture constants
 
@@ -51,12 +73,12 @@ These are hard design constraints. Do NOT violate them:
 3. **Engine is strictly single-threaded, synchronous** for v1.0.
 4. **Events are synchronous Observer pattern** (`EventBus`). No async, no callbacks.
 5. **Persistence is Event Sourcing**, not state snapshots. Only state-changing actions are logged; narration events are derivable from state. Snapshots are performance caches, never the source of truth.
-6. **Five atomic operators** compose ALL world logic: `TRANSFER`, `TRANSFORM`, `COMBINE`, `FLAG`, `TELEPORT`. No world-specific logic enters the engine.
+6. **Five atomic operators** compose ALL world logic: `TRANSFER`, `TRANSFORM`, `COMBINE`, `FLAG`, `TELEPORT`. No world-specific logic enters the engine. Their parameters may grow (§1.3, A3); their number may not.
 7. **Plugins are loaded via `importlib.metadata.entry_points`**, never hardcoded imports. Parser and narrator must be swappable.
 
 ## Code conventions
 
-- **Code identifiers (classes, methods, variables) in English.** YAML data and in-game text in Spanish.
+- **Code identifiers (classes, methods, variables) in English.** YAML data and in-game text in the language of each world.
 - **No entity type inheritance.** Entity behavior comes from components + HyperEdges, not class hierarchy. The engine is **entity-agnostic**: `Entity.type` is an opaque string owned by the world creator (e.g. `"item"`, `"room"`, `"npc"`). The engine MUST NOT validate, enumerate, or branch on entity types. World-type names like `"room"`/`"item"`/`"npc"` never appear in engine contracts — the engine's spatial vocabulary is `spatial_anchor`/`anchor` (see `add_anchor`, `from_anchor`/`to_anchor`, `start_anchor`).
 - `spatial_anchor == None` means "destroyed" or "in limbo" (see Limbo Room pattern, PRD 4.3).
 - Special clique values: `subject == "player"` resolves to `active_protagonist_id` at runtime. `target == "*"` and `instrument == "*"` are wildcards matching any entity of the expected type in the current anchor or inventory.

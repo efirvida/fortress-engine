@@ -27,7 +27,61 @@ Este documento define **cómo** se implementa el Motor de Grafo Semántico. Es e
 - Todas las firmas de métodos usan type hints de Python (PEP 484).
 - Las clases de datos del núcleo del motor usan `@dataclass` de stdlib. Pydantic se reserva exclusivamente para validación de archivos YAML durante la carga del mundo.
 - Los ejemplos de código asumen Python 3.11+.
-- El código del motor se escribe en inglés (nombres de clases, métodos, variables). Los datos del mundo (YAML) y el texto del juego están en español.
+- El código del motor se escribe en inglés (nombres de clases, métodos, variables). Los datos del mundo (YAML) y el texto del juego están en el idioma de ese mundo.
+
+### 1.3 El mundo y el motor (normativo)
+
+El motor es una **gramática**; cada juego la usa para decir lo que quiera. Un juego nuevo es una carpeta en `worlds/`, no un cambio en `src/`.
+
+| Capa | Qué decide | Dónde vive |
+|---|---|---|
+| **Mundo** | Palabras y verbos, acciones, acertijos, puertas, enlaces, textos, idioma, metas | YAML en `worlds/<juego>/` |
+| **Biblioteca** | Reglas que varios mundos repiten; son datos y nadie está obligado a usarlas | `stdlib/`, `imports` (§3.2) |
+| **Plugins** | Cómo se convierte lo escrito en un comando y un evento en texto | Parser y narrador (§9) |
+| **Motor** | Qué se puede *expresar*: papeles, condiciones, operadores, eventos, turnos, partidas | `engine/`, `entities/`, `persistence/` |
+
+El motor no sabe qué significa ningún verbo. Una regla tiene dos mitades, y el mundo escribe las dos: **cuándo** (la clique y `when`) y **qué cambia** (los operadores).
+
+**A1 — No declarado no es imposible.** Que un comando falle porque el mundo no define la palabra o la regla no es un límite del motor. Solo hay un límite cuando no existe forma de escribirlo, y eso se demuestra con un mundo diminuto y el parser real.
+
+**A2 — Dónde va cada cosa.** Se elige la primera que sirva:
+
+1. **Datos del mundo.** Una regla, una palabra, un mensaje.
+2. **Biblioteca**, si es la misma regla en varios mundos.
+3. **Plugin**, si solo cambia cómo se lee o cómo se cuenta.
+4. **Motor**, si no se puede expresar, o si obliga a repetir la misma regla por cada cosa del mundo.
+
+**A3 — Cómo se amplía el motor.** Con la pieza más pequeña, en este orden: usar un papel que ya existe donde aún no se admite; un parámetro nuevo; una condición nueva; una opción del vocabulario; un dato nuevo del estado. Los cinco operadores no aumentan.
+
+**A4 — Los papeles son simétricos.** Un papel que se puede consultar en una condición (`player`, `@anchor`, `@target`, `@context`) debería poder usarse en un operador. Donde no sea así, falta una pieza (tabla de abajo).
+
+**A5 — Toda ampliación cumple esto:**
+
+- Su nombre y su explicación no mencionan ningún juego ni nada de él. Si no se puede explicar sin nombrarlo, pertenece al mundo.
+- Es opcional, y sin declararla todo sigue como antes: los mundos que existen y sus pruebas no cambian.
+- `validate` la comprueba y rechaza lo mal escrito.
+- Si guarda algo, vive en `WorldState`: se serializa, se deshace y se reconstruye desde el log.
+- Los robots (`solve`, el explorador, `audit-graph`) la entienden o la declaran no soportada.
+- Se prueba en un mundo diminuto que **no** es el juego que la pidió, y se documenta aquí en el mismo commit.
+
+**A6 — Señales de que se está rompiendo la arquitectura:** un nombre propio, un verbo concreto o un `Entity.type` en una decisión del motor; una opción que solo entiende un juego; un sexto operador; ejecutar código del mundo.
+
+#### Qué falta hoy
+
+Comprobado con mundos diminutos sobre la versión 1.0.0. Al ampliar el motor se quita la fila.
+
+| Lo que no se puede expresar | Mientras tanto | Pieza que falta |
+|---|---|---|
+| Un efecto sobre la otra cosa nombrada (`mete X en Y`, para cualquier Y) | Una regla por cada Y | `@context` en los operadores |
+| Ver o alcanzar lo que hay dentro de algo | Nada | Contenedores abiertos en la percepción y el alcance |
+| Un verbo de varias palabras (`turn on` distinto de `turn off`) | Declararlas como preposiciones, sin distinguirlas | Verbos con partícula en el vocabulario |
+| Cruzar un pasaje diciendo solo su nombre (`south`) | Un verbo con `TELEPORT`, que se salta las condiciones del pasaje | Nombres de pasaje como orden |
+| Varias cosas en una orden, `it`, repetir, encadenar | `todo` sí se puede | Trabajo del parser |
+| Azar | Nada | Azar con semilla en `WorldState` (issue 96) |
+| Lo que se percibe a oscuras | Reglas que cambian la descripción; las cosas se siguen pudiendo tocar | Condición de percepción del lugar |
+| Dar órdenes a otro (`robot, go south`) | Cambiar de protagonista | Destinatario del comando |
+
+**Deuda conocida.** Dos restos de Fortaleza siguen en el código y no deben imitarse: `percent_of_rest` en `progress_shown`, que es su manera particular de contar el avance, y el vocabulario por defecto del parser clásico, que es el suyo.
 
 ---
 
