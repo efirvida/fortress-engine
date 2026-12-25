@@ -245,7 +245,8 @@ class VocabularyYAML(BaseModel):
 
     Several orders at once: ``order_separators`` part them,
     ``repeat_words`` alone give the last one again, and ``pronouns`` stand
-    for the last thing a command was about.
+    for the last thing a command was about.  ``conjunctions`` join several
+    things for the same verb.
     """
     model_config = ConfigDict(extra="forbid")
 
@@ -271,6 +272,7 @@ class VocabularyYAML(BaseModel):
     order_separators: list[str] = []
     repeat_words: list[str] = []
     pronouns: list[str] = []
+    conjunctions: list[str] = []
 
     @model_validator(mode="after")
     def _pronouns_are_heard(self) -> VocabularyYAML:
@@ -330,6 +332,7 @@ class Vocabulary:
     order_separators: list[str] = dc_field(default_factory=list)
     repeat_words: list[str] = dc_field(default_factory=list)
     pronouns: list[str] = dc_field(default_factory=list)
+    conjunctions: list[str] = dc_field(default_factory=list)
 
 
 # ---------------------------------------------------------------------------
@@ -620,6 +623,7 @@ class EntityLoader:
             order_separators=list(v.order_separators),
             repeat_words=list(v.repeat_words),
             pronouns=list(v.pronouns),
+            conjunctions=list(v.conjunctions),
         )
 
     # -------------------------------------------------------------------

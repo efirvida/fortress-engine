@@ -73,7 +73,7 @@ Comprobado con mundos diminutos sobre la versión 1.0.0. Al ampliar el motor se 
 | Lo que no se puede expresar | Mientras tanto | Pieza que falta |
 |---|---|---|
 | Ver lo que hay dentro de algo sin poder tocarlo (una urna de cristal) | Nada | Un componente como `reach_inside`, solo para ver |
-| Varias cosas en una orden (`take lamp and sword`) | `todo` sí se puede | Un turno sobre varias cosas |
+| Excluir cosas de «todo» (`take all but sack`) | Nombrar las que sí | Palabras de excepción en el parser |
 | Azar | Nada | Azar con semilla en `WorldState` (issue 96) |
 | Dar órdenes a otro (`robot, go south`) | Cambiar de protagonista | Destinatario del comando |
 
@@ -1847,6 +1847,8 @@ class ClassicParser(ParserInterface):
 - `order_separators` (`[luego, "."]`) parte lo escrito en varias órdenes, un turno cada una. Si una falla o acaba el juego, las demás no se dan.
 - `repeat_words` (`[otra vez]`), solas, dan otra vez la última orden.
 - `pronouns` (`[lo, la]`) son la última cosa que fue objeto de un comando (`PerceptionView.mentioned`), si sigue al alcance. Ni ella ni la última orden se guardan en la partida.
+- `conjunctions` (`[y, ","]`) unen varias cosas para un verbo: «toma la vela y la pala». El parser da un comando por cosa (`ParsedCommand.others`) y el motor los resuelve de uno en uno **en un solo turno**: cada uno con su regla y su respuesta (`vela: Tomada.`, plantilla `about_each`), aunque otro falle; las reglas `@tick` y la meta van una vez, al final. Una cosa cuyo nombre contiene la conjunción sigue siendo una. Solo une objetivos, y no pasajes.
+- **«Todo», cosa por cosa.** Si el mundo escribe reglas del verbo `@each <verbo>`, «todo» con ese verbo son las cosas al alcance que alguna acepta, primero lo último que se movió, y cada una se resuelve como arriba. Si no acepta ninguna, o no hay reglas, responde la regla con `@all`.
 - `directions`: `{norte: [n]}` hace que «norte» o «n», solos o tras un verbo de movimiento, sean cruzar el pasaje de ese nombre, con sus condiciones. Si no lo hay, la orden no nombra a nadie y una regla con `@absent` puede contestar.
 - El componente `aliases` de una cosa es la lista de sus otros nombres. El nombre exacto gana al alias exacto; dos cosas con el mismo alias en el mismo sitio son `ambiguous`.
 - `strip_speech`: también se quitan las stopwords de lo que se dice.
