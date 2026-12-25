@@ -331,7 +331,7 @@ class TemplateNarrator(NarratorInterface):
         if "candidates" in data:
             data = {**data, "candidates": ", ".join(data["candidates"])}
         key = f"error_output.{code}"
-        template = self._messages.get(key) or _FALLBACK_TEXT["error_output"]
+        template = self._messages.get(key, _FALLBACK_TEXT["error_output"])
         try:
             return template.format(**_with_capitals(data))
         except (KeyError, IndexError, ValueError):
@@ -377,7 +377,7 @@ class TemplateNarrator(NarratorInterface):
         code = event.payload.get("code", "")
         data = event.payload.get("data", {}) or {}
         key = f"system_message.{code}"
-        template = self._messages.get(key) or _FALLBACK_TEXT["system_message"]
+        template = self._messages.get(key, _FALLBACK_TEXT["system_message"])
         try:
             return template.format(**data)
         except (KeyError, IndexError, ValueError):
@@ -510,7 +510,7 @@ class TemplateNarrator(NarratorInterface):
         )
         payload = {**event.payload, "names": names, "places": places}
         key = "system_message.protagonists_listed"
-        template = self._messages.get(key) or _FALLBACK_TEXT["system_message"]
+        template = self._messages.get(key, _FALLBACK_TEXT["system_message"])
         try:
             return template.format(**payload).rstrip()
         except (KeyError, IndexError, ValueError):
@@ -521,7 +521,7 @@ class TemplateNarrator(NarratorInterface):
     ) -> str:
         """Render a system_message.<code> template from the event payload."""
         key = f"system_message.{code}"
-        template = self._messages.get(key) or _FALLBACK_TEXT["system_message"]
+        template = self._messages.get(key, _FALLBACK_TEXT["system_message"])
         data = payload if payload is not None else event.payload
         try:
             return template.format(**_with_capitals(data))

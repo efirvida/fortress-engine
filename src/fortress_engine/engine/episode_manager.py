@@ -65,6 +65,10 @@ class EpisodeManager:
         """Return the hints of *episode_id*, in the order to try them."""
         return self._episodes[episode_id].hints
 
+    def full_progress(self, episode_id: str) -> int | None:
+        """Return how many places *episode_id* counts as all, if it says so."""
+        return self._episodes[episode_id].full_progress
+
     def start_episode(self, episode_id: str, state: WorldState) -> DualGraphEngine:
         """Enter the episode and announce it.
 

@@ -89,6 +89,7 @@ class EpisodeYAML(BaseModel):
     goal: GoalConditionsYAML
     carry_over: CarryOverYAML
     hints: list[HintYAML] = []
+    full_progress: int | None = Field(default=None, ge=1)
 
 
 class PluginConfigYAML(BaseModel):
@@ -259,6 +260,10 @@ class VocabularyYAML(BaseModel):
     Orders to others: a name before one of ``address_marks``, or between one
     of ``address_verbs`` and a mark or one of its own words, is who has to do
     the rest.
+
+    With ``loose_orders`` the first word that means something is the order:
+    the ``stopwords`` before it do not count, nor does what follows a system
+    command.
     """
     model_config = ConfigDict(extra="forbid")
 
@@ -288,6 +293,7 @@ class VocabularyYAML(BaseModel):
     except_words: list[str] = []
     address_marks: list[str] = []
     address_verbs: dict[str, list[str]] = {}
+    loose_orders: bool = False
 
     @model_validator(mode="after")
     def _address_verbs_exist(self) -> VocabularyYAML:
@@ -358,6 +364,7 @@ class Vocabulary:
     except_words: list[str] = dc_field(default_factory=list)
     address_marks: list[str] = dc_field(default_factory=list)
     address_verbs: dict[str, list[str]] = dc_field(default_factory=dict)
+    loose_orders: bool = False
 
 
 # ---------------------------------------------------------------------------
@@ -421,6 +428,7 @@ def _episode_from_model(m: EpisodeYAML) -> Episode:
             Hint(list(h.texts), [_goal_item_from_dict(item) for item in h.when])
             for h in m.hints
         ],
+        full_progress=m.full_progress,
     )
 
 
@@ -685,6 +693,7 @@ class EntityLoader:
             except_words=list(v.except_words),
             address_marks=list(v.address_marks),
             address_verbs={k: list(w) for k, w in v.address_verbs.items()},
+            loose_orders=v.loose_orders,
         )
 
     # -------------------------------------------------------------------

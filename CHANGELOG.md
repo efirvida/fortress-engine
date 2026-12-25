@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+- `full_progress`: an episode may say how many visited places make 100 %. It replaces
+  `percent_of_rest`, the way one game had to count, which is gone from `progress_shown`.
+- `loose_orders`: the stopwords before an order do not count, nor what follows a system
+  command («inventory lamp»).
+- What is said begins at the first speech marker written, whatever their order in the
+  vocabulary, and a second «with» is part of the phrase the first one opens.
+- With `name_choice: first`, the other side of a passage that opens is the first thing
+  there that fits what was said, as it is on this side.
+- A message that a world leaves empty says nothing, instead of the fallback text.
 - The games are now in their own repository, `fortress-games`: La Fortaleza, and Zork
   I, II and III as one adventure. Here stay the worlds that explain and test the engine.
 - `credits` in `world.yaml`: whose the game is, shown before its first text.

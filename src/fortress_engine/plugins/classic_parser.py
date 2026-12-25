@@ -229,6 +229,7 @@ class ClassicParser(ParserInterface):
         self._strip_speech: bool = vocab_dict.get("strip_speech", False)
 
         # Which of several fitting names is meant, and where each verb looks.
+        self._loose_orders: bool = vocab_dict.get("loose_orders", False)
         self._takes_first: bool = vocab_dict.get("name_choice") == "first"
         self._scopes: dict[str, list[str]] = vocab_dict.get("scopes", {})
 
@@ -267,6 +268,8 @@ class ClassicParser(ParserInterface):
                 name = tokens[:len(tokens) - len(addressed[1])]
                 command = replace(command, then=" ".join([*name, command.then]))
             return command
+        while self._loose_orders and tokens and tokens[0] in self._stopwords:
+            tokens = tokens[1:]
         if not tokens:
             return ParsedCommand(
                 subject=view.protagonist_id,
@@ -290,17 +293,16 @@ class ClassicParser(ParserInterface):
         # --- Speech extraction ------------------------------------------
         spoken_text: str | None = None
 
-        # 5. Speech-marker scan: DICIENDO/RESPONDIENDO split remainder
+        # 5. The first speech marker (DICIENDO/RESPONDIENDO) opens what is said
         speaks = self._takes("speaking_verbs", verb)
-        for marker in self._speech_markers if speaks else ():
-            if marker in rest:
-                marker_idx = rest.index(marker)
-                after_marker = rest[marker_idx + 1:]
-                if self._strip_speech:
-                    after_marker = self._strip_stopwords(after_marker)
-                spoken_text = " ".join(after_marker) if after_marker else None
-                rest = rest[:marker_idx]
-                break
+        marks = (i for i, w in enumerate(rest) if w in self._speech_markers)
+        first = next(marks, None) if speaks else None
+        if first is not None:
+            said = rest[first + 1:]
+            if self._strip_speech:
+                said = self._strip_stopwords(said)
+            spoken_text = " ".join(said) or None
+            rest = rest[:first]
 
         # 6. Standalone speech verbs: whole remainder is text
         if verb in self._speech_verbs and spoken_text is None:
@@ -575,9 +577,8 @@ class ClassicParser(ParserInterface):
         A (and synonyms) route following tokens to context.
         The remaining tokens become the target phrase.
 
-        If A appears in instrument tokens, it's skipped (already consumed).
         Tokens are processed left-to-right; the first occurrence of a
-        preposition captures everything until the next preposition.
+        preposition captures everything until the other one.
         """
         target: list[str] = []
         instrument: list[str] = []
@@ -598,10 +599,9 @@ class ClassicParser(ParserInterface):
         while i < n:
             token = tokens[i]
             if token in with_words:
-                # Everything after CON until next preposition is instrument
+                # Everything after CON until A is instrument, another CON too
                 i += 1
-                while i < n and tokens[i] not in with_words \
-                      and tokens[i] not in to_words:
+                while i < n and tokens[i] not in to_words:
                     instrument.append(tokens[i])
                     i += 1
                 continue
@@ -785,4 +785,5 @@ def _vocabulary_to_dict(v: Vocabulary) -> dict:
         "except_words": list(v.except_words),
         "address_marks": list(v.address_marks),
         "address_verbs": {k: list(w) for k, w in v.address_verbs.items()},
+        "loose_orders": v.loose_orders,
     }

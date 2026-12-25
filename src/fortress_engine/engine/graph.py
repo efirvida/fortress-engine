@@ -521,6 +521,31 @@ class DualGraphEngine:
             ),
         )
 
+    def first_fitting(
+        self, anchor_id: str, said: str, state: WorldState
+    ) -> Entity | MacroEdge | None:
+        """Return the first thing listed in *anchor_id* that *said* fits.
+
+        The exact name first, then any with every word: what ``name_choice:
+        first`` does with the names of a command.
+        """
+        words = _passage_words(said)
+        named = [
+            (_passage_words(name), thing)
+            for thing in self.sight(anchor_id, state)
+            for name in (
+                (thing.passage_name,) if isinstance(thing, MacroEdge)
+                else (thing.name, *thing.components.get("aliases", ()))
+            )
+        ]
+        for name, thing in named:
+            if name == words:
+                return thing
+        for name, thing in named:
+            if set(words) <= set(name):
+                return thing
+        return None
+
     def iter_macro_edges(self) -> Iterator[MacroEdge]:
         """Yield every passage, grouped by origin in insertion order."""
         for edges in self._macro_edges.values():

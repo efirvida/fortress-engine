@@ -158,6 +158,7 @@ class Episode:
         goal: Victory conditions for this episode.
         carry_over: Rules for what carries to the next episode.
         hints: Help the player can ask for; the first that applies is given.
+        full_progress: How many visited places make 100 %; None = all.
     """
 
     id: str
@@ -169,3 +170,4 @@ class Episode:
     goal: GoalConditions
     carry_over: CarryOver
     hints: list[Hint] = field(default_factory=list)
+    full_progress: int | None = None
