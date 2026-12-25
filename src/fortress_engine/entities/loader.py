@@ -242,6 +242,10 @@ class VocabularyYAML(BaseModel):
     ``strip_speech`` drops the stopwords from it.  ``directions`` maps the
     name of a passage to the other words for it: any of them alone is moving
     that way, with the first of ``movement_verbs``.
+
+    Several orders at once: ``order_separators`` part them,
+    ``repeat_words`` alone give the last one again, and ``pronouns`` stand
+    for the last thing a command was about.
     """
     model_config = ConfigDict(extra="forbid")
 
@@ -264,6 +268,16 @@ class VocabularyYAML(BaseModel):
     recipient_verbs: list[str] = []
     strip_speech: bool = False
     directions: dict[str, list[str]] = {}
+    order_separators: list[str] = []
+    repeat_words: list[str] = []
+    pronouns: list[str] = []
+
+    @model_validator(mode="after")
+    def _pronouns_are_heard(self) -> VocabularyYAML:
+        lost = set(self.pronouns) & set(self.stopwords)
+        if lost:
+            raise ValueError(f"pronouns that are stopwords: {sorted(lost)}")
+        return self
 
     @model_validator(mode="after")
     def _directions_can_be_taken(self) -> VocabularyYAML:
@@ -313,6 +327,9 @@ class Vocabulary:
     recipient_verbs: list[str] = dc_field(default_factory=list)
     strip_speech: bool = False
     directions: dict[str, list[str]] = dc_field(default_factory=dict)
+    order_separators: list[str] = dc_field(default_factory=list)
+    repeat_words: list[str] = dc_field(default_factory=list)
+    pronouns: list[str] = dc_field(default_factory=list)
 
 
 # ---------------------------------------------------------------------------
@@ -600,6 +617,9 @@ class EntityLoader:
             recipient_verbs=list(v.recipient_verbs),
             strip_speech=v.strip_speech,
             directions={k: list(w) for k, w in v.directions.items()},
+            order_separators=list(v.order_separators),
+            repeat_words=list(v.repeat_words),
+            pronouns=list(v.pronouns),
         )
 
     # -------------------------------------------------------------------

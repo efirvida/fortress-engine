@@ -73,7 +73,7 @@ Comprobado con mundos diminutos sobre la versión 1.0.0. Al ampliar el motor se 
 | Lo que no se puede expresar | Mientras tanto | Pieza que falta |
 |---|---|---|
 | Ver lo que hay dentro de algo sin poder tocarlo (una urna de cristal) | Nada | Un componente como `reach_inside`, solo para ver |
-| Varias cosas en una orden, `it`, repetir, encadenar | `todo` sí se puede | Trabajo del parser |
+| Varias cosas en una orden (`take lamp and sword`) | `todo` sí se puede | Un turno sobre varias cosas |
 | Azar | Nada | Azar con semilla en `WorldState` (issue 96) |
 | Dar órdenes a otro (`robot, go south`) | Cambiar de protagonista | Destinatario del comando |
 
@@ -1844,6 +1844,9 @@ class ClassicParser(ParserInterface):
 - `scopes`: dónde busca cada verbo, `around` (el lugar) o `carried` (lo que se lleva). `@instrument` y `@context` lo dicen para esos papeles.
 - `speaking_verbs`, `instrument_verbs`, `recipient_verbs`: qué verbos aceptan palabras, un «con» o un «a». En los demás, eso es parte del nombre.
 - Un verbo puede tener varias palabras (`echar abajo`). Gana el más largo, y sus últimas palabras pueden cerrar la orden: «echar abajo la puerta» y «echar la puerta abajo».
+- `order_separators` (`[luego, "."]`) parte lo escrito en varias órdenes, un turno cada una. Si una falla o acaba el juego, las demás no se dan.
+- `repeat_words` (`[otra vez]`), solas, dan otra vez la última orden.
+- `pronouns` (`[lo, la]`) son la última cosa que fue objeto de un comando (`PerceptionView.mentioned`), si sigue al alcance. Ni ella ni la última orden se guardan en la partida.
 - `directions`: `{norte: [n]}` hace que «norte» o «n», solos o tras un verbo de movimiento, sean cruzar el pasaje de ese nombre, con sus condiciones. Si no lo hay, la orden no nombra a nadie y una regla con `@absent` puede contestar.
 - El componente `aliases` de una cosa es la lista de sus otros nombres. El nombre exacto gana al alias exacto; dos cosas con el mismo alias en el mismo sitio son `ambiguous`.
 - `strip_speech`: también se quitan las stopwords de lo que se dice.

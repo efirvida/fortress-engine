@@ -48,6 +48,7 @@ class PerceptionView:
             dark there are none, nor anything around.
         sight: Around and passages together, in the order they are listed.
         recent: The last texts the player read, oldest first.
+        mentioned: The last thing a command was about; it may be gone.
     """
 
     protagonist_id: str
@@ -58,6 +59,7 @@ class PerceptionView:
     passages: tuple[Percept, ...] = ()
     recent: tuple[str, ...] = ()
     sight: tuple[Percept, ...] = ()
+    mentioned: str | None = None
 
 
 def perceive(

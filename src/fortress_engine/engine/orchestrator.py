@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import re
 from collections import deque
+from collections.abc import Iterator
 from dataclasses import dataclass, replace
 from typing import TYPE_CHECKING, Any
 
@@ -184,6 +185,12 @@ class TurnOrchestrator:
         # The ambiguous command the next input may clear up (tdd.md §3.7).
         # With the names to choose from, by the value each one stands for.
         self._question: tuple[ParsedCommand, dict[str, str]] | None = None
+        # The last order given, to repeat it, and the last thing named by one:
+        # what a pronoun stands for.  Like the question, they are not saved.
+        self._last_order: str | None = None
+        self._mentioned: str | None = None
+        # True once the turn failed or ended the game.
+        self._interrupted = False
         # What the player read last; whoever shows the texts notes them here.
         self.recent: deque[str] = deque(maxlen=REMEMBERED_TEXTS)
         # How many turns can be undone; 0 takes the command away.
@@ -237,6 +244,36 @@ class TurnOrchestrator:
         self._episode_manager.graph = graph
 
     def execute_turn(self, raw_text: str) -> None:
+        """Run a turn for each order of *raw_text*, until one goes wrong."""
+        for order in self._orders(raw_text):
+            self._interrupted = False
+            self._take_turn(order)
+            if self._interrupted:
+                break
+
+    def _orders(self, raw_text: str) -> Iterator[str]:
+        """Yield the orders of *raw_text*, as the vocabulary splits them.
+
+        One that only asks to repeat is the last one given again.
+        """
+        words = self._vocabulary
+        orders = [raw_text]
+        if words is not None and words.order_separators:
+            splits = "|".join(
+                rf"\b{re.escape(word)}\b" if word.isalnum() else re.escape(word)
+                for word in words.order_separators
+            )
+            parts = re.split(splits, raw_text, flags=re.IGNORECASE)
+            orders = [part for part in parts if part.strip()] or orders
+        repeats = {w.lower() for w in words.repeat_words} if words else set()
+        for order in orders:
+            if order.strip().lower() in repeats:
+                order = self._last_order or order
+            else:
+                self._last_order = order
+            yield order
+
+    def _take_turn(self, raw_text: str) -> None:
         """Run one turn, remembering how to undo it if it changed anything."""
         if (
             not self.undo_levels
@@ -1017,9 +1054,12 @@ class TurnOrchestrator:
         A command always wins: the input counts as an answer only when it
         starts with no known verb.
         """
+        view = perceive(self._state, self._graph, self.recent)
         parsed = self._parser.parse(
-            raw_text, perceive(self._state, self._graph, self.recent)
+            raw_text, replace(view, mentioned=self._mentioned)
         )
+        if parsed.target in self._state.entities:
+            self._mentioned = parsed.target
         if question is None or "unknown_verb" not in {
             problem.code for problem in parsed.problems
         }:
@@ -1542,6 +1582,8 @@ class TurnOrchestrator:
         protagonist_id: str | None = None,
     ) -> EngineEvent:
         """Create and emit an EngineEvent through the bus."""
+        if event_type in (ERROR_OUTPUT, GAME_OVER, GAME_COMPLETED):
+            self._interrupted = True
         pid = protagonist_id or self._state.active_protagonist_id
         event = EngineEvent.create(
             event_type=event_type,

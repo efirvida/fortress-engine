@@ -165,6 +165,10 @@ class ClassicParser(ParserInterface):
             for direction, words in vocab_dict.get("directions", {}).items()
             for word in (direction, *words)
         }
+        # Words for the last thing a command was about.
+        self._pronouns: frozenset[str] = frozenset(
+            _normalize(w) for w in vocab_dict.get("pronouns", [])
+        )
         self._movement_verbs: list[str] = [
             w.lower() for w in vocab_dict.get("movement_verbs", [])
         ]
@@ -467,6 +471,15 @@ class ClassicParser(ParserInterface):
             return None
 
         phrase = " ".join(tokens)
+        if phrase in self._pronouns:
+            for thing in (*view.around, *view.carried):
+                if thing.entity_id == view.mentioned:
+                    tokens[:] = thing.name.split()  # how it is told back
+                    return thing.entity_id
+            problems.append(
+                ParseProblem("not_in_scope", role, phrase, nobody=True)
+            )
+            return phrase
         if self._takes_first:
             named = _first_match(tokens, scope, view)
             if named is None:
@@ -596,4 +609,5 @@ def _vocabulary_to_dict(v: Vocabulary) -> dict:
         "strip_speech": v.strip_speech,
         "directions": {k: list(w) for k, w in v.directions.items()},
         "movement_verbs": list(v.movement_verbs),
+        "pronouns": list(v.pronouns),
     }
