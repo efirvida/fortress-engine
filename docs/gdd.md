@@ -299,6 +299,7 @@ Cada arista del Grafo Macro es un conjunto de **predicados genéricos** que el m
 | `crossing_text` | Texto que se narra al cruzar. | No es un predicado. |
 | `revealed_by` | Bandera que hace aparecer el pasaje. | Sin ella, el pasaje no se puede nombrar ni listar. |
 | `death_message` | Consecuencia fatal de un predicado que falla. | Si un predicado falla Y `death_message` está definido → muerte; si no → cruce bloqueado. |
+| `refusal` | Frase propia al bloquear. | Sustituye al mensaje general del mundo para ese predicado. |
 
 #### Formato YAML de una arista Macro
 

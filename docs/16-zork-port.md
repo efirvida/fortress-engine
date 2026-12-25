@@ -2,7 +2,7 @@
 
 **Para qué.** Comprobar que el motor no está escrito a la medida de Fortaleza. Los tres Zork serán un mundo, `worlds/zork`, con tres episodios.
 
-**Estado.** Existe el árbitro. El mundo y los cambios del motor están por hacer.
+**Estado.** Existen el árbitro y `scripts/import_zil.py`, que saca del código original los lugares, salidas, objetos y textos como datos. El mundo está por hacer.
 
 ## Fuentes y licencia
 
@@ -42,9 +42,10 @@ Probado en mundos diminutos con el motor 1.0.0. Los límites generales están en
 4. `turn on` y `turn off`; `lamp` y `lantern` para la misma cosa. **Hecho**: verbos de varias palabras y `aliases`.
 5. Oscuridad: que no se pueda tocar lo que no se ve. **Hecho**: `dark`, `light` e `is_dark`.
 6. Una frase propia por cada cosa al mirar. **Hecho**: listas con reglas (`{contents:@verbo|newest}`, porque Zork pone primero lo último que se soltó).
-7. `take lamp and sword`, `it`, `again`, `then`.
-8. Azar: el trol y el ladrón.
-9. `robot, go east` (Zork II).
+7. Una frase propia en cada salida negada. **Hecho**: `refusal`.
+8. `take lamp and sword`, `it`, `again`, `then`.
+9. Azar: el trol y el ladrón.
+10. `robot, go east` (Zork II).
 
 ## Tamaño
 

@@ -14,6 +14,7 @@
   used. The condition `is_dark` lets a world say what happens then.
 - `{contents:@verb}` and `{inside:@verb}` list things with a sentence for each,
   taken from the rules of that verb; with `|newest`, the last to move first.
+- A passage may have its own `refusal`, told when it does not let through.
 
 ## 1.0.0 — 2026-12-24
 

@@ -296,6 +296,8 @@ class TemplateNarrator(NarratorInterface):
     ) -> str:
         code = event.payload.get("error_code", "")
         data = event.payload.get("data", {}) or {}
+        if code == "blocked" and data.get("refusal"):
+            return str(data["refusal"])
         if code == "blocked":
             code = data.get("gate_code") or code
             on_crossing = self._messages.get("error_output.closed_on_crossing")
