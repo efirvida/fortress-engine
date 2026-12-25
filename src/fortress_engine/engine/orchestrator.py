@@ -196,6 +196,9 @@ class TurnOrchestrator:
         # The ambiguous command the next input may clear up (tdd.md §3.7).
         # With the names to choose from, by the value each one stands for.
         self._question: tuple[ParsedCommand, dict[str, str]] | None = None
+        # The order a rule asked to complete, and the words that go between.
+        self._unfinished: tuple[str, str] | None = None
+        self._then = ""
         # The last order given, to repeat it, and the last thing named by one:
         # what a pronoun stands for.  Like the question, they are not saved.
         self._last_order: str | None = None
@@ -276,10 +279,13 @@ class TurnOrchestrator:
     def execute_turn(self, raw_text: str) -> None:
         """Run a turn for each order of *raw_text*, until one goes wrong."""
         for order in self._orders(raw_text):
-            self._interrupted = False
-            self._take_turn(order)
-            if self._interrupted:
-                break
+            more: str | None = order
+            while more is not None:
+                self._then, self._interrupted = "", False
+                self._take_turn(more)
+                if self._interrupted:
+                    return
+                more = self._then or None
 
     def _orders(self, raw_text: str) -> Iterator[str]:
         """Yield the orders of *raw_text*, as the vocabulary splits them.
@@ -368,6 +374,7 @@ class TurnOrchestrator:
         protagonists = state.player_controlled_entities
         protagonist_id = state.active_protagonist_id
         question, self._question = self._question, None
+        unfinished, self._unfinished = self._unfinished, None
 
         # 1. Emit turn_started.
         self._emit(
@@ -396,6 +403,13 @@ class TurnOrchestrator:
         # error_output; the traceback goes to stderr in debug mode only.
         try:
             parsed = self._parse(raw_text, question)
+            if unfinished is not None and _is_no_order(parsed):
+                order, link = unfinished
+                answer = raw_text.split()
+                if link and answer[:1] != [link]:
+                    answer = [link, *answer]
+                raw_text = " ".join([order, *answer])
+                parsed = self._parse(raw_text, None)
         except Exception:
             self._emit(
                 ERROR_OUTPUT,
@@ -413,6 +427,7 @@ class TurnOrchestrator:
             return
 
         self._said = " ".join(raw_text.split())
+        self._then = parsed.then
 
         # 4. Emit input_received.
         self._emit(
@@ -620,6 +635,9 @@ class TurnOrchestrator:
                     "protagonist_id": protagonist_id,
                 },
             )
+
+        if selected.asks is not None:
+            self._unfinished = (self._said, selected.asks)
 
         # 11. Emit action_resolved.
         self._emit(
@@ -1238,9 +1256,7 @@ class TurnOrchestrator:
         )
         if parsed.target in self._state.entities:
             self._mentioned = parsed.target
-        if question is None or "unknown_verb" not in {
-            problem.code for problem in parsed.problems
-        }:
+        if question is None or not _is_no_order(parsed):
             return parsed
         asked, names = question
         chosen = self._parser.choose(raw_text, names)
@@ -1783,3 +1799,8 @@ class TurnOrchestrator:
         )
         self._event_bus.emit(event)
         return event
+
+
+def _is_no_order(parsed: ParsedCommand) -> bool:
+    """Tell whether *parsed* starts with no known verb: it may be an answer."""
+    return any(problem.code == "unknown_verb" for problem in parsed.problems)
