@@ -137,6 +137,11 @@ class Affordance:
     instrument: str | None = None
 
 
+# The roles a command fills, when there is none.
+_NOBODY_NAMED: dict[str, str | None] = dict.fromkeys(
+    (TARGET, CONTEXT, INSTRUMENT)
+)
+
 # What a command can fail, in the order it is checked (tdd.md §4.2).
 PREDICATES: tuple[str, ...] = (
     "verb",
@@ -577,7 +582,11 @@ class DualGraphEngine:
         if clique.verb == TICK:
             if subject.spatial_anchor is None:
                 return "subject"  # nobody acts once destroyed
-        elif subject_id != state.active_protagonist_id:
+            # Nobody has named anything: only the state is left to check.
+            roles = {ANCHOR: subject.spatial_anchor, **_NOBODY_NAMED}
+            conditions = (*clique.conditions(subject_id), *hyper_edge.when)
+            return None if all_hold(conditions, state, roles) else "not_now"
+        if subject_id != state.active_protagonist_id:
             return "subject"  # the player only moves the active protagonist
 
         # --- target -----------------------------------------------------

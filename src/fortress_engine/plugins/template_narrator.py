@@ -252,6 +252,10 @@ class TemplateNarrator(NarratorInterface):
     # Event dispatch
     # ------------------------------------------------------------------
 
+    def narrates(self, event_type: str) -> bool:
+        """Tell whether there is a handler for *event_type*."""
+        return event_type in _DISPATCH
+
     def handle_event(
         self, event: EngineEvent, view: PerceptionView | None
     ) -> str | None:
