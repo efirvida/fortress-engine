@@ -48,6 +48,7 @@ PLAYER = "player"  # the active protagonist
 ANCHOR = "@anchor"  # where the subject is
 TARGET = "@target"  # the entity the command acts on (actions only)
 CONTEXT = "@context"  # who else the command names (actions only)
+INSTRUMENT = "@instrument"  # what the command is done with (actions only)
 
 
 def all_hold(

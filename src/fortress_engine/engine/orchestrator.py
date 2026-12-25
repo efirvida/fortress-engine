@@ -18,7 +18,13 @@ from dataclasses import dataclass, replace
 from typing import TYPE_CHECKING, Any
 
 from fortress_engine.entities.entity import Entity, ParsedCommand
-from fortress_engine.engine.conditions import ANCHOR, CONTEXT, TARGET, all_hold
+from fortress_engine.engine.conditions import (
+    ANCHOR,
+    CONTEXT,
+    INSTRUMENT,
+    TARGET,
+    all_hold,
+)
 from fortress_engine.engine.graph import (
     EVERYTHING,
     HyperEdge,
@@ -542,7 +548,11 @@ class TurnOrchestrator:
             selected.clique.target, parsed, self._state
         )
         ops_executed = self._execute_operators(
-            selected.operators, protagonist_id, resolved_target, parsed.context
+            selected.operators,
+            protagonist_id,
+            resolved_target,
+            parsed.context,
+            parsed.instrument,
         )
 
         # 10. Emit action_output if the edge has output text.  A failed action
@@ -592,6 +602,7 @@ class TurnOrchestrator:
         protagonist_id: str,
         resolved_target_id: str | None = None,
         context_id: str | None = None,
+        instrument_id: str | None = None,
         report: bool = True,
     ) -> list[str] | None:
         """Execute a list of operator dicts, all or nothing.
@@ -603,10 +614,14 @@ class TurnOrchestrator:
 
         A wildcard operator (``entity: "*"``) is bound to *resolved_target_id*
         so a generic edge (e.g. ``dejar <item>``) acts on the specific entity
-        the player named; ``@target`` and ``@context`` stand for the two
-        things the command names, in any field that holds an entity.
+        the player named; ``@target``, ``@context`` and ``@instrument`` stand
+        for the things the command names, in any field that holds an entity.
         """
-        named = {TARGET: resolved_target_id, CONTEXT: context_id}
+        named = {
+            TARGET: resolved_target_id,
+            CONTEXT: context_id,
+            INSTRUMENT: instrument_id,
+        }
         bound_ops: list[dict[str, object]] = []
         nothing_to_move = False
         for declared in operators:
