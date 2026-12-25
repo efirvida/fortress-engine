@@ -17,6 +17,7 @@ from typing import Any, Literal, cast
 import yaml
 from pydantic import BaseModel, ConfigDict, Field, ValidationError, field_validator, model_validator
 
+from fortress_engine.entities.components import ALIASES
 from fortress_engine.entities.entity import (
     CarryOver,
     Entity,
@@ -149,6 +150,14 @@ class EntityYAML(BaseModel):
     type: str
     name: str
     components: dict[str, Any] = {}
+
+    @field_validator("components")
+    @classmethod
+    def _aliases_are_a_list(cls, components: dict[str, Any]) -> dict[str, Any]:
+        if not isinstance(components.get(ALIASES, []), list):
+            raise ValueError(f"'{ALIASES}' must be a list of names")
+        return components
+
     spatial_anchor: str | None = None
 
 
@@ -229,7 +238,9 @@ class VocabularyYAML(BaseModel):
     ``speaking_verbs``, ``instrument_verbs`` and ``recipient_verbs`` are the
     only ones that take spoken text, an instrument or a recipient when given
     (for the rest those words are part of the name), and
-    ``strip_speech`` drops the stopwords from it.
+    ``strip_speech`` drops the stopwords from it.  ``directions`` maps the
+    name of a passage to the other words for it: any of them alone is moving
+    that way, with the first of ``movement_verbs``.
     """
     model_config = ConfigDict(extra="forbid")
 
@@ -251,6 +262,13 @@ class VocabularyYAML(BaseModel):
     instrument_verbs: list[str] = []
     recipient_verbs: list[str] = []
     strip_speech: bool = False
+    directions: dict[str, list[str]] = {}
+
+    @model_validator(mode="after")
+    def _directions_can_be_taken(self) -> VocabularyYAML:
+        if self.directions and not self.movement_verbs:
+            raise ValueError("directions need a movement verb")
+        return self
 
     @model_validator(mode="after")
     def _scopes_name_verbs(self) -> VocabularyYAML:
@@ -293,6 +311,7 @@ class Vocabulary:
     instrument_verbs: list[str] = dc_field(default_factory=list)
     recipient_verbs: list[str] = dc_field(default_factory=list)
     strip_speech: bool = False
+    directions: dict[str, list[str]] = dc_field(default_factory=dict)
 
 
 # ---------------------------------------------------------------------------
@@ -578,6 +597,7 @@ class EntityLoader:
             instrument_verbs=list(v.instrument_verbs),
             recipient_verbs=list(v.recipient_verbs),
             strip_speech=v.strip_speech,
+            directions={k: list(w) for k, w in v.directions.items()},
         )
 
     # -------------------------------------------------------------------

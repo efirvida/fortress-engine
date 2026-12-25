@@ -17,6 +17,8 @@ WEIGHT: str = "weight"
 MAX_WEIGHT: str = "max_weight"
 # Where something is listed among what shares its place, passages included.
 POSITION: str = "position"
+# Other names a thing answers to.
+ALIASES: str = "aliases"
 # True while what is inside can be seen and used from outside.
 REACH_INSIDE: str = "reach_inside"
 

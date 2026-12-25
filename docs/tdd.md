@@ -73,8 +73,6 @@ Comprobado con mundos diminutos sobre la versión 1.0.0. Al ampliar el motor se 
 | Lo que no se puede expresar | Mientras tanto | Pieza que falta |
 |---|---|---|
 | Ver lo que hay dentro de algo sin poder tocarlo (una urna de cristal) | Nada | Un componente como `reach_inside`, solo para ver |
-| Un verbo de varias palabras (`turn on` distinto de `turn off`) | Declararlas como preposiciones, sin distinguirlas | Verbos con partícula en el vocabulario |
-| Cruzar un pasaje diciendo solo su nombre (`south`) | Un verbo con `TELEPORT`, que se salta las condiciones del pasaje | Nombres de pasaje como orden |
 | Varias cosas en una orden, `it`, repetir, encadenar | `todo` sí se puede | Trabajo del parser |
 | Azar | Nada | Azar con semilla en `WorldState` (issue 96) |
 | Lo que se percibe a oscuras | Reglas que cambian la descripción; las cosas se siguen pudiendo tocar | Condición de percepción del lugar |
@@ -1543,6 +1541,7 @@ class Vocabulary:
     speaking_verbs: list[str] = field(default_factory=list)       # vacío = todos
     instrument_verbs: list[str] = field(default_factory=list)     # vacío = todos
     recipient_verbs: list[str] = field(default_factory=list)      # vacío = todos
+    directions: dict[str, list[str]] = field(default_factory=dict)  # pasaje → otras palabras; solas, es moverse
     strip_speech: bool = False                                    # quitar las stopwords de lo que se dice
 
 
@@ -1834,6 +1833,9 @@ class ClassicParser(ParserInterface):
 - `name_choice: best` (lo normal): gana el nombre que mejor encaja, y un empate se pregunta (§3.7). Con `first` gana el primero de la lista de lo que se ve (§4.4) que contiene lo escrito, sin preguntar.
 - `scopes`: dónde busca cada verbo, `around` (el lugar) o `carried` (lo que se lleva). `@instrument` y `@context` lo dicen para esos papeles.
 - `speaking_verbs`, `instrument_verbs`, `recipient_verbs`: qué verbos aceptan palabras, un «con» o un «a». En los demás, eso es parte del nombre.
+- Un verbo puede tener varias palabras (`echar abajo`). Gana el más largo, y sus últimas palabras pueden cerrar la orden: «echar abajo la puerta» y «echar la puerta abajo».
+- `directions`: `{norte: [n]}` hace que «norte» o «n», solos o tras un verbo de movimiento, sean cruzar el pasaje de ese nombre, con sus condiciones. Si no lo hay, la orden no nombra a nadie y una regla con `@absent` puede contestar.
+- El componente `aliases` de una cosa es la lista de sus otros nombres. El nombre exacto gana al alias exacto; dos cosas con el mismo alias en el mismo sitio son `ambiguous`.
 - `strip_speech`: también se quitan las stopwords de lo que se dice.
 
 Los robots (`solve`, el explorador) leen lo mismo: si el verbo de moverse no acepta palabras, dicen la contraseña al abrir y luego cruzan.

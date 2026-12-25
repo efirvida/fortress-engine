@@ -11,7 +11,7 @@ The parser is entity-agnostic — Entity.type is never validated or branched on.
 from __future__ import annotations
 
 import unicodedata
-from collections.abc import Mapping
+from collections.abc import Iterable, Mapping
 from typing import TYPE_CHECKING
 
 from fortress_engine.engine.graph import EVERYTHING
@@ -154,6 +154,21 @@ class ClassicParser(ParserInterface):
             for syn in synonyms:
                 self._verb_map[syn.lower()] = canonical.lower()
 
+        # Verbs of several words, the longest first.
+        self._verb_phrases: list[list[str]] = sorted(
+            (words.split() for words in self._verb_map if " " in words),
+            key=len, reverse=True,
+        )
+        # Words that alone mean moving that way → the name of the passage.
+        self._directions: dict[str, str] = {
+            _normalize(word): _normalize(direction)
+            for direction, words in vocab_dict.get("directions", {}).items()
+            for word in (direction, *words)
+        }
+        self._movement_verbs: list[str] = [
+            w.lower() for w in vocab_dict.get("movement_verbs", [])
+        ]
+
         # Stopwords (for entity/command phrases, NOT speech text)
         self._stopwords: frozenset[str] = frozenset(
             w.lower() for w in vocab_dict.get("stopwords", [])
@@ -231,10 +246,11 @@ class ClassicParser(ParserInterface):
             )
 
         problems: list[ParseProblem] = []
-        verb = self._verb_map.get(tokens[0], tokens[0])
+        if len(tokens) == 1 and tokens[0] in self._directions:
+            tokens = [self._movement_verbs[0], *tokens]
+        verb, rest = self._split_verb(tokens)
         if verb not in self._verb_map and verb not in self._speech_verbs:
             problems.append(ParseProblem("unknown_verb", "verb", verb))
-        rest = tokens[1:]
 
         # --- Speech extraction ------------------------------------------
         spoken_text: str | None = None
@@ -267,6 +283,15 @@ class ClassicParser(ParserInterface):
         target: str | None
         if len(target_tokens) == 1 and target_tokens[0] in self._all_words:
             target = EVERYTHING
+        elif (
+            verb in self._movement_verbs
+            and len(target_tokens) == 1
+            and target_tokens[0] in self._directions
+        ):
+            # A way out, whatever else may be called like it.
+            target = self._directions[target_tokens[0]]
+            if target not in {_normalize(p.name) for p in view.passages}:
+                problems.append(ParseProblem("not_in_scope", "target", target))
         else:
             target = self._resolve_phrase(
                 "target",
@@ -327,6 +352,26 @@ class ClassicParser(ParserInterface):
     # -------------------------------------------------------------------
     # Internal helpers
     # -------------------------------------------------------------------
+
+    def _split_verb(self, tokens: list[str]) -> tuple[str, list[str]]:
+        """Return the verb *tokens* start with, and the rest.
+
+        The last words of a verb of several may also close the command:
+        «turn on the lamp» and «turn the lamp on».
+        """
+        for words in self._verb_phrases:
+            verb = self._verb_map[" ".join(words)]
+            size = len(words)
+            if tokens[:size] == words:
+                return verb, tokens[size:]
+            particle = words[1:]
+            if (
+                len(tokens) > size
+                and tokens[0] == words[0]
+                and tokens[-len(particle):] == particle
+            ):
+                return verb, tokens[1:-len(particle)]
+        return self._verb_map.get(tokens[0], tokens[0]), tokens[1:]
 
     def _strip_stopwords(self, tokens: list[str]) -> list[str]:
         """Remove stopwords from a token list.
@@ -436,7 +481,16 @@ class ClassicParser(ParserInterface):
         for place in reversed(scope):
             candidates |= places[place]
 
-        matches = _best_matches(tokens, candidates)
+        aliases = {
+            place: [
+                (_normalize(alias), thing.entity_id)
+                for thing in things for alias in thing.aliases
+            ]
+            for place, things in (("around", here), ("carried", view.carried))
+        }
+        matches = _best_matches(
+            tokens, candidates, [aliases[place] for place in scope]
+        )
         if len(matches) == 1:
             return matches[0]
         problems.append(
@@ -467,29 +521,46 @@ def _first_match(
     passages = {passage.entity_id for passage in view.passages}
     places = {"around": view.sight, "carried": view.carried}
     for place in scope:
-        names = [(_normalize(thing.name), thing) for thing in places[place]]
+        names = [
+            (_normalize(name), thing)
+            for thing in places[place] for name in (thing.name, *thing.aliases)
+        ]
         for name, thing in (
             *((n, t) for n, t in names if n.split() == tokens),
             *((n, t) for n, t in names if set(tokens) <= set(n.split())),
         ):
-            return name if thing.entity_id in passages else thing.entity_id
+            if thing.entity_id in passages:
+                return name
+            return thing.entity_id
     return None
 
 
-def _best_matches(tokens: list[str], names: dict[str, str]) -> list[str]:
+def _best_matches(
+    tokens: list[str],
+    names: dict[str, str],
+    aliases: Iterable[list[tuple[str, str]]] = (),
+) -> list[str]:
     """Return the ids whose name fits *tokens* best; several when tied.
 
-    *names* maps normalized names to ids.  The exact name wins; otherwise
-    the shortest of the names that contain every word.
+    *names* maps normalized names to ids; *aliases* are the other names of
+    each place, in the order to search.  The exact name wins, then the exact
+    alias; otherwise the shortest of the names that contain every word.
     """
-    exact = names.get(" ".join(tokens))
+    phrase = " ".join(tokens)
+    exact = names.get(phrase)
     if exact is not None:
         return [exact]
-    lengths = {
-        eid: len(set(name.split()))
-        for name, eid in names.items()
-        if set(tokens) <= set(name.split())
-    }
+    known = list(names.items())
+    for place in aliases:
+        called = dict.fromkeys(eid for alias, eid in place if alias == phrase)
+        if called:
+            return list(called)
+        known += place
+    lengths: dict[str, int] = {}
+    for name, eid in known:
+        words = set(name.split())
+        if set(tokens) <= words:
+            lengths[eid] = min(len(words), lengths.get(eid, len(words)))
     shortest = min(lengths.values(), default=0)
     return [eid for eid, length in lengths.items() if length == shortest]
 
@@ -516,4 +587,6 @@ def _vocabulary_to_dict(v: Vocabulary) -> dict:
         "instrument_verbs": list(v.instrument_verbs),
         "recipient_verbs": list(v.recipient_verbs),
         "strip_speech": v.strip_speech,
+        "directions": {k: list(w) for k, w in v.directions.items()},
+        "movement_verbs": list(v.movement_verbs),
     }
