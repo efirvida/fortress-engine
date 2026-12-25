@@ -23,6 +23,8 @@ from fortress_engine.engine.graph import (
     HyperEdge,
     MacroEdge,
     MacroGateResult,
+    LISTING,
+    RULE_MARK,
     TICK,
 )
 from fortress_engine.engine.operators import (
@@ -384,8 +386,8 @@ class TurnOrchestrator:
 
         candidates = (
             self._graph.get_hyper_edges_for_verb(parsed.verb)
-            if parsed.verb != TICK
-            else []  # typing it does not make time pass
+            if not parsed.verb.startswith(RULE_MARK)
+            else []  # typing one does not make its rules run
         )
 
         # 6. Validate clique for each candidate (priority desc).
@@ -583,6 +585,7 @@ class TurnOrchestrator:
         output: str,
         resolved_target_id: str | None,
         parsed: ParsedCommand,
+        shown: frozenset[str] = frozenset(),
     ) -> str:
         """Resolve ``{placeholder}`` tokens in an edge's output text.
 
@@ -596,7 +599,10 @@ class TurnOrchestrator:
         ``{name}`` and ``{description}`` against it.  ``{said_target}`` is
         the target as the player said it, like ``{said_instrument}`` and
         ``{said_context}``; ``{contents}`` and ``{contents_lines}`` list what
-        is in sight, and ``{inside}`` what the target holds.  A name in capitals gives its text in capitals, and
+        is in sight, and ``{inside}`` what the target holds; ``{contents:@verb}`` and
+        ``{inside:@verb}`` let the rules of that verb present each thing
+        (see :meth:`_present`).  A name in capitals gives its text in
+        capitals, and
         ``{flag:name}`` the value of a
         flag, 0 when it is not set.  Unknown placeholders are left untouched.
 
@@ -669,7 +675,24 @@ class TurnOrchestrator:
                 parsed.words.get(role) or getattr(parsed, role) or ""
             )
 
+        def _list(match: re.Match[str]) -> str:
+            things = (
+                self._graph.sight(anchor_id or "", self._state)
+                if match.group(1) == "contents"
+                else self._state.get_entities_in_container(target.entity_id)
+            )
+            text = self._present(
+                [t.entity_id for t in things if isinstance(t, Entity)],
+                match.group(2),
+                shown,
+            )
+            # An empty list takes its line with it.
+            starts_line = match.group(0).startswith("\n")
+            return f"\n{text}" if text and starts_line else text
+
         def _replace(match: re.Match[str]) -> str:
+            if match.group(3):
+                return _list(LISTING.fullmatch(match.group(0)))
             name = match.group(2)
             if match.group(1):
                 return str(self._state.get_flag(name) or 0)
@@ -677,7 +700,37 @@ class TurnOrchestrator:
                 return values[name.lower()].upper()
             return values.get(name, match.group(0))
 
-        return re.sub(r"\{(flag:)?(\w+)\}", _replace, output)
+        return re.sub(
+            rf"\{{(flag:)?(\w+)\}}|({LISTING.pattern})", _replace, output
+        )
+
+    def _present(
+        self, things: list[str], verb: str, shown: frozenset[str]
+    ) -> str:
+        """Return what the rules of *verb* say of each thing, one per line.
+
+        The first rule that accepts a thing speaks for it, as if a command
+        named it; one with no text, or none at all, leaves it out.  *shown*
+        are the things whose own list this is part of.
+        """
+        hero = self._state.active_protagonist_id
+        said: list[str] = []
+        for thing in things:
+            if thing in shown or thing == hero:
+                continue
+            naming = ParsedCommand(hero, verb, thing)
+            rule = next(
+                (
+                    r for r in self._graph.get_hyper_edges_for_verb(verb)
+                    if self._validate_clique(r, naming, self._state)
+                ),
+                None,
+            )
+            if rule is not None and rule.output:
+                said.append(self._resolve_output(
+                    rule.output, thing, naming, shown | {thing}
+                ))
+        return "\n".join(said)
 
     # ------------------------------------------------------------------
     # Private: goal evaluation
