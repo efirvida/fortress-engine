@@ -74,13 +74,13 @@ Solo estos componentes son leídos por el código del motor. Todo lo demás es d
 | Componente | Quién lo lee | Semántica |
 |------------|--------------|-----------|
 | `weight` | Operadores (TRANSFER) | Peso de la entidad; al calcular la carga se suma el de lo que contiene. |
-| `max_weight` | `inventory_capacity` (`entities/components.py`) | Capacidad máxima del contenedor. Ausente, `null` o `false`: ilimitada. `0` numérico: capacidad cero. Sin default numérico en el motor. |
+| `max_weight` | `inventory_capacity` (`entities/components.py`) | Peso máximo de lo que contiene, sea quien juega o cualquier otra cosa. Ausente, `null` o `false`: ilimitada. `0` numérico: capacidad cero. Sin default numérico en el motor. |
 | `dark`, `light` | Percepción, alcance (`WorldState.is_dark`) | `dark: true` en un lugar: sin una entidad con `light: true` no se ve ni se usa lo que hay en él. |
 | `aliases` | Percepción, parser clásico | Lista de otros nombres de la entidad. |
 | `reach_inside` | Percepción, alcance (`WorldState.within_reach`) | Si es `true`, lo que contiene se puede ver y usar desde fuera. |
 | `portable` | Operadores (TRANSFER) | Si es `false`, el TRANSFER falla con el código `not_portable`. |
 
-Los errores de peso se devuelven como códigos (`not_portable`, `too_heavy`); el texto vive en el narrador (`DEFAULT_SPANISH_MESSAGES` de `plugins/template_narrator.py`: «Usted no puede cargar con eso.» / «Sería demasiado peso.»).
+Los errores de peso se devuelven como códigos (`not_portable`, `too_heavy`, `no_room`); el texto vive en el narrador (`DEFAULT_SPANISH_MESSAGES` de `plugins/template_narrator.py`: «Usted no puede cargar con eso.» / «Sería demasiado peso.» / «No cabe.»).
 
 > **Nota:** la derrota es una bandera que nombra el mundo (`defeat_flag` en `world.yaml`, default `player_dead`; ver 2.5).
 

@@ -107,8 +107,8 @@ def execute_transfer(
 ) -> OperatorResult:
     """Move *op.entity* from *op.from_container* to *op.to_container*.
 
-    Weight validation is applied **only** when the destination is the active
-    protagonist's inventory.  Other containers are unrestricted.
+    What the protagonist picks up must be portable and not too heavy.  Any
+    other container holds up to its own ``max_weight``, if it has one.
 
     ``to_container == "@anchor"`` resolves to the protagonist's current
     spatial anchor at execution time (used by generic ``dejar <item>``
@@ -204,6 +204,28 @@ def execute_transfer(
                     "current_weight": current_weight,
                     "item_weight": item_weight,
                     "max_capacity": max_capacity,
+                },
+            )
+
+    # --- room in the container -------------------------------------
+    if to_container is not None and to_container not in (
+        state.player_controlled_entities
+    ):
+        room = inventory_capacity(state.get_entity(to_container))
+        weight = state.total_weight(entity_id)
+        held = state.get_inventory_weight(to_container)
+        if state.holds(to_container, entity_id):
+            held -= weight  # it was already inside
+        if room is not None and held + weight > room:
+            return OperatorResult(
+                success=False,
+                code="no_room",
+                data={
+                    "entity_id": entity_id,
+                    "container_id": to_container,
+                    "current_weight": held,
+                    "item_weight": weight,
+                    "max_capacity": room,
                 },
             )
 
