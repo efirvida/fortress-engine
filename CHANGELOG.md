@@ -2,8 +2,9 @@
 
 ## Unreleased
 
-- New world: `worlds/zork`, the whole of Zork I and II as one adventure, playable and
-  winnable: the second starts where the first ends.
+- New world: `worlds/zork`, the whole of Zork I, II and III as one adventure, playable
+  and winnable: each one starts where the one before ends.
+- The text of an episode's goal takes the same marks as a rule's, such as `{flag:points}`.
 - `@number`: a rule may ask for a number («turn the wheel to 776») and `FLAG` keep it,
   within `min` and `max` if it says so.
 - An action, or a rule of the turn, whose text is only lists with nothing in them says

@@ -1,5 +1,5 @@
-- hyper_edge_id: room_4947
-  name: room_4947
+- hyper_edge_id: room_4956
+  name: room_4956
   priority: 0
   clique:
     subject: player
@@ -10,8 +10,8 @@
     You are in a small room, which was used by a bank officer who retrieved safety deposit boxes for the customer. On the north side of the room is a sign which reads "Viewing Room". On the west side of the room, above an open door, is a sign reading:
 
     BANK PERSONNEL ONLY
-- hyper_edge_id: room_4948
-  name: room_4948
+- hyper_edge_id: room_4957
+  name: room_4957
   priority: 0
   clique:
     subject: player
@@ -22,8 +22,8 @@
     You are in a small room, which was used by a bank officer who retrieved safety deposit boxes for the customer. On the north side of the room is a sign which reads "Viewing Room". On the east side of the room, above an open door, is a sign reading:
 
     BANK PERSONNEL ONLY
-- hyper_edge_id: tick_4949
-  name: tick_4949
+- hyper_edge_id: tick_4958
+  name: tick_4958
   priority: -60000
   clique:
     verb: '@tick'
@@ -35,8 +35,8 @@
     flag: bank_alarm
     value: false
   output: ''
-- hyper_edge_id: tick_4950
-  name: tick_4950
+- hyper_edge_id: tick_4959
+  name: tick_4959
   priority: -61000
   clique:
     verb: '@tick'
@@ -67,8 +67,8 @@
     flag: bank_alarm
     value: true
   output: ''
-- hyper_edge_id: tick_4951
-  name: tick_4951
+- hyper_edge_id: tick_4960
+  name: tick_4960
   priority: -61000
   clique:
     verb: '@tick'
@@ -99,8 +99,8 @@
     flag: bank_alarm
     value: true
   output: ''
-- hyper_edge_id: tick_4952
-  name: tick_4952
+- hyper_edge_id: tick_4961
+  name: tick_4961
   priority: -50000
   clique:
     verb: '@tick'
@@ -113,8 +113,8 @@
     flag: curtain_next
     value: viewing_west
   output: ''
-- hyper_edge_id: tick_4953
-  name: tick_4953
+- hyper_edge_id: tick_4962
+  name: tick_4962
   priority: -50000
   clique:
     verb: '@tick'
@@ -127,8 +127,8 @@
     flag: curtain_next
     value: viewing_east
   output: ''
-- hyper_edge_id: tick_4954
-  name: tick_4954
+- hyper_edge_id: tick_4963
+  name: tick_4963
   priority: -50000
   clique:
     verb: '@tick'
@@ -141,8 +141,8 @@
     flag: curtain_next
     value: small_room
   output: ''
-- hyper_edge_id: tick_4955
-  name: tick_4955
+- hyper_edge_id: tick_4964
+  name: tick_4964
   priority: 94000
   clique:
     verb: '@tick'
@@ -162,8 +162,8 @@
     flag: curtain_next
     value: false
   output: ''
-- hyper_edge_id: tick_4956
-  name: tick_4956
+- hyper_edge_id: tick_4965
+  name: tick_4965
   priority: 94000
   clique:
     verb: '@tick'
@@ -183,8 +183,8 @@
     flag: curtain_next
     value: false
   output: ''
-- hyper_edge_id: tick_4957
-  name: tick_4957
+- hyper_edge_id: tick_4966
+  name: tick_4966
   priority: 94000
   clique:
     verb: '@tick'
@@ -204,8 +204,8 @@
     flag: curtain_next
     value: false
   output: ''
-- hyper_edge_id: tick_4958
-  name: tick_4958
+- hyper_edge_id: tick_4967
+  name: tick_4967
   priority: 94000
   clique:
     verb: '@tick'
@@ -225,8 +225,8 @@
     flag: curtain_next
     value: false
   output: ''
-- hyper_edge_id: go_through_4959
-  name: go_through_4959
+- hyper_edge_id: go_through_4968
+  name: go_through_4968
   priority: 30
   clique:
     subject: player
@@ -250,8 +250,8 @@
     to_anchor: viewing_west
   output: |
     You feel somewhat disoriented as you pass through...
-- hyper_edge_id: go_through_4960
-  name: go_through_4960
+- hyper_edge_id: go_through_4969
+  name: go_through_4969
   priority: 30
   clique:
     subject: player
@@ -275,8 +275,8 @@
     to_anchor: viewing_east
   output: |
     You feel somewhat disoriented as you pass through...
-- hyper_edge_id: go_through_4961
-  name: go_through_4961
+- hyper_edge_id: go_through_4970
+  name: go_through_4970
   priority: 30
   clique:
     subject: player
@@ -300,8 +300,8 @@
     to_anchor: small_room
   output: |
     You feel somewhat disoriented as you pass through...
-- hyper_edge_id: go_through_4962
-  name: go_through_4962
+- hyper_edge_id: go_through_4971
+  name: go_through_4971
   priority: 30
   clique:
     subject: player
@@ -325,8 +325,8 @@
     to_anchor: vault
   output: |
     You feel somewhat disoriented as you pass through...
-- hyper_edge_id: go_through_4963
-  name: go_through_4963
+- hyper_edge_id: go_through_4972
+  name: go_through_4972
   priority: 30
   clique:
     subject: player
@@ -350,8 +350,8 @@
     to_anchor: viewing_west
   output: |
     You feel somewhat disoriented as you pass through...
-- hyper_edge_id: go_through_4964
-  name: go_through_4964
+- hyper_edge_id: go_through_4973
+  name: go_through_4973
   priority: 30
   clique:
     subject: player
@@ -375,8 +375,8 @@
     to_anchor: viewing_east
   output: |
     You feel somewhat disoriented as you pass through...
-- hyper_edge_id: go_through_4965
-  name: go_through_4965
+- hyper_edge_id: go_through_4974
+  name: go_through_4974
   priority: 30
   clique:
     subject: player
@@ -400,8 +400,8 @@
     to_anchor: small_room
   output: |
     You feel somewhat disoriented as you pass through...
-- hyper_edge_id: go_through_4966
-  name: go_through_4966
+- hyper_edge_id: go_through_4975
+  name: go_through_4975
   priority: 30
   clique:
     subject: player
@@ -425,48 +425,48 @@
     to_anchor: vault
   output: |
     You feel somewhat disoriented as you pass through...
-- hyper_edge_id: push_4967
-  name: push_4967
+- hyper_edge_id: push_4976
+  name: push_4976
   priority: 20
   clique:
     subject: player
     verb: push
     target: curtain
   output: As you try, your hand seems to go through it.
-- hyper_edge_id: move_4968
-  name: move_4968
+- hyper_edge_id: move_4977
+  name: move_4977
   priority: 20
   clique:
     subject: player
     verb: move
     target: curtain
   output: As you try, your hand seems to go through it.
-- hyper_edge_id: take_4969
-  name: take_4969
+- hyper_edge_id: take_4978
+  name: take_4978
   priority: 20
   clique:
     subject: player
     verb: take
     target: curtain
   output: As you try, your hand seems to go through it.
-- hyper_edge_id: rub_4970
-  name: rub_4970
+- hyper_edge_id: rub_4979
+  name: rub_4979
   priority: 20
   clique:
     subject: player
     verb: rub
     target: curtain
   output: As you try, your hand seems to go through it.
-- hyper_edge_id: go_through_4971
-  name: go_through_4971
+- hyper_edge_id: go_through_4980
+  name: go_through_4980
   priority: 20
   clique:
     subject: player
     verb: go through
     target: curtain
   output: You can't go more than part way through the curtain.
-- hyper_edge_id: attack_4972
-  name: attack_4972
+- hyper_edge_id: attack_4981
+  name: attack_4981
   priority: 20
   clique:
     subject: player
@@ -474,8 +474,8 @@
     target: curtain
     instrument: '*'
   output: The {said_instrument} goes through it.
-- hyper_edge_id: break_4973
-  name: break_4973
+- hyper_edge_id: break_4982
+  name: break_4982
   priority: 20
   clique:
     subject: player
@@ -483,269 +483,269 @@
     target: curtain
     instrument: '*'
   output: The {said_instrument} goes through it.
-- hyper_edge_id: throw_4974
-  name: throw_4974
-  priority: 160
-  clique:
-    subject: player
-    verb: throw
-    target: '*'
-    context: curtain
-    location: depository
-  when:
-  - type: entity_in_room
-    entity: '@target'
-    room: player
-  - type: flag_compare
-    flag: curtain
-    op: eq
-    value: viewing_west
-  operators:
-  - type: TRANSFER
-    entity: '*'
-    to_container: viewing_west
-  - type: FLAG
-    flag: wall_open
-    value: viewing_west
-  - type: FLAG
-    flag: curtain
-    value: false
-  - type: FLAG
-    flag: curtain_in
-    value: 0
-  output: The curtain dims slightly as the {name} passes through.
-- hyper_edge_id: throw_4975
-  name: throw_4975
-  priority: 160
-  clique:
-    subject: player
-    verb: throw
-    target: '*'
-    context: curtain
-    location: depository
-  when:
-  - type: entity_in_room
-    entity: '@target'
-    room: player
-  - type: flag_compare
-    flag: curtain
-    op: eq
-    value: viewing_east
-  operators:
-  - type: TRANSFER
-    entity: '*'
-    to_container: viewing_east
-  - type: FLAG
-    flag: wall_open
-    value: viewing_east
-  - type: FLAG
-    flag: curtain
-    value: false
-  - type: FLAG
-    flag: curtain_in
-    value: 0
-  output: The curtain dims slightly as the {name} passes through.
-- hyper_edge_id: throw_4976
-  name: throw_4976
-  priority: 160
-  clique:
-    subject: player
-    verb: throw
-    target: '*'
-    context: curtain
-    location: depository
-  when:
-  - type: entity_in_room
-    entity: '@target'
-    room: player
-  - type: flag_compare
-    flag: curtain
-    op: eq
-    value: small_room
-  operators:
-  - type: TRANSFER
-    entity: '*'
-    to_container: small_room
-  - type: FLAG
-    flag: wall_open
-    value: small_room
-  - type: FLAG
-    flag: curtain
-    value: false
-  - type: FLAG
-    flag: curtain_in
-    value: 0
-  output: The curtain dims slightly as the {name} passes through.
-- hyper_edge_id: throw_4977
-  name: throw_4977
-  priority: 160
-  clique:
-    subject: player
-    verb: throw
-    target: '*'
-    context: curtain
-    location: depository
-  when:
-  - type: entity_in_room
-    entity: '@target'
-    room: player
-  - type: flag_compare
-    flag: curtain
-    op: eq
-    value: vault
-  operators:
-  - type: TRANSFER
-    entity: '*'
-    to_container: vault
-  - type: FLAG
-    flag: wall_open
-    value: vault
-  - type: FLAG
-    flag: curtain
-    value: false
-  - type: FLAG
-    flag: curtain_in
-    value: 0
-  output: The curtain dims slightly as the {name} passes through.
-- hyper_edge_id: throw_4978
-  name: throw_4978
-  priority: 160
-  clique:
-    subject: player
-    verb: throw
-    target: '*'
-    context: snwl
-    location: depository
-  when:
-  - type: entity_in_room
-    entity: '@target'
-    room: player
-  - type: flag_compare
-    flag: curtain
-    op: eq
-    value: viewing_west
-  operators:
-  - type: TRANSFER
-    entity: '*'
-    to_container: viewing_west
-  - type: FLAG
-    flag: wall_open
-    value: viewing_west
-  - type: FLAG
-    flag: curtain
-    value: false
-  - type: FLAG
-    flag: curtain_in
-    value: 0
-  output: The curtain dims slightly as the {name} passes through.
-- hyper_edge_id: throw_4979
-  name: throw_4979
-  priority: 160
-  clique:
-    subject: player
-    verb: throw
-    target: '*'
-    context: snwl
-    location: depository
-  when:
-  - type: entity_in_room
-    entity: '@target'
-    room: player
-  - type: flag_compare
-    flag: curtain
-    op: eq
-    value: viewing_east
-  operators:
-  - type: TRANSFER
-    entity: '*'
-    to_container: viewing_east
-  - type: FLAG
-    flag: wall_open
-    value: viewing_east
-  - type: FLAG
-    flag: curtain
-    value: false
-  - type: FLAG
-    flag: curtain_in
-    value: 0
-  output: The curtain dims slightly as the {name} passes through.
-- hyper_edge_id: throw_4980
-  name: throw_4980
-  priority: 160
-  clique:
-    subject: player
-    verb: throw
-    target: '*'
-    context: snwl
-    location: depository
-  when:
-  - type: entity_in_room
-    entity: '@target'
-    room: player
-  - type: flag_compare
-    flag: curtain
-    op: eq
-    value: small_room
-  operators:
-  - type: TRANSFER
-    entity: '*'
-    to_container: small_room
-  - type: FLAG
-    flag: wall_open
-    value: small_room
-  - type: FLAG
-    flag: curtain
-    value: false
-  - type: FLAG
-    flag: curtain_in
-    value: 0
-  output: The curtain dims slightly as the {name} passes through.
-- hyper_edge_id: throw_4981
-  name: throw_4981
-  priority: 160
-  clique:
-    subject: player
-    verb: throw
-    target: '*'
-    context: snwl
-    location: depository
-  when:
-  - type: entity_in_room
-    entity: '@target'
-    room: player
-  - type: flag_compare
-    flag: curtain
-    op: eq
-    value: vault
-  operators:
-  - type: TRANSFER
-    entity: '*'
-    to_container: vault
-  - type: FLAG
-    flag: wall_open
-    value: vault
-  - type: FLAG
-    flag: curtain
-    value: false
-  - type: FLAG
-    flag: curtain_in
-    value: 0
-  output: The curtain dims slightly as the {name} passes through.
-- hyper_edge_id: throw_4982
-  name: throw_4982
-  priority: 159
-  clique:
-    subject: player
-    verb: throw
-    target: '*'
-    context: curtain
-  when:
-  - type: entity_in_room
-    entity: '@target'
-    room: player
-  output: You hit your head against the {name} as you attempt this feat.
 - hyper_edge_id: throw_4983
   name: throw_4983
+  priority: 160
+  clique:
+    subject: player
+    verb: throw
+    target: '*'
+    context: curtain
+    location: depository
+  when:
+  - type: entity_in_room
+    entity: '@target'
+    room: player
+  - type: flag_compare
+    flag: curtain
+    op: eq
+    value: viewing_west
+  operators:
+  - type: TRANSFER
+    entity: '*'
+    to_container: viewing_west
+  - type: FLAG
+    flag: wall_open
+    value: viewing_west
+  - type: FLAG
+    flag: curtain
+    value: false
+  - type: FLAG
+    flag: curtain_in
+    value: 0
+  output: The curtain dims slightly as the {name} passes through.
+- hyper_edge_id: throw_4984
+  name: throw_4984
+  priority: 160
+  clique:
+    subject: player
+    verb: throw
+    target: '*'
+    context: curtain
+    location: depository
+  when:
+  - type: entity_in_room
+    entity: '@target'
+    room: player
+  - type: flag_compare
+    flag: curtain
+    op: eq
+    value: viewing_east
+  operators:
+  - type: TRANSFER
+    entity: '*'
+    to_container: viewing_east
+  - type: FLAG
+    flag: wall_open
+    value: viewing_east
+  - type: FLAG
+    flag: curtain
+    value: false
+  - type: FLAG
+    flag: curtain_in
+    value: 0
+  output: The curtain dims slightly as the {name} passes through.
+- hyper_edge_id: throw_4985
+  name: throw_4985
+  priority: 160
+  clique:
+    subject: player
+    verb: throw
+    target: '*'
+    context: curtain
+    location: depository
+  when:
+  - type: entity_in_room
+    entity: '@target'
+    room: player
+  - type: flag_compare
+    flag: curtain
+    op: eq
+    value: small_room
+  operators:
+  - type: TRANSFER
+    entity: '*'
+    to_container: small_room
+  - type: FLAG
+    flag: wall_open
+    value: small_room
+  - type: FLAG
+    flag: curtain
+    value: false
+  - type: FLAG
+    flag: curtain_in
+    value: 0
+  output: The curtain dims slightly as the {name} passes through.
+- hyper_edge_id: throw_4986
+  name: throw_4986
+  priority: 160
+  clique:
+    subject: player
+    verb: throw
+    target: '*'
+    context: curtain
+    location: depository
+  when:
+  - type: entity_in_room
+    entity: '@target'
+    room: player
+  - type: flag_compare
+    flag: curtain
+    op: eq
+    value: vault
+  operators:
+  - type: TRANSFER
+    entity: '*'
+    to_container: vault
+  - type: FLAG
+    flag: wall_open
+    value: vault
+  - type: FLAG
+    flag: curtain
+    value: false
+  - type: FLAG
+    flag: curtain_in
+    value: 0
+  output: The curtain dims slightly as the {name} passes through.
+- hyper_edge_id: throw_4987
+  name: throw_4987
+  priority: 160
+  clique:
+    subject: player
+    verb: throw
+    target: '*'
+    context: snwl
+    location: depository
+  when:
+  - type: entity_in_room
+    entity: '@target'
+    room: player
+  - type: flag_compare
+    flag: curtain
+    op: eq
+    value: viewing_west
+  operators:
+  - type: TRANSFER
+    entity: '*'
+    to_container: viewing_west
+  - type: FLAG
+    flag: wall_open
+    value: viewing_west
+  - type: FLAG
+    flag: curtain
+    value: false
+  - type: FLAG
+    flag: curtain_in
+    value: 0
+  output: The curtain dims slightly as the {name} passes through.
+- hyper_edge_id: throw_4988
+  name: throw_4988
+  priority: 160
+  clique:
+    subject: player
+    verb: throw
+    target: '*'
+    context: snwl
+    location: depository
+  when:
+  - type: entity_in_room
+    entity: '@target'
+    room: player
+  - type: flag_compare
+    flag: curtain
+    op: eq
+    value: viewing_east
+  operators:
+  - type: TRANSFER
+    entity: '*'
+    to_container: viewing_east
+  - type: FLAG
+    flag: wall_open
+    value: viewing_east
+  - type: FLAG
+    flag: curtain
+    value: false
+  - type: FLAG
+    flag: curtain_in
+    value: 0
+  output: The curtain dims slightly as the {name} passes through.
+- hyper_edge_id: throw_4989
+  name: throw_4989
+  priority: 160
+  clique:
+    subject: player
+    verb: throw
+    target: '*'
+    context: snwl
+    location: depository
+  when:
+  - type: entity_in_room
+    entity: '@target'
+    room: player
+  - type: flag_compare
+    flag: curtain
+    op: eq
+    value: small_room
+  operators:
+  - type: TRANSFER
+    entity: '*'
+    to_container: small_room
+  - type: FLAG
+    flag: wall_open
+    value: small_room
+  - type: FLAG
+    flag: curtain
+    value: false
+  - type: FLAG
+    flag: curtain_in
+    value: 0
+  output: The curtain dims slightly as the {name} passes through.
+- hyper_edge_id: throw_4990
+  name: throw_4990
+  priority: 160
+  clique:
+    subject: player
+    verb: throw
+    target: '*'
+    context: snwl
+    location: depository
+  when:
+  - type: entity_in_room
+    entity: '@target'
+    room: player
+  - type: flag_compare
+    flag: curtain
+    op: eq
+    value: vault
+  operators:
+  - type: TRANSFER
+    entity: '*'
+    to_container: vault
+  - type: FLAG
+    flag: wall_open
+    value: vault
+  - type: FLAG
+    flag: curtain
+    value: false
+  - type: FLAG
+    flag: curtain_in
+    value: 0
+  output: The curtain dims slightly as the {name} passes through.
+- hyper_edge_id: throw_4991
+  name: throw_4991
+  priority: 159
+  clique:
+    subject: player
+    verb: throw
+    target: '*'
+    context: curtain
+  when:
+  - type: entity_in_room
+    entity: '@target'
+    room: player
+  output: You hit your head against the {name} as you attempt this feat.
+- hyper_edge_id: throw_4992
+  name: throw_4992
   priority: 158
   clique:
     subject: player
@@ -753,8 +753,8 @@
     target: '*'
     context: curtain
   output: You don't have that!
-- hyper_edge_id: put_4984
-  name: put_4984
+- hyper_edge_id: put_4993
+  name: put_4993
   priority: 160
   clique:
     subject: player
@@ -784,8 +784,8 @@
     flag: curtain_in
     value: 0
   output: The curtain dims slightly as the {name} passes through.
-- hyper_edge_id: put_4985
-  name: put_4985
+- hyper_edge_id: put_4994
+  name: put_4994
   priority: 160
   clique:
     subject: player
@@ -815,8 +815,8 @@
     flag: curtain_in
     value: 0
   output: The curtain dims slightly as the {name} passes through.
-- hyper_edge_id: put_4986
-  name: put_4986
+- hyper_edge_id: put_4995
+  name: put_4995
   priority: 160
   clique:
     subject: player
@@ -846,8 +846,8 @@
     flag: curtain_in
     value: 0
   output: The curtain dims slightly as the {name} passes through.
-- hyper_edge_id: put_4987
-  name: put_4987
+- hyper_edge_id: put_4996
+  name: put_4996
   priority: 160
   clique:
     subject: player
@@ -877,8 +877,8 @@
     flag: curtain_in
     value: 0
   output: The curtain dims slightly as the {name} passes through.
-- hyper_edge_id: put_4988
-  name: put_4988
+- hyper_edge_id: put_4997
+  name: put_4997
   priority: 160
   clique:
     subject: player
@@ -908,8 +908,8 @@
     flag: curtain_in
     value: 0
   output: The curtain dims slightly as the {name} passes through.
-- hyper_edge_id: put_4989
-  name: put_4989
+- hyper_edge_id: put_4998
+  name: put_4998
   priority: 160
   clique:
     subject: player
@@ -939,8 +939,8 @@
     flag: curtain_in
     value: 0
   output: The curtain dims slightly as the {name} passes through.
-- hyper_edge_id: put_4990
-  name: put_4990
+- hyper_edge_id: put_4999
+  name: put_4999
   priority: 160
   clique:
     subject: player
@@ -970,8 +970,8 @@
     flag: curtain_in
     value: 0
   output: The curtain dims slightly as the {name} passes through.
-- hyper_edge_id: put_4991
-  name: put_4991
+- hyper_edge_id: put_5000
+  name: put_5000
   priority: 160
   clique:
     subject: player
@@ -1001,8 +1001,8 @@
     flag: curtain_in
     value: 0
   output: The curtain dims slightly as the {name} passes through.
-- hyper_edge_id: put_4992
-  name: put_4992
+- hyper_edge_id: put_5001
+  name: put_5001
   priority: 159
   clique:
     subject: player
@@ -1014,8 +1014,8 @@
     entity: '@target'
     room: player
   output: You hit your head against the {name} as you attempt this feat.
-- hyper_edge_id: put_4993
-  name: put_4993
+- hyper_edge_id: put_5002
+  name: put_5002
   priority: 158
   clique:
     subject: player
@@ -1023,8 +1023,8 @@
     target: '*'
     context: curtain
   output: You don't have that!
-- hyper_edge_id: go_through_4994
-  name: go_through_4994
+- hyper_edge_id: go_through_5003
+  name: go_through_5003
   priority: 30
   clique:
     subject: player
@@ -1048,8 +1048,8 @@
     to_anchor: depository
   output: |
     You feel somewhat disoriented as you pass through...
-- hyper_edge_id: throw_4995
-  name: throw_4995
+- hyper_edge_id: throw_5004
+  name: throw_5004
   priority: 160
   clique:
     subject: player
@@ -1073,8 +1073,8 @@
     flag: curtain_in
     value: 0
   output: The {name} passes through the wall and vanishes.
-- hyper_edge_id: put_4996
-  name: put_4996
+- hyper_edge_id: put_5005
+  name: put_5005
   priority: 160
   clique:
     subject: player
@@ -1098,8 +1098,8 @@
     flag: curtain_in
     value: 0
   output: The {name} passes through the wall and vanishes.
-- hyper_edge_id: go_through_4997
-  name: go_through_4997
+- hyper_edge_id: go_through_5006
+  name: go_through_5006
   priority: 30
   clique:
     subject: player
@@ -1123,8 +1123,8 @@
     to_anchor: depository
   output: |
     You feel somewhat disoriented as you pass through...
-- hyper_edge_id: throw_4998
-  name: throw_4998
+- hyper_edge_id: throw_5007
+  name: throw_5007
   priority: 160
   clique:
     subject: player
@@ -1148,8 +1148,8 @@
     flag: curtain_in
     value: 0
   output: The {name} passes through the wall and vanishes.
-- hyper_edge_id: put_4999
-  name: put_4999
+- hyper_edge_id: put_5008
+  name: put_5008
   priority: 160
   clique:
     subject: player
@@ -1173,8 +1173,8 @@
     flag: curtain_in
     value: 0
   output: The {name} passes through the wall and vanishes.
-- hyper_edge_id: go_through_5000
-  name: go_through_5000
+- hyper_edge_id: go_through_5009
+  name: go_through_5009
   priority: 30
   clique:
     subject: player
@@ -1198,8 +1198,8 @@
     to_anchor: depository
   output: |
     You feel somewhat disoriented as you pass through...
-- hyper_edge_id: throw_5001
-  name: throw_5001
+- hyper_edge_id: throw_5010
+  name: throw_5010
   priority: 160
   clique:
     subject: player
@@ -1223,8 +1223,8 @@
     flag: curtain_in
     value: 0
   output: The {name} passes through the wall and vanishes.
-- hyper_edge_id: put_5002
-  name: put_5002
+- hyper_edge_id: put_5011
+  name: put_5011
   priority: 160
   clique:
     subject: player
@@ -1248,8 +1248,8 @@
     flag: curtain_in
     value: 0
   output: The {name} passes through the wall and vanishes.
-- hyper_edge_id: go_through_5003
-  name: go_through_5003
+- hyper_edge_id: go_through_5012
+  name: go_through_5012
   priority: 30
   clique:
     subject: player
@@ -1273,8 +1273,8 @@
     to_anchor: depository
   output: |
     You feel somewhat disoriented as you pass through...
-- hyper_edge_id: throw_5004
-  name: throw_5004
+- hyper_edge_id: throw_5013
+  name: throw_5013
   priority: 160
   clique:
     subject: player
@@ -1298,8 +1298,8 @@
     flag: curtain_in
     value: 0
   output: The {name} passes through the wall and vanishes.
-- hyper_edge_id: put_5005
-  name: put_5005
+- hyper_edge_id: put_5014
+  name: put_5014
   priority: 160
   clique:
     subject: player
@@ -1323,8 +1323,8 @@
     flag: curtain_in
     value: 0
   output: The {name} passes through the wall and vanishes.
-- hyper_edge_id: tick_5006
-  name: tick_5006
+- hyper_edge_id: tick_5015
+  name: tick_5015
   priority: 37915
   clique:
     verb: '@tick'
@@ -1343,8 +1343,8 @@
     flag: curtain_in_now
     value: true
   output: ''
-- hyper_edge_id: tick_5007
-  name: tick_5007
+- hyper_edge_id: tick_5016
+  name: tick_5016
   priority: 37914
   clique:
     verb: '@tick'
@@ -1360,8 +1360,8 @@
     flag: curtain_in
     add: -1
   output: ''
-- hyper_edge_id: tick_5008
-  name: tick_5008
+- hyper_edge_id: tick_5017
+  name: tick_5017
   priority: 37913
   clique:
     verb: '@tick'
@@ -1387,8 +1387,8 @@
   output: A metallic voice says "Hello, Intruder! Your unauthorized presence in the vault of the Bank
     of Zork has set off all sorts of nasty surprises, most of which are fatal. This message brought to
     you by the Frobozz Magic Vault Company."
-- hyper_edge_id: tick_5009
-  name: tick_5009
+- hyper_edge_id: tick_5018
+  name: tick_5018
   priority: 37912
   clique:
     verb: '@tick'
@@ -1417,8 +1417,8 @@
     flag: zurich_in
     value: 4
   output: You hear a faint voice say "Curtain Door Closed."
-- hyper_edge_id: tick_5010
-  name: tick_5010
+- hyper_edge_id: tick_5019
+  name: tick_5019
   priority: 37911
   clique:
     verb: '@tick'
@@ -1445,8 +1445,8 @@
     flag: wall_open
     value: false
   output: You hear a faint voice say "Curtain Door Closed."
-- hyper_edge_id: tick_5011
-  name: tick_5011
+- hyper_edge_id: tick_5020
+  name: tick_5020
   priority: 37910
   clique:
     verb: '@tick'
@@ -1463,8 +1463,8 @@
     flag: wall_open
     value: false
   output: ''
-- hyper_edge_id: tick_5012
-  name: tick_5012
+- hyper_edge_id: tick_5021
+  name: tick_5021
   priority: 37909
   clique:
     verb: '@tick'
@@ -1478,8 +1478,8 @@
     flag: curtain_in_now
     value: false
   output: ''
-- hyper_edge_id: tick_5013
-  name: tick_5013
+- hyper_edge_id: tick_5022
+  name: tick_5022
   priority: 37908
   clique:
     verb: '@tick'
@@ -1498,8 +1498,8 @@
     flag: zurich_in_now
     value: true
   output: ''
-- hyper_edge_id: tick_5014
-  name: tick_5014
+- hyper_edge_id: tick_5023
+  name: tick_5023
   priority: 37907
   clique:
     verb: '@tick'
@@ -1515,8 +1515,8 @@
     flag: zurich_in
     add: -1
   output: ''
-- hyper_edge_id: tick_5015
-  name: tick_5015
+- hyper_edge_id: tick_5024
+  name: tick_5024
   priority: 37906
   clique:
     verb: '@tick'
@@ -1541,8 +1541,8 @@
     value: 12
   output: An epicene gnome of Zurich wearing a three-piece suit and carrying a safety deposit box materializes
     in the room. He notices the wand and dematerializes speedily.
-- hyper_edge_id: tick_5016
-  name: tick_5016
+- hyper_edge_id: tick_5025
+  name: tick_5025
   priority: 37905
   clique:
     verb: '@tick'
@@ -1569,8 +1569,8 @@
     in the room. "You seem to have forgotten to deposit your valuables," he says, tapping the lid of the
     box impatiently. "We don't usually allow customers to use the boxes here, but we can make this ONE
     exception, I suppose..." He looks askance at you over his wire-rimmed bifocals.
-- hyper_edge_id: tick_5017
-  name: tick_5017
+- hyper_edge_id: tick_5026
+  name: tick_5026
   priority: 37904
   clique:
     verb: '@tick'
@@ -1584,8 +1584,8 @@
     flag: zurich_in_now
     value: false
   output: ''
-- hyper_edge_id: tick_5018
-  name: tick_5018
+- hyper_edge_id: tick_5027
+  name: tick_5027
   priority: 37903
   clique:
     verb: '@tick'
@@ -1604,8 +1604,8 @@
     flag: zurich_leaves_in_now
     value: true
   output: ''
-- hyper_edge_id: tick_5019
-  name: tick_5019
+- hyper_edge_id: tick_5028
+  name: tick_5028
   priority: 37902
   clique:
     verb: '@tick'
@@ -1621,8 +1621,8 @@
     flag: zurich_leaves_in
     add: -1
   output: ''
-- hyper_edge_id: tick_5020
-  name: tick_5020
+- hyper_edge_id: tick_5029
+  name: tick_5029
   priority: 37901
   clique:
     verb: '@tick'
@@ -1644,8 +1644,8 @@
     to_container: null
   output: 'The gnome looks impatient: "I may have another customer waiting; you''ll just have to fend
     for yourself, I''m afraid." He disappears, leaving you alone.'
-- hyper_edge_id: tick_5021
-  name: tick_5021
+- hyper_edge_id: tick_5030
+  name: tick_5030
   priority: 37900
   clique:
     verb: '@tick'
@@ -1662,8 +1662,8 @@
     entity: gnome_of_zurich
     to_container: null
   output: ''
-- hyper_edge_id: tick_5022
-  name: tick_5022
+- hyper_edge_id: tick_5031
+  name: tick_5031
   priority: 37899
   clique:
     verb: '@tick'
@@ -1677,71 +1677,71 @@
     flag: zurich_leaves_in_now
     value: false
   output: ''
-- hyper_edge_id: hello_5023
-  name: hello_5023
+- hyper_edge_id: hello_5032
+  name: hello_5032
   priority: 20
   clique:
     subject: player
     verb: hello
     target: gnome_of_zurich
   output: The gnome appears increasingly impatient.
-- hyper_edge_id: talk_5024
-  name: talk_5024
+- hyper_edge_id: talk_5033
+  name: talk_5033
   priority: 20
   clique:
     subject: player
     verb: talk
     target: gnome_of_zurich
   output: The gnome appears increasingly impatient.
-- hyper_edge_id: tell_5025
-  name: tell_5025
+- hyper_edge_id: tell_5034
+  name: tell_5034
   priority: 20
   clique:
     subject: player
     verb: tell
     target: gnome_of_zurich
   output: The gnome appears increasingly impatient.
-- hyper_edge_id: answer_5026
-  name: answer_5026
+- hyper_edge_id: answer_5035
+  name: answer_5035
   priority: 20
   clique:
     subject: player
     verb: answer
     target: gnome_of_zurich
   output: The gnome appears increasingly impatient.
-- hyper_edge_id: say_5027
-  name: say_5027
+- hyper_edge_id: say_5036
+  name: say_5036
   priority: 20
   clique:
     subject: player
     verb: say
     target: gnome_of_zurich
   output: The gnome appears increasingly impatient.
-- hyper_edge_id: any_5028
-  name: any_5028
+- hyper_edge_id: any_5037
+  name: any_5037
   priority: 20
   clique:
     subject: gnome_of_zurich
     verb: '@any'
   output: The gnome appears increasingly impatient.
-- hyper_edge_id: any_5029
-  name: any_5029
+- hyper_edge_id: any_5038
+  name: any_5038
   priority: 10
   clique:
     subject: player
     verb: '@any'
     target: gnome_of_zurich
   output: The gnome appears increasingly impatient.
-- hyper_edge_id: any_5030
-  name: any_5030
+- hyper_edge_id: any_5039
+  name: any_5039
   priority: 20
   clique:
     subject: player
     verb: '@any'
     target: deposit_box
   output: The gnome clutches it possessively.
-- hyper_edge_id: attack_5031
-  name: attack_5031
+- hyper_edge_id: attack_5040
+  name: attack_5040
   priority: 30
   clique:
     subject: player
@@ -1755,8 +1755,8 @@
     flag: zurich_leaves_in
     value: 0
   output: The gnome says "Well, I never..." and disappears with a snap of his fingers, leaving you alone.
-- hyper_edge_id: attack_5032
-  name: attack_5032
+- hyper_edge_id: attack_5041
+  name: attack_5041
   priority: 30
   clique:
     subject: player
@@ -1771,8 +1771,8 @@
     flag: zurich_leaves_in
     value: 0
   output: The gnome says "Well, I never..." and disappears with a snap of his fingers, leaving you alone.
-- hyper_edge_id: give_5033
-  name: give_5033
+- hyper_edge_id: give_5042
+  name: give_5042
   priority: 30
   clique:
     subject: player
@@ -1789,8 +1789,8 @@
     to_container: null
   output: '"I wouldn''t put THAT in a safety deposit box," remarks the gnome with disdain, tossing it
     over his shoulder, where it disappears with an understated "pop".'
-- hyper_edge_id: give_5034
-  name: give_5034
+- hyper_edge_id: give_5043
+  name: give_5043
   priority: 33
   clique:
     subject: player
@@ -1821,8 +1821,8 @@
     value: 0
   output: '"You are so very gracious. I really cannot accept." he says. He disappears, a wry smile on
     his lips.'
-- hyper_edge_id: give_5035
-  name: give_5035
+- hyper_edge_id: give_5044
+  name: give_5044
   priority: 32
   clique:
     subject: player
@@ -1836,249 +1836,6 @@
   operators:
   - type: TRANSFER
     entity: statuette
-    to_container: null
-  - type: TRANSFER
-    entity: gnome_of_zurich
-    to_container: null
-  - type: FLAG
-    flag: zurich_leaves_in
-    value: 0
-  - type: TELEPORT
-    entity: player
-    to_anchor: bank_entrance
-  output: |
-    The gnome carefully places the {name} in the deposit box. "Let me show you the way out," he says, making it clear he will be pleased to see the last of you. Then, you are momentarily disoriented, and when you recover you are back at the Bank Entrance.
-- hyper_edge_id: give_5036
-  name: give_5036
-  priority: 32
-  clique:
-    subject: player
-    verb: give
-    target: collar
-    context: gnome_of_zurich
-  when:
-  - type: entity_in_room
-    entity: collar
-    room: player
-  operators:
-  - type: TRANSFER
-    entity: collar
-    to_container: null
-  - type: TRANSFER
-    entity: gnome_of_zurich
-    to_container: null
-  - type: FLAG
-    flag: zurich_leaves_in
-    value: 0
-  - type: TELEPORT
-    entity: player
-    to_anchor: bank_entrance
-  output: |
-    The gnome carefully places the {name} in the deposit box. "Let me show you the way out," he says, making it clear he will be pleased to see the last of you. Then, you are momentarily disoriented, and when you recover you are back at the Bank Entrance.
-- hyper_edge_id: give_5037
-  name: give_5037
-  priority: 32
-  clique:
-    subject: player
-    verb: give
-    target: palantir_4
-    context: gnome_of_zurich
-  when:
-  - type: entity_in_room
-    entity: palantir_4
-    room: player
-  operators:
-  - type: TRANSFER
-    entity: palantir_4
-    to_container: null
-  - type: TRANSFER
-    entity: gnome_of_zurich
-    to_container: null
-  - type: FLAG
-    flag: zurich_leaves_in
-    value: 0
-  - type: TELEPORT
-    entity: player
-    to_anchor: bank_entrance
-  output: |
-    The gnome carefully places the {name} in the deposit box. "Let me show you the way out," he says, making it clear he will be pleased to see the last of you. Then, you are momentarily disoriented, and when you recover you are back at the Bank Entrance.
-- hyper_edge_id: give_5038
-  name: give_5038
-  priority: 32
-  clique:
-    subject: player
-    verb: give
-    target: palantir_3
-    context: gnome_of_zurich
-  when:
-  - type: entity_in_room
-    entity: palantir_3
-    room: player
-  operators:
-  - type: TRANSFER
-    entity: palantir_3
-    to_container: null
-  - type: TRANSFER
-    entity: gnome_of_zurich
-    to_container: null
-  - type: FLAG
-    flag: zurich_leaves_in
-    value: 0
-  - type: TELEPORT
-    entity: player
-    to_anchor: bank_entrance
-  output: |
-    The gnome carefully places the {name} in the deposit box. "Let me show you the way out," he says, making it clear he will be pleased to see the last of you. Then, you are momentarily disoriented, and when you recover you are back at the Bank Entrance.
-- hyper_edge_id: give_5039
-  name: give_5039
-  priority: 32
-  clique:
-    subject: player
-    verb: give
-    target: crown
-    context: gnome_of_zurich
-  when:
-  - type: entity_in_room
-    entity: crown
-    room: player
-  operators:
-  - type: TRANSFER
-    entity: crown
-    to_container: null
-  - type: TRANSFER
-    entity: gnome_of_zurich
-    to_container: null
-  - type: FLAG
-    flag: zurich_leaves_in
-    value: 0
-  - type: TELEPORT
-    entity: player
-    to_anchor: bank_entrance
-  output: |
-    The gnome carefully places the {name} in the deposit box. "Let me show you the way out," he says, making it clear he will be pleased to see the last of you. Then, you are momentarily disoriented, and when you recover you are back at the Bank Entrance.
-- hyper_edge_id: give_5040
-  name: give_5040
-  priority: 32
-  clique:
-    subject: player
-    verb: give
-    target: palantir_1
-    context: gnome_of_zurich
-  when:
-  - type: entity_in_room
-    entity: palantir_1
-    room: player
-  operators:
-  - type: TRANSFER
-    entity: palantir_1
-    to_container: null
-  - type: TRANSFER
-    entity: gnome_of_zurich
-    to_container: null
-  - type: FLAG
-    flag: zurich_leaves_in
-    value: 0
-  - type: TELEPORT
-    entity: player
-    to_anchor: bank_entrance
-  output: |
-    The gnome carefully places the {name} in the deposit box. "Let me show you the way out," he says, making it clear he will be pleased to see the last of you. Then, you are momentarily disoriented, and when you recover you are back at the Bank Entrance.
-- hyper_edge_id: give_5041
-  name: give_5041
-  priority: 32
-  clique:
-    subject: player
-    verb: give
-    target: violin
-    context: gnome_of_zurich
-  when:
-  - type: entity_in_room
-    entity: violin
-    room: player
-  operators:
-  - type: TRANSFER
-    entity: violin
-    to_container: null
-  - type: TRANSFER
-    entity: gnome_of_zurich
-    to_container: null
-  - type: FLAG
-    flag: zurich_leaves_in
-    value: 0
-  - type: TELEPORT
-    entity: player
-    to_anchor: bank_entrance
-  output: |
-    The gnome carefully places the {name} in the deposit box. "Let me show you the way out," he says, making it clear he will be pleased to see the last of you. Then, you are momentarily disoriented, and when you recover you are back at the Bank Entrance.
-- hyper_edge_id: give_5042
-  name: give_5042
-  priority: 32
-  clique:
-    subject: player
-    verb: give
-    target: pearl
-    context: gnome_of_zurich
-  when:
-  - type: entity_in_room
-    entity: pearl
-    room: player
-  operators:
-  - type: TRANSFER
-    entity: pearl
-    to_container: null
-  - type: TRANSFER
-    entity: gnome_of_zurich
-    to_container: null
-  - type: FLAG
-    flag: zurich_leaves_in
-    value: 0
-  - type: TELEPORT
-    entity: player
-    to_anchor: bank_entrance
-  output: |
-    The gnome carefully places the {name} in the deposit box. "Let me show you the way out," he says, making it clear he will be pleased to see the last of you. Then, you are momentarily disoriented, and when you recover you are back at the Bank Entrance.
-- hyper_edge_id: give_5043
-  name: give_5043
-  priority: 32
-  clique:
-    subject: player
-    verb: give
-    target: coin
-    context: gnome_of_zurich
-  when:
-  - type: entity_in_room
-    entity: coin
-    room: player
-  operators:
-  - type: TRANSFER
-    entity: coin
-    to_container: null
-  - type: TRANSFER
-    entity: gnome_of_zurich
-    to_container: null
-  - type: FLAG
-    flag: zurich_leaves_in
-    value: 0
-  - type: TELEPORT
-    entity: player
-    to_anchor: bank_entrance
-  output: |
-    The gnome carefully places the {name} in the deposit box. "Let me show you the way out," he says, making it clear he will be pleased to see the last of you. Then, you are momentarily disoriented, and when you recover you are back at the Bank Entrance.
-- hyper_edge_id: give_5044
-  name: give_5044
-  priority: 32
-  clique:
-    subject: player
-    verb: give
-    target: stamp
-    context: gnome_of_zurich
-  when:
-  - type: entity_in_room
-    entity: stamp
-    room: player
-  operators:
-  - type: TRANSFER
-    entity: stamp
     to_container: null
   - type: TRANSFER
     entity: gnome_of_zurich
@@ -2097,6 +1854,249 @@
   clique:
     subject: player
     verb: give
+    target: collar
+    context: gnome_of_zurich
+  when:
+  - type: entity_in_room
+    entity: collar
+    room: player
+  operators:
+  - type: TRANSFER
+    entity: collar
+    to_container: null
+  - type: TRANSFER
+    entity: gnome_of_zurich
+    to_container: null
+  - type: FLAG
+    flag: zurich_leaves_in
+    value: 0
+  - type: TELEPORT
+    entity: player
+    to_anchor: bank_entrance
+  output: |
+    The gnome carefully places the {name} in the deposit box. "Let me show you the way out," he says, making it clear he will be pleased to see the last of you. Then, you are momentarily disoriented, and when you recover you are back at the Bank Entrance.
+- hyper_edge_id: give_5046
+  name: give_5046
+  priority: 32
+  clique:
+    subject: player
+    verb: give
+    target: palantir_4
+    context: gnome_of_zurich
+  when:
+  - type: entity_in_room
+    entity: palantir_4
+    room: player
+  operators:
+  - type: TRANSFER
+    entity: palantir_4
+    to_container: null
+  - type: TRANSFER
+    entity: gnome_of_zurich
+    to_container: null
+  - type: FLAG
+    flag: zurich_leaves_in
+    value: 0
+  - type: TELEPORT
+    entity: player
+    to_anchor: bank_entrance
+  output: |
+    The gnome carefully places the {name} in the deposit box. "Let me show you the way out," he says, making it clear he will be pleased to see the last of you. Then, you are momentarily disoriented, and when you recover you are back at the Bank Entrance.
+- hyper_edge_id: give_5047
+  name: give_5047
+  priority: 32
+  clique:
+    subject: player
+    verb: give
+    target: palantir_3
+    context: gnome_of_zurich
+  when:
+  - type: entity_in_room
+    entity: palantir_3
+    room: player
+  operators:
+  - type: TRANSFER
+    entity: palantir_3
+    to_container: null
+  - type: TRANSFER
+    entity: gnome_of_zurich
+    to_container: null
+  - type: FLAG
+    flag: zurich_leaves_in
+    value: 0
+  - type: TELEPORT
+    entity: player
+    to_anchor: bank_entrance
+  output: |
+    The gnome carefully places the {name} in the deposit box. "Let me show you the way out," he says, making it clear he will be pleased to see the last of you. Then, you are momentarily disoriented, and when you recover you are back at the Bank Entrance.
+- hyper_edge_id: give_5048
+  name: give_5048
+  priority: 32
+  clique:
+    subject: player
+    verb: give
+    target: crown
+    context: gnome_of_zurich
+  when:
+  - type: entity_in_room
+    entity: crown
+    room: player
+  operators:
+  - type: TRANSFER
+    entity: crown
+    to_container: null
+  - type: TRANSFER
+    entity: gnome_of_zurich
+    to_container: null
+  - type: FLAG
+    flag: zurich_leaves_in
+    value: 0
+  - type: TELEPORT
+    entity: player
+    to_anchor: bank_entrance
+  output: |
+    The gnome carefully places the {name} in the deposit box. "Let me show you the way out," he says, making it clear he will be pleased to see the last of you. Then, you are momentarily disoriented, and when you recover you are back at the Bank Entrance.
+- hyper_edge_id: give_5049
+  name: give_5049
+  priority: 32
+  clique:
+    subject: player
+    verb: give
+    target: palantir_1
+    context: gnome_of_zurich
+  when:
+  - type: entity_in_room
+    entity: palantir_1
+    room: player
+  operators:
+  - type: TRANSFER
+    entity: palantir_1
+    to_container: null
+  - type: TRANSFER
+    entity: gnome_of_zurich
+    to_container: null
+  - type: FLAG
+    flag: zurich_leaves_in
+    value: 0
+  - type: TELEPORT
+    entity: player
+    to_anchor: bank_entrance
+  output: |
+    The gnome carefully places the {name} in the deposit box. "Let me show you the way out," he says, making it clear he will be pleased to see the last of you. Then, you are momentarily disoriented, and when you recover you are back at the Bank Entrance.
+- hyper_edge_id: give_5050
+  name: give_5050
+  priority: 32
+  clique:
+    subject: player
+    verb: give
+    target: violin
+    context: gnome_of_zurich
+  when:
+  - type: entity_in_room
+    entity: violin
+    room: player
+  operators:
+  - type: TRANSFER
+    entity: violin
+    to_container: null
+  - type: TRANSFER
+    entity: gnome_of_zurich
+    to_container: null
+  - type: FLAG
+    flag: zurich_leaves_in
+    value: 0
+  - type: TELEPORT
+    entity: player
+    to_anchor: bank_entrance
+  output: |
+    The gnome carefully places the {name} in the deposit box. "Let me show you the way out," he says, making it clear he will be pleased to see the last of you. Then, you are momentarily disoriented, and when you recover you are back at the Bank Entrance.
+- hyper_edge_id: give_5051
+  name: give_5051
+  priority: 32
+  clique:
+    subject: player
+    verb: give
+    target: pearl
+    context: gnome_of_zurich
+  when:
+  - type: entity_in_room
+    entity: pearl
+    room: player
+  operators:
+  - type: TRANSFER
+    entity: pearl
+    to_container: null
+  - type: TRANSFER
+    entity: gnome_of_zurich
+    to_container: null
+  - type: FLAG
+    flag: zurich_leaves_in
+    value: 0
+  - type: TELEPORT
+    entity: player
+    to_anchor: bank_entrance
+  output: |
+    The gnome carefully places the {name} in the deposit box. "Let me show you the way out," he says, making it clear he will be pleased to see the last of you. Then, you are momentarily disoriented, and when you recover you are back at the Bank Entrance.
+- hyper_edge_id: give_5052
+  name: give_5052
+  priority: 32
+  clique:
+    subject: player
+    verb: give
+    target: coin
+    context: gnome_of_zurich
+  when:
+  - type: entity_in_room
+    entity: coin
+    room: player
+  operators:
+  - type: TRANSFER
+    entity: coin
+    to_container: null
+  - type: TRANSFER
+    entity: gnome_of_zurich
+    to_container: null
+  - type: FLAG
+    flag: zurich_leaves_in
+    value: 0
+  - type: TELEPORT
+    entity: player
+    to_anchor: bank_entrance
+  output: |
+    The gnome carefully places the {name} in the deposit box. "Let me show you the way out," he says, making it clear he will be pleased to see the last of you. Then, you are momentarily disoriented, and when you recover you are back at the Bank Entrance.
+- hyper_edge_id: give_5053
+  name: give_5053
+  priority: 32
+  clique:
+    subject: player
+    verb: give
+    target: stamp
+    context: gnome_of_zurich
+  when:
+  - type: entity_in_room
+    entity: stamp
+    room: player
+  operators:
+  - type: TRANSFER
+    entity: stamp
+    to_container: null
+  - type: TRANSFER
+    entity: gnome_of_zurich
+    to_container: null
+  - type: FLAG
+    flag: zurich_leaves_in
+    value: 0
+  - type: TELEPORT
+    entity: player
+    to_anchor: bank_entrance
+  output: |
+    The gnome carefully places the {name} in the deposit box. "Let me show you the way out," he says, making it clear he will be pleased to see the last of you. Then, you are momentarily disoriented, and when you recover you are back at the Bank Entrance.
+- hyper_edge_id: give_5054
+  name: give_5054
+  priority: 32
+  clique:
+    subject: player
+    verb: give
     target: ruby
     context: gnome_of_zurich
   when:
@@ -2118,8 +2118,8 @@
     to_anchor: bank_entrance
   output: |
     The gnome carefully places the {name} in the deposit box. "Let me show you the way out," he says, making it clear he will be pleased to see the last of you. Then, you are momentarily disoriented, and when you recover you are back at the Bank Entrance.
-- hyper_edge_id: give_5046
-  name: give_5046
+- hyper_edge_id: give_5055
+  name: give_5055
   priority: 32
   clique:
     subject: player
@@ -2145,8 +2145,8 @@
     to_anchor: bank_entrance
   output: |
     The gnome carefully places the {name} in the deposit box. "Let me show you the way out," he says, making it clear he will be pleased to see the last of you. Then, you are momentarily disoriented, and when you recover you are back at the Bank Entrance.
-- hyper_edge_id: give_5047
-  name: give_5047
+- hyper_edge_id: give_5056
+  name: give_5056
   priority: 32
   clique:
     subject: player
@@ -2172,8 +2172,8 @@
     to_anchor: bank_entrance
   output: |
     The gnome carefully places the {name} in the deposit box. "Let me show you the way out," he says, making it clear he will be pleased to see the last of you. Then, you are momentarily disoriented, and when you recover you are back at the Bank Entrance.
-- hyper_edge_id: give_5048
-  name: give_5048
+- hyper_edge_id: give_5057
+  name: give_5057
   priority: 32
   clique:
     subject: player
@@ -2199,8 +2199,8 @@
     to_anchor: bank_entrance
   output: |
     The gnome carefully places the {name} in the deposit box. "Let me show you the way out," he says, making it clear he will be pleased to see the last of you. Then, you are momentarily disoriented, and when you recover you are back at the Bank Entrance.
-- hyper_edge_id: give_5049
-  name: give_5049
+- hyper_edge_id: give_5058
+  name: give_5058
   priority: 32
   clique:
     subject: player
@@ -2226,8 +2226,8 @@
     to_anchor: bank_entrance
   output: |
     The gnome carefully places the {name} in the deposit box. "Let me show you the way out," he says, making it clear he will be pleased to see the last of you. Then, you are momentarily disoriented, and when you recover you are back at the Bank Entrance.
-- hyper_edge_id: give_5050
-  name: give_5050
+- hyper_edge_id: give_5059
+  name: give_5059
   priority: 32
   clique:
     subject: player
@@ -2253,8 +2253,8 @@
     to_anchor: bank_entrance
   output: |
     The gnome carefully places the {name} in the deposit box. "Let me show you the way out," he says, making it clear he will be pleased to see the last of you. Then, you are momentarily disoriented, and when you recover you are back at the Bank Entrance.
-- hyper_edge_id: give_5051
-  name: give_5051
+- hyper_edge_id: give_5060
+  name: give_5060
   priority: 32
   clique:
     subject: player
@@ -2280,8 +2280,8 @@
     to_anchor: bank_entrance
   output: |
     The gnome carefully places the {name} in the deposit box. "Let me show you the way out," he says, making it clear he will be pleased to see the last of you. Then, you are momentarily disoriented, and when you recover you are back at the Bank Entrance.
-- hyper_edge_id: throw_5052
-  name: throw_5052
+- hyper_edge_id: throw_5061
+  name: throw_5061
   priority: 30
   clique:
     subject: player
@@ -2298,8 +2298,8 @@
     to_container: null
   output: '"I wouldn''t put THAT in a safety deposit box," remarks the gnome with disdain, tossing it
     over his shoulder, where it disappears with an understated "pop".'
-- hyper_edge_id: throw_5053
-  name: throw_5053
+- hyper_edge_id: throw_5062
+  name: throw_5062
   priority: 33
   clique:
     subject: player
@@ -2330,8 +2330,8 @@
     value: 0
   output: '"You are so very gracious. I really cannot accept." he says. He disappears, a wry smile on
     his lips.'
-- hyper_edge_id: throw_5054
-  name: throw_5054
+- hyper_edge_id: throw_5063
+  name: throw_5063
   priority: 32
   clique:
     subject: player
@@ -2357,8 +2357,8 @@
     to_anchor: bank_entrance
   output: |
     The gnome carefully places the {name} in the deposit box. "Let me show you the way out," he says, making it clear he will be pleased to see the last of you. Then, you are momentarily disoriented, and when you recover you are back at the Bank Entrance.
-- hyper_edge_id: throw_5055
-  name: throw_5055
+- hyper_edge_id: throw_5064
+  name: throw_5064
   priority: 32
   clique:
     subject: player
@@ -2384,8 +2384,8 @@
     to_anchor: bank_entrance
   output: |
     The gnome carefully places the {name} in the deposit box. "Let me show you the way out," he says, making it clear he will be pleased to see the last of you. Then, you are momentarily disoriented, and when you recover you are back at the Bank Entrance.
-- hyper_edge_id: throw_5056
-  name: throw_5056
+- hyper_edge_id: throw_5065
+  name: throw_5065
   priority: 32
   clique:
     subject: player
@@ -2411,8 +2411,8 @@
     to_anchor: bank_entrance
   output: |
     The gnome carefully places the {name} in the deposit box. "Let me show you the way out," he says, making it clear he will be pleased to see the last of you. Then, you are momentarily disoriented, and when you recover you are back at the Bank Entrance.
-- hyper_edge_id: throw_5057
-  name: throw_5057
+- hyper_edge_id: throw_5066
+  name: throw_5066
   priority: 32
   clique:
     subject: player
@@ -2438,8 +2438,8 @@
     to_anchor: bank_entrance
   output: |
     The gnome carefully places the {name} in the deposit box. "Let me show you the way out," he says, making it clear he will be pleased to see the last of you. Then, you are momentarily disoriented, and when you recover you are back at the Bank Entrance.
-- hyper_edge_id: throw_5058
-  name: throw_5058
+- hyper_edge_id: throw_5067
+  name: throw_5067
   priority: 32
   clique:
     subject: player
@@ -2465,8 +2465,8 @@
     to_anchor: bank_entrance
   output: |
     The gnome carefully places the {name} in the deposit box. "Let me show you the way out," he says, making it clear he will be pleased to see the last of you. Then, you are momentarily disoriented, and when you recover you are back at the Bank Entrance.
-- hyper_edge_id: throw_5059
-  name: throw_5059
+- hyper_edge_id: throw_5068
+  name: throw_5068
   priority: 32
   clique:
     subject: player
@@ -2492,8 +2492,8 @@
     to_anchor: bank_entrance
   output: |
     The gnome carefully places the {name} in the deposit box. "Let me show you the way out," he says, making it clear he will be pleased to see the last of you. Then, you are momentarily disoriented, and when you recover you are back at the Bank Entrance.
-- hyper_edge_id: throw_5060
-  name: throw_5060
+- hyper_edge_id: throw_5069
+  name: throw_5069
   priority: 32
   clique:
     subject: player
@@ -2519,8 +2519,8 @@
     to_anchor: bank_entrance
   output: |
     The gnome carefully places the {name} in the deposit box. "Let me show you the way out," he says, making it clear he will be pleased to see the last of you. Then, you are momentarily disoriented, and when you recover you are back at the Bank Entrance.
-- hyper_edge_id: throw_5061
-  name: throw_5061
+- hyper_edge_id: throw_5070
+  name: throw_5070
   priority: 32
   clique:
     subject: player
@@ -2546,8 +2546,8 @@
     to_anchor: bank_entrance
   output: |
     The gnome carefully places the {name} in the deposit box. "Let me show you the way out," he says, making it clear he will be pleased to see the last of you. Then, you are momentarily disoriented, and when you recover you are back at the Bank Entrance.
-- hyper_edge_id: throw_5062
-  name: throw_5062
+- hyper_edge_id: throw_5071
+  name: throw_5071
   priority: 32
   clique:
     subject: player
@@ -2573,8 +2573,8 @@
     to_anchor: bank_entrance
   output: |
     The gnome carefully places the {name} in the deposit box. "Let me show you the way out," he says, making it clear he will be pleased to see the last of you. Then, you are momentarily disoriented, and when you recover you are back at the Bank Entrance.
-- hyper_edge_id: throw_5063
-  name: throw_5063
+- hyper_edge_id: throw_5072
+  name: throw_5072
   priority: 32
   clique:
     subject: player
@@ -2600,8 +2600,8 @@
     to_anchor: bank_entrance
   output: |
     The gnome carefully places the {name} in the deposit box. "Let me show you the way out," he says, making it clear he will be pleased to see the last of you. Then, you are momentarily disoriented, and when you recover you are back at the Bank Entrance.
-- hyper_edge_id: throw_5064
-  name: throw_5064
+- hyper_edge_id: throw_5073
+  name: throw_5073
   priority: 32
   clique:
     subject: player
@@ -2627,8 +2627,8 @@
     to_anchor: bank_entrance
   output: |
     The gnome carefully places the {name} in the deposit box. "Let me show you the way out," he says, making it clear he will be pleased to see the last of you. Then, you are momentarily disoriented, and when you recover you are back at the Bank Entrance.
-- hyper_edge_id: throw_5065
-  name: throw_5065
+- hyper_edge_id: throw_5074
+  name: throw_5074
   priority: 32
   clique:
     subject: player
@@ -2654,8 +2654,8 @@
     to_anchor: bank_entrance
   output: |
     The gnome carefully places the {name} in the deposit box. "Let me show you the way out," he says, making it clear he will be pleased to see the last of you. Then, you are momentarily disoriented, and when you recover you are back at the Bank Entrance.
-- hyper_edge_id: throw_5066
-  name: throw_5066
+- hyper_edge_id: throw_5075
+  name: throw_5075
   priority: 32
   clique:
     subject: player
@@ -2681,8 +2681,8 @@
     to_anchor: bank_entrance
   output: |
     The gnome carefully places the {name} in the deposit box. "Let me show you the way out," he says, making it clear he will be pleased to see the last of you. Then, you are momentarily disoriented, and when you recover you are back at the Bank Entrance.
-- hyper_edge_id: throw_5067
-  name: throw_5067
+- hyper_edge_id: throw_5076
+  name: throw_5076
   priority: 32
   clique:
     subject: player
@@ -2708,8 +2708,8 @@
     to_anchor: bank_entrance
   output: |
     The gnome carefully places the {name} in the deposit box. "Let me show you the way out," he says, making it clear he will be pleased to see the last of you. Then, you are momentarily disoriented, and when you recover you are back at the Bank Entrance.
-- hyper_edge_id: throw_5068
-  name: throw_5068
+- hyper_edge_id: throw_5077
+  name: throw_5077
   priority: 32
   clique:
     subject: player
@@ -2735,8 +2735,8 @@
     to_anchor: bank_entrance
   output: |
     The gnome carefully places the {name} in the deposit box. "Let me show you the way out," he says, making it clear he will be pleased to see the last of you. Then, you are momentarily disoriented, and when you recover you are back at the Bank Entrance.
-- hyper_edge_id: throw_5069
-  name: throw_5069
+- hyper_edge_id: throw_5078
+  name: throw_5078
   priority: 32
   clique:
     subject: player
@@ -2762,8 +2762,8 @@
     to_anchor: bank_entrance
   output: |
     The gnome carefully places the {name} in the deposit box. "Let me show you the way out," he says, making it clear he will be pleased to see the last of you. Then, you are momentarily disoriented, and when you recover you are back at the Bank Entrance.
-- hyper_edge_id: throw_5070
-  name: throw_5070
+- hyper_edge_id: throw_5079
+  name: throw_5079
   priority: 32
   clique:
     subject: player
@@ -2789,16 +2789,16 @@
     to_anchor: bank_entrance
   output: |
     The gnome carefully places the {name} in the deposit box. "Let me show you the way out," he says, making it clear he will be pleased to see the last of you. Then, you are momentarily disoriented, and when you recover you are back at the Bank Entrance.
-- hyper_edge_id: eat_5071
-  name: eat_5071
+- hyper_edge_id: eat_5080
+  name: eat_5080
   priority: 20
   clique:
     subject: player
     verb: eat
     target: bills
   output: Talk about eating rich foods!
-- hyper_edge_id: burn_5072
-  name: burn_5072
+- hyper_edge_id: burn_5081
+  name: burn_5081
   priority: 20
   clique:
     subject: player
@@ -2823,8 +2823,8 @@
   output: |-
     Nothing like having money to burn!
     The {name} catches fire. Unfortunately, you were holding it at the time.
-- hyper_edge_id: burn_5073
-  name: burn_5073
+- hyper_edge_id: burn_5082
+  name: burn_5082
   priority: 19
   clique:
     subject: player
@@ -2843,8 +2843,8 @@
   output: |-
     Nothing like having money to burn!
     The {name} catches fire and is consumed.
-- hyper_edge_id: examine_5074
-  name: examine_5074
+- hyper_edge_id: examine_5083
+  name: examine_5083
   priority: 20
   clique:
     subject: player
@@ -2855,8 +2855,8 @@
                        VAULT
                      *722 GUE*
             Frobozz Magic Vault Company
-- hyper_edge_id: read_5075
-  name: read_5075
+- hyper_edge_id: read_5084
+  name: read_5084
   priority: 20
   clique:
     subject: player

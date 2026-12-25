@@ -799,19 +799,30 @@
   - type: container_empty
     room: workbench
   output: The {name} is empty.
-- hyper_edge_id: look_in_45
-  name: look_in_45
-  priority: 13
+- hyper_edge_id: scene_45
+  name: scene_45
+  priority: 17
   clique:
     subject: player
-    verb: look in
+    verb: '@scene'
     target: workbench
-  output: |-
-    {inside:@fresh}
-    Sitting on the {name} is:
-    {inside:@listed|newest}
+  when:
+  - type: container_empty
+    room: workbench
+  output: ''
 - hyper_edge_id: look_in_46
   name: look_in_46
+  priority: 13
+  clique:
+    subject: player
+    verb: look in
+    target: workbench
+  output: |-
+    {inside:@fresh}
+    Sitting on the {name} is:
+    {inside:@listed|newest}
+- hyper_edge_id: look_in_47
+  name: look_in_47
   priority: 16
   clique:
     subject: player
@@ -823,19 +834,19 @@
     component: fresh
     value: false
   output: '{inside:@fresh}'
-- hyper_edge_id: look_on_47
-  name: look_on_47
-  priority: 13
-  clique:
-    subject: player
-    verb: look on
-    target: workbench
-  output: |-
-    {inside:@fresh}
-    Sitting on the {name} is:
-    {inside:@listed|newest}
 - hyper_edge_id: look_on_48
   name: look_on_48
+  priority: 13
+  clique:
+    subject: player
+    verb: look on
+    target: workbench
+  output: |-
+    {inside:@fresh}
+    Sitting on the {name} is:
+    {inside:@listed|newest}
+- hyper_edge_id: look_on_49
+  name: look_on_49
   priority: 16
   clique:
     subject: player
@@ -847,19 +858,19 @@
     component: fresh
     value: false
   output: '{inside:@fresh}'
-- hyper_edge_id: scene_49
-  name: scene_49
-  priority: 13
-  clique:
-    subject: player
-    verb: '@scene'
-    target: stand_1
-  output: |-
-    {inside:@fresh}
-    Sitting on the {name} is:
-    {inside:@listed|newest}
 - hyper_edge_id: scene_50
   name: scene_50
+  priority: 13
+  clique:
+    subject: player
+    verb: '@scene'
+    target: stand_1
+  output: |-
+    {inside:@fresh}
+    Sitting on the {name} is:
+    {inside:@listed|newest}
+- hyper_edge_id: scene_51
+  name: scene_51
   priority: 16
   clique:
     subject: player
@@ -871,32 +882,32 @@
     component: fresh
     value: false
   output: '{inside:@fresh}'
-- hyper_edge_id: examine_51
-  name: examine_51
-  priority: 13
-  clique:
-    subject: player
-    verb: examine
-    target: stand_1
-  output: |-
-    {inside:@fresh}
-    Sitting on the {name} is:
-    {inside:@listed|newest}
 - hyper_edge_id: examine_52
   name: examine_52
-  priority: 16
+  priority: 13
   clique:
     subject: player
     verb: examine
     target: stand_1
-  when:
-  - type: container_has_none
-    room: '@target'
-    component: fresh
-    value: false
-  output: '{inside:@fresh}'
+  output: |-
+    {inside:@fresh}
+    Sitting on the {name} is:
+    {inside:@listed|newest}
 - hyper_edge_id: examine_53
   name: examine_53
+  priority: 16
+  clique:
+    subject: player
+    verb: examine
+    target: stand_1
+  when:
+  - type: container_has_none
+    room: '@target'
+    component: fresh
+    value: false
+  output: '{inside:@fresh}'
+- hyper_edge_id: examine_54
+  name: examine_54
   priority: 17
   clique:
     subject: player
@@ -906,8 +917,8 @@
   - type: container_empty
     room: stand_1
   output: The {name} is empty.
-- hyper_edge_id: look_in_54
-  name: look_in_54
+- hyper_edge_id: look_in_55
+  name: look_in_55
   priority: 17
   clique:
     subject: player
@@ -917,8 +928,8 @@
   - type: container_empty
     room: stand_1
   output: The {name} is empty.
-- hyper_edge_id: look_on_55
-  name: look_on_55
+- hyper_edge_id: look_on_56
+  name: look_on_56
   priority: 17
   clique:
     subject: player
@@ -928,8 +939,19 @@
   - type: container_empty
     room: stand_1
   output: The {name} is empty.
-- hyper_edge_id: look_in_56
-  name: look_in_56
+- hyper_edge_id: scene_57
+  name: scene_57
+  priority: 17
+  clique:
+    subject: player
+    verb: '@scene'
+    target: stand_1
+  when:
+  - type: container_empty
+    room: stand_1
+  output: ''
+- hyper_edge_id: look_in_58
+  name: look_in_58
   priority: 13
   clique:
     subject: player
@@ -939,8 +961,8 @@
     {inside:@fresh}
     Sitting on the {name} is:
     {inside:@listed|newest}
-- hyper_edge_id: look_in_57
-  name: look_in_57
+- hyper_edge_id: look_in_59
+  name: look_in_59
   priority: 16
   clique:
     subject: player
@@ -952,8 +974,8 @@
     component: fresh
     value: false
   output: '{inside:@fresh}'
-- hyper_edge_id: look_on_58
-  name: look_on_58
+- hyper_edge_id: look_on_60
+  name: look_on_60
   priority: 13
   clique:
     subject: player
@@ -963,8 +985,8 @@
     {inside:@fresh}
     Sitting on the {name} is:
     {inside:@listed|newest}
-- hyper_edge_id: look_on_59
-  name: look_on_59
+- hyper_edge_id: look_on_61
+  name: look_on_61
   priority: 16
   clique:
     subject: player
@@ -976,8 +998,8 @@
     component: fresh
     value: false
   output: '{inside:@fresh}'
-- hyper_edge_id: scene_60
-  name: scene_60
+- hyper_edge_id: scene_62
+  name: scene_62
   priority: 13
   clique:
     subject: player
@@ -987,36 +1009,12 @@
     {inside:@fresh}
     Sitting on the {name} is:
     {inside:@listed|newest}
-- hyper_edge_id: scene_61
-  name: scene_61
+- hyper_edge_id: scene_63
+  name: scene_63
   priority: 16
   clique:
     subject: player
     verb: '@scene'
-    target: stand_2
-  when:
-  - type: container_has_none
-    room: '@target'
-    component: fresh
-    value: false
-  output: '{inside:@fresh}'
-- hyper_edge_id: examine_62
-  name: examine_62
-  priority: 13
-  clique:
-    subject: player
-    verb: examine
-    target: stand_2
-  output: |-
-    {inside:@fresh}
-    Sitting on the {name} is:
-    {inside:@listed|newest}
-- hyper_edge_id: examine_63
-  name: examine_63
-  priority: 16
-  clique:
-    subject: player
-    verb: examine
     target: stand_2
   when:
   - type: container_has_none
@@ -1026,32 +1024,34 @@
   output: '{inside:@fresh}'
 - hyper_edge_id: examine_64
   name: examine_64
-  priority: 17
+  priority: 13
+  clique:
+    subject: player
+    verb: examine
+    target: stand_2
+  output: |-
+    {inside:@fresh}
+    Sitting on the {name} is:
+    {inside:@listed|newest}
+- hyper_edge_id: examine_65
+  name: examine_65
+  priority: 16
   clique:
     subject: player
     verb: examine
     target: stand_2
   when:
-  - type: container_empty
-    room: stand_2
-  output: The {name} is empty.
-- hyper_edge_id: look_in_65
-  name: look_in_65
+  - type: container_has_none
+    room: '@target'
+    component: fresh
+    value: false
+  output: '{inside:@fresh}'
+- hyper_edge_id: examine_66
+  name: examine_66
   priority: 17
   clique:
     subject: player
-    verb: look in
-    target: stand_2
-  when:
-  - type: container_empty
-    room: stand_2
-  output: The {name} is empty.
-- hyper_edge_id: look_on_66
-  name: look_on_66
-  priority: 17
-  clique:
-    subject: player
-    verb: look on
+    verb: examine
     target: stand_2
   when:
   - type: container_empty
@@ -1059,6 +1059,39 @@
   output: The {name} is empty.
 - hyper_edge_id: look_in_67
   name: look_in_67
+  priority: 17
+  clique:
+    subject: player
+    verb: look in
+    target: stand_2
+  when:
+  - type: container_empty
+    room: stand_2
+  output: The {name} is empty.
+- hyper_edge_id: look_on_68
+  name: look_on_68
+  priority: 17
+  clique:
+    subject: player
+    verb: look on
+    target: stand_2
+  when:
+  - type: container_empty
+    room: stand_2
+  output: The {name} is empty.
+- hyper_edge_id: scene_69
+  name: scene_69
+  priority: 17
+  clique:
+    subject: player
+    verb: '@scene'
+    target: stand_2
+  when:
+  - type: container_empty
+    room: stand_2
+  output: ''
+- hyper_edge_id: look_in_70
+  name: look_in_70
   priority: 13
   clique:
     subject: player
@@ -1068,8 +1101,8 @@
     {inside:@fresh}
     Sitting on the {name} is:
     {inside:@listed|newest}
-- hyper_edge_id: look_in_68
-  name: look_in_68
+- hyper_edge_id: look_in_71
+  name: look_in_71
   priority: 16
   clique:
     subject: player
@@ -1081,8 +1114,8 @@
     component: fresh
     value: false
   output: '{inside:@fresh}'
-- hyper_edge_id: look_on_69
-  name: look_on_69
+- hyper_edge_id: look_on_72
+  name: look_on_72
   priority: 13
   clique:
     subject: player
@@ -1092,8 +1125,8 @@
     {inside:@fresh}
     Sitting on the {name} is:
     {inside:@listed|newest}
-- hyper_edge_id: look_on_70
-  name: look_on_70
+- hyper_edge_id: look_on_73
+  name: look_on_73
   priority: 16
   clique:
     subject: player
@@ -1105,8 +1138,8 @@
     component: fresh
     value: false
   output: '{inside:@fresh}'
-- hyper_edge_id: scene_71
-  name: scene_71
+- hyper_edge_id: scene_74
+  name: scene_74
   priority: 13
   clique:
     subject: player
@@ -1116,8 +1149,8 @@
     {inside:@fresh}
     Sitting on the {name} is:
     {inside:@listed|newest}
-- hyper_edge_id: scene_72
-  name: scene_72
+- hyper_edge_id: scene_75
+  name: scene_75
   priority: 16
   clique:
     subject: player
@@ -1129,8 +1162,8 @@
     component: fresh
     value: false
   output: '{inside:@fresh}'
-- hyper_edge_id: examine_73
-  name: examine_73
+- hyper_edge_id: examine_76
+  name: examine_76
   priority: 13
   clique:
     subject: player
@@ -1140,8 +1173,8 @@
     {inside:@fresh}
     Sitting on the {name} is:
     {inside:@listed|newest}
-- hyper_edge_id: examine_74
-  name: examine_74
+- hyper_edge_id: examine_77
+  name: examine_77
   priority: 16
   clique:
     subject: player
@@ -1153,8 +1186,8 @@
     component: fresh
     value: false
   output: '{inside:@fresh}'
-- hyper_edge_id: examine_75
-  name: examine_75
+- hyper_edge_id: examine_78
+  name: examine_78
   priority: 17
   clique:
     subject: player
@@ -1164,54 +1197,65 @@
   - type: container_empty
     room: stand_3
   output: The {name} is empty.
-- hyper_edge_id: look_in_76
-  name: look_in_76
-  priority: 17
-  clique:
-    subject: player
-    verb: look in
-    target: stand_3
-  when:
-  - type: container_empty
-    room: stand_3
-  output: The {name} is empty.
-- hyper_edge_id: look_on_77
-  name: look_on_77
-  priority: 17
-  clique:
-    subject: player
-    verb: look on
-    target: stand_3
-  when:
-  - type: container_empty
-    room: stand_3
-  output: The {name} is empty.
-- hyper_edge_id: look_in_78
-  name: look_in_78
-  priority: 13
-  clique:
-    subject: player
-    verb: look in
-    target: stand_3
-  output: |-
-    {inside:@fresh}
-    Sitting on the {name} is:
-    {inside:@listed|newest}
 - hyper_edge_id: look_in_79
   name: look_in_79
-  priority: 16
+  priority: 17
   clique:
     subject: player
     verb: look in
     target: stand_3
   when:
-  - type: container_has_none
-    room: '@target'
-    component: fresh
-    value: false
-  output: '{inside:@fresh}'
+  - type: container_empty
+    room: stand_3
+  output: The {name} is empty.
 - hyper_edge_id: look_on_80
   name: look_on_80
+  priority: 17
+  clique:
+    subject: player
+    verb: look on
+    target: stand_3
+  when:
+  - type: container_empty
+    room: stand_3
+  output: The {name} is empty.
+- hyper_edge_id: scene_81
+  name: scene_81
+  priority: 17
+  clique:
+    subject: player
+    verb: '@scene'
+    target: stand_3
+  when:
+  - type: container_empty
+    room: stand_3
+  output: ''
+- hyper_edge_id: look_in_82
+  name: look_in_82
+  priority: 13
+  clique:
+    subject: player
+    verb: look in
+    target: stand_3
+  output: |-
+    {inside:@fresh}
+    Sitting on the {name} is:
+    {inside:@listed|newest}
+- hyper_edge_id: look_in_83
+  name: look_in_83
+  priority: 16
+  clique:
+    subject: player
+    verb: look in
+    target: stand_3
+  when:
+  - type: container_has_none
+    room: '@target'
+    component: fresh
+    value: false
+  output: '{inside:@fresh}'
+- hyper_edge_id: look_on_84
+  name: look_on_84
   priority: 13
   clique:
     subject: player
@@ -1221,8 +1265,8 @@
     {inside:@fresh}
     Sitting on the {name} is:
     {inside:@listed|newest}
-- hyper_edge_id: look_on_81
-  name: look_on_81
+- hyper_edge_id: look_on_85
+  name: look_on_85
   priority: 16
   clique:
     subject: player
@@ -1234,8 +1278,8 @@
     component: fresh
     value: false
   output: '{inside:@fresh}'
-- hyper_edge_id: scene_82
-  name: scene_82
+- hyper_edge_id: scene_86
+  name: scene_86
   priority: 13
   clique:
     subject: player
@@ -1246,8 +1290,8 @@
     {inside:@fresh}
     Sitting on the {name} is:
     {inside:@listed|newest}
-- hyper_edge_id: scene_83
-  name: scene_83
+- hyper_edge_id: scene_87
+  name: scene_87
   priority: 16
   clique:
     subject: player
@@ -1261,8 +1305,8 @@
   output: |-
     {here}
     {inside:@fresh}
-- hyper_edge_id: examine_84
-  name: examine_84
+- hyper_edge_id: examine_88
+  name: examine_88
   priority: 13
   clique:
     subject: player
@@ -1272,8 +1316,8 @@
     {inside:@fresh}
     Sitting on the {name} is:
     {inside:@listed|newest}
-- hyper_edge_id: examine_85
-  name: examine_85
+- hyper_edge_id: examine_89
+  name: examine_89
   priority: 16
   clique:
     subject: player
@@ -1285,8 +1329,8 @@
     component: fresh
     value: false
   output: '{inside:@fresh}'
-- hyper_edge_id: examine_86
-  name: examine_86
+- hyper_edge_id: examine_90
+  name: examine_90
   priority: 17
   clique:
     subject: player
@@ -1296,8 +1340,8 @@
   - type: container_empty
     room: stand_4
   output: The {name} is empty.
-- hyper_edge_id: look_in_87
-  name: look_in_87
+- hyper_edge_id: look_in_91
+  name: look_in_91
   priority: 17
   clique:
     subject: player
@@ -1307,54 +1351,54 @@
   - type: container_empty
     room: stand_4
   output: The {name} is empty.
-- hyper_edge_id: look_on_88
-  name: look_on_88
-  priority: 17
-  clique:
-    subject: player
-    verb: look on
-    target: stand_4
-  when:
-  - type: container_empty
-    room: stand_4
-  output: The {name} is empty.
-- hyper_edge_id: look_in_89
-  name: look_in_89
-  priority: 13
-  clique:
-    subject: player
-    verb: look in
-    target: stand_4
-  output: |-
-    {inside:@fresh}
-    Sitting on the {name} is:
-    {inside:@listed|newest}
-- hyper_edge_id: look_in_90
-  name: look_in_90
-  priority: 16
-  clique:
-    subject: player
-    verb: look in
-    target: stand_4
-  when:
-  - type: container_has_none
-    room: '@target'
-    component: fresh
-    value: false
-  output: '{inside:@fresh}'
-- hyper_edge_id: look_on_91
-  name: look_on_91
-  priority: 13
-  clique:
-    subject: player
-    verb: look on
-    target: stand_4
-  output: |-
-    {inside:@fresh}
-    Sitting on the {name} is:
-    {inside:@listed|newest}
 - hyper_edge_id: look_on_92
   name: look_on_92
+  priority: 17
+  clique:
+    subject: player
+    verb: look on
+    target: stand_4
+  when:
+  - type: container_empty
+    room: stand_4
+  output: The {name} is empty.
+- hyper_edge_id: look_in_93
+  name: look_in_93
+  priority: 13
+  clique:
+    subject: player
+    verb: look in
+    target: stand_4
+  output: |-
+    {inside:@fresh}
+    Sitting on the {name} is:
+    {inside:@listed|newest}
+- hyper_edge_id: look_in_94
+  name: look_in_94
+  priority: 16
+  clique:
+    subject: player
+    verb: look in
+    target: stand_4
+  when:
+  - type: container_has_none
+    room: '@target'
+    component: fresh
+    value: false
+  output: '{inside:@fresh}'
+- hyper_edge_id: look_on_95
+  name: look_on_95
+  priority: 13
+  clique:
+    subject: player
+    verb: look on
+    target: stand_4
+  output: |-
+    {inside:@fresh}
+    Sitting on the {name} is:
+    {inside:@listed|newest}
+- hyper_edge_id: look_on_96
+  name: look_on_96
   priority: 16
   clique:
     subject: player
@@ -1366,8 +1410,8 @@
     component: fresh
     value: false
   output: '{inside:@fresh}'
-- hyper_edge_id: scene_93
-  name: scene_93
+- hyper_edge_id: scene_97
+  name: scene_97
   priority: 13
   clique:
     subject: player
@@ -1377,8 +1421,8 @@
     {inside:@fresh}
     Sitting on the {name} is:
     {inside:@listed|newest}
-- hyper_edge_id: scene_94
-  name: scene_94
+- hyper_edge_id: scene_98
+  name: scene_98
   priority: 16
   clique:
     subject: player
@@ -1390,8 +1434,8 @@
     component: fresh
     value: false
   output: '{inside:@fresh}'
-- hyper_edge_id: examine_95
-  name: examine_95
+- hyper_edge_id: examine_99
+  name: examine_99
   priority: 13
   clique:
     subject: player
@@ -1401,8 +1445,8 @@
     {inside:@fresh}
     Sitting on the {name} is:
     {inside:@listed|newest}
-- hyper_edge_id: examine_96
-  name: examine_96
+- hyper_edge_id: examine_100
+  name: examine_100
   priority: 16
   clique:
     subject: player
@@ -1414,8 +1458,8 @@
     component: fresh
     value: false
   output: '{inside:@fresh}'
-- hyper_edge_id: examine_97
-  name: examine_97
+- hyper_edge_id: examine_101
+  name: examine_101
   priority: 17
   clique:
     subject: player
@@ -1425,8 +1469,8 @@
   - type: container_empty
     room: pentagram
   output: The {name} is empty.
-- hyper_edge_id: look_in_98
-  name: look_in_98
+- hyper_edge_id: look_in_102
+  name: look_in_102
   priority: 17
   clique:
     subject: player
@@ -1436,54 +1480,65 @@
   - type: container_empty
     room: pentagram
   output: The {name} is empty.
-- hyper_edge_id: look_on_99
-  name: look_on_99
-  priority: 17
-  clique:
-    subject: player
-    verb: look on
-    target: pentagram
-  when:
-  - type: container_empty
-    room: pentagram
-  output: The {name} is empty.
-- hyper_edge_id: look_in_100
-  name: look_in_100
-  priority: 13
-  clique:
-    subject: player
-    verb: look in
-    target: pentagram
-  output: |-
-    {inside:@fresh}
-    Sitting on the {name} is:
-    {inside:@listed|newest}
-- hyper_edge_id: look_in_101
-  name: look_in_101
-  priority: 16
-  clique:
-    subject: player
-    verb: look in
-    target: pentagram
-  when:
-  - type: container_has_none
-    room: '@target'
-    component: fresh
-    value: false
-  output: '{inside:@fresh}'
-- hyper_edge_id: look_on_102
-  name: look_on_102
-  priority: 13
-  clique:
-    subject: player
-    verb: look on
-    target: pentagram
-  output: |-
-    {inside:@fresh}
-    Sitting on the {name} is:
-    {inside:@listed|newest}
 - hyper_edge_id: look_on_103
   name: look_on_103
+  priority: 17
+  clique:
+    subject: player
+    verb: look on
+    target: pentagram
+  when:
+  - type: container_empty
+    room: pentagram
+  output: The {name} is empty.
+- hyper_edge_id: scene_104
+  name: scene_104
+  priority: 17
+  clique:
+    subject: player
+    verb: '@scene'
+    target: pentagram
+  when:
+  - type: container_empty
+    room: pentagram
+  output: ''
+- hyper_edge_id: look_in_105
+  name: look_in_105
+  priority: 13
+  clique:
+    subject: player
+    verb: look in
+    target: pentagram
+  output: |-
+    {inside:@fresh}
+    Sitting on the {name} is:
+    {inside:@listed|newest}
+- hyper_edge_id: look_in_106
+  name: look_in_106
+  priority: 16
+  clique:
+    subject: player
+    verb: look in
+    target: pentagram
+  when:
+  - type: container_has_none
+    room: '@target'
+    component: fresh
+    value: false
+  output: '{inside:@fresh}'
+- hyper_edge_id: look_on_107
+  name: look_on_107
+  priority: 13
+  clique:
+    subject: player
+    verb: look on
+    target: pentagram
+  output: |-
+    {inside:@fresh}
+    Sitting on the {name} is:
+    {inside:@listed|newest}
+- hyper_edge_id: look_on_108
+  name: look_on_108
   priority: 16
   clique:
     subject: player
@@ -1495,8 +1550,8 @@
     component: fresh
     value: false
   output: '{inside:@fresh}'
-- hyper_edge_id: scene_104
-  name: scene_104
+- hyper_edge_id: scene_109
+  name: scene_109
   priority: 13
   clique:
     subject: player
@@ -1507,8 +1562,8 @@
     {inside:@fresh}
     Sitting on the {name} is:
     {inside:@listed|newest}
-- hyper_edge_id: scene_105
-  name: scene_105
+- hyper_edge_id: scene_110
+  name: scene_110
   priority: 16
   clique:
     subject: player
@@ -1522,8 +1577,8 @@
   output: |-
     {here}
     {inside:@fresh}
-- hyper_edge_id: examine_106
-  name: examine_106
+- hyper_edge_id: examine_111
+  name: examine_111
   priority: 13
   clique:
     subject: player
@@ -1533,8 +1588,8 @@
     {inside:@fresh}
     Sitting on the {name} is:
     {inside:@listed|newest}
-- hyper_edge_id: examine_107
-  name: examine_107
+- hyper_edge_id: examine_112
+  name: examine_112
   priority: 16
   clique:
     subject: player
@@ -1546,8 +1601,8 @@
     component: fresh
     value: false
   output: '{inside:@fresh}'
-- hyper_edge_id: examine_108
-  name: examine_108
+- hyper_edge_id: examine_113
+  name: examine_113
   priority: 17
   clique:
     subject: player
@@ -1557,8 +1612,8 @@
   - type: container_empty
     room: alice_table
   output: The {name} is empty.
-- hyper_edge_id: look_in_109
-  name: look_in_109
+- hyper_edge_id: look_in_114
+  name: look_in_114
   priority: 17
   clique:
     subject: player
@@ -1568,8 +1623,8 @@
   - type: container_empty
     room: alice_table
   output: The {name} is empty.
-- hyper_edge_id: look_on_110
-  name: look_on_110
+- hyper_edge_id: look_on_115
+  name: look_on_115
   priority: 17
   clique:
     subject: player
@@ -1579,8 +1634,8 @@
   - type: container_empty
     room: alice_table
   output: The {name} is empty.
-- hyper_edge_id: look_in_111
-  name: look_in_111
+- hyper_edge_id: look_in_116
+  name: look_in_116
   priority: 13
   clique:
     subject: player
@@ -1590,8 +1645,8 @@
     {inside:@fresh}
     Sitting on the {name} is:
     {inside:@listed|newest}
-- hyper_edge_id: look_in_112
-  name: look_in_112
+- hyper_edge_id: look_in_117
+  name: look_in_117
   priority: 16
   clique:
     subject: player
@@ -1603,8 +1658,8 @@
     component: fresh
     value: false
   output: '{inside:@fresh}'
-- hyper_edge_id: look_on_113
-  name: look_on_113
+- hyper_edge_id: look_on_118
+  name: look_on_118
   priority: 13
   clique:
     subject: player
@@ -1614,8 +1669,8 @@
     {inside:@fresh}
     Sitting on the {name} is:
     {inside:@listed|newest}
-- hyper_edge_id: look_on_114
-  name: look_on_114
+- hyper_edge_id: look_on_119
+  name: look_on_119
   priority: 16
   clique:
     subject: player
@@ -1627,8 +1682,8 @@
     component: fresh
     value: false
   output: '{inside:@fresh}'
-- hyper_edge_id: scene_115
-  name: scene_115
+- hyper_edge_id: scene_120
+  name: scene_120
   priority: 13
   clique:
     subject: player
@@ -1638,8 +1693,8 @@
     {inside:@fresh}
     Sitting on the {name} is:
     {inside:@listed|newest}
-- hyper_edge_id: scene_116
-  name: scene_116
+- hyper_edge_id: scene_121
+  name: scene_121
   priority: 16
   clique:
     subject: player
@@ -1651,8 +1706,8 @@
     component: fresh
     value: false
   output: '{inside:@fresh}'
-- hyper_edge_id: examine_117
-  name: examine_117
+- hyper_edge_id: examine_122
+  name: examine_122
   priority: 13
   clique:
     subject: player
@@ -1662,8 +1717,8 @@
     {inside:@fresh}
     Sitting on the {name} is:
     {inside:@listed|newest}
-- hyper_edge_id: examine_118
-  name: examine_118
+- hyper_edge_id: examine_123
+  name: examine_123
   priority: 16
   clique:
     subject: player
@@ -1675,8 +1730,8 @@
     component: fresh
     value: false
   output: '{inside:@fresh}'
-- hyper_edge_id: examine_119
-  name: examine_119
+- hyper_edge_id: examine_124
+  name: examine_124
   priority: 17
   clique:
     subject: player
@@ -1686,8 +1741,8 @@
   - type: container_empty
     room: ptable
   output: The {name} is empty.
-- hyper_edge_id: look_in_120
-  name: look_in_120
+- hyper_edge_id: look_in_125
+  name: look_in_125
   priority: 17
   clique:
     subject: player
@@ -1697,8 +1752,8 @@
   - type: container_empty
     room: ptable
   output: The {name} is empty.
-- hyper_edge_id: look_on_121
-  name: look_on_121
+- hyper_edge_id: look_on_126
+  name: look_on_126
   priority: 17
   clique:
     subject: player
@@ -1708,67 +1763,78 @@
   - type: container_empty
     room: ptable
   output: The {name} is empty.
-- hyper_edge_id: look_in_122
-  name: look_in_122
-  priority: 13
-  clique:
-    subject: player
-    verb: look in
-    target: ptable
-  output: |-
-    {inside:@fresh}
-    Sitting on the {name} is:
-    {inside:@listed|newest}
-- hyper_edge_id: look_in_123
-  name: look_in_123
-  priority: 16
-  clique:
-    subject: player
-    verb: look in
-    target: ptable
-  when:
-  - type: container_has_none
-    room: '@target'
-    component: fresh
-    value: false
-  output: '{inside:@fresh}'
-- hyper_edge_id: look_on_124
-  name: look_on_124
-  priority: 13
-  clique:
-    subject: player
-    verb: look on
-    target: ptable
-  output: |-
-    {inside:@fresh}
-    Sitting on the {name} is:
-    {inside:@listed|newest}
-- hyper_edge_id: look_on_125
-  name: look_on_125
-  priority: 16
-  clique:
-    subject: player
-    verb: look on
-    target: ptable
-  when:
-  - type: container_has_none
-    room: '@target'
-    component: fresh
-    value: false
-  output: '{inside:@fresh}'
-- hyper_edge_id: scene_126
-  name: scene_126
-  priority: 13
-  clique:
-    subject: player
-    verb: '@scene'
-    target: gazebo_table
-  output: |-
-    {inside:@fresh}
-    Sitting on the {name} is:
-    {inside:@listed|newest}
 - hyper_edge_id: scene_127
   name: scene_127
+  priority: 17
+  clique:
+    subject: player
+    verb: '@scene'
+    target: ptable
+  when:
+  - type: container_empty
+    room: ptable
+  output: ''
+- hyper_edge_id: look_in_128
+  name: look_in_128
+  priority: 13
+  clique:
+    subject: player
+    verb: look in
+    target: ptable
+  output: |-
+    {inside:@fresh}
+    Sitting on the {name} is:
+    {inside:@listed|newest}
+- hyper_edge_id: look_in_129
+  name: look_in_129
+  priority: 16
+  clique:
+    subject: player
+    verb: look in
+    target: ptable
+  when:
+  - type: container_has_none
+    room: '@target'
+    component: fresh
+    value: false
+  output: '{inside:@fresh}'
+- hyper_edge_id: look_on_130
+  name: look_on_130
+  priority: 13
+  clique:
+    subject: player
+    verb: look on
+    target: ptable
+  output: |-
+    {inside:@fresh}
+    Sitting on the {name} is:
+    {inside:@listed|newest}
+- hyper_edge_id: look_on_131
+  name: look_on_131
+  priority: 16
+  clique:
+    subject: player
+    verb: look on
+    target: ptable
+  when:
+  - type: container_has_none
+    room: '@target'
+    component: fresh
+    value: false
+  output: '{inside:@fresh}'
+- hyper_edge_id: scene_132
+  name: scene_132
+  priority: 13
+  clique:
+    subject: player
+    verb: '@scene'
+    target: gazebo_table
+  output: |-
+    {inside:@fresh}
+    Sitting on the {name} is:
+    {inside:@listed|newest}
+- hyper_edge_id: scene_133
+  name: scene_133
   priority: 16
   clique:
     subject: player
@@ -1780,8 +1846,8 @@
     component: fresh
     value: false
   output: '{inside:@fresh}'
-- hyper_edge_id: examine_128
-  name: examine_128
+- hyper_edge_id: examine_134
+  name: examine_134
   priority: 13
   clique:
     subject: player
@@ -1791,8 +1857,8 @@
     {inside:@fresh}
     Sitting on the {name} is:
     {inside:@listed|newest}
-- hyper_edge_id: examine_129
-  name: examine_129
+- hyper_edge_id: examine_135
+  name: examine_135
   priority: 16
   clique:
     subject: player
@@ -1804,8 +1870,8 @@
     component: fresh
     value: false
   output: '{inside:@fresh}'
-- hyper_edge_id: examine_130
-  name: examine_130
+- hyper_edge_id: examine_136
+  name: examine_136
   priority: 17
   clique:
     subject: player
@@ -1815,8 +1881,8 @@
   - type: container_empty
     room: gazebo_table
   output: The {name} is empty.
-- hyper_edge_id: look_in_131
-  name: look_in_131
+- hyper_edge_id: look_in_137
+  name: look_in_137
   priority: 17
   clique:
     subject: player
@@ -1826,8 +1892,8 @@
   - type: container_empty
     room: gazebo_table
   output: The {name} is empty.
-- hyper_edge_id: look_on_132
-  name: look_on_132
+- hyper_edge_id: look_on_138
+  name: look_on_138
   priority: 17
   clique:
     subject: player
@@ -1837,129 +1903,140 @@
   - type: container_empty
     room: gazebo_table
   output: The {name} is empty.
-- hyper_edge_id: look_in_133
-  name: look_in_133
-  priority: 13
-  clique:
-    subject: player
-    verb: look in
-    target: gazebo_table
-  output: |-
-    {inside:@fresh}
-    Sitting on the {name} is:
-    {inside:@listed|newest}
-- hyper_edge_id: look_in_134
-  name: look_in_134
-  priority: 16
-  clique:
-    subject: player
-    verb: look in
-    target: gazebo_table
-  when:
-  - type: container_has_none
-    room: '@target'
-    component: fresh
-    value: false
-  output: '{inside:@fresh}'
-- hyper_edge_id: look_on_135
-  name: look_on_135
-  priority: 13
-  clique:
-    subject: player
-    verb: look on
-    target: gazebo_table
-  output: |-
-    {inside:@fresh}
-    Sitting on the {name} is:
-    {inside:@listed|newest}
-- hyper_edge_id: look_on_136
-  name: look_on_136
-  priority: 16
-  clique:
-    subject: player
-    verb: look on
-    target: gazebo_table
-  when:
-  - type: container_has_none
-    room: '@target'
-    component: fresh
-    value: false
-  output: '{inside:@fresh}'
-- hyper_edge_id: scene_137
-  name: scene_137
-  priority: 13
+- hyper_edge_id: scene_139
+  name: scene_139
+  priority: 17
   clique:
     subject: player
     verb: '@scene'
-    target: place_mat
-  output: |-
-    {here}
-    {inside:@fresh}
-    Sitting on the {name} is:
-    {inside:@listed|newest}
-- hyper_edge_id: scene_138
-  name: scene_138
-  priority: 16
-  clique:
-    subject: player
-    verb: '@scene'
-    target: place_mat
+    target: gazebo_table
   when:
-  - type: container_has_none
-    room: '@target'
-    component: fresh
-    value: false
-  output: |-
-    {here}
-    {inside:@fresh}
-- hyper_edge_id: examine_139
-  name: examine_139
+  - type: container_empty
+    room: gazebo_table
+  output: ''
+- hyper_edge_id: look_in_140
+  name: look_in_140
   priority: 13
   clique:
     subject: player
-    verb: examine
-    target: place_mat
+    verb: look in
+    target: gazebo_table
   output: |-
     {inside:@fresh}
     Sitting on the {name} is:
     {inside:@listed|newest}
-- hyper_edge_id: examine_140
-  name: examine_140
+- hyper_edge_id: look_in_141
+  name: look_in_141
   priority: 16
   clique:
     subject: player
-    verb: examine
-    target: place_mat
+    verb: look in
+    target: gazebo_table
   when:
   - type: container_has_none
     room: '@target'
     component: fresh
     value: false
   output: '{inside:@fresh}'
-- hyper_edge_id: examine_141
-  name: examine_141
-  priority: 17
+- hyper_edge_id: look_on_142
+  name: look_on_142
+  priority: 13
   clique:
     subject: player
-    verb: examine
-    target: place_mat
-  when:
-  - type: container_empty
-    room: place_mat
-  output: The {name} is empty.
-- hyper_edge_id: look_in_142
-  name: look_in_142
-  priority: 17
-  clique:
-    subject: player
-    verb: look in
-    target: place_mat
-  when:
-  - type: container_empty
-    room: place_mat
-  output: The {name} is empty.
+    verb: look on
+    target: gazebo_table
+  output: |-
+    {inside:@fresh}
+    Sitting on the {name} is:
+    {inside:@listed|newest}
 - hyper_edge_id: look_on_143
   name: look_on_143
+  priority: 16
+  clique:
+    subject: player
+    verb: look on
+    target: gazebo_table
+  when:
+  - type: container_has_none
+    room: '@target'
+    component: fresh
+    value: false
+  output: '{inside:@fresh}'
+- hyper_edge_id: scene_144
+  name: scene_144
+  priority: 13
+  clique:
+    subject: player
+    verb: '@scene'
+    target: place_mat
+  output: |-
+    {here}
+    {inside:@fresh}
+    Sitting on the {name} is:
+    {inside:@listed|newest}
+- hyper_edge_id: scene_145
+  name: scene_145
+  priority: 16
+  clique:
+    subject: player
+    verb: '@scene'
+    target: place_mat
+  when:
+  - type: container_has_none
+    room: '@target'
+    component: fresh
+    value: false
+  output: |-
+    {here}
+    {inside:@fresh}
+- hyper_edge_id: examine_146
+  name: examine_146
+  priority: 13
+  clique:
+    subject: player
+    verb: examine
+    target: place_mat
+  output: |-
+    {inside:@fresh}
+    Sitting on the {name} is:
+    {inside:@listed|newest}
+- hyper_edge_id: examine_147
+  name: examine_147
+  priority: 16
+  clique:
+    subject: player
+    verb: examine
+    target: place_mat
+  when:
+  - type: container_has_none
+    room: '@target'
+    component: fresh
+    value: false
+  output: '{inside:@fresh}'
+- hyper_edge_id: examine_148
+  name: examine_148
+  priority: 17
+  clique:
+    subject: player
+    verb: examine
+    target: place_mat
+  when:
+  - type: container_empty
+    room: place_mat
+  output: The {name} is empty.
+- hyper_edge_id: look_in_149
+  name: look_in_149
+  priority: 17
+  clique:
+    subject: player
+    verb: look in
+    target: place_mat
+  when:
+  - type: container_empty
+    room: place_mat
+  output: The {name} is empty.
+- hyper_edge_id: look_on_150
+  name: look_on_150
   priority: 17
   clique:
     subject: player
@@ -1969,8 +2046,8 @@
   - type: container_empty
     room: place_mat
   output: The {name} is empty.
-- hyper_edge_id: look_in_144
-  name: look_in_144
+- hyper_edge_id: look_in_151
+  name: look_in_151
   priority: 13
   clique:
     subject: player
@@ -1980,8 +2057,8 @@
     {inside:@fresh}
     Sitting on the {name} is:
     {inside:@listed|newest}
-- hyper_edge_id: look_in_145
-  name: look_in_145
+- hyper_edge_id: look_in_152
+  name: look_in_152
   priority: 16
   clique:
     subject: player
@@ -1993,8 +2070,8 @@
     component: fresh
     value: false
   output: '{inside:@fresh}'
-- hyper_edge_id: look_on_146
-  name: look_on_146
+- hyper_edge_id: look_on_153
+  name: look_on_153
   priority: 13
   clique:
     subject: player
@@ -2004,8 +2081,8 @@
     {inside:@fresh}
     Sitting on the {name} is:
     {inside:@listed|newest}
-- hyper_edge_id: look_on_147
-  name: look_on_147
+- hyper_edge_id: look_on_154
+  name: look_on_154
   priority: 16
   clique:
     subject: player
@@ -2017,8 +2094,8 @@
     component: fresh
     value: false
   output: '{inside:@fresh}'
-- hyper_edge_id: listed_148
-  name: listed_148
+- hyper_edge_id: listed_155
+  name: listed_155
   priority: 9
   clique:
     subject: player
@@ -2035,8 +2112,8 @@
       component: hidden
       value: true
   output: ''
-- hyper_edge_id: listed_149
-  name: listed_149
+- hyper_edge_id: listed_156
+  name: listed_156
   priority: 1
   clique:
     subject: player
@@ -2051,8 +2128,8 @@
       A {name}
       The {name} contains:
     {inside:@held2|newest}
-- hyper_edge_id: listed_150
-  name: listed_150
+- hyper_edge_id: listed_157
+  name: listed_157
   priority: 2
   clique:
     subject: player
@@ -2062,8 +2139,8 @@
   - type: container_empty
     room: '@target'
   output: '  A {name}'
-- hyper_edge_id: listed_151
-  name: listed_151
+- hyper_edge_id: listed_158
+  name: listed_158
   priority: 3
   clique:
     subject: player
@@ -2075,16 +2152,16 @@
     component: light
     value: true
   output: '  A {name} (providing light)'
-- hyper_edge_id: listed_152
-  name: listed_152
+- hyper_edge_id: listed_159
+  name: listed_159
   priority: 0
   clique:
     subject: player
     verb: '@listed'
     target: '*'
   output: '  A {name}'
-- hyper_edge_id: listed_153
-  name: listed_153
+- hyper_edge_id: listed_160
+  name: listed_160
   priority: 5
   clique:
     subject: player
@@ -2245,1168 +2322,6 @@
     - type: entity_in_room
       entity: chest
       room: workbench
-  output: |2-
-      A {name}
-      Sitting on the {name} is:
-    {inside:@held2|newest}
-- hyper_edge_id: listed_154
-  name: listed_154
-  priority: 5
-  clique:
-    subject: player
-    verb: '@listed'
-    target: stand_1
-  when:
-  - or:
-    - type: entity_in_room
-      entity: repellent
-      room: stand_1
-    - type: entity_in_room
-      entity: sword
-      room: stand_1
-    - type: entity_in_room
-      entity: wand
-      room: stand_1
-    - type: entity_in_room
-      entity: rose
-      room: stand_1
-    - type: entity_in_room
-      entity: gold_key
-      room: stand_1
-    - type: entity_in_room
-      entity: salty_water
-      room: stand_1
-    - type: entity_in_room
-      entity: water
-      room: stand_1
-    - type: entity_in_room
-      entity: teapot
-      room: stand_1
-    - type: entity_in_room
-      entity: place_mat
-      room: stand_1
-    - type: entity_in_room
-      entity: newspaper
-      room: stand_1
-    - type: entity_in_room
-      entity: palantir_2
-      room: stand_1
-    - type: entity_in_room
-      entity: key
-      room: stand_1
-    - type: entity_in_room
-      entity: letter_opener
-      room: stand_1
-    - type: entity_in_room
-      entity: deposit_box
-      room: stand_1
-    - type: entity_in_room
-      entity: bank_brochure
-      room: stand_1
-    - type: entity_in_room
-      entity: portrait
-      room: stand_1
-    - type: entity_in_room
-      entity: bills
-      room: stand_1
-    - type: entity_in_room
-      entity: fuse
-      room: stand_1
-    - type: entity_in_room
-      entity: candy
-      room: stand_1
-    - type: entity_in_room
-      entity: iron_box
-      room: stand_1
-    - type: entity_in_room
-      entity: ruby
-      room: stand_1
-    - type: entity_in_room
-      entity: purple_book
-      room: stand_1
-    - type: entity_in_room
-      entity: white_book
-      room: stand_1
-    - type: entity_in_room
-      entity: blue_book
-      room: stand_1
-    - type: entity_in_room
-      entity: green_book
-      room: stand_1
-    - type: entity_in_room
-      entity: stamp
-      room: stand_1
-    - type: entity_in_room
-      entity: coin
-      room: stand_1
-    - type: entity_in_room
-      entity: red_icing
-      room: stand_1
-    - type: entity_in_room
-      entity: orange_icing
-      room: stand_1
-    - type: entity_in_room
-      entity: blue_icing
-      room: stand_1
-    - type: entity_in_room
-      entity: eat_me_cake
-      room: stand_1
-    - type: entity_in_room
-      entity: pearl
-      room: stand_1
-    - type: entity_in_room
-      entity: mangled_cage
-      room: stand_1
-    - type: entity_in_room
-      entity: broken_lamp
-      room: stand_1
-    - type: entity_in_room
-      entity: lamp
-      room: stand_1
-    - type: entity_in_room
-      entity: robot_label
-      room: stand_1
-    - type: entity_in_room
-      entity: flask
-      room: stand_1
-    - type: entity_in_room
-      entity: violin
-      room: stand_1
-    - type: entity_in_room
-      entity: palantir_1
-      room: stand_1
-    - type: entity_in_room
-      entity: crown
-      room: stand_1
-    - type: entity_in_room
-      entity: card
-      room: stand_1
-    - type: entity_in_room
-      entity: brick
-      room: stand_1
-    - type: entity_in_room
-      entity: balloon_label
-      room: stand_1
-    - type: entity_in_room
-      entity: match
-      room: stand_1
-    - type: entity_in_room
-      entity: dead_serpent
-      room: stand_1
-    - type: entity_in_room
-      entity: palantir_3
-      room: stand_1
-    - type: entity_in_room
-      entity: palantir_4
-      room: stand_1
-    - type: entity_in_room
-      entity: bat
-      room: stand_1
-    - type: entity_in_room
-      entity: collar
-      room: stand_1
-    - type: entity_in_room
-      entity: statuette
-      room: stand_1
-    - type: entity_in_room
-      entity: chest
-      room: stand_1
-  output: |2-
-      A {name}
-      Sitting on the {name} is:
-    {inside:@held2|newest}
-- hyper_edge_id: listed_155
-  name: listed_155
-  priority: 5
-  clique:
-    subject: player
-    verb: '@listed'
-    target: stand_2
-  when:
-  - or:
-    - type: entity_in_room
-      entity: repellent
-      room: stand_2
-    - type: entity_in_room
-      entity: sword
-      room: stand_2
-    - type: entity_in_room
-      entity: wand
-      room: stand_2
-    - type: entity_in_room
-      entity: rose
-      room: stand_2
-    - type: entity_in_room
-      entity: gold_key
-      room: stand_2
-    - type: entity_in_room
-      entity: salty_water
-      room: stand_2
-    - type: entity_in_room
-      entity: water
-      room: stand_2
-    - type: entity_in_room
-      entity: teapot
-      room: stand_2
-    - type: entity_in_room
-      entity: place_mat
-      room: stand_2
-    - type: entity_in_room
-      entity: newspaper
-      room: stand_2
-    - type: entity_in_room
-      entity: palantir_2
-      room: stand_2
-    - type: entity_in_room
-      entity: key
-      room: stand_2
-    - type: entity_in_room
-      entity: letter_opener
-      room: stand_2
-    - type: entity_in_room
-      entity: deposit_box
-      room: stand_2
-    - type: entity_in_room
-      entity: bank_brochure
-      room: stand_2
-    - type: entity_in_room
-      entity: portrait
-      room: stand_2
-    - type: entity_in_room
-      entity: bills
-      room: stand_2
-    - type: entity_in_room
-      entity: fuse
-      room: stand_2
-    - type: entity_in_room
-      entity: candy
-      room: stand_2
-    - type: entity_in_room
-      entity: iron_box
-      room: stand_2
-    - type: entity_in_room
-      entity: ruby
-      room: stand_2
-    - type: entity_in_room
-      entity: purple_book
-      room: stand_2
-    - type: entity_in_room
-      entity: white_book
-      room: stand_2
-    - type: entity_in_room
-      entity: blue_book
-      room: stand_2
-    - type: entity_in_room
-      entity: green_book
-      room: stand_2
-    - type: entity_in_room
-      entity: stamp
-      room: stand_2
-    - type: entity_in_room
-      entity: coin
-      room: stand_2
-    - type: entity_in_room
-      entity: red_icing
-      room: stand_2
-    - type: entity_in_room
-      entity: orange_icing
-      room: stand_2
-    - type: entity_in_room
-      entity: blue_icing
-      room: stand_2
-    - type: entity_in_room
-      entity: eat_me_cake
-      room: stand_2
-    - type: entity_in_room
-      entity: pearl
-      room: stand_2
-    - type: entity_in_room
-      entity: mangled_cage
-      room: stand_2
-    - type: entity_in_room
-      entity: broken_lamp
-      room: stand_2
-    - type: entity_in_room
-      entity: lamp
-      room: stand_2
-    - type: entity_in_room
-      entity: robot_label
-      room: stand_2
-    - type: entity_in_room
-      entity: flask
-      room: stand_2
-    - type: entity_in_room
-      entity: violin
-      room: stand_2
-    - type: entity_in_room
-      entity: palantir_1
-      room: stand_2
-    - type: entity_in_room
-      entity: crown
-      room: stand_2
-    - type: entity_in_room
-      entity: card
-      room: stand_2
-    - type: entity_in_room
-      entity: brick
-      room: stand_2
-    - type: entity_in_room
-      entity: balloon_label
-      room: stand_2
-    - type: entity_in_room
-      entity: match
-      room: stand_2
-    - type: entity_in_room
-      entity: dead_serpent
-      room: stand_2
-    - type: entity_in_room
-      entity: palantir_3
-      room: stand_2
-    - type: entity_in_room
-      entity: palantir_4
-      room: stand_2
-    - type: entity_in_room
-      entity: bat
-      room: stand_2
-    - type: entity_in_room
-      entity: collar
-      room: stand_2
-    - type: entity_in_room
-      entity: statuette
-      room: stand_2
-    - type: entity_in_room
-      entity: chest
-      room: stand_2
-  output: |2-
-      A {name}
-      Sitting on the {name} is:
-    {inside:@held2|newest}
-- hyper_edge_id: listed_156
-  name: listed_156
-  priority: 5
-  clique:
-    subject: player
-    verb: '@listed'
-    target: stand_3
-  when:
-  - or:
-    - type: entity_in_room
-      entity: repellent
-      room: stand_3
-    - type: entity_in_room
-      entity: sword
-      room: stand_3
-    - type: entity_in_room
-      entity: wand
-      room: stand_3
-    - type: entity_in_room
-      entity: rose
-      room: stand_3
-    - type: entity_in_room
-      entity: gold_key
-      room: stand_3
-    - type: entity_in_room
-      entity: salty_water
-      room: stand_3
-    - type: entity_in_room
-      entity: water
-      room: stand_3
-    - type: entity_in_room
-      entity: teapot
-      room: stand_3
-    - type: entity_in_room
-      entity: place_mat
-      room: stand_3
-    - type: entity_in_room
-      entity: newspaper
-      room: stand_3
-    - type: entity_in_room
-      entity: palantir_2
-      room: stand_3
-    - type: entity_in_room
-      entity: key
-      room: stand_3
-    - type: entity_in_room
-      entity: letter_opener
-      room: stand_3
-    - type: entity_in_room
-      entity: deposit_box
-      room: stand_3
-    - type: entity_in_room
-      entity: bank_brochure
-      room: stand_3
-    - type: entity_in_room
-      entity: portrait
-      room: stand_3
-    - type: entity_in_room
-      entity: bills
-      room: stand_3
-    - type: entity_in_room
-      entity: fuse
-      room: stand_3
-    - type: entity_in_room
-      entity: candy
-      room: stand_3
-    - type: entity_in_room
-      entity: iron_box
-      room: stand_3
-    - type: entity_in_room
-      entity: ruby
-      room: stand_3
-    - type: entity_in_room
-      entity: purple_book
-      room: stand_3
-    - type: entity_in_room
-      entity: white_book
-      room: stand_3
-    - type: entity_in_room
-      entity: blue_book
-      room: stand_3
-    - type: entity_in_room
-      entity: green_book
-      room: stand_3
-    - type: entity_in_room
-      entity: stamp
-      room: stand_3
-    - type: entity_in_room
-      entity: coin
-      room: stand_3
-    - type: entity_in_room
-      entity: red_icing
-      room: stand_3
-    - type: entity_in_room
-      entity: orange_icing
-      room: stand_3
-    - type: entity_in_room
-      entity: blue_icing
-      room: stand_3
-    - type: entity_in_room
-      entity: eat_me_cake
-      room: stand_3
-    - type: entity_in_room
-      entity: pearl
-      room: stand_3
-    - type: entity_in_room
-      entity: mangled_cage
-      room: stand_3
-    - type: entity_in_room
-      entity: broken_lamp
-      room: stand_3
-    - type: entity_in_room
-      entity: lamp
-      room: stand_3
-    - type: entity_in_room
-      entity: robot_label
-      room: stand_3
-    - type: entity_in_room
-      entity: flask
-      room: stand_3
-    - type: entity_in_room
-      entity: violin
-      room: stand_3
-    - type: entity_in_room
-      entity: palantir_1
-      room: stand_3
-    - type: entity_in_room
-      entity: crown
-      room: stand_3
-    - type: entity_in_room
-      entity: card
-      room: stand_3
-    - type: entity_in_room
-      entity: brick
-      room: stand_3
-    - type: entity_in_room
-      entity: balloon_label
-      room: stand_3
-    - type: entity_in_room
-      entity: match
-      room: stand_3
-    - type: entity_in_room
-      entity: dead_serpent
-      room: stand_3
-    - type: entity_in_room
-      entity: palantir_3
-      room: stand_3
-    - type: entity_in_room
-      entity: palantir_4
-      room: stand_3
-    - type: entity_in_room
-      entity: bat
-      room: stand_3
-    - type: entity_in_room
-      entity: collar
-      room: stand_3
-    - type: entity_in_room
-      entity: statuette
-      room: stand_3
-    - type: entity_in_room
-      entity: chest
-      room: stand_3
-  output: |2-
-      A {name}
-      Sitting on the {name} is:
-    {inside:@held2|newest}
-- hyper_edge_id: listed_157
-  name: listed_157
-  priority: 5
-  clique:
-    subject: player
-    verb: '@listed'
-    target: stand_4
-  when:
-  - or:
-    - type: entity_in_room
-      entity: repellent
-      room: stand_4
-    - type: entity_in_room
-      entity: sword
-      room: stand_4
-    - type: entity_in_room
-      entity: wand
-      room: stand_4
-    - type: entity_in_room
-      entity: rose
-      room: stand_4
-    - type: entity_in_room
-      entity: gold_key
-      room: stand_4
-    - type: entity_in_room
-      entity: salty_water
-      room: stand_4
-    - type: entity_in_room
-      entity: water
-      room: stand_4
-    - type: entity_in_room
-      entity: teapot
-      room: stand_4
-    - type: entity_in_room
-      entity: place_mat
-      room: stand_4
-    - type: entity_in_room
-      entity: newspaper
-      room: stand_4
-    - type: entity_in_room
-      entity: palantir_2
-      room: stand_4
-    - type: entity_in_room
-      entity: key
-      room: stand_4
-    - type: entity_in_room
-      entity: letter_opener
-      room: stand_4
-    - type: entity_in_room
-      entity: deposit_box
-      room: stand_4
-    - type: entity_in_room
-      entity: bank_brochure
-      room: stand_4
-    - type: entity_in_room
-      entity: portrait
-      room: stand_4
-    - type: entity_in_room
-      entity: bills
-      room: stand_4
-    - type: entity_in_room
-      entity: fuse
-      room: stand_4
-    - type: entity_in_room
-      entity: candy
-      room: stand_4
-    - type: entity_in_room
-      entity: iron_box
-      room: stand_4
-    - type: entity_in_room
-      entity: ruby
-      room: stand_4
-    - type: entity_in_room
-      entity: purple_book
-      room: stand_4
-    - type: entity_in_room
-      entity: white_book
-      room: stand_4
-    - type: entity_in_room
-      entity: blue_book
-      room: stand_4
-    - type: entity_in_room
-      entity: green_book
-      room: stand_4
-    - type: entity_in_room
-      entity: stamp
-      room: stand_4
-    - type: entity_in_room
-      entity: coin
-      room: stand_4
-    - type: entity_in_room
-      entity: red_icing
-      room: stand_4
-    - type: entity_in_room
-      entity: orange_icing
-      room: stand_4
-    - type: entity_in_room
-      entity: blue_icing
-      room: stand_4
-    - type: entity_in_room
-      entity: eat_me_cake
-      room: stand_4
-    - type: entity_in_room
-      entity: pearl
-      room: stand_4
-    - type: entity_in_room
-      entity: mangled_cage
-      room: stand_4
-    - type: entity_in_room
-      entity: broken_lamp
-      room: stand_4
-    - type: entity_in_room
-      entity: lamp
-      room: stand_4
-    - type: entity_in_room
-      entity: robot_label
-      room: stand_4
-    - type: entity_in_room
-      entity: flask
-      room: stand_4
-    - type: entity_in_room
-      entity: violin
-      room: stand_4
-    - type: entity_in_room
-      entity: palantir_1
-      room: stand_4
-    - type: entity_in_room
-      entity: crown
-      room: stand_4
-    - type: entity_in_room
-      entity: card
-      room: stand_4
-    - type: entity_in_room
-      entity: brick
-      room: stand_4
-    - type: entity_in_room
-      entity: balloon_label
-      room: stand_4
-    - type: entity_in_room
-      entity: match
-      room: stand_4
-    - type: entity_in_room
-      entity: dead_serpent
-      room: stand_4
-    - type: entity_in_room
-      entity: palantir_3
-      room: stand_4
-    - type: entity_in_room
-      entity: palantir_4
-      room: stand_4
-    - type: entity_in_room
-      entity: bat
-      room: stand_4
-    - type: entity_in_room
-      entity: collar
-      room: stand_4
-    - type: entity_in_room
-      entity: statuette
-      room: stand_4
-    - type: entity_in_room
-      entity: chest
-      room: stand_4
-  output: |2-
-      A {name}
-      Sitting on the {name} is:
-    {inside:@held2|newest}
-- hyper_edge_id: listed_158
-  name: listed_158
-  priority: 5
-  clique:
-    subject: player
-    verb: '@listed'
-    target: pentagram
-  when:
-  - or:
-    - type: entity_in_room
-      entity: repellent
-      room: pentagram
-    - type: entity_in_room
-      entity: sword
-      room: pentagram
-    - type: entity_in_room
-      entity: wand
-      room: pentagram
-    - type: entity_in_room
-      entity: rose
-      room: pentagram
-    - type: entity_in_room
-      entity: gold_key
-      room: pentagram
-    - type: entity_in_room
-      entity: salty_water
-      room: pentagram
-    - type: entity_in_room
-      entity: water
-      room: pentagram
-    - type: entity_in_room
-      entity: teapot
-      room: pentagram
-    - type: entity_in_room
-      entity: place_mat
-      room: pentagram
-    - type: entity_in_room
-      entity: newspaper
-      room: pentagram
-    - type: entity_in_room
-      entity: palantir_2
-      room: pentagram
-    - type: entity_in_room
-      entity: key
-      room: pentagram
-    - type: entity_in_room
-      entity: letter_opener
-      room: pentagram
-    - type: entity_in_room
-      entity: deposit_box
-      room: pentagram
-    - type: entity_in_room
-      entity: bank_brochure
-      room: pentagram
-    - type: entity_in_room
-      entity: portrait
-      room: pentagram
-    - type: entity_in_room
-      entity: bills
-      room: pentagram
-    - type: entity_in_room
-      entity: fuse
-      room: pentagram
-    - type: entity_in_room
-      entity: candy
-      room: pentagram
-    - type: entity_in_room
-      entity: iron_box
-      room: pentagram
-    - type: entity_in_room
-      entity: ruby
-      room: pentagram
-    - type: entity_in_room
-      entity: purple_book
-      room: pentagram
-    - type: entity_in_room
-      entity: white_book
-      room: pentagram
-    - type: entity_in_room
-      entity: blue_book
-      room: pentagram
-    - type: entity_in_room
-      entity: green_book
-      room: pentagram
-    - type: entity_in_room
-      entity: stamp
-      room: pentagram
-    - type: entity_in_room
-      entity: coin
-      room: pentagram
-    - type: entity_in_room
-      entity: red_icing
-      room: pentagram
-    - type: entity_in_room
-      entity: orange_icing
-      room: pentagram
-    - type: entity_in_room
-      entity: blue_icing
-      room: pentagram
-    - type: entity_in_room
-      entity: eat_me_cake
-      room: pentagram
-    - type: entity_in_room
-      entity: pearl
-      room: pentagram
-    - type: entity_in_room
-      entity: mangled_cage
-      room: pentagram
-    - type: entity_in_room
-      entity: broken_lamp
-      room: pentagram
-    - type: entity_in_room
-      entity: lamp
-      room: pentagram
-    - type: entity_in_room
-      entity: robot_label
-      room: pentagram
-    - type: entity_in_room
-      entity: flask
-      room: pentagram
-    - type: entity_in_room
-      entity: violin
-      room: pentagram
-    - type: entity_in_room
-      entity: palantir_1
-      room: pentagram
-    - type: entity_in_room
-      entity: crown
-      room: pentagram
-    - type: entity_in_room
-      entity: card
-      room: pentagram
-    - type: entity_in_room
-      entity: brick
-      room: pentagram
-    - type: entity_in_room
-      entity: balloon_label
-      room: pentagram
-    - type: entity_in_room
-      entity: match
-      room: pentagram
-    - type: entity_in_room
-      entity: dead_serpent
-      room: pentagram
-    - type: entity_in_room
-      entity: palantir_3
-      room: pentagram
-    - type: entity_in_room
-      entity: palantir_4
-      room: pentagram
-    - type: entity_in_room
-      entity: bat
-      room: pentagram
-    - type: entity_in_room
-      entity: collar
-      room: pentagram
-    - type: entity_in_room
-      entity: statuette
-      room: pentagram
-    - type: entity_in_room
-      entity: chest
-      room: pentagram
-  output: |2-
-      A {name}
-      Sitting on the {name} is:
-    {inside:@held2|newest}
-- hyper_edge_id: listed_159
-  name: listed_159
-  priority: 5
-  clique:
-    subject: player
-    verb: '@listed'
-    target: alice_table
-  when:
-  - or:
-    - type: entity_in_room
-      entity: repellent
-      room: alice_table
-    - type: entity_in_room
-      entity: sword
-      room: alice_table
-    - type: entity_in_room
-      entity: wand
-      room: alice_table
-    - type: entity_in_room
-      entity: rose
-      room: alice_table
-    - type: entity_in_room
-      entity: gold_key
-      room: alice_table
-    - type: entity_in_room
-      entity: salty_water
-      room: alice_table
-    - type: entity_in_room
-      entity: water
-      room: alice_table
-    - type: entity_in_room
-      entity: teapot
-      room: alice_table
-    - type: entity_in_room
-      entity: place_mat
-      room: alice_table
-    - type: entity_in_room
-      entity: newspaper
-      room: alice_table
-    - type: entity_in_room
-      entity: palantir_2
-      room: alice_table
-    - type: entity_in_room
-      entity: key
-      room: alice_table
-    - type: entity_in_room
-      entity: letter_opener
-      room: alice_table
-    - type: entity_in_room
-      entity: deposit_box
-      room: alice_table
-    - type: entity_in_room
-      entity: bank_brochure
-      room: alice_table
-    - type: entity_in_room
-      entity: portrait
-      room: alice_table
-    - type: entity_in_room
-      entity: bills
-      room: alice_table
-    - type: entity_in_room
-      entity: fuse
-      room: alice_table
-    - type: entity_in_room
-      entity: candy
-      room: alice_table
-    - type: entity_in_room
-      entity: iron_box
-      room: alice_table
-    - type: entity_in_room
-      entity: ruby
-      room: alice_table
-    - type: entity_in_room
-      entity: purple_book
-      room: alice_table
-    - type: entity_in_room
-      entity: white_book
-      room: alice_table
-    - type: entity_in_room
-      entity: blue_book
-      room: alice_table
-    - type: entity_in_room
-      entity: green_book
-      room: alice_table
-    - type: entity_in_room
-      entity: stamp
-      room: alice_table
-    - type: entity_in_room
-      entity: coin
-      room: alice_table
-    - type: entity_in_room
-      entity: red_icing
-      room: alice_table
-    - type: entity_in_room
-      entity: orange_icing
-      room: alice_table
-    - type: entity_in_room
-      entity: blue_icing
-      room: alice_table
-    - type: entity_in_room
-      entity: eat_me_cake
-      room: alice_table
-    - type: entity_in_room
-      entity: pearl
-      room: alice_table
-    - type: entity_in_room
-      entity: mangled_cage
-      room: alice_table
-    - type: entity_in_room
-      entity: broken_lamp
-      room: alice_table
-    - type: entity_in_room
-      entity: lamp
-      room: alice_table
-    - type: entity_in_room
-      entity: robot_label
-      room: alice_table
-    - type: entity_in_room
-      entity: flask
-      room: alice_table
-    - type: entity_in_room
-      entity: violin
-      room: alice_table
-    - type: entity_in_room
-      entity: palantir_1
-      room: alice_table
-    - type: entity_in_room
-      entity: crown
-      room: alice_table
-    - type: entity_in_room
-      entity: card
-      room: alice_table
-    - type: entity_in_room
-      entity: brick
-      room: alice_table
-    - type: entity_in_room
-      entity: balloon_label
-      room: alice_table
-    - type: entity_in_room
-      entity: match
-      room: alice_table
-    - type: entity_in_room
-      entity: dead_serpent
-      room: alice_table
-    - type: entity_in_room
-      entity: palantir_3
-      room: alice_table
-    - type: entity_in_room
-      entity: palantir_4
-      room: alice_table
-    - type: entity_in_room
-      entity: bat
-      room: alice_table
-    - type: entity_in_room
-      entity: collar
-      room: alice_table
-    - type: entity_in_room
-      entity: statuette
-      room: alice_table
-    - type: entity_in_room
-      entity: chest
-      room: alice_table
-  output: |2-
-      A {name}
-      Sitting on the {name} is:
-    {inside:@held2|newest}
-- hyper_edge_id: listed_160
-  name: listed_160
-  priority: 5
-  clique:
-    subject: player
-    verb: '@listed'
-    target: ptable
-  when:
-  - or:
-    - type: entity_in_room
-      entity: repellent
-      room: ptable
-    - type: entity_in_room
-      entity: sword
-      room: ptable
-    - type: entity_in_room
-      entity: wand
-      room: ptable
-    - type: entity_in_room
-      entity: rose
-      room: ptable
-    - type: entity_in_room
-      entity: gold_key
-      room: ptable
-    - type: entity_in_room
-      entity: salty_water
-      room: ptable
-    - type: entity_in_room
-      entity: water
-      room: ptable
-    - type: entity_in_room
-      entity: teapot
-      room: ptable
-    - type: entity_in_room
-      entity: place_mat
-      room: ptable
-    - type: entity_in_room
-      entity: newspaper
-      room: ptable
-    - type: entity_in_room
-      entity: palantir_2
-      room: ptable
-    - type: entity_in_room
-      entity: key
-      room: ptable
-    - type: entity_in_room
-      entity: letter_opener
-      room: ptable
-    - type: entity_in_room
-      entity: deposit_box
-      room: ptable
-    - type: entity_in_room
-      entity: bank_brochure
-      room: ptable
-    - type: entity_in_room
-      entity: portrait
-      room: ptable
-    - type: entity_in_room
-      entity: bills
-      room: ptable
-    - type: entity_in_room
-      entity: fuse
-      room: ptable
-    - type: entity_in_room
-      entity: candy
-      room: ptable
-    - type: entity_in_room
-      entity: iron_box
-      room: ptable
-    - type: entity_in_room
-      entity: ruby
-      room: ptable
-    - type: entity_in_room
-      entity: purple_book
-      room: ptable
-    - type: entity_in_room
-      entity: white_book
-      room: ptable
-    - type: entity_in_room
-      entity: blue_book
-      room: ptable
-    - type: entity_in_room
-      entity: green_book
-      room: ptable
-    - type: entity_in_room
-      entity: stamp
-      room: ptable
-    - type: entity_in_room
-      entity: coin
-      room: ptable
-    - type: entity_in_room
-      entity: red_icing
-      room: ptable
-    - type: entity_in_room
-      entity: orange_icing
-      room: ptable
-    - type: entity_in_room
-      entity: blue_icing
-      room: ptable
-    - type: entity_in_room
-      entity: eat_me_cake
-      room: ptable
-    - type: entity_in_room
-      entity: pearl
-      room: ptable
-    - type: entity_in_room
-      entity: mangled_cage
-      room: ptable
-    - type: entity_in_room
-      entity: broken_lamp
-      room: ptable
-    - type: entity_in_room
-      entity: lamp
-      room: ptable
-    - type: entity_in_room
-      entity: robot_label
-      room: ptable
-    - type: entity_in_room
-      entity: flask
-      room: ptable
-    - type: entity_in_room
-      entity: violin
-      room: ptable
-    - type: entity_in_room
-      entity: palantir_1
-      room: ptable
-    - type: entity_in_room
-      entity: crown
-      room: ptable
-    - type: entity_in_room
-      entity: card
-      room: ptable
-    - type: entity_in_room
-      entity: brick
-      room: ptable
-    - type: entity_in_room
-      entity: balloon_label
-      room: ptable
-    - type: entity_in_room
-      entity: match
-      room: ptable
-    - type: entity_in_room
-      entity: dead_serpent
-      room: ptable
-    - type: entity_in_room
-      entity: palantir_3
-      room: ptable
-    - type: entity_in_room
-      entity: palantir_4
-      room: ptable
-    - type: entity_in_room
-      entity: bat
-      room: ptable
-    - type: entity_in_room
-      entity: collar
-      room: ptable
-    - type: entity_in_room
-      entity: statuette
-      room: ptable
-    - type: entity_in_room
-      entity: chest
-      room: ptable
   output: |2-
       A {name}
       Sitting on the {name} is:
@@ -3417,6 +2332,1168 @@
   clique:
     subject: player
     verb: '@listed'
+    target: stand_1
+  when:
+  - or:
+    - type: entity_in_room
+      entity: repellent
+      room: stand_1
+    - type: entity_in_room
+      entity: sword
+      room: stand_1
+    - type: entity_in_room
+      entity: wand
+      room: stand_1
+    - type: entity_in_room
+      entity: rose
+      room: stand_1
+    - type: entity_in_room
+      entity: gold_key
+      room: stand_1
+    - type: entity_in_room
+      entity: salty_water
+      room: stand_1
+    - type: entity_in_room
+      entity: water
+      room: stand_1
+    - type: entity_in_room
+      entity: teapot
+      room: stand_1
+    - type: entity_in_room
+      entity: place_mat
+      room: stand_1
+    - type: entity_in_room
+      entity: newspaper
+      room: stand_1
+    - type: entity_in_room
+      entity: palantir_2
+      room: stand_1
+    - type: entity_in_room
+      entity: key
+      room: stand_1
+    - type: entity_in_room
+      entity: letter_opener
+      room: stand_1
+    - type: entity_in_room
+      entity: deposit_box
+      room: stand_1
+    - type: entity_in_room
+      entity: bank_brochure
+      room: stand_1
+    - type: entity_in_room
+      entity: portrait
+      room: stand_1
+    - type: entity_in_room
+      entity: bills
+      room: stand_1
+    - type: entity_in_room
+      entity: fuse
+      room: stand_1
+    - type: entity_in_room
+      entity: candy
+      room: stand_1
+    - type: entity_in_room
+      entity: iron_box
+      room: stand_1
+    - type: entity_in_room
+      entity: ruby
+      room: stand_1
+    - type: entity_in_room
+      entity: purple_book
+      room: stand_1
+    - type: entity_in_room
+      entity: white_book
+      room: stand_1
+    - type: entity_in_room
+      entity: blue_book
+      room: stand_1
+    - type: entity_in_room
+      entity: green_book
+      room: stand_1
+    - type: entity_in_room
+      entity: stamp
+      room: stand_1
+    - type: entity_in_room
+      entity: coin
+      room: stand_1
+    - type: entity_in_room
+      entity: red_icing
+      room: stand_1
+    - type: entity_in_room
+      entity: orange_icing
+      room: stand_1
+    - type: entity_in_room
+      entity: blue_icing
+      room: stand_1
+    - type: entity_in_room
+      entity: eat_me_cake
+      room: stand_1
+    - type: entity_in_room
+      entity: pearl
+      room: stand_1
+    - type: entity_in_room
+      entity: mangled_cage
+      room: stand_1
+    - type: entity_in_room
+      entity: broken_lamp
+      room: stand_1
+    - type: entity_in_room
+      entity: lamp
+      room: stand_1
+    - type: entity_in_room
+      entity: robot_label
+      room: stand_1
+    - type: entity_in_room
+      entity: flask
+      room: stand_1
+    - type: entity_in_room
+      entity: violin
+      room: stand_1
+    - type: entity_in_room
+      entity: palantir_1
+      room: stand_1
+    - type: entity_in_room
+      entity: crown
+      room: stand_1
+    - type: entity_in_room
+      entity: card
+      room: stand_1
+    - type: entity_in_room
+      entity: brick
+      room: stand_1
+    - type: entity_in_room
+      entity: balloon_label
+      room: stand_1
+    - type: entity_in_room
+      entity: match
+      room: stand_1
+    - type: entity_in_room
+      entity: dead_serpent
+      room: stand_1
+    - type: entity_in_room
+      entity: palantir_3
+      room: stand_1
+    - type: entity_in_room
+      entity: palantir_4
+      room: stand_1
+    - type: entity_in_room
+      entity: bat
+      room: stand_1
+    - type: entity_in_room
+      entity: collar
+      room: stand_1
+    - type: entity_in_room
+      entity: statuette
+      room: stand_1
+    - type: entity_in_room
+      entity: chest
+      room: stand_1
+  output: |2-
+      A {name}
+      Sitting on the {name} is:
+    {inside:@held2|newest}
+- hyper_edge_id: listed_162
+  name: listed_162
+  priority: 5
+  clique:
+    subject: player
+    verb: '@listed'
+    target: stand_2
+  when:
+  - or:
+    - type: entity_in_room
+      entity: repellent
+      room: stand_2
+    - type: entity_in_room
+      entity: sword
+      room: stand_2
+    - type: entity_in_room
+      entity: wand
+      room: stand_2
+    - type: entity_in_room
+      entity: rose
+      room: stand_2
+    - type: entity_in_room
+      entity: gold_key
+      room: stand_2
+    - type: entity_in_room
+      entity: salty_water
+      room: stand_2
+    - type: entity_in_room
+      entity: water
+      room: stand_2
+    - type: entity_in_room
+      entity: teapot
+      room: stand_2
+    - type: entity_in_room
+      entity: place_mat
+      room: stand_2
+    - type: entity_in_room
+      entity: newspaper
+      room: stand_2
+    - type: entity_in_room
+      entity: palantir_2
+      room: stand_2
+    - type: entity_in_room
+      entity: key
+      room: stand_2
+    - type: entity_in_room
+      entity: letter_opener
+      room: stand_2
+    - type: entity_in_room
+      entity: deposit_box
+      room: stand_2
+    - type: entity_in_room
+      entity: bank_brochure
+      room: stand_2
+    - type: entity_in_room
+      entity: portrait
+      room: stand_2
+    - type: entity_in_room
+      entity: bills
+      room: stand_2
+    - type: entity_in_room
+      entity: fuse
+      room: stand_2
+    - type: entity_in_room
+      entity: candy
+      room: stand_2
+    - type: entity_in_room
+      entity: iron_box
+      room: stand_2
+    - type: entity_in_room
+      entity: ruby
+      room: stand_2
+    - type: entity_in_room
+      entity: purple_book
+      room: stand_2
+    - type: entity_in_room
+      entity: white_book
+      room: stand_2
+    - type: entity_in_room
+      entity: blue_book
+      room: stand_2
+    - type: entity_in_room
+      entity: green_book
+      room: stand_2
+    - type: entity_in_room
+      entity: stamp
+      room: stand_2
+    - type: entity_in_room
+      entity: coin
+      room: stand_2
+    - type: entity_in_room
+      entity: red_icing
+      room: stand_2
+    - type: entity_in_room
+      entity: orange_icing
+      room: stand_2
+    - type: entity_in_room
+      entity: blue_icing
+      room: stand_2
+    - type: entity_in_room
+      entity: eat_me_cake
+      room: stand_2
+    - type: entity_in_room
+      entity: pearl
+      room: stand_2
+    - type: entity_in_room
+      entity: mangled_cage
+      room: stand_2
+    - type: entity_in_room
+      entity: broken_lamp
+      room: stand_2
+    - type: entity_in_room
+      entity: lamp
+      room: stand_2
+    - type: entity_in_room
+      entity: robot_label
+      room: stand_2
+    - type: entity_in_room
+      entity: flask
+      room: stand_2
+    - type: entity_in_room
+      entity: violin
+      room: stand_2
+    - type: entity_in_room
+      entity: palantir_1
+      room: stand_2
+    - type: entity_in_room
+      entity: crown
+      room: stand_2
+    - type: entity_in_room
+      entity: card
+      room: stand_2
+    - type: entity_in_room
+      entity: brick
+      room: stand_2
+    - type: entity_in_room
+      entity: balloon_label
+      room: stand_2
+    - type: entity_in_room
+      entity: match
+      room: stand_2
+    - type: entity_in_room
+      entity: dead_serpent
+      room: stand_2
+    - type: entity_in_room
+      entity: palantir_3
+      room: stand_2
+    - type: entity_in_room
+      entity: palantir_4
+      room: stand_2
+    - type: entity_in_room
+      entity: bat
+      room: stand_2
+    - type: entity_in_room
+      entity: collar
+      room: stand_2
+    - type: entity_in_room
+      entity: statuette
+      room: stand_2
+    - type: entity_in_room
+      entity: chest
+      room: stand_2
+  output: |2-
+      A {name}
+      Sitting on the {name} is:
+    {inside:@held2|newest}
+- hyper_edge_id: listed_163
+  name: listed_163
+  priority: 5
+  clique:
+    subject: player
+    verb: '@listed'
+    target: stand_3
+  when:
+  - or:
+    - type: entity_in_room
+      entity: repellent
+      room: stand_3
+    - type: entity_in_room
+      entity: sword
+      room: stand_3
+    - type: entity_in_room
+      entity: wand
+      room: stand_3
+    - type: entity_in_room
+      entity: rose
+      room: stand_3
+    - type: entity_in_room
+      entity: gold_key
+      room: stand_3
+    - type: entity_in_room
+      entity: salty_water
+      room: stand_3
+    - type: entity_in_room
+      entity: water
+      room: stand_3
+    - type: entity_in_room
+      entity: teapot
+      room: stand_3
+    - type: entity_in_room
+      entity: place_mat
+      room: stand_3
+    - type: entity_in_room
+      entity: newspaper
+      room: stand_3
+    - type: entity_in_room
+      entity: palantir_2
+      room: stand_3
+    - type: entity_in_room
+      entity: key
+      room: stand_3
+    - type: entity_in_room
+      entity: letter_opener
+      room: stand_3
+    - type: entity_in_room
+      entity: deposit_box
+      room: stand_3
+    - type: entity_in_room
+      entity: bank_brochure
+      room: stand_3
+    - type: entity_in_room
+      entity: portrait
+      room: stand_3
+    - type: entity_in_room
+      entity: bills
+      room: stand_3
+    - type: entity_in_room
+      entity: fuse
+      room: stand_3
+    - type: entity_in_room
+      entity: candy
+      room: stand_3
+    - type: entity_in_room
+      entity: iron_box
+      room: stand_3
+    - type: entity_in_room
+      entity: ruby
+      room: stand_3
+    - type: entity_in_room
+      entity: purple_book
+      room: stand_3
+    - type: entity_in_room
+      entity: white_book
+      room: stand_3
+    - type: entity_in_room
+      entity: blue_book
+      room: stand_3
+    - type: entity_in_room
+      entity: green_book
+      room: stand_3
+    - type: entity_in_room
+      entity: stamp
+      room: stand_3
+    - type: entity_in_room
+      entity: coin
+      room: stand_3
+    - type: entity_in_room
+      entity: red_icing
+      room: stand_3
+    - type: entity_in_room
+      entity: orange_icing
+      room: stand_3
+    - type: entity_in_room
+      entity: blue_icing
+      room: stand_3
+    - type: entity_in_room
+      entity: eat_me_cake
+      room: stand_3
+    - type: entity_in_room
+      entity: pearl
+      room: stand_3
+    - type: entity_in_room
+      entity: mangled_cage
+      room: stand_3
+    - type: entity_in_room
+      entity: broken_lamp
+      room: stand_3
+    - type: entity_in_room
+      entity: lamp
+      room: stand_3
+    - type: entity_in_room
+      entity: robot_label
+      room: stand_3
+    - type: entity_in_room
+      entity: flask
+      room: stand_3
+    - type: entity_in_room
+      entity: violin
+      room: stand_3
+    - type: entity_in_room
+      entity: palantir_1
+      room: stand_3
+    - type: entity_in_room
+      entity: crown
+      room: stand_3
+    - type: entity_in_room
+      entity: card
+      room: stand_3
+    - type: entity_in_room
+      entity: brick
+      room: stand_3
+    - type: entity_in_room
+      entity: balloon_label
+      room: stand_3
+    - type: entity_in_room
+      entity: match
+      room: stand_3
+    - type: entity_in_room
+      entity: dead_serpent
+      room: stand_3
+    - type: entity_in_room
+      entity: palantir_3
+      room: stand_3
+    - type: entity_in_room
+      entity: palantir_4
+      room: stand_3
+    - type: entity_in_room
+      entity: bat
+      room: stand_3
+    - type: entity_in_room
+      entity: collar
+      room: stand_3
+    - type: entity_in_room
+      entity: statuette
+      room: stand_3
+    - type: entity_in_room
+      entity: chest
+      room: stand_3
+  output: |2-
+      A {name}
+      Sitting on the {name} is:
+    {inside:@held2|newest}
+- hyper_edge_id: listed_164
+  name: listed_164
+  priority: 5
+  clique:
+    subject: player
+    verb: '@listed'
+    target: stand_4
+  when:
+  - or:
+    - type: entity_in_room
+      entity: repellent
+      room: stand_4
+    - type: entity_in_room
+      entity: sword
+      room: stand_4
+    - type: entity_in_room
+      entity: wand
+      room: stand_4
+    - type: entity_in_room
+      entity: rose
+      room: stand_4
+    - type: entity_in_room
+      entity: gold_key
+      room: stand_4
+    - type: entity_in_room
+      entity: salty_water
+      room: stand_4
+    - type: entity_in_room
+      entity: water
+      room: stand_4
+    - type: entity_in_room
+      entity: teapot
+      room: stand_4
+    - type: entity_in_room
+      entity: place_mat
+      room: stand_4
+    - type: entity_in_room
+      entity: newspaper
+      room: stand_4
+    - type: entity_in_room
+      entity: palantir_2
+      room: stand_4
+    - type: entity_in_room
+      entity: key
+      room: stand_4
+    - type: entity_in_room
+      entity: letter_opener
+      room: stand_4
+    - type: entity_in_room
+      entity: deposit_box
+      room: stand_4
+    - type: entity_in_room
+      entity: bank_brochure
+      room: stand_4
+    - type: entity_in_room
+      entity: portrait
+      room: stand_4
+    - type: entity_in_room
+      entity: bills
+      room: stand_4
+    - type: entity_in_room
+      entity: fuse
+      room: stand_4
+    - type: entity_in_room
+      entity: candy
+      room: stand_4
+    - type: entity_in_room
+      entity: iron_box
+      room: stand_4
+    - type: entity_in_room
+      entity: ruby
+      room: stand_4
+    - type: entity_in_room
+      entity: purple_book
+      room: stand_4
+    - type: entity_in_room
+      entity: white_book
+      room: stand_4
+    - type: entity_in_room
+      entity: blue_book
+      room: stand_4
+    - type: entity_in_room
+      entity: green_book
+      room: stand_4
+    - type: entity_in_room
+      entity: stamp
+      room: stand_4
+    - type: entity_in_room
+      entity: coin
+      room: stand_4
+    - type: entity_in_room
+      entity: red_icing
+      room: stand_4
+    - type: entity_in_room
+      entity: orange_icing
+      room: stand_4
+    - type: entity_in_room
+      entity: blue_icing
+      room: stand_4
+    - type: entity_in_room
+      entity: eat_me_cake
+      room: stand_4
+    - type: entity_in_room
+      entity: pearl
+      room: stand_4
+    - type: entity_in_room
+      entity: mangled_cage
+      room: stand_4
+    - type: entity_in_room
+      entity: broken_lamp
+      room: stand_4
+    - type: entity_in_room
+      entity: lamp
+      room: stand_4
+    - type: entity_in_room
+      entity: robot_label
+      room: stand_4
+    - type: entity_in_room
+      entity: flask
+      room: stand_4
+    - type: entity_in_room
+      entity: violin
+      room: stand_4
+    - type: entity_in_room
+      entity: palantir_1
+      room: stand_4
+    - type: entity_in_room
+      entity: crown
+      room: stand_4
+    - type: entity_in_room
+      entity: card
+      room: stand_4
+    - type: entity_in_room
+      entity: brick
+      room: stand_4
+    - type: entity_in_room
+      entity: balloon_label
+      room: stand_4
+    - type: entity_in_room
+      entity: match
+      room: stand_4
+    - type: entity_in_room
+      entity: dead_serpent
+      room: stand_4
+    - type: entity_in_room
+      entity: palantir_3
+      room: stand_4
+    - type: entity_in_room
+      entity: palantir_4
+      room: stand_4
+    - type: entity_in_room
+      entity: bat
+      room: stand_4
+    - type: entity_in_room
+      entity: collar
+      room: stand_4
+    - type: entity_in_room
+      entity: statuette
+      room: stand_4
+    - type: entity_in_room
+      entity: chest
+      room: stand_4
+  output: |2-
+      A {name}
+      Sitting on the {name} is:
+    {inside:@held2|newest}
+- hyper_edge_id: listed_165
+  name: listed_165
+  priority: 5
+  clique:
+    subject: player
+    verb: '@listed'
+    target: pentagram
+  when:
+  - or:
+    - type: entity_in_room
+      entity: repellent
+      room: pentagram
+    - type: entity_in_room
+      entity: sword
+      room: pentagram
+    - type: entity_in_room
+      entity: wand
+      room: pentagram
+    - type: entity_in_room
+      entity: rose
+      room: pentagram
+    - type: entity_in_room
+      entity: gold_key
+      room: pentagram
+    - type: entity_in_room
+      entity: salty_water
+      room: pentagram
+    - type: entity_in_room
+      entity: water
+      room: pentagram
+    - type: entity_in_room
+      entity: teapot
+      room: pentagram
+    - type: entity_in_room
+      entity: place_mat
+      room: pentagram
+    - type: entity_in_room
+      entity: newspaper
+      room: pentagram
+    - type: entity_in_room
+      entity: palantir_2
+      room: pentagram
+    - type: entity_in_room
+      entity: key
+      room: pentagram
+    - type: entity_in_room
+      entity: letter_opener
+      room: pentagram
+    - type: entity_in_room
+      entity: deposit_box
+      room: pentagram
+    - type: entity_in_room
+      entity: bank_brochure
+      room: pentagram
+    - type: entity_in_room
+      entity: portrait
+      room: pentagram
+    - type: entity_in_room
+      entity: bills
+      room: pentagram
+    - type: entity_in_room
+      entity: fuse
+      room: pentagram
+    - type: entity_in_room
+      entity: candy
+      room: pentagram
+    - type: entity_in_room
+      entity: iron_box
+      room: pentagram
+    - type: entity_in_room
+      entity: ruby
+      room: pentagram
+    - type: entity_in_room
+      entity: purple_book
+      room: pentagram
+    - type: entity_in_room
+      entity: white_book
+      room: pentagram
+    - type: entity_in_room
+      entity: blue_book
+      room: pentagram
+    - type: entity_in_room
+      entity: green_book
+      room: pentagram
+    - type: entity_in_room
+      entity: stamp
+      room: pentagram
+    - type: entity_in_room
+      entity: coin
+      room: pentagram
+    - type: entity_in_room
+      entity: red_icing
+      room: pentagram
+    - type: entity_in_room
+      entity: orange_icing
+      room: pentagram
+    - type: entity_in_room
+      entity: blue_icing
+      room: pentagram
+    - type: entity_in_room
+      entity: eat_me_cake
+      room: pentagram
+    - type: entity_in_room
+      entity: pearl
+      room: pentagram
+    - type: entity_in_room
+      entity: mangled_cage
+      room: pentagram
+    - type: entity_in_room
+      entity: broken_lamp
+      room: pentagram
+    - type: entity_in_room
+      entity: lamp
+      room: pentagram
+    - type: entity_in_room
+      entity: robot_label
+      room: pentagram
+    - type: entity_in_room
+      entity: flask
+      room: pentagram
+    - type: entity_in_room
+      entity: violin
+      room: pentagram
+    - type: entity_in_room
+      entity: palantir_1
+      room: pentagram
+    - type: entity_in_room
+      entity: crown
+      room: pentagram
+    - type: entity_in_room
+      entity: card
+      room: pentagram
+    - type: entity_in_room
+      entity: brick
+      room: pentagram
+    - type: entity_in_room
+      entity: balloon_label
+      room: pentagram
+    - type: entity_in_room
+      entity: match
+      room: pentagram
+    - type: entity_in_room
+      entity: dead_serpent
+      room: pentagram
+    - type: entity_in_room
+      entity: palantir_3
+      room: pentagram
+    - type: entity_in_room
+      entity: palantir_4
+      room: pentagram
+    - type: entity_in_room
+      entity: bat
+      room: pentagram
+    - type: entity_in_room
+      entity: collar
+      room: pentagram
+    - type: entity_in_room
+      entity: statuette
+      room: pentagram
+    - type: entity_in_room
+      entity: chest
+      room: pentagram
+  output: |2-
+      A {name}
+      Sitting on the {name} is:
+    {inside:@held2|newest}
+- hyper_edge_id: listed_166
+  name: listed_166
+  priority: 5
+  clique:
+    subject: player
+    verb: '@listed'
+    target: alice_table
+  when:
+  - or:
+    - type: entity_in_room
+      entity: repellent
+      room: alice_table
+    - type: entity_in_room
+      entity: sword
+      room: alice_table
+    - type: entity_in_room
+      entity: wand
+      room: alice_table
+    - type: entity_in_room
+      entity: rose
+      room: alice_table
+    - type: entity_in_room
+      entity: gold_key
+      room: alice_table
+    - type: entity_in_room
+      entity: salty_water
+      room: alice_table
+    - type: entity_in_room
+      entity: water
+      room: alice_table
+    - type: entity_in_room
+      entity: teapot
+      room: alice_table
+    - type: entity_in_room
+      entity: place_mat
+      room: alice_table
+    - type: entity_in_room
+      entity: newspaper
+      room: alice_table
+    - type: entity_in_room
+      entity: palantir_2
+      room: alice_table
+    - type: entity_in_room
+      entity: key
+      room: alice_table
+    - type: entity_in_room
+      entity: letter_opener
+      room: alice_table
+    - type: entity_in_room
+      entity: deposit_box
+      room: alice_table
+    - type: entity_in_room
+      entity: bank_brochure
+      room: alice_table
+    - type: entity_in_room
+      entity: portrait
+      room: alice_table
+    - type: entity_in_room
+      entity: bills
+      room: alice_table
+    - type: entity_in_room
+      entity: fuse
+      room: alice_table
+    - type: entity_in_room
+      entity: candy
+      room: alice_table
+    - type: entity_in_room
+      entity: iron_box
+      room: alice_table
+    - type: entity_in_room
+      entity: ruby
+      room: alice_table
+    - type: entity_in_room
+      entity: purple_book
+      room: alice_table
+    - type: entity_in_room
+      entity: white_book
+      room: alice_table
+    - type: entity_in_room
+      entity: blue_book
+      room: alice_table
+    - type: entity_in_room
+      entity: green_book
+      room: alice_table
+    - type: entity_in_room
+      entity: stamp
+      room: alice_table
+    - type: entity_in_room
+      entity: coin
+      room: alice_table
+    - type: entity_in_room
+      entity: red_icing
+      room: alice_table
+    - type: entity_in_room
+      entity: orange_icing
+      room: alice_table
+    - type: entity_in_room
+      entity: blue_icing
+      room: alice_table
+    - type: entity_in_room
+      entity: eat_me_cake
+      room: alice_table
+    - type: entity_in_room
+      entity: pearl
+      room: alice_table
+    - type: entity_in_room
+      entity: mangled_cage
+      room: alice_table
+    - type: entity_in_room
+      entity: broken_lamp
+      room: alice_table
+    - type: entity_in_room
+      entity: lamp
+      room: alice_table
+    - type: entity_in_room
+      entity: robot_label
+      room: alice_table
+    - type: entity_in_room
+      entity: flask
+      room: alice_table
+    - type: entity_in_room
+      entity: violin
+      room: alice_table
+    - type: entity_in_room
+      entity: palantir_1
+      room: alice_table
+    - type: entity_in_room
+      entity: crown
+      room: alice_table
+    - type: entity_in_room
+      entity: card
+      room: alice_table
+    - type: entity_in_room
+      entity: brick
+      room: alice_table
+    - type: entity_in_room
+      entity: balloon_label
+      room: alice_table
+    - type: entity_in_room
+      entity: match
+      room: alice_table
+    - type: entity_in_room
+      entity: dead_serpent
+      room: alice_table
+    - type: entity_in_room
+      entity: palantir_3
+      room: alice_table
+    - type: entity_in_room
+      entity: palantir_4
+      room: alice_table
+    - type: entity_in_room
+      entity: bat
+      room: alice_table
+    - type: entity_in_room
+      entity: collar
+      room: alice_table
+    - type: entity_in_room
+      entity: statuette
+      room: alice_table
+    - type: entity_in_room
+      entity: chest
+      room: alice_table
+  output: |2-
+      A {name}
+      Sitting on the {name} is:
+    {inside:@held2|newest}
+- hyper_edge_id: listed_167
+  name: listed_167
+  priority: 5
+  clique:
+    subject: player
+    verb: '@listed'
+    target: ptable
+  when:
+  - or:
+    - type: entity_in_room
+      entity: repellent
+      room: ptable
+    - type: entity_in_room
+      entity: sword
+      room: ptable
+    - type: entity_in_room
+      entity: wand
+      room: ptable
+    - type: entity_in_room
+      entity: rose
+      room: ptable
+    - type: entity_in_room
+      entity: gold_key
+      room: ptable
+    - type: entity_in_room
+      entity: salty_water
+      room: ptable
+    - type: entity_in_room
+      entity: water
+      room: ptable
+    - type: entity_in_room
+      entity: teapot
+      room: ptable
+    - type: entity_in_room
+      entity: place_mat
+      room: ptable
+    - type: entity_in_room
+      entity: newspaper
+      room: ptable
+    - type: entity_in_room
+      entity: palantir_2
+      room: ptable
+    - type: entity_in_room
+      entity: key
+      room: ptable
+    - type: entity_in_room
+      entity: letter_opener
+      room: ptable
+    - type: entity_in_room
+      entity: deposit_box
+      room: ptable
+    - type: entity_in_room
+      entity: bank_brochure
+      room: ptable
+    - type: entity_in_room
+      entity: portrait
+      room: ptable
+    - type: entity_in_room
+      entity: bills
+      room: ptable
+    - type: entity_in_room
+      entity: fuse
+      room: ptable
+    - type: entity_in_room
+      entity: candy
+      room: ptable
+    - type: entity_in_room
+      entity: iron_box
+      room: ptable
+    - type: entity_in_room
+      entity: ruby
+      room: ptable
+    - type: entity_in_room
+      entity: purple_book
+      room: ptable
+    - type: entity_in_room
+      entity: white_book
+      room: ptable
+    - type: entity_in_room
+      entity: blue_book
+      room: ptable
+    - type: entity_in_room
+      entity: green_book
+      room: ptable
+    - type: entity_in_room
+      entity: stamp
+      room: ptable
+    - type: entity_in_room
+      entity: coin
+      room: ptable
+    - type: entity_in_room
+      entity: red_icing
+      room: ptable
+    - type: entity_in_room
+      entity: orange_icing
+      room: ptable
+    - type: entity_in_room
+      entity: blue_icing
+      room: ptable
+    - type: entity_in_room
+      entity: eat_me_cake
+      room: ptable
+    - type: entity_in_room
+      entity: pearl
+      room: ptable
+    - type: entity_in_room
+      entity: mangled_cage
+      room: ptable
+    - type: entity_in_room
+      entity: broken_lamp
+      room: ptable
+    - type: entity_in_room
+      entity: lamp
+      room: ptable
+    - type: entity_in_room
+      entity: robot_label
+      room: ptable
+    - type: entity_in_room
+      entity: flask
+      room: ptable
+    - type: entity_in_room
+      entity: violin
+      room: ptable
+    - type: entity_in_room
+      entity: palantir_1
+      room: ptable
+    - type: entity_in_room
+      entity: crown
+      room: ptable
+    - type: entity_in_room
+      entity: card
+      room: ptable
+    - type: entity_in_room
+      entity: brick
+      room: ptable
+    - type: entity_in_room
+      entity: balloon_label
+      room: ptable
+    - type: entity_in_room
+      entity: match
+      room: ptable
+    - type: entity_in_room
+      entity: dead_serpent
+      room: ptable
+    - type: entity_in_room
+      entity: palantir_3
+      room: ptable
+    - type: entity_in_room
+      entity: palantir_4
+      room: ptable
+    - type: entity_in_room
+      entity: bat
+      room: ptable
+    - type: entity_in_room
+      entity: collar
+      room: ptable
+    - type: entity_in_room
+      entity: statuette
+      room: ptable
+    - type: entity_in_room
+      entity: chest
+      room: ptable
+  output: |2-
+      A {name}
+      Sitting on the {name} is:
+    {inside:@held2|newest}
+- hyper_edge_id: listed_168
+  name: listed_168
+  priority: 5
+  clique:
+    subject: player
+    verb: '@listed'
     target: gazebo_table
   when:
   - or:
@@ -3577,8 +3654,8 @@
       A {name}
       Sitting on the {name} is:
     {inside:@held2|newest}
-- hyper_edge_id: listed_162
-  name: listed_162
+- hyper_edge_id: listed_169
+  name: listed_169
   priority: 5
   clique:
     subject: player
@@ -3743,8 +3820,8 @@
       A {name}
       Sitting on the {name} is:
     {inside:@held2|newest}
-- hyper_edge_id: held_163
-  name: held_163
+- hyper_edge_id: held_170
+  name: held_170
   priority: 1
   clique:
     subject: player
@@ -3759,8 +3836,8 @@
       A {name}
       The {name} contains:
     {inside:@held2|newest}
-- hyper_edge_id: held_164
-  name: held_164
+- hyper_edge_id: held_171
+  name: held_171
   priority: 2
   clique:
     subject: player
@@ -3770,8 +3847,8 @@
   - type: container_empty
     room: '@target'
   output: '  A {name}'
-- hyper_edge_id: held_165
-  name: held_165
+- hyper_edge_id: held_172
+  name: held_172
   priority: 3
   clique:
     subject: player
@@ -3783,16 +3860,16 @@
     component: light
     value: true
   output: '  A {name} (providing light)'
-- hyper_edge_id: held_166
-  name: held_166
+- hyper_edge_id: held_173
+  name: held_173
   priority: 0
   clique:
     subject: player
     verb: '@held'
     target: '*'
   output: '  A {name}'
-- hyper_edge_id: held_167
-  name: held_167
+- hyper_edge_id: held_174
+  name: held_174
   priority: 5
   clique:
     subject: player
@@ -3957,8 +4034,8 @@
       A {name}
       Sitting on the {name} is:
     {inside:@held2|newest}
-- hyper_edge_id: held_168
-  name: held_168
+- hyper_edge_id: held_175
+  name: held_175
   priority: 5
   clique:
     subject: player
@@ -4123,8 +4200,8 @@
       A {name}
       Sitting on the {name} is:
     {inside:@held2|newest}
-- hyper_edge_id: held_169
-  name: held_169
+- hyper_edge_id: held_176
+  name: held_176
   priority: 5
   clique:
     subject: player
@@ -4289,8 +4366,8 @@
       A {name}
       Sitting on the {name} is:
     {inside:@held2|newest}
-- hyper_edge_id: held_170
-  name: held_170
+- hyper_edge_id: held_177
+  name: held_177
   priority: 5
   clique:
     subject: player
@@ -4455,8 +4532,8 @@
       A {name}
       Sitting on the {name} is:
     {inside:@held2|newest}
-- hyper_edge_id: held_171
-  name: held_171
+- hyper_edge_id: held_178
+  name: held_178
   priority: 5
   clique:
     subject: player
@@ -4621,8 +4698,8 @@
       A {name}
       Sitting on the {name} is:
     {inside:@held2|newest}
-- hyper_edge_id: held_172
-  name: held_172
+- hyper_edge_id: held_179
+  name: held_179
   priority: 5
   clique:
     subject: player
@@ -4787,8 +4864,8 @@
       A {name}
       Sitting on the {name} is:
     {inside:@held2|newest}
-- hyper_edge_id: held_173
-  name: held_173
+- hyper_edge_id: held_180
+  name: held_180
   priority: 5
   clique:
     subject: player
@@ -4953,8 +5030,8 @@
       A {name}
       Sitting on the {name} is:
     {inside:@held2|newest}
-- hyper_edge_id: held_174
-  name: held_174
+- hyper_edge_id: held_181
+  name: held_181
   priority: 5
   clique:
     subject: player
@@ -5119,8 +5196,8 @@
       A {name}
       Sitting on the {name} is:
     {inside:@held2|newest}
-- hyper_edge_id: held_175
-  name: held_175
+- hyper_edge_id: held_182
+  name: held_182
   priority: 5
   clique:
     subject: player
@@ -5285,8 +5362,8 @@
       A {name}
       Sitting on the {name} is:
     {inside:@held2|newest}
-- hyper_edge_id: held_176
-  name: held_176
+- hyper_edge_id: held_183
+  name: held_183
   priority: 5
   clique:
     subject: player
@@ -5451,48 +5528,48 @@
       A {name}
       Sitting on the {name} is:
     {inside:@held2|newest}
-- hyper_edge_id: held2_177
-  name: held2_177
+- hyper_edge_id: held2_184
+  name: held2_184
   priority: 0
   clique:
     subject: player
     verb: '@held2'
     target: '*'
   output: '    A {name}'
-- hyper_edge_id: a_178
-  name: a_178
+- hyper_edge_id: a_185
+  name: a_185
   priority: 0
   clique:
     subject: player
     verb: '@a'
     target: '*'
   output: a {name}
-- hyper_edge_id: held_179
-  name: held_179
+- hyper_edge_id: held_186
+  name: held_186
   priority: 99
   clique:
     subject: player
     verb: '@held'
     target: self
   output: ''
-- hyper_edge_id: listed_180
-  name: listed_180
+- hyper_edge_id: listed_187
+  name: listed_187
   priority: 99
   clique:
     subject: player
     verb: '@listed'
     target: self
   output: ''
-- hyper_edge_id: held2_181
-  name: held2_181
+- hyper_edge_id: held2_188
+  name: held2_188
   priority: 99
   clique:
     subject: player
     verb: '@held2'
     target: self
   output: ''
-- hyper_edge_id: inventory_182
-  name: inventory_182
+- hyper_edge_id: inventory_189
+  name: inventory_189
   priority: 0
   clique:
     subject: player
@@ -5501,8 +5578,8 @@
   output: |-
     You are carrying:
     {carried:@held|newest}
-- hyper_edge_id: inventory_183
-  name: inventory_183
+- hyper_edge_id: inventory_190
+  name: inventory_190
   priority: 1
   clique:
     subject: player
@@ -5514,40 +5591,40 @@
     component: takeable
     value: true
   output: You are empty-handed.
-- hyper_edge_id: vessel_184
-  name: vessel_184
+- hyper_edge_id: vessel_191
+  name: vessel_191
   priority: -9
   clique:
     subject: player
     verb: '@vessel'
     target: '*'
   output: ''
-- hyper_edge_id: aboard_185
-  name: aboard_185
+- hyper_edge_id: aboard_192
+  name: aboard_192
   priority: -9
   clique:
     subject: player
     verb: '@aboard'
     target: '*'
   output: ''
-- hyper_edge_id: room_186
-  name: room_186
+- hyper_edge_id: room_193
+  name: room_193
   priority: -9
   clique:
     subject: player
     verb: '@room'
     target: '*'
   output: ''
-- hyper_edge_id: flash_187
-  name: flash_187
+- hyper_edge_id: flash_194
+  name: flash_194
   priority: -9
   clique:
     subject: player
     verb: '@flash'
     target: '*'
   output: ''
-- hyper_edge_id: take_188
-  name: take_188
+- hyper_edge_id: take_195
+  name: take_195
   priority: 9
   clique:
     subject: player
@@ -5558,8 +5635,8 @@
     entity: '@target'
     room: player
   output: You already have that!
-- hyper_edge_id: take_189
-  name: take_189
+- hyper_edge_id: take_196
+  name: take_196
   priority: 1
   clique:
     subject: player
@@ -5585,8 +5662,8 @@
     new_value: false
   output: Taken.
   refusal: Your load is too heavy.
-- hyper_edge_id: take_190
-  name: take_190
+- hyper_edge_id: take_197
+  name: take_197
   priority: 0
   clique:
     subject: player
@@ -5603,8 +5680,8 @@
     to_container: player
   output: Taken.
   refusal: Your load is too heavy.
-- hyper_edge_id: take_191
-  name: take_191
+- hyper_edge_id: take_198
+  name: take_198
   priority: -1
   clique:
     subject: player
@@ -5616,8 +5693,8 @@
     op: lte
     value: 15
   output: A valiant attempt.
-- hyper_edge_id: take_192
-  name: take_192
+- hyper_edge_id: take_199
+  name: take_199
   priority: -1
   clique:
     subject: player
@@ -5633,8 +5710,8 @@
     op: lte
     value: 30
   output: You can't be serious.
-- hyper_edge_id: take_193
-  name: take_193
+- hyper_edge_id: take_200
+  name: take_200
   priority: -1
   clique:
     subject: player
@@ -5650,8 +5727,8 @@
     op: lte
     value: 45
   output: An interesting idea...
-- hyper_edge_id: take_194
-  name: take_194
+- hyper_edge_id: take_201
+  name: take_201
   priority: -1
   clique:
     subject: player
@@ -5663,8 +5740,8 @@
     op: gt
     value: 45
   output: What a concept!
-- hyper_edge_id: take_195
-  name: take_195
+- hyper_edge_id: take_202
+  name: take_202
   priority: 45
   clique:
     subject: player
@@ -5679,8 +5756,8 @@
     entity: '@target'
     room: player
   output: The {name} isn't in the {said_context}.
-- hyper_edge_id: drop_196
-  name: drop_196
+- hyper_edge_id: drop_203
+  name: drop_203
   priority: 0
   clique:
     subject: player
@@ -5695,8 +5772,8 @@
     entity: '*'
     to_container: '@anchor'
   output: Dropped.
-- hyper_edge_id: drop_197
-  name: drop_197
+- hyper_edge_id: drop_204
+  name: drop_204
   priority: -1
   clique:
     subject: player
@@ -5704,8 +5781,8 @@
     target: '*'
   output: You don't have the {name}.
   time_passes: false
-- hyper_edge_id: put_198
-  name: put_198
+- hyper_edge_id: put_205
+  name: put_205
   priority: 0
   clique:
     subject: player
@@ -5723,8 +5800,8 @@
     to_container: '@context'
   output: Done.
   refusal: There's no room.
-- hyper_edge_id: put_199
-  name: put_199
+- hyper_edge_id: put_206
+  name: put_206
   priority: -2
   clique:
     subject: player
@@ -5732,8 +5809,8 @@
     target: '*'
     context: '*'
   output: You can't do that.
-- hyper_edge_id: put_200
-  name: put_200
+- hyper_edge_id: put_207
+  name: put_207
   priority: -1
   clique:
     subject: player
@@ -5746,8 +5823,8 @@
     component: opens
     value: true
   output: The {said_context} isn't open.
-- hyper_edge_id: put_201
-  name: put_201
+- hyper_edge_id: put_208
+  name: put_208
   priority: 3
   clique:
     subject: player
@@ -5764,8 +5841,8 @@
     value: true
   output: You don't have the {name}.
   time_passes: false
-- hyper_edge_id: put_202
-  name: put_202
+- hyper_edge_id: put_209
+  name: put_209
   priority: 4
   clique:
     subject: player
@@ -5777,8 +5854,8 @@
     entity: '@context'
     room: '@target'
   output: How can you do that?
-- hyper_edge_id: open_203
-  name: open_203
+- hyper_edge_id: open_210
+  name: open_210
   priority: 3
   clique:
     subject: player
@@ -5794,8 +5871,8 @@
     component: reach_inside
     value: true
   output: It is already open.
-- hyper_edge_id: open_204
-  name: open_204
+- hyper_edge_id: open_211
+  name: open_211
   priority: 1
   clique:
     subject: player
@@ -5813,8 +5890,8 @@
     old_value: false
     new_value: true
   output: Opening the {name} reveals {inside:@a}.
-- hyper_edge_id: open_205
-  name: open_205
+- hyper_edge_id: open_212
+  name: open_212
   priority: 2
   clique:
     subject: player
@@ -5834,8 +5911,8 @@
     old_value: false
     new_value: true
   output: Opened.
-- hyper_edge_id: open_206
-  name: open_206
+- hyper_edge_id: open_213
+  name: open_213
   priority: 5
   clique:
     subject: player
@@ -5862,8 +5939,8 @@
     old_value: true
     new_value: false
   output: Opening the {name} reveals {inside:@a}.
-- hyper_edge_id: open_207
-  name: open_207
+- hyper_edge_id: open_214
+  name: open_214
   priority: 6
   clique:
     subject: player
@@ -5892,24 +5969,24 @@
     old_value: true
     new_value: false
   output: Opened.
-- hyper_edge_id: open_208
-  name: open_208
+- hyper_edge_id: open_215
+  name: open_215
   priority: -1
   clique:
     subject: player
     verb: open
     target: '*'
   output: You must tell me how to do that to a {name}.
-- hyper_edge_id: close_209
-  name: close_209
+- hyper_edge_id: close_216
+  name: close_216
   priority: -1
   clique:
     subject: player
     verb: close
     target: '*'
   output: You must tell me how to do that to a {name}.
-- hyper_edge_id: close_210
-  name: close_210
+- hyper_edge_id: close_217
+  name: close_217
   priority: 1
   clique:
     subject: player
@@ -5931,8 +6008,8 @@
     old_value: true
     new_value: false
   output: Closed.
-- hyper_edge_id: close_211
-  name: close_211
+- hyper_edge_id: close_218
+  name: close_218
   priority: 0
   clique:
     subject: player
@@ -5944,8 +6021,8 @@
     component: opens
     value: true
   output: It is already closed.
-- hyper_edge_id: read_212
-  name: read_212
+- hyper_edge_id: read_219
+  name: read_219
   priority: 0
   clique:
     subject: player
@@ -5957,24 +6034,24 @@
     component: readable
     value: true
   output: '{text}'
-- hyper_edge_id: read_213
-  name: read_213
+- hyper_edge_id: read_220
+  name: read_220
   priority: -1
   clique:
     subject: player
     verb: read
     target: '*'
   output: How does one read a {name}?
-- hyper_edge_id: examine_214
-  name: examine_214
+- hyper_edge_id: examine_221
+  name: examine_221
   priority: -1
   clique:
     subject: player
     verb: examine
     target: '*'
   output: There's nothing special about the {name}.
-- hyper_edge_id: examine_215
-  name: examine_215
+- hyper_edge_id: examine_222
+  name: examine_222
   priority: 0
   clique:
     subject: player
@@ -5986,8 +6063,8 @@
     component: readable
     value: true
   output: '{text}'
-- hyper_edge_id: examine_216
-  name: examine_216
+- hyper_edge_id: examine_223
+  name: examine_223
   priority: 1
   clique:
     subject: player
@@ -6003,8 +6080,8 @@
     component: reach_inside
     value: false
   output: The {name} is closed.
-- hyper_edge_id: examine_217
-  name: examine_217
+- hyper_edge_id: examine_224
+  name: examine_224
   priority: 4
   clique:
     subject: player
@@ -6018,8 +6095,8 @@
   - type: container_empty
     room: '@target'
   output: The {name} is empty.
-- hyper_edge_id: examine_218
-  name: examine_218
+- hyper_edge_id: examine_225
+  name: examine_225
   priority: 1
   clique:
     subject: player
@@ -6034,16 +6111,35 @@
     {inside:@fresh}
     The {name} contains:
     {inside:@listed|newest}
-- hyper_edge_id: look_in_219
-  name: look_in_219
+- hyper_edge_id: examine_226
+  name: examine_226
+  priority: 2
+  clique:
+    subject: player
+    verb: examine
+    target: '*'
+  when:
+  - type: entity_has_component
+    entity: '@target'
+    component: reach_inside
+    value: true
+  - type: container_has_none
+    room: '@target'
+    component: fresh
+    value: true
+  output: |-
+    The {name} contains:
+    {inside:@listed|newest}
+- hyper_edge_id: look_in_227
+  name: look_in_227
   priority: 0
   clique:
     subject: player
     verb: look in
     target: '*'
   output: You can't look inside a {name}.
-- hyper_edge_id: look_in_220
-  name: look_in_220
+- hyper_edge_id: look_in_228
+  name: look_in_228
   priority: 1
   clique:
     subject: player
@@ -6055,9 +6151,9 @@
     component: reach_inside
     value: false
   output: The {name} is closed.
-- hyper_edge_id: look_in_221
-  name: look_in_221
-  priority: 2
+- hyper_edge_id: look_in_229
+  name: look_in_229
+  priority: 1
   clique:
     subject: player
     verb: look in
@@ -6071,8 +6167,27 @@
     {inside:@fresh}
     The {name} contains:
     {inside:@listed|newest}
-- hyper_edge_id: look_in_222
-  name: look_in_222
+- hyper_edge_id: look_in_230
+  name: look_in_230
+  priority: 2
+  clique:
+    subject: player
+    verb: look in
+    target: '*'
+  when:
+  - type: entity_has_component
+    entity: '@target'
+    component: reach_inside
+    value: true
+  - type: container_has_none
+    room: '@target'
+    component: fresh
+    value: true
+  output: |-
+    The {name} contains:
+    {inside:@listed|newest}
+- hyper_edge_id: look_in_231
+  name: look_in_231
   priority: 4
   clique:
     subject: player
@@ -6086,8 +6201,8 @@
   - type: container_empty
     room: '@target'
   output: The {name} is empty.
-- hyper_edge_id: examine_223
-  name: examine_223
+- hyper_edge_id: examine_232
+  name: examine_232
   priority: 3
   clique:
     subject: player
@@ -6103,48 +6218,48 @@
     component: fresh
     value: false
   output: '{inside:@fresh}'
-- hyper_edge_id: examine_224
-  name: examine_224
+- hyper_edge_id: examine_233
+  name: examine_233
   priority: 8
   clique:
     subject: player
     verb: examine
     target: unicorn
   output: There is nothing special to be seen.
-- hyper_edge_id: examine_225
-  name: examine_225
+- hyper_edge_id: examine_234
+  name: examine_234
   priority: 8
   clique:
     subject: player
     verb: examine
     target: cerberus
   output: There is nothing special to be seen.
-- hyper_edge_id: examine_226
-  name: examine_226
+- hyper_edge_id: examine_235
+  name: examine_235
   priority: 8
   clique:
     subject: player
     verb: examine
     target: robot
   output: There is nothing special to be seen.
-- hyper_edge_id: examine_227
-  name: examine_227
+- hyper_edge_id: examine_236
+  name: examine_236
   priority: 8
   clique:
     subject: player
     verb: examine
     target: gnome_of_zurich
   output: There is nothing special to be seen.
-- hyper_edge_id: examine_228
-  name: examine_228
+- hyper_edge_id: examine_237
+  name: examine_237
   priority: 8
   clique:
     subject: player
     verb: examine
     target: wizard
   output: There is nothing special to be seen.
-- hyper_edge_id: look_in_229
-  name: look_in_229
+- hyper_edge_id: look_in_238
+  name: look_in_238
   priority: 3
   clique:
     subject: player
@@ -6160,56 +6275,56 @@
     component: fresh
     value: false
   output: '{inside:@fresh}'
-- hyper_edge_id: look_in_230
-  name: look_in_230
+- hyper_edge_id: look_in_239
+  name: look_in_239
   priority: 8
   clique:
     subject: player
     verb: look in
     target: unicorn
   output: There is nothing special to be seen.
-- hyper_edge_id: look_in_231
-  name: look_in_231
+- hyper_edge_id: look_in_240
+  name: look_in_240
   priority: 8
   clique:
     subject: player
     verb: look in
     target: cerberus
   output: There is nothing special to be seen.
-- hyper_edge_id: look_in_232
-  name: look_in_232
+- hyper_edge_id: look_in_241
+  name: look_in_241
   priority: 8
   clique:
     subject: player
     verb: look in
     target: robot
   output: There is nothing special to be seen.
-- hyper_edge_id: look_in_233
-  name: look_in_233
+- hyper_edge_id: look_in_242
+  name: look_in_242
   priority: 8
   clique:
     subject: player
     verb: look in
     target: gnome_of_zurich
   output: There is nothing special to be seen.
-- hyper_edge_id: look_in_234
-  name: look_in_234
+- hyper_edge_id: look_in_243
+  name: look_in_243
   priority: 8
   clique:
     subject: player
     verb: look in
     target: wizard
   output: There is nothing special to be seen.
-- hyper_edge_id: look_under_235
-  name: look_under_235
+- hyper_edge_id: look_under_244
+  name: look_under_244
   priority: 0
   clique:
     subject: player
     verb: look under
     target: '*'
   output: There is nothing but dust there.
-- hyper_edge_id: each_take_236
-  name: each_take_236
+- hyper_edge_id: each_take_245
+  name: each_take_245
   priority: 0
   clique:
     subject: player
@@ -6225,8 +6340,8 @@
     entity: '@target'
     room: '@context'
   output: ''
-- hyper_edge_id: each_take_237
-  name: each_take_237
+- hyper_edge_id: each_take_246
+  name: each_take_246
   priority: 0
   clique:
     subject: player
@@ -6273,8 +6388,8 @@
       entity: '@target'
       room: place_mat
   output: ''
-- hyper_edge_id: each_drop_238
-  name: each_drop_238
+- hyper_edge_id: each_drop_247
+  name: each_drop_247
   priority: 0
   clique:
     subject: player
@@ -6289,8 +6404,8 @@
     component: takeable
     value: true
   output: ''
-- hyper_edge_id: each_put_239
-  name: each_put_239
+- hyper_edge_id: each_put_248
+  name: each_put_248
   priority: 0
   clique:
     subject: player
@@ -6305,8 +6420,8 @@
     component: takeable
     value: true
   output: ''
-- hyper_edge_id: each_give_240
-  name: each_give_240
+- hyper_edge_id: each_give_249
+  name: each_give_249
   priority: 0
   clique:
     subject: player
@@ -6321,24 +6436,24 @@
     component: takeable
     value: true
   output: ''
-- hyper_edge_id: take_241
-  name: take_241
+- hyper_edge_id: take_250
+  name: take_250
   priority: 0
   clique:
     subject: player
     verb: take
     target: '@all'
   output: There's nothing here you can take.
-- hyper_edge_id: drop_242
-  name: drop_242
+- hyper_edge_id: drop_251
+  name: drop_251
   priority: 0
   clique:
     subject: player
     verb: drop
     target: '@all'
   output: You don't have that!
-- hyper_edge_id: throw_243
-  name: throw_243
+- hyper_edge_id: throw_252
+  name: throw_252
   priority: 0
   clique:
     subject: player
@@ -6347,8 +6462,8 @@
   output: |-
     (at the you)
     You can't use multiple direct objects with "throw".
-- hyper_edge_id: turn_on_244
-  name: turn_on_244
+- hyper_edge_id: turn_on_253
+  name: turn_on_253
   priority: 1
   clique:
     subject: player
@@ -6360,8 +6475,8 @@
     component: light
     value: true
   output: It is already on.
-- hyper_edge_id: turn_on_245
-  name: turn_on_245
+- hyper_edge_id: turn_on_254
+  name: turn_on_254
   priority: 0
   clique:
     subject: player
@@ -6379,8 +6494,8 @@
     old_value: false
     new_value: true
   output: The lamp is now on.
-- hyper_edge_id: turn_on_246
-  name: turn_on_246
+- hyper_edge_id: turn_on_255
+  name: turn_on_255
   priority: 2
   clique:
     subject: player
@@ -6403,24 +6518,24 @@
     flag: look_again
     value: true
   output: The lamp is now on.
-- hyper_edge_id: turn_on_247
-  name: turn_on_247
+- hyper_edge_id: turn_on_256
+  name: turn_on_256
   priority: -3
   clique:
     subject: player
     verb: turn on
     target: '*'
   output: You can't turn that on.
-- hyper_edge_id: turn_off_248
-  name: turn_off_248
+- hyper_edge_id: turn_off_257
+  name: turn_off_257
   priority: -1
   clique:
     subject: player
     verb: turn off
     target: '*'
   output: You can't turn that off.
-- hyper_edge_id: turn_off_249
-  name: turn_off_249
+- hyper_edge_id: turn_off_258
+  name: turn_off_258
   priority: 1
   clique:
     subject: player
@@ -6441,16 +6556,16 @@
     flag: light_out
     value: true
   output: The lamp is now off.
-- hyper_edge_id: turn_off_250
-  name: turn_off_250
+- hyper_edge_id: turn_off_259
+  name: turn_off_259
   priority: 0
   clique:
     subject: player
     verb: turn off
     target: lamp
   output: It is already off.
-- hyper_edge_id: examine_251
-  name: examine_251
+- hyper_edge_id: examine_260
+  name: examine_260
   priority: 9
   clique:
     subject: player
@@ -6462,16 +6577,16 @@
     component: light
     value: true
   output: The lamp is on.
-- hyper_edge_id: examine_252
-  name: examine_252
+- hyper_edge_id: examine_261
+  name: examine_261
   priority: 8
   clique:
     subject: player
     verb: examine
     target: lamp
   output: The lamp is turned off.
-- hyper_edge_id: tick_253
-  name: tick_253
+- hyper_edge_id: tick_262
+  name: tick_262
   priority: 41000
   clique:
     verb: '@tick'
@@ -6485,8 +6600,8 @@
     flag: light_out
     value: false
   output: It is now pitch black.
-- hyper_edge_id: tick_254
-  name: tick_254
+- hyper_edge_id: tick_263
+  name: tick_263
   priority: 40000
   clique:
     verb: '@tick'
@@ -6498,8 +6613,8 @@
     flag: light_out
     value: false
   output: ''
-- hyper_edge_id: tick_255
-  name: tick_255
+- hyper_edge_id: tick_264
+  name: tick_264
   priority: -1000
   clique:
     verb: '@tick'
@@ -6513,8 +6628,8 @@
     flag: oil
     add: 1
   output: ''
-- hyper_edge_id: tick_256
-  name: tick_256
+- hyper_edge_id: tick_265
+  name: tick_265
   priority: -2000
   clique:
     verb: '@tick'
@@ -6535,8 +6650,8 @@
       entity: lamp
       room: '@anchor'
   output: The lamp appears a bit dimmer.
-- hyper_edge_id: tick_257
-  name: tick_257
+- hyper_edge_id: tick_266
+  name: tick_266
   priority: -2000
   clique:
     verb: '@tick'
@@ -6557,8 +6672,8 @@
       entity: lamp
       room: '@anchor'
   output: The lamp is definitely dimmer now.
-- hyper_edge_id: tick_258
-  name: tick_258
+- hyper_edge_id: tick_267
+  name: tick_267
   priority: -2000
   clique:
     verb: '@tick'
@@ -6579,8 +6694,8 @@
       entity: lamp
       room: '@anchor'
   output: The lamp is nearly out.
-- hyper_edge_id: tick_259
-  name: tick_259
+- hyper_edge_id: tick_268
+  name: tick_268
   priority: -2000
   clique:
     verb: '@tick'
@@ -6601,8 +6716,8 @@
       entity: lamp
       room: '@anchor'
   output: You'd better have more light than from the lamp.
-- hyper_edge_id: tick_260
-  name: tick_260
+- hyper_edge_id: tick_269
+  name: tick_269
   priority: -3000
   clique:
     verb: '@tick'
@@ -6625,8 +6740,8 @@
     flag: light_out
     value: true
   output: ''
-- hyper_edge_id: turn_on_261
-  name: turn_on_261
+- hyper_edge_id: turn_on_270
+  name: turn_on_270
   priority: 9
   clique:
     subject: player
@@ -6638,8 +6753,8 @@
     op: gte
     value: 650
   output: A burned-out lamp won't light.
-- hyper_edge_id: turn_off_262
-  name: turn_off_262
+- hyper_edge_id: turn_off_271
+  name: turn_off_271
   priority: 9
   clique:
     subject: player
@@ -6651,8 +6766,8 @@
     op: gte
     value: 650
   output: The lamp has already burned out.
-- hyper_edge_id: examine_263
-  name: examine_263
+- hyper_edge_id: examine_272
+  name: examine_272
   priority: 12
   clique:
     subject: player
@@ -6664,8 +6779,8 @@
     op: gte
     value: 650
   output: The lamp has burned out.
-- hyper_edge_id: go_264
-  name: go_264
+- hyper_edge_id: go_273
+  name: go_273
   priority: 5
   clique:
     subject: player
@@ -6679,8 +6794,8 @@
     flag: groping
     value: true
   output: ''
-- hyper_edge_id: tick_265
-  name: tick_265
+- hyper_edge_id: tick_274
+  name: tick_274
   priority: 75000
   clique:
     verb: '@tick'
@@ -6692,8 +6807,8 @@
     flag: grue
     roll: 100
   output: ''
-- hyper_edge_id: tick_266
-  name: tick_266
+- hyper_edge_id: tick_275
+  name: tick_275
   priority: 74000
   clique:
     verb: '@tick'
@@ -6714,8 +6829,8 @@
     flag: dying
     value: true
   output: Oh, no! You have walked into the slavering fangs of a lurking grue!
-- hyper_edge_id: tick_267
-  name: tick_267
+- hyper_edge_id: tick_276
+  name: tick_276
   priority: 72000
   clique:
     verb: '@tick'
@@ -6744,8 +6859,8 @@
     flag: dying
     value: true
   output: Oh, no! A lurking grue slithered into the room and devoured you!
-- hyper_edge_id: tick_268
-  name: tick_268
+- hyper_edge_id: tick_277
+  name: tick_277
   priority: 73500
   clique:
     verb: '@tick'
@@ -6761,8 +6876,8 @@
     flag: groping
     value: false
   output: There are odd noises in the darkness, and there is no exit in that direction.
-- hyper_edge_id: tick_269
-  name: tick_269
+- hyper_edge_id: tick_278
+  name: tick_278
   priority: 71500
   clique:
     verb: '@tick'
@@ -6784,8 +6899,8 @@
     op: lte
     value: 80
   output: There are sinister gurgling noises in the darkness all around you!
-- hyper_edge_id: tick_270
-  name: tick_270
+- hyper_edge_id: tick_279
+  name: tick_279
   priority: 73000
   clique:
     verb: '@tick'
@@ -6797,8 +6912,8 @@
     flag: groping
     value: false
   output: You can't go that way.
-- hyper_edge_id: tick_271
-  name: tick_271
+- hyper_edge_id: tick_280
+  name: tick_280
   priority: -30000
   clique:
     verb: '@tick'
@@ -6810,8 +6925,8 @@
     flag: was_dark
     value: false
   output: ''
-- hyper_edge_id: tick_272
-  name: tick_272
+- hyper_edge_id: tick_281
+  name: tick_281
   priority: -31000
   clique:
     verb: '@tick'

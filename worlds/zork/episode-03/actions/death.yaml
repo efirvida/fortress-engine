@@ -1,0 +1,3996 @@
+- hyper_edge_id: tick_5456
+  name: tick_5456
+  priority: -19000
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: dying
+  - type: flag_is_set
+    flag: no_return
+  operators:
+  - type: FLAG
+    flag: lost_game
+    value: true
+  - type: FLAG
+    flag: dying
+    value: false
+  output: |-
+    **** You have died ****
+
+    Your potential is {flag:score} of a possible 7, in {flag:moves} moves.
+- hyper_edge_id: tick_5457
+  name: tick_5457
+  priority: -19100
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: dying
+  - type: flag_compare
+    flag: era
+    op: ne
+    value: now
+  operators:
+  - type: FLAG
+    flag: lost_game
+    value: true
+  - type: FLAG
+    flag: dying
+    value: false
+  output: ''
+- hyper_edge_id: tick_5458
+  name: tick_5458
+  priority: -19200
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: dying
+  - type: flag_compare
+    flag: deaths
+    op: gte
+    value: 3
+  operators:
+  - type: FLAG
+    flag: lost_game
+    value: true
+  - type: FLAG
+    flag: dying
+    value: false
+  output: |-
+    **** You have died ****
+
+    You feel yourself disembodied in a deep blackness. A voice from the void speaks:  "I have waited a long age for you, my friend, but perhaps it has been another that I have been seeking. Good night, oh worthy adventurer!" It is the last you hear.
+- hyper_edge_id: tick_5459
+  name: tick_5459
+  priority: -20000
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: dying
+  operators:
+  - type: FLAG
+    flag: dying
+    value: false
+  - type: FLAG
+    flag: reborn
+    value: true
+  - type: FLAG
+    flag: deaths
+    add: 1
+  - type: FLAG
+    flag: p_hurt
+    value: 0
+  - type: FLAG
+    flag: s_hurt
+    value: 0
+  - type: FLAG
+    flag: glow
+    value: 0
+  - type: FLAG
+    flag: returns_in
+    value: 0
+  - type: FLAG
+    flag: snap_back
+    value: 0
+  - type: FLAG
+    flag: leaving
+    value: false
+  - type: FLAG
+    flag: follows
+    value: false
+  - type: FLAG
+    flag: fighting
+    value: false
+  - type: FLAG
+    flag: strike
+    value: false
+  - type: FLAG
+    flag: riposte
+    value: false
+  - type: FLAG
+    flag: seat
+    value: false
+  - type: FLAG
+    flag: swimming
+    value: false
+  - type: FLAG
+    flag: holding_rope
+    value: false
+  output: |-
+    **** You have died ****
+
+    You find yourself deep within the earth in a barren prison cell. Outside the iron-barred window, you can see a great, fiery pit. Flames leap up and very nearly sear your flesh. After a while, footfalls can be heard in the distance, then closer and closer.... The door swings open, and in walks an old man.
+
+    He is dressed simply in a hood and cloak, wearing an amulet and ring, carrying an old book under one arm, and leaning on a wooden staff. A single key, as if to a massive prison cell, hangs from his belt.
+
+    He raises the staff toward you and you hear him speak, as if in a dream: "I await you, though your journey be long and full of peril. Go then, and let me not wait long!" You feel some great power well up inside you and you fall to the floor. The next moment, you are awakening, as if from a deep slumber.
+- hyper_edge_id: tick_5460
+  name: tick_5460
+  priority: -20100
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: reborn
+  - type: entity_dead
+    entity: broken_lamp
+  - type: entity_dead
+    entity: fried_lamp
+  operators:
+  - type: TRANSFER
+    entity: lamp
+    to_container: zork2_stair
+  output: ''
+- hyper_edge_id: tick_5461
+  name: tick_5461
+  priority: -20100
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: reborn
+  - type: entity_dead
+    entity: lamp
+  - or:
+    - type: entity_in_room
+      entity: broken_lamp
+      room: cp_ante
+    - type: entity_in_room
+      entity: broken_lamp
+      room: cp_out
+    - type: entity_in_room
+      entity: broken_lamp
+      room: mrd
+    - type: entity_in_room
+      entity: broken_lamp
+      room: mrg
+    - type: entity_in_room
+      entity: broken_lamp
+      room: mrc
+    - type: entity_in_room
+      entity: broken_lamp
+      room: mrb
+    - type: entity_in_room
+      entity: broken_lamp
+      room: mra
+    - type: entity_in_room
+      entity: broken_lamp
+      room: mrde
+    - type: entity_in_room
+      entity: broken_lamp
+      room: mrdw
+    - type: entity_in_room
+      entity: broken_lamp
+      room: mrge
+    - type: entity_in_room
+      entity: broken_lamp
+      room: mrgw
+    - type: entity_in_room
+      entity: broken_lamp
+      room: mrce
+    - type: entity_in_room
+      entity: broken_lamp
+      room: mrcw
+    - type: entity_in_room
+      entity: broken_lamp
+      room: mrbe
+    - type: entity_in_room
+      entity: broken_lamp
+      room: mrbw
+    - type: entity_in_room
+      entity: broken_lamp
+      room: mrae
+    - type: entity_in_room
+      entity: broken_lamp
+      room: mraw
+    - type: entity_in_room
+      entity: broken_lamp
+      room: in_mirror
+    - type: entity_in_room
+      entity: broken_lamp
+      room: mr_ante
+    - type: entity_in_room
+      entity: broken_lamp
+      room: mreye
+    - type: entity_in_room
+      entity: broken_lamp
+      room: mstairs
+    - type: entity_in_room
+      entity: broken_lamp
+      room: dead_end
+    - type: entity_in_room
+      entity: broken_lamp
+      room: damp_passage
+    - type: entity_in_room
+      entity: broken_lamp
+      room: east_corridor
+    - type: entity_in_room
+      entity: broken_lamp
+      room: west_corridor
+    - type: entity_in_room
+      entity: broken_lamp
+      room: south_corridor
+    - type: entity_in_room
+      entity: broken_lamp
+      room: behind_door
+    - type: entity_in_room
+      entity: broken_lamp
+      room: front_door
+    - type: entity_in_room
+      entity: broken_lamp
+      room: north_corridor
+    - type: entity_in_room
+      entity: broken_lamp
+      room: parapet
+    - type: entity_in_room
+      entity: broken_lamp
+      room: cell
+    - type: entity_in_room
+      entity: broken_lamp
+      room: prison_cell
+    - type: entity_in_room
+      entity: broken_lamp
+      room: good_cell
+    - type: entity_in_room
+      entity: broken_lamp
+      room: nirvana
+    - type: entity_in_room
+      entity: broken_lamp
+      room: tight_squeeze
+    - type: entity_in_room
+      entity: broken_lamp
+      room: rocky_room
+    - type: entity_in_room
+      entity: broken_lamp
+      room: wide_hall
+    - type: entity_in_room
+      entity: broken_lamp
+      room: museum_ante
+    - type: entity_in_room
+      entity: broken_lamp
+      room: museum_entrance
+    - type: entity_in_room
+      entity: broken_lamp
+      room: jewel_room
+    - type: entity_in_room
+      entity: broken_lamp
+      room: tech_museum
+    - type: entity_in_room
+      entity: broken_lamp
+      room: mid_cp_ante
+    - type: entity_in_room
+      entity: broken_lamp
+      room: mid_cp_out
+    - type: entity_in_room
+      entity: broken_lamp
+      room: mid_museum_entrance
+    - type: entity_in_room
+      entity: broken_lamp
+      room: mid_jewel_room
+    - type: entity_in_room
+      entity: broken_lamp
+      room: mid_tech_museum
+    - type: entity_in_room
+      entity: broken_lamp
+      room: old_tech_museum
+    - type: entity_in_room
+      entity: broken_lamp
+      room: old_jewel_room
+    - type: entity_in_room
+      entity: broken_lamp
+      room: old_museum_entrance
+    - type: entity_in_room
+      entity: broken_lamp
+      room: creepy_crawl
+    - type: entity_in_room
+      entity: broken_lamp
+      room: shadow_1
+    - type: entity_in_room
+      entity: broken_lamp
+      room: shadow_2
+    - type: entity_in_room
+      entity: broken_lamp
+      room: shadow_3
+    - type: entity_in_room
+      entity: broken_lamp
+      room: shadow_4
+    - type: entity_in_room
+      entity: broken_lamp
+      room: shadow_5
+    - type: entity_in_room
+      entity: broken_lamp
+      room: shadow_6
+    - type: entity_in_room
+      entity: broken_lamp
+      room: shadow_7
+    - type: entity_in_room
+      entity: broken_lamp
+      room: shadow_8
+    - type: entity_in_room
+      entity: broken_lamp
+      room: flathead_ocean
+    - type: entity_in_room
+      entity: broken_lamp
+      room: zork2_stair
+    - type: entity_in_room
+      entity: broken_lamp
+      room: junction
+    - type: entity_in_room
+      entity: broken_lamp
+      room: clearing
+    - type: entity_in_room
+      entity: broken_lamp
+      room: slope
+    - type: entity_in_room
+      entity: broken_lamp
+      room: cliff_base
+    - type: entity_in_room
+      entity: broken_lamp
+      room: cliff
+    - type: entity_in_room
+      entity: broken_lamp
+      room: cliff_ledge
+    - type: entity_in_room
+      entity: broken_lamp
+      room: foggy_room
+    - type: entity_in_room
+      entity: broken_lamp
+      room: lake_shore
+    - type: entity_in_room
+      entity: broken_lamp
+      room: aq_view
+    - type: entity_in_room
+      entity: broken_lamp
+      room: on_lake
+    - type: entity_in_room
+      entity: broken_lamp
+      room: in_lake
+    - type: entity_in_room
+      entity: broken_lamp
+      room: far_shore
+    - type: entity_in_room
+      entity: broken_lamp
+      room: view_room
+    - type: entity_in_room
+      entity: broken_lamp
+      room: ladder_top
+    - type: entity_in_room
+      entity: broken_lamp
+      room: ladder_bottom
+    - type: entity_in_room
+      entity: broken_lamp
+      room: dead_end_5
+    - type: entity_in_room
+      entity: broken_lamp
+      room: timber_room
+    - type: entity_in_room
+      entity: broken_lamp
+      room: lower_shaft
+    - type: entity_in_room
+      entity: broken_lamp
+      room: machine_room
+    - type: entity_in_room
+      entity: broken_lamp
+      room: room_8
+    - type: entity_in_room
+      entity: broken_lamp
+      room: zork_iv
+    - type: entity_in_room
+      entity: broken_lamp
+      room: south_shore
+    - type: entity_in_room
+      entity: broken_lamp
+      room: dark_1
+    - type: entity_in_room
+      entity: broken_lamp
+      room: dark_2
+    - type: entity_in_room
+      entity: broken_lamp
+      room: key_room
+    - type: entity_in_room
+      entity: broken_lamp
+      room: aq_1
+    - type: entity_in_room
+      entity: broken_lamp
+      room: aq_2
+    - type: entity_in_room
+      entity: broken_lamp
+      room: aq_3
+    - type: entity_in_room
+      entity: broken_lamp
+      room: player
+  operators:
+  - type: TRANSFER
+    entity: broken_lamp
+    to_container: zork2_stair
+  output: ''
+- hyper_edge_id: tick_5462
+  name: tick_5462
+  priority: -20100
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: reborn
+  - type: entity_dead
+    entity: lamp
+  - or:
+    - type: entity_in_room
+      entity: fried_lamp
+      room: cp_ante
+    - type: entity_in_room
+      entity: fried_lamp
+      room: cp_out
+    - type: entity_in_room
+      entity: fried_lamp
+      room: mrd
+    - type: entity_in_room
+      entity: fried_lamp
+      room: mrg
+    - type: entity_in_room
+      entity: fried_lamp
+      room: mrc
+    - type: entity_in_room
+      entity: fried_lamp
+      room: mrb
+    - type: entity_in_room
+      entity: fried_lamp
+      room: mra
+    - type: entity_in_room
+      entity: fried_lamp
+      room: mrde
+    - type: entity_in_room
+      entity: fried_lamp
+      room: mrdw
+    - type: entity_in_room
+      entity: fried_lamp
+      room: mrge
+    - type: entity_in_room
+      entity: fried_lamp
+      room: mrgw
+    - type: entity_in_room
+      entity: fried_lamp
+      room: mrce
+    - type: entity_in_room
+      entity: fried_lamp
+      room: mrcw
+    - type: entity_in_room
+      entity: fried_lamp
+      room: mrbe
+    - type: entity_in_room
+      entity: fried_lamp
+      room: mrbw
+    - type: entity_in_room
+      entity: fried_lamp
+      room: mrae
+    - type: entity_in_room
+      entity: fried_lamp
+      room: mraw
+    - type: entity_in_room
+      entity: fried_lamp
+      room: in_mirror
+    - type: entity_in_room
+      entity: fried_lamp
+      room: mr_ante
+    - type: entity_in_room
+      entity: fried_lamp
+      room: mreye
+    - type: entity_in_room
+      entity: fried_lamp
+      room: mstairs
+    - type: entity_in_room
+      entity: fried_lamp
+      room: dead_end
+    - type: entity_in_room
+      entity: fried_lamp
+      room: damp_passage
+    - type: entity_in_room
+      entity: fried_lamp
+      room: east_corridor
+    - type: entity_in_room
+      entity: fried_lamp
+      room: west_corridor
+    - type: entity_in_room
+      entity: fried_lamp
+      room: south_corridor
+    - type: entity_in_room
+      entity: fried_lamp
+      room: behind_door
+    - type: entity_in_room
+      entity: fried_lamp
+      room: front_door
+    - type: entity_in_room
+      entity: fried_lamp
+      room: north_corridor
+    - type: entity_in_room
+      entity: fried_lamp
+      room: parapet
+    - type: entity_in_room
+      entity: fried_lamp
+      room: cell
+    - type: entity_in_room
+      entity: fried_lamp
+      room: prison_cell
+    - type: entity_in_room
+      entity: fried_lamp
+      room: good_cell
+    - type: entity_in_room
+      entity: fried_lamp
+      room: nirvana
+    - type: entity_in_room
+      entity: fried_lamp
+      room: tight_squeeze
+    - type: entity_in_room
+      entity: fried_lamp
+      room: rocky_room
+    - type: entity_in_room
+      entity: fried_lamp
+      room: wide_hall
+    - type: entity_in_room
+      entity: fried_lamp
+      room: museum_ante
+    - type: entity_in_room
+      entity: fried_lamp
+      room: museum_entrance
+    - type: entity_in_room
+      entity: fried_lamp
+      room: jewel_room
+    - type: entity_in_room
+      entity: fried_lamp
+      room: tech_museum
+    - type: entity_in_room
+      entity: fried_lamp
+      room: mid_cp_ante
+    - type: entity_in_room
+      entity: fried_lamp
+      room: mid_cp_out
+    - type: entity_in_room
+      entity: fried_lamp
+      room: mid_museum_entrance
+    - type: entity_in_room
+      entity: fried_lamp
+      room: mid_jewel_room
+    - type: entity_in_room
+      entity: fried_lamp
+      room: mid_tech_museum
+    - type: entity_in_room
+      entity: fried_lamp
+      room: old_tech_museum
+    - type: entity_in_room
+      entity: fried_lamp
+      room: old_jewel_room
+    - type: entity_in_room
+      entity: fried_lamp
+      room: old_museum_entrance
+    - type: entity_in_room
+      entity: fried_lamp
+      room: creepy_crawl
+    - type: entity_in_room
+      entity: fried_lamp
+      room: shadow_1
+    - type: entity_in_room
+      entity: fried_lamp
+      room: shadow_2
+    - type: entity_in_room
+      entity: fried_lamp
+      room: shadow_3
+    - type: entity_in_room
+      entity: fried_lamp
+      room: shadow_4
+    - type: entity_in_room
+      entity: fried_lamp
+      room: shadow_5
+    - type: entity_in_room
+      entity: fried_lamp
+      room: shadow_6
+    - type: entity_in_room
+      entity: fried_lamp
+      room: shadow_7
+    - type: entity_in_room
+      entity: fried_lamp
+      room: shadow_8
+    - type: entity_in_room
+      entity: fried_lamp
+      room: flathead_ocean
+    - type: entity_in_room
+      entity: fried_lamp
+      room: zork2_stair
+    - type: entity_in_room
+      entity: fried_lamp
+      room: junction
+    - type: entity_in_room
+      entity: fried_lamp
+      room: clearing
+    - type: entity_in_room
+      entity: fried_lamp
+      room: slope
+    - type: entity_in_room
+      entity: fried_lamp
+      room: cliff_base
+    - type: entity_in_room
+      entity: fried_lamp
+      room: cliff
+    - type: entity_in_room
+      entity: fried_lamp
+      room: cliff_ledge
+    - type: entity_in_room
+      entity: fried_lamp
+      room: foggy_room
+    - type: entity_in_room
+      entity: fried_lamp
+      room: lake_shore
+    - type: entity_in_room
+      entity: fried_lamp
+      room: aq_view
+    - type: entity_in_room
+      entity: fried_lamp
+      room: on_lake
+    - type: entity_in_room
+      entity: fried_lamp
+      room: in_lake
+    - type: entity_in_room
+      entity: fried_lamp
+      room: far_shore
+    - type: entity_in_room
+      entity: fried_lamp
+      room: view_room
+    - type: entity_in_room
+      entity: fried_lamp
+      room: ladder_top
+    - type: entity_in_room
+      entity: fried_lamp
+      room: ladder_bottom
+    - type: entity_in_room
+      entity: fried_lamp
+      room: dead_end_5
+    - type: entity_in_room
+      entity: fried_lamp
+      room: timber_room
+    - type: entity_in_room
+      entity: fried_lamp
+      room: lower_shaft
+    - type: entity_in_room
+      entity: fried_lamp
+      room: machine_room
+    - type: entity_in_room
+      entity: fried_lamp
+      room: room_8
+    - type: entity_in_room
+      entity: fried_lamp
+      room: zork_iv
+    - type: entity_in_room
+      entity: fried_lamp
+      room: south_shore
+    - type: entity_in_room
+      entity: fried_lamp
+      room: dark_1
+    - type: entity_in_room
+      entity: fried_lamp
+      room: dark_2
+    - type: entity_in_room
+      entity: fried_lamp
+      room: key_room
+    - type: entity_in_room
+      entity: fried_lamp
+      room: aq_1
+    - type: entity_in_room
+      entity: fried_lamp
+      room: aq_2
+    - type: entity_in_room
+      entity: fried_lamp
+      room: aq_3
+    - type: entity_in_room
+      entity: fried_lamp
+      room: player
+  operators:
+  - type: TRANSFER
+    entity: fried_lamp
+    to_container: zork2_stair
+  output: ''
+- hyper_edge_id: tick_5463
+  name: tick_5463
+  priority: -20200
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: reborn
+  - type: entity_in_room
+    entity: key
+    room: player
+  - or:
+    - type: entity_in_room
+      entity: player
+      room: dark_1
+    - type: entity_in_room
+      entity: player
+      room: dark_2
+    - type: entity_in_room
+      entity: player
+      room: key_room
+    - type: entity_in_room
+      entity: player
+      room: aq_1
+    - type: entity_in_room
+      entity: player
+      room: aq_2
+  operators:
+  - type: TRANSFER
+    entity: key
+    to_container: key_room
+  output: ''
+- hyper_edge_id: tick_5464
+  name: tick_5464
+  priority: -20300
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: reborn
+  operators:
+  - type: FLAG
+    flag: strewn
+    roll: 7
+  output: ''
+- hyper_edge_id: tick_5465
+  name: tick_5465
+  priority: -20400
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: reborn
+  - type: entity_in_room
+    entity: vial
+    room: player
+  - type: flag_compare
+    flag: strewn
+    op: eq
+    value: 1
+  operators:
+  - type: TRANSFER
+    entity: vial
+    to_container: junction
+  output: ''
+- hyper_edge_id: tick_5466
+  name: tick_5466
+  priority: -20400
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: reborn
+  - type: entity_in_room
+    entity: vial
+    room: player
+  - type: flag_compare
+    flag: strewn
+    op: eq
+    value: 2
+  operators:
+  - type: TRANSFER
+    entity: vial
+    to_container: clearing
+  output: ''
+- hyper_edge_id: tick_5467
+  name: tick_5467
+  priority: -20400
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: reborn
+  - type: entity_in_room
+    entity: vial
+    room: player
+  - type: flag_compare
+    flag: strewn
+    op: eq
+    value: 3
+  operators:
+  - type: TRANSFER
+    entity: vial
+    to_container: damp_passage
+  output: ''
+- hyper_edge_id: tick_5468
+  name: tick_5468
+  priority: -20400
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: reborn
+  - type: entity_in_room
+    entity: vial
+    room: player
+  - type: flag_compare
+    flag: strewn
+    op: eq
+    value: 4
+  operators:
+  - type: TRANSFER
+    entity: vial
+    to_container: creepy_crawl
+  output: ''
+- hyper_edge_id: tick_5469
+  name: tick_5469
+  priority: -20400
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: reborn
+  - type: entity_in_room
+    entity: vial
+    room: player
+  - type: flag_compare
+    flag: strewn
+    op: eq
+    value: 5
+  operators:
+  - type: TRANSFER
+    entity: vial
+    to_container: tight_squeeze
+  output: ''
+- hyper_edge_id: tick_5470
+  name: tick_5470
+  priority: -20400
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: reborn
+  - type: entity_in_room
+    entity: vial
+    room: player
+  - type: flag_compare
+    flag: strewn
+    op: eq
+    value: 6
+  operators:
+  - type: TRANSFER
+    entity: vial
+    to_container: foggy_room
+  output: ''
+- hyper_edge_id: tick_5471
+  name: tick_5471
+  priority: -20400
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: reborn
+  - type: entity_in_room
+    entity: vial
+    room: player
+  - type: flag_compare
+    flag: strewn
+    op: eq
+    value: 7
+  operators:
+  - type: TRANSFER
+    entity: vial
+    to_container: dead_end
+  output: ''
+- hyper_edge_id: tick_5472
+  name: tick_5472
+  priority: -20400
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: reborn
+  - type: entity_in_room
+    entity: key
+    room: player
+  - type: flag_compare
+    flag: strewn
+    op: eq
+    value: 1
+  operators:
+  - type: TRANSFER
+    entity: key
+    to_container: clearing
+  output: ''
+- hyper_edge_id: tick_5473
+  name: tick_5473
+  priority: -20400
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: reborn
+  - type: entity_in_room
+    entity: key
+    room: player
+  - type: flag_compare
+    flag: strewn
+    op: eq
+    value: 2
+  operators:
+  - type: TRANSFER
+    entity: key
+    to_container: damp_passage
+  output: ''
+- hyper_edge_id: tick_5474
+  name: tick_5474
+  priority: -20400
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: reborn
+  - type: entity_in_room
+    entity: key
+    room: player
+  - type: flag_compare
+    flag: strewn
+    op: eq
+    value: 3
+  operators:
+  - type: TRANSFER
+    entity: key
+    to_container: creepy_crawl
+  output: ''
+- hyper_edge_id: tick_5475
+  name: tick_5475
+  priority: -20400
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: reborn
+  - type: entity_in_room
+    entity: key
+    room: player
+  - type: flag_compare
+    flag: strewn
+    op: eq
+    value: 4
+  operators:
+  - type: TRANSFER
+    entity: key
+    to_container: tight_squeeze
+  output: ''
+- hyper_edge_id: tick_5476
+  name: tick_5476
+  priority: -20400
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: reborn
+  - type: entity_in_room
+    entity: key
+    room: player
+  - type: flag_compare
+    flag: strewn
+    op: eq
+    value: 5
+  operators:
+  - type: TRANSFER
+    entity: key
+    to_container: foggy_room
+  output: ''
+- hyper_edge_id: tick_5477
+  name: tick_5477
+  priority: -20400
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: reborn
+  - type: entity_in_room
+    entity: key
+    room: player
+  - type: flag_compare
+    flag: strewn
+    op: eq
+    value: 6
+  operators:
+  - type: TRANSFER
+    entity: key
+    to_container: dead_end
+  output: ''
+- hyper_edge_id: tick_5478
+  name: tick_5478
+  priority: -20400
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: reborn
+  - type: entity_in_room
+    entity: key
+    room: player
+  - type: flag_compare
+    flag: strewn
+    op: eq
+    value: 7
+  operators:
+  - type: TRANSFER
+    entity: key
+    to_container: junction
+  output: ''
+- hyper_edge_id: tick_5479
+  name: tick_5479
+  priority: -20400
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: reborn
+  - type: entity_in_room
+    entity: repellent
+    room: player
+  - type: flag_compare
+    flag: strewn
+    op: eq
+    value: 1
+  operators:
+  - type: TRANSFER
+    entity: repellent
+    to_container: damp_passage
+  output: ''
+- hyper_edge_id: tick_5480
+  name: tick_5480
+  priority: -20400
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: reborn
+  - type: entity_in_room
+    entity: repellent
+    room: player
+  - type: flag_compare
+    flag: strewn
+    op: eq
+    value: 2
+  operators:
+  - type: TRANSFER
+    entity: repellent
+    to_container: creepy_crawl
+  output: ''
+- hyper_edge_id: tick_5481
+  name: tick_5481
+  priority: -20400
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: reborn
+  - type: entity_in_room
+    entity: repellent
+    room: player
+  - type: flag_compare
+    flag: strewn
+    op: eq
+    value: 3
+  operators:
+  - type: TRANSFER
+    entity: repellent
+    to_container: tight_squeeze
+  output: ''
+- hyper_edge_id: tick_5482
+  name: tick_5482
+  priority: -20400
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: reborn
+  - type: entity_in_room
+    entity: repellent
+    room: player
+  - type: flag_compare
+    flag: strewn
+    op: eq
+    value: 4
+  operators:
+  - type: TRANSFER
+    entity: repellent
+    to_container: foggy_room
+  output: ''
+- hyper_edge_id: tick_5483
+  name: tick_5483
+  priority: -20400
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: reborn
+  - type: entity_in_room
+    entity: repellent
+    room: player
+  - type: flag_compare
+    flag: strewn
+    op: eq
+    value: 5
+  operators:
+  - type: TRANSFER
+    entity: repellent
+    to_container: dead_end
+  output: ''
+- hyper_edge_id: tick_5484
+  name: tick_5484
+  priority: -20400
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: reborn
+  - type: entity_in_room
+    entity: repellent
+    room: player
+  - type: flag_compare
+    flag: strewn
+    op: eq
+    value: 6
+  operators:
+  - type: TRANSFER
+    entity: repellent
+    to_container: junction
+  output: ''
+- hyper_edge_id: tick_5485
+  name: tick_5485
+  priority: -20400
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: reborn
+  - type: entity_in_room
+    entity: repellent
+    room: player
+  - type: flag_compare
+    flag: strewn
+    op: eq
+    value: 7
+  operators:
+  - type: TRANSFER
+    entity: repellent
+    to_container: clearing
+  output: ''
+- hyper_edge_id: tick_5486
+  name: tick_5486
+  priority: -20400
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: reborn
+  - type: entity_in_room
+    entity: timbers
+    room: player
+  - type: flag_compare
+    flag: strewn
+    op: eq
+    value: 1
+  operators:
+  - type: TRANSFER
+    entity: timbers
+    to_container: creepy_crawl
+  output: ''
+- hyper_edge_id: tick_5487
+  name: tick_5487
+  priority: -20400
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: reborn
+  - type: entity_in_room
+    entity: timbers
+    room: player
+  - type: flag_compare
+    flag: strewn
+    op: eq
+    value: 2
+  operators:
+  - type: TRANSFER
+    entity: timbers
+    to_container: tight_squeeze
+  output: ''
+- hyper_edge_id: tick_5488
+  name: tick_5488
+  priority: -20400
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: reborn
+  - type: entity_in_room
+    entity: timbers
+    room: player
+  - type: flag_compare
+    flag: strewn
+    op: eq
+    value: 3
+  operators:
+  - type: TRANSFER
+    entity: timbers
+    to_container: foggy_room
+  output: ''
+- hyper_edge_id: tick_5489
+  name: tick_5489
+  priority: -20400
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: reborn
+  - type: entity_in_room
+    entity: timbers
+    room: player
+  - type: flag_compare
+    flag: strewn
+    op: eq
+    value: 4
+  operators:
+  - type: TRANSFER
+    entity: timbers
+    to_container: dead_end
+  output: ''
+- hyper_edge_id: tick_5490
+  name: tick_5490
+  priority: -20400
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: reborn
+  - type: entity_in_room
+    entity: timbers
+    room: player
+  - type: flag_compare
+    flag: strewn
+    op: eq
+    value: 5
+  operators:
+  - type: TRANSFER
+    entity: timbers
+    to_container: junction
+  output: ''
+- hyper_edge_id: tick_5491
+  name: tick_5491
+  priority: -20400
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: reborn
+  - type: entity_in_room
+    entity: timbers
+    room: player
+  - type: flag_compare
+    flag: strewn
+    op: eq
+    value: 6
+  operators:
+  - type: TRANSFER
+    entity: timbers
+    to_container: clearing
+  output: ''
+- hyper_edge_id: tick_5492
+  name: tick_5492
+  priority: -20400
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: reborn
+  - type: entity_in_room
+    entity: timbers
+    room: player
+  - type: flag_compare
+    flag: strewn
+    op: eq
+    value: 7
+  operators:
+  - type: TRANSFER
+    entity: timbers
+    to_container: damp_passage
+  output: ''
+- hyper_edge_id: tick_5493
+  name: tick_5493
+  priority: -20400
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: reborn
+  - type: entity_in_room
+    entity: valuables
+    room: player
+  - type: flag_compare
+    flag: strewn
+    op: eq
+    value: 1
+  operators:
+  - type: TRANSFER
+    entity: valuables
+    to_container: tight_squeeze
+  output: ''
+- hyper_edge_id: tick_5494
+  name: tick_5494
+  priority: -20400
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: reborn
+  - type: entity_in_room
+    entity: valuables
+    room: player
+  - type: flag_compare
+    flag: strewn
+    op: eq
+    value: 2
+  operators:
+  - type: TRANSFER
+    entity: valuables
+    to_container: foggy_room
+  output: ''
+- hyper_edge_id: tick_5495
+  name: tick_5495
+  priority: -20400
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: reborn
+  - type: entity_in_room
+    entity: valuables
+    room: player
+  - type: flag_compare
+    flag: strewn
+    op: eq
+    value: 3
+  operators:
+  - type: TRANSFER
+    entity: valuables
+    to_container: dead_end
+  output: ''
+- hyper_edge_id: tick_5496
+  name: tick_5496
+  priority: -20400
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: reborn
+  - type: entity_in_room
+    entity: valuables
+    room: player
+  - type: flag_compare
+    flag: strewn
+    op: eq
+    value: 4
+  operators:
+  - type: TRANSFER
+    entity: valuables
+    to_container: junction
+  output: ''
+- hyper_edge_id: tick_5497
+  name: tick_5497
+  priority: -20400
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: reborn
+  - type: entity_in_room
+    entity: valuables
+    room: player
+  - type: flag_compare
+    flag: strewn
+    op: eq
+    value: 5
+  operators:
+  - type: TRANSFER
+    entity: valuables
+    to_container: clearing
+  output: ''
+- hyper_edge_id: tick_5498
+  name: tick_5498
+  priority: -20400
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: reborn
+  - type: entity_in_room
+    entity: valuables
+    room: player
+  - type: flag_compare
+    flag: strewn
+    op: eq
+    value: 6
+  operators:
+  - type: TRANSFER
+    entity: valuables
+    to_container: damp_passage
+  output: ''
+- hyper_edge_id: tick_5499
+  name: tick_5499
+  priority: -20400
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: reborn
+  - type: entity_in_room
+    entity: valuables
+    room: player
+  - type: flag_compare
+    flag: strewn
+    op: eq
+    value: 7
+  operators:
+  - type: TRANSFER
+    entity: valuables
+    to_container: creepy_crawl
+  output: ''
+- hyper_edge_id: tick_5500
+  name: tick_5500
+  priority: -20400
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: reborn
+  - type: entity_in_room
+    entity: chest
+    room: player
+  - type: flag_compare
+    flag: strewn
+    op: eq
+    value: 1
+  operators:
+  - type: TRANSFER
+    entity: chest
+    to_container: foggy_room
+  output: ''
+- hyper_edge_id: tick_5501
+  name: tick_5501
+  priority: -20400
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: reborn
+  - type: entity_in_room
+    entity: chest
+    room: player
+  - type: flag_compare
+    flag: strewn
+    op: eq
+    value: 2
+  operators:
+  - type: TRANSFER
+    entity: chest
+    to_container: dead_end
+  output: ''
+- hyper_edge_id: tick_5502
+  name: tick_5502
+  priority: -20400
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: reborn
+  - type: entity_in_room
+    entity: chest
+    room: player
+  - type: flag_compare
+    flag: strewn
+    op: eq
+    value: 3
+  operators:
+  - type: TRANSFER
+    entity: chest
+    to_container: junction
+  output: ''
+- hyper_edge_id: tick_5503
+  name: tick_5503
+  priority: -20400
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: reborn
+  - type: entity_in_room
+    entity: chest
+    room: player
+  - type: flag_compare
+    flag: strewn
+    op: eq
+    value: 4
+  operators:
+  - type: TRANSFER
+    entity: chest
+    to_container: clearing
+  output: ''
+- hyper_edge_id: tick_5504
+  name: tick_5504
+  priority: -20400
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: reborn
+  - type: entity_in_room
+    entity: chest
+    room: player
+  - type: flag_compare
+    flag: strewn
+    op: eq
+    value: 5
+  operators:
+  - type: TRANSFER
+    entity: chest
+    to_container: damp_passage
+  output: ''
+- hyper_edge_id: tick_5505
+  name: tick_5505
+  priority: -20400
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: reborn
+  - type: entity_in_room
+    entity: chest
+    room: player
+  - type: flag_compare
+    flag: strewn
+    op: eq
+    value: 6
+  operators:
+  - type: TRANSFER
+    entity: chest
+    to_container: creepy_crawl
+  output: ''
+- hyper_edge_id: tick_5506
+  name: tick_5506
+  priority: -20400
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: reborn
+  - type: entity_in_room
+    entity: chest
+    room: player
+  - type: flag_compare
+    flag: strewn
+    op: eq
+    value: 7
+  operators:
+  - type: TRANSFER
+    entity: chest
+    to_container: tight_squeeze
+  output: ''
+- hyper_edge_id: tick_5507
+  name: tick_5507
+  priority: -20400
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: reborn
+  - type: entity_in_room
+    entity: broken_staff
+    room: player
+  - type: flag_compare
+    flag: strewn
+    op: eq
+    value: 1
+  operators:
+  - type: TRANSFER
+    entity: broken_staff
+    to_container: dead_end
+  output: ''
+- hyper_edge_id: tick_5508
+  name: tick_5508
+  priority: -20400
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: reborn
+  - type: entity_in_room
+    entity: broken_staff
+    room: player
+  - type: flag_compare
+    flag: strewn
+    op: eq
+    value: 2
+  operators:
+  - type: TRANSFER
+    entity: broken_staff
+    to_container: junction
+  output: ''
+- hyper_edge_id: tick_5509
+  name: tick_5509
+  priority: -20400
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: reborn
+  - type: entity_in_room
+    entity: broken_staff
+    room: player
+  - type: flag_compare
+    flag: strewn
+    op: eq
+    value: 3
+  operators:
+  - type: TRANSFER
+    entity: broken_staff
+    to_container: clearing
+  output: ''
+- hyper_edge_id: tick_5510
+  name: tick_5510
+  priority: -20400
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: reborn
+  - type: entity_in_room
+    entity: broken_staff
+    room: player
+  - type: flag_compare
+    flag: strewn
+    op: eq
+    value: 4
+  operators:
+  - type: TRANSFER
+    entity: broken_staff
+    to_container: damp_passage
+  output: ''
+- hyper_edge_id: tick_5511
+  name: tick_5511
+  priority: -20400
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: reborn
+  - type: entity_in_room
+    entity: broken_staff
+    room: player
+  - type: flag_compare
+    flag: strewn
+    op: eq
+    value: 5
+  operators:
+  - type: TRANSFER
+    entity: broken_staff
+    to_container: creepy_crawl
+  output: ''
+- hyper_edge_id: tick_5512
+  name: tick_5512
+  priority: -20400
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: reborn
+  - type: entity_in_room
+    entity: broken_staff
+    room: player
+  - type: flag_compare
+    flag: strewn
+    op: eq
+    value: 6
+  operators:
+  - type: TRANSFER
+    entity: broken_staff
+    to_container: tight_squeeze
+  output: ''
+- hyper_edge_id: tick_5513
+  name: tick_5513
+  priority: -20400
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: reborn
+  - type: entity_in_room
+    entity: broken_staff
+    room: player
+  - type: flag_compare
+    flag: strewn
+    op: eq
+    value: 7
+  operators:
+  - type: TRANSFER
+    entity: broken_staff
+    to_container: foggy_room
+  output: ''
+- hyper_edge_id: tick_5514
+  name: tick_5514
+  priority: -20400
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: reborn
+  - type: entity_in_room
+    entity: staff
+    room: player
+  - type: flag_compare
+    flag: strewn
+    op: eq
+    value: 1
+  operators:
+  - type: TRANSFER
+    entity: staff
+    to_container: junction
+  output: ''
+- hyper_edge_id: tick_5515
+  name: tick_5515
+  priority: -20400
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: reborn
+  - type: entity_in_room
+    entity: staff
+    room: player
+  - type: flag_compare
+    flag: strewn
+    op: eq
+    value: 2
+  operators:
+  - type: TRANSFER
+    entity: staff
+    to_container: clearing
+  output: ''
+- hyper_edge_id: tick_5516
+  name: tick_5516
+  priority: -20400
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: reborn
+  - type: entity_in_room
+    entity: staff
+    room: player
+  - type: flag_compare
+    flag: strewn
+    op: eq
+    value: 3
+  operators:
+  - type: TRANSFER
+    entity: staff
+    to_container: damp_passage
+  output: ''
+- hyper_edge_id: tick_5517
+  name: tick_5517
+  priority: -20400
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: reborn
+  - type: entity_in_room
+    entity: staff
+    room: player
+  - type: flag_compare
+    flag: strewn
+    op: eq
+    value: 4
+  operators:
+  - type: TRANSFER
+    entity: staff
+    to_container: creepy_crawl
+  output: ''
+- hyper_edge_id: tick_5518
+  name: tick_5518
+  priority: -20400
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: reborn
+  - type: entity_in_room
+    entity: staff
+    room: player
+  - type: flag_compare
+    flag: strewn
+    op: eq
+    value: 5
+  operators:
+  - type: TRANSFER
+    entity: staff
+    to_container: tight_squeeze
+  output: ''
+- hyper_edge_id: tick_5519
+  name: tick_5519
+  priority: -20400
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: reborn
+  - type: entity_in_room
+    entity: staff
+    room: player
+  - type: flag_compare
+    flag: strewn
+    op: eq
+    value: 6
+  operators:
+  - type: TRANSFER
+    entity: staff
+    to_container: foggy_room
+  output: ''
+- hyper_edge_id: tick_5520
+  name: tick_5520
+  priority: -20400
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: reborn
+  - type: entity_in_room
+    entity: staff
+    room: player
+  - type: flag_compare
+    flag: strewn
+    op: eq
+    value: 7
+  operators:
+  - type: TRANSFER
+    entity: staff
+    to_container: dead_end
+  output: ''
+- hyper_edge_id: tick_5521
+  name: tick_5521
+  priority: -20400
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: reborn
+  - type: entity_in_room
+    entity: waybread
+    room: player
+  - type: flag_compare
+    flag: strewn
+    op: eq
+    value: 1
+  operators:
+  - type: TRANSFER
+    entity: waybread
+    to_container: clearing
+  output: ''
+- hyper_edge_id: tick_5522
+  name: tick_5522
+  priority: -20400
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: reborn
+  - type: entity_in_room
+    entity: waybread
+    room: player
+  - type: flag_compare
+    flag: strewn
+    op: eq
+    value: 2
+  operators:
+  - type: TRANSFER
+    entity: waybread
+    to_container: damp_passage
+  output: ''
+- hyper_edge_id: tick_5523
+  name: tick_5523
+  priority: -20400
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: reborn
+  - type: entity_in_room
+    entity: waybread
+    room: player
+  - type: flag_compare
+    flag: strewn
+    op: eq
+    value: 3
+  operators:
+  - type: TRANSFER
+    entity: waybread
+    to_container: creepy_crawl
+  output: ''
+- hyper_edge_id: tick_5524
+  name: tick_5524
+  priority: -20400
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: reborn
+  - type: entity_in_room
+    entity: waybread
+    room: player
+  - type: flag_compare
+    flag: strewn
+    op: eq
+    value: 4
+  operators:
+  - type: TRANSFER
+    entity: waybread
+    to_container: tight_squeeze
+  output: ''
+- hyper_edge_id: tick_5525
+  name: tick_5525
+  priority: -20400
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: reborn
+  - type: entity_in_room
+    entity: waybread
+    room: player
+  - type: flag_compare
+    flag: strewn
+    op: eq
+    value: 5
+  operators:
+  - type: TRANSFER
+    entity: waybread
+    to_container: foggy_room
+  output: ''
+- hyper_edge_id: tick_5526
+  name: tick_5526
+  priority: -20400
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: reborn
+  - type: entity_in_room
+    entity: waybread
+    room: player
+  - type: flag_compare
+    flag: strewn
+    op: eq
+    value: 6
+  operators:
+  - type: TRANSFER
+    entity: waybread
+    to_container: dead_end
+  output: ''
+- hyper_edge_id: tick_5527
+  name: tick_5527
+  priority: -20400
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: reborn
+  - type: entity_in_room
+    entity: waybread
+    room: player
+  - type: flag_compare
+    flag: strewn
+    op: eq
+    value: 7
+  operators:
+  - type: TRANSFER
+    entity: waybread
+    to_container: junction
+  output: ''
+- hyper_edge_id: tick_5528
+  name: tick_5528
+  priority: -20400
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: reborn
+  - type: entity_in_room
+    entity: fried_lamp
+    room: player
+  - type: flag_compare
+    flag: strewn
+    op: eq
+    value: 1
+  operators:
+  - type: TRANSFER
+    entity: fried_lamp
+    to_container: damp_passage
+  output: ''
+- hyper_edge_id: tick_5529
+  name: tick_5529
+  priority: -20400
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: reborn
+  - type: entity_in_room
+    entity: fried_lamp
+    room: player
+  - type: flag_compare
+    flag: strewn
+    op: eq
+    value: 2
+  operators:
+  - type: TRANSFER
+    entity: fried_lamp
+    to_container: creepy_crawl
+  output: ''
+- hyper_edge_id: tick_5530
+  name: tick_5530
+  priority: -20400
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: reborn
+  - type: entity_in_room
+    entity: fried_lamp
+    room: player
+  - type: flag_compare
+    flag: strewn
+    op: eq
+    value: 3
+  operators:
+  - type: TRANSFER
+    entity: fried_lamp
+    to_container: tight_squeeze
+  output: ''
+- hyper_edge_id: tick_5531
+  name: tick_5531
+  priority: -20400
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: reborn
+  - type: entity_in_room
+    entity: fried_lamp
+    room: player
+  - type: flag_compare
+    flag: strewn
+    op: eq
+    value: 4
+  operators:
+  - type: TRANSFER
+    entity: fried_lamp
+    to_container: foggy_room
+  output: ''
+- hyper_edge_id: tick_5532
+  name: tick_5532
+  priority: -20400
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: reborn
+  - type: entity_in_room
+    entity: fried_lamp
+    room: player
+  - type: flag_compare
+    flag: strewn
+    op: eq
+    value: 5
+  operators:
+  - type: TRANSFER
+    entity: fried_lamp
+    to_container: dead_end
+  output: ''
+- hyper_edge_id: tick_5533
+  name: tick_5533
+  priority: -20400
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: reborn
+  - type: entity_in_room
+    entity: fried_lamp
+    room: player
+  - type: flag_compare
+    flag: strewn
+    op: eq
+    value: 6
+  operators:
+  - type: TRANSFER
+    entity: fried_lamp
+    to_container: junction
+  output: ''
+- hyper_edge_id: tick_5534
+  name: tick_5534
+  priority: -20400
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: reborn
+  - type: entity_in_room
+    entity: fried_lamp
+    room: player
+  - type: flag_compare
+    flag: strewn
+    op: eq
+    value: 7
+  operators:
+  - type: TRANSFER
+    entity: fried_lamp
+    to_container: clearing
+  output: ''
+- hyper_edge_id: tick_5535
+  name: tick_5535
+  priority: -20400
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: reborn
+  - type: entity_in_room
+    entity: amulet
+    room: player
+  - type: flag_compare
+    flag: strewn
+    op: eq
+    value: 1
+  operators:
+  - type: TRANSFER
+    entity: amulet
+    to_container: creepy_crawl
+  output: ''
+- hyper_edge_id: tick_5536
+  name: tick_5536
+  priority: -20400
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: reborn
+  - type: entity_in_room
+    entity: amulet
+    room: player
+  - type: flag_compare
+    flag: strewn
+    op: eq
+    value: 2
+  operators:
+  - type: TRANSFER
+    entity: amulet
+    to_container: tight_squeeze
+  output: ''
+- hyper_edge_id: tick_5537
+  name: tick_5537
+  priority: -20400
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: reborn
+  - type: entity_in_room
+    entity: amulet
+    room: player
+  - type: flag_compare
+    flag: strewn
+    op: eq
+    value: 3
+  operators:
+  - type: TRANSFER
+    entity: amulet
+    to_container: foggy_room
+  output: ''
+- hyper_edge_id: tick_5538
+  name: tick_5538
+  priority: -20400
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: reborn
+  - type: entity_in_room
+    entity: amulet
+    room: player
+  - type: flag_compare
+    flag: strewn
+    op: eq
+    value: 4
+  operators:
+  - type: TRANSFER
+    entity: amulet
+    to_container: dead_end
+  output: ''
+- hyper_edge_id: tick_5539
+  name: tick_5539
+  priority: -20400
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: reborn
+  - type: entity_in_room
+    entity: amulet
+    room: player
+  - type: flag_compare
+    flag: strewn
+    op: eq
+    value: 5
+  operators:
+  - type: TRANSFER
+    entity: amulet
+    to_container: junction
+  output: ''
+- hyper_edge_id: tick_5540
+  name: tick_5540
+  priority: -20400
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: reborn
+  - type: entity_in_room
+    entity: amulet
+    room: player
+  - type: flag_compare
+    flag: strewn
+    op: eq
+    value: 6
+  operators:
+  - type: TRANSFER
+    entity: amulet
+    to_container: clearing
+  output: ''
+- hyper_edge_id: tick_5541
+  name: tick_5541
+  priority: -20400
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: reborn
+  - type: entity_in_room
+    entity: amulet
+    room: player
+  - type: flag_compare
+    flag: strewn
+    op: eq
+    value: 7
+  operators:
+  - type: TRANSFER
+    entity: amulet
+    to_container: damp_passage
+  output: ''
+- hyper_edge_id: tick_5542
+  name: tick_5542
+  priority: -20400
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: reborn
+  - type: entity_in_room
+    entity: fried_torch
+    room: player
+  - type: flag_compare
+    flag: strewn
+    op: eq
+    value: 1
+  operators:
+  - type: TRANSFER
+    entity: fried_torch
+    to_container: tight_squeeze
+  output: ''
+- hyper_edge_id: tick_5543
+  name: tick_5543
+  priority: -20400
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: reborn
+  - type: entity_in_room
+    entity: fried_torch
+    room: player
+  - type: flag_compare
+    flag: strewn
+    op: eq
+    value: 2
+  operators:
+  - type: TRANSFER
+    entity: fried_torch
+    to_container: foggy_room
+  output: ''
+- hyper_edge_id: tick_5544
+  name: tick_5544
+  priority: -20400
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: reborn
+  - type: entity_in_room
+    entity: fried_torch
+    room: player
+  - type: flag_compare
+    flag: strewn
+    op: eq
+    value: 3
+  operators:
+  - type: TRANSFER
+    entity: fried_torch
+    to_container: dead_end
+  output: ''
+- hyper_edge_id: tick_5545
+  name: tick_5545
+  priority: -20400
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: reborn
+  - type: entity_in_room
+    entity: fried_torch
+    room: player
+  - type: flag_compare
+    flag: strewn
+    op: eq
+    value: 4
+  operators:
+  - type: TRANSFER
+    entity: fried_torch
+    to_container: junction
+  output: ''
+- hyper_edge_id: tick_5546
+  name: tick_5546
+  priority: -20400
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: reborn
+  - type: entity_in_room
+    entity: fried_torch
+    room: player
+  - type: flag_compare
+    flag: strewn
+    op: eq
+    value: 5
+  operators:
+  - type: TRANSFER
+    entity: fried_torch
+    to_container: clearing
+  output: ''
+- hyper_edge_id: tick_5547
+  name: tick_5547
+  priority: -20400
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: reborn
+  - type: entity_in_room
+    entity: fried_torch
+    room: player
+  - type: flag_compare
+    flag: strewn
+    op: eq
+    value: 6
+  operators:
+  - type: TRANSFER
+    entity: fried_torch
+    to_container: damp_passage
+  output: ''
+- hyper_edge_id: tick_5548
+  name: tick_5548
+  priority: -20400
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: reborn
+  - type: entity_in_room
+    entity: fried_torch
+    room: player
+  - type: flag_compare
+    flag: strewn
+    op: eq
+    value: 7
+  operators:
+  - type: TRANSFER
+    entity: fried_torch
+    to_container: creepy_crawl
+  output: ''
+- hyper_edge_id: tick_5549
+  name: tick_5549
+  priority: -20400
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: reborn
+  - type: entity_in_room
+    entity: torch
+    room: player
+  - type: flag_compare
+    flag: strewn
+    op: eq
+    value: 1
+  operators:
+  - type: TRANSFER
+    entity: torch
+    to_container: foggy_room
+  output: ''
+- hyper_edge_id: tick_5550
+  name: tick_5550
+  priority: -20400
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: reborn
+  - type: entity_in_room
+    entity: torch
+    room: player
+  - type: flag_compare
+    flag: strewn
+    op: eq
+    value: 2
+  operators:
+  - type: TRANSFER
+    entity: torch
+    to_container: dead_end
+  output: ''
+- hyper_edge_id: tick_5551
+  name: tick_5551
+  priority: -20400
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: reborn
+  - type: entity_in_room
+    entity: torch
+    room: player
+  - type: flag_compare
+    flag: strewn
+    op: eq
+    value: 3
+  operators:
+  - type: TRANSFER
+    entity: torch
+    to_container: junction
+  output: ''
+- hyper_edge_id: tick_5552
+  name: tick_5552
+  priority: -20400
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: reborn
+  - type: entity_in_room
+    entity: torch
+    room: player
+  - type: flag_compare
+    flag: strewn
+    op: eq
+    value: 4
+  operators:
+  - type: TRANSFER
+    entity: torch
+    to_container: clearing
+  output: ''
+- hyper_edge_id: tick_5553
+  name: tick_5553
+  priority: -20400
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: reborn
+  - type: entity_in_room
+    entity: torch
+    room: player
+  - type: flag_compare
+    flag: strewn
+    op: eq
+    value: 5
+  operators:
+  - type: TRANSFER
+    entity: torch
+    to_container: damp_passage
+  output: ''
+- hyper_edge_id: tick_5554
+  name: tick_5554
+  priority: -20400
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: reborn
+  - type: entity_in_room
+    entity: torch
+    room: player
+  - type: flag_compare
+    flag: strewn
+    op: eq
+    value: 6
+  operators:
+  - type: TRANSFER
+    entity: torch
+    to_container: creepy_crawl
+  output: ''
+- hyper_edge_id: tick_5555
+  name: tick_5555
+  priority: -20400
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: reborn
+  - type: entity_in_room
+    entity: torch
+    room: player
+  - type: flag_compare
+    flag: strewn
+    op: eq
+    value: 7
+  operators:
+  - type: TRANSFER
+    entity: torch
+    to_container: tight_squeeze
+  output: ''
+- hyper_edge_id: tick_5556
+  name: tick_5556
+  priority: -20400
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: reborn
+  - type: entity_in_room
+    entity: cloak
+    room: player
+  - type: flag_compare
+    flag: strewn
+    op: eq
+    value: 1
+  operators:
+  - type: TRANSFER
+    entity: cloak
+    to_container: dead_end
+  output: ''
+- hyper_edge_id: tick_5557
+  name: tick_5557
+  priority: -20400
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: reborn
+  - type: entity_in_room
+    entity: cloak
+    room: player
+  - type: flag_compare
+    flag: strewn
+    op: eq
+    value: 2
+  operators:
+  - type: TRANSFER
+    entity: cloak
+    to_container: junction
+  output: ''
+- hyper_edge_id: tick_5558
+  name: tick_5558
+  priority: -20400
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: reborn
+  - type: entity_in_room
+    entity: cloak
+    room: player
+  - type: flag_compare
+    flag: strewn
+    op: eq
+    value: 3
+  operators:
+  - type: TRANSFER
+    entity: cloak
+    to_container: clearing
+  output: ''
+- hyper_edge_id: tick_5559
+  name: tick_5559
+  priority: -20400
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: reborn
+  - type: entity_in_room
+    entity: cloak
+    room: player
+  - type: flag_compare
+    flag: strewn
+    op: eq
+    value: 4
+  operators:
+  - type: TRANSFER
+    entity: cloak
+    to_container: damp_passage
+  output: ''
+- hyper_edge_id: tick_5560
+  name: tick_5560
+  priority: -20400
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: reborn
+  - type: entity_in_room
+    entity: cloak
+    room: player
+  - type: flag_compare
+    flag: strewn
+    op: eq
+    value: 5
+  operators:
+  - type: TRANSFER
+    entity: cloak
+    to_container: creepy_crawl
+  output: ''
+- hyper_edge_id: tick_5561
+  name: tick_5561
+  priority: -20400
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: reborn
+  - type: entity_in_room
+    entity: cloak
+    room: player
+  - type: flag_compare
+    flag: strewn
+    op: eq
+    value: 6
+  operators:
+  - type: TRANSFER
+    entity: cloak
+    to_container: tight_squeeze
+  output: ''
+- hyper_edge_id: tick_5562
+  name: tick_5562
+  priority: -20400
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: reborn
+  - type: entity_in_room
+    entity: cloak
+    room: player
+  - type: flag_compare
+    flag: strewn
+    op: eq
+    value: 7
+  operators:
+  - type: TRANSFER
+    entity: cloak
+    to_container: foggy_room
+  output: ''
+- hyper_edge_id: tick_5563
+  name: tick_5563
+  priority: -20400
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: reborn
+  - type: entity_in_room
+    entity: hood
+    room: player
+  - type: flag_compare
+    flag: strewn
+    op: eq
+    value: 1
+  operators:
+  - type: TRANSFER
+    entity: hood
+    to_container: junction
+  output: ''
+- hyper_edge_id: tick_5564
+  name: tick_5564
+  priority: -20400
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: reborn
+  - type: entity_in_room
+    entity: hood
+    room: player
+  - type: flag_compare
+    flag: strewn
+    op: eq
+    value: 2
+  operators:
+  - type: TRANSFER
+    entity: hood
+    to_container: clearing
+  output: ''
+- hyper_edge_id: tick_5565
+  name: tick_5565
+  priority: -20400
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: reborn
+  - type: entity_in_room
+    entity: hood
+    room: player
+  - type: flag_compare
+    flag: strewn
+    op: eq
+    value: 3
+  operators:
+  - type: TRANSFER
+    entity: hood
+    to_container: damp_passage
+  output: ''
+- hyper_edge_id: tick_5566
+  name: tick_5566
+  priority: -20400
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: reborn
+  - type: entity_in_room
+    entity: hood
+    room: player
+  - type: flag_compare
+    flag: strewn
+    op: eq
+    value: 4
+  operators:
+  - type: TRANSFER
+    entity: hood
+    to_container: creepy_crawl
+  output: ''
+- hyper_edge_id: tick_5567
+  name: tick_5567
+  priority: -20400
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: reborn
+  - type: entity_in_room
+    entity: hood
+    room: player
+  - type: flag_compare
+    flag: strewn
+    op: eq
+    value: 5
+  operators:
+  - type: TRANSFER
+    entity: hood
+    to_container: tight_squeeze
+  output: ''
+- hyper_edge_id: tick_5568
+  name: tick_5568
+  priority: -20400
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: reborn
+  - type: entity_in_room
+    entity: hood
+    room: player
+  - type: flag_compare
+    flag: strewn
+    op: eq
+    value: 6
+  operators:
+  - type: TRANSFER
+    entity: hood
+    to_container: foggy_room
+  output: ''
+- hyper_edge_id: tick_5569
+  name: tick_5569
+  priority: -20400
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: reborn
+  - type: entity_in_room
+    entity: hood
+    room: player
+  - type: flag_compare
+    flag: strewn
+    op: eq
+    value: 7
+  operators:
+  - type: TRANSFER
+    entity: hood
+    to_container: dead_end
+  output: ''
+- hyper_edge_id: tick_5570
+  name: tick_5570
+  priority: -20400
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: reborn
+  - type: entity_in_room
+    entity: ring
+    room: player
+  - type: flag_compare
+    flag: strewn
+    op: eq
+    value: 1
+  operators:
+  - type: TRANSFER
+    entity: ring
+    to_container: clearing
+  output: ''
+- hyper_edge_id: tick_5571
+  name: tick_5571
+  priority: -20400
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: reborn
+  - type: entity_in_room
+    entity: ring
+    room: player
+  - type: flag_compare
+    flag: strewn
+    op: eq
+    value: 2
+  operators:
+  - type: TRANSFER
+    entity: ring
+    to_container: damp_passage
+  output: ''
+- hyper_edge_id: tick_5572
+  name: tick_5572
+  priority: -20400
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: reborn
+  - type: entity_in_room
+    entity: ring
+    room: player
+  - type: flag_compare
+    flag: strewn
+    op: eq
+    value: 3
+  operators:
+  - type: TRANSFER
+    entity: ring
+    to_container: creepy_crawl
+  output: ''
+- hyper_edge_id: tick_5573
+  name: tick_5573
+  priority: -20400
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: reborn
+  - type: entity_in_room
+    entity: ring
+    room: player
+  - type: flag_compare
+    flag: strewn
+    op: eq
+    value: 4
+  operators:
+  - type: TRANSFER
+    entity: ring
+    to_container: tight_squeeze
+  output: ''
+- hyper_edge_id: tick_5574
+  name: tick_5574
+  priority: -20400
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: reborn
+  - type: entity_in_room
+    entity: ring
+    room: player
+  - type: flag_compare
+    flag: strewn
+    op: eq
+    value: 5
+  operators:
+  - type: TRANSFER
+    entity: ring
+    to_container: foggy_room
+  output: ''
+- hyper_edge_id: tick_5575
+  name: tick_5575
+  priority: -20400
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: reborn
+  - type: entity_in_room
+    entity: ring
+    room: player
+  - type: flag_compare
+    flag: strewn
+    op: eq
+    value: 6
+  operators:
+  - type: TRANSFER
+    entity: ring
+    to_container: dead_end
+  output: ''
+- hyper_edge_id: tick_5576
+  name: tick_5576
+  priority: -20400
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: reborn
+  - type: entity_in_room
+    entity: ring
+    room: player
+  - type: flag_compare
+    flag: strewn
+    op: eq
+    value: 7
+  operators:
+  - type: TRANSFER
+    entity: ring
+    to_container: junction
+  output: ''
+- hyper_edge_id: tick_5577
+  name: tick_5577
+  priority: -20400
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: reborn
+  - type: entity_in_room
+    entity: jewelled_knife
+    room: player
+  - type: flag_compare
+    flag: strewn
+    op: eq
+    value: 1
+  operators:
+  - type: TRANSFER
+    entity: jewelled_knife
+    to_container: damp_passage
+  output: ''
+- hyper_edge_id: tick_5578
+  name: tick_5578
+  priority: -20400
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: reborn
+  - type: entity_in_room
+    entity: jewelled_knife
+    room: player
+  - type: flag_compare
+    flag: strewn
+    op: eq
+    value: 2
+  operators:
+  - type: TRANSFER
+    entity: jewelled_knife
+    to_container: creepy_crawl
+  output: ''
+- hyper_edge_id: tick_5579
+  name: tick_5579
+  priority: -20400
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: reborn
+  - type: entity_in_room
+    entity: jewelled_knife
+    room: player
+  - type: flag_compare
+    flag: strewn
+    op: eq
+    value: 3
+  operators:
+  - type: TRANSFER
+    entity: jewelled_knife
+    to_container: tight_squeeze
+  output: ''
+- hyper_edge_id: tick_5580
+  name: tick_5580
+  priority: -20400
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: reborn
+  - type: entity_in_room
+    entity: jewelled_knife
+    room: player
+  - type: flag_compare
+    flag: strewn
+    op: eq
+    value: 4
+  operators:
+  - type: TRANSFER
+    entity: jewelled_knife
+    to_container: foggy_room
+  output: ''
+- hyper_edge_id: tick_5581
+  name: tick_5581
+  priority: -20400
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: reborn
+  - type: entity_in_room
+    entity: jewelled_knife
+    room: player
+  - type: flag_compare
+    flag: strewn
+    op: eq
+    value: 5
+  operators:
+  - type: TRANSFER
+    entity: jewelled_knife
+    to_container: dead_end
+  output: ''
+- hyper_edge_id: tick_5582
+  name: tick_5582
+  priority: -20400
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: reborn
+  - type: entity_in_room
+    entity: jewelled_knife
+    room: player
+  - type: flag_compare
+    flag: strewn
+    op: eq
+    value: 6
+  operators:
+  - type: TRANSFER
+    entity: jewelled_knife
+    to_container: junction
+  output: ''
+- hyper_edge_id: tick_5583
+  name: tick_5583
+  priority: -20400
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: reborn
+  - type: entity_in_room
+    entity: jewelled_knife
+    room: player
+  - type: flag_compare
+    flag: strewn
+    op: eq
+    value: 7
+  operators:
+  - type: TRANSFER
+    entity: jewelled_knife
+    to_container: clearing
+  output: ''
+- hyper_edge_id: tick_5584
+  name: tick_5584
+  priority: -20400
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: reborn
+  - type: entity_in_room
+    entity: sceptre
+    room: player
+  - type: flag_compare
+    flag: strewn
+    op: eq
+    value: 1
+  operators:
+  - type: TRANSFER
+    entity: sceptre
+    to_container: creepy_crawl
+  output: ''
+- hyper_edge_id: tick_5585
+  name: tick_5585
+  priority: -20400
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: reborn
+  - type: entity_in_room
+    entity: sceptre
+    room: player
+  - type: flag_compare
+    flag: strewn
+    op: eq
+    value: 2
+  operators:
+  - type: TRANSFER
+    entity: sceptre
+    to_container: tight_squeeze
+  output: ''
+- hyper_edge_id: tick_5586
+  name: tick_5586
+  priority: -20400
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: reborn
+  - type: entity_in_room
+    entity: sceptre
+    room: player
+  - type: flag_compare
+    flag: strewn
+    op: eq
+    value: 3
+  operators:
+  - type: TRANSFER
+    entity: sceptre
+    to_container: foggy_room
+  output: ''
+- hyper_edge_id: tick_5587
+  name: tick_5587
+  priority: -20400
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: reborn
+  - type: entity_in_room
+    entity: sceptre
+    room: player
+  - type: flag_compare
+    flag: strewn
+    op: eq
+    value: 4
+  operators:
+  - type: TRANSFER
+    entity: sceptre
+    to_container: dead_end
+  output: ''
+- hyper_edge_id: tick_5588
+  name: tick_5588
+  priority: -20400
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: reborn
+  - type: entity_in_room
+    entity: sceptre
+    room: player
+  - type: flag_compare
+    flag: strewn
+    op: eq
+    value: 5
+  operators:
+  - type: TRANSFER
+    entity: sceptre
+    to_container: junction
+  output: ''
+- hyper_edge_id: tick_5589
+  name: tick_5589
+  priority: -20400
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: reborn
+  - type: entity_in_room
+    entity: sceptre
+    room: player
+  - type: flag_compare
+    flag: strewn
+    op: eq
+    value: 6
+  operators:
+  - type: TRANSFER
+    entity: sceptre
+    to_container: clearing
+  output: ''
+- hyper_edge_id: tick_5590
+  name: tick_5590
+  priority: -20400
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: reborn
+  - type: entity_in_room
+    entity: sceptre
+    room: player
+  - type: flag_compare
+    flag: strewn
+    op: eq
+    value: 7
+  operators:
+  - type: TRANSFER
+    entity: sceptre
+    to_container: damp_passage
+  output: ''
+- hyper_edge_id: tick_5591
+  name: tick_5591
+  priority: -20400
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: reborn
+  - type: entity_in_room
+    entity: lore_book
+    room: player
+  - type: flag_compare
+    flag: strewn
+    op: eq
+    value: 1
+  operators:
+  - type: TRANSFER
+    entity: lore_book
+    to_container: tight_squeeze
+  output: ''
+- hyper_edge_id: tick_5592
+  name: tick_5592
+  priority: -20400
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: reborn
+  - type: entity_in_room
+    entity: lore_book
+    room: player
+  - type: flag_compare
+    flag: strewn
+    op: eq
+    value: 2
+  operators:
+  - type: TRANSFER
+    entity: lore_book
+    to_container: foggy_room
+  output: ''
+- hyper_edge_id: tick_5593
+  name: tick_5593
+  priority: -20400
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: reborn
+  - type: entity_in_room
+    entity: lore_book
+    room: player
+  - type: flag_compare
+    flag: strewn
+    op: eq
+    value: 3
+  operators:
+  - type: TRANSFER
+    entity: lore_book
+    to_container: dead_end
+  output: ''
+- hyper_edge_id: tick_5594
+  name: tick_5594
+  priority: -20400
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: reborn
+  - type: entity_in_room
+    entity: lore_book
+    room: player
+  - type: flag_compare
+    flag: strewn
+    op: eq
+    value: 4
+  operators:
+  - type: TRANSFER
+    entity: lore_book
+    to_container: junction
+  output: ''
+- hyper_edge_id: tick_5595
+  name: tick_5595
+  priority: -20400
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: reborn
+  - type: entity_in_room
+    entity: lore_book
+    room: player
+  - type: flag_compare
+    flag: strewn
+    op: eq
+    value: 5
+  operators:
+  - type: TRANSFER
+    entity: lore_book
+    to_container: clearing
+  output: ''
+- hyper_edge_id: tick_5596
+  name: tick_5596
+  priority: -20400
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: reborn
+  - type: entity_in_room
+    entity: lore_book
+    room: player
+  - type: flag_compare
+    flag: strewn
+    op: eq
+    value: 6
+  operators:
+  - type: TRANSFER
+    entity: lore_book
+    to_container: damp_passage
+  output: ''
+- hyper_edge_id: tick_5597
+  name: tick_5597
+  priority: -20400
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: reborn
+  - type: entity_in_room
+    entity: lore_book
+    room: player
+  - type: flag_compare
+    flag: strewn
+    op: eq
+    value: 7
+  operators:
+  - type: TRANSFER
+    entity: lore_book
+    to_container: creepy_crawl
+  output: ''
+- hyper_edge_id: tick_5598
+  name: tick_5598
+  priority: -20400
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: reborn
+  - type: entity_in_room
+    entity: warning_note
+    room: player
+  - type: flag_compare
+    flag: strewn
+    op: eq
+    value: 1
+  operators:
+  - type: TRANSFER
+    entity: warning_note
+    to_container: foggy_room
+  output: ''
+- hyper_edge_id: tick_5599
+  name: tick_5599
+  priority: -20400
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: reborn
+  - type: entity_in_room
+    entity: warning_note
+    room: player
+  - type: flag_compare
+    flag: strewn
+    op: eq
+    value: 2
+  operators:
+  - type: TRANSFER
+    entity: warning_note
+    to_container: dead_end
+  output: ''
+- hyper_edge_id: tick_5600
+  name: tick_5600
+  priority: -20400
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: reborn
+  - type: entity_in_room
+    entity: warning_note
+    room: player
+  - type: flag_compare
+    flag: strewn
+    op: eq
+    value: 3
+  operators:
+  - type: TRANSFER
+    entity: warning_note
+    to_container: junction
+  output: ''
+- hyper_edge_id: tick_5601
+  name: tick_5601
+  priority: -20400
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: reborn
+  - type: entity_in_room
+    entity: warning_note
+    room: player
+  - type: flag_compare
+    flag: strewn
+    op: eq
+    value: 4
+  operators:
+  - type: TRANSFER
+    entity: warning_note
+    to_container: clearing
+  output: ''
+- hyper_edge_id: tick_5602
+  name: tick_5602
+  priority: -20400
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: reborn
+  - type: entity_in_room
+    entity: warning_note
+    room: player
+  - type: flag_compare
+    flag: strewn
+    op: eq
+    value: 5
+  operators:
+  - type: TRANSFER
+    entity: warning_note
+    to_container: damp_passage
+  output: ''
+- hyper_edge_id: tick_5603
+  name: tick_5603
+  priority: -20400
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: reborn
+  - type: entity_in_room
+    entity: warning_note
+    room: player
+  - type: flag_compare
+    flag: strewn
+    op: eq
+    value: 6
+  operators:
+  - type: TRANSFER
+    entity: warning_note
+    to_container: creepy_crawl
+  output: ''
+- hyper_edge_id: tick_5604
+  name: tick_5604
+  priority: -20400
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: reborn
+  - type: entity_in_room
+    entity: warning_note
+    room: player
+  - type: flag_compare
+    flag: strewn
+    op: eq
+    value: 7
+  operators:
+  - type: TRANSFER
+    entity: warning_note
+    to_container: tight_squeeze
+  output: ''
+- hyper_edge_id: tick_5605
+  name: tick_5605
+  priority: -20400
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: reborn
+  - type: entity_in_room
+    entity: sword
+    room: player
+  - type: flag_compare
+    flag: strewn
+    op: eq
+    value: 1
+  operators:
+  - type: TRANSFER
+    entity: sword
+    to_container: dead_end
+  output: ''
+- hyper_edge_id: tick_5606
+  name: tick_5606
+  priority: -20400
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: reborn
+  - type: entity_in_room
+    entity: sword
+    room: player
+  - type: flag_compare
+    flag: strewn
+    op: eq
+    value: 2
+  operators:
+  - type: TRANSFER
+    entity: sword
+    to_container: junction
+  output: ''
+- hyper_edge_id: tick_5607
+  name: tick_5607
+  priority: -20400
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: reborn
+  - type: entity_in_room
+    entity: sword
+    room: player
+  - type: flag_compare
+    flag: strewn
+    op: eq
+    value: 3
+  operators:
+  - type: TRANSFER
+    entity: sword
+    to_container: clearing
+  output: ''
+- hyper_edge_id: tick_5608
+  name: tick_5608
+  priority: -20400
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: reborn
+  - type: entity_in_room
+    entity: sword
+    room: player
+  - type: flag_compare
+    flag: strewn
+    op: eq
+    value: 4
+  operators:
+  - type: TRANSFER
+    entity: sword
+    to_container: damp_passage
+  output: ''
+- hyper_edge_id: tick_5609
+  name: tick_5609
+  priority: -20400
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: reborn
+  - type: entity_in_room
+    entity: sword
+    room: player
+  - type: flag_compare
+    flag: strewn
+    op: eq
+    value: 5
+  operators:
+  - type: TRANSFER
+    entity: sword
+    to_container: creepy_crawl
+  output: ''
+- hyper_edge_id: tick_5610
+  name: tick_5610
+  priority: -20400
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: reborn
+  - type: entity_in_room
+    entity: sword
+    room: player
+  - type: flag_compare
+    flag: strewn
+    op: eq
+    value: 6
+  operators:
+  - type: TRANSFER
+    entity: sword
+    to_container: tight_squeeze
+  output: ''
+- hyper_edge_id: tick_5611
+  name: tick_5611
+  priority: -20400
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: reborn
+  - type: entity_in_room
+    entity: sword
+    room: player
+  - type: flag_compare
+    flag: strewn
+    op: eq
+    value: 7
+  operators:
+  - type: TRANSFER
+    entity: sword
+    to_container: foggy_room
+  output: ''
+- hyper_edge_id: tick_5612
+  name: tick_5612
+  priority: -20400
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: reborn
+  - type: entity_in_room
+    entity: lamp
+    room: player
+  - type: flag_compare
+    flag: strewn
+    op: eq
+    value: 1
+  operators:
+  - type: TRANSFER
+    entity: lamp
+    to_container: junction
+  output: ''
+- hyper_edge_id: tick_5613
+  name: tick_5613
+  priority: -20400
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: reborn
+  - type: entity_in_room
+    entity: lamp
+    room: player
+  - type: flag_compare
+    flag: strewn
+    op: eq
+    value: 2
+  operators:
+  - type: TRANSFER
+    entity: lamp
+    to_container: clearing
+  output: ''
+- hyper_edge_id: tick_5614
+  name: tick_5614
+  priority: -20400
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: reborn
+  - type: entity_in_room
+    entity: lamp
+    room: player
+  - type: flag_compare
+    flag: strewn
+    op: eq
+    value: 3
+  operators:
+  - type: TRANSFER
+    entity: lamp
+    to_container: damp_passage
+  output: ''
+- hyper_edge_id: tick_5615
+  name: tick_5615
+  priority: -20400
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: reborn
+  - type: entity_in_room
+    entity: lamp
+    room: player
+  - type: flag_compare
+    flag: strewn
+    op: eq
+    value: 4
+  operators:
+  - type: TRANSFER
+    entity: lamp
+    to_container: creepy_crawl
+  output: ''
+- hyper_edge_id: tick_5616
+  name: tick_5616
+  priority: -20400
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: reborn
+  - type: entity_in_room
+    entity: lamp
+    room: player
+  - type: flag_compare
+    flag: strewn
+    op: eq
+    value: 5
+  operators:
+  - type: TRANSFER
+    entity: lamp
+    to_container: tight_squeeze
+  output: ''
+- hyper_edge_id: tick_5617
+  name: tick_5617
+  priority: -20400
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: reborn
+  - type: entity_in_room
+    entity: lamp
+    room: player
+  - type: flag_compare
+    flag: strewn
+    op: eq
+    value: 6
+  operators:
+  - type: TRANSFER
+    entity: lamp
+    to_container: foggy_room
+  output: ''
+- hyper_edge_id: tick_5618
+  name: tick_5618
+  priority: -20400
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: reborn
+  - type: entity_in_room
+    entity: lamp
+    room: player
+  - type: flag_compare
+    flag: strewn
+    op: eq
+    value: 7
+  operators:
+  - type: TRANSFER
+    entity: lamp
+    to_container: dead_end
+  output: ''
+- hyper_edge_id: tick_5619
+  name: tick_5619
+  priority: -20400
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: reborn
+  - type: entity_in_room
+    entity: broken_lamp
+    room: player
+  - type: flag_compare
+    flag: strewn
+    op: eq
+    value: 1
+  operators:
+  - type: TRANSFER
+    entity: broken_lamp
+    to_container: clearing
+  output: ''
+- hyper_edge_id: tick_5620
+  name: tick_5620
+  priority: -20400
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: reborn
+  - type: entity_in_room
+    entity: broken_lamp
+    room: player
+  - type: flag_compare
+    flag: strewn
+    op: eq
+    value: 2
+  operators:
+  - type: TRANSFER
+    entity: broken_lamp
+    to_container: damp_passage
+  output: ''
+- hyper_edge_id: tick_5621
+  name: tick_5621
+  priority: -20400
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: reborn
+  - type: entity_in_room
+    entity: broken_lamp
+    room: player
+  - type: flag_compare
+    flag: strewn
+    op: eq
+    value: 3
+  operators:
+  - type: TRANSFER
+    entity: broken_lamp
+    to_container: creepy_crawl
+  output: ''
+- hyper_edge_id: tick_5622
+  name: tick_5622
+  priority: -20400
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: reborn
+  - type: entity_in_room
+    entity: broken_lamp
+    room: player
+  - type: flag_compare
+    flag: strewn
+    op: eq
+    value: 4
+  operators:
+  - type: TRANSFER
+    entity: broken_lamp
+    to_container: tight_squeeze
+  output: ''
+- hyper_edge_id: tick_5623
+  name: tick_5623
+  priority: -20400
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: reborn
+  - type: entity_in_room
+    entity: broken_lamp
+    room: player
+  - type: flag_compare
+    flag: strewn
+    op: eq
+    value: 5
+  operators:
+  - type: TRANSFER
+    entity: broken_lamp
+    to_container: foggy_room
+  output: ''
+- hyper_edge_id: tick_5624
+  name: tick_5624
+  priority: -20400
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: reborn
+  - type: entity_in_room
+    entity: broken_lamp
+    room: player
+  - type: flag_compare
+    flag: strewn
+    op: eq
+    value: 6
+  operators:
+  - type: TRANSFER
+    entity: broken_lamp
+    to_container: dead_end
+  output: ''
+- hyper_edge_id: tick_5625
+  name: tick_5625
+  priority: -20400
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: reborn
+  - type: entity_in_room
+    entity: broken_lamp
+    room: player
+  - type: flag_compare
+    flag: strewn
+    op: eq
+    value: 7
+  operators:
+  - type: TRANSFER
+    entity: broken_lamp
+    to_container: junction
+  output: ''
+- hyper_edge_id: tick_5626
+  name: tick_5626
+  priority: -20500
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: reborn
+  operators:
+  - type: FLAG
+    flag: reborn
+    value: false
+  - type: TELEPORT
+    entity: player
+    to_anchor: zork2_stair
+  - type: TRANSFER
+    entity: eye
+    to_container: null
+  output: ''

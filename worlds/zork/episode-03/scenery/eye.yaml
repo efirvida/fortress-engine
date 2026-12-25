@@ -1,0 +1,11 @@
+entity_id: eye
+type: marker
+name: (eye)
+components:
+  portable: false
+  weight: 0
+  hidden: true
+  takeable: false
+  fresh: false
+  here: ''
+spatial_anchor: zork2_stair

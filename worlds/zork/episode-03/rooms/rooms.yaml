@@ -1,0 +1,1408 @@
+- entity_id: cp_ante
+  type: room
+  name: Royal Puzzle Entrance
+  spatial_anchor: null
+  components:
+    description: ''
+    seen: false
+    visited: false
+    dim: false
+    has_stairs: true
+- entity_id: cp_out
+  type: room
+  name: Side Room
+  spatial_anchor: null
+  components:
+    description: ''
+    seen: false
+    visited: false
+    dim: false
+    has_cpdoor: true
+    has_stairs: true
+- entity_id: mrd
+  type: room
+  name: Hallway
+  spatial_anchor: null
+  components:
+    description: ''
+    seen: false
+    visited: false
+    dim: false
+    has_rose: true
+    has_channel: true
+    has_guardian: true
+    has_wooden_wall: true
+- entity_id: mrg
+  type: room
+  name: Hallway
+  spatial_anchor: null
+  components:
+    description: ''
+    seen: false
+    visited: false
+    dim: false
+    has_guardian: true
+- entity_id: mrc
+  type: room
+  name: Hallway
+  spatial_anchor: null
+  components:
+    description: ''
+    seen: false
+    visited: false
+    dim: false
+    has_mirror: true
+    has_panel: true
+    has_rose: true
+    has_channel: true
+    has_guardian: true
+    has_wooden_wall: true
+- entity_id: mrb
+  type: room
+  name: Hallway
+  spatial_anchor: null
+  components:
+    description: ''
+    seen: false
+    visited: false
+    dim: false
+    has_mirror: true
+    has_panel: true
+    has_rose: true
+    has_channel: true
+    has_wooden_wall: true
+- entity_id: mra
+  type: room
+  name: Hallway
+  spatial_anchor: null
+  components:
+    description: ''
+    seen: false
+    visited: false
+    dim: false
+    has_mirror: true
+    has_panel: true
+    has_rose: true
+    has_channel: true
+    has_wooden_wall: true
+- entity_id: mrde
+  type: room
+  name: Narrow Room
+  spatial_anchor: null
+  components:
+    description: ''
+    seen: false
+    visited: false
+    dim: false
+    has_mirror: true
+    has_panel: true
+    has_guardian: true
+- entity_id: mrdw
+  type: room
+  name: Narrow Room
+  spatial_anchor: null
+  components:
+    description: ''
+    seen: false
+    visited: false
+    dim: false
+    has_mirror: true
+    has_panel: true
+    has_guardian: true
+- entity_id: mrge
+  type: room
+  name: Narrow Room
+  spatial_anchor: null
+  components:
+    description: ''
+    seen: false
+    visited: false
+    dim: false
+    has_mirror: true
+    has_panel: true
+    has_guardian: true
+- entity_id: mrgw
+  type: room
+  name: Narrow Room
+  spatial_anchor: null
+  components:
+    description: ''
+    seen: false
+    visited: false
+    dim: false
+    has_mirror: true
+    has_panel: true
+    has_guardian: true
+- entity_id: mrce
+  type: room
+  name: Narrow Room
+  spatial_anchor: null
+  components:
+    description: ''
+    seen: false
+    visited: false
+    dim: false
+    has_mirror: true
+    has_panel: true
+    has_guardian: true
+- entity_id: mrcw
+  type: room
+  name: Narrow Room
+  spatial_anchor: null
+  components:
+    description: ''
+    seen: false
+    visited: false
+    dim: false
+    has_mirror: true
+    has_panel: true
+    has_guardian: true
+- entity_id: mrbe
+  type: room
+  name: Narrow Room
+  spatial_anchor: null
+  components:
+    description: ''
+    seen: false
+    visited: false
+    dim: false
+    has_mirror: true
+    has_panel: true
+    has_guardian: true
+- entity_id: mrbw
+  type: room
+  name: Narrow Room
+  spatial_anchor: null
+  components:
+    description: ''
+    seen: false
+    visited: false
+    dim: false
+    has_mirror: true
+    has_panel: true
+    has_guardian: true
+- entity_id: mrae
+  type: room
+  name: Narrow Room
+  spatial_anchor: null
+  components:
+    description: ''
+    seen: false
+    visited: false
+    dim: false
+    has_mirror: true
+    has_panel: true
+    has_guardian: true
+- entity_id: mraw
+  type: room
+  name: Narrow Room
+  spatial_anchor: null
+  components:
+    description: ''
+    seen: false
+    visited: false
+    dim: false
+    has_mirror: true
+    has_panel: true
+    has_guardian: true
+- entity_id: in_mirror
+  type: room
+  name: Inside Mirror
+  spatial_anchor: null
+  components:
+    description: ''
+    seen: false
+    visited: false
+    dim: false
+    has_rose: true
+    has_channel: true
+    has_guardian: true
+- entity_id: mr_ante
+  type: room
+  name: Button Room
+  spatial_anchor: null
+  components:
+    description: You are at the southern end of a long hall. To the south, stairs ascend into darkness.
+      To the north the corridor is illuminated by torches set high in the walls, out of reach. On one
+      wall is a red button.
+    seen: false
+    visited: false
+    dim: false
+    has_secret_door: true
+    has_stairs: true
+    has_wall_torches: true
+- entity_id: mreye
+  type: room
+  name: Beam Room
+  spatial_anchor: null
+  components:
+    description: ''
+    seen: false
+    visited: false
+    dim: false
+- entity_id: mstairs
+  type: room
+  name: Engravings Room
+  spatial_anchor: null
+  components:
+    description: ''
+    seen: false
+    visited: false
+    dim: true
+    dark: true
+    has_secret_door: true
+    has_stairs: true
+- entity_id: dead_end
+  type: room
+  name: Dead End
+  spatial_anchor: null
+  components:
+    description: You have come to the end of two adjoining passages to the west and the northwest.
+    seen: false
+    visited: false
+    dim: true
+    dark: true
+- entity_id: damp_passage
+  type: room
+  name: Damp Passage
+  spatial_anchor: null
+  components:
+    description: This is a particularly damp spot even by dungeon standards. You can see the junction
+      to the west, and two similar passages to the east and northeast. A wide stone channel steeply descends
+      into the room from the south. It is covered with slippery moss and lichen. The channel crosses the
+      room, but the opening where it once continued north is now blocked by rubble.
+    seen: false
+    visited: false
+    dim: true
+    dark: true
+    has_moss: true
+    has_rubble: true
+    has_water_channel: true
+- entity_id: east_corridor
+  type: room
+  name: East Corridor
+  spatial_anchor: null
+  components:
+    description: This is a hall with polished marble walls. It widens slightly as it turns west at its
+      northern and southern ends.
+    seen: false
+    visited: false
+    dim: false
+- entity_id: west_corridor
+  type: room
+  name: West Corridor
+  spatial_anchor: null
+  components:
+    description: This is a hall with polished marble walls. It widens slightly as it turns east at its
+      northern and southern ends.
+    seen: false
+    visited: false
+    dim: false
+- entity_id: south_corridor
+  type: room
+  name: South Corridor
+  spatial_anchor: null
+  components:
+    description: ''
+    seen: false
+    visited: false
+    dim: false
+    has_bronze_door: false
+- entity_id: behind_door
+  type: room
+  name: Narrow Corridor
+  spatial_anchor: null
+  components:
+    description: ''
+    seen: false
+    visited: false
+    dim: false
+    has_dungeon_door: true
+    has_dungeon_panel: true
+- entity_id: front_door
+  type: room
+  name: Dungeon Entrance
+  spatial_anchor: null
+  components:
+    description: ''
+    seen: false
+    visited: false
+    dim: false
+    has_master: true
+    has_dungeon_door: true
+    has_dungeon_panel: true
+    has_wooden_wall: true
+- entity_id: north_corridor
+  type: room
+  name: North Corridor
+  spatial_anchor: null
+  components:
+    description: ''
+    seen: false
+    visited: false
+    dim: false
+    has_master: true
+    has_cell_door: true
+    has_parapet_obj: true
+    has_flaming_pit: true
+- entity_id: parapet
+  type: room
+  name: Parapet
+  spatial_anchor: null
+  components:
+    description: ''
+    seen: false
+    visited: false
+    dim: false
+    has_master: true
+    has_parapet_obj: true
+    has_flaming_pit: true
+- entity_id: cell
+  type: room
+  name: Prison Cell
+  spatial_anchor: null
+  components:
+    description: ''
+    seen: false
+    visited: false
+    dim: false
+    has_master: true
+    has_bronze_door: false
+    has_cell_door: true
+    has_parapet_obj: true
+    has_flaming_pit: true
+- entity_id: prison_cell
+  type: room
+  name: Prison Cell
+  spatial_anchor: null
+  components:
+    description: You are in a bare prison cell. Its wooden door is securely fastened, and you can see
+      only flames and smoke through its small window.
+    seen: false
+    visited: false
+    dim: false
+    has_locked_door: true
+    has_master: true
+    has_flaming_pit: true
+- entity_id: good_cell
+  type: room
+  name: Prison Cell
+  spatial_anchor: null
+  components:
+    description: ''
+    seen: false
+    visited: false
+    dim: false
+    has_good_locked_door: true
+    has_master: true
+    has_bronze_door: true
+    has_flaming_pit: true
+- entity_id: nirvana
+  type: room
+  name: Treasury of Zork
+  spatial_anchor: null
+  components:
+    description: |-
+      This is a large room, richly appointed in a style that bespeaks exquisite taste. To judge from its contents, it is the ultimate storehouse of the wealth of the Great Underground Empire.
+
+      There are chests containing precious jewels, mountains of zorkmids, rare paintings, ancient statuary, and beguiling curios.
+
+      On one wall is an annotated map of the Empire, showing the locations of various troves of treasure, and of many superior scenic views.
+
+      On a desk at the far end of the room are stock certificates representing a controlling interest in FrobozzCo International, the multinational conglomerate and parent company of the Frobozz Magic Boat Co., etc.
+    seen: false
+    visited: false
+    dim: false
+- entity_id: tight_squeeze
+  type: room
+  name: Tight Squeeze
+  spatial_anchor: null
+  components:
+    description: This is a very low and narrow passage leading east to west.
+    seen: false
+    visited: false
+    dim: true
+    dark: true
+- entity_id: rocky_room
+  type: room
+  name: Crystal Grotto
+  spatial_anchor: null
+  components:
+    description: This is a chamber of breathtaking beauty. Mighty stalagmites form crystalline-encrusted
+      rock formations. Phosphorescent mosses, fed by a trickle of water from above, make the crystals
+      glow and sparkle with every color of the rainbow. There is an opening to the west, and a man-made
+      passage heads south.
+    seen: false
+    visited: false
+    dim: false
+    has_moss: true
+- entity_id: wide_hall
+  type: room
+  name: Royal Hall
+  spatial_anchor: null
+  components:
+    description: This is the north end of a large hall with a vaulted ceiling. A long, tiled hallway leads
+      north through a tall arch. Although the purpose of this room is unclear, there is a large rendering
+      of the Royal Seal of Lord Dimwit Flathead carved on the wall.
+    seen: false
+    visited: false
+    dim: true
+    dark: true
+- entity_id: museum_ante
+  type: room
+  name: Great Door
+  spatial_anchor: null
+  components:
+    description: ''
+    seen: false
+    visited: false
+    dim: true
+    dark: true
+    has_iron_door: true
+    has_cleft: true
+- entity_id: museum_entrance
+  type: room
+  name: Museum Entrance
+  spatial_anchor: null
+  components:
+    description: ''
+    seen: false
+    visited: false
+    dim: false
+    has_iron_door: true
+    has_jewel_door: true
+    has_wooden_door: true
+    has_stairs: true
+    has_cleft: true
+- entity_id: jewel_room
+  type: room
+  name: Jewel Room
+  spatial_anchor: null
+  components:
+    description: ''
+    seen: false
+    visited: false
+    dim: false
+    has_jewel_door: true
+- entity_id: tech_museum
+  type: room
+  name: Technology Museum
+  spatial_anchor: null
+  components:
+    description: ''
+    seen: false
+    visited: false
+    dim: false
+    has_wooden_door: true
+- entity_id: mid_cp_ante
+  type: room
+  name: Royal Puzzle Entrance
+  spatial_anchor: null
+  components:
+    description: ''
+    seen: false
+    visited: false
+    dim: false
+    has_stairs: true
+- entity_id: mid_cp_out
+  type: room
+  name: Side Room
+  spatial_anchor: null
+  components:
+    description: ''
+    seen: false
+    visited: false
+    dim: false
+    has_cpdoor: true
+    has_stairs: true
+- entity_id: mid_museum_entrance
+  type: room
+  name: Museum Entrance
+  spatial_anchor: null
+  components:
+    description: ''
+    seen: false
+    visited: false
+    dim: false
+    has_iron_door: true
+    has_jewel_door: true
+    has_wooden_door: true
+    has_stairs: true
+- entity_id: mid_jewel_room
+  type: room
+  name: Jewel Room
+  spatial_anchor: null
+  components:
+    description: ''
+    seen: false
+    visited: false
+    dim: false
+    has_jewel_door: true
+- entity_id: mid_tech_museum
+  type: room
+  name: Technology Museum
+  spatial_anchor: null
+  components:
+    description: ''
+    seen: false
+    visited: false
+    dim: false
+    has_wooden_door: true
+- entity_id: old_tech_museum
+  type: room
+  name: Technology Museum
+  spatial_anchor: null
+  components:
+    description: ''
+    seen: false
+    visited: false
+    dim: false
+    has_wooden_door: true
+    has_robot: true
+- entity_id: old_jewel_room
+  type: room
+  name: Jewel Room
+  spatial_anchor: null
+  components:
+    description: ''
+    seen: false
+    visited: false
+    dim: false
+    has_jewel_door: true
+    has_robot: true
+- entity_id: old_museum_entrance
+  type: room
+  name: Museum Entrance
+  spatial_anchor: null
+  components:
+    description: ''
+    seen: false
+    visited: false
+    dim: false
+    has_wooden_door: true
+    has_jewel_door: true
+    has_iron_door: true
+    has_robot: true
+- entity_id: creepy_crawl
+  type: room
+  name: Creepy Crawl
+  spatial_anchor: null
+  components:
+    description: You are in a dark and quite creepy crawlway with passages leaving to the north, east,
+      south, and southwest.
+    seen: false
+    visited: false
+    dim: true
+    dark: true
+- entity_id: shadow_1
+  type: room
+  name: Land of Shadow
+  spatial_anchor: null
+  components:
+    description: You are at the eastern end of a dark, featureless landscape of shallow hills. Paths to
+      the east and southeast reenter the rock.
+    seen: false
+    visited: false
+    dim: true
+    dark: true
+- entity_id: shadow_2
+  type: room
+  name: Land of Shadow
+  spatial_anchor: null
+  components:
+    description: You are in a shadowy land of low, rolling hills stretching out to the west and south.
+      The land is bordered to the north by a massive stone wall. Ancient and weathered, the wall has crumbled
+      enough at one point to permit passage.
+    seen: false
+    visited: false
+    dim: true
+    dark: true
+    has_rubble: true
+    has_stone_wall: true
+- entity_id: shadow_3
+  type: room
+  name: Land of Shadow
+  spatial_anchor: null
+  components:
+    description: You are in a dark and shadowy land. All around you are gentle hills and eerie shadows.
+      Far above, shrouded in mist, you can barely make out the ceiling of the enormous cavern that spans
+      this entire land.
+    seen: false
+    visited: false
+    dim: true
+    dark: true
+    has_mist: true
+- entity_id: shadow_4
+  type: room
+  name: Land of Shadow
+  spatial_anchor: null
+  components:
+    description: You are in an ominously dark land of rolling hills. The ground becomes softer to the
+      south.
+    seen: false
+    visited: false
+    dim: true
+    dark: true
+- entity_id: shadow_5
+  type: room
+  name: Land of Shadow
+  spatial_anchor: null
+  components:
+    description: You are at the southern end of a shadowy land. The ground here is quite soft, and the
+      area is surrounded by quicksand on most sides. North of here is a terrain of shallow hills.
+    seen: false
+    visited: false
+    dim: true
+    dark: true
+    has_quicksand: true
+- entity_id: shadow_6
+  type: room
+  name: Land of Shadow
+  spatial_anchor: null
+  components:
+    description: You are near the southern end of the land of shadow. The ground here is soft and spongy,
+      and it becomes quicksand to the south. North and east of here are gentle, rolling hills. A gentle
+      sea breeze wafts over a steeply sloping path to the west.
+    seen: false
+    visited: false
+    dim: true
+    dark: true
+    has_quicksand: true
+- entity_id: shadow_7
+  type: room
+  name: Land of Shadow
+  spatial_anchor: null
+  components:
+    description: You are in a land of dark shadows and shallow hills, which stretch out in all directions.
+      To the west, the land dips sharply.
+    seen: false
+    visited: false
+    dim: true
+    dark: true
+- entity_id: shadow_8
+  type: room
+  name: Land of Shadow
+  spatial_anchor: null
+  components:
+    description: You are standing atop a steep cliff, looking west over a vast ocean. Far below, the surf
+      pounds at a sandy beach. To the south and east are rolling hills filled with eerie shadows. A path
+      cut into the face of the cliff descends toward the beach. To the north is a tall stone wall, which
+      ends at the cliff edge. It was obviously built long ago, and directly north is a spot where you
+      could climb over the rubble of the decaying wall.
+    seen: false
+    visited: false
+    dim: true
+    dark: true
+    has_rubble: true
+    has_stone_wall: true
+- entity_id: flathead_ocean
+  type: room
+  name: Flathead Ocean
+  spatial_anchor: null
+  components:
+    description: ''
+    seen: false
+    visited: false
+    dim: false
+    has_quicksand: true
+    has_mist: true
+- entity_id: zork2_stair
+  type: room
+  name: Endless Stair
+  spatial_anchor: null
+  components:
+    description: You are at the bottom of a seemingly endless stair, winding its way upward beyond your
+      vision. An eerie light, coming from all around you, casts strange shadows on the walls. To the south
+      is a dark and winding trail.
+    seen: true
+    visited: true
+    dim: false
+    has_stairs: true
+- entity_id: junction
+  type: room
+  name: Junction
+  spatial_anchor: null
+  components:
+    description: You are at the junction of a north-south passage and an east-west passage. To the north,
+      you can make out the bottom of a stairway. The ways to the east and south are relatively cramped,
+      but a wider trail leads to the west.
+    seen: false
+    visited: false
+    dim: true
+    dark: true
+- entity_id: clearing
+  type: room
+  name: Barren Area
+  spatial_anchor: null
+  components:
+    description: You are west of the junction, where the rock-bound passage widens out into a large, flat
+      area. Although the land here is barren, you can see vegetation to the west. South of here is a mighty
+      wall of stone, ancient and crumbling. To the southwest the wall has decayed enough to form an opening,
+      through which seeps a thin mist. A trail dips sharply into rocky terrain to the northwest.
+    seen: false
+    visited: false
+    dim: true
+    dark: true
+    has_rubble: true
+    has_stone_wall: true
+    has_mist: true
+- entity_id: slope
+  type: room
+  name: Hairpin Loop
+  spatial_anchor: null
+  components:
+    description: You are at a sharp turn on a narrow and steeply sloping path, strewn with boulders of
+      various sizes. The path climbs sharply toward a desolate plain to the southeast. Southwest of here
+      the path winds down to the base of a cliff.
+    seen: false
+    visited: false
+    dim: true
+    dark: true
+    has_rubble: true
+- entity_id: cliff_base
+  type: room
+  name: Cliff Base
+  spatial_anchor: null
+  components:
+    description: You are at the base of a steep cliff. Directly above you is a wide ledge and far above
+      that some natural sunlight can be seen. To the northeast is a steeply climbing path and the ground
+      becomes sandy toward the south.
+    seen: false
+    visited: false
+    dim: false
+    has_ledge: true
+- entity_id: cliff
+  type: room
+  name: Cliff
+  spatial_anchor: null
+  components:
+    description: ''
+    seen: false
+    visited: false
+    dim: false
+    has_global_man: true
+    has_rubble: true
+    has_stone_wall: true
+    has_cliff_object: true
+    has_mist: true
+- entity_id: cliff_ledge
+  type: room
+  name: Cliff Ledge
+  spatial_anchor: null
+  components:
+    description: ''
+    seen: false
+    visited: false
+    dim: false
+    has_rubble: true
+    has_global_rope: true
+    has_global_man: true
+    has_ledge: true
+    has_cliff_object: true
+- entity_id: foggy_room
+  type: room
+  name: Foggy Room
+  spatial_anchor: null
+  components:
+    description: You are in a dank passage filled with a wispy fog. A spooky passageway leads north and
+      a wider path heads off to the south. To the west, the path leaves the rock and enters an eerie,
+      shadowy land.
+    seen: false
+    visited: false
+    dim: true
+    dark: true
+- entity_id: lake_shore
+  type: room
+  name: Lake Shore
+  spatial_anchor: null
+  components:
+    description: You are in a wide cavern on the north shore of a small lake. Some polished stone steps
+      lead to the southeast and a sheer rock face prevents any movement around the lake to the southwest.
+      The cavern is dimly lit from above.
+    seen: false
+    visited: false
+    dim: false
+    has_lake: true
+    has_stairs: true
+    has_shore: true
+- entity_id: aq_view
+  type: room
+  name: Aqueduct View
+  spatial_anchor: null
+  components:
+    description: This is a small balcony carved into a near-vertical cliff. To the east, stretching from
+      north to south, stands a monumental aqueduct supported by mighty stone pillars, some of which are
+      starting to crumble from age. You feel a sense of loss and sadness as you ponder this once-proud
+      structure and the failure of the Empire which created this and other engineering marvels. Some stone
+      steps lead up to the northwest.
+    seen: false
+    visited: false
+    dim: false
+    has_aqueduct: true
+    has_stairs: true
+- entity_id: on_lake
+  type: room
+  name: On the Lake
+  spatial_anchor: null
+  components:
+    description: You are floating on the surface of the lake. The water is ice cold and your ability to
+      survive here for long is very questionable. A swim north puts you at your starting point. Conditions
+      to the east are poor where the lake turns into swamp. The west and south shores are suitable for
+      walking, however.
+    seen: false
+    visited: false
+    dim: false
+    has_lake: true
+    has_fish: true
+    has_swamp: true
+- entity_id: in_lake
+  type: room
+  name: Underwater
+  spatial_anchor: null
+  components:
+    description: You are below the surface of the lake. It turns out that the lake is quite shallow and
+      the bottom is only a few feet below you. Considering the frigid temperature of the water, you should
+      probably not plan an extended stay. The lake bottom is sandy and a few hearty plants and algae live
+      there.
+    seen: false
+    visited: false
+    dim: false
+    has_lake: true
+    has_fish: true
+- entity_id: far_shore
+  type: room
+  name: Western Shore
+  spatial_anchor: null
+  components:
+    description: You are on the western shore of the lake. The ground here is quite hard, but a few sickly
+      reeds manage to grow near the water's edge. The only path leads into the rock to the south.
+    seen: false
+    visited: false
+    dim: false
+    has_lake: true
+    has_shore: true
+- entity_id: view_room
+  type: room
+  name: Scenic Vista
+  spatial_anchor: null
+  components:
+    description: ''
+    seen: false
+    visited: false
+    dim: false
+- entity_id: ladder_top
+  type: room
+  name: Ladder Top
+  spatial_anchor: null
+  components:
+    description: This is a very small room. In the corner is a rickety wooden ladder, leading downward.
+      It might be safe to descend. There is also a staircase leading upward.
+    seen: false
+    visited: false
+    dim: true
+    dark: true
+    has_ladder: true
+    has_stairs: true
+- entity_id: ladder_bottom
+  type: room
+  name: Ladder Bottom
+  spatial_anchor: null
+  components:
+    description: This is a rather wide room. On one side is the bottom of a narrow wooden ladder. To the
+      west and the south are passages leaving the room.
+    seen: false
+    visited: false
+    dim: true
+    dark: true
+    has_ladder: true
+- entity_id: dead_end_5
+  type: room
+  name: Dead End
+  spatial_anchor: null
+  components:
+    description: |-
+      You have come to a dead end in the mine.
+      There is a small pile of coal here.
+    seen: false
+    visited: false
+    dim: true
+    dark: true
+- entity_id: timber_room
+  type: room
+  name: Timber Room
+  spatial_anchor: null
+  components:
+    description: This is a long and narrow passage, which is cluttered with broken timbers. A wide passage
+      comes from the east and turns at the west end of the room into a very narrow passageway. From the
+      west comes a strong draft.
+    seen: false
+    visited: false
+    dim: true
+    dark: true
+- entity_id: lower_shaft
+  type: room
+  name: Drafty Room
+  spatial_anchor: null
+  components:
+    description: ''
+    seen: false
+    visited: false
+    dim: true
+    dark: true
+- entity_id: machine_room
+  type: room
+  name: Machine Room
+  spatial_anchor: null
+  components:
+    description: ''
+    seen: false
+    visited: false
+    dim: true
+    dark: true
+- entity_id: room_8
+  type: room
+  name: Room 8
+  spatial_anchor: null
+  components:
+    description: This is a small chamber carved out of the rock at the end of a short crawl. On the wall
+      is crudely chiseled the number "8". The only apparent exit, to the east, seems to be a blur and
+      a loud, whirring sound resounds through the rock.
+    seen: false
+    visited: false
+    dim: true
+    dark: true
+- entity_id: zork_iv
+  type: room
+  name: Sacrificial Altar
+  spatial_anchor: null
+  components:
+    description: ''
+    seen: false
+    visited: false
+    dim: false
+- entity_id: south_shore
+  type: room
+  name: Southern Shore
+  spatial_anchor: null
+  components:
+    description: You are on the south shore of the lake. Rock formations prevent movement to the west
+      and thickening swamp to the east makes the going all but impossible. To the south, where the beach
+      meets a rock formation, you can make out a dark passage sloping steeply upward into the rock.
+    seen: false
+    visited: false
+    dim: false
+    has_lake: true
+    has_shore: true
+    has_swamp: true
+- entity_id: dark_1
+  type: room
+  name: Dark Place
+  spatial_anchor: null
+  components:
+    description: ''
+    seen: false
+    visited: false
+    dim: true
+    dark: true
+- entity_id: dark_2
+  type: room
+  name: Dark Place
+  spatial_anchor: null
+  components:
+    description: ''
+    seen: false
+    visited: false
+    dim: true
+    dark: true
+- entity_id: key_room
+  type: room
+  name: Key Room
+  spatial_anchor: null
+  components:
+    description: ''
+    seen: false
+    visited: false
+    dim: false
+- entity_id: aq_1
+  type: room
+  name: Aqueduct
+  spatial_anchor: null
+  components:
+    description: You are in a wide stone channel, part of the water supply system for the Great Underground
+      Empire. The source of water was a waterfall to the south, which has long since dried up. Water flowed
+      along the aqueduct to the north. This region is lit from above, although the source of light is
+      not apparent.
+    seen: false
+    visited: false
+    dim: false
+    has_aqueduct: true
+    has_water_channel: true
+    has_moss: true
+    has_waterfall: true
+- entity_id: aq_2
+  type: room
+  name: High Arch
+  spatial_anchor: null
+  components:
+    description: ''
+    seen: false
+    visited: false
+    dim: false
+    has_aqueduct: true
+    has_water_channel: true
+    has_moss: true
+    has_arch: true
+- entity_id: aq_3
+  type: room
+  name: Water Slide
+  spatial_anchor: null
+  components:
+    description: ''
+    seen: false
+    visited: false
+    dim: false
+    has_aqueduct: true
+    has_water_channel: true
+    has_moss: true
+    has_arch: true
+- entity_id: cp_1
+  type: room
+  name: Room in a Puzzle
+  spatial_anchor: null
+  components:
+    description: ''
+    seen: false
+    visited: false
+    dim: false
+    puzzle: true
+    has_cpdoor: false
+- entity_id: cp_2
+  type: room
+  name: Room in a Puzzle
+  spatial_anchor: null
+  components:
+    description: ''
+    seen: false
+    visited: false
+    dim: false
+    puzzle: true
+    has_cpdoor: false
+- entity_id: cp_3
+  type: room
+  name: Room in a Puzzle
+  spatial_anchor: null
+  components:
+    description: ''
+    seen: false
+    visited: false
+    dim: false
+    puzzle: true
+    has_cpdoor: false
+- entity_id: cp_4
+  type: room
+  name: Room in a Puzzle
+  spatial_anchor: null
+  components:
+    description: ''
+    seen: false
+    visited: false
+    dim: false
+    puzzle: true
+    has_cpdoor: false
+- entity_id: cp_5
+  type: room
+  name: Room in a Puzzle
+  spatial_anchor: null
+  components:
+    description: ''
+    seen: false
+    visited: false
+    dim: false
+    puzzle: true
+    has_cpdoor: false
+- entity_id: cp_6
+  type: room
+  name: Room in a Puzzle
+  spatial_anchor: null
+  components:
+    description: ''
+    seen: false
+    visited: false
+    dim: false
+    puzzle: true
+    has_cpdoor: false
+- entity_id: cp_7
+  type: room
+  name: Room in a Puzzle
+  spatial_anchor: null
+  components:
+    description: ''
+    seen: false
+    visited: false
+    dim: false
+    puzzle: true
+    has_cpdoor: false
+- entity_id: cp_8
+  type: room
+  name: Room in a Puzzle
+  spatial_anchor: null
+  components:
+    description: ''
+    seen: false
+    visited: false
+    dim: false
+    puzzle: true
+    has_cpdoor: false
+- entity_id: cp_10
+  type: room
+  name: Room in a Puzzle
+  spatial_anchor: null
+  components:
+    description: ''
+    seen: false
+    visited: false
+    dim: false
+    puzzle: true
+    has_cpdoor: false
+- entity_id: cp_11
+  type: room
+  name: Room in a Puzzle
+  spatial_anchor: null
+  components:
+    description: ''
+    seen: false
+    visited: false
+    dim: false
+    puzzle: true
+    has_cpdoor: false
+- entity_id: cp_12
+  type: room
+  name: Room in a Puzzle
+  spatial_anchor: null
+  components:
+    description: ''
+    seen: false
+    visited: false
+    dim: false
+    puzzle: true
+    has_cpdoor: false
+- entity_id: cp_13
+  type: room
+  name: Room in a Puzzle
+  spatial_anchor: null
+  components:
+    description: ''
+    seen: false
+    visited: false
+    dim: false
+    puzzle: true
+    has_cpdoor: false
+- entity_id: cp_14
+  type: room
+  name: Room in a Puzzle
+  spatial_anchor: null
+  components:
+    description: ''
+    seen: false
+    visited: false
+    dim: false
+    puzzle: true
+    has_cpdoor: false
+- entity_id: cp_15
+  type: room
+  name: Room in a Puzzle
+  spatial_anchor: null
+  components:
+    description: ''
+    seen: false
+    visited: false
+    dim: false
+    puzzle: true
+    has_cpdoor: false
+- entity_id: cp_16
+  type: room
+  name: Room in a Puzzle
+  spatial_anchor: null
+  components:
+    description: ''
+    seen: false
+    visited: false
+    dim: false
+    puzzle: true
+    has_cpdoor: false
+- entity_id: cp_18
+  type: room
+  name: Room in a Puzzle
+  spatial_anchor: null
+  components:
+    description: ''
+    seen: false
+    visited: false
+    dim: false
+    puzzle: true
+    has_cpdoor: false
+- entity_id: cp_19
+  type: room
+  name: Room in a Puzzle
+  spatial_anchor: null
+  components:
+    description: ''
+    seen: false
+    visited: false
+    dim: false
+    puzzle: true
+    has_cpdoor: false
+- entity_id: cp_20
+  type: room
+  name: Room in a Puzzle
+  spatial_anchor: null
+  components:
+    description: ''
+    seen: false
+    visited: false
+    dim: false
+    puzzle: true
+    has_cpdoor: false
+- entity_id: cp_21
+  type: room
+  name: Room in a Puzzle
+  spatial_anchor: null
+  components:
+    description: ''
+    seen: false
+    visited: false
+    dim: false
+    puzzle: true
+    has_cpdoor: false
+- entity_id: cp_22
+  type: room
+  name: Room in a Puzzle
+  spatial_anchor: null
+  components:
+    description: ''
+    seen: false
+    visited: false
+    dim: false
+    puzzle: true
+    has_cpdoor: false
+- entity_id: cp_23
+  type: room
+  name: Room in a Puzzle
+  spatial_anchor: null
+  components:
+    description: ''
+    seen: false
+    visited: false
+    dim: false
+    puzzle: true
+    has_cpdoor: false
+- entity_id: cp_24
+  type: room
+  name: Room in a Puzzle
+  spatial_anchor: null
+  components:
+    description: ''
+    seen: false
+    visited: false
+    dim: false
+    puzzle: true
+    has_cpdoor: false
+- entity_id: cp_25
+  type: room
+  name: Room in a Puzzle
+  spatial_anchor: null
+  components:
+    description: ''
+    seen: false
+    visited: false
+    dim: false
+    puzzle: true
+    has_cpdoor: false
+- entity_id: cp_26
+  type: room
+  name: Room in a Puzzle
+  spatial_anchor: null
+  components:
+    description: ''
+    seen: false
+    visited: false
+    dim: false
+    puzzle: true
+    has_cpdoor: false
+- entity_id: cp_27
+  type: room
+  name: Room in a Puzzle
+  spatial_anchor: null
+  components:
+    description: ''
+    seen: false
+    visited: false
+    dim: false
+    puzzle: true
+    has_cpdoor: false
+- entity_id: cp_28
+  type: room
+  name: Room in a Puzzle
+  spatial_anchor: null
+  components:
+    description: ''
+    seen: false
+    visited: false
+    dim: false
+    puzzle: true
+    has_cpdoor: false
+- entity_id: cp_29
+  type: room
+  name: Room in a Puzzle
+  spatial_anchor: null
+  components:
+    description: ''
+    seen: false
+    visited: false
+    dim: false
+    puzzle: true
+    has_cpdoor: false
+- entity_id: cp_30
+  type: room
+  name: Room in a Puzzle
+  spatial_anchor: null
+  components:
+    description: ''
+    seen: false
+    visited: false
+    dim: false
+    puzzle: true
+    has_cpdoor: false
+- entity_id: cp_33
+  type: room
+  name: Room in a Puzzle
+  spatial_anchor: null
+  components:
+    description: ''
+    seen: false
+    visited: false
+    dim: false
+    puzzle: true
+    has_cpdoor: true
+- entity_id: cp_34
+  type: room
+  name: Room in a Puzzle
+  spatial_anchor: null
+  components:
+    description: ''
+    seen: false
+    visited: false
+    dim: false
+    puzzle: true
+    has_cpdoor: false
+- entity_id: cp_35
+  type: room
+  name: Room in a Puzzle
+  spatial_anchor: null
+  components:
+    description: ''
+    seen: false
+    visited: false
+    dim: false
+    puzzle: true
+    has_cpdoor: false

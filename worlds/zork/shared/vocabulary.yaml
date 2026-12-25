@@ -131,10 +131,12 @@ verbs:
   turn:
   - set
   - flip
+  - rotate
   tie:
   - fasten
   - attach
   - secure
+  - tie up
   untie:
   - unfasten
   - release
@@ -236,6 +238,7 @@ verbs:
   - pursue
   - chase
   - come
+  - follow me
   frobozz: []
   incant:
   - chant
@@ -313,6 +316,7 @@ verbs:
   - sit on
   - stand on
   - sit
+  - sit down on
   find:
   - where is
   - where
@@ -336,7 +340,8 @@ verbs:
   - examine on
   - look into
   climb in: []
-  hide: []
+  hide:
+  - conceal
   knock down: []
   put on top: []
   climb up:
@@ -374,6 +379,8 @@ prepositions:
   - from
   - out of
   - under
+  - over
+  - about
 speech_markers: []
 speech_verbs: []
 movement_verbs:
