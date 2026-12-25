@@ -172,11 +172,25 @@ protagonists.
 `imports: ["std/es"]` in `world.yaml` gives a world the basic Spanish actions
 (look, examine, take, drop). Anything the world defines itself goes first.
 
+## A benchmark for programs that reason
+
+A world is a set of puzzles nobody has to have seen, and playing it is the only way
+to know whether they were solved. `fortress-engine bench` lets any program play
+**blind**: what a person would read goes out as lines of JSON, a command comes in, and
+a report tells how far it got and what it cost.
+
+```bash
+fortress-engine bench worlds/la_mina --agent "python my_agent.py" --report run.json
+```
+
+The same world and seed give the same game. See [`docs/benchmark.md`](docs/benchmark.md).
+
 ## Project structure
 
 ```
 fortress-engine/
 ├── src/fortress_engine/   # engine source
+│   ├── bench.py           # a world played blind, and measured
 │   ├── cli/               # command-line interface
 │   ├── engine/            # core: graph engine, turn orchestrator
 │   ├── entities/          # entity system (UUID, components, anchors)
@@ -202,6 +216,7 @@ Design documents live in [`docs/`](docs/):
 | [`prd.md`](docs/prd.md) | Product Requirements Document — architecture, features, roadmap |
 | [`gdd.md`](docs/gdd.md) | Game Design Document — narrative design, world-building conventions |
 | [`tdd.md`](docs/tdd.md) | Technical Design Document — implementation details, stack decisions |
+| [`benchmark.md`](docs/benchmark.md) | Playing a world blind, to measure a program that reasons |
 
 ## License
 

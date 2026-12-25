@@ -15,6 +15,7 @@ from collections.abc import Callable
 from pathlib import Path
 from typing import Any
 
+from fortress_engine import bench
 from fortress_engine.cli import editor
 from fortress_engine.engine.session import GameSession, build_session
 from fortress_engine.entities.loader import EntityLoader
@@ -164,6 +165,7 @@ def main() -> None:
     )
 
     editor.add_parsers(subparsers)
+    bench.add_parsers(subparsers)
 
     args = parser.parse_args()
 

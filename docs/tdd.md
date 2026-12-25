@@ -75,6 +75,8 @@ Comprobado con mundos diminutos sobre la versión 1.0.0. Al ampliar el motor se 
 | Ver lo que hay dentro de algo sin poder tocarlo (una urna de cristal) | Tenerlo al alcance y una regla que se niegue | Un componente como `reach_inside`, solo para ver |
 | Que una regla abra un pasaje cerrado | Una bandera y `requires_flag` en el pasaje | Un operador `FLAG` que acepte un pasaje, o su equivalente |
 
+**Lo que no es gramática.** Dos piezas no añaden nada que un mundo pueda decir, y por eso no están en la tabla: la caché de episodios (`cache=` en `build_session` y `EntityLoader`, apagada si no se pide; se descarta sola cuando cambian el mundo o el código que lo lee) y `fortress_engine.bench`, que juega un mundo cualquiera a ciegas y cuenta cómo fue. Ninguna conoce un juego ni cambia una partida.
+
 **Deuda conocida.** Un resto de Fortaleza sigue en el código y no debe imitarse: el vocabulario por defecto del parser clásico, que es el suyo.
 
 ---
@@ -118,6 +120,7 @@ fortress-engine/
 │       │   ├── narrator_interface.py
 │       │   ├── classic_parser.py
 │       │   └── template_narrator.py
+│       ├── bench.py          # un mundo jugado a ciegas, y medido (docs/benchmark.md)
 │       └── cli/
 │           ├── __init__.py
 │           └── main.py
