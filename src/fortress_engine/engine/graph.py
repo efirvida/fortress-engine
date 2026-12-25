@@ -170,7 +170,8 @@ class HyperEdge:
         output: Narration text emitted after operator execution.
         when: Further conditions, in the language goals use.
         time_passes: Whether the rules of the turn run after it; ``False``
-            for what only answers, like a question back.
+            for what only answers, like a question back.  A number is how
+            many turns go by, unless something is told before.
     """
 
     hyper_edge_id: str
@@ -180,7 +181,7 @@ class HyperEdge:
     operators: list[dict[str, Any]] = field(default_factory=list)
     output: str | None = None
     when: list[Condition] = field(default_factory=list)
-    time_passes: bool = True
+    time_passes: bool | int = True
 
 
 # ---------------------------------------------------------------------------

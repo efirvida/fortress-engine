@@ -450,7 +450,7 @@ class TurnOrchestrator:
 
         # 12-14. Rules of the turn, goal, defeat, turn_ended.
         self._finish_action(
-            time_passes=any(resolved), actions_resolved=len(resolved)
+            turns=max(resolved), actions_resolved=len(resolved)
         )
 
     def _one_by_one(self, parsed: ParsedCommand) -> list[ParsedCommand]:
@@ -500,7 +500,7 @@ class TurnOrchestrator:
 
     def _act(
         self, parsed: ParsedCommand, protagonist_id: str, anchor_id: str
-    ) -> bool | None:
+    ) -> int | None:
         """Run the action that answers *parsed* (steps 6 to 11).
 
         Returns whether time passes, or ``None`` when nothing answered.
@@ -581,7 +581,7 @@ class TurnOrchestrator:
             },
         )
 
-        return ops_executed is not None and selected.time_passes
+        return 0 if ops_executed is None else int(selected.time_passes)
 
     # ------------------------------------------------------------------
     # Private: validation
@@ -1569,30 +1569,34 @@ class TurnOrchestrator:
     # ------------------------------------------------------------------
 
     def _finish_action(
-        self, time_passes: bool = True, actions_resolved: int = 1
+        self, turns: int = 1, actions_resolved: int = 1
     ) -> None:
         """Close a turn: rules of the turn, goal, defeat, turn_ended.
 
+        Those rules run up to *turns* times, until one of them says something.
         The goal wins over a defeat caused by the same action (rule T5).
         """
-        if time_passes and not self._goal_evaluator.check(self._state):
-            self._run_tick_rules()
+        for _ in range(turns):
+            if self._goal_evaluator.check(self._state) or self._run_tick_rules():
+                break
         if not self._evaluate_goal() and self._state.get_flag(
             self._defeat_flag
         ):
             self._emit_player_death()
         self._end_turn(actions_resolved=actions_resolved)
 
-    def _run_tick_rules(self) -> None:
+    def _run_tick_rules(self) -> bool:
         """Run every ``@tick`` rule that applies, in order (rule T11).
 
         Each one sees what the previous ones changed.  Defeat stops them.
+        Return whether anything was said, or the game was lost.
         """
+        said = False
         protagonist_id = self._state.active_protagonist_id
         nothing_said = ParsedCommand(protagonist_id, TICK, None)
         for rule in self._graph.get_hyper_edges_for_verb(TICK):
             if self._state.get_flag(self._defeat_flag):
-                return
+                return True
             if not self._validate_clique(rule, nothing_said, self._state):
                 continue
             subject = rule.clique.subject
@@ -1612,6 +1616,7 @@ class TurnOrchestrator:
                 continue
             seen = seen or self._is_present(str(actor), protagonist_id)
             if rule.output and seen:
+                said = True
                 self._emit(
                     ACTION_OUTPUT,
                     {
@@ -1631,6 +1636,7 @@ class TurnOrchestrator:
                     "protagonist_id": protagonist_id,
                 },
             )
+        return said or bool(self._state.get_flag(self._defeat_flag))
 
     def _is_present(self, entity_id: str, protagonist_id: str) -> bool:
         """Tell whether the protagonist has *entity_id* around or on them."""

@@ -8,7 +8,8 @@
 - The condition `container_has_none` asks whether anything in a place has a component
   with a value.
 - Worlds load several times faster where PyYAML has its C loader.
-- An action with `time_passes: false` answers without spending the turn.
+- An action with `time_passes: false` answers without spending the turn; with a number,
+  it lets several go by, until something happens.
 - The solver understands conditions about `@context`.
 - Nothing can be moved inside itself.
 - A thing with `reach_inside: true` lets what it holds be seen and used, and
