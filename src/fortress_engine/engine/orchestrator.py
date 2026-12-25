@@ -580,7 +580,7 @@ class TurnOrchestrator:
             },
         )
 
-        return ops_executed is not None
+        return ops_executed is not None and selected.time_passes
 
     # ------------------------------------------------------------------
     # Private: validation
