@@ -226,6 +226,7 @@ class HyperEdge:
     output: str | None            # texto emitido como action_output al ejecutarse
     when: list                    # más condiciones, todas obligatorias (§4.5)
     time_passes: bool | int = True  # si después actúan las reglas de turno (T11)
+    refusal: str | None = None    # lo que se dice si los operadores no pueden ejecutarse
 ```
 
 **Notas de implementación**:
@@ -670,6 +671,7 @@ class TurnOrchestrator:
   - Si un operador falla, la regla no hace nada y no se dice nada.
   - **Lo que no gasta turno.** Una acción con `time_passes: false` contesta y ya está: después no actúan las reglas de turno. Sirve para devolver una pregunta o una negativa, como cuando un comando no se entiende. Si el comando trata de varias cosas, basta con que una gaste turno. Las reglas `@…` no lo admiten.
   - **Lo que gasta varios.** Con `time_passes: N` las reglas de turno actúan hasta N veces y paran en cuanto una dice algo, se cumple la meta o llega la derrota. Sirve para esperar o dormir. Sigue siendo un solo comando: `turn_number` avanza en 1.
+  - **Lo que se intenta y falla.** Si los operadores de una acción no pueden ejecutarse, se dice el motivo general y no pasa el tiempo. Con `refusal`, como en los pasajes, se dice esa frase y fallar cuenta como lo ocurrido: el tiempo pasa igual. Sirve para que el esfuerzo cueste, o para que la frase dependa del estado (una regla por caso).
   - No puede tener `target`, `context`, `instrument*` ni `component`: nadie ha nombrado nada. `validate` lo señala.
 - **T12 — Deshacer.** `DESHACER` devuelve la partida a justo antes del último turno que cambió algo del mundo, con su episodio, su protagonista activo y su número de turno.
   - Los comandos que no cambian nada (mirar, un error, `GUARDAR`) no cuentan como paso.
@@ -1608,6 +1610,7 @@ class HyperEdgeYAML(BaseModel):
     output: str | None = None
     when: list[dict[str, Any]] = []
     time_passes: bool | int = True
+    refusal: str | None = None
 
 
 class CliqueYAML(BaseModel):

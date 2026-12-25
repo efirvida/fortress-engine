@@ -568,6 +568,9 @@ class TurnOrchestrator:
             resolved_target,
             parsed.context,
             parsed.instrument,
+            refusal=selected.refusal and self._resolve_output(
+                selected.refusal, resolved_target, parsed
+            ),
         )
 
         # 10. Emit action_output if the edge has output text.  A failed action
@@ -595,7 +598,9 @@ class TurnOrchestrator:
             },
         )
 
-        return 0 if ops_executed is None else int(selected.time_passes)
+        if ops_executed is None and not selected.refusal:
+            return 0
+        return int(selected.time_passes)
 
     # ------------------------------------------------------------------
     # Private: validation
@@ -619,13 +624,15 @@ class TurnOrchestrator:
         context_id: str | None = None,
         instrument_id: str | None = None,
         report: bool = True,
+        refusal: str | None = None,
     ) -> list[str] | None:
         """Execute a list of operator dicts, all or nothing.
 
         On success emits one state-change event per operator and returns the
         executed operator types.  On failure the state is left untouched, a
         single error_output is emitted (unless *report* is false: the player
-        did nothing wrong) and ``None`` is returned.
+        did nothing wrong) and ``None`` is returned.  *refusal* is what is
+        told then instead of the reason.
 
         A wildcard operator (``entity: "*"``) is bound to *resolved_target_id*
         so a generic edge (e.g. ``dejar <item>``) acts on the specific entity
@@ -664,7 +671,11 @@ class TurnOrchestrator:
                 ERROR_OUTPUT,
                 {
                     "error_code": "operator_failed",
-                    "data": {"op_code": failure.code, **failure.data},
+                    "data": {
+                        "op_code": failure.code,
+                        **failure.data,
+                        **({"refusal": refusal} if refusal else {}),
+                    },
                     "protagonist_id": protagonist_id,
                 },
             )

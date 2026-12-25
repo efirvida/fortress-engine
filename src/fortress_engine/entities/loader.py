@@ -191,6 +191,7 @@ class HyperEdgeYAML(BaseModel):
     output: str | None = None
     when: list[dict[str, Any]] = []
     time_passes: bool | Annotated[int, Field(ge=1)] = True
+    refusal: str | None = None
 
 
 class MacroEdgeYAML(BaseModel):
@@ -437,6 +438,7 @@ def _hyper_edge_from_model(m: HyperEdgeYAML) -> HyperEdge:
         output=m.output,
         when=[_goal_item_from_dict(item) for item in m.when],
         time_passes=m.time_passes,
+        refusal=m.refusal,
     )
 
 
