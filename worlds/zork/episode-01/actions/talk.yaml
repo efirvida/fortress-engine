@@ -1,0 +1,230 @@
+- hyper_edge_id: tick_121
+  name: tick_121
+  priority: -90
+  clique:
+    verb: '@tick'
+  operators:
+  - type: FLAG
+    flag: moves
+    add: 1
+  output: ''
+- hyper_edge_id: tick_122
+  name: tick_122
+  priority: 80
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_in_room
+    entity: egg
+    room: player
+  - type: flag_is_not_set
+    flag: took_egg
+  operators:
+  - type: FLAG
+    flag: took_egg
+    value: true
+  - type: FLAG
+    flag: score
+    add: 5
+  output: ''
+- hyper_edge_id: tick_123
+  name: tick_123
+  priority: 80
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_in_room
+    entity: canary
+    room: player
+  - type: flag_is_not_set
+    flag: took_canary
+  operators:
+  - type: FLAG
+    flag: took_canary
+    value: true
+  - type: FLAG
+    flag: score
+    add: 6
+  output: ''
+- hyper_edge_id: tick_124
+  name: tick_124
+  priority: 80
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_in_room
+    entity: player
+    room: kitchen
+  - type: flag_is_not_set
+    flag: been_kitchen
+  operators:
+  - type: FLAG
+    flag: been_kitchen
+    value: true
+  - type: FLAG
+    flag: score
+    add: 10
+  output: ''
+- hyper_edge_id: tick_125
+  name: tick_125
+  priority: 80
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_in_room
+    entity: player
+    room: cellar
+  - type: flag_is_not_set
+    flag: been_cellar
+  operators:
+  - type: FLAG
+    flag: been_cellar
+    value: true
+  - type: FLAG
+    flag: score
+    add: 25
+  output: ''
+- hyper_edge_id: score_126
+  name: score_126
+  priority: 0
+  clique:
+    subject: player
+    verb: score
+    target: '@none'
+  when:
+  - type: flag_compare
+    flag: score
+    op: gte
+    value: 0
+  output: |-
+    Your score is {flag:score} (total of 350 points), in {flag:moves} moves.
+    This gives you the rank of Beginner.
+- hyper_edge_id: score_127
+  name: score_127
+  priority: 26
+  clique:
+    subject: player
+    verb: score
+    target: '@none'
+  when:
+  - type: flag_compare
+    flag: score
+    op: gte
+    value: 26
+  output: |-
+    Your score is {flag:score} (total of 350 points), in {flag:moves} moves.
+    This gives you the rank of Amateur Adventurer.
+- hyper_edge_id: score_128
+  name: score_128
+  priority: 51
+  clique:
+    subject: player
+    verb: score
+    target: '@none'
+  when:
+  - type: flag_compare
+    flag: score
+    op: gte
+    value: 51
+  output: |-
+    Your score is {flag:score} (total of 350 points), in {flag:moves} moves.
+    This gives you the rank of Novice Adventurer.
+- hyper_edge_id: score_129
+  name: score_129
+  priority: 101
+  clique:
+    subject: player
+    verb: score
+    target: '@none'
+  when:
+  - type: flag_compare
+    flag: score
+    op: gte
+    value: 101
+  output: |-
+    Your score is {flag:score} (total of 350 points), in {flag:moves} moves.
+    This gives you the rank of Junior Adventurer.
+- hyper_edge_id: score_130
+  name: score_130
+  priority: 201
+  clique:
+    subject: player
+    verb: score
+    target: '@none'
+  when:
+  - type: flag_compare
+    flag: score
+    op: gte
+    value: 201
+  output: |-
+    Your score is {flag:score} (total of 350 points), in {flag:moves} moves.
+    This gives you the rank of Adventurer.
+- hyper_edge_id: score_131
+  name: score_131
+  priority: 301
+  clique:
+    subject: player
+    verb: score
+    target: '@none'
+  when:
+  - type: flag_compare
+    flag: score
+    op: gte
+    value: 301
+  output: |-
+    Your score is {flag:score} (total of 350 points), in {flag:moves} moves.
+    This gives you the rank of Master.
+- hyper_edge_id: score_132
+  name: score_132
+  priority: 331
+  clique:
+    subject: player
+    verb: score
+    target: '@none'
+  when:
+  - type: flag_compare
+    flag: score
+    op: gte
+    value: 331
+  output: |-
+    Your score is {flag:score} (total of 350 points), in {flag:moves} moves.
+    This gives you the rank of Wizard.
+- hyper_edge_id: score_133
+  name: score_133
+  priority: 350
+  clique:
+    subject: player
+    verb: score
+    target: '@none'
+  when:
+  - type: flag_compare
+    flag: score
+    op: gte
+    value: 350
+  output: |-
+    Your score is {flag:score} (total of 350 points), in {flag:moves} moves.
+    This gives you the rank of Master Adventurer.
+- hyper_edge_id: wait_134
+  name: wait_134
+  priority: 0
+  clique:
+    subject: player
+    verb: wait
+    target: '@none'
+  output: Time passes...
+- hyper_edge_id: xyzzy_135
+  name: xyzzy_135
+  priority: 0
+  clique:
+    subject: player
+    verb: xyzzy
+    target: '@none'
+  output: A hollow voice says "Fool."
+- hyper_edge_id: eat_136
+  name: eat_136
+  priority: -1
+  clique:
+    subject: player
+    verb: eat
+    target: '*'
+  output: I don't think that the {name} would agree with you.

@@ -3,6 +3,7 @@ verbs:
   go:
   - walk
   - run
+  - enter
   look:
   - l
   inventory:
@@ -22,8 +23,24 @@ verbs:
   examine:
   - x
   - describe
-  move:
-  - push
+  - look at
+  - look in
+  move: []
+  climb: []
+  jump:
+  - leap
+  count: []
+  listen:
+  - listen to
+  look under: []
+  score: []
+  wait:
+  - z
+  xyzzy:
+  - plugh
+  eat:
+  - bite
+  - taste
   turn on:
   - switch on
   - light
@@ -51,6 +68,23 @@ speech_markers: []
 speech_verbs: []
 movement_verbs:
 - go
+system_commands:
+  wait: []
+conjunctions:
+- and
+- ','
+pronouns:
+- it
+- them
+repeat_words:
+- again
+- g
+order_separators:
+- then
+- .
+all_words:
+- all
+- everything
 directions:
   north:
   - n

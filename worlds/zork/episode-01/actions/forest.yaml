@@ -1,0 +1,368 @@
+- hyper_edge_id: room_91
+  name: room_91
+  priority: 2
+  clique:
+    subject: player
+    verb: '@room'
+    target: eye
+    location: grating_clearing
+  when:
+  - type: flag_is_set
+    flag: grate_open
+  output: |-
+    You are in a clearing, with a forest surrounding you on all sides. A path leads south.
+    There is an open grating, descending into darkness.
+- hyper_edge_id: room_92
+  name: room_92
+  priority: 1
+  clique:
+    subject: player
+    verb: '@room'
+    target: eye
+    location: grating_clearing
+  when:
+  - type: flag_is_set
+    flag: grate_revealed
+  output: |-
+    You are in a clearing, with a forest surrounding you on all sides. A path leads south.
+    There is a grating securely fastened into the ground.
+- hyper_edge_id: room_93
+  name: room_93
+  priority: 0
+  clique:
+    subject: player
+    verb: '@room'
+    target: eye
+    location: grating_clearing
+  output: You are in a clearing, with a forest surrounding you on all sides. A path leads south.
+- hyper_edge_id: take_94
+  name: take_94
+  priority: 5
+  clique:
+    subject: player
+    verb: take
+    target: leaves
+  when:
+  - type: flag_is_not_set
+    flag: grate_revealed
+  operators:
+  - type: FLAG
+    flag: grate_revealed
+    value: true
+  - type: TRANSFER
+    entity: grate
+    to_container: grating_clearing
+  - type: TRANSFER
+    entity: leaves
+    to_container: player
+  output: |-
+    In disturbing the pile of leaves, a grating is revealed.
+    Taken.
+- hyper_edge_id: move_95
+  name: move_95
+  priority: 5
+  clique:
+    subject: player
+    verb: move
+    target: leaves
+  when:
+  - type: flag_is_not_set
+    flag: grate_revealed
+  operators:
+  - type: FLAG
+    flag: grate_revealed
+    value: true
+  - type: TRANSFER
+    entity: grate
+    to_container: grating_clearing
+  output: |-
+    Done.
+    In disturbing the pile of leaves, a grating is revealed.
+- hyper_edge_id: move_96
+  name: move_96
+  priority: 4
+  clique:
+    subject: player
+    verb: move
+    target: leaves
+  output: Done.
+- hyper_edge_id: count_97
+  name: count_97
+  priority: 0
+  clique:
+    subject: player
+    verb: count
+    target: leaves
+  output: There are 69,105 leaves here.
+- hyper_edge_id: look_under_98
+  name: look_under_98
+  priority: 5
+  clique:
+    subject: player
+    verb: look under
+    target: leaves
+  when:
+  - type: flag_is_not_set
+    flag: grate_revealed
+  output: Underneath the pile of leaves is a grating. As you release the leaves, the grating is once again
+    concealed from view.
+- hyper_edge_id: look_under_99
+  name: look_under_99
+  priority: 0
+  clique:
+    subject: player
+    verb: look under
+    target: '*'
+  output: There is nothing but dust there.
+- hyper_edge_id: open_100
+  name: open_100
+  priority: 5
+  clique:
+    subject: player
+    verb: open
+    target: grate
+  output: The grating is locked.
+- hyper_edge_id: close_101
+  name: close_101
+  priority: 5
+  clique:
+    subject: player
+    verb: close
+    target: grate
+  output: The grating is locked.
+- hyper_edge_id: examine_102
+  name: examine_102
+  priority: 5
+  clique:
+    subject: player
+    verb: examine
+    target: grate
+  when:
+  - type: flag_is_not_set
+    flag: grate_open
+  output: The grating is closed.
+- hyper_edge_id: climb_103
+  name: climb_103
+  priority: 0
+  clique:
+    subject: player
+    verb: climb
+    target: tree
+  when:
+  - type: entity_in_room
+    entity: player
+    room: path
+  operators:
+  - type: TELEPORT
+    entity: player
+    to_anchor: up_a_tree
+  output: ''
+- hyper_edge_id: jump_104
+  name: jump_104
+  priority: 5
+  clique:
+    subject: player
+    verb: jump
+    target: '@none'
+    location: up_a_tree
+  operators:
+  - type: TELEPORT
+    entity: player
+    to_anchor: path
+  output: In a feat of unaccustomed daring, you manage to land on your feet without killing yourself.
+- hyper_edge_id: drop_105
+  name: drop_105
+  priority: 6
+  clique:
+    subject: player
+    verb: drop
+    target: nest
+    location: up_a_tree
+  when:
+  - type: entity_in_room
+    entity: nest
+    room: player
+  - type: entity_in_room
+    entity: egg
+    room: nest
+  operators:
+  - type: TRANSFER
+    entity: nest
+    to_container: path
+  - type: TRANSFER
+    entity: egg
+    to_container: null
+  - type: TRANSFER
+    entity: broken_egg
+    to_container: path
+  output: The nest falls to the ground, and the egg spills out of it, seriously damaged.
+- hyper_edge_id: drop_106
+  name: drop_106
+  priority: 6
+  clique:
+    subject: player
+    verb: drop
+    target: egg
+    location: up_a_tree
+  when:
+  - type: entity_in_room
+    entity: egg
+    room: player
+  operators:
+  - type: TRANSFER
+    entity: egg
+    to_container: null
+  - type: TRANSFER
+    entity: broken_egg
+    to_container: path
+  output: The egg falls to the ground and springs open, seriously damaged. There is a golden clockwork
+    canary nestled in the egg. It seems to have recently had a bad experience. The mountings for its jewel-like
+    eyes are empty, and its silver beak is crumpled. Through a cracked crystal window below its left wing
+    you can see the remains of intricate machinery. It is not clear what result winding it would have,
+    as the mainspring seems sprung.
+- hyper_edge_id: drop_107
+  name: drop_107
+  priority: 5
+  clique:
+    subject: player
+    verb: drop
+    target: '*'
+    location: up_a_tree
+  when:
+  - type: entity_in_room
+    entity: '@target'
+    room: player
+  operators:
+  - type: TRANSFER
+    entity: '*'
+    to_container: path
+  output: The {name} falls to the ground.
+- hyper_edge_id: open_108
+  name: open_108
+  priority: 5
+  clique:
+    subject: player
+    verb: open
+    target: egg
+  output: You have neither the tools nor the expertise.
+- hyper_edge_id: examine_109
+  name: examine_109
+  priority: 1
+  clique:
+    subject: player
+    verb: examine
+    target: '*'
+  when:
+  - type: entity_has_component
+    entity: '@target'
+    component: reach_inside
+    value: false
+  output: The {name} is closed.
+- hyper_edge_id: examine_110
+  name: examine_110
+  priority: 2
+  clique:
+    subject: player
+    verb: examine
+    target: '*'
+  when:
+  - type: entity_has_component
+    entity: '@target'
+    component: reach_inside
+    value: true
+  - type: container_empty
+    room: '@target'
+  output: The {name} is empty.
+- hyper_edge_id: examine_111
+  name: examine_111
+  priority: 1
+  clique:
+    subject: player
+    verb: examine
+    target: '*'
+  when:
+  - type: entity_has_component
+    entity: '@target'
+    component: reach_inside
+    value: true
+  output: |-
+    {inside:@fresh}
+    {inside:@inside}
+- hyper_edge_id: inside_112
+  name: inside_112
+  priority: 9
+  clique:
+    subject: player
+    verb: '@inside'
+    target: '*'
+  when:
+  - type: entity_has_component
+    entity: '@target'
+    component: fresh
+    value: true
+  output: ''
+- hyper_edge_id: inside_113
+  name: inside_113
+  priority: 0
+  clique:
+    subject: player
+    verb: '@inside'
+    target: '*'
+  output: '  A {name}'
+- hyper_edge_id: examine_114
+  name: examine_114
+  priority: 0
+  clique:
+    subject: player
+    verb: examine
+    target: white_house
+  output: The house is a beautiful colonial house which is painted white. It is clear that the owners
+    must have been extremely wealthy.
+- hyper_edge_id: open_115
+  name: open_115
+  priority: 5
+  clique:
+    subject: player
+    verb: open
+    target: white_house
+  output: I can't see how to get in from here.
+- hyper_edge_id: go_116
+  name: go_116
+  priority: 0
+  clique:
+    subject: player
+    verb: go
+    target: white_house
+  output: I can't see how to get in from here.
+- hyper_edge_id: examine_117
+  name: examine_117
+  priority: 0
+  clique:
+    subject: player
+    verb: examine
+    target: board
+  output: The boards are securely fastened.
+- hyper_edge_id: take_118
+  name: take_118
+  priority: 0
+  clique:
+    subject: player
+    verb: take
+    target: board
+  output: The boards are securely fastened.
+- hyper_edge_id: open_119
+  name: open_119
+  priority: 5
+  clique:
+    subject: player
+    verb: open
+    target: boarded_window
+  output: The windows are boarded and can't be opened.
+- hyper_edge_id: listen_120
+  name: listen_120
+  priority: 0
+  clique:
+    subject: player
+    verb: listen
+    target: forest
+  output: The pines and the hemlocks seem to be murmuring.

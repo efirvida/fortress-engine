@@ -176,8 +176,48 @@
     verb: '@scene'
     target: '*'
   output: '{here}'
-- hyper_edge_id: scene_13
-  name: scene_13
+- hyper_edge_id: fresh_13
+  name: fresh_13
+  priority: 7
+  clique:
+    subject: player
+    verb: '@fresh'
+    target: nest
+  when:
+  - type: entity_in_room
+    entity: egg
+    room: nest
+  - type: entity_has_component
+    entity: egg
+    component: fresh
+    value: true
+  - type: entity_has_component
+    entity: nest
+    component: fresh
+    value: true
+  output: |-
+    {first}
+    {inside:@fresh}
+- hyper_edge_id: scene_14
+  name: scene_14
+  priority: 7
+  clique:
+    subject: player
+    verb: '@scene'
+    target: nest
+  when:
+  - type: entity_in_room
+    entity: egg
+    room: nest
+  - type: entity_has_component
+    entity: egg
+    component: fresh
+    value: true
+  output: |-
+    {here}
+    {inside:@fresh}
+- hyper_edge_id: scene_15
+  name: scene_15
   priority: 9
   clique:
     subject: player
@@ -189,8 +229,8 @@
     component: hidden
     value: true
   output: ''
-- hyper_edge_id: scene_14
-  name: scene_14
+- hyper_edge_id: scene_16
+  name: scene_16
   priority: 8
   clique:
     subject: player
@@ -202,24 +242,24 @@
     component: fresh
     value: true
   output: ''
-- hyper_edge_id: scene_15
-  name: scene_15
+- hyper_edge_id: scene_17
+  name: scene_17
   priority: 10
   clique:
     subject: player
     verb: '@scene'
     target: kitchen_table
   output: '{inside:@fresh}'
-- hyper_edge_id: scene_16
-  name: scene_16
+- hyper_edge_id: scene_18
+  name: scene_18
   priority: 10
   clique:
     subject: player
     verb: '@scene'
     target: attic_table
   output: '{inside:@fresh}'
-- hyper_edge_id: held_17
-  name: held_17
+- hyper_edge_id: held_19
+  name: held_19
   priority: 1
   clique:
     subject: player
@@ -234,16 +274,16 @@
       A {name}
       The {name} contains:
     {inside:@held2|newest}
-- hyper_edge_id: held2_18
-  name: held2_18
+- hyper_edge_id: held2_20
+  name: held2_20
   priority: 0
   clique:
     subject: player
     verb: '@held2'
     target: '*'
   output: '    A {name}'
-- hyper_edge_id: held_19
-  name: held_19
+- hyper_edge_id: held_21
+  name: held_21
   priority: 2
   clique:
     subject: player
@@ -253,8 +293,8 @@
   - type: container_empty
     room: '@target'
   output: '  A {name}'
-- hyper_edge_id: held_20
-  name: held_20
+- hyper_edge_id: held_22
+  name: held_22
   priority: 3
   clique:
     subject: player
@@ -266,16 +306,16 @@
     component: light
     value: true
   output: '  A {name} (providing light)'
-- hyper_edge_id: held_21
-  name: held_21
+- hyper_edge_id: held_23
+  name: held_23
   priority: 0
   clique:
     subject: player
     verb: '@held'
     target: '*'
   output: '  A {name}'
-- hyper_edge_id: inventory_22
-  name: inventory_22
+- hyper_edge_id: inventory_24
+  name: inventory_24
   priority: 0
   clique:
     subject: player
@@ -284,8 +324,8 @@
   output: |-
     You are carrying:
     {carried:@held|newest}
-- hyper_edge_id: inventory_23
-  name: inventory_23
+- hyper_edge_id: inventory_25
+  name: inventory_25
   priority: 1
   clique:
     subject: player

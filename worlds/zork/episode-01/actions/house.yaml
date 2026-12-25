@@ -1,10 +1,10 @@
-- hyper_edge_id: open_58
-  name: open_58
+- hyper_edge_id: open_67
+  name: open_67
   priority: 5
   clique:
     subject: player
     verb: open
-    target: window_outside
+    target: kitchen_window
   when:
   - type: flag_is_not_set
     flag: window_open
@@ -13,21 +13,21 @@
     flag: window_open
     value: true
   output: With great effort, you open the window far enough to allow entry.
-- hyper_edge_id: open_59
-  name: open_59
+- hyper_edge_id: open_68
+  name: open_68
   priority: 4
   clique:
     subject: player
     verb: open
-    target: window_outside
+    target: kitchen_window
   output: Too late for that.
-- hyper_edge_id: close_60
-  name: close_60
+- hyper_edge_id: close_69
+  name: close_69
   priority: 5
   clique:
     subject: player
     verb: close
-    target: window_outside
+    target: kitchen_window
   when:
   - type: flag_is_set
     flag: window_open
@@ -36,62 +36,16 @@
     flag: window_open
     value: false
   output: The window closes (more easily than it opened).
-- hyper_edge_id: close_61
-  name: close_61
+- hyper_edge_id: close_70
+  name: close_70
   priority: 4
   clique:
     subject: player
     verb: close
-    target: window_outside
+    target: kitchen_window
   output: Too late for that.
-- hyper_edge_id: open_62
-  name: open_62
-  priority: 5
-  clique:
-    subject: player
-    verb: open
-    target: window_inside
-  when:
-  - type: flag_is_not_set
-    flag: window_open
-  operators:
-  - type: FLAG
-    flag: window_open
-    value: true
-  output: With great effort, you open the window far enough to allow entry.
-- hyper_edge_id: open_63
-  name: open_63
-  priority: 4
-  clique:
-    subject: player
-    verb: open
-    target: window_inside
-  output: Too late for that.
-- hyper_edge_id: close_64
-  name: close_64
-  priority: 5
-  clique:
-    subject: player
-    verb: close
-    target: window_inside
-  when:
-  - type: flag_is_set
-    flag: window_open
-  operators:
-  - type: FLAG
-    flag: window_open
-    value: false
-  output: The window closes (more easily than it opened).
-- hyper_edge_id: close_65
-  name: close_65
-  priority: 4
-  clique:
-    subject: player
-    verb: close
-    target: window_inside
-  output: Too late for that.
-- hyper_edge_id: move_66
-  name: move_66
+- hyper_edge_id: move_71
+  name: move_71
   priority: 1
   clique:
     subject: player
@@ -109,16 +63,16 @@
     to_container: living_room
   output: With a great effort, the rug is moved to one side of the room, revealing the dusty cover of
     a closed trap door.
-- hyper_edge_id: move_67
-  name: move_67
+- hyper_edge_id: move_72
+  name: move_72
   priority: 0
   clique:
     subject: player
     verb: move
     target: rug
   output: Having moved the carpet previously, you find it impossible to move it again.
-- hyper_edge_id: open_68
-  name: open_68
+- hyper_edge_id: open_73
+  name: open_73
   priority: 5
   clique:
     subject: player
@@ -132,16 +86,16 @@
     flag: trap_open
     value: true
   output: The door reluctantly opens to reveal a rickety staircase descending into darkness.
-- hyper_edge_id: open_69
-  name: open_69
+- hyper_edge_id: open_74
+  name: open_74
   priority: 4
   clique:
     subject: player
     verb: open
     target: trap_door
   output: Too late for that.
-- hyper_edge_id: close_70
-  name: close_70
+- hyper_edge_id: close_75
+  name: close_75
   priority: 5
   clique:
     subject: player
@@ -155,8 +109,8 @@
     flag: trap_open
     value: false
   output: The door swings shut and closes.
-- hyper_edge_id: open_71
-  name: open_71
+- hyper_edge_id: open_76
+  name: open_76
   priority: 5
   clique:
     subject: player
@@ -166,8 +120,8 @@
   - type: flag_is_not_set
     flag: trap_open
   output: The door is locked from above.
-- hyper_edge_id: tick_72
-  name: tick_72
+- hyper_edge_id: tick_77
+  name: tick_77
   priority: 60
   clique:
     verb: '@tick'

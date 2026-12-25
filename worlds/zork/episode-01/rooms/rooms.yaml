@@ -3,6 +3,9 @@
   name: West of House
   components:
     description: You are standing in an open field west of a white house, with a boarded front door.
+    has_white_house: true
+    has_board: true
+    has_forest: true
     seen: true
   spatial_anchor: null
 - entity_id: north_of_house
@@ -11,6 +14,10 @@
   components:
     description: You are facing the north side of a white house. There is no door here, and all the windows
       are boarded up. To the north a narrow path winds through the trees.
+    has_boarded_window: true
+    has_board: true
+    has_white_house: true
+    has_forest: true
     seen: false
   spatial_anchor: null
 - entity_id: south_of_house
@@ -19,6 +26,10 @@
   components:
     description: You are facing the south side of a white house. There is no door here, and all the windows
       are boarded.
+    has_boarded_window: true
+    has_board: true
+    has_white_house: true
+    has_forest: true
     seen: false
   spatial_anchor: null
 - entity_id: east_of_house
@@ -26,6 +37,9 @@
   name: Behind House
   components:
     description: ''
+    has_white_house: true
+    has_kitchen_window: true
+    has_forest: true
     seen: false
   spatial_anchor: null
 - entity_id: forest_1
@@ -33,6 +47,9 @@
   name: Forest
   components:
     description: This is a forest, with trees in all directions. To the east, there appears to be sunlight.
+    has_tree: true
+    has_white_house: true
+    has_forest: true
     seen: false
   spatial_anchor: null
 - entity_id: forest_2
@@ -40,6 +57,9 @@
   name: Forest
   components:
     description: This is a dimly lit forest, with large trees all around.
+    has_tree: true
+    has_white_house: true
+    has_forest: true
     seen: false
   spatial_anchor: null
 - entity_id: forest_3
@@ -47,6 +67,9 @@
   name: Forest
   components:
     description: This is a dimly lit forest, with large trees all around.
+    has_tree: true
+    has_white_house: true
+    has_forest: true
     seen: false
   spatial_anchor: null
 - entity_id: mountains
@@ -54,6 +77,8 @@
   name: Forest
   components:
     description: The forest thins out, revealing impassable mountains.
+    has_tree: true
+    has_white_house: true
     seen: false
   spatial_anchor: null
 - entity_id: path
@@ -62,6 +87,9 @@
   components:
     description: This is a path winding through a dimly lit forest. The path heads north-south here. One
       particularly large tree with some low branches stands at the edge of the path.
+    has_tree: true
+    has_white_house: true
+    has_forest: true
     seen: false
   spatial_anchor: null
 - entity_id: up_a_tree
@@ -70,13 +98,17 @@
   components:
     description: You are about 10 feet above the ground nestled among some large branches. The nearest
       branch above you is above your reach.
+    has_tree: true
+    has_forest: true
+    has_white_house: true
     seen: false
   spatial_anchor: null
 - entity_id: grating_clearing
   type: room
   name: Clearing
   components:
-    description: You are in a clearing, with a forest surrounding you on all sides. A path leads south.
+    description: ''
+    has_white_house: true
     seen: false
   spatial_anchor: null
 - entity_id: clearing
@@ -85,6 +117,41 @@
   components:
     description: You are in a small clearing in a well marked forest path that extends to the east and
       west.
+    has_tree: true
+    has_white_house: true
+    has_forest: true
+    seen: false
+  spatial_anchor: null
+- entity_id: canyon_view
+  type: room
+  name: Canyon View
+  components:
+    description: You are at the top of the Great Canyon on its west wall. From here there is a marvelous
+      view of the canyon and parts of the Frigid River upstream. Across the canyon, the walls of the White
+      Cliffs join the mighty ramparts of the Flathead Mountains to the east. Following the Canyon upstream
+      to the north, Aragain Falls may be seen, complete with rainbow. The mighty Frigid River flows out
+      from a great dark cavern. To the west and south can be seen an immense forest, stretching for miles
+      around. A path leads northwest. It is possible to climb down into the canyon from here.
+    has_climbable_cliff: true
+    seen: false
+  spatial_anchor: null
+- entity_id: cliff_middle
+  type: room
+  name: Rocky Ledge
+  components:
+    description: You are on a ledge about halfway up the wall of the river canyon. You can see from here
+      that the main flow from Aragain Falls twists along a passage which it is impossible for you to enter.
+      Below you is the canyon bottom. Above you is more cliff, which appears climbable.
+    has_climbable_cliff: true
+    seen: false
+  spatial_anchor: null
+- entity_id: canyon_bottom
+  type: room
+  name: Canyon Bottom
+  components:
+    description: You are beneath the walls of the river canyon which may be climbable here. The lesser
+      part of the runoff of Aragain Falls flows by below. To the north is a narrow path.
+    has_climbable_cliff: true
     seen: false
   spatial_anchor: null
 - entity_id: kitchen
@@ -92,6 +159,7 @@
   name: Kitchen
   components:
     description: ''
+    has_kitchen_window: true
     seen: false
   spatial_anchor: null
 - entity_id: attic

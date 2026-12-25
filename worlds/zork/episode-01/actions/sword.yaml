@@ -1,5 +1,5 @@
-- hyper_edge_id: tick_84
-  name: tick_84
+- hyper_edge_id: tick_89
+  name: tick_89
   priority: 10
   clique:
     verb: '@tick'
@@ -20,8 +20,8 @@
     flag: glow_faint
     value: false
   output: Your sword has begun to glow very brightly.
-- hyper_edge_id: tick_85
-  name: tick_85
+- hyper_edge_id: tick_90
+  name: tick_90
   priority: 10
   clique:
     verb: '@tick'

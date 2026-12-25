@@ -322,6 +322,11 @@
   passage_name: up
   requires_flag: never
   refusal: There is no tree here suitable for climbing.
+- macro_edge_id: clearing_east
+  from_anchor: clearing
+  to_anchor: canyon_view
+  direction: unidirectional
+  passage_name: east
 - macro_edge_id: clearing_north
   from_anchor: clearing
   to_anchor: forest_2
@@ -337,6 +342,48 @@
   to_anchor: east_of_house
   direction: unidirectional
   passage_name: west
+- macro_edge_id: canyon_view_east
+  from_anchor: canyon_view
+  to_anchor: cliff_middle
+  direction: unidirectional
+  passage_name: east
+- macro_edge_id: canyon_view_down
+  from_anchor: canyon_view
+  to_anchor: cliff_middle
+  direction: unidirectional
+  passage_name: down
+- macro_edge_id: canyon_view_nw
+  from_anchor: canyon_view
+  to_anchor: clearing
+  direction: unidirectional
+  passage_name: nw
+- macro_edge_id: canyon_view_west
+  from_anchor: canyon_view
+  to_anchor: forest_3
+  direction: unidirectional
+  passage_name: west
+- macro_edge_id: canyon_view_south
+  from_anchor: canyon_view
+  to_anchor: canyon_view
+  direction: unidirectional
+  passage_name: south
+  requires_flag: never
+  refusal: Storm-tossed trees block your way.
+- macro_edge_id: cliff_middle_up
+  from_anchor: cliff_middle
+  to_anchor: canyon_view
+  direction: unidirectional
+  passage_name: up
+- macro_edge_id: cliff_middle_down
+  from_anchor: cliff_middle
+  to_anchor: canyon_bottom
+  direction: unidirectional
+  passage_name: down
+- macro_edge_id: canyon_bottom_up
+  from_anchor: canyon_bottom
+  to_anchor: cliff_middle
+  direction: unidirectional
+  passage_name: up
 - macro_edge_id: kitchen_east
   from_anchor: kitchen
   to_anchor: east_of_house

@@ -1,3 +1,82 @@
+- entity_id: leaves
+  type: thing
+  name: pile of leaves
+  components:
+    aliases:
+    - leaves leaf pile
+    takeable: true
+    here: On the ground is a pile of leaves.
+    fresh: false
+    weight: 25
+  spatial_anchor: grating_clearing
+- entity_id: nest
+  type: thing
+  name: bird's nest
+  components:
+    aliases:
+    - birds nest
+    takeable: true
+    here: There is a bird's nest here.
+    first: Beside you on the branch is a small bird's nest.
+    fresh: true
+    reach_inside: true
+    opens: false
+  spatial_anchor: up_a_tree
+- entity_id: egg
+  type: thing
+  name: jewel-encrusted egg
+  components:
+    aliases:
+    - birds encrusted jeweled egg treasure
+    takeable: true
+    here: There is a jewel-encrusted egg here.
+    first: In the bird's nest is a large egg encrusted with precious jewels, apparently scavenged by a
+      childless songbird. The egg is covered with fine gold inlay, and ornamented in lapis lazuli and
+      mother-of-pearl. Unlike most eggs, this one is hinged and closed with a delicate looking clasp.
+      The egg appears extremely fragile.
+    fresh: true
+    reach_inside: false
+    opens: false
+  spatial_anchor: nest
+- entity_id: canary
+  type: thing
+  name: golden clockwork canary
+  components:
+    aliases:
+    - clockwork gold golden canary treasure
+    takeable: true
+    here: There is a golden clockwork canary here.
+    first: There is a golden clockwork canary nestled in the egg. It has ruby eyes and a silver beak.
+      Through a crystal window below its left wing you can see intricate machinery inside. It appears
+      to have wound down.
+    fresh: true
+  spatial_anchor: egg
+- entity_id: broken_egg
+  type: thing
+  name: broken jewel-encrusted egg
+  components:
+    aliases:
+    - broken birds encrusted jewel egg treasure
+    takeable: true
+    here: There is a somewhat ruined egg here.
+    fresh: false
+    reach_inside: true
+    opens: false
+  spatial_anchor: null
+- entity_id: broken_canary
+  type: thing
+  name: broken clockwork canary
+  components:
+    aliases:
+    - broken clockwork gold golden canary treasure
+    takeable: true
+    here: There is a broken clockwork canary here.
+    first: There is a golden clockwork canary nestled in the egg. It seems to have recently had a bad
+      experience. The mountings for its jewel-like eyes are empty, and its silver beak is crumpled. Through
+      a cracked crystal window below its left wing you can see the remains of intricate machinery. It
+      is not clear what result winding it would have, as the mainspring seems sprung.
+    fresh: true
+  spatial_anchor: broken_egg
 - entity_id: mailbox
   type: thing
   name: small mailbox
@@ -228,7 +307,67 @@
     hidden: true
     fresh: false
   spatial_anchor: cellar
-- entity_id: window_outside
+- entity_id: white_house
+  type: thing
+  name: white house
+  components:
+    aliases:
+    - white beauti coloni house
+    takeable: false
+    here: There is a white house here.
+    portable: false
+    hidden: true
+    fresh: false
+  spatial_anchor: west_of_house
+- entity_id: board
+  type: thing
+  name: board
+  components:
+    aliases:
+    - boards board
+    takeable: false
+    here: There is a board here.
+    portable: false
+    hidden: true
+    fresh: false
+  spatial_anchor: west_of_house
+- entity_id: forest
+  type: thing
+  name: forest
+  components:
+    aliases:
+    - forest trees pines hemlocks
+    takeable: false
+    here: There is a forest here.
+    portable: false
+    hidden: true
+    fresh: false
+  spatial_anchor: west_of_house
+- entity_id: tree
+  type: thing
+  name: tree
+  components:
+    aliases:
+    - large storm tree branch
+    takeable: false
+    here: There is a tree here.
+    portable: false
+    hidden: true
+    fresh: false
+  spatial_anchor: null
+- entity_id: boarded_window
+  type: thing
+  name: boarded window
+  components:
+    aliases:
+    - boarded window
+    takeable: false
+    here: There is a boarded window here.
+    portable: false
+    hidden: true
+    fresh: false
+  spatial_anchor: null
+- entity_id: kitchen_window
   type: thing
   name: kitchen window
   components:
@@ -239,16 +378,28 @@
     portable: false
     hidden: true
     fresh: false
-  spatial_anchor: east_of_house
-- entity_id: window_inside
+  spatial_anchor: null
+- entity_id: climbable_cliff
   type: thing
-  name: kitchen window
+  name: cliff
   components:
     aliases:
-    - kitchen small window
+    - rocky sheer wall cliff walls ledge
     takeable: false
-    here: There is a kitchen window here.
+    here: There is a cliff here.
     portable: false
     hidden: true
     fresh: false
-  spatial_anchor: kitchen
+  spatial_anchor: null
+- entity_id: grate
+  type: thing
+  name: grating
+  components:
+    aliases:
+    - grate grating
+    takeable: false
+    here: There is a grating here.
+    portable: false
+    hidden: true
+    fresh: false
+  spatial_anchor: null
