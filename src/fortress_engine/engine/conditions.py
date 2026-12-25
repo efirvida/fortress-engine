@@ -24,6 +24,7 @@ CONDITION_PARAMS: dict[str, tuple[str, ...]] = {
     "entity_not_in_room": ("entity", "room"),
     "entity_dead": ("entity",),
     "container_empty": ("room",),
+    "container_has_none": ("room", "component", "value"),
     "is_dark": ("room",),
     "flag_is_set": ("flag",),
     "flag_is_not_set": ("flag",),
@@ -93,6 +94,13 @@ def holds(
     }
     if kind == "container_empty":
         return not state.get_entities_in_container(str(params.get("room")))
+    if kind == "container_has_none":
+        kind_of = params.get("component"), params.get("value")
+        wanted = has_component("@held", *kind_of)
+        return kind_of[0] is not None and not any(
+            holds(wanted, state, {"@held": held.entity_id})
+            for held in state.get_entities_in_container(str(params.get("room")))
+        )
     if kind == "is_dark":
         return state.is_dark(params.get("room"))
     entity = state.entities.get(params.get("entity"))
