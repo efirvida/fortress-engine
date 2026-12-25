@@ -416,7 +416,8 @@ class ClassicParser(ParserInterface):
         and a thing in sight called like a verb is still a thing.
         """
         verb, _ = self._split_verb(tokens)
-        if verb not in self._verb_map or verb in self._speech_verbs:
+        known = verb in self._verb_map or tokens[0] in self._directions
+        if not known or verb in self._speech_verbs:
             return None
         for at, word in enumerate(tokens[1:-1], start=1):
             if word in self._speech_markers:
@@ -424,6 +425,10 @@ class ClassicParser(ParserInterface):
             if word not in self._conjunctions:
                 continue
             after = tokens[at + 1:]
+            if after[0] in self._directions:
+                if len(after) == 1 or after[1] in self._conjunctions:
+                    return at
+                continue
             if self._split_verb(after)[0] not in self._verb_map:
                 continue
             ends = (i for i, w in enumerate(after) if w in self._conjunctions)

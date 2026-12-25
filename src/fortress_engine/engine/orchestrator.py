@@ -494,6 +494,8 @@ class TurnOrchestrator:
             if state.get_flag(self._defeat_flag):
                 break
         self._about = None
+        if parsed.problems or self._unfinished is not None:
+            self._interrupted = True  # whatever was answered, it was not done
         resolved = [passes for passes in results if passes is not None]
         if not resolved:
             self._end_turn(actions_resolved=0)
