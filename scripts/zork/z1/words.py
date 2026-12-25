@@ -28,7 +28,7 @@ for v_,t_,also_ in (
  ('zork','At your service!',[]),
  ('walk around','Use compass directions for movement.',['go around']),
 ): word(v_,t_,also=also_)
-word('verbose','Maximum verbosity.',free=True); word('brief','Brief descriptions.',free=True); word('superbrief','Superbrief descriptions.',free=True,also=['super'])
+for v_,t_,also_ in (('verbose','Maximum verbosity.',[]),('brief','Brief descriptions.',[]),('superbrief','Superbrief descriptions.',['super'])): word(v_,t_,ops=[setf('wordy',v_)],free=True,also=also_)
 word('version','ZORK I: The Great Underground Empire\nAn adaptation of the interactive fiction whose source code was published under the MIT licence. Not an official product.',free=True)
 about('follow',"You're nuts!"); about('walk around','Use compass directions for movement.')
 for v_,t_,also_ in (

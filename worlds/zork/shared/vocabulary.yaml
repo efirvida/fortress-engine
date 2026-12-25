@@ -306,6 +306,8 @@ verbs:
   - enter
   - climb through
   - go in
+  - go into
+  - walk into
   climb on:
   - take on
   - sit on
@@ -332,6 +334,7 @@ verbs:
   - look with
   - examine in
   - examine on
+  - look into
   climb in: []
   hide: []
   knock down: []
@@ -344,6 +347,13 @@ verbs:
   - go down
   - walk down
   - run down
+  give me:
+  - bring me
+  - hand me
+  - get me
+  - fetch me
+  - offer me
+  blow up: []
 stopwords:
 - the
 - a
@@ -352,6 +362,7 @@ prepositions:
   instrument:
   - with
   - using
+  - through
   recipient:
   - in
   - into
@@ -362,6 +373,7 @@ prepositions:
   - at
   - from
   - out of
+  - under
 speech_markers: []
 speech_verbs: []
 movement_verbs:
@@ -399,6 +411,8 @@ except_words:
 pronouns:
 - it
 - them
+- him
+- her
 repeat_words:
 - again
 - g
@@ -441,6 +455,7 @@ directions:
   out:
   - exit
   - leave
+  cross: []
 messages:
   system_message.undo_offered: (Type {undo} to go back one turn.)
   system_message.farewell: Goodbye.
@@ -509,3 +524,9 @@ messages:
     {places}
   system_message.passage_opened: Opened.
   system_message.progress: You have been in {visited} of {total} places.
+address_marks:
+- ','
+address_verbs:
+  tell:
+  - to
+  - '"'

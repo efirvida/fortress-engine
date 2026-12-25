@@ -196,6 +196,8 @@ rule('@tick','You have moved into a dark place.',when=[came,DARK],p=70)
 rule('@tick',BLACK,when=[came,DARK],ops=[eye],p=52)
 rule('@tick',FULL,when=[came,has('@anchor','maze',True)],ops=[eye],p=51)
 rule('@tick',FULL,when=[came,has('@anchor','seen',False)],ops=[eye,chg('@anchor','seen',False,True)],p=51)
+rule('@tick',NAME,when=[came,{'type':'flag_compare','flag':'wordy','op':'eq','value':'superbrief'}],ops=[eye],p=51.5)
+rule('@tick',FULL,when=[came,{'type':'flag_compare','flag':'wordy','op':'eq','value':'verbose'}],ops=[eye],p=50.5)
 rule('@tick',NAME+THINGS,when=[came],ops=[eye],p=50)
 filled={'type':'container_empty','room':'@target'}
 ALLNEW={'type':'container_has_none','room':'@target','component':'fresh','value':False}
@@ -254,7 +256,7 @@ rule('take','The water slips through your fingers.','water',[isin('water','bottl
 rule('take','The trophy case is securely fastened to the wall.','trophy_case')
 rule('take','The rug is extremely heavy and cannot be carried.','rug')
 rule('drop','Dropped.','*',[isin('@target','player')],[mv('*','@anchor')])
-rule('drop',"You don't have the {name}.",'*',p=-1)
+rule('drop',"You don't have the {name}.",'*',p=-1,free=True)
 rule('put','Done.','*',[has('@context','reach_inside',True)],[mv('*','@context')],context='*',refusal="There's no room.")
 rule('put',"You can't do that.",'*',context='*',p=-2)
 rule('put',"The {said_context} isn't open.",'*',[has('@context','opens',True)],context='*',p=-1)
@@ -268,7 +270,7 @@ rule('open','You must tell me how to do that to a {name}.','*',p=-1)
 rule('@a','a {name}','*')
 rule('open','Opening the brown sack reveals a clove of garlic, and a lunch.','sandwich_bag',[has('sandwich_bag','reach_inside',False),isin('garlic','sandwich_bag'),isin('lunch','sandwich_bag')],[op],p=2)
 rule('open','Opening the brown sack reveals a clove of garlic, and a lunch.','sandwich_bag',[has('sandwich_bag','reach_inside',False),isin('garlic','sandwich_bag'),isin('lunch','sandwich_bag'),has('@target','fresh',True)],[op,chg('*','fresh',True,False)],p=6)
-rule('put',"You don't have the {name}.",'*',[notin('@target','player'),has('@context','reach_inside',True)],context='*',p=3)
+rule('put',"You don't have the {name}.",'*',[notin('@target','player'),has('@context','reach_inside',True)],context='*',p=3,free=True)
 rule('close','Closed.','*',[has('@target','opens',True),has('@target','reach_inside',True)],[chg('*','reach_inside',True,False)],p=1)
 rule('close','It is already closed.','*',[has('@target','opens',True)])
 rule('close','You must tell me how to do that to a {name}.','*',p=-1)
@@ -562,9 +564,9 @@ for v,t in START.items():
         s_=t.replace('{name}',WNAME[w_])
         rule('@tick',s_+' and eats it hungrily. Poor troll, he dies from an internal hemorrhage and his carcass disappears in a sinister black fog.',when=[eq('given',WNAME[w_]),eq('how',v),eq('gift',1)],ops=[mv(w_,None),mv('axe','troll_room'),mv(T_,None),setf('troll_flag'),setf('given',False)],p=29)
         rule('@tick',s_+f' and, being for the moment sated, throws it back. Fortunately, the troll has poor control, and the {WNAME[w_]} falls to the floor. He does not look pleased.',when=[eq('given',WNAME[w_]),eq('how',v)],ops=[setf('given',False),setf('troll_angry')],p=28)
-    rule(v,"You don't have the {name}.",'*',p=-1,context='*')
+    rule(v,"You don't have the {name}.",'*',p=-1,context='*',free=True)
 pick('hello',["Hello.","Good day.","Nice weather we've been having lately.","Goodbye."],'@none')
-for v_ in ('give','drop','throw','put'): rule(v_,"You don't have that!",'@absent',p=9,free=True)
+for v_ in ('give','drop','throw','put','wave','turn off'): rule(v_,"You don't have that!",'@absent',p=9,free=True)
 rule('throw',"(at the you)\nYou don't have that!",'@absent',p=10,free=True,context='@none')
 ACTORS=('troll','cyclops','thief')
 rule('hello','It\'s a well known fact that only schizophrenics say "Hello" to a {name}.','*',p=-1)
@@ -685,7 +687,7 @@ ENGLISH={'error_output.'+k:v for k,v in {
  'needs_target':'What do you want to {verb}?','riddle':'{question}','riddle_rejected':'{question}','no_repository':'Games cannot be saved here.','save_failed':'The game could not be saved: {reason}','load_failed':'The game could not be restored: {reason}','save_incompatible':'That game was saved with another version of the world.','invalid_protagonist':'There is nobody called {name}.','nothing_to_move':"There's nothing here you can take.",'ambiguous':'Which do you mean: {candidates}?',
  'nothing_to_undo':'There is nothing to undo.','no_hint':'There is no hint for this moment.','no_saves':'There are no saved games.','saves_unreadable':'The saved games cannot be read.','invalid_slot':'There is no such slot.','missing_slot':'There is no game in slot {slot}.'}.items()}
 ENGLISH.update({'system_message.'+k:v for k,v in {'game_saved':'Ok. (Slot {slot}.)','game_loaded':'Ok. (Slot {slot}.)','turn_undone':'Undone: "{command}".','save_slot':'Slot {slot}: {episode_name}, turn {turn_number} ({date}).','save_slot_outdated':'Slot {slot}: made with another version of the world; it cannot be restored.','protagonist_switched':'You are now {name}.','party_active':'You are {name}, in {location_name}.','party_member':'{name} is in {location_name}.','protagonists_listed':'Party: {names}.\n{places}','passage_opened':'Opened.','progress':'You have been in {visited} of {total} places.'}.items()})
-w('shared/vocabulary.yaml',{'language':'en','verbs':VERBS,'stopwords':['the','a','an'],'prepositions':{'instrument':['with','using'],'recipient':['in','into','inside','on','onto','to','at','from','out of']},'speech_markers':[],'speech_verbs':[],'movement_verbs':['go','climb'],'carried_first_verbs':['give','drop','put','throw'],'system_commands':{'wait':[],'inventory':[],'group':[],'switch':[],'hint':[],'save':['save'],'load':['restore','load'],'saves':['saves'],'quit':['quit','q'],'undo':['undo']},'conjunctions':['and',','],'except_words':['but','except'],'pronouns':['it','them'],'repeat_words':['again','g'],'order_separators':['then','.'],'all_words':['all','everything'],
+w('shared/vocabulary.yaml',{'language':'en','verbs':VERBS,'stopwords':['the','a','an'],'prepositions':{'instrument':['with','using'],'recipient':['in','into','inside','on','onto','to','at','from','out of']},'speech_markers':[],'speech_verbs':[],'movement_verbs':['go','climb'],'carried_first_verbs':['give','drop','put','throw'],'system_commands':{'wait':[],'inventory':[],'group':[],'switch':[],'hint':[],'save':['save'],'load':['restore','load'],'saves':['saves'],'quit':['quit','q'],'undo':['undo']},'conjunctions':['and',','],'except_words':['but','except'],'pronouns':['it','them','him','her'],'repeat_words':['again','g'],'order_separators':['then','.'],'all_words':['all','everything'],
  'directions':{'land':[],'north':['n'],'south':['s'],'east':['e'],'west':['w'],'ne':['northeast'],'nw':['northwest'],'se':['southeast'],'sw':['southwest'],'up':['u','climb up','go up','walk up'],'down':['d','climb down','go down','walk down'],'in':['enter'],'out':['exit','leave']},
  'messages':{'system_message.undo_offered':'(Type {undo} to go back one turn.)','system_message.farewell':'Goodbye.','error_output.no_room':"There's no room.",'error_output.not_in_scope':"You can't see any {phrase} here!",'error_output.unknown_verb':'I don\'t know the word "{phrase}".','error_output.empty':'I beg your pardon?','error_output.needs_instrument':'What do you want to {verb} the {target} with?','error_output.wrong_instrument':"You don't have the {instrument}.",'error_output.too_heavy':'Your load is too heavy.','error_output.inside_itself':'How can you do that?',**ENGLISH}})
 print(len(rooms),'rooms',len(ways),'exits',len(objs),'things',len(rules),'rules')

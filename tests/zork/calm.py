@@ -40,7 +40,7 @@ WALKS = {
         take wrench,drop sword,s,s,turn bolt with wrench,s,look,wait,d,
         look,wait,wait,wait,u,look,ne,e,turn bolt with wrench,s,look,d,
         look,wait,wait,wait,look,w,u,nw"""),
-    "the temple": (1, 2, """
+    "the temple": (1, 1, """
         e,e,se,read engravings,examine engravings,e,look,tie rope to sword,
         tie sword to railing,tie rope to railing,tie rope to railing,look,
         take rope,untie rope,untie rope,drop rope,take rope,d,examine railing,

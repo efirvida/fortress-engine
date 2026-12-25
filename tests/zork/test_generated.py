@@ -5,7 +5,7 @@ import sys
 
 from tests.zork.test_white_house import WORLD
 
-BUILD = WORLD.parents[1] / "scripts" / "zork" / "z1" / "build.py"
+BUILD = WORLD.parents[1] / "scripts" / "zork" / "build.py"
 
 
 def files(folder):

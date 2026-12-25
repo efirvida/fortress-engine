@@ -159,9 +159,9 @@ fortress-engine run my-world
 fortress-engine test my-world --walkthrough my-world/walkthrough.txt
 ```
 
-`worlds/zork/` is Zork I, in English: 110 rooms compared order by order with the original
-(`docs/16-zork-port.md`). It is an adaptation of the source published under the MIT
-licence, not an official product.
+`worlds/zork/` is Zork I and II as one adventure, in English: almost 200 rooms compared
+order by order with the originals (`docs/16-zork-port.md`). It is an adaptation of the
+source published under the MIT licence, not an official product.
 
 `worlds/la_mina/` is a short game whose YAML files explain themselves: darkness, a
 lamp that burns out, a chest, a cart that fills up. `worlds/el_faro/` shows two
@@ -184,7 +184,7 @@ fortress-engine/
 │   └── stdlib/            # ready-made actions a world can import (data)
 ├── worlds/
 │   ├── fortaleza/         # the original game, Parts I and II
-│   ├── zork/              # Zork I, written by scripts/zork
+│   ├── zork/              # Zork I and II, written by scripts/zork
 │   ├── la_mina/           # a short, commented world to learn from
 │   └── el_faro/           # a small world with two protagonists
 ├── tests/                 # pytest suite

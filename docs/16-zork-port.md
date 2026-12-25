@@ -2,7 +2,7 @@
 
 **Para qué.** Comprobar que el motor no está escrito a la medida de Fortaleza. Los tres Zork serán un mundo, `worlds/zork`, con tres episodios.
 
-**Estado.** Zork I está completo: se termina con los 350 puntos y responde como el original en los recorridos comparados. Un jugador aislado, que solo tenía la terminal, lo terminó con 350 puntos en 956 movimientos. Zork II y III están por hacer.
+**Estado.** Zork I está completo: se termina con los 350 puntos y responde como el original en los recorridos comparados. Un jugador aislado, que solo tenía la terminal, lo terminó con 350 puntos en 956 movimientos. Zork II está completo: se termina con los 400 puntos y, sin el Mago, responde como el original orden a orden de principio a fin. Un jugador aislado lo terminó en la terminal con 400 puntos en 775 movimientos, aunque reconoció el juego. Al acabar el primero empieza el segundo. Zork III está por hacer.
 
 ## Fuentes y licencia
 
@@ -14,13 +14,14 @@
 
 ## Cómo se escribe el mundo
 
-`worlds/zork` no se edita a mano: lo escribe `scripts/zork/z1/build.py`, que toma los lugares, objetos y textos del código publicado (`scripts/zork/zil/`) y añade las reglas, escritas una a una. `tests/zork/test_generated.py` comprueba que el YAML del repositorio es justo ese.
+`worlds/zork` no se edita a mano: lo escribe `scripts/zork/build.py`, que llama al generador de cada juego (`z1/`, `z2/`). Lo que comparten los tres está en `common.py` y `talk.py`. Cada generador toma los lugares, objetos y textos del código publicado (`scripts/zork/zil/`) y añade las reglas, escritas una a una; en Zork II, un fichero por zona. `tests/zork/test_generated.py` comprueba que el YAML del repositorio es justo ese.
 
 Las pruebas comparan orden a orden:
 
 - `test_walkthrough.py`: la partida entera, en los dos juegos.
 - `test_calm.py`: treinta paseos por todas las zonas, sin trol ni ladrón.
-- `test_troll.py` y `test_maze.py`: peleas y laberinto, con semillas en que los dos juegos tienen la misma suerte. Si el mundo cambia cuántas veces tira los dados hay que buscarlas otra vez (`python -m tests.zork.find_fights`).
+- `test_troll.py` y `test_maze.py`: peleas y laberinto, con semillas en que los dos juegos tienen la misma suerte. Si el mundo cambia cuántas veces tira los dados hay que buscarlas otra vez (`python -m tests.zork.find_fights`, `python -m tests.zork.calm`).
+- `test_zork2.py`: la partida entera de Zork II (`WALK`), unas cincuenta escenas sueltas (`SCENES`), los doce hechizos y lo que dice el Mago. En las comparaciones el Mago está quieto en los dos juegos, porque todo lo suyo es azar. `python -m tests.zork.zork2 [escena]` enseña las diferencias.
 
 ## En qué difiere del original
 
@@ -30,7 +31,9 @@ Las pruebas comparan orden a orden:
 - El ladrón no pasea por el embalse vacío, y el espejo no le afecta.
 - `put X on Y` responde como `put X in Y`; no se entiende `give troll sword`, sin `to`.
 - El original dice que no conoce una palabra; aquí, si es el nombre de una cosa, que no se ve.
-- `verbose`, `brief` y `superbrief` responden pero no cambian nada, y no hay `restart` ni `script`. Falta también un verbo del original, a propósito: `rape`.
+- No hay `restart` ni `script`. Falta también un verbo del original, a propósito: `rape`.
+- **Zork II, a propósito**: al mirar dentro de una esfera se ve lo que hay donde está la siguiente, que es lo que manda el código publicado. En el juego compilado que se vendió siempre se ve oscuridad, por un error al compilarlo.
+- Zork II: el globo puede posarse un turno después que en el original, y las cosas que se encogen o crecen con uno pueden listarse en otro orden.
 - `undo`, `saves` y las tres ranuras para guardar son del motor.
 
 ## Reglas del trabajo
@@ -79,7 +82,7 @@ Cada juego tiene entre 86 y 110 lugares, entre 121 y 147 objetos y unas 200 ruti
 
 1. **Casa blanca**: del buzón al sótano. Hecho.
 2. **Zork I completo**: azar, trol, ladrón, tesoros, puntos y bote. Hecho.
-3. **Zork II**: mago, robot, cubo y globo.
+3. **Zork II**: mago, robot, cubo y globo. Hecho.
 4. **Zork III**: reglas propias y final.
 
 Cada paso se sube con sus pruebas y con la cobertura por encima del 99 %.
