@@ -4,6 +4,7 @@
 
 - Operators accept `@target`, `@context` and `@instrument`, the things the command
   names, in any field that holds an entity; conditions accept `@instrument` too.
+- In `@tick` rules, operators accept `@subject_anchor`: the place where whoever acts is.
 - The condition `container_has_none` asks whether anything in a place has a component
   with a value.
 - Worlds load several times faster where PyYAML has its C loader.
