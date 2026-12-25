@@ -211,6 +211,8 @@ def _action_problems(he: HyperEdge, known: set[str]) -> Iterator[str]:
                 yield f"{label} is a {TICK} rule: it cannot have '{field}'"
     elif he.clique.verb.startswith(RULE_MARK) and he.operators:
         yield f"{label} is a {he.clique.verb} rule: it cannot have operators"
+    if he.clique.verb.startswith(RULE_MARK) and not he.time_passes:
+        yield f"{label} is a {he.clique.verb} rule: it cannot have 'time_passes'"
     named = {
         role
         for role, who in (

@@ -169,6 +169,8 @@ class HyperEdge:
         operators: List of operator dicts executed when the edge fires.
         output: Narration text emitted after operator execution.
         when: Further conditions, in the language goals use.
+        time_passes: Whether the rules of the turn run after it; ``False``
+            for what only answers, like a question back.
     """
 
     hyper_edge_id: str
@@ -178,6 +180,7 @@ class HyperEdge:
     operators: list[dict[str, Any]] = field(default_factory=list)
     output: str | None = None
     when: list[Condition] = field(default_factory=list)
+    time_passes: bool = True
 
 
 # ---------------------------------------------------------------------------
