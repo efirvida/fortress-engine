@@ -57,7 +57,8 @@ def test_loaded_passage_round_trip(tmp_path, locked, start, capsys):
             "turn_started", "input_received", "action_attempted", "error_output", "turn_ended"]
         assert events[-2].payload == {
             "error_code": "blocked", "data": {"passage_name": "puerta",
-                "required_text": "ábrete", "said_text": "incorrecto", "gate_code": "text_closed"},
+                "required_text": "ábrete", "said_text": "incorrecto", "gate_code": "text_closed",
+                "crossing": True},
             "protagonist_id": "hero"}
         assert events[-1].payload == {"turn_number": 1, "actions_resolved": 0}
         events.clear()

@@ -2,6 +2,7 @@ entity_id: doncella
 type: npc
 name: Doncella
 components:
+  position: 5
   description: Nunca antes había contemplado tanta hermosura. Usted está como hipnotizado.
   portable: false
   alive: true

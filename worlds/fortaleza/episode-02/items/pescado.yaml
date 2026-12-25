@@ -2,6 +2,7 @@ entity_id: pescado
 type: item
 name: Pescado
 components:
+  position: 3
   description: ¿Qué tiempo llevará en este lugar?
   weight: 3
 spatial_anchor: cocina

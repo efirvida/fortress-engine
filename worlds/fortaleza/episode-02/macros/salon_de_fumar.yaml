@@ -1,4 +1,6 @@
 - macro_edge_id: me_salon_de_fumar_puerta_negra
+  open: false
+  position: 0
   from_anchor: salon_de_fumar
   to_anchor: pasillo
   direction: unidirectional

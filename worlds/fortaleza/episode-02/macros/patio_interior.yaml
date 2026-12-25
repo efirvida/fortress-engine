@@ -1,4 +1,6 @@
 - macro_edge_id: me_patio_interior_puerta_gris
+  open: false
+  position: 0
   from_anchor: patio_interior
   to_anchor: salon_de_recepciones
   direction: unidirectional
@@ -6,6 +8,8 @@
   passage_description: Conduce al Salón de Recepciones.
   crossing_text: Usted sale al Salón de Recepciones.
 - macro_edge_id: me_patio_interior_puerta_azul
+  open: false
+  position: 1
   from_anchor: patio_interior
   to_anchor: cuarto_de_un_pintor
   direction: unidirectional
@@ -13,6 +17,8 @@
   passage_description: Conduce al cuarto del pintor.
   crossing_text: Usted entra al cuarto del pintor. El olor del óleo golpea sus narices.
 - macro_edge_id: me_patio_interior_puerta_verde
+  open: false
+  position: 2
   from_anchor: patio_interior
   to_anchor: habitaciones_del_juglar
   direction: unidirectional
@@ -20,6 +26,8 @@
   passage_description: Conduce al cuarto del juglar.
   crossing_text: Usted entra al cuarto del juglar.
 - macro_edge_id: me_patio_interior_puerta_negra
+  open: false
+  position: 3
   from_anchor: patio_interior
   to_anchor: alcoba_del_ogro
   direction: unidirectional

@@ -2,6 +2,7 @@ entity_id: antorcha_5
 type: item
 name: Antorcha 5
 components:
+  position: 5
   description: Es muy brillante.
   weight: 2
 spatial_anchor: sala_del_minotauro

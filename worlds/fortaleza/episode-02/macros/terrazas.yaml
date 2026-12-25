@@ -1,4 +1,6 @@
 - macro_edge_id: me_terrazas_puerta_oro
+  open: false
+  position: 1
   from_anchor: terrazas
   to_anchor: pasillo
   direction: unidirectional
@@ -6,6 +8,7 @@
   passage_description: Usted nunca había visto tanto oro fundido en una misma pieza.
   crossing_text: Usted regresa al pasillo. El resplandor del oro lo ciega por un momento.
 - macro_edge_id: me_terrazas_escalera_caracol
+  position: 2
   from_anchor: terrazas
   to_anchor: orilla_del_rio_negro
   direction: unidirectional

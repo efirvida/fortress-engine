@@ -2,6 +2,7 @@ entity_id: tablilla_de_madera
 type: item
 name: Tablilla de Madera
 components:
+  position: 1
   description: |-
     Tiene las siguientes palabras grabadas:
 

@@ -2,6 +2,7 @@ entity_id: arana
 type: npc
 name: Araña
 components:
+  position: 0
   description: Es un poco mayor que usted.
   portable: false
   alive: true

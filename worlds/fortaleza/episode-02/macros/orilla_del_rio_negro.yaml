@@ -1,4 +1,5 @@
 - macro_edge_id: me_orilla_del_rio_negro_escalera_caracol
+  position: 0
   from_anchor: orilla_del_rio_negro
   to_anchor: calabozo_del_monstruo
   direction: unidirectional
@@ -7,6 +8,7 @@
     el calabozo del Monstruo.
   crossing_text: Usted sube durante unos minutos y llega al calabozo del Monstruo.
 - macro_edge_id: me_orilla_del_rio_negro_rio_negro
+  position: 3
   from_anchor: orilla_del_rio_negro
   to_anchor: otra_orilla_del_rio_negro
   direction: unidirectional

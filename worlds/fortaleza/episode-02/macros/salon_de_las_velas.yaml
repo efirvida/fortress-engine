@@ -1,4 +1,6 @@
 - macro_edge_id: me_salon_de_las_velas_puerta_roja
+  open: false
+  position: 0
   from_anchor: salon_de_las_velas
   to_anchor: jardines_del_hechicero
   direction: unidirectional
@@ -6,6 +8,8 @@
   passage_description: Conduce a los jardines.
   crossing_text: Usted regresa a los jardines.
 - macro_edge_id: me_salon_de_las_velas_puerta_blanca
+  open: false
+  position: 1
   from_anchor: salon_de_las_velas
   to_anchor: cuarto_de_juguetes
   direction: unidirectional
@@ -13,6 +17,7 @@
   passage_description: Conduce al cuarto de juguetes.
   crossing_text: Usted entra al cuarto de juguetes.
 - macro_edge_id: me_salon_de_las_velas_escalera
+  position: 2
   from_anchor: salon_de_las_velas
   to_anchor: cuarto_del_inmortal
   direction: unidirectional

@@ -2,6 +2,7 @@ entity_id: cama
 type: scenery
 name: Cama
 components:
+  position: 2
   description: Es tan fuerte que solo con un hacha podría romperla.
   portable: false
   breakable: true

@@ -2,6 +2,7 @@ entity_id: arpia
 type: npc
 name: Arpía
 components:
+  position: 4
   description: Está desayunando. Usted recuerda a su suegra sin darse cuenta.
   portable: false
   alive: true

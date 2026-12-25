@@ -2,6 +2,7 @@ entity_id: anillo_de_bronce
 type: item
 name: Anillo de bronce
 components:
+  position: 2
   description: Es más pesado que los demás anillos.
   weight: 2
 spatial_anchor: salon_de_recepciones

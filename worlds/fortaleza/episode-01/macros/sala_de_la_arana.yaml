@@ -1,4 +1,6 @@
 - macro_edge_id: me_sala_de_la_arana_puerta_secreta
+  open: false
+  position: 2
   from_anchor: sala_de_la_arana
   to_anchor: el_exterior_de_la_fortaleza
   direction: unidirectional
@@ -8,6 +10,8 @@
   death_message: No debió cruzar desprotegido.
   crossing_text: Usted atraviesa la puerta.
 - macro_edge_id: me_sala_de_la_arana_puerta_oculta
+  open: false
+  position: 3
   from_anchor: sala_de_la_arana
   to_anchor: sala_del_columna
   direction: unidirectional
@@ -16,6 +20,8 @@
   crossing_text: Usted atraviesa la puerta.
   revealed_by: estatua_satanas_roto
 - macro_edge_id: me_sala_de_la_arana_puerta
+  open: false
+  position: 4
   from_anchor: sala_de_la_arana
   to_anchor: sala_del_columna
   direction: unidirectional

@@ -2,6 +2,7 @@ entity_id: daga
 type: item
 name: Daga
 components:
+  position: 3
   description: Es afilada como la lengua de la serpiente bíblica.
   weight: 3
 spatial_anchor: sala_de_armas

@@ -239,4 +239,4 @@
     subject: player
     verb: preguntar
   operators: []
-  output: '"{said_target}" no está aquí.'
+  output: '"{SAID_TARGET}" no está aquí.'

@@ -2,6 +2,7 @@ entity_id: estatua_atenea
 type: npc
 name: Estatua de Atenea
 components:
+  position: 2
   description: Fue hecha por Fidias, siete años después de su muerte. Le falta la lanza.
   portable: false
   alive: true

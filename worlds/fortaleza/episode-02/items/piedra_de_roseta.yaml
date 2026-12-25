@@ -2,6 +2,7 @@ entity_id: piedra_de_roseta
 type: item
 name: Piedra de Roseta
 components:
+  position: 3
   description: |-
     Esta no es la piedra original. Tiene grabadas las siguientes palabras:
 

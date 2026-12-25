@@ -2,6 +2,7 @@ entity_id: dedalo
 type: npc
 name: Dédalo
 components:
+  position: 4
   description: Parece haber sido herido por el cuerno de un toro gigante.
   portable: false
   alive: true

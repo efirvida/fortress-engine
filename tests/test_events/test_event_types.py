@@ -44,6 +44,8 @@ from fortress_engine.events.event_types import (
     ACTION_OUTPUT,
     ERROR_OUTPUT,
     SYSTEM_MESSAGE,
+    TEXT_SPOKEN,
+    PROGRESS_SHOWN,
     # Entity events
     ENTITY_ACTED,
     ENTITY_OUTPUT,
@@ -60,11 +62,11 @@ from fortress_engine.events.event_types import (
 
 
 # ---------------------------------------------------------------------------
-# Event type constants (38 events, 6 categories)
+# Event type constants (40 events, 6 categories)
 # ---------------------------------------------------------------------------
 
 def test_event_type_constants_count():
-    """There are exactly 38 event type constants (6 categories)."""
+    """There are exactly 40 event type constants (6 categories)."""
     event_type_vars = [
         WORLD_LOADED, EPISODE_STARTED, EPISODE_COMPLETED, EPISODE_TRANSITION,
         GAME_COMPLETED, GAME_OVER,
@@ -73,13 +75,13 @@ def test_event_type_constants_count():
         ENTITY_TRANSFERRED, ENTITY_TRANSFORMED, ENTITY_COMBINED,
         FLAG_SET, ENTITY_TELEPORTED, PASSAGE_OPENED,
         ENTITY_ENTERED, ENTITY_DESCRIBED, ENTITY_EXAMINED, INVENTORY_LISTED,
-        PROTAGONISTS_LISTED, ACTION_OUTPUT, ERROR_OUTPUT, SYSTEM_MESSAGE,
+        PROTAGONISTS_LISTED, ACTION_OUTPUT, ERROR_OUTPUT, SYSTEM_MESSAGE, TEXT_SPOKEN, PROGRESS_SHOWN,
         ENTITY_ACTED, ENTITY_OUTPUT, ENTITY_DESTROYED,
         GAME_SAVED, GAME_LOADED, TURN_UNDONE, HINT_GIVEN, SAVES_LISTED, PROTAGONIST_SWITCHED,
         SAVE_REPLAY_STARTED, SAVE_REPLAY_ENDED,
     ]
-    assert len(event_type_vars) == 38
-    assert len(set(event_type_vars)) == 38  # all unique
+    assert len(event_type_vars) == 40
+    assert len(set(event_type_vars)) == 40  # all unique
 
 
 def test_event_type_constants_are_strings():
@@ -105,7 +107,7 @@ def test_entity_events_renamed_values():
 
 
 def test_event_categories_structure():
-    """EVENT_CATEGORIES groups the 38 events into 6 categories (§2)."""
+    """EVENT_CATEGORIES groups the 40 events into 6 categories (§2)."""
     assert set(EVENT_CATEGORIES) == {
         "world", "turn", "state_change", "narration", "entity", "meta_game",
     }
@@ -115,7 +117,7 @@ def test_event_categories_structure():
     assert EVENT_CATEGORIES["narration"] == [
         ENTITY_ENTERED, ENTITY_DESCRIBED, ENTITY_EXAMINED,
         INVENTORY_LISTED, PROTAGONISTS_LISTED,
-        ACTION_OUTPUT, ERROR_OUTPUT, SYSTEM_MESSAGE,
+        ACTION_OUTPUT, ERROR_OUTPUT, SYSTEM_MESSAGE, TEXT_SPOKEN, PROGRESS_SHOWN,
     ]
     assert EVENT_CATEGORIES["turn"] == [
         TURN_STARTED, INPUT_RECEIVED, ACTION_ATTEMPTED, ACTION_RESOLVED,
@@ -134,13 +136,13 @@ def test_event_categories_partition_all_constants():
         ENTITY_TRANSFERRED, ENTITY_TRANSFORMED, ENTITY_COMBINED,
         FLAG_SET, ENTITY_TELEPORTED, PASSAGE_OPENED,
         ENTITY_ENTERED, ENTITY_DESCRIBED, ENTITY_EXAMINED, INVENTORY_LISTED,
-        PROTAGONISTS_LISTED, ACTION_OUTPUT, ERROR_OUTPUT, SYSTEM_MESSAGE,
+        PROTAGONISTS_LISTED, ACTION_OUTPUT, ERROR_OUTPUT, SYSTEM_MESSAGE, TEXT_SPOKEN, PROGRESS_SHOWN,
         ENTITY_ACTED, ENTITY_OUTPUT, ENTITY_DESTROYED,
         GAME_SAVED, GAME_LOADED, TURN_UNDONE, HINT_GIVEN, SAVES_LISTED, PROTAGONIST_SWITCHED,
         SAVE_REPLAY_STARTED, SAVE_REPLAY_ENDED,
     }
     assert covered == constants
-    assert len(constants) == 38  # one event merged away
+    assert len(constants) == 40  # one event merged away
 
 
 # ---------------------------------------------------------------------------

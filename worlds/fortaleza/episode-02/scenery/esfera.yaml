@@ -2,6 +2,7 @@ entity_id: esfera
 type: scenery
 name: Esfera
 components:
+  position: 1
   description: Tiene aproximadamente tres metros de diámetro y parece ser de carne. Es algo realmente
     insólito.
   portable: false

@@ -158,6 +158,8 @@ class EpisodeManager:
             state.entities[ent.entity_id] = ent
         state.entities.update(kept)
         state.opened_passages.clear()
+        state.arrivals = [e_id for e_id in state.arrivals if e_id in kept]
+        state.visited.clear()
 
         # Build macro graph.
         graph = DualGraphEngine()
@@ -167,14 +169,13 @@ class EpisodeManager:
             graph.add_hyper_edge(he)
 
         # Teleport the active protagonist to the episode start_anchor.
-        protagonist = state.get_entity(state.active_protagonist_id)
-        protagonist.spatial_anchor = episode.start_anchor
+        state.move(state.active_protagonist_id, episode.start_anchor)
 
         # Idle protagonists keep their anchor only if this episode has it.
         for p_id in state.player_controlled_entities:
             idle = state.get_entity(p_id)
             if idle.spatial_anchor not in state.entities:
-                idle.spatial_anchor = episode.start_anchor
+                state.move(p_id, episode.start_anchor)
 
         # Update state metadata.
         state.current_episode_id = episode_id

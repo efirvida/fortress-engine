@@ -2,6 +2,7 @@ entity_id: inscripcion_calabozo_monstruo
 type: item
 name: Inscripción
 components:
+  position: 1
   description: |-
     La inscripción dice:
     "No alimente al monstruo."

@@ -2,6 +2,7 @@ entity_id: crunch
 type: npc
 name: Crunch
 components:
+  position: 1
   description: Es muy similar a una boca con patas.
   portable: false
   alive: true

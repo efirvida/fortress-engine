@@ -2,6 +2,7 @@ entity_id: candelabro
 type: item
 name: Candelabro
 components:
+  position: 2
   description: La llama en su extremo está inmóvil, como si fuera de cera.
   weight: 1
 spatial_anchor: biblioteca

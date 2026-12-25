@@ -1,4 +1,5 @@
 - macro_edge_id: me_calabozo_del_monstruo_escalera_caracol
+  position: 0
   from_anchor: calabozo_del_monstruo
   to_anchor: terrazas
   direction: unidirectional

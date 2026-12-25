@@ -2,6 +2,7 @@ entity_id: hueso_gato
 type: item
 name: Hueso de gato
 components:
+  position: 0
   description: Este es un hueso de gato (o de la imagen de un gato).
   weight: 1
 spatial_anchor: cuarto_de_espejos

@@ -104,7 +104,7 @@ def test_a_save_from_part_two_brings_its_map_and_its_goal(db):
     later = Game(fortaleza, db)
     assert later.state.current_episode_id == "episode-01"
     text = later.say("cargar 3")
-    assert text.startswith("Partida cargada de la ranura 3.\n")
+    assert text == "Partida cargada de la ranura 3."
     assert later.state.current_episode_id == "episode-02"
     assert later.state.to_dict() == first.state.to_dict()
     later.say(*script[30:])
@@ -172,7 +172,7 @@ def test_a_protagonist_in_limbo_is_loaded_without_a_scene(db):
 def test_only_three_slots_exist(db, command):
     game = Game(FARO, db)
     before = copy.deepcopy(game.state.to_dict())
-    assert game.say(command) == "Ranura inválida. Usá 1, 2, o 3."
+    assert game.say(command) == "Ranura inválida. Use 1, 2 o 3."
     assert game.error()["error_code"] == "invalid_slot"
     assert game.state.to_dict() == before
     assert not db.exists()

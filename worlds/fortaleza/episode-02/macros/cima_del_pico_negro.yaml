@@ -1,4 +1,5 @@
 - macro_edge_id: me_cima_del_pico_negro_montanas
+  position: 0
   from_anchor: cima_del_pico_negro
   to_anchor: extenso_valle
   direction: unidirectional
@@ -6,6 +7,7 @@
   passage_description: Desde este lugar, las montañas lucen como grades piedras envueltasen nubes.
   crossing_text: Luego de varios días de camino usted regresa al valle.
 - macro_edge_id: me_cima_del_pico_negro_precipicio
+  position: 1
   from_anchor: cima_del_pico_negro
   to_anchor: ciudad_abandonada
   direction: unidirectional
@@ -16,6 +18,7 @@
   crossing_text: Usted logra sobreponerse al temblor de sus manos, se aferra al saltador y se lanza
     al vacío. Al tercer día de caída, el muelle del saltador rebota suavemente en el suelo.
 - macro_edge_id: me_cima_del_pico_negro_ladera
+  position: 2
   from_anchor: cima_del_pico_negro
   to_anchor: campo_cultivado
   direction: unidirectional
@@ -23,6 +26,8 @@
   passage_description: La ladera desciende suavemente hasta un campo sembrado.
   crossing_text: Usted desciende cuidadosamente hasta las tierras del Labrador.
 - macro_edge_id: me_cima_del_pico_negro_puerta_madera
+  open: false
+  position: 3
   from_anchor: cima_del_pico_negro
   to_anchor: choza_del_monje
   direction: unidirectional

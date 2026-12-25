@@ -196,3 +196,28 @@ def load(part: int) -> dict[int, Room]:
                 _Parser(block[match.end() :], keys).expression()
             )
     return rooms
+
+
+def endings(part: int) -> list[str]:
+    """Return the lines the main program of *part* prints after winning."""
+    data = (SOURCE / f"FORT{part}.PAS").read_bytes()
+    start = data.rindex(b"if f^.Goal")
+    body = data[start : data.index(b"DefeatSound", start)]
+    return [
+        _Parser(body[match.end() :], []).expression()
+        for match in re.finditer(rb"f\^\.Output\(", body)
+    ]
+
+
+def screen(unit: str, name: str) -> str:
+    """Return the text of a scrolling screen: *name* in ``<unit>.PAS``."""
+    data = (SOURCE / f"{unit}.PAS").read_bytes()
+    start = data.index(b"(", data.index(name.encode() + b" : array"))
+    parser = _Parser(data[start:], [])
+    parser.take(b"(")
+    lines = [parser.expression()]
+    while parser.peek()[1] == b",":
+        parser.take()
+        lines.append(parser.expression())
+    # One line ends in a NUL, which DOS shows as nothing.
+    return "\n".join(lines).replace("\0", "").strip("\n")

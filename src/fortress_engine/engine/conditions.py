@@ -23,6 +23,7 @@ CONDITION_PARAMS: dict[str, tuple[str, ...]] = {
     "entity_in_room": ("entity", "room"),
     "entity_not_in_room": ("entity", "room"),
     "entity_dead": ("entity",),
+    "container_empty": ("room",),
     "flag_is_set": ("flag",),
     "flag_is_not_set": ("flag",),
     "entity_has_component": ("entity", "component", "value"),
@@ -45,6 +46,7 @@ ENTITY_PARAMS: tuple[str, ...] = ("entity", "room")
 PLAYER = "player"  # the active protagonist
 ANCHOR = "@anchor"  # where the subject is
 TARGET = "@target"  # the entity the command acts on (actions only)
+CONTEXT = "@context"  # who else the command names (actions only)
 
 
 def all_hold(
@@ -87,6 +89,8 @@ def holds(
         name: known.get(value, value) if name in ENTITY_PARAMS else value
         for name, value in condition.params.items()
     }
+    if kind == "container_empty":
+        return not state.get_entities_in_container(str(params.get("room")))
     entity = state.entities.get(params.get("entity"))
     if kind == "entity_not_in_room":
         return entity is None or entity.spatial_anchor != params.get("room")

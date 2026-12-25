@@ -10,6 +10,7 @@ from fortress_engine.engine.conditions import (
     ANCHOR,
     COMPARISONS,
     CONDITION_PARAMS,
+    CONTEXT,
     ENTITY_PARAMS,
     PLAYER,
     TARGET,
@@ -18,6 +19,7 @@ from fortress_engine.engine.conditions import (
 )
 from fortress_engine.engine.graph import (
     EVERYTHING,
+    ABSENT,
     NOBODY,
     PASSAGE,
     TICK,
@@ -32,7 +34,7 @@ if TYPE_CHECKING:
 
 # Values that name a role resolved during play instead of an entity.
 _ROLES: frozenset[str] = frozenset(
-    {"player", "*", "@anchor", NOBODY, EVERYTHING, PASSAGE}
+    {"player", "*", "@anchor", NOBODY, EVERYTHING, PASSAGE, ABSENT}
 )
 # Clique fields about what the command says; a rule of the turn has none.
 _SAID_BY_COMMANDS: tuple[str, ...] = (
@@ -201,7 +203,7 @@ def _action_problems(he: HyperEdge, known: set[str]) -> Iterator[str]:
         frozenset(
             {PLAYER, ANCHOR}
             if he.clique.verb == TICK
-            else {PLAYER, ANCHOR, TARGET}
+            else {PLAYER, ANCHOR, TARGET, CONTEXT}
         ),
     )
 

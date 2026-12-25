@@ -2,6 +2,7 @@ entity_id: ogro
 type: npc
 name: Ogro
 components:
+  position: 2
   description: Es una repugnante mezcla de hombre, cerdo y buitre. Parece dormido.
   portable: false
   alive: true

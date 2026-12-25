@@ -38,7 +38,8 @@ ir puerta verde
 ir puerta de madera
 ir puerta verde
 matar lobo con látigo
-ir puerta de cristal diciendo Agua
+abrir puerta de cristal diciendo Agua
+ir puerta de cristal
 abrir puerta triangular respondiendo Rumpelstinskin
 ir puerta triangular
 ir garganta
@@ -95,6 +96,8 @@ ir salida
 romper columna de cristal con antorcha 3
 romper puerta de madera con martillo
 ir puerta negra
-ir puerta de hierro respondiendo Seis
-ir puerta dorada respondiendo cdfghjklmnopqruvwxyz
+abrir puerta de hierro respondiendo Seis
+ir puerta de hierro
+abrir puerta dorada respondiendo cdfghjklmnopqruvwxyz
+ir puerta dorada
 matar centro del cerebro con antorcha

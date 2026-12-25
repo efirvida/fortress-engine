@@ -75,7 +75,7 @@ def test_a_passage_with_an_alternative(tmp_path, bridge, rope, crosses):
     assert hero.spatial_anchor == ("far" if crosses else "bank")
     assert errors(events) == ([] if crosses else [{
         "error_code": "blocked",
-        "data": {"passage_name": "rio", "gate_code": "condition"},
+        "data": {"passage_name": "rio", "gate_code": "condition", "crossing": True},
         "protagonist_id": "hero",
     }])
 
@@ -93,6 +93,7 @@ def test_short_fields_are_checked_before_when(tmp_path):
     session.orchestrator.execute_turn("ir rio")
     assert errors(events)[0]["data"] == {
         "passage_name": "rio", "required_item": "lamp", "gate_code": "requires_item",
+        "crossing": True,
     }
 
 

@@ -2,6 +2,7 @@ entity_id: piedra_verde
 type: item
 name: Piedra verde
 components:
+  position: 1
   description: Es increíblemente sólida.
   weight: 9
 spatial_anchor: interior_del_baul

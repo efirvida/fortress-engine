@@ -1,4 +1,6 @@
 - macro_edge_id: me_cuarto_del_jardinero_puerta_verde
+  open: false
+  position: 0
   from_anchor: cuarto_del_jardinero
   to_anchor: jardines_del_hechicero
   direction: unidirectional

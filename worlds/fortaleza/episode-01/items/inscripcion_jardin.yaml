@@ -2,6 +2,7 @@ entity_id: inscripcion_jardin
 type: item
 name: Inscripción
 components:
+  position: 0
   description: Es un buen lugar para instalar una tienda de campaña ¿no cree?
   weight: 1
 spatial_anchor: jardin

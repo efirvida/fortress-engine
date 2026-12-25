@@ -2,6 +2,7 @@ entity_id: hacha_lenador
 type: item
 name: Hacha
 components:
+  position: 3
   description: Está muy mohosa.
   weight: 17
 spatial_anchor: cuarto_del_lenador

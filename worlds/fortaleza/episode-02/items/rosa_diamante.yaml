@@ -2,6 +2,7 @@ entity_id: rosa_diamante
 type: item
 name: Rosa diamante
 components:
+  position: 1
   description: Es increíblemete hermosa.
   weight: 3
 spatial_anchor: habitacion_de_los_tesoros

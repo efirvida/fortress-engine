@@ -1,4 +1,6 @@
 - macro_edge_id: me_sala_de_infusiones_puerta_gris
+  open: false
+  position: 0
   from_anchor: sala_de_infusiones
   to_anchor: pasillo
   direction: unidirectional
@@ -6,6 +8,8 @@
   passage_description: Da al pasillo.
   crossing_text: Usted se encuentra del otro lado de la puerta.
 - macro_edge_id: me_sala_de_infusiones_puerta_amarilla
+  open: false
+  position: 1
   from_anchor: sala_de_infusiones
   to_anchor: jardin
   direction: unidirectional

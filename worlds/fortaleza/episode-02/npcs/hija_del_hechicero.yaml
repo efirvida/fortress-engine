@@ -2,6 +2,7 @@ entity_id: hija_del_hechicero
 type: npc
 name: Hija del Hechicero
 components:
+  position: 1
   description: Usted está a punto de desmayarse. La hija del Hechicero no es exactamente como usted
     esperaba. En realidad se parece más a una serpiente de quince metros y tres cabezas, con la piel
     llena de gruesas escamas.

@@ -1,4 +1,6 @@
 - macro_edge_id: me_pasillo_puerta
+  open: false
+  position: 0
   from_anchor: pasillo
   to_anchor: habitacion_para_huespedes
   direction: unidirectional
@@ -6,6 +8,8 @@
   passage_description: Es de madera trabajada, una verdadera obra de arte.
   crossing_text: Usted entra a la oscuridad nuevamente.
 - macro_edge_id: me_pasillo_puerta_espinos
+  open: false
+  position: 1
   from_anchor: pasillo
   to_anchor: cuarto_del_lenador
   direction: unidirectional
@@ -13,6 +17,8 @@
   passage_description: Está erizada de espinas. Usted tiene miedo hasta de acercarse.
   crossing_text: Usted entra lentamente, tratando de no rozar la puerta.
 - macro_edge_id: me_pasillo_puerta_metal
+  open: false
+  position: 2
   from_anchor: pasillo
   to_anchor: cocina
   direction: unidirectional
@@ -23,6 +29,8 @@
   crossing_text: Al pasar siente un olor muy fuerte, que lo envuelve y lo asfixia. Usted sobrevive
     gracias al pañuelo que lleva consigo.
 - macro_edge_id: me_pasillo_puerta_negra
+  open: false
+  position: 3
   from_anchor: pasillo
   to_anchor: salon_de_fumar
   direction: unidirectional
@@ -30,6 +38,7 @@
   passage_description: Usted ve unas delgadas cortinas de humo saliendo por debajo de la puerta.
   crossing_text: Usted tose fuertemente, ha entrado al Salón de Fumar.
 - macro_edge_id: me_pasillo_puerta_azul
+  position: 4
   from_anchor: pasillo
   to_anchor: cuarto_de_la_hija_del_hechicero
   direction: unidirectional
@@ -40,6 +49,8 @@
   open: false
   crossing_text: Usted entra a la alcoba de la hija del Hechicero.
 - macro_edge_id: me_pasillo_puerta_oro
+  open: false
+  position: 5
   from_anchor: pasillo
   to_anchor: terrazas
   direction: unidirectional

@@ -2,6 +2,7 @@ entity_id: dinosaurio
 type: npc
 name: Dinosaurio
 components:
+  position: 2
   description: Debía sentirse muy apretado en el huevo. Es un pequeño tiranosaurio.
   portable: false
   alive: true

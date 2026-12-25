@@ -2,6 +2,7 @@ entity_id: talisman_de_nieve
 type: item
 name: Talismán de Nieve
 components:
+  position: 4
   description: Hay una pequeña tormenta de nieve encerrada en el cristal
   weight: 1
 spatial_anchor: cuarto_de_juguetes

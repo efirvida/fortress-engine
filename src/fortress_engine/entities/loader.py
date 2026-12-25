@@ -15,7 +15,7 @@ from pathlib import Path
 from typing import Any, Literal, cast
 
 import yaml
-from pydantic import BaseModel, ConfigDict, Field, ValidationError, field_validator
+from pydantic import BaseModel, ConfigDict, Field, ValidationError, field_validator, model_validator
 
 from fortress_engine.entities.entity import (
     CarryOver,
@@ -107,6 +107,7 @@ class WorldYAML(BaseModel):
     in ``shared/``; the first one starts active.  ``defeat_flag`` names the
     flag that means the game is lost (tdd.md §4.1, rule T4).  ``undo_levels``
     is how many turns the player can undo, 0 for none (rule T12).
+    ``prompt`` is what asks for each command.
     ``text_fidelity: strict`` refuses narrators that rewrite the texts
     (§4.14).  ``imports``
     lists action libraries to add to every episode (tdd.md §3.2).
@@ -117,6 +118,7 @@ class WorldYAML(BaseModel):
     protagonists: list[str] = []
     defeat_flag: str = "player_dead"
     undo_levels: int = Field(default=10, ge=0)
+    prompt: str = "> "
     text_fidelity: Literal["strict", "decorated"] = "decorated"
     imports: list[str] = []
     parser: str | PluginConfigYAML = PluginConfigYAML(plugin="classic")  # type: ignore[assignment]
@@ -208,6 +210,7 @@ class MacroEdgeYAML(BaseModel):
     crossing_text: str | None = None
     revealed_by: str | None = None
     when: list[dict[str, Any]] = []
+    position: int | None = None
 
 
 class VocabularyYAML(BaseModel):
@@ -219,6 +222,14 @@ class VocabularyYAML(BaseModel):
     passage without crossing it; ``all_words`` mean "everything";
     ``carried_first_verbs`` look for their object in the inventory before
     looking around.
+
+    How names are understood (tdd.md §4.15): ``name_choice`` settles which of
+    several fitting names is meant, ``scopes`` says where each verb (or the
+    roles ``@instrument`` and ``@context``) looks and in what order,
+    ``speaking_verbs``, ``instrument_verbs`` and ``recipient_verbs`` are the
+    only ones that take spoken text, an instrument or a recipient when given
+    (for the rest those words are part of the name), and
+    ``strip_speech`` drops the stopwords from it.
     """
     model_config = ConfigDict(extra="forbid")
 
@@ -234,6 +245,21 @@ class VocabularyYAML(BaseModel):
     opening_verbs: list[str] = []
     all_words: list[str] = []
     carried_first_verbs: list[str] = []
+    name_choice: Literal["best", "first"] = "best"
+    scopes: dict[str, list[Literal["around", "carried"]]] = {}
+    speaking_verbs: list[str] = []
+    instrument_verbs: list[str] = []
+    recipient_verbs: list[str] = []
+    strip_speech: bool = False
+
+    @model_validator(mode="after")
+    def _scopes_name_verbs(self) -> VocabularyYAML:
+        unknown = set(self.scopes) - set(self.verbs) - {
+            "@instrument", "@context"
+        }
+        if unknown:
+            raise ValueError(f"scopes of unknown verbs: {sorted(unknown)}")
+        return self
 
 
 # ---------------------------------------------------------------------------
@@ -261,6 +287,12 @@ class Vocabulary:
     opening_verbs: list[str] = dc_field(default_factory=list)
     all_words: list[str] = dc_field(default_factory=list)
     carried_first_verbs: list[str] = dc_field(default_factory=list)
+    name_choice: str = "best"
+    scopes: dict[str, list[str]] = dc_field(default_factory=dict)
+    speaking_verbs: list[str] = dc_field(default_factory=list)
+    instrument_verbs: list[str] = dc_field(default_factory=list)
+    recipient_verbs: list[str] = dc_field(default_factory=list)
+    strip_speech: bool = False
 
 
 # ---------------------------------------------------------------------------
@@ -385,6 +417,7 @@ def _macro_edge_from_model(m: MacroEdgeYAML) -> MacroEdge:
         crossing_text=m.crossing_text,
         revealed_by=m.revealed_by,
         when=[_goal_item_from_dict(item) for item in m.when],
+        position=m.position,
     )
 
 
@@ -539,6 +572,12 @@ class EntityLoader:
             opening_verbs=list(v.opening_verbs),
             all_words=list(v.all_words),
             carried_first_verbs=list(v.carried_first_verbs),
+            name_choice=v.name_choice,
+            scopes={k: list(w) for k, w in v.scopes.items()},
+            speaking_verbs=list(v.speaking_verbs),
+            instrument_verbs=list(v.instrument_verbs),
+            recipient_verbs=list(v.recipient_verbs),
+            strip_speech=v.strip_speech,
         )
 
     # -------------------------------------------------------------------

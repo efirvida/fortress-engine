@@ -1,4 +1,5 @@
 - macro_edge_id: me_pasillo_puerta
+  position: 1
   from_anchor: pasillo
   to_anchor: biblioteca
   direction: unidirectional
@@ -8,6 +9,8 @@
   open: false
   crossing_text: Usted se encuentra del otro lado de la puerta.
 - macro_edge_id: me_pasillo_puerta_vieja
+  open: false
+  position: 2
   from_anchor: pasillo
   to_anchor: alcoba_de_la_bruja
   direction: unidirectional
@@ -15,6 +18,8 @@
   passage_description: Es la puerta de las habitaciones de una bruja.
   crossing_text: Usted ha entrado.
 - macro_edge_id: me_pasillo_puerta_roja
+  open: false
+  position: 3
   from_anchor: pasillo
   to_anchor: cuarto_del_guerrero
   direction: unidirectional
@@ -22,6 +27,7 @@
   passage_description: Es la puerta del guerrero.
   crossing_text: Usted se encuentra del otro lado de la puerta.
 - macro_edge_id: me_pasillo_puerta_prohibida
+  position: 4
   from_anchor: pasillo
   to_anchor: laboratorio_de_la_bestia
   direction: unidirectional
@@ -31,6 +37,8 @@
   open: false
   crossing_text: Usted se encuentra del otro lado de la puerta.
 - macro_edge_id: me_pasillo_puerta_gris
+  open: false
+  position: 5
   from_anchor: pasillo
   to_anchor: sala_de_infusiones
   direction: unidirectional

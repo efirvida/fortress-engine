@@ -2,6 +2,7 @@ entity_id: reloj_de_arena
 type: item
 name: Reloj de arena
 components:
+  position: 3
   description: Usted escucha un callado tic-tac.
   weight: 2
 spatial_anchor: terrazas

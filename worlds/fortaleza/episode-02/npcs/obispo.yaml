@@ -2,6 +2,7 @@ entity_id: obispo
 type: npc
 name: Obispo
 components:
+  position: 3
   description: Es un anciano de aspecto venerable.
   portable: false
   alive: true

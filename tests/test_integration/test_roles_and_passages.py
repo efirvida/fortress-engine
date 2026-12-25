@@ -194,7 +194,8 @@ def test_opening_does_not_cross(world):
     assert len(ended) == 6
     opened = [e.payload for e in world.events if e.type == "passage_opened"]
     assert opened == [
-        {"passage_name": "Puerta", "macro_edge_ids": ["p1"], "crossing": False}
+        {"passage_name": "Puerta", "macro_edge_ids": ["p1"], "crossing": False,
+         "riddle": False, "one_way": True}
     ]
 
 

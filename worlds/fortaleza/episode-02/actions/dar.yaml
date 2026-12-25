@@ -610,31 +610,54 @@
     flag: hechicero_happy
     value: false
   output: Qué amable! Gracias...
-- hyper_edge_id: he_dar_rechazado
-  name: Dar algo a quien no acepta regalos
+- hyper_edge_id: he_dar_sin_nada
+  name: Dar cuando no se lleva nada
+  priority: 50
+  clique:
+    subject: player
+    verb: dar
+  when:
+  - type: container_empty
+    room: player
+  operators: []
+  output: Usted no lleva nada consigo.
+- hyper_edge_id: he_dar_sin_destinatario
+  name: Dar sin decir a quién
+  priority: 40
+  clique:
+    subject: player
+    verb: dar
+    context: '@none'
+  operators: []
+  output: ¿Y para quién es? ¿O es un obsequio suyo para sí mismo?
+- hyper_edge_id: he_dar_a_ausente
+  name: Dar a quien no está
+  priority: 40
+  clique:
+    subject: player
+    verb: dar
+    context: '@absent'
+  operators: []
+  output: '"{SAID_CONTEXT}" no está aquí.'
+- hyper_edge_id: he_dar_ausente
+  name: Dar lo que no se tiene a quien acepta regalos
   priority: 5
   clique:
     subject: player
     verb: dar
-    target: '*'
     context: '*'
+  when:
+  - type: entity_has_component
+    entity: '@context'
+    component: accepts_gifts
+    value: true
   operators: []
-  output: Su regalo no es aceptado.
-- hyper_edge_id: he_dar_sin_destinatario
-  name: Dar sin decir a quién
-  priority: 4
-  clique:
-    subject: player
-    verb: dar
-    target: '*'
-    context: '@none'
-  operators: []
-  output: ¿Y para quién es? ¿O es un obsequio suyo para sí mismo?
-- hyper_edge_id: he_dar_ausente
-  name: Dar algo que no se tiene o a quien no está
+  output: '"{SAID_TARGET}" no está dentro de sus pertenencias.'
+- hyper_edge_id: he_dar_rechazado
+  name: Dar algo a quien no acepta regalos
   priority: 0
   clique:
     subject: player
     verb: dar
   operators: []
-  output: No puede hacer eso.
+  output: Su regalo no es aceptado.

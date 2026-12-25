@@ -1,4 +1,5 @@
 - macro_edge_id: me_subterraneos_escalera
+  position: 0
   from_anchor: subterraneos
   to_anchor: ruinas
   direction: unidirectional
@@ -7,6 +8,7 @@
   crossing_text: Los peldaños están llenos de musgo. Usted asciende cuidadosamente hasta regresar
     a las ruinas.
 - macro_edge_id: me_subterraneos_tunel
+  position: 1
   from_anchor: subterraneos
   to_anchor: catacumbas
   direction: unidirectional

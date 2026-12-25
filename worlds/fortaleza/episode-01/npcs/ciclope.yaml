@@ -2,6 +2,7 @@ entity_id: ciclope
 type: npc
 name: Cíclope
 components:
+  position: 4
   description: Parece estar cuidando la puerta.
   portable: false
   alive: true

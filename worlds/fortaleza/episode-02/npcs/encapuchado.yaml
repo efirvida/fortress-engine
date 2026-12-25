@@ -2,6 +2,7 @@ entity_id: encapuchado
 type: npc
 name: Encapuchado
 components:
+  position: 1
   description: Es una criatura realmente asombrosa. Toda su anatomía parece regida por el número siete.
     Siete brazos, siete pies, siete dedos en cada una de las siete manos.
   portable: false

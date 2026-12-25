@@ -130,6 +130,7 @@ def test_inventory_of_the_active_protagonist(game):
             "entity_ids": [],
             "weight": 0,
             "weighed_items": "",
+            "weighed_lines": "",
             "remaining": 10,
         },
         {
@@ -137,6 +138,7 @@ def test_inventory_of_the_active_protagonist(game):
             "entity_ids": ["llave", "trapo"],
             "weight": 2,
             "weighed_items": "llave (1), trapo (1)",
+            "weighed_lines": "llave (1)\ntrapo (1)",
             "remaining": 8,
         },
     ]

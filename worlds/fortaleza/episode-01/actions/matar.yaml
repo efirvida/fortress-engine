@@ -164,17 +164,6 @@
       guard: true
   operators: []
   output: Todos sus esfuerzos son en vano. Probablemente no esté usando el objeto indicado.
-- hyper_edge_id: he_matar_arma_ausente
-  name: Matar con un arma que no se lleva
-  priority: 8
-  clique:
-    subject: player
-    verb: matar
-    target: '*'
-    component:
-      alive: true
-  operators: []
-  output: Eso no está dentro de sus pertenencias.
 - hyper_edge_id: he_matar_cosa
   name: Matar una cosa
   priority: 7
@@ -209,4 +198,16 @@
     subject: player
     verb: matar
   operators: []
-  output: '"{said_target}" no está aquí.'
+  output: '"{SAID_TARGET}" no está aquí.'
+- hyper_edge_id: he_matar_arma_ausente
+  name: Matar con un arma que no se lleva
+  priority: 15
+  clique:
+    subject: player
+    verb: matar
+    target: '*'
+    instrument: '@absent'
+    component: 
+      alive: true
+  operators: []
+  output: '"{SAID_INSTRUMENT}" no está dentro de sus pertenencias.'

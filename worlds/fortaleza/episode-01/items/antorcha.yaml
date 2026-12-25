@@ -2,6 +2,7 @@ entity_id: antorcha
 type: item
 name: Antorcha
 components:
+  position: 0
   description: La llama parece bailar en su propia luz.
   weight: 1
 spatial_anchor: pasillo

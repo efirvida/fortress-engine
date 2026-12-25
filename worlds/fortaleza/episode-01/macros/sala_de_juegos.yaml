@@ -1,4 +1,5 @@
 - macro_edge_id: me_sala_de_juegos_escalera
+  position: 1
   from_anchor: sala_de_juegos
   to_anchor: cuarto_de_espejos
   direction: unidirectional
@@ -11,6 +12,8 @@
   crossing_text: Usted sube por la escalera. No se explica cómo, siendo tan larga, solo tiene Treinta
     y nueve escalones.
 - macro_edge_id: me_sala_de_juegos_puerta_negra
+  open: false
+  position: 3
   from_anchor: sala_de_juegos
   to_anchor: salon_de_recepciones
   direction: unidirectional
@@ -18,6 +21,8 @@
   passage_description: Es muy negra.
   crossing_text: Usted atraviesa la puerta sin dificultades.
 - macro_edge_id: me_sala_de_juegos_puerta_azul
+  open: false
+  position: 4
   from_anchor: sala_de_juegos
   to_anchor: patio_interior
   direction: unidirectional

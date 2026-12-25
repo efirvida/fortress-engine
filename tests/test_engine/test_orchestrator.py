@@ -8,6 +8,8 @@ All tests follow Strict TDD: RED first (this file), then GREEN in orchestrator.p
 Parser and narrator stubs are defined inline — Slice E2 adds real implementations.
 """
 
+import pytest
+
 from fortress_engine.engine.perception import PerceptionView
 from fortress_engine.entities.entity import (
     CarryOver,
@@ -2620,7 +2622,8 @@ def test_default_system_commands_is_dict_of_lists(tmp_path):
     assert isinstance(DEFAULT_SYSTEM_COMMANDS, dict)
     for surfaces in DEFAULT_SYSTEM_COMMANDS.values():
         assert isinstance(surfaces, list)
-        assert len(surfaces) > 0
+    # Only the worlds that name it have it.
+    assert [k for k, v in DEFAULT_SYSTEM_COMMANDS.items() if not v] == ["progress"]
 
 
 def test_default_movement_verbs_is_frozenset(tmp_path):
@@ -2801,8 +2804,9 @@ def test_switch_without_name_detected(tmp_path):
     assert orch._detect_system_command("switch to") == "switch"
 
 
-def test_switch_with_empty_surfaces_fallback(tmp_path):
-    """Switch with empty surfaces falls back to defaults."""
+@pytest.mark.parametrize("declared, works", [({}, 1), ({"switch": []}, 0)])
+def test_a_world_can_take_a_system_command_away(tmp_path, declared, works):
+    """An absent command has its default words; an empty list takes it away."""
     from fortress_engine.engine.orchestrator import TurnOrchestrator
 
     state, graph, bus, ep_mgr, goal_eval = _setup_orchestrator(tmp_path)
@@ -2819,7 +2823,7 @@ def test_switch_with_empty_surfaces_fallback(tmp_path):
         language="en", verbs={}, stopwords=[], prepositions={},
         speech_markers=[], speech_verbs=[],
         messages={}, movement_verbs=["go"],
-        system_commands={"switch": []},
+        system_commands=declared,
     )
 
     orch = TurnOrchestrator(
@@ -2829,10 +2833,9 @@ def test_switch_with_empty_surfaces_fallback(tmp_path):
         vocabulary=vocab,
     )
 
-    # Empty switch surfaces are filled from defaults → "cambiar a" works
     orch.execute_turn("cambiar a ana")
     switched = [e for e in received if e.type == PROTAGONIST_SWITCHED]
-    assert len(switched) == 1
+    assert len(switched) == works
 
 
 def test_switch_prefix_no_space_not_detected(tmp_path):

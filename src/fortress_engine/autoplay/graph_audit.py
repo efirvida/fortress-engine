@@ -143,6 +143,9 @@ def _goal_references(condition: "GoalCondition"):
         for param in ("entity", "room"):
             if param in params:
                 yield param, params[param]
+    elif ctype == "container_empty":
+        if "room" in params:
+            yield "room", params["room"]
     elif ctype in ("entity_dead", "entity_has_component", "component_compare"):
         if "entity" in params:
             yield "entity", params["entity"]

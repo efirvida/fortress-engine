@@ -1,6 +1,6 @@
 [project]
 name = "fortress-engine"
-version = "0.1.0"
+version = "1.0.0"
 description = "Semantic Graph Engine for Generative Interactive Fiction"
 readme = "README.md"
 license = {file = "LICENSE"}
@@ -10,7 +10,7 @@ authors = [
 ]
 keywords = ["interactive-fiction", "text-adventure", "game-engine", "graph-engine"]
 classifiers = [
-    "Development Status :: 3 - Alpha",
+    "Development Status :: 5 - Production/Stable",
     "Intended Audience :: Developers",
     "License :: OSI Approved :: GNU General Public License v3 (GPLv3)",
     "Programming Language :: Python :: 3.11",

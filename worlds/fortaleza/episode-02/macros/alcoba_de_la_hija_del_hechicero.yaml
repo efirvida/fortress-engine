@@ -1,4 +1,6 @@
 - macro_edge_id: me_alcoba_de_la_hija_del_hechicero_puerta_cristal
+  open: false
+  position: 0
   from_anchor: alcoba_de_la_hija_del_hechicero
   to_anchor: punta_de_la_torre_de_cristal
   direction: unidirectional
@@ -6,6 +8,7 @@
   passage_description: Es la salida de la alcoba.
   crossing_text: Usted sale de la alcoba.
 - macro_edge_id: me_alcoba_de_la_hija_del_hechicero_puerta_secreta
+  position: 1
   from_anchor: alcoba_de_la_hija_del_hechicero
   to_anchor: alcoba_secreta
   direction: unidirectional

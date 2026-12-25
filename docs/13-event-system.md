@@ -19,7 +19,7 @@ Este principio es la base de la separación de concerns del PRD (sección 9: "Ni
 |----|---------------------|--------|
 | **Terminal (V1)** | Renderiza texto plano en consola | MVP |
 | **Web (V2)** | Misma suscripción, renderiza HTML/CSS | Post-MVP |
-| **Narrador IA (V1.2)** | Decora eventos con prosa generada por LLM | Could Have |
+| **Narrador IA** | Decora eventos con prosa generada por LLM | Supuesto de futuro |
 
 Las tres UIs funcionan con los mismos eventos del motor. Ninguna requiere cambios en el motor.
 
@@ -113,6 +113,8 @@ Estos eventos transportan texto que la UI debe mostrar al jugador. Son producido
 | `protagonists_listed` | Cuando el jugador usa el comando GRUPO | `{ protagonists: [{ id, name, location, location_name, status }] }` |
 | `action_output` | Texto asociado a la ejecución de una Hiper-Arista (campo `output` en la definición YAML de la acción) | `{ hyper_edge_id, text, protagonist_id }` |
 | `error_output` | Errores de parser, validación de clique, ejecución de operadores | `{ error_code, data, protagonist_id }` (el texto vive en el narrador, keyed por `error_code`) |
+| `text_spoken` | Al abrir algo diciendo unas palabras | `{ text }` |
+| `progress_shown` | Cuando el jugador pide su avance (solo en los mundos que nombran el comando `progress`) | `{ visited, total, percent, percent_of_rest }` |
 | `system_message` | Mensajes del motor que no pertenecen a una acción específica (ej: feedback de guardado) | `{ code, data }` |
 
 **Relación con el Gap #2 (Salida de texto asociada a operadores)**: El campo `output` de las Hiper-Aristas se emite como `action_output`. El narrador por plantillas (V1) usa este texto directamente. El narrador IA (V2) puede usarlo como prompt base y decorarlo.
@@ -335,7 +337,7 @@ El motor registra estos suscriptores por defecto al inicializarse. Cada uno es i
 │                                                                   │
 │  ┌─────────────┐  ┌─────────────────┐                            │
 │  │ AI Narrator │  │ Test Harness    │                            │
-│  │ (v1.2)      │  │                 │                            │
+│  │ (supuesto)  │  │                 │                            │
 │  │             │  │ • input_        │                            │
 │  │ • entity_*  │  │   received      │                            │
 │  │ • flag_set  │  │ • action_       │                            │
@@ -647,7 +649,7 @@ class TerminalUI(UIInterface):
 
 ## 7. Integración con Narrador IA
 
-El Narrador IA (v1.2, Could Have) es un suscriptor más del EventBus. No es parte del motor — es un plugin de la capa de interfaz.
+El Narrador IA (supuesto de futuro, PRD 8.4) sería un suscriptor más del EventBus. No es parte del motor — es un plugin de la capa de interfaz.
 
 ### 7.1 Suscripciones del Narrador IA
 
@@ -1053,8 +1055,8 @@ src/
 │   └── web_ui.py              # WebUI (V2, futuro)
 │
 ├── plugins/
-│   ├── ai_narrator.py         # AINarratorPlugin (v1.2)
-│   ├── ai_parser.py           # AIParserPlugin (v1.2)
+│   ├── ai_narrator.py         # AINarratorPlugin (supuesto de futuro)
+│   ├── ai_parser.py           # AIParserPlugin (supuesto de futuro)
 │   └── command_logger.py      # CommandLogger (rastro, v1.1)
 │
 ├── persistence/

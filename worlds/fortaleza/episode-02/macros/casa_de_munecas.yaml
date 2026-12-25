@@ -1,4 +1,5 @@
 - macro_edge_id: me_casa_de_munecas_agujero
+  position: 0
   from_anchor: casa_de_munecas
   to_anchor: cuarto_de_la_hija_del_hechicero
   direction: unidirectional
@@ -6,6 +7,7 @@
   passage_description: Es la salida de la casa de muñecas.
   crossing_text: Usted regresa a la alcoba.
 - macro_edge_id: me_casa_de_munecas_pasadizo
+  position: 1
   from_anchor: casa_de_munecas
   to_anchor: jardines_del_hechicero
   direction: unidirectional
@@ -15,6 +17,7 @@
     cabo de varios minutos encuentra la salida.'
   revealed_by: ventana_roto
 - macro_edge_id: me_casa_de_munecas_puerta_baul
+  position: 2
   from_anchor: casa_de_munecas
   to_anchor: interior_del_baul
   direction: unidirectional

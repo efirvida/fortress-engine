@@ -227,17 +227,6 @@
       breakable: true
   operators: []
   output: Usted trata, pero no lo consigue.
-- hyper_edge_id: he_romper_objeto_ausente
-  name: Romper con algo que no se lleva
-  priority: 8
-  clique:
-    subject: player
-    verb: romper
-    target: '*'
-    component:
-      breakable: true
-  operators: []
-  output: Eso no está dentro de sus pertenencias.
 - hyper_edge_id: he_romper_irrompible
   name: Romper algo irrompible
   priority: 7
@@ -272,4 +261,13 @@
     subject: player
     verb: romper
   operators: []
-  output: No existe "{said_target}" en este lugar.
+  output: No puede hacer eso. No existe "{SAID_TARGET}" en este lugar.
+- hyper_edge_id: he_romper_objeto_ausente
+  name: Romper con algo que no se lleva
+  priority: 30
+  clique:
+    subject: player
+    verb: romper
+    instrument: '@absent'
+  operators: []
+  output: '"{SAID_INSTRUMENT}" no está dentro de sus pertenencias.'

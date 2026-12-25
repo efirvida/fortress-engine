@@ -69,7 +69,7 @@ def test_the_whole_game_in_one_sitting():
     assert "error_output" not in game.events
     assert "game_over" not in game.events
     assert last.startswith("Ok.\nDe repente las paredes comienzan a desvanecerse.")
-    assert last.endswith("M. Cepero\nFIN")
+    assert last.endswith("                M. Cepero")
 
 
 def test_part_two_does_not_inherit_part_one():
@@ -94,16 +94,26 @@ def test_doors_open_as_in_the_original():
         "Usted trata de abrir, pero no puede lograrlo.\n"
         "Necesita unas palabras mágicas."
     )
+    kneel = "Usted se arrodilla, levanta los brazos y dice:\n"
     assert game.say("abrir puerta principal con ali baba") == (
+        kneel + "ALI BABA!!!\n"
         "Usted trata de abrir, pero no puede lograrlo.\n"
-        '"ali baba" no es la contraseña.'
+        '"ALI BABA" no es la contraseña.'
     )
-    assert game.say("abrir la puerta principal con Ábrete Sésamo") == "Ok."
+    assert game.say("cruzar puerta principal") == (
+        "OUCH! Usted se ha golpeado las narices.\nTrate de abrir antes."
+    )
+    assert game.say("abrir la puerta principal con Ábrete Sésamo") == (
+        kneel + "ABRETE SESAMO!!!\nOk."
+    )
     assert game.room == "el_exterior_de_la_fortaleza"
     assert game.say("abrir puerta principal") == "No es necesario."
-    assert game.say("cruzar puerta principal").endswith(
-        "\nUsted está en el Salón de recepciones."
-    )
+    (door,) = [
+        p for p in game.session.orchestrator._graph.iter_macro_edges()
+        if (p.from_anchor, p.passage_name) == (game.room, "Puerta principal")
+    ]
+    assert game.say("cruzar puerta principal") == door.crossing_text
+    assert game.room == "salon_de_recepciones"
     # The other side of the same door is open too.
     game.say("ir puerta principal")
     assert game.room == "el_exterior_de_la_fortaleza"
@@ -114,21 +124,27 @@ def test_riddles_are_asked():
     game.hero("sala_de_juegos")
     question = game.say("abrir escalera")
     assert question.startswith("Debe resolver este acertijo:\n")
-    assert game.say("abrir escalera respondiendo cuarenta") == question.replace(
-        "Debe resolver este acertijo:", "Esa no es la respuesta."
+    kneel = "Usted se arrodilla, levanta los brazos y dice:\n"
+    assert game.say("abrir escalera respondiendo cuarenta") == (
+        kneel + "CUARENTA!!!\n" + question.replace(
+            "Debe resolver este acertijo:", "Esa no es la respuesta."
+        )
     )
-    assert game.say("abrir escalera respondiendo treinta y nueve") == "Ok."
+    assert game.say("abrir escalera respondiendo treinta y nueve") == (
+        kneel + "TREINTA Y NUEVE!!!\n"
+        "Usted ha descifrado el acertijo correctamente.\nOk."
+    )
 
 
 def test_hidden_passage_does_not_exist_until_found():
     game = Game()
     assert "Puerta secreta" not in game.say("mirar")
-    missing = 'No existe "puerta secreta" en este lugar.'
+    missing = 'No existe "PUERTA SECRETA" en este lugar.'
     assert game.say("ir puerta secreta") == missing
     game.put("ariete")
     assert game.say("romper pared solitaria") == "Usted trata, pero no lo consigue."
     assert game.say("romper pared solitaria con maza") == (
-        "Eso no está dentro de sus pertenencias."
+        '"MAZA" no está dentro de sus pertenencias.'
     )
     assert game.say("romper pared solitaria con ariete") == (
         "CRASSSHHH!!!\n¡Usted ha descubierto algo!"
@@ -200,9 +216,12 @@ def test_the_bag():
     assert game.say("coger la maza") == "Ok."
     assert game.say("tomar pastel de cerezas") == "Sería demasiado peso."
     assert game.say("inventario") == (
-        "Sus pertenencias son: Maza (39).\nUsted podría cargar 1 bolsas más."
+        "Sus pertenecias son:\nMaza (39)\n"
+        "Usted está a punto de agotar sus capacidades."
     )
-    assert game.say("dejar pastel") == "Eso no está dentro de sus pertenencias."
+    assert game.say("dejar pastel") == (
+        '"PASTEL" no está dentro de sus pertenencias.'
+    )
     assert game.say("soltar todo") == "Usted deja todas sus pertencias en el suelo."
     assert game.bag == set()
 
@@ -258,7 +277,7 @@ def test_looking_and_unknown_words():
     )
     assert game.say("leer túnel") != game.say("mirar")
     assert game.say("ver dragón") == (
-        'No existe "dragon" en este lugar. Entre sus pertenencias tampoco.'
+        'No existe "DRAGON" en este lugar. Entre sus pertenencias tampoco.'
     )
     assert game.say("bailar") == "No le comprendo."
     assert game.say("orinar").endswith("¡qué alivio!")

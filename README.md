@@ -115,10 +115,9 @@ priority; the first whose participation clique forms wins:
 - **Five atomic operators** — `TRANSFER`, `TRANSFORM`, `COMBINE`, `FLAG`,
   `TELEPORT`. Every piece of world logic composes from these five building blocks.
 - **Pluggable parser** — classic deterministic parser (37 verbs, ~180 nouns,
-  partial name matching) ships with MVP. AI/LLM-based intentional parser planned
-  for v1.2.
-- **Pluggable narrator** — template-based output in MVP, AI-powered immersive
-  prose in the roadmap.
+  partial name matching). A world can use another one.
+- **Pluggable narrator** — prints the texts of the world as written. A world can use
+  another one. Nothing in the engine uses AI; the plugin interfaces leave room for it.
 - **Multi-episode worlds** — split large adventures into episodes with victory
   conditions, carry-over rules between parts.
 - **Multi-protagonist support** — the engine treats playable characters as a
@@ -222,19 +221,13 @@ The original Fortaleza game — source code and creative content — is copyrigh
 
 ## Status
 
-**Playable.** Both example worlds can be completed from start to end, and games
+**1.0.0.** The three example worlds can be completed from start to end, and games
 can be saved and continued. Fortaleza is generated from the original Pascal
 source and a test compares every piece with it; the few remaining differences
 are listed in
 [`fortaleza-walkthrough-divergences.md`](docs/fortaleza-walkthrough-divergences.md).
 
-Roadmap highlights:
-
-- **v1.0 (MVP):** core engine, classic parser, template narrator, Fortaleza
-  Part I & II as data, event sourcing saves.
-- **v1.1:** world editor CLI, world validator, multi-protagonist user commands,
-  hint system.
-- **v1.2:** AI-based intentional parser, AI immersive narrator, NPC generative
-  brains.
+What each version brings is in [`CHANGELOG.md`](CHANGELOG.md). AI is not planned
+work: it is something the architecture must allow without being redesigned.
 
 Contributions, ideas, and bug reports are welcome.

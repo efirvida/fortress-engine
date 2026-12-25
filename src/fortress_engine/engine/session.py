@@ -143,7 +143,7 @@ def build_session(
         def narrate(event: Any) -> None:
             view = perceive(state, manager.graph, recent)
             text = narrator.handle_event(event, view)
-            if text is not None:
+            if text:  # an empty one is a world that prefers silence
                 recent.append(text)
                 output(text)
 

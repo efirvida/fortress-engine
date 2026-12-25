@@ -66,6 +66,11 @@ DEFAULT_SPANISH_VOCABULARY: dict = {
 }
 
 
+# Where a phrase is looked for, best place first.
+_AROUND_FIRST = ["around", "carried"]
+_CARRIED_FIRST = ["carried", "around"]
+
+
 # ---------------------------------------------------------------------------
 # Normalization helper
 # ---------------------------------------------------------------------------
@@ -180,6 +185,16 @@ class ClassicParser(ParserInterface):
         self._speech_verbs: frozenset[str] = frozenset(
             w.lower() for w in vocab_dict.get("speech_verbs", [])
         )
+        # Verbs that take each complement; every one when not given.
+        self._takers: dict[str, frozenset[str]] = {
+            kind: frozenset(w.lower() for w in vocab_dict.get(kind, []))
+            for kind in ("speaking_verbs", "instrument_verbs", "recipient_verbs")
+        }
+        self._strip_speech: bool = vocab_dict.get("strip_speech", False)
+
+        # Which of several fitting names is meant, and where each verb looks.
+        self._takes_first: bool = vocab_dict.get("name_choice") == "first"
+        self._scopes: dict[str, list[str]] = vocab_dict.get("scopes", {})
 
     # -------------------------------------------------------------------
     # ParserInterface contract
@@ -225,10 +240,13 @@ class ClassicParser(ParserInterface):
         spoken_text: str | None = None
 
         # 5. Speech-marker scan: DICIENDO/RESPONDIENDO split remainder
-        for marker in self._speech_markers:
+        speaks = self._takes("speaking_verbs", verb)
+        for marker in self._speech_markers if speaks else ():
             if marker in rest:
                 marker_idx = rest.index(marker)
                 after_marker = rest[marker_idx + 1:]
+                if self._strip_speech:
+                    after_marker = self._strip_stopwords(after_marker)
                 spoken_text = " ".join(after_marker) if after_marker else None
                 rest = rest[:marker_idx]
                 break
@@ -243,7 +261,7 @@ class ClassicParser(ParserInterface):
 
         # --- Preposition routing ----------------------------------------
         target_tokens, instrument_tokens, context_tokens = \
-            self._route_prepositions(entity_tokens)
+            self._route_prepositions(entity_tokens, verb)
 
         # --- Entity resolution ------------------------------------------
         target: str | None
@@ -255,17 +273,26 @@ class ClassicParser(ParserInterface):
                 target_tokens,
                 view,
                 problems,
-                carried_first=verb in self._carried_first_verbs,
+                self._scopes.get(
+                    verb,
+                    _CARRIED_FIRST
+                    if verb in self._carried_first_verbs
+                    else _AROUND_FIRST,
+                ),
             )
         instrument = self._resolve_phrase(
             "instrument",
             instrument_tokens,
             view,
             problems,
-            carried_first=True,
+            self._scopes.get("@instrument", _CARRIED_FIRST),
         )
         context = self._resolve_phrase(
-            "context", context_tokens, view, problems
+            "context",
+            context_tokens,
+            view,
+            problems,
+            self._scopes.get("@context", _AROUND_FIRST),
         )
 
         return ParsedCommand(
@@ -276,6 +303,15 @@ class ClassicParser(ParserInterface):
             instrument=instrument,
             text=spoken_text,
             problems=tuple(problems),
+            words={
+                role: " ".join(words)
+                for role, words in (
+                    ("target", target_tokens),
+                    ("instrument", instrument_tokens),
+                    ("context", context_tokens),
+                )
+                if words
+            },
         )
 
     def choose(self, raw_text: str, names: Mapping[str, str]) -> str | None:
@@ -299,8 +335,12 @@ class ClassicParser(ParserInterface):
         """
         return [t for t in tokens if t not in self._stopwords]
 
+    def _takes(self, kind: str, verb: str) -> bool:
+        """Tell whether *verb* takes the complement *kind* is about."""
+        return not self._takers[kind] or verb in self._takers[kind]
+
     def _route_prepositions(
-        self, tokens: list[str]
+        self, tokens: list[str], verb: str
     ) -> tuple[list[str], list[str], list[str]]:
         """Split tokens into (target, instrument, context) groups.
 
@@ -315,6 +355,14 @@ class ClassicParser(ParserInterface):
         target: list[str] = []
         instrument: list[str] = []
         context: list[str] = []
+        with_words = (
+            self._instrument_preps
+            if self._takes("instrument_verbs", verb) else frozenset()
+        )
+        to_words = (
+            self._recipient_preps
+            if self._takes("recipient_verbs", verb) else frozenset()
+        )
 
         # Determine the first preposition index (CON or A)
         i = 0
@@ -322,18 +370,18 @@ class ClassicParser(ParserInterface):
 
         while i < n:
             token = tokens[i]
-            if token in self._instrument_preps:
+            if token in with_words:
                 # Everything after CON until next preposition is instrument
                 i += 1
-                while i < n and tokens[i] not in self._instrument_preps \
-                      and tokens[i] not in self._recipient_preps:
+                while i < n and tokens[i] not in with_words \
+                      and tokens[i] not in to_words:
                     instrument.append(tokens[i])
                     i += 1
                 continue
-            elif token in self._recipient_preps:
+            elif token in to_words:
                 # Everything after A is context (to end, or until CON)
                 i += 1
-                while i < n and tokens[i] not in self._instrument_preps:
+                while i < n and tokens[i] not in with_words:
                     context.append(tokens[i])
                     i += 1
                 continue
@@ -349,12 +397,12 @@ class ClassicParser(ParserInterface):
         tokens: list[str],
         view: PerceptionView,
         problems: list[ParseProblem],
-        carried_first: bool = False,
+        scope: list[str],
     ) -> str | None:
         """Resolve a token phrase to an entity_id.
 
-        Between two equally good matches, what lies around wins over what is
-        carried, or the other way round with *carried_first*.
+        *scope* says where to look, ``"around"`` and ``"carried"``: between
+        two equally good matches, the place named first wins.
 
         Returns:
             - ``entity_id`` if exactly one entity matches.
@@ -367,6 +415,13 @@ class ClassicParser(ParserInterface):
             return None
 
         phrase = " ".join(tokens)
+        if self._takes_first:
+            named = _first_match(tokens, scope, view)
+            if named is None:
+                problems.append(
+                    ParseProblem("not_in_scope", role, phrase, nobody=True)
+                )
+            return named or phrase
 
         # Normalized name → entity_id; the first of two equal names wins.
         around: dict[str, str] = {}
@@ -376,9 +431,10 @@ class ClassicParser(ParserInterface):
             around.setdefault(_normalize(thing.name), thing.entity_id)
         for thing in view.carried:
             carried.setdefault(_normalize(thing.name), thing.entity_id)
-        candidates = (
-            {**around, **carried} if carried_first else {**carried, **around}
-        )
+        places = {"around": around, "carried": carried}
+        candidates: dict[str, str] = {}
+        for place in reversed(scope):
+            candidates |= places[place]
 
         matches = _best_matches(tokens, candidates)
         if len(matches) == 1:
@@ -386,7 +442,10 @@ class ClassicParser(ParserInterface):
         problems.append(
             ParseProblem("ambiguous", role, phrase, tuple(matches))
             if matches
-            else ParseProblem("not_in_scope", role, phrase)
+            # What lies outside a narrow scope may well have it for an id.
+            else ParseProblem(
+                "not_in_scope", role, phrase, nobody=len(scope) == 1
+            )
         )
         return phrase
 
@@ -394,6 +453,27 @@ class ClassicParser(ParserInterface):
 # ---------------------------------------------------------------------------
 # Name matching (the Equals algorithm of the original Fortaleza)
 # ---------------------------------------------------------------------------
+
+
+def _first_match(
+    tokens: list[str], scope: list[str], view: PerceptionView
+) -> str | None:
+    """Return the first thing *tokens* fit, as the original Fortaleza did.
+
+    Each place of *scope* is searched in the order things are listed: the
+    exact name first, then any name with every word.  A passage is returned
+    by its name, which is how a command refers to it.
+    """
+    passages = {passage.entity_id for passage in view.passages}
+    places = {"around": view.sight, "carried": view.carried}
+    for place in scope:
+        names = [(_normalize(thing.name), thing) for thing in places[place]]
+        for name, thing in (
+            *((n, t) for n, t in names if n.split() == tokens),
+            *((n, t) for n, t in names if set(tokens) <= set(n.split())),
+        ):
+            return name if thing.entity_id in passages else thing.entity_id
+    return None
 
 
 def _best_matches(tokens: list[str], names: dict[str, str]) -> list[str]:
@@ -430,4 +510,10 @@ def _vocabulary_to_dict(v: Vocabulary) -> dict:
         "speech_verbs": list(v.speech_verbs),
         "all_words": list(v.all_words),
         "carried_first_verbs": list(v.carried_first_verbs),
+        "name_choice": v.name_choice,
+        "scopes": {k: list(w) for k, w in v.scopes.items()},
+        "speaking_verbs": list(v.speaking_verbs),
+        "instrument_verbs": list(v.instrument_verbs),
+        "recipient_verbs": list(v.recipient_verbs),
+        "strip_speech": v.strip_speech,
     }

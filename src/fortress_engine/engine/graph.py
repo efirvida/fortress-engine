@@ -15,6 +15,7 @@ from typing import Any, TYPE_CHECKING
 
 from fortress_engine.engine.conditions import (
     ANCHOR,
+    CONTEXT,
     PLAYER,
     TARGET,
     Condition,
@@ -38,6 +39,7 @@ if TYPE_CHECKING:
 NOBODY = "@none"
 EVERYTHING = "@all"
 PASSAGE = "@passage"
+ABSENT = "@absent"
 # Verb of the rules that run by themselves every turn; no command has it.
 TICK: str = "@tick"
 
@@ -74,7 +76,9 @@ class Clique:
     Special participants: ``"@none"`` (target, context, instrument) requires
     the command to name nobody in that role, ``"@all"`` (target) matches the
     vocabulary's "everything" word and ``"@passage"`` (target) matches a
-    passage visible from the subject's anchor.  ``instrument`` together with
+    passage visible from the subject's anchor.  ``"@absent"`` (target,
+    context, instrument) requires a phrase that fits nothing in reach.
+    ``instrument`` together with
     ``instrument_any`` means that very instrument, carried by the subject.
     """
 
@@ -178,6 +182,8 @@ class MacroEdge:
 
     - ``requires_text`` + ``open=False``: a closed edge that unlocks when
       the player says the right text (e.g. a password or a riddle answer).
+    - ``open=False`` alone: closed but not locked.  It opens to whoever
+      opens it or walks through it.
     - ``question``: optional riddle/puzzle text shown by the narrator. It
       is world data for narration only — never evaluated by the engine.
     - ``requires_item``/``forbids_item``: item-inventory gates.
@@ -211,6 +217,8 @@ class MacroEdge:
         crossing_text: Text narrated when the passage is crossed.
         revealed_by: World flag that makes a hidden passage appear.
         when: Further conditions, in the language goals use.
+        position: Where it is listed among what shares its place; without
+            one, after everything else.
     """
 
     macro_edge_id: str
@@ -230,6 +238,7 @@ class MacroEdge:
     crossing_text: str | None = None
     revealed_by: str | None = None
     when: list[Condition] = field(default_factory=list)
+    position: int | None = None
 
     def gates(self) -> Iterator[tuple[str, dict[str, str], Condition]]:
         """Yield ``(gate_code, data, condition)`` per gate, in order.
@@ -434,6 +443,24 @@ class DualGraphEngine:
         shortest = min((length for length, _ in partial), default=0)
         return [edge for length, edge in partial if length == shortest]
 
+    def sight(
+        self, anchor_id: str, state: WorldState
+    ) -> list[Entity | MacroEdge]:
+        """Return the entities and passages of *anchor_id*, as listed.
+
+        The active protagonist is left out (tdd.md §4.4).
+        """
+        found: list[tuple[tuple[int, float], Entity | MacroEdge]] = [
+            (state.listing_order(entity), entity)
+            for entity in state.get_entities_in_container(anchor_id)
+            if entity.entity_id != state.active_protagonist_id
+        ]
+        found += [
+            ((3, 0) if edge.position is None else (0, edge.position), edge)
+            for edge in self.get_visible_edges(anchor_id, state)
+        ]
+        return [thing for _, thing in sorted(found, key=lambda f: f[0])]
+
     def _same_passage_ids(self, edge: MacroEdge) -> tuple[str, ...]:
         """Return the ids of *edge* and of its mirrored edges.
 
@@ -535,6 +562,10 @@ class DualGraphEngine:
         # predicate below reuses it.
         resolved_target_id: str | None = None
         clique_target = clique.target
+        missing = {
+            p.role for p in parsed.problems if p.code == "not_in_scope"
+        }
+        unplaced = {p.role for p in parsed.problems if p.nobody}
 
         if clique_target is None:
             # No target constraint: a command with or without a target matches.
@@ -545,9 +576,16 @@ class DualGraphEngine:
         elif clique_target == EVERYTHING:
             if parsed.target != EVERYTHING:
                 return _unmet("target", parsed.target)
+        elif clique_target == ABSENT:
+            if "target" not in missing or self.named_passage(
+                parsed, subject.spatial_anchor, state
+            ):
+                return _unmet("target", parsed.target)
         elif clique_target == PASSAGE:
             if self.named_passage(parsed, subject.spatial_anchor, state) is None:
                 return _unmet("target", parsed.target)
+        elif "target" in unplaced:
+            return "wrong_target"
         elif clique_target == "*":
             # Wildcard: the parsed target must exist and be reachable.
             if parsed.target is None:
@@ -584,13 +622,26 @@ class DualGraphEngine:
             resolved_target_id = parsed_id
 
         # --- context ----------------------------------------------------
-        if clique.context is not None and not self._names_participant(
-            clique.context, parsed.context, subject_id, state
+        if clique.context == ABSENT:
+            if "context" not in missing:
+                return _unmet("context", parsed.context)
+        elif clique.context is not None and (
+            "context" in unplaced
+            or not self._names_participant(
+                clique.context, parsed.context, subject_id, state
+            )
         ):
             return _unmet("context", parsed.context)
 
         # --- instrument -------------------------------------------------
-        if clique.instrument_any:
+        if clique.instrument == ABSENT:
+            if "instrument" not in missing:
+                return _unmet("instrument", parsed.instrument)
+        elif "instrument" in unplaced and (
+            clique.instrument_any or clique.instrument is not None
+        ):
+            return "wrong_instrument"
+        elif clique.instrument_any:
             # 'portable' defaults to True per GDD 2.3 (same default as the
             # TRANSFER operator).
             carried = {
@@ -615,6 +666,10 @@ class DualGraphEngine:
 
         # --- state ------------------------------------------------------
         roles = {ANCHOR: subject.spatial_anchor, TARGET: resolved_target_id}
+        roles[CONTEXT] = (
+            None if "context" in unplaced
+            else self.resolve_special_values(parsed.context, state)
+        )
         if not all_hold(
             (*clique.conditions(subject_id), *hyper_edge.when), state, roles
         ):
@@ -669,6 +724,8 @@ class DualGraphEngine:
         def options(declared: str | None) -> list[str | None]:
             if declared is None or declared == NOBODY:
                 return [None]
+            if declared == ABSENT:
+                return []  # nothing in reach fills it
             if declared == "*":
                 return [*around, *held]
             if declared == PASSAGE:
@@ -752,8 +809,17 @@ class DualGraphEngine:
         Pure query: ``opens`` lists the passages the caller must open.
         """
         if not self.is_closed(edge, state):
+            # Closed but not locked: whoever tries it opens it.
+            shut = (
+                not edge.open
+                and edge.macro_edge_id not in state.opened_passages
+            )
             return MacroGateResult(
-                True, False, "", {"passage_name": edge.passage_name}
+                True,
+                False,
+                "",
+                {"passage_name": edge.passage_name},
+                self._same_passage_ids(edge) if shut else (),
             )
         if text is not None and _normalize_text(text) == _normalize_text(
             str(edge.requires_text)
@@ -855,7 +921,7 @@ class DualGraphEngine:
         operators (``entity: "*"``) so a generic edge can act on the
         specific item the player named.
         """
-        if clique_target in (None, NOBODY, EVERYTHING, PASSAGE):
+        if clique_target in (None, NOBODY, EVERYTHING, PASSAGE, ABSENT):
             return None
         if clique_target == "*":
             if parsed.target is None:
@@ -900,7 +966,7 @@ def _how_specific(value: str | None) -> int:
         return 0
     if value == "*":
         return 1
-    return 2 if value in (NOBODY, EVERYTHING, PASSAGE) else 3
+    return 2 if value in (NOBODY, EVERYTHING, PASSAGE, ABSENT) else 3
 
 
 def rule_order(edge: HyperEdge) -> tuple[int, ...]:

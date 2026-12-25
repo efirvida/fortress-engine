@@ -1,4 +1,5 @@
 - macro_edge_id: me_celda_reja
+  position: 0
   from_anchor: celda
   to_anchor: calabozos
   direction: unidirectional

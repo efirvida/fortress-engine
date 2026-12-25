@@ -2,6 +2,7 @@ entity_id: pordiosero
 type: npc
 name: Pordiosero
 components:
+  position: 3
   description: Usted no sabe si es en realidad un pordiosero, o alguien que acaba de atravesar el
     desierto.
   portable: false

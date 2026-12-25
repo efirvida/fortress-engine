@@ -1,4 +1,5 @@
 - macro_edge_id: me_oasis_desierto
+  position: 0
   from_anchor: oasis
   to_anchor: ruinas
   direction: unidirectional
@@ -8,6 +9,7 @@
     Usted camina duarante muchos días. El sol y el roce de la arena llagan todo su cuerpo. Por las noches, el viento helado del desierto no lo deja dormir. La sed invade su cuerpo y su mente.
     Pero al final logra regresar a las ruinas.
 - macro_edge_id: me_oasis_ruta_camellos
+  position: 1
   from_anchor: oasis
   to_anchor: catedral
   direction: unidirectional

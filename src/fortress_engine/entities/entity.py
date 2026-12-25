@@ -42,12 +42,15 @@ class ParseProblem:
         role: The :class:`ParsedCommand` field it is about.
         phrase: The player's words for that field.
         candidates: Entity_ids that fit equally well, when ambiguous.
+        nobody: The phrase names nobody for sure, not even whatever happens
+            to have it for an id.
     """
 
     code: str
     role: str
     phrase: str = ""
     candidates: tuple[str, ...] = ()
+    nobody: bool = False
 
 
 @dataclass
@@ -62,8 +65,11 @@ class ParsedCommand:
         instrument: Entity_id of the instrument (None when absent).
         text: Free text spoken by the player (e.g. password or riddle
               answer after DICIENDO/RESPONDIENDO).
-        problems: What was not understood, most important first.  Advisory:
-              the engine reads it only when nothing answers the command.
+        problems: What was not understood, most important first.  Advisory,
+              except for the rules about what is ``"@absent"``: the engine
+              reads it only when nothing answers the command.
+        words: The player's words for each role, when the field may no longer
+              hold them.
     """
 
     subject: str | None
@@ -73,6 +79,7 @@ class ParsedCommand:
     instrument: str | None = None
     text: str | None = None
     problems: tuple[ParseProblem, ...] = ()
+    words: dict[str, str] = field(default_factory=dict)
 
 
 @dataclass

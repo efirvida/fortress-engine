@@ -2,6 +2,7 @@ entity_id: bruja
 type: npc
 name: Bruja
 components:
+  position: 4
   description: Parece tener mil años.
   portable: false
   alive: true

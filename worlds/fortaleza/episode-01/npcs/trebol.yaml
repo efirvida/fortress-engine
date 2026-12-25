@@ -2,6 +2,7 @@ entity_id: trebol
 type: npc
 name: Trebol
 components:
+  position: 0
   description: Tiene cinco hojas.
   portable: false
   alive: true

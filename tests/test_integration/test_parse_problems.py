@@ -113,6 +113,7 @@ def test_the_parser_reports_and_keeps_the_words():
             ParseProblem("ambiguous", "target", "key", ("b", "a")),
             ParseProblem("not_in_scope", "instrument", "gem"),
         ),
+        words={"target": "key", "instrument": "gem", "context": "red"},
     )
     assert parser.parse("bailar", perceive(state)).problems == (
         ParseProblem("unknown_verb", "verb", "bailar"),
@@ -154,7 +155,9 @@ def test_fortaleza_never_says_more_than_the_original():
     assert {
         narrator._messages[f"error_output.{code}"]
         for code in ("no_action", *_NO_ACTION_REASONS)
+        if code != "empty"
     } == {"No le comprendo."}
+    assert narrator._messages["error_output.empty"] == ""
 
 
 def test_passages_named_returns_every_tie():

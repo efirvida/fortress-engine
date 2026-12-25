@@ -2,6 +2,7 @@ entity_id: arpa
 type: item
 name: Arpa
 components:
+  position: 3
   description: Es un arpa de diciocho cuerdas.
   weight: 3
 spatial_anchor: habitacion_de_los_tesoros

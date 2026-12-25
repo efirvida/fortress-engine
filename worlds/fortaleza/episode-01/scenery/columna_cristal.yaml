@@ -2,6 +2,7 @@ entity_id: columna_cristal
 type: scenery
 name: Columna de Cristal
 components:
+  position: 2
   description: Es muy alta.
   portable: false
   breakable: true

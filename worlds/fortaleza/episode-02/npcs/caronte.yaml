@@ -2,6 +2,7 @@ entity_id: caronte
 type: npc
 name: Caronte
 components:
+  position: 1
   description: Una capucha negra esconde su rostro. Por una de las mangas de su vestimenta asoma una
     mano descarnada casi hasta el hueso. Usted se alegra de no poder ver su cara.
   portable: false

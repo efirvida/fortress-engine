@@ -1,4 +1,5 @@
 - macro_edge_id: me_desierto_camino
+  position: 1
   from_anchor: desierto
   to_anchor: orilla_del_lago
   direction: unidirectional
@@ -9,6 +10,8 @@
   crossing_text: Usted nota como el paisaje va cambiando a medida que avanza. El desierto va perdiendo
     terreno y cada vez hay más vegetación.
 - macro_edge_id: me_desierto_puerta
+  open: false
+  position: 2
   from_anchor: desierto
   to_anchor: catedral
   direction: unidirectional
@@ -16,6 +19,7 @@
   passage_description: Es la puerta de salida de la Catedral.
   crossing_text: Usted entra a la Catedral
 - macro_edge_id: me_desierto_avenida_flores
+  position: 3
   from_anchor: desierto
   to_anchor: extenso_valle
   direction: unidirectional

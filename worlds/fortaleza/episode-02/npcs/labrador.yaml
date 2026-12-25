@@ -2,6 +2,7 @@ entity_id: labrador
 type: npc
 name: Labrador
 components:
+  position: 3
   description: Es un hobre robusto y muy maltratado por el trabajo en el campo.
   portable: false
   alive: true

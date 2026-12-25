@@ -1,4 +1,5 @@
 - macro_edge_id: me_otra_orilla_del_rio_negro_rio_negro
+  position: 0
   from_anchor: otra_orilla_del_rio_negro
   to_anchor: orilla_del_rio_negro
   direction: unidirectional
@@ -6,6 +7,7 @@
   passage_description: Es el Estigia.
   crossing_text: Usted regresa nadando a la otra orilla.
 - macro_edge_id: me_otra_orilla_del_rio_negro_avenida_hierro
+  position: 2
   from_anchor: otra_orilla_del_rio_negro
   to_anchor: jardines_del_hechicero
   direction: unidirectional

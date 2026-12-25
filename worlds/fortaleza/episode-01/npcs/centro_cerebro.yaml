@@ -2,6 +2,7 @@ entity_id: centro_cerebro
 type: npc
 name: Centro del cerebro
 components:
+  position: 1
   description: ¡Usa la antorcha!
   portable: false
   alive: true

@@ -1,4 +1,6 @@
 - macro_edge_id: me_habitaciones_del_juglar_puerta_verde
+  open: false
+  position: 0
   from_anchor: habitaciones_del_juglar
   to_anchor: patio_interior
   direction: unidirectional
@@ -6,6 +8,7 @@
   passage_description: Conduce al patio.
   crossing_text: Usted sale al patio.
 - macro_edge_id: me_habitaciones_del_juglar_escalera
+  position: 1
   from_anchor: habitaciones_del_juglar
   to_anchor: catacumbas
   direction: unidirectional

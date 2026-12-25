@@ -2,6 +2,7 @@ entity_id: inmortal
 type: npc
 name: Inmortal
 components:
+  position: 2
   description: No parece tener ninguna edad en específico. Hay mucho cansancio en la expresión de
     su rostro.
   portable: false
