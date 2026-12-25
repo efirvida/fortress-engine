@@ -79,6 +79,7 @@ def build_session(
     output: Callable[[str], None] | None = None,
     repository: WorldStateRepository | None = None,
     seed: int = 0,
+    cache: str | Path | None = None,
 ) -> GameSession:
     """Load the world at *world_path* and start *episode_id*.
 
@@ -91,6 +92,8 @@ def build_session(
             emitted while the episode starts.
         repository: Where games are saved; without it saving is unavailable.
         seed: Where luck starts; the same one repeats the same game.
+        cache: A folder of one's own where episodes are kept as read, so
+            that a large world starts in a moment the next time.
     """
     loader = EntityLoader(str(world_path))
     world_config = loader.load_world_config()
@@ -158,6 +161,7 @@ def build_session(
         [by_id[episode_id]] if single_episode else episodes,
         str(world_path),
         bus,
+        cache,
     )
     save_system = None
     if repository is not None:

@@ -8,6 +8,7 @@ vocabulary lives in world data, not in the engine.
 
 from __future__ import annotations
 
+from pathlib import Path
 from typing import TYPE_CHECKING
 
 from fortress_engine.entities.entity import CarryOver, Episode, Entity, Hint
@@ -31,11 +32,14 @@ class EpisodeManager:
         episodes: list[Episode],
         world_path: str,
         event_bus: EventBus,
+        cache: str | Path | None = None,
     ) -> None:
         """Initialise the manager with all world episodes.
 
-        Marks those with ``requires == []`` as available.
+        Marks those with ``requires == []`` as available.  *cache* is where
+        episodes are kept as read (see ``EntityLoader``).
         """
+        self._cache = cache
         self._episodes: dict[str, Episode] = {ep.id: ep for ep in episodes}
         self._world_path = world_path
         self._event_bus = event_bus
@@ -148,7 +152,7 @@ class EpisodeManager:
 
         episode = self._episodes[episode_id]
 
-        loader = EntityLoader(self._world_path)
+        loader = EntityLoader(self._world_path, self._cache)
 
         # Load episode data from disk.
         data = loader.load_episode_data(episode_id, episode)

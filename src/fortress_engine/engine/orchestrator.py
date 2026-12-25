@@ -1766,7 +1766,7 @@ class TurnOrchestrator:
         for rule in self._graph.get_hyper_edges_for_verb(TICK):
             if self._state.get_flag(self._defeat_flag):
                 return True
-            if not self._validate_clique(rule, nothing_said, self._state):
+            if not self._graph.tick_applies(rule, self._state):
                 continue
             subject = rule.clique.subject
             actor = (

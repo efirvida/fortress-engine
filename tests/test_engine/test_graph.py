@@ -2159,3 +2159,59 @@ def test_iter_hyper_edges_groups_by_verb_then_priority():
     for edge in (low, look, high):
         engine.add_hyper_edge(edge)
     assert [e.hyper_edge_id for e in engine.iter_hyper_edges()] == ["high", "low", "look"]
+
+
+# ===================================================================
+# Rules of the turn: nobody names anything
+# ===================================================================
+
+
+def _tick(**clique) -> "HyperEdge":
+    from fortress_engine.engine.graph import TICK, Clique, HyperEdge
+
+    when = clique.pop("when", [])
+    return HyperEdge("t", "t", 0, Clique(verb=TICK, **clique), when=when)
+
+
+def _why_not(rule, state) -> str | None:
+    from fortress_engine.engine.graph import TICK, DualGraphEngine
+
+    graph = DualGraphEngine()
+    said = graph.failed_predicate(rule, ParsedCommand("hero", TICK, None), state)
+    assert graph.tick_applies(rule, state) is (said is None)
+    assert graph.validate_clique(rule, ParsedCommand("hero", TICK, None), state) is (
+        said is None
+    )
+    return said
+
+
+def test_a_rule_of_the_turn_applies_when_all_it_asks_holds():
+    from fortress_engine.engine.conditions import flag_is_set
+
+    state = _minimal_state()
+    state.set_flag("lit", True)
+    assert _why_not(_tick(), state) is None
+    assert _why_not(_tick(subject="player", flag="lit"), state) is None
+    assert _why_not(_tick(location="room_01", when=[flag_is_set("lit")]), state) is None
+
+
+def test_a_rule_of_the_turn_says_what_does_not_hold():
+    from fortress_engine.engine.conditions import flag_is_set
+
+    state = _minimal_state()
+    assert _why_not(_tick(flag="lit"), state) == "not_now"
+    assert _why_not(_tick(location="elsewhere"), state) == "not_now"
+    assert _why_not(_tick(when=[flag_is_set("lit")]), state) == "not_now"
+
+
+def test_a_rule_of_the_turn_is_for_whoever_is_still_there():
+    state = _minimal_state(
+        extras={
+            "ghost": _make_entity("ghost", "npc", spatial_anchor=None),
+            "cat": _make_entity("cat", "npc", spatial_anchor="room_01"),
+        }
+    )
+    assert _why_not(_tick(subject="cat"), state) is None
+    assert _why_not(_tick(subject="ghost"), state) == "subject"
+    assert _why_not(_tick(subject="nobody"), state) == "subject"
+    assert _why_not(_tick(subject="*"), state) == "subject"

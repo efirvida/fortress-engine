@@ -395,8 +395,10 @@ class DualGraphEngine:
 
         # Duplicate priority check
         target = hyper_edge.clique.target
-        for existing in edge_list[first:after]:
-            if order_conflict(existing, hyper_edge):
+        for existing in edge_list[first:after] if verb != TICK else ():
+            if existing.clique.target == target and order_conflict(
+                existing, hyper_edge, tied=True
+            ):
                 print(
                     f"[DualGraphEngine] Warning: duplicate priority "
                     f"{hyper_edge.priority} for (verb={verb!r}, "
@@ -573,6 +575,31 @@ class DualGraphEngine:
         """Tell whether *parsed* satisfies the clique of *hyper_edge*."""
         return self.failed_predicate(hyper_edge, parsed, state) is None
 
+    def tick_applies(self, rule: HyperEdge, state: WorldState) -> bool:
+        """Tell whether *rule*, one of the turn, applies now.
+
+        Nobody has named anything: only whoever acts and the state are left
+        to check.  A world may have thousands of these, tried every turn.
+        """
+        clique = rule.clique
+        declared = clique.subject
+        subject_id = (
+            state.active_protagonist_id
+            if declared is None or declared == PLAYER
+            else declared
+        )
+        subject = state.entities.get(subject_id)
+        if subject is None or subject.spatial_anchor is None:
+            return False  # nobody acts once destroyed
+        roles = {ANCHOR: subject.spatial_anchor, **_NOBODY_NAMED}
+        for condition in clique.conditions(subject_id):
+            if not holds(condition, state, roles):
+                return False
+        for condition in rule.when:
+            if not holds(condition, state, roles):
+                return False
+        return True
+
     def failed_predicate(
         self,
         hyper_edge: HyperEdge,
@@ -629,12 +656,9 @@ class DualGraphEngine:
         except KeyError:
             return "subject"
         if clique.verb == TICK:
-            if subject.spatial_anchor is None:
-                return "subject"  # nobody acts once destroyed
-            # Nobody has named anything: only the state is left to check.
-            roles = {ANCHOR: subject.spatial_anchor, **_NOBODY_NAMED}
-            conditions = (*clique.conditions(subject_id), *hyper_edge.when)
-            return None if all_hold(conditions, state, roles) else "not_now"
+            return None if self.tick_applies(hyper_edge, state) else (
+                "subject" if subject.spatial_anchor is None else "not_now"
+            )
 
         # --- target -----------------------------------------------------
         # resolved_target_id is the entity the clique matched; the component
@@ -1122,12 +1146,13 @@ def rule_order(edge: HyperEdge) -> tuple[int, ...]:
     )
 
 
-def order_conflict(a: HyperEdge, b: HyperEdge) -> bool:
+def order_conflict(a: HyperEdge, b: HyperEdge, tied: bool = False) -> bool:
     """Return True when nothing decides which of two edges goes first.
 
     They tie in :func:`rule_order`, share verb and target, and some command
     could match both: neither demands a different concrete participant or
-    place, nor has a condition that excludes one of the other.
+    place, nor has a condition that excludes one of the other.  *tied* says
+    the caller already knows their order is the same.
     """
     if a.clique.verb == TICK:
         return False  # they all run
@@ -1137,7 +1162,7 @@ def order_conflict(a: HyperEdge, b: HyperEdge) -> bool:
     if (a.clique.verb, a.clique.target) != (
         b.clique.verb,
         b.clique.target,
-    ) or rule_order(a) != rule_order(b):
+    ) or not (tied or rule_order(a) == rule_order(b)):
         return False
     for field_name in ("context", "instrument", "location"):
         x = getattr(a.clique, field_name)
