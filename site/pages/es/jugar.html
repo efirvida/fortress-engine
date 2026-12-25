@@ -1,0 +1,58 @@
+title: Jugar
+summary: Descarga Fortress para Windows, macOS o Linux, elige un juego y juégalo escribiendo. No hay que instalar nada.
+lang: es
+
+<h1>Jugar</h1>
+<p class="lead">Una descarga con los juegos dentro. Nada que instalar, ningún comando que escribir.</p>
+
+<ol class="steps">
+<li><b>Descarga</b> el zip de tu sistema de la <a href="https://github.com/efirvida/fortress-tui/releases/latest">última versión</a>: <code>fortress-windows.zip</code>, <code>fortress-macos.zip</code> o <code>fortress-linux.zip</code>.</li>
+<li><b>Descomprímelo</b> donde quieras.</li>
+<li><b>Abre</b> el programa <code>fortress</code> que hay en la carpeta y elige un juego con <kbd>↑</kbd> <kbd>↓</kbd> e <kbd>Intro</kbd>.</li>
+</ol>
+
+<figure><img src="/img/library.png" alt="La primera pantalla: una lista de juegos y qué es cada uno" width="1260" height="760"><figcaption>La primera pantalla. <kbd>U</kbd> trae los juegos otra vez cuando hay nuevos.</figcaption></figure>
+
+<h3>La primera vez</h3>
+<table>
+<tr><td>Windows</td><td>Doble clic en <code>fortress.exe</code>. Si Windows avisa de un programa desconocido, elige «Más información» y «Ejecutar de todas formas». <a href="https://aka.ms/terminal">Windows Terminal</a> es donde mejor se ven las imágenes.</td></tr>
+<tr><td>macOS</td><td>Clic derecho en <code>fortress</code> y Abrir: el programa no está firmado, y macOS pregunta una vez.</td></tr>
+<tr><td>Linux</td><td>Doble clic en <code>fortress</code>, o <code>./fortress</code> en una terminal.</td></tr>
+</table>
+
+<h2>Cómo se juega</h2>
+<p>Lees lo que pasa y escribes lo que haces: <code>mirar</code>, <code>tomar farol</code>, <code>ir norte</code>. Cada juego entiende sus propias palabras, en su idioma; <kbd>F1</kbd> las muestra.</p>
+<table>
+<tr><th>Tecla</th><th></th></tr>
+<tr><td><kbd>Esc</kbd></td><td>El menú: guardar, cargar, mapa, ayuda, opciones, otro juego, salir</td></tr>
+<tr><td><kbd>F1</kbd></td><td>Las palabras que entiende el juego, y todas las teclas</td></tr>
+<tr><td><kbd>Tab</kbd></td><td>Termina la palabra que estás escribiendo</td></tr>
+<tr><td><kbd>↑</kbd> <kbd>↓</kbd></td><td>Órdenes anteriores</td></tr>
+<tr><td><kbd>RePág</kbd> <kbd>AvPág</kbd></td><td>Releer</td></tr>
+<tr><td><kbd>Ctrl+S</kbd> <kbd>Ctrl+L</kbd></td><td>Guardar, y cargar — también después de morir</td></tr>
+<tr><td><kbd>F6</kbd></td><td>El mapa de donde has estado</td></tr>
+<tr><td><kbd>F7</kbd></td><td>El modo original: el juego como se veía cuando se publicó</td></tr>
+<tr><td><kbd>F8</kbd> <kbd>F5</kbd> <kbd>F4</kbd></td><td>Imágenes, sonido, colores</td></tr>
+</table>
+<p class="note">Las partidas se guardan en tu carpeta personal, no en la que descomprimiste: puedes sustituirla por una versión nueva y seguir donde estabas.</p>
+
+<h2>Los juegos</h2>
+<h3>La Fortaleza — en español</h3>
+<p>La aventura de Miguel Enrique Cepero que Merchise publicó en Cuba en 1995, con sus dos partes: <i>En las entrañas de la Bestia</i> y <i>La venganza de la Bestia</i>. 88 lugares y más de 22 000 palabras de su texto original. Suena como sonaba el programa de 1995, y el modo original la muestra sobre su hoja de papel rasgado.</p>
+<h3>Zork I, II y III — en inglés</h3>
+<p>Una adaptación de los tres juegos de Marc Blank y Dave Lebling (Infocom, 1980–1982), a partir del código que Microsoft publicó bajo licencia MIT en 2025. No es un producto oficial.</p>
+<p>Ambos son versiones no oficiales: las historias, los textos y los acertijos pertenecen a sus autores, y los créditos que salen antes de cada juego dicen en qué difiere del original.</p>
+
+<h2>Si algo se ve mal</h2>
+<table>
+<tr><td>Imágenes hechas de bloques</td><td>Tu terminal no puede mostrar imágenes. Se ven nítidas en Kitty, Ghostty, Konsole, WezTerm y Windows Terminal 1.22 o posterior. <kbd>F8</kbd> las quita.</td></tr>
+<tr><td>No hay paneles al lado</td><td>Necesitan una ventana de 112 columnas. Hazla más grande, o pulsa <kbd>F2</kbd>.</td></tr>
+<tr><td>No suena</td><td>En Linux hace falta <code>pw-play</code>, <code>paplay</code>, <code>aplay</code> o <code>ffplay</code>.</td></tr>
+<tr><td>Las teclas de función no hacen nada</td><td>Todo está también en el menú: <kbd>Esc</kbd>.</td></tr>
+</table>
+
+<h2>Desde la línea de órdenes</h2>
+<p>Con <a href="https://docs.astral.sh/uv/">uv</a>, que trae su propio Python:</p>
+<pre><code>uv tool install git+https://github.com/efirvida/fortress-tui
+fortress-tui              # elegir un juego
+fortress-tui fortaleza    # o ir directo a uno</code></pre>

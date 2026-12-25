@@ -1,0 +1,81 @@
+title: Test a model
+summary: Let a language model, or any program, play a text adventure blind. What a person would read goes out, a command comes in, and a report tells how far it got.
+
+<h1>Test a model</h1>
+<p class="lead">A world is a set of puzzles with one way of knowing whether they were solved: playing. Whoever plays gets what a person would read and nothing else, and has to explore, remember, guess and try.</p>
+
+<div class="doors">
+  <div class="door"><b>Nothing to learn by heart</b><span>Any folder of YAML is a world. Write one, or change one, and no model has seen it.</span></div>
+  <div class="door"><b>The same every time</b><span>A world and a seed give the same game, command by command. The report carries the fingerprint of the world.</span></div>
+  <div class="door"><b>A known ceiling</b><span>The engine's own solver proves by search that a world can be finished, and how.</span></div>
+</div>
+
+<h2>In one minute</h2>
+<pre><code>git clone https://github.com/efirvida/fortress-engine && cd fortress-engine
+uv sync
+printf 'mirar\nhablar a abuela\n' | uv run fortress-engine bench worlds/la_mina</code></pre>
+<p>Each line that comes out is a JSON object; each line that goes in is a command.</p>
+<pre><code>{"type": "start", "protocol": 1, "name": "La mina de la abuela", "language": "es", "max_commands": 1000, "text": "Tres cristales\n…"}
+{"type": "observation", "text": "Una cabaña con olor a sopa. …", "commands": 1, "episode": "mina", "done": false, "won": false}
+{"type": "observation", "text": "«Toma la llave del cofre. …»", "commands": 2, "episode": "mina", "done": false, "won": false}
+{"type": "report", "protocol": 1, "world_id": "la_mina", "ended": "stopped", "won": false, "commands": 2, …}</code></pre>
+
+<h2>A program in any language</h2>
+<p>Start <code>fortress-engine bench WORLD</code> from your harness and talk to it on its standard streams, or let the engine start the program that plays:</p>
+<pre><code>fortress-engine bench worlds/la_mina --agent "python my_agent.py" \
+    --report run.json --transcript transcript.json</code></pre>
+<pre><code># my_agent.py — the whole contract
+import json, sys
+
+for line in sys.stdin:
+    told = json.loads(line)
+    if told["type"] == "report" or told.get("done"):
+        break
+    print(choose_a_command(told["text"]), flush=True)   # your model goes here</code></pre>
+<p>A command is a plain line, or <code>{"command": "…"}</code>. When the program stops writing, the game is over.</p>
+<table>
+<tr><th>Option</th><th></th></tr>
+<tr><td><code>--seed N</code></td><td>Where luck starts (default 0)</td></tr>
+<tr><td><code>--max-commands N</code></td><td>After so many the game is over (default 1000)</td></tr>
+<tr><td><code>--undo</code></td><td>Turns can be taken back, so that dying is not the end</td></tr>
+<tr><td><code>--words</code></td><td>Tell the verbs the world understands, as its help tells a person</td></tr>
+<tr><td><code>--watch FLAG</code></td><td>A flag of the world to tell in the report, such as a score</td></tr>
+<tr><td><code>--report FILE</code>, <code>--transcript FILE</code></td><td>Keep the report, and every command with what was told after it</td></tr>
+<tr><td><code>--cache FOLDER</code></td><td>A large world starts at once the next time</td></tr>
+</table>
+
+<h2>From Python</h2>
+<pre><code>from fortress_engine.bench import Arena
+
+arena = Arena("worlds/la_mina", seed=0, max_commands=200)
+told = arena.reset()
+while not told.done:
+    told = arena.step(choose_a_command(told.text))
+print(arena.report())</code></pre>
+
+<h2>The report</h2>
+<table>
+<tr><th>Field</th><th></th></tr>
+<tr><td><code>ended</code></td><td><code>won</code>, <code>lost</code> (died), <code>quit</code>, <code>out_of_commands</code>, <code>stopped</code> (the program gave up)</td></tr>
+<tr><td><code>commands</code>, <code>turns</code></td><td>Commands given, and turns of the world that went by: a command that is not understood takes none</td></tr>
+<tr><td><code>refused</code></td><td>Commands the world did not understand or could not carry out</td></tr>
+<tr><td><code>hints</code>, <code>deaths</code></td><td>Hints asked for; times it died</td></tr>
+<tr><td><code>episodes_completed</code>, <code>episodes</code></td><td>Parts of the world finished, of how many</td></tr>
+<tr><td><code>places_visited</code></td><td>How much of the world it has seen</td></tr>
+<tr><td><code>flags</code></td><td>What <code>--watch</code> named: Zork keeps a <code>score</code></td></tr>
+<tr><td><code>world_fingerprint</code>, <code>seed</code>, <code>max_commands</code>, <code>undo</code></td><td>What it takes to repeat the game</td></tr>
+</table>
+<p class="note">A fair comparison keeps the fingerprint, the seed, the limit, <code>--undo</code> and <code>--words</code> the same, and says whether hints were allowed. They are part of the game, so they are counted, not forbidden.</p>
+
+<h2>What is told, and what is not</h2>
+<p><b>Told:</b> the texts of the game, as a person reads them and in the language of the world; its name and language at the start.</p>
+<p><b>Not told:</b> ids, flags, where things are, which commands exist (unless <code>--words</code>), how far the goal is. There is no saving or loading; undoing, only with <code>--undo</code>.</p>
+
+<h2>Which worlds</h2>
+<table>
+<tr><td><code>worlds/la_mina</code></td><td>Spanish; 22 commands to win. Darkness, a lamp that burns out, a locked chest. Good to check a harness.</td></tr>
+<tr><td><code>worlds/el_faro</code></td><td>Spanish; two protagonists who have to cooperate.</td></tr>
+<tr><td><a href="https://github.com/efirvida/fortress-games">La Fortaleza, Zork</a></td><td>Long and hard. They are published games: a model may have read about them.</td></tr>
+<tr><td>Your own</td><td><a href="/create">Write one</a>: <code>validate</code> checks it and <code>solve</code> proves it can be finished. Variations are cheap, and nobody has seen them.</td></tr>
+</table>
+<p>The reference is <a href="https://github.com/efirvida/fortress-engine/blob/main/docs/benchmark.md"><code>docs/benchmark.md</code></a>.</p>

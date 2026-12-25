@@ -31,3 +31,6 @@ coverage.json
 
 # A library: whoever uses it chooses the versions.
 uv.lock
+
+# The website, as built
+site/public/

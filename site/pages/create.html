@@ -1,0 +1,91 @@
+title: Make a game
+summary: Write a text adventure for Fortress Engine as YAML files: places, things, passages and puzzles. Check it, prove it can be finished, and play it.
+
+<h1>Make a game</h1>
+<p class="lead">A world is a folder of YAML. You write what there is and what can happen; the engine does the rest, and tells you before anybody plays whether the world holds together.</p>
+
+<h2>Start from one that works</h2>
+<p>Requires Python 3.11 or later. With <a href="https://docs.astral.sh/uv/">uv</a>:</p>
+<pre><code>git clone https://github.com/efirvida/fortress-engine && cd fortress-engine
+uv sync
+uv run fortress-engine new my-world        # a room, a key, a door: already playable
+uv run fortress-engine run my-world</code></pre>
+<p>What it made:</p>
+<pre><code>my-world/
+├── world.yaml              its name, language and what it imports
+├── episodes/inicio.yaml    a part of the game: where it starts and what winning is
+├── inicio/
+│   ├── lugares/            places
+│   ├── cosas/              things
+│   ├── macros/             passages between places
+│   └── actions/            what happens after a command
+├── shared/                 the protagonist and the vocabulary
+└── walkthrough.txt         the commands that finish it</code></pre>
+<p>The folder names inside an episode are yours, and so is the kind of each thing: the engine never asks whether something is a “room” or an “item”. A world speaks the language you write it in; <code>imports: ["std/es"]</code> brings look, examine, take and drop already made in Spanish.</p>
+
+<h2>The pieces</h2>
+<h3>Something that exists</h3>
+<pre><code># inicio/lugares/library.yaml
+entity_id: library
+type: place                 # yours: the engine never looks at it
+name: "the library"
+components:
+  description: "Dark wooden shelves rise to the ceiling."</code></pre>
+
+<h3>A passage</h3>
+<pre><code># inicio/macros/library.yaml
+- macro_edge_id: library_to_tower
+  from_anchor: library
+  to_anchor: tower
+  direction: unidirectional
+  passage_name: "oak door"
+  open: false
+  requires_text: "Aura"     # it opens to whoever says the word</code></pre>
+
+<h3>A puzzle</h3>
+<p>An action names who has to take part. Several with the same verb are tried in order, the most particular first, and the first whose participants are all there is the one that happens. There is no <code>if</code> anywhere.</p>
+<pre><code># inicio/actions/cyclops.yaml
+- hyper_edge_id: kill_cyclops_with_mace
+  name: "Kill the cyclops"
+  priority: 10
+  clique: {subject: player, verb: kill, target: cyclops, instrument: mace}
+  operators:
+    - {type: TRANSFER, entity: cyclops, to_container: null}   # gone
+    - {type: FLAG, flag: cyclops_dead, value: true}
+  output: "The cyclops falls with a deafening roar."
+
+- hyper_edge_id: kill_cyclops_with_anything
+  name: "Hit the cyclops"
+  clique: {subject: player, verb: kill, target: cyclops, instrument_any: true}
+  output: "Your blows bounce off its stony skin!"</code></pre>
+
+<h3>Five operations</h3>
+<table>
+<tr><td><code>TRANSFER</code></td><td>Move something somewhere else, or nowhere</td></tr>
+<tr><td><code>TRANSFORM</code></td><td>Change what something is like</td></tr>
+<tr><td><code>COMBINE</code></td><td>Make one thing out of several</td></tr>
+<tr><td><code>FLAG</code></td><td>Remember a fact or a number</td></tr>
+<tr><td><code>TELEPORT</code></td><td>Take whoever plays to another place</td></tr>
+</table>
+<p>Rules that run by themselves each turn (a lamp that burns out, a thief that wanders), darkness, containers, weights, several protagonists, hints and several episodes are all written with the same pieces.</p>
+
+<h2>Add, check, prove</h2>
+<pre><code>fortress-engine add entity my-world cave --type place --name "the cave"
+fortress-engine add passage my-world crack --from jardin --to cave --name crack
+fortress-engine add action my-world ring --verb usar --target llave --output "It tinkles."
+fortress-engine list my-world
+fortress-engine validate my-world     # dangling references, rules nothing decides between…
+fortress-engine solve my-world        # can it be finished? shows how
+fortress-engine test my-world --walkthrough my-world/walkthrough.txt</code></pre>
+<p><code>add</code> refuses whatever would break the world. <code>solve</code> plays the episode by search and prints the commands that finish it, or says where it gets stuck.</p>
+
+<h2>Learn from worlds that explain themselves</h2>
+<table>
+<tr><td><a href="https://github.com/efirvida/fortress-engine/tree/main/worlds/la_mina"><code>worlds/la_mina</code></a></td><td>Short, and each file says what it does: darkness, a lamp that burns out, a chest, a cart that fills up</td></tr>
+<tr><td><a href="https://github.com/efirvida/fortress-engine/tree/main/worlds/el_faro"><code>worlds/el_faro</code></a></td><td>Two protagonists</td></tr>
+<tr><td><a href="https://github.com/efirvida/fortress-games">fortress-games</a></td><td>Two whole games: what a large world looks like</td></tr>
+</table>
+<p>The full reference is in the repository: <a href="https://github.com/efirvida/fortress-engine/blob/main/docs/tdd.md"><code>docs/tdd.md</code></a> (in Spanish) has every key of every file.</p>
+
+<h2>Give it a look, and give it away</h2>
+<p>Put a <code>tui/skin.yaml</code> in the folder of your world and <a href="/tui">fortress-tui</a> shows it with your colours, pictures and sounds. The same page tells how to pack it in a program anybody can open with a double click.</p>

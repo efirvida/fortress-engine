@@ -1,0 +1,57 @@
+title: Play
+summary: Download Fortress for Windows, macOS or Linux, choose a game and play it by typing. Nothing to install.
+
+<h1>Play</h1>
+<p class="lead">One download with the games inside. Nothing to install, no command to type.</p>
+
+<ol class="steps">
+<li><b>Download</b> the zip for your system from the <a href="https://github.com/efirvida/fortress-tui/releases/latest">latest release</a>: <code>fortress-windows.zip</code>, <code>fortress-macos.zip</code> or <code>fortress-linux.zip</code>.</li>
+<li><b>Unzip</b> it wherever you like.</li>
+<li><b>Open</b> the program called <code>fortress</code> inside the folder, and choose a game with <kbd>↑</kbd> <kbd>↓</kbd> and <kbd>Enter</kbd>.</li>
+</ol>
+
+<figure><img src="/img/library.png" alt="The first screen: a list of games and what each one is" width="1260" height="760"><figcaption>The first screen. <kbd>U</kbd> fetches the games again when there are new ones.</figcaption></figure>
+
+<h3>The first time</h3>
+<table>
+<tr><td>Windows</td><td>Double click <code>fortress.exe</code>. If Windows warns about an unknown program, choose “More info”, then “Run anyway”. <a href="https://aka.ms/terminal">Windows Terminal</a> shows the pictures best.</td></tr>
+<tr><td>macOS</td><td>Right click <code>fortress</code> and choose Open: the program is not signed, and macOS asks once.</td></tr>
+<tr><td>Linux</td><td>Double click <code>fortress</code>, or run <code>./fortress</code> in a terminal.</td></tr>
+</table>
+
+<h2>How to play</h2>
+<p>You read what happens and type what you do: <code>look</code>, <code>take lamp</code>, <code>go north</code>. Each game understands its own words, in its own language; <kbd>F1</kbd> lists them.</p>
+<table>
+<tr><th>Key</th><th></th></tr>
+<tr><td><kbd>Esc</kbd></td><td>The menu: save, load, map, help, options, another game, quit</td></tr>
+<tr><td><kbd>F1</kbd></td><td>The words this game understands, and every key</td></tr>
+<tr><td><kbd>Tab</kbd></td><td>Finish the word being typed</td></tr>
+<tr><td><kbd>↑</kbd> <kbd>↓</kbd></td><td>Earlier commands</td></tr>
+<tr><td><kbd>PgUp</kbd> <kbd>PgDn</kbd></td><td>Read back</td></tr>
+<tr><td><kbd>Ctrl+S</kbd> <kbd>Ctrl+L</kbd></td><td>Save, and load — also after dying</td></tr>
+<tr><td><kbd>F6</kbd></td><td>The map of where you have been</td></tr>
+<tr><td><kbd>F7</kbd></td><td>The original mode: the game as it looked when it was published</td></tr>
+<tr><td><kbd>F8</kbd> <kbd>F5</kbd> <kbd>F4</kbd></td><td>Pictures, sound, colours</td></tr>
+</table>
+<p class="note">Games are saved in your own folder, not in the one you unzipped, so you can replace it with a newer version and go on where you were.</p>
+
+<h2>The games</h2>
+<h3>La Fortaleza — Spanish</h3>
+<p>The adventure by Miguel Enrique Cepero that Merchise published in Cuba in 1995, both parts: <i>En las entrañas de la Bestia</i> and <i>La venganza de la Bestia</i>. 88 places and more than 22,000 words of its original text. It sounds as the 1995 program did, and the original mode shows it on its sheet of torn paper.</p>
+<h3>Zork I, II and III — English</h3>
+<p>An adaptation of the three games by Marc Blank and Dave Lebling (Infocom, 1980–1982), from the source code Microsoft published under the MIT licence in 2025. Not an official product.</p>
+<p>Both are unofficial ports: the stories, texts and puzzles belong to their authors, and the credits shown before each game say how it differs from the original.</p>
+
+<h2>If something looks wrong</h2>
+<table>
+<tr><td>Pictures made of coloured blocks</td><td>Your terminal cannot show images. They are sharp in Kitty, Ghostty, Konsole, WezTerm and Windows Terminal 1.22 or later. <kbd>F8</kbd> takes them away.</td></tr>
+<tr><td>No panels at the side</td><td>They need a window 112 columns wide. Make it larger, or press <kbd>F2</kbd>.</td></tr>
+<tr><td>No sound</td><td>On Linux it needs one of <code>pw-play</code>, <code>paplay</code>, <code>aplay</code> or <code>ffplay</code>.</td></tr>
+<tr><td>Function keys do nothing</td><td>Everything is also in the menu: <kbd>Esc</kbd>.</td></tr>
+</table>
+
+<h2>From the command line</h2>
+<p>With <a href="https://docs.astral.sh/uv/">uv</a>, which brings its own Python:</p>
+<pre><code>uv tool install git+https://github.com/efirvida/fortress-tui
+fortress-tui              # choose a game
+fortress-tui zork         # or go straight to one</code></pre>
