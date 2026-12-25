@@ -36,7 +36,30 @@ DESC={'BAT-ROOM':'You are in a small room which has doors only to the east and s
  'EAST-OF-HOUSE':'','KITCHEN':'','LIVING-ROOM':'','GRATING-ROOM':'','CYCLOPS-ROOM':'',**dict.fromkeys('LOUD-ROOM DEEP-CANYON MIRROR-ROOM-1 MIRROR-ROOM-2 ENTRANCE-TO-HADES DOME-ROOM TORCH-ROOM DAM-ROOM RESERVOIR-SOUTH RESERVOIR RESERVOIR-NORTH ARAGAIN-FALLS'.split(),'')}
 BARROW='As you enter the barrow, the door closes inexorably behind you. Around you it is dark, but ahead is an enormous cavern, brightly lit. Through its center runs a wide stream. Spanning the stream is a small wooden footbridge, and beyond a path leads into a dark tunnel. Above the bridge, floating in the air, is a large sign. It reads:  All ye who stand before this bridge have completed a great and perilous adventure which has tested your wit and courage. You have mastered the first part of the ZORK trilogy. Those who pass over this bridge must be prepared to undertake an even greater adventure that will severely test your skill and bravery!'
 THE_END='The ZORK trilogy continues with "ZORK II: The Wizard of Frobozz" and is completed in "ZORK III: The Dungeon Master."'
-w('world.yaml',{'world_id':'zork','name':'Zork','language':'en','defeat_flag':'lost_game','description':'An adaptation of Zork I, II and III, whose source code Microsoft published under the MIT licence. Not an official product.','narrator':{'plugin':'template','options':{'templates':{'entity_entered':'','episode_completed':'{victory_text}','game_completed':'','game_over':'','episode_started':'{episode_name}\n\n{description}'}}},'protagonists':['adventurer'],'prompt':'\n>'})
+CREDITS="""ZORK I, II and III
+
+Original games by Marc Blank and Dave Lebling, published by Infocom
+(1980-1982), after the mainframe Zork they wrote at MIT with Tim Anderson
+and Bruce Daniels.
+Source code copyright (c) 2025 Microsoft, published under the MIT licence.
+
+This is an unofficial port. The story, the texts and the puzzles are those
+of the original games, and all rights remain with their owners. The Zork
+name and trademarks are not covered by that licence.
+
+HOW IT DIFFERS FROM THE ORIGINALS
+
+- The three games are one adventure: each begins when the one before is won.
+- Saving uses three slots. UNDO and SAVES are new; RESTART and SCRIPT are
+  missing, and so is one offensive verb.
+- When you die, your things always fall in the same places. The thief stays
+  out of the empty reservoir.
+- A few phrases need their full form, such as GIVE THE SWORD TO THE TROLL.
+- Zork II: looking into a sphere shows what the published source says. The
+  game that was sold always showed darkness, because of a mistake.
+- Zork III: a garbled line about the jewels is told whole.
+- Panels, maps or pictures around the text are not from the originals."""
+w('world.yaml',{'world_id':'zork','name':'Zork','language':'en','defeat_flag':'lost_game','description':'An adaptation of Zork I, II and III, whose source code Microsoft published under the MIT licence. Not an official product.','narrator':{'plugin':'template','options':{'templates':{'entity_entered':'','episode_completed':'{victory_text}','game_completed':'','game_over':'','episode_started':'{episode_name}\n\n{description}'}}},'protagonists':['adventurer'],'prompt':'\n>','credits':CREDITS})
 w('shared/adventurer.yaml',{'entity_id':'adventurer','type':'person','name':'cretin','components':{'max_weight':95},'spatial_anchor':None})
 w(f'{E}/scenery/eye.yaml',{'entity_id':'eye','type':'marker','name':'(eye)','components':{'portable':False,'hidden':True},'spatial_anchor':'west_of_house'})
 w('episodes/episode-01.yaml',{'id':E,'name':'ZORK I: The Great Underground Empire','order':1,'description':'West of House\n'+DESC['WEST-OF-HOUSE']+'\nThere is a small mailbox here.','start_anchor':'west_of_house','goal':{'conditions':[{'type':'flag_is_set','flag':'won'}],'output':THE_END},'carry_over':{}})
