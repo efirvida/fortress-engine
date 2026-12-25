@@ -5,6 +5,9 @@
 - Operators accept `@target` and `@context`, the things the command names, in any
   field that holds an entity.
 - Nothing can be moved inside itself.
+- A thing with `reach_inside: true` lets what it holds be seen and used, and
+  `{inside}` lists it.
+- What a carried thing holds now weighs too.
 
 ## 1.0.0 — 2026-12-24
 

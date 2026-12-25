@@ -645,7 +645,7 @@ class DualGraphEngine:
             # 'portable' defaults to True per GDD 2.3 (same default as the
             # TRANSFER operator).
             carried = {
-                e.entity_id: e for e in state.get_player_inventory(subject_id)
+                e.entity_id: e for e in state.within_reach(subject_id)
             }
             named = carried.get(parsed.instrument or "")
             if named is None or not named.components.get("portable", True):
@@ -713,11 +713,11 @@ class DualGraphEngine:
     ) -> Iterator[tuple[str | None, str | None, str | None]]:
         """Yield the target, context and instrument that could fill *clique*."""
         held = sorted(
-            e.entity_id for e in state.get_player_inventory(hero.entity_id)
+            e.entity_id for e in state.within_reach(hero.entity_id)
         )
         around = sorted(
             e.entity_id
-            for e in state.get_entities_in_container(hero.spatial_anchor or "")
+            for e in state.within_reach(hero.spatial_anchor or "")
             if e.entity_id != hero.entity_id
         )
 
@@ -1026,7 +1026,8 @@ def _is_in_anchor_or_inventory(
     protagonist_anchor: str,
     state: WorldState,
 ) -> bool:
-    """Return True if *entity_id* is in the protagonist's anchor or inventory.
+    """Return True if *entity_id* is in the protagonist's anchor or inventory,
+    or inside something there that lets reach inside.
 
     Also True when the entity **is** the current anchor (``entity_id ==
     protagonist_anchor``).
@@ -1034,10 +1035,8 @@ def _is_in_anchor_or_inventory(
     # Entity IS the anchor the protagonist is in
     if entity_id == protagonist_anchor:
         return True
-    if entity_id in (
-        e.entity_id for e in state.get_entities_in_container(protagonist_anchor)
-    ):
-        return True
-    if entity_id in (e.entity_id for e in state.get_player_inventory(protagonist_id)):
-        return True
-    return False
+    return any(
+        entity_id == e.entity_id
+        for place in (protagonist_anchor, protagonist_id)
+        for e in state.within_reach(place)
+    )

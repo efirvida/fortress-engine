@@ -72,7 +72,7 @@ Comprobado con mundos diminutos sobre la versión 1.0.0. Al ampliar el motor se 
 
 | Lo que no se puede expresar | Mientras tanto | Pieza que falta |
 |---|---|---|
-| Ver o alcanzar lo que hay dentro de algo | Nada | Contenedores abiertos en la percepción y el alcance |
+| Ver lo que hay dentro de algo sin poder tocarlo (una urna de cristal) | Nada | Un componente como `reach_inside`, solo para ver |
 | Un verbo de varias palabras (`turn on` distinto de `turn off`) | Declararlas como preposiciones, sin distinguirlas | Verbos con partícula en el vocabulario |
 | Cruzar un pasaje diciendo solo su nombre (`south`) | Un verbo con `TELEPORT`, que se salta las condiciones del pasaje | Nombres de pasaje como orden |
 | Varias cosas en una orden, `it`, repetir, encadenar | `todo` sí se puede | Trabajo del parser |
@@ -1082,6 +1082,14 @@ class WorldState:
         """Deserializa un diccionario a un WorldState. Lanza ValueError si los datos son inválidos."""
         ...
 ```
+
+**Dentro de las cosas.** Una cosa con el componente `reach_inside: true` deja ver y usar lo que contiene, también a través de otras (`within_reach`). Sin él, lo de dentro no se ve ni se nombra. Abrir y cerrar son acciones del mundo: un `TRANSFORM` de ese componente, de `false` a `true` o al revés.
+
+- `{contents}` sigue listando solo lo que está suelto en el lugar; `{inside}` da lo que contiene el objetivo.
+- `entity_in_room` y `from_container` miran el contenedor inmediato: lo que está en una bolsa que se lleva está en la bolsa. Para coger algo de donde esté se omite `from_container`.
+- El peso de algo incluye lo que contiene. Meter algo en una bolsa que se lleva cuenta como cogerlo.
+- Nadie da acceso a lo que lleva encima un protagonista.
+- El solucionador encuentra lo que hay dentro al llegar, pero su estimación no lo prevé.
 
 **El orden de las cosas.** Cosas y pasajes de un lugar forman una sola lista (`DualGraphEngine.sight`), la que se lee en `{contents}` y en la que se buscan los nombres:
 
