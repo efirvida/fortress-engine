@@ -73,7 +73,6 @@ Comprobado con mundos diminutos sobre la versión 1.0.0. Al ampliar el motor se 
 | Lo que no se puede expresar | Mientras tanto | Pieza que falta |
 |---|---|---|
 | Ver lo que hay dentro de algo sin poder tocarlo (una urna de cristal) | Nada | Un componente como `reach_inside`, solo para ver |
-| Listar primero lo último que llegó | El orden es `position` y luego el de llegada | Elegir el orden de las listas |
 | Varias cosas en una orden, `it`, repetir, encadenar | `todo` sí se puede | Trabajo del parser |
 | Azar | Nada | Azar con semilla en `WorldState` (issue 96) |
 | Dar órdenes a otro (`robot, go south`) | Cambiar de protagonista | Destinatario del comando |
@@ -1919,6 +1918,7 @@ class TemplateNarrator(NarratorInterface):
 - **Listas con texto propio.** `{contents:@escena}` y `{inside:@escena}` presentan, una por línea, las cosas del lugar o las que contiene el objetivo. Lo que se dice de cada una lo deciden las reglas del verbo `@escena`, que el mundo nombra como quiera: habla la primera que acepta la cosa como `target`, con sus condiciones, prioridad y comodines. Si no hay ninguna, o su texto es vacío, la cosa no aparece; una lista vacía se lleva su salto de línea.
   - El texto de una regla puede abrir otra lista (`{inside:@fila}`) para lo que hay dentro. Nada se presenta dentro de su propia presentación.
   - Son verbos que empiezan por `@` (salvo `@tick`): ningún comando los dispara, no llevan operadores, y ni el solucionador ni `available_actions` los ven. `validate` avisa de una lista sin reglas.
+  - El orden es el de siempre (§4.4); con `{contents:@escena|newest}`, primero lo último que se movió.
   - Los pasajes no se presentan así.
 - En el texto de una acción: `{contents_lines}` (una cosa por línea) y `{said_target}`, `{said_instrument}`, `{said_context}` (lo que se escribió).
 

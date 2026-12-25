@@ -38,7 +38,13 @@ from fortress_engine.engine.conditions import (
     Condition,
     holds,
 )
-from fortress_engine.engine.graph import ABSENT, EVERYTHING, NOBODY, PASSAGE, RULE_MARK
+from fortress_engine.engine.graph import (
+    ABSENT,
+    EVERYTHING,
+    NOBODY,
+    PASSAGE,
+    RULE_MARK,
+)
 from fortress_engine.engine.operators import bind_roles
 from fortress_engine.engine.state import WorldState
 from fortress_engine.entities.components import as_number
@@ -210,7 +216,8 @@ class ActionDomain:
         # Rooms are whatever the macro graph connects — never found by type.
         self._endpoints = {a for e in self._macro for a in (e.from_anchor, e.to_anchor)}
         self._hyper = tuple(
-            e for e in graph.iter_hyper_edges() if not e.clique.verb.startswith(RULE_MARK)
+            e for e in graph.iter_hyper_edges()
+            if not e.clique.verb.startswith(RULE_MARK)
         )
         self._by_id = {e.hyper_edge_id: e for e in self._hyper}
         self._held_at_start: dict[str | None, list[str]] = {}

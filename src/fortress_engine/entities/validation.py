@@ -169,7 +169,7 @@ def _episode_problems(
         yield from _action_problems(he, known)
     verbs = {verb for verb, _ in seen}
     for he in loader.load_hyper_edges(ep.id):
-        for _, verb in LISTING.findall(he.output or ""):
+        for _, verb, _ in LISTING.findall(he.output or ""):
             if verb not in verbs - {TICK}:
                 yield (
                     f"action '{he.hyper_edge_id}' lists with '{verb}', "

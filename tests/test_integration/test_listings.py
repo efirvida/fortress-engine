@@ -59,6 +59,19 @@ def test_what_moves_goes_last(museum):
     ]
 
 
+def test_the_last_to_move_may_go_first(museum):
+    museum.write("episode-01/cosas/copa.yaml", thing("copa", "casa", position=3))
+    museum.write("episode-01/actions/b.yaml", [
+        action("{contents:@fila|newest}", verb="usar", target="@none")])
+    assert museum.play(
+        "usar", "tomar copa", "dejar copa", "usar", "tomar arca", "dejar arca", "usar",
+    )[::3] == [
+        "  - vela\n  - arca\n  - copa",
+        "  - copa\n  - vela\n  - arca",
+        "  - arca\n  - copa\n  - vela",
+    ]
+
+
 def test_an_empty_list_takes_its_line(museum):
     museum.write("episode-01/actions/a.yaml", [
         action("Nada{contents:@sala}\nfin", verb="mirar", target="@none"),
@@ -116,7 +129,7 @@ def test_the_world_is_checked(museum):
     museum.write("episode-01/actions/b.yaml", [
         {**show("x", priority=7), "hyper_edge_id": "x",
          "operators": [{"type": "FLAG", "flag": "f", "value": True}]},
-        {**action("{contents:@nada} {inside:@tick}", verb="usar", target="vela"),
+        {**action("{contents:@nada} {inside:@tick|newest}", verb="usar", target="vela"),
          "hyper_edge_id": "y"},
     ])
     assert museum.problems() == [

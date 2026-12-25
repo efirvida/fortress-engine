@@ -601,8 +601,8 @@ class TurnOrchestrator:
         ``{said_context}``; ``{contents}`` and ``{contents_lines}`` list what
         is in sight, and ``{inside}`` what the target holds; ``{contents:@verb}`` and
         ``{inside:@verb}`` let the rules of that verb present each thing
-        (see :meth:`_present`).  A name in capitals gives its text in
-        capitals, and
+        (see :meth:`_present`), with ``|newest`` the last to move first.
+        A name in capitals gives its text in capitals, and
         ``{flag:name}`` the value of a
         flag, 0 when it is not set.  Unknown placeholders are left untouched.
 
@@ -681,11 +681,11 @@ class TurnOrchestrator:
                 if match.group(1) == "contents"
                 else self._state.get_entities_in_container(target.entity_id)
             )
-            text = self._present(
-                [t.entity_id for t in things if isinstance(t, Entity)],
-                match.group(2),
-                shown,
-            )
+            listed = [t.entity_id for t in things if isinstance(t, Entity)]
+            if match.group(3):
+                moved = [t for t in listed if t in self._state.arrivals]
+                listed = moved[::-1] + [t for t in listed if t not in moved]
+            text = self._present(listed, match.group(2), shown)
             # An empty list takes its line with it.
             starts_line = match.group(0).startswith("\n")
             return f"\n{text}" if text and starts_line else text
