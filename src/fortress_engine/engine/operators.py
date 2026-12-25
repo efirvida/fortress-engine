@@ -8,6 +8,7 @@ the TurnOrchestrator converts into state-change EngineEvents.
 
 from __future__ import annotations
 
+from collections.abc import Mapping
 from dataclasses import dataclass, field, fields
 from typing import Any, Union, TYPE_CHECKING
 
@@ -150,6 +151,18 @@ def execute_transfer(
             code="container_not_found",
             data={"container_id": to_container},
         )
+
+    # Nothing can end up inside itself, however deep.
+    outer, seen = to_container, set()
+    while outer not in seen and outer is not None and state.entity_exists(outer):
+        seen.add(outer)
+        if outer == entity_id:
+            return OperatorResult(
+                success=False,
+                code="inside_itself",
+                data={"entity_id": entity_id, "container_id": to_container},
+            )
+        outer = state.get_entity(outer).spatial_anchor
 
     # --- weight / portability validation (protagonist inventory only) ---
     if to_container is not None and to_container == protagonist_id:
@@ -385,9 +398,20 @@ _OP_TO_CLASS: dict[str, type] = {
 
 
 # Fields where the special value "player" is resolved.
-_ENTITY_FIELDS: frozenset[str] = frozenset(
+ENTITY_FIELDS: frozenset[str] = frozenset(
     {"entity", "from_container", "to_container", "from_anchor", "to_anchor"}
 )
+
+
+def bind_roles(
+    data: dict[str, Any], named: Mapping[str, str | None]
+) -> dict[str, Any]:
+    """Return *data* with the roles in its entity fields made concrete."""
+    return {
+        key: named.get(value) or value
+        if key in ENTITY_FIELDS and isinstance(value, str) else value
+        for key, value in data.items()
+    }
 
 
 def operator_from_dict(data: dict[str, Any]) -> Operator:
@@ -457,7 +481,7 @@ def execute_operator(
     op = operator_from_dict(
         {
             key: protagonist_id
-            if key in _ENTITY_FIELDS and value == "player"
+            if key in ENTITY_FIELDS and value == "player"
             else value
             for key, value in op_data.items()
         }

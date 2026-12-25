@@ -25,7 +25,7 @@ from fortress_engine.engine.graph import (
     TICK,
     order_conflict,
 )
-from fortress_engine.engine.operators import operator_from_dict
+from fortress_engine.engine.operators import ENTITY_FIELDS, operator_from_dict
 from fortress_engine.entities.entity import Episode
 
 if TYPE_CHECKING:
@@ -36,6 +36,8 @@ if TYPE_CHECKING:
 _ROLES: frozenset[str] = frozenset(
     {"player", "*", "@anchor", NOBODY, EVERYTHING, PASSAGE, ABSENT}
 )
+# Cliques that ask for one of these name no single entity.
+_UNNAMED: frozenset[str] = frozenset({NOBODY, EVERYTHING, PASSAGE, ABSENT})
 # Clique fields about what the command says; a rule of the turn has none.
 _SAID_BY_COMMANDS: tuple[str, ...] = (
     "target",
@@ -194,8 +196,13 @@ def _action_problems(he: HyperEdge, known: set[str]) -> Iterator[str]:
         for field in _SAID_BY_COMMANDS:
             if getattr(he.clique, field) not in (None, False):
                 yield f"{label} is a {TICK} rule: it cannot have '{field}'"
+    named = {
+        role
+        for role, who in ((TARGET, he.clique.target), (CONTEXT, he.clique.context))
+        if who is not None and who not in _UNNAMED
+    }
     for op in he.operators:
-        yield from _operator_problems(label, op, known)
+        yield from _operator_problems(label, op, known, frozenset(named))
     yield from _condition_problems(
         label,
         he.when,
@@ -209,9 +216,12 @@ def _action_problems(he: HyperEdge, known: set[str]) -> Iterator[str]:
 
 
 def _operator_problems(
-    label: str, op: dict[str, Any], known: set[str]
+    label: str,
+    op: dict[str, Any],
+    known: set[str],
+    named: frozenset[str] = frozenset(),
 ) -> Iterator[str]:
-    """Yield the problems of one operator."""
+    """Yield the problems of one operator, which may use the roles *named*."""
     try:
         operator_from_dict(op)
     except ValueError as exc:
@@ -220,7 +230,13 @@ def _operator_problems(
     refs = [(field, op.get(field)) for field in _OPERATOR_REFS]
     refs += [("input_entities", value) for value in op.get("input_entities", [])]
     for field, value in refs:
-        if value is not None and value not in known | _ROLES:
+        if value in (TARGET, CONTEXT):
+            if field not in ENTITY_FIELDS or value not in named:
+                yield (
+                    f"{label}: {op['type']} {field} '{value}' "
+                    "names nobody for sure"
+                )
+        elif value is not None and value not in known | _ROLES:
             yield f"{label}: {op['type']} {field} '{value}' does not exist"
 
 

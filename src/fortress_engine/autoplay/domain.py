@@ -31,6 +31,7 @@ from typing import TYPE_CHECKING, Any
 
 from fortress_engine.engine.conditions import (
     ANCHOR,
+    CONTEXT,
     ENTITY_PARAMS,
     PLAYER,
     TARGET,
@@ -38,6 +39,7 @@ from fortress_engine.engine.conditions import (
     holds,
 )
 from fortress_engine.engine.graph import ABSENT, EVERYTHING, NOBODY, PASSAGE, TICK
+from fortress_engine.engine.operators import bind_roles
 from fortress_engine.engine.state import WorldState
 from fortress_engine.entities.components import as_number
 from fortress_engine.entities.entity import GoalCondition
@@ -314,7 +316,7 @@ class ActionDomain:
 
         Actions on everything at once or on a passage have no single target
         and stay out of the relaxed model; a wildcard context is left out of
-        the preconditions.
+        the preconditions unless the operators act on it.
         """
         c = edge.clique
         if c.target in _COLLECTIVE or ABSENT in (
@@ -323,8 +325,13 @@ class ActionDomain:
             return
         targets = universe if c.target == "*" else [c.target]
         instruments = universe if c.instrument == "*" else [c.instrument]
-        for target, instrument in itertools.product(targets, instruments):
-            context = None if c.context == "*" else c.context
+        contexts = [c.context]
+        if c.context == "*":
+            acted_on = any(CONTEXT in op.values() for op in edge.operators)
+            contexts = universe if acted_on else [None]
+        for target, context, instrument in itertools.product(
+            targets, contexts, instruments
+        ):
             spec = self._spec(edge, target, context, instrument)
             pre, add = self._effects(edge, spec)
             yield RAction(spec, frozenset(pre), frozenset(add))
@@ -339,7 +346,9 @@ class ActionDomain:
         for condition in (*c.conditions(self._pid), *edge.when):
             pre.update(self._needed(condition, target))
         add: set[Fact] = set()
-        for op in edge.operators:
+        named = {TARGET: target, CONTEXT: spec.context}
+        for declared in edge.operators:
+            op = bind_roles(declared, named)
             kind = op.get("type")
             entity = target if op.get("entity") == "*" else op.get("entity")
             if entity == "player":
