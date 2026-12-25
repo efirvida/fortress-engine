@@ -25,6 +25,7 @@ from fortress_engine.engine.graph import (
     NOBODY,
     PASSAGE,
     LISTING,
+    ANY,
     RULE_MARK,
     TICK,
     order_conflict,
@@ -210,9 +211,10 @@ def _action_problems(he: HyperEdge, known: set[str]) -> Iterator[str]:
         for field in _SAID_BY_COMMANDS:
             if getattr(he.clique, field) not in (None, False):
                 yield f"{label} is a {TICK} rule: it cannot have '{field}'"
-    elif he.clique.verb.startswith(RULE_MARK) and he.operators:
+    lists = he.clique.verb.startswith(RULE_MARK) and he.clique.verb != ANY
+    if lists and he.clique.verb != TICK and he.operators:
         yield f"{label} is a {he.clique.verb} rule: it cannot have operators"
-    if he.clique.verb.startswith(RULE_MARK) and he.time_passes is not True:
+    if lists and he.time_passes is not True:
         yield f"{label} is a {he.clique.verb} rule: it cannot have 'time_passes'"
     named = {
         role

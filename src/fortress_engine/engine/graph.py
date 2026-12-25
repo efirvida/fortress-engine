@@ -11,7 +11,7 @@ import re
 import sys
 import unicodedata
 from collections.abc import Iterable, Iterator
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from typing import Any, TYPE_CHECKING
 
 from fortress_engine.engine.conditions import (
@@ -44,6 +44,8 @@ PASSAGE = "@passage"
 ABSENT = "@absent"
 # Verb of the rules that run by themselves every turn; no command has it.
 TICK: str = "@tick"
+# Verb of the rules that answer whatever is ordered (tdd.md §4.2, E9).
+ANY: str = "@any"
 # Any other verb starting with this presents things in a list.
 RULE_MARK: str = "@"
 # Rules of ``@each <verb>`` choose what «everything» is for that verb, which
@@ -709,6 +711,26 @@ class DualGraphEngine:
             return "not_now"
         return None
 
+    def answer_to_anything(
+        self, parsed: ParsedCommand, state: WorldState
+    ) -> HyperEdge | None:
+        """Return the first ``@any`` rule *parsed* satisfies (rule E9).
+
+        One without target answers even what is not understood.  Saying
+        nothing is no order.
+        """
+        problems = {problem.code for problem in parsed.problems}
+        if "empty" in problems:
+            return None
+        whatever = replace(parsed, verb=ANY)
+        for rule in self._hyper_edges.get(ANY, []):
+            understood = "unknown_verb" not in problems
+            if (understood or rule.clique.target is None) and (
+                self.validate_clique(rule, whatever, state)
+            ):
+                return rule
+        return None
+
     def available_actions(self, state: WorldState) -> list[Affordance]:
         """Return every action a command of the active protagonist would fire.
 
@@ -738,6 +760,9 @@ class DualGraphEngine:
                         first for first in edges[:index + 1]
                         if self.validate_clique(first, command, state)
                     )
+                    rule = self.answer_to_anything(command, state)
+                    if rule is not None and rule.priority > answers.priority:
+                        continue
                     found[key] = Affordance(answers.hyper_edge_id, verb, *named)
         return list(found.values())
 
