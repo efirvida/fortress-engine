@@ -1173,7 +1173,7 @@ when:
 
 **Campos cortos.** Son abreviaturas que se traducen a estas condiciones (`Clique.conditions()`, `MacroEdge.gates()`): `flag`, `flag_not`, `component`, `location` y `carries` en la clique; `requires_item`, `forbids_item`, `requires_flag` y `forbids_flag` en el pasaje. Quedan fuera los predicados sobre lo que dice el comando (`target`, `instrument*`, `context`, `requires_text`).
 
-`GoalEvaluator` (`engine/goal_evaluator.py`) une las condiciones de un episodio con su texto y efectos finales: `check(state)`, `output` y `side_effects`.
+`GoalEvaluator` (`engine/goal_evaluator.py`) une las condiciones de un episodio con su texto y efectos finales: `check(state)`, `output` y `side_effects`. El texto admite las mismas marcas que el de una regla, como `{flag:puntos}`, leídas tras los efectos finales y sin objetivo.
 
 ### 4.6 `engine/episode_manager.py` — Gestor de Episodios
 
