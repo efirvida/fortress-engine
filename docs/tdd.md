@@ -1915,6 +1915,11 @@ class TemplateNarrator(NarratorInterface):
 - `greetings` (opción del narrador): `{hora: texto}`. Al empezar se lee el de la última hora ya pasada; antes de la primera, ninguno.
 - `{NOMBRE}` en mayúsculas escribe el valor de `{nombre}` en mayúsculas.
 - Al abrir: `system_message.text_spoken` (lo que se dice), `riddle_solved` (el pasaje tenía pregunta) y `passage_one_way` (no hay vuelta). `error_output.closed_on_crossing` es para quien cruza sin abrir.
+- **Listas con texto propio.** `{contents:@escena}` y `{inside:@escena}` presentan, una por línea, las cosas del lugar o las que contiene el objetivo. Lo que se dice de cada una lo deciden las reglas del verbo `@escena`, que el mundo nombra como quiera: habla la primera que acepta la cosa como `target`, con sus condiciones, prioridad y comodines. Si no hay ninguna, o su texto es vacío, la cosa no aparece; una lista vacía se lleva su salto de línea.
+  - El texto de una regla puede abrir otra lista (`{inside:@fila}`) para lo que hay dentro. Nada se presenta dentro de su propia presentación.
+  - Son verbos que empiezan por `@` (salvo `@tick`): ningún comando los dispara, no llevan operadores, y ni el solucionador ni `available_actions` los ven. `validate` avisa de una lista sin reglas.
+  - El orden es el de siempre (§4.4); con `{contents:@escena|newest}`, primero lo último que se movió.
+  - Los pasajes no se presentan así.
 - En el texto de una acción: `{contents_lines}` (una cosa por línea) y `{said_target}`, `{said_instrument}`, `{said_context}` (lo que se escribió).
 
 **Nota (Epic #3 — plugin factory)**: `TemplateNarrator` expone además la propiedad `language` (default `"es"`). La factory de plugins (`create_narrator`) la inyecta desde el `world.yaml` del mundo para que los mensajes de sistema y las plantillas sigan el idioma del mundo (ver §9.2).

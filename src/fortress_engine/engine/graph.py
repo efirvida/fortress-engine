@@ -7,6 +7,7 @@ Entity-agnostic: no entity type constants, no type validation.
 from __future__ import annotations
 
 import itertools
+import re
 import sys
 import unicodedata
 from collections.abc import Iterable, Iterator
@@ -42,6 +43,13 @@ PASSAGE = "@passage"
 ABSENT = "@absent"
 # Verb of the rules that run by themselves every turn; no command has it.
 TICK: str = "@tick"
+# Any other verb starting with this presents things in a list.
+RULE_MARK: str = "@"
+# A list in the output of an action: ``{contents:@verb}``, ``{inside:@verb}``.
+# With ``|newest`` what moved last goes first.
+LISTING: re.Pattern[str] = re.compile(
+    r"\n?\{(contents|inside):(@\w+)(\|newest)?\}"
+)
 
 
 # ---------------------------------------------------------------------------
@@ -692,7 +700,7 @@ class DualGraphEngine:
             return []
         found: dict[tuple[str | None, ...], Affordance] = {}
         for verb in sorted(self._hyper_edges):
-            if verb == TICK:
+            if verb.startswith(RULE_MARK):
                 continue
             edges = self.get_hyper_edges_for_verb(verb)
             for index, edge in enumerate(edges):

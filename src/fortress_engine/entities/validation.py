@@ -22,6 +22,8 @@ from fortress_engine.engine.graph import (
     ABSENT,
     NOBODY,
     PASSAGE,
+    LISTING,
+    RULE_MARK,
     TICK,
     order_conflict,
 )
@@ -165,6 +167,14 @@ def _episode_problems(
                 break
         rivals.append(he)
         yield from _action_problems(he, known)
+    verbs = {verb for verb, _ in seen}
+    for he in loader.load_hyper_edges(ep.id):
+        for _, verb, _ in LISTING.findall(he.output or ""):
+            if verb not in verbs - {TICK}:
+                yield (
+                    f"action '{he.hyper_edge_id}' lists with '{verb}', "
+                    "which has no rules"
+                )
 
     yield from _condition_problems(
         "goal", ep.goal.conditions, known, frozenset({PLAYER})
@@ -196,6 +206,8 @@ def _action_problems(he: HyperEdge, known: set[str]) -> Iterator[str]:
         for field in _SAID_BY_COMMANDS:
             if getattr(he.clique, field) not in (None, False):
                 yield f"{label} is a {TICK} rule: it cannot have '{field}'"
+    elif he.clique.verb.startswith(RULE_MARK) and he.operators:
+        yield f"{label} is a {he.clique.verb} rule: it cannot have operators"
     named = {
         role
         for role, who in ((TARGET, he.clique.target), (CONTEXT, he.clique.context))

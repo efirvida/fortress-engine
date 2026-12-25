@@ -12,6 +12,8 @@
   mean moving; things accept `aliases`.
 - Places can be `dark`: without something with `light`, only what is carried can be
   used. The condition `is_dark` lets a world say what happens then.
+- `{contents:@verb}` and `{inside:@verb}` list things with a sentence for each,
+  taken from the rules of that verb; with `|newest`, the last to move first.
 
 ## 1.0.0 — 2026-12-24
 
