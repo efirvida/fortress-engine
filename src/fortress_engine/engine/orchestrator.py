@@ -17,7 +17,7 @@ from dataclasses import dataclass, replace
 from typing import TYPE_CHECKING, Any
 
 from fortress_engine.entities.entity import Entity, ParsedCommand
-from fortress_engine.engine.conditions import ANCHOR, all_hold
+from fortress_engine.engine.conditions import ANCHOR, CONTEXT, TARGET, all_hold
 from fortress_engine.engine.graph import (
     EVERYTHING,
     HyperEdge,
@@ -26,6 +26,7 @@ from fortress_engine.engine.graph import (
     TICK,
 )
 from fortress_engine.engine.operators import (
+    bind_roles,
     OperatorResult,
     execute_operator_sequence,
 )
@@ -425,7 +426,7 @@ class TurnOrchestrator:
             selected.clique.target, parsed, self._state
         )
         ops_executed = self._execute_operators(
-            selected.operators, protagonist_id, resolved_target
+            selected.operators, protagonist_id, resolved_target, parsed.context
         )
 
         # 10. Emit action_output if the edge has output text.  A failed action
@@ -475,6 +476,7 @@ class TurnOrchestrator:
         operators: list[dict[str, object]],
         protagonist_id: str,
         resolved_target_id: str | None = None,
+        context_id: str | None = None,
         report: bool = True,
     ) -> list[str] | None:
         """Execute a list of operator dicts, all or nothing.
@@ -486,11 +488,14 @@ class TurnOrchestrator:
 
         A wildcard operator (``entity: "*"``) is bound to *resolved_target_id*
         so a generic edge (e.g. ``dejar <item>``) acts on the specific entity
-        the player named.
+        the player named; ``@target`` and ``@context`` stand for the two
+        things the command names, in any field that holds an entity.
         """
+        named = {TARGET: resolved_target_id, CONTEXT: context_id}
         bound_ops: list[dict[str, object]] = []
         nothing_to_move = False
-        for op in operators:
+        for declared in operators:
+            op = bind_roles(declared, named)
             if op.get("entity") == EVERYTHING:
                 expanded = self._expand_everything(op, protagonist_id)
                 nothing_to_move = nothing_to_move or not expanded
@@ -536,7 +541,8 @@ class TurnOrchestrator:
         """Return one operator per entity held by ``from_container``.
 
         ``entity: "@all"`` acts on everything in that container; the
-        protagonists themselves are never part of it.
+        protagonists themselves are never part of it, nor is the thing
+        everything goes into.
         """
         container = op_data.get("from_container")
         if container == "player":
@@ -547,6 +553,7 @@ class TurnOrchestrator:
             {**op_data, "entity": entity.entity_id}
             for entity in self._state.get_entities_in_container(str(container))
             if entity.entity_id not in self._state.player_controlled_entities
+            and entity.entity_id != op_data.get("to_container")
         ]
 
     def _bind_wildcard_operator(

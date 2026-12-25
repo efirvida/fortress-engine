@@ -66,6 +66,7 @@ DEFAULT_SPANISH_MESSAGES: dict[str, str] = {
     "error_output.too_heavy": "Sería demasiado peso.",
     "error_output.entity_not_found": "No se encuentra.",
     "error_output.entity_not_in_container": "No está donde lo buscas.",
+    "error_output.inside_itself": "Nada cabe dentro de sí mismo.",
     "error_output.container_not_found": "No se encuentra el destino.",
     "error_output.transform_component_missing": "No puedes hacer eso.",
     "error_output.not_a_number": "No puedes hacer eso.",

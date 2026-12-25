@@ -38,7 +38,7 @@ Probado en mundos diminutos con el motor 1.0.0. Los límites generales están en
 
 1. Direcciones sueltas: `south`, `s`.
 2. Ver y coger lo que hay en el buzón abierto.
-3. `put X in Y` para cualquier Y.
+3. `put X in Y` para cualquier Y. **Hecho**: `@context` en los operadores.
 4. `turn on` y `turn off`.
 5. Oscuridad: que no se pueda tocar lo que no se ve.
 6. `take lamp and sword`, `it`, `again`, `then`.

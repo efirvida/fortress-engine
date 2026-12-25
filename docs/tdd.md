@@ -72,7 +72,6 @@ Comprobado con mundos diminutos sobre la versión 1.0.0. Al ampliar el motor se 
 
 | Lo que no se puede expresar | Mientras tanto | Pieza que falta |
 |---|---|---|
-| Un efecto sobre la otra cosa nombrada (`mete X en Y`, para cualquier Y) | Una regla por cada Y | `@context` en los operadores |
 | Ver o alcanzar lo que hay dentro de algo | Nada | Contenedores abiertos en la percepción y el alcance |
 | Un verbo de varias palabras (`turn on` distinto de `turn off`) | Declararlas como preposiciones, sin distinguirlas | Verbos con partícula en el vocabulario |
 | Cruzar un pasaje diciendo solo su nombre (`south`) | Un verbo con `TELEPORT`, que se salta las condiciones del pasaje | Nombres de pasaje como orden |
@@ -236,6 +235,8 @@ class HyperEdge:
 - `subject == "player"` es un valor especial: el motor lo resuelve al `active_protagonist_id` en tiempo de validación. Cualquier otro valor se interpreta como un `entity_id` literal.
 - `target == "*"` e `instrument == "*"` son comodines: matchean cualquier entidad del tipo esperado en la room o inventario.
 - **Binding wildcard de operadores**: un operador con `entity: "*"` en una Hiper-Arista cuyo clique matcheó por wildcard se une al `entity_id` concreto que el jugador nombró. Ejemplo: el edge genérico `dejar <item>` con `target: "*"` y operador `TRANSFER entity: "*" from_container: "hero" to_container: "@anchor"` mueve el item exacto que el jugador dijo. Si no hay target resuelto, el operador queda sin cambios y falla con `entity_not_found` (nunca crashea).
+- **Lo que nombra el comando**: `@target` y `@context` valen en cualquier campo de un operador que guarde una entidad. Así `TRANSFER entity: "*" from_container: player to_container: "@context"` mete lo que sea en lo que sea. `validate` los rechaza si la clique no garantiza que haya alguien en ese papel, y en las reglas `@tick`, metas y efectos sin comando.
+- Nada puede acabar dentro de sí mismo, ni a través de otras cosas: el `TRANSFER` falla con `inside_itself`. Con `@all`, el destino no forma parte de «todo».
 - El orden lo decide la regla E5 (§4.2): primero `priority`, después lo específica que es cada regla. Esto reemplaza la lógica `if/else` (PRD 4.3): basta con definir varias Hiper-Aristas con el mismo par `(verb, target)`.
 - `operators` se almacena como `list[dict]` en el dataclass porque los datos vienen de YAML. El motor los convierte a los tipos concretos (`TransferOp`, `TransformOp`, etc.) al ejecutarlos.
 

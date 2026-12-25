@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- Operators accept `@target` and `@context`, the things the command names, in any
+  field that holds an entity.
+- Nothing can be moved inside itself.
+
 ## 1.0.0 — 2026-12-24
 
 First version. Any valid world written in YAML loads, is played and is completed
