@@ -7,7 +7,8 @@
 - In `@tick` rules, operators accept `@subject_anchor`: the place where whoever acts is.
 - The condition `container_has_none` asks whether anything in a place has a component
   with a value.
-- Worlds load several times faster where PyYAML has its C loader.
+- Worlds load several times faster where PyYAML has its C loader, and those with
+  thousands of rules, faster still.
 - Turns take half the time in worlds with many rules of the turn. A narrator may
   declare which events it `narrates`; the others no longer reach it.
 - An action with `time_passes: false` answers without spending the turn; with a number,
