@@ -1,8 +1,0 @@
-entity_id: hacha
-type: item
-name: Hacha
-components:
-  position: 0
-  description: Está muy afilada.
-  weight: 10
-spatial_anchor: almacenes

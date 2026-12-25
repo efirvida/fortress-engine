@@ -1,8 +1,0 @@
-entity_id: pocion_crecer
-type: item
-name: Poción para crecer
-components:
-  position: 2
-  description: Tiene un olor muy repugnante.
-  weight: 5
-spatial_anchor: alcoba_de_la_bruja

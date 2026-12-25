@@ -1,8 +1,0 @@
-entity_id: sonajero
-type: item
-name: Sonajero
-components:
-  position: 3
-  description: Es un jugete para recién nacidos.
-  weight: 2
-spatial_anchor: cuarto_de_juguetes

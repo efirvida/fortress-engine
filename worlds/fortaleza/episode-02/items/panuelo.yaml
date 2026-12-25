@@ -1,8 +1,0 @@
-entity_id: panuelo
-type: item
-name: Pañuelo
-components:
-  position: 1
-  description: Tiene bordadas una A y una S.
-  weight: 1
-spatial_anchor: cuarto_de_la_hija_del_hechicero

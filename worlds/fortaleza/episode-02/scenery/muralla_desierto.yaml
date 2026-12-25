@@ -1,9 +1,0 @@
-entity_id: muralla_desierto
-type: scenery
-name: Muralla
-components:
-  position: 3
-  description: Es algo más pequeña que la muralla anterior.
-  portable: false
-  breakable: true
-spatial_anchor: desierto

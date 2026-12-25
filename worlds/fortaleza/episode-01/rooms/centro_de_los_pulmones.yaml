@@ -1,5 +1,0 @@
-entity_id: centro_de_los_pulmones
-type: room
-name: Pulmones de la Bestia
-components:
-  description: Sopla un aire tan fuerte que usted se ha tirado al suelo.

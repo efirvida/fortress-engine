@@ -1,6 +1,0 @@
-entity_id: almacenes
-type: room
-name: los Almacenes de la Fortaleza
-components:
-  description: Están llenos de carne humana. Usted aparta el cadáver de una mujer para poder observar
-    bien el lugar.

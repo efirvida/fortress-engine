@@ -1,8 +1,0 @@
-entity_id: talisman_aire
-type: item
-name: Talismán de aire
-components:
-  position: 2
-  description: Está hecho de cinco vientos amarrados con un cordón negro.
-  weight: 1
-spatial_anchor: calabozos

@@ -36,8 +36,7 @@ print(json.dumps(session.state.to_dict()))
 
 @pytest.mark.parametrize(
     ("name", "script"),
-    [("el_faro", "walkthrough.txt"), ("la_mina", "walkthrough.txt"),
-     ("fortaleza", "walkthrough-1.txt")],
+    [("el_faro", "walkthrough.txt"), ("la_mina", "walkthrough.txt")],
 )
 def test_the_same_commands_give_the_same_events(name, script):
     """Python orders sets differently in each run; the game must not."""
@@ -76,12 +75,14 @@ def test_who_is_faithful():
 @pytest.mark.parametrize(
     ("asked", "named"), [(None, "template"), ("ia", "ia")]
 )
-def test_a_strict_world_keeps_its_texts(monkeypatch, asked, named):
+def test_a_strict_world_keeps_its_texts(monkeypatch, world, asked, named):  # noqa: F811
     monkeypatch.setattr(
         session_module, "create_narrator", lambda *args: Decorator()
     )
+    world.write("world.yaml", {
+        "world_id": "m", "name": "M", "protagonists": ["ana"], "text_fidelity": "strict"})
     with pytest.raises(ValueError) as error:
-        build_session(WORLDS / "fortaleza", narrator_name=asked)
+        build_session(world.path, narrator_name=asked)
     assert str(error.value) == (
         f"narrator '{named}' rewrites the texts and the world does not "
         "allow it (text_fidelity: strict)"

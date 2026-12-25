@@ -1,8 +1,0 @@
-entity_id: cubo_de_agua
-type: item
-name: Cubo de agua
-components:
-  position: 2
-  description: Es un balde de madera, lleno de agua hasta el tope.
-  weight: 4
-spatial_anchor: oasis

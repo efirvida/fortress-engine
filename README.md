@@ -29,8 +29,9 @@ Spanish prose.
 
 The original Turbo Pascal source code lives at
 [merchise/fortaleza](https://github.com/merchise/fortaleza) on GitHub and is
-also preserved in [`docs/original-source/`](docs/original-source/) as a tribute
-and reference. Fortaleza itself is the engine's first example world — proof
+also preserved, along with the port of the game, in
+[fortress-games](https://github.com/efirvida/fortress-games/tree/main/fortaleza)
+as a tribute and reference. Fortaleza is the first game made with the engine — proof
 that a data-driven architecture can faithfully replicate a complex, hand-crafted
 interactive fiction work.
 
@@ -132,16 +133,21 @@ priority; the first whose participation clique forms wins:
 **Requirements:** Python 3.11+
 
 ```bash
-pip install -e .
-fortress-engine run worlds/fortaleza
+uv sync                                    # or: pip install -e .
+uv run fortress-engine run worlds/la_mina
 ```
 
-This plays the whole of Fortaleza, Part I and then Part II, with the original
-Spanish text. Inside the game, `guardar 1` saves and `cargar 1` loads; from the
-terminal, `--load 1` continues that game:
+Inside the game, `guardar 1` saves and `cargar 1` loads; from the terminal,
+`--load 1` continues that game.
+
+The games are in their own repository,
+[fortress-games](https://github.com/efirvida/fortress-games): **La Fortaleza** (1995),
+both parts, and **Zork I, II and III** as one adventure. To play them with colours,
+sound, a map and pictures, use [fortress-tui](https://github.com/efirvida/fortress-tui):
 
 ```bash
-fortress-engine run worlds/fortaleza --load 1
+uv tool install git+https://github.com/efirvida/fortress-tui
+fortress-tui fortaleza
 ```
 
 To create your own world, start from a small one that can already be played, add
@@ -158,10 +164,6 @@ fortress-engine solve my-world      # can it be completed? shows how
 fortress-engine run my-world
 fortress-engine test my-world --walkthrough my-world/walkthrough.txt
 ```
-
-`worlds/zork/` is Zork I, II and III as one adventure, in English: over 300 rooms compared
-order by order with the originals (`docs/16-zork-port.md`). It is an adaptation of the
-source published under the MIT licence, not an official product.
 
 `worlds/la_mina/` is a short game whose YAML files explain themselves: darkness, a
 lamp that burns out, a chest, a cart that fills up. `worlds/el_faro/` shows two
@@ -183,12 +185,10 @@ fortress-engine/
 │   ├── plugins/           # parser and narrator plugin interfaces
 │   └── stdlib/            # ready-made actions a world can import (data)
 ├── worlds/
-│   ├── fortaleza/         # the original game, Parts I and II
-│   ├── zork/              # Zork I, II and III, written by scripts/zork
 │   ├── la_mina/           # a short, commented world to learn from
 │   └── el_faro/           # a small world with two protagonists
 ├── tests/                 # pytest suite
-├── docs/                  # design documents (PRD, GDD, TDD) + original source
+├── docs/                  # design documents (PRD, GDD, TDD)
 ├── pyproject.toml
 └── LICENSE
 ```
@@ -202,20 +202,11 @@ Design documents live in [`docs/`](docs/):
 | [`prd.md`](docs/prd.md) | Product Requirements Document — architecture, features, roadmap |
 | [`gdd.md`](docs/gdd.md) | Game Design Document — narrative design, world-building conventions |
 | [`tdd.md`](docs/tdd.md) | Technical Design Document — implementation details, stack decisions |
-| [`original-source/`](docs/original-source/) | Original Fortaleza Turbo Pascal source code (preserved as tribute) |
-
-The docs also include the complete Fortaleza world analysis: story, rooms,
-items, NPCs, puzzles, vocabulary, room graph, walkthrough, puzzle dependencies,
-and victory conditions.
 
 ## License
 
 Fortress Engine is licensed under the **GNU General Public License v3.0**
 ([LICENSE](LICENSE)).
-
-The original Fortaleza game — source code and creative content — is copyright
-© 1992–2013 **Miguel Enrique Cepero**, released under GPLv3+, and preserved in
-[`docs/original-source/`](docs/original-source/) with permission.
 
 ## Credits
 
@@ -226,11 +217,8 @@ The original Fortaleza game — source code and creative content — is copyrigh
 
 ## Status
 
-**1.0.0.** The three example worlds can be completed from start to end, and games
-can be saved and continued. Fortaleza is generated from the original Pascal
-source and a test compares every piece with it; the few remaining differences
-are listed in
-[`fortaleza-walkthrough-divergences.md`](docs/fortaleza-walkthrough-divergences.md).
+**1.0.0.** The example worlds and the games of `fortress-games` can be completed
+from start to end, saved and continued.
 
 What each version brings is in [`CHANGELOG.md`](CHANGELOG.md). AI is not planned
 work: it is something the architecture must allow without being redesigned.

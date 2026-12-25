@@ -304,7 +304,7 @@ Si no hay próximo episodio, el motor emite el evento de victoria final del mund
 
 **Estructura de archivos con episodios**: ver sección 7.5.
 
-**Nota sobre Fortaleza**: En el original, Parte I y II son programas separados sin estado compartido. La implementación los modela como dos episodios dentro de `worlds/fortaleza/` con `carry_over: {inventory: [], flags: []}` — preservando la separación total. El motor soporta carry_over para permitir mundos futuros con continuidad narrativa entre episodios.
+**Nota sobre Fortaleza**: En el original, Parte I y II son programas separados sin estado compartido. La implementación los modela como dos episodios dentro de `fortress-games/fortaleza/` con `carry_over: {inventory: [], flags: []}` — preservando la separación total. El motor soporta carry_over para permitir mundos futuros con continuidad narrativa entre episodios.
 
 **Gramática de condiciones de victoria**:
 
@@ -377,7 +377,7 @@ Réplica exacta del parser original de Fortaleza:
 - Matching parcial de nombres (`"Puerta Principal"` coincide con `"Puerta"`)
 - Normalización de tildes (`áéíóúüñ → aeiounN`)
 - **Stopwords V2 (9 palabras)**: ignora `LA`, `EL`, `POR`, `AL`, `UN`, `UNA`, `DEL`, `LOS`, `LAS` (decisión documentada en tdd.md §4.15 y gap-analysis P7 — la lista V1 original queda como subconjunto estricto)
-- Sintaxis completa documentada en `docs/07-vocabulary.md`
+- Sintaxis completa documentada en `fortress-games/fortaleza/docs/07-vocabulary.md`
 - **Idioma declarado en el mundo**: `world.yaml` declara `language: "es"` (default) y los plugins `parser`/`narrator`; la plugin factory inyecta el idioma en la instancia del parser al construirla.
 
 ### V2: Parser Clásico Expandido (SUPERSEDED — fusionado en V1)
@@ -536,7 +536,7 @@ Hiper-Arista: "ritual_final"
 
 ### 7.4 Contrato de Compatibilidad
 
-- La guía de juego documentada en `worlds/fortaleza/walkthrough-1.txt` y `walkthrough-2.txt` debe funcionar comando por comando en el motor
+- La guía de juego documentada en `fortress-games/fortaleza/walkthrough-1.txt` y `walkthrough-2.txt` debe funcionar comando por comando en el motor
 - El texto original es sagrado — se reproduce exactamente, pero ahora vive en archivos de datos, no en código compilado. `text_fidelity: strict` lo garantiza (tdd.md §4.14)
 - Las soluciones de puzles, contraseñas, respuestas a acertijos, armas letales, objetos de regalo y secuencias de acciones permanecen idénticas
 - Las condiciones de victoria son exactas: 5 enemigos muertos (Parte I), 7 objetos colocados + 2 enemigos muertos (Parte II)
@@ -544,7 +544,7 @@ Hiper-Arista: "ritual_final"
 ### 7.5 Estructura de Archivos de Datos de Fortaleza
 
 ```
-worlds/fortaleza/
+fortress-games/fortaleza/
 ├── world.yaml              # Metadatos del mundo (nombre, versión, idioma, banderas iniciales, plugins)
 ├── episodes/
 │   ├── episode-01.yaml     # Episodio 1: goal, carry_over, start_anchor
@@ -637,7 +637,7 @@ La IA no es trabajo planificado: es algo que la arquitectura debe permitir sin r
 ┌─────────────────────────────────────────────────────────────────────┐
 │                        CAPA DE DATOS                                │
 │                                                                     │
-│  worlds/fortaleza/                    worlds/demo/                  │
+│  fortress-games/fortaleza/                    worlds/demo/                  │
 │  ├── world.yaml                       ├── world.yaml                │
 │  ├── episodes/                        ├── episodes/                 │
 │  ├── shared/                          ├── shared/                   │
@@ -790,7 +790,7 @@ El motor se comunica con la UI exclusivamente a través de eventos (diseño deta
 
 | Métrica | Criterio de Aceptación |
 |---------|----------------------|
-| **Fortaleza jugable** | El walkthrough documentado en `worlds/fortaleza/walkthrough-1.txt` y `walkthrough-2.txt` se completa comando por comando sin desviaciones |
+| **Fortaleza jugable** | El walkthrough documentado en `fortress-games/fortaleza/walkthrough-1.txt` y `walkthrough-2.txt` se completa comando por comando sin desviaciones |
 | **Motor agnóstico** | Un nuevo mundo de 5 habitaciones se crea sin modificar una sola línea del código del motor |
 | **Serialización** | El Estado Global se serializa y deserializa en un ciclo completo sin pérdida de datos (round-trip fidelity) |
 | **Parser V1** | Resuelve correctamente el 100% de los comandos documentados de Fortaleza (37 verbos × sintaxis) |
@@ -842,24 +842,24 @@ El motor se comunica con la UI exclusivamente a través de eventos (diseño deta
 ## 15. Referencias
 
 ### Documentación del Mundo Fortaleza
-- `docs/01-story.md` — Narrativa completa, ambientación, trama, personajes
-- `docs/02-rooms.md` — 88 habitaciones con descripciones, conexiones y contenidos
-- `docs/03-items.md` — ~120 objetos con pesos, ubicaciones y usos
-- `docs/04-puzzles.md` — 93 puzles con mecánicas y soluciones
-- `docs/05-npcs.md` — ~50 NPCs y enemigos con diálogos y comportamientos
-- `docs/06-mechanics.md` — Motor original: inventario, movimiento, combate, guardado
-- `docs/07-vocabulary.md` — 37 verbos y ~180 sustantivos del parser
-- `docs/08-room-graph.md` — Grafo completo de conexiones entre habitaciones
-- `docs/09-walkthrough.md` — Guía completa comando por comando
-- `docs/10-puzzle-dependencies.md` — Grafo de dependencias entre puzles
-- `docs/11-victory-conditions.md` — Condiciones exactas de victoria y derrota
+- `fortress-games/fortaleza/docs/01-story.md` — Narrativa completa, ambientación, trama, personajes
+- `fortress-games/fortaleza/docs/02-rooms.md` — 88 habitaciones con descripciones, conexiones y contenidos
+- `fortress-games/fortaleza/docs/03-items.md` — ~120 objetos con pesos, ubicaciones y usos
+- `fortress-games/fortaleza/docs/04-puzzles.md` — 93 puzles con mecánicas y soluciones
+- `fortress-games/fortaleza/docs/05-npcs.md` — ~50 NPCs y enemigos con diálogos y comportamientos
+- `fortress-games/fortaleza/docs/06-mechanics.md` — Motor original: inventario, movimiento, combate, guardado
+- `fortress-games/fortaleza/docs/07-vocabulary.md` — 37 verbos y ~180 sustantivos del parser
+- `fortress-games/fortaleza/docs/08-room-graph.md` — Grafo completo de conexiones entre habitaciones
+- `fortress-games/fortaleza/docs/09-walkthrough.md` — Guía completa comando por comando
+- `fortress-games/fortaleza/docs/10-puzzle-dependencies.md` — Grafo de dependencias entre puzles
+- `fortress-games/fortaleza/docs/11-victory-conditions.md` — Condiciones exactas de victoria y derrota
 - `docs/12-engine-gap-analysis.md` — Análisis de brechas entre el PRD v2.0 y las mecánicas de Fortaleza; documento que identificó y resolvió los gaps de diseño (ejecución condicional, combate, peso, episodios)
 - `docs/13-event-system.md` — Diseño del sistema de eventos: bus síncrono, categorías de eventos, contrato motor-UI
 
 ### Código Original
-- `docs/original-source/FORT1.PAS`, `docs/original-source/FORT2.PAS` — Entry points (Turbo Pascal 7)
-- `docs/original-source/CASTLES.PAS` — Motor de aventura conversacional (1346 líneas)
-- `docs/original-source/LEXIC.PAS`, `docs/original-source/VOCABL.PAS` — Lexicográfico y vocabulario del parser
+- `fortress-games/fortaleza/docs/original-source/FORT1.PAS`, `fortress-games/fortaleza/docs/original-source/FORT2.PAS` — Entry points (Turbo Pascal 7)
+- `fortress-games/fortaleza/docs/original-source/CASTLES.PAS` — Motor de aventura conversacional (1346 líneas)
+- `fortress-games/fortaleza/docs/original-source/LEXIC.PAS`, `fortress-games/fortaleza/docs/original-source/VOCABL.PAS` — Lexicográfico y vocabulario del parser
 - Issue de build original: https://github.com/merchise/fortaleza/issues/2
 
 ---

@@ -148,18 +148,6 @@ def test_a_terse_world_stays_terse():
     assert say({}, "not_in_scope") == "No ves «x» por aquí."
 
 
-def test_fortaleza_never_says_more_than_the_original():
-    root = Path(__file__).parents[2] / "worlds" / "fortaleza"
-    messages = EntityLoader(str(root)).load_vocabulary().messages
-    narrator = TemplateNarrator(messages=messages)
-    assert {
-        narrator._messages[f"error_output.{code}"]
-        for code in ("no_action", *_NO_ACTION_REASONS)
-        if code != "empty"
-    } == {"No le comprendo."}
-    assert narrator._messages["error_output.empty"] == ""
-
-
 def test_passages_named_returns_every_tie():
     graph = DualGraphEngine()
     for edge_id, name in (("1", "Puerta roja"), ("2", "Puerta azul"), ("3", "Puerta azul rota")):

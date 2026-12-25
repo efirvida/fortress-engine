@@ -1,7 +1,0 @@
-entity_id: eye
-type: marker
-name: (eye)
-components:
-  portable: false
-  hidden: true
-spatial_anchor: west_of_house

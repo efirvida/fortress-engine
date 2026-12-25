@@ -1,8 +1,0 @@
-entity_id: cinta_de_moebius
-type: item
-name: Cinta de Moebius
-components:
-  position: 2
-  description: Es una cinta de papel con una torcedura y ambos extremos pegados.
-  weight: 1
-spatial_anchor: choza_del_sabio

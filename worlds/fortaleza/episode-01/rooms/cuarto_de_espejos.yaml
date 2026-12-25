@@ -1,5 +1,0 @@
-entity_id: cuarto_de_espejos
-type: room
-name: el Cuarto de espejos
-components:
-  description: Hay tantos espejos que no puede reconocer si usted es real o es una imagen de sí mismo.

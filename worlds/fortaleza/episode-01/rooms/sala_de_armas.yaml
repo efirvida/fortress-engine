@@ -1,5 +1,0 @@
-entity_id: sala_de_armas
-type: room
-name: la Sala de armas
-components:
-  description: Este lugar parece salido del sueño de un guerrero.

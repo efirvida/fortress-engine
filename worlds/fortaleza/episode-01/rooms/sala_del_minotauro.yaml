@@ -1,5 +1,0 @@
-entity_id: sala_del_minotauro
-type: room
-name: la cueva del Minotauro
-components:
-  description: Hay siete antorchas.

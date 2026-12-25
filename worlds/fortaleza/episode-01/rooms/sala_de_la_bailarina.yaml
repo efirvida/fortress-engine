@@ -1,6 +1,0 @@
-entity_id: sala_de_la_bailarina
-type: room
-name: Salón de cristal
-components:
-  description: Es como un caleidoscopio gigante. Cada varios segundos las paredes cambian de color
-    y usted siente como si lo hubieran trasladado a otro lugar.

@@ -135,24 +135,10 @@ fortress-engine/
 │   │   └── test_event_sourcing.py
 │   └── test_integration/
 │       └── test_walkthrough.py
-├── worlds/
-│   └── fortaleza/
-│       ├── world.yaml
-│       ├── episodes/
-│       ├── shared/
-│       ├── episode-01/
-│       │   ├── rooms/
-│       │   ├── items/
-│       │   ├── npcs/
-│       │   ├── actions/
-│       │   └── macros/
-│       ├── episode-02/
-│       │   ├── rooms/
-│       │   ├── items/
-│       │   ├── npcs/
-│       │   ├── actions/
-│       │   └── macros/
-│       └── narrator/
+├── worlds/                           # Mundos pequeños que explican y prueban el motor
+│   ├── la_mina/
+│   ├── el_faro/
+│   └── _test_minimal/
 └── docs/                             # Documentación existente
 ```
 
@@ -165,7 +151,7 @@ fortress-engine/
 - **`persistence/`** — repositorio abstracto, implementación SQLAlchemy/SQLite, event sourcing log, ORM models. Acceso exclusivo a través de la interfaz `WorldStateRepository`.
 - **`plugins/`** — interfaces ABC para parser y narrador, implementaciones V1 (clásico y plantillas). Plugins futuros (IA) se agregan aquí.
 - **`cli/`** — punto de entrada para terminal. Lee stdin, escribe stdout.
-- **`worlds/fortaleza/`** — datos del mundo de validación. Estructura multi-archivo por entidad según PRD 7.5 y GDD 3.1.
+- **`fortress-games`** — repositorio aparte (<https://github.com/efirvida/fortress-games>) con los juegos: La Fortaleza y Zork, cada uno con su mundo, sus pruebas, su licencia y su aspecto en la TUI. En este documento, `fortress-games/…` es una ruta de ese repositorio. Estructura multi-archivo por entidad según PRD 7.5 y GDD 3.1.
 
 ---
 
@@ -1459,7 +1445,7 @@ Errores: `RepositoryError` y sus subclases `CorruptEventError(event_id, cause)` 
 - **P3 — Se escribe al guardar.** Los eventos esperan en memoria hasta `GUARDAR`, que los escribe junto con la ranura en una sola transacción. Lo no guardado se pierde al salir.
 - **P4 — Cargar es reproducir.** El replay parte de un mundo recién leído, no emite nada por el bus y usa el mismo código que el juego para entrar y salir de episodios. Al terminar se cambian a la vez estado, grafo y meta. No hay snapshots: reproducir cuesta lo que cuesta leer los YAML.
 - **P5 — Los fallos se dicen.** Guardar y cargar son llamadas directas, no handlers del bus: un error emite `error_output` (`save_failed`, `load_failed`, `save_incompatible`, `missing_slot`, `invalid_slot`, `no_repository`, `no_saves`, `saves_unreadable`), la partida en curso queda como estaba y se puede volver a guardar.
-- **P6 — Versión.** `LOG_VERSION` sube cuando cambia el significado o el payload de un evento persistido. La ranura guarda además una huella (SHA-256) de todos los YAML del mundo. Una partida de otra versión del log o del mundo se rechaza con `save_incompatible`, aunque el cambio sea solo de texto. Un evento ilegible o que no encaja falla con `CorruptEventError`.
+- **P6 — Versión.** `LOG_VERSION` sube cuando cambia el significado o el payload de un evento persistido. La ranura guarda además una huella (SHA-256) de todos los YAML del mundo: `world.yaml`, `episodes/`, `shared/`, la carpeta de cada episodio y lo importado. Lo demás que haya en su carpeta (`tui/`, `tests/`) no cuenta. Una partida de otra versión del log o del mundo se rechaza con `save_incompatible`, aunque el cambio sea solo de texto. Un evento ilegible o que no encaja falla con `CorruptEventError`.
 
 ### 4.12 `entities/loader.py` — Cargador YAML de Entidades
 
@@ -1476,7 +1462,7 @@ Errores: `RepositoryError` y sus subclases `CorruptEventError(event_id, cause)` 
 class EntityLoader:
     def __init__(self, world_path: str) -> None:
         """
-        world_path: ruta al directorio del mundo (ej: "worlds/fortaleza/").
+        world_path: ruta al directorio del mundo (ej: "fortress-games/fortaleza/").
         """
         ...
 
@@ -1761,7 +1747,7 @@ De cada cosa solo se da `entity_id`, `name` y `description`. Ni banderas, ni otr
 
 ### 4.15 `plugins/classic_parser.py` — Parser Clásico V1
 
-**Responsabilidad**: Implementación del parser clásico que replica el comportamiento del parser original de Fortaleza (Turbo Pascal 7). Reconoce 37 verbos (canónicos + grupos de sinónimos, según `docs/07-vocabulary.md`), ~180 sustantivos, con matching parcial, normalización de tildes y filtrado de stopwords V2.
+**Responsabilidad**: Implementación del parser clásico que replica el comportamiento del parser original de Fortaleza (Turbo Pascal 7). Reconoce 37 verbos (canónicos + grupos de sinónimos, según `fortress-games/fortaleza/docs/07-vocabulary.md`), ~180 sustantivos, con matching parcial, normalización de tildes y filtrado de stopwords V2.
 
 **Dependencias**:
 - `plugins/parser_interface.py` — `ParserInterface`
@@ -1775,7 +1761,7 @@ class ClassicParser(ParserInterface):
 
     Características:
     - 37 verbos reconocidos: inventario ORIGINAL de Fortaleza según
-      docs/07-vocabulary.md (autoritativo), con verbos canónicos + grupos de
+      fortress-games/fortaleza/docs/07-vocabulary.md (autoritativo), con verbos canónicos + grupos de
       sinónimos — NO es una lista genérica de aventura textual.
     - ~180 sustantivos (nombres de entidades + sinónimos).
     - Matching parcial de nombres ("Puerta Principal" coincide con "Puerta").
@@ -1794,7 +1780,7 @@ class ClassicParser(ParserInterface):
     # LOS, LAS}. Es la lista que ya usa MinimalParser, V1 ⊂ V2 y mejora la UX.
     STOPWORDS: set[str] = {"LA", "EL", "LOS", "LAS", "UN", "UNA", "AL", "DEL", "POR"}
 
-    # Verbos del parser clásico (PRD 7.1, docs/07-vocabulary.md).
+    # Verbos del parser clásico (PRD 7.1, fortress-games/fortaleza/docs/07-vocabulary.md).
     # Grupos de sinónimos (todos se resuelven al verbo canónico):
     #   ATRAVESAR/IR/CRUZAR/PASAR → ir      OBSERVAR/MIRAR → mirar
     #   TOMAR/COGER → tomar                 LEER/VER/EXAMINAR → examinar
@@ -2462,8 +2448,8 @@ def test_episode_transition():
 
 Tres pruebas complementarias:
 
-- **Fidelidad** (`tests/original/`): `source.py` lee `FORT1.PAS` y `FORT2.PAS` como datos y `test_fidelity.py` los compara con `worlds/fortaleza/`: habitaciones, textos, pesos, pasajes con sus contraseñas y talismanes, criaturas, guardianes, cosas ocultas y metas.
-- **Partida completa** (`tests/test_integration/test_fortaleza_game.py`): juega seguidos `worlds/fortaleza/walkthrough-1.txt` y `walkthrough-2.txt` en una sola sesión, sin inyectar estado y sin un solo `error_output` ni `game_over`, y comprueba los mensajes del original.
+- **Fidelidad** (`fortress-games/fortaleza/tests/`): `source.py` lee `FORT1.PAS` y `FORT2.PAS` como datos y `test_fidelity.py` los compara con `fortress-games/fortaleza/`: habitaciones, textos, pesos, pasajes con sus contraseñas y talismanes, criaturas, guardianes, cosas ocultas y metas.
+- **Partida completa** (`fortress-games/fortaleza/tests/test_fortaleza_game.py`): juega seguidos `fortress-games/fortaleza/walkthrough-1.txt` y `walkthrough-2.txt` en una sola sesión, sin inyectar estado y sin un solo `error_output` ni `game_over`, y comprueba los mensajes del original.
 - **Agnosticismo** (`tests/test_integration/test_second_world.py`): `worlds/el_faro/`, con otros tipos, otros directorios, otra bandera de derrota y dos protagonistas, se completa con el mismo motor.
 - **Mecánicas que Fortaleza no usa** (`tests/test_integration/test_la_mina.py`): `worlds/la_mina/` se completa, y también se pierde, con contenedores, luz y oscuridad, contadores y reglas de turno escritos solo en YAML.
 
@@ -2699,7 +2685,7 @@ def execute_turn(self, raw_text: str) -> None:
 ```
 fortress-engine run <world_path> [--load SLOT] [--saves FILE] [--parser NAME] [--narrator NAME]
     Inicia el juego interactivo.
-    - world_path: ruta al directorio del mundo (ej: "worlds/fortaleza/")
+    - world_path: ruta al directorio del mundo (ej: "fortress-games/fortaleza/")
     - --load SLOT: continúa la partida de esa ranura (1 a 3)
     - --saves FILE: archivo de partidas (default: saves/games.db)
     - --parser NAME: parser a usar (default: "classic")
@@ -2868,7 +2854,7 @@ Estado: las fases 1–2 se rastrean en los issues #1–#43 de GitHub (mayoría c
 | 15 | `Episode` + `EpisodeManager` | `engine/episode_manager.py` | 3, 8 |
 | 16 | `TurnOrchestrator` (bucle principal) | `engine/orchestrator.py` | 6, 8, 9, 10, 13, 14, 15 |
 | 17 | CLI — comando `run` | `cli/main.py` | 16, 4, 11 |
-| 18 | Datos del mundo Fortaleza en YAML | `worlds/fortaleza/` (88 rooms, ~120 ítems, ~50 NPCs, 248 Hiper-Aristas en 17 archivos, ~100 aristas Macro) | 3 |
+| 18 | Datos del mundo Fortaleza en YAML | `fortress-games/fortaleza/` (88 rooms, ~120 ítems, ~50 NPCs, 248 Hiper-Aristas en 17 archivos, ~100 aristas Macro) | 3 |
 
 ### Fase 2 — Validación (MVP — Must Have)
 
@@ -2925,12 +2911,12 @@ Estado: las fases 1–2 se rastrean en los issues #1–#43 de GitHub (mayoría c
 | `gdd.md` | Game Design Document v1.0 |
 | `docs/13-event-system.md` | Diseño del sistema de eventos |
 | `docs/12-engine-gap-analysis.md` | Gap analysis entre PRD y Fortaleza |
-| `docs/06-mechanics.md` | Mecánicas del juego original |
-| `docs/08-room-graph.md` | Grafo de conexiones entre habitaciones |
-| `docs/09-walkthrough.md` | Walkthrough comando por comando |
-| `docs/04-puzzles.md` | Los 93 puzles con mecánicas |
-| `docs/10-puzzle-dependencies.md` | Grafo de dependencias entre puzles |
-| `docs/07-vocabulary.md` | 37 verbos y ~180 sustantivos del parser |
+| `fortress-games/fortaleza/docs/06-mechanics.md` | Mecánicas del juego original |
+| `fortress-games/fortaleza/docs/08-room-graph.md` | Grafo de conexiones entre habitaciones |
+| `fortress-games/fortaleza/docs/09-walkthrough.md` | Walkthrough comando por comando |
+| `fortress-games/fortaleza/docs/04-puzzles.md` | Los 93 puzles con mecánicas |
+| `fortress-games/fortaleza/docs/10-puzzle-dependencies.md` | Grafo de dependencias entre puzles |
+| `fortress-games/fortaleza/docs/07-vocabulary.md` | 37 verbos y ~180 sustantivos del parser |
 
 ---
 

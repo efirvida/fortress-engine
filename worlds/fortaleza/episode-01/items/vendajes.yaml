@@ -1,8 +1,0 @@
-entity_id: vendajes
-type: item
-name: Vendajes
-components:
-  position: 1
-  description: Están manchados de sangre.
-  weight: 3
-spatial_anchor: cuarto_del_guerrero

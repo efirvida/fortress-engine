@@ -1,8 +1,0 @@
-entity_id: arco_inmortal
-type: item
-name: Arco
-components:
-  position: 2
-  description: Con este arco mataron a Hycrk, uno de los doce inmortales.
-  weight: 5
-spatial_anchor: antesala_de_la_prueba

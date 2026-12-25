@@ -1,8 +1,0 @@
-entity_id: bolsa_oro
-type: item
-name: Bolsa
-components:
-  position: 4
-  description: Está llena de oro.
-  weight: 5
-spatial_anchor: habitacion_de_los_tesoros

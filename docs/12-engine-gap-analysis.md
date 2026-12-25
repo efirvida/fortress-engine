@@ -406,7 +406,7 @@ El PRD v2.0 **no soporta episodios**. Define un mundo como un grafo monolítico:
 #### Estructura de archivos para mundos multi-episodio
 
 ```
-worlds/fortaleza/
+fortress-games/fortaleza/
 ├── world.yaml                    # Metadatos globales, banderas compartidas
 ├── episodes/
 │   ├── episode-01.yaml           # "La Fortaleza" — Parte I

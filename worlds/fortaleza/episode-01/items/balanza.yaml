@@ -1,9 +1,0 @@
-entity_id: balanza
-type: item
-name: Balanza
-components:
-  position: 4
-  description: 'La balanza tiene el plato en forma de mano. La aguja es muy delgada, hecha con varios
-    bigotes de gato trenzados entre sí. '
-  weight: 1
-spatial_anchor: patio_interior

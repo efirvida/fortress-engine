@@ -579,11 +579,21 @@ class EntityLoader:
     def fingerprint(self) -> str:
         """Hash every YAML file the world is made of, imports included.
 
-        Tells one version of the world from another.
+        Tells one version of the world from another.  What else its folder may
+        have (the look an interface gives it, tests) is not the world.
         """
         digest = hashlib.sha256()
-        for root in (self._world_path, *self.imported_dirs()):
-            for path in sorted(root.rglob("*.yaml")):
+        parts = {"world.yaml", "episodes", "shared"}
+        parts |= {self._episode_dir(e.id).name for e in self.load_episodes()}
+        own = [
+            path for path in self._world_path.rglob("*.yaml")
+            if path.relative_to(self._world_path).parts[0] in parts
+        ]
+        for root, files in (
+            (self._world_path, own),
+            *((root, root.rglob("*.yaml")) for root in self.imported_dirs()),
+        ):
+            for path in sorted(files):
                 name = path.relative_to(root).as_posix()
                 content = path.read_bytes()
                 digest.update(f"{name}\0{len(content)}\0".encode())

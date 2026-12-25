@@ -1,8 +1,0 @@
-entity_id: latigo
-type: item
-name: Látigo
-components:
-  position: 5
-  description: Parece una culebra.
-  weight: 2
-spatial_anchor: sala_de_armas

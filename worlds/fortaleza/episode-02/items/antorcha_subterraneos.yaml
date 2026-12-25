@@ -1,8 +1,0 @@
-entity_id: antorcha_subterraneos
-type: item
-name: Antorcha
-components:
-  position: 2
-  description: Es muy brillante y despide mucho calor.
-  weight: 3
-spatial_anchor: subterraneos

@@ -1,8 +1,0 @@
-entity_id: bote_carante
-type: item
-name: Bote
-components:
-  position: 2
-  description: Es el célebre bote de Caronte.
-  weight: 39
-spatial_anchor: orilla_del_rio_negro

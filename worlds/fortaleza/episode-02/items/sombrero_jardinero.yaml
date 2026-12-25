@@ -1,8 +1,0 @@
-entity_id: sombrero_jardinero
-type: item
-name: Sombrero
-components:
-  position: 2
-  description: Es muy grande. Al jardinero no debe servirle.
-  weight: 2
-spatial_anchor: cuarto_del_jardinero

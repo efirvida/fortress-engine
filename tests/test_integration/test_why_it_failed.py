@@ -6,7 +6,7 @@ from fortress_engine.engine.graph import (
     PREDICATES, Clique, DualGraphEngine, HyperEdge,
 )
 from fortress_engine.engine.state import WorldState
-from fortress_engine.entities.entity import Entity, ParsedCommand
+from fortress_engine.entities.entity import Entity, ParsedCommand, ParseProblem
 from tests.test_integration.test_roles_and_passages import (  # noqa: F401
     action,
     passage,
@@ -82,6 +82,10 @@ def failed(command: ParsedCommand, **clique) -> str | None:
     return result
 
 
+#: The instrument is known, but nobody is there under that name.
+NOBODY = (ParseProblem("not_in_scope", "instrument", "b", nobody=True),)
+
+
 @pytest.mark.parametrize("command,clique,expected", [
     (ParsedCommand("h", "v", None), {}, None),
     (ParsedCommand("h", "other", None), {}, "verb"),
@@ -91,6 +95,8 @@ def failed(command: ParsedCommand, **clique) -> str | None:
     (ParsedCommand("h", "v", "a", instrument="a"), {"instrument_any": True}, "wrong_instrument"),
     (ParsedCommand("h", "v", "a"), {"instrument_any": True}, "needs_instrument"),
     (ParsedCommand("h", "v", "a", instrument="b"), {"instrument_not": "b"}, "wrong_instrument"),
+    (ParsedCommand("h", "v", "a", instrument="b", problems=NOBODY), {"instrument_any": True},
+     "wrong_instrument"),
     (ParsedCommand("h", "v", None), {"flag": "f"}, "not_now"),
 ])
 def test_what_each_field_reports(command, clique, expected):

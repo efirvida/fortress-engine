@@ -8,6 +8,7 @@ from datetime import datetime
 from pathlib import Path
 
 import pytest
+import yaml
 
 from fortress_engine.engine.session import build_session
 from fortress_engine.persistence import (
@@ -62,18 +63,6 @@ def assert_replay_matches(game: Game) -> None:
     assert replayed.to_dict() == game.state.to_dict()
 
 
-def test_the_log_rebuilds_all_of_fortaleza(db):
-    game = Game(WORLDS / "fortaleza", db)
-    script = commands(WORLDS / "fortaleza", "walkthrough-1.txt")
-    script += commands(WORLDS / "fortaleza", "walkthrough-2.txt")
-    for n, command in enumerate(script, 1):
-        game.say(command)
-        if n % 40 == 0:
-            assert_replay_matches(game)
-    assert game.events[-2].type == "game_completed"
-    assert_replay_matches(game)
-
-
 def test_the_log_rebuilds_a_world_with_two_protagonists(db):
     game = Game(FARO, db)
     for command in commands(FARO, "walkthrough.txt"):
@@ -95,19 +84,43 @@ def test_every_point_of_a_game_can_be_continued_in_a_new_session(db):
         assert "game_completed" in {e.type for e in later.events}, cut
 
 
-def test_a_save_from_part_two_brings_its_map_and_its_goal(db):
-    fortaleza = WORLDS / "fortaleza"
-    first = Game(fortaleza, db)
-    script = commands(fortaleza, "walkthrough-2.txt")
-    first.say(*commands(fortaleza, "walkthrough-1.txt"), *script[:30], "salvar 3")
+@pytest.fixture
+def two_parts(tmp_path) -> Path:
+    """The lighthouse, and after it a second part with a map and a goal of its own."""
+    path = tmp_path / "two_parts"
+    shutil.copytree(FARO, path)
+    (path / "episodes" / "dia.yaml").write_text(yaml.safe_dump({
+        "id": "dia", "name": "El día", "order": 2, "description": "Amanece.",
+        "requires": ["noche"], "start_anchor": "prado",
+        "goal": {"output": "Has llegado.", "side_effects": [], "conditions": [
+            {"type": "entity_in_room", "params": {"entity": "nadia", "room": "cerro"}}]},
+        "carry_over": {"inventory": [], "flags": []},
+    }), encoding="utf-8")
+    for folder, data in {
+        "rooms": [{"entity_id": i, "type": "room", "name": n} for i, n in (
+            ("prado", "el prado"), ("cerro", "el cerro"))],
+        "macros": [{"macro_edge_id": "loma", "passage_name": "loma", "from_anchor": "prado",
+                    "to_anchor": "cerro", "direction": "bidirectional"}],
+    }.items():
+        (path / "dia" / folder).mkdir(parents=True)
+        (path / "dia" / folder / "all.yaml").write_text(
+            yaml.safe_dump(data), encoding="utf-8")
+    return path
 
-    later = Game(fortaleza, db)
-    assert later.state.current_episode_id == "episode-01"
+
+def test_a_save_from_part_two_brings_its_map_and_its_goal(db, two_parts):
+    first = Game(two_parts, db)
+    first.say(*commands(FARO, "walkthrough.txt"), "cambiar a nadia", "mirar")
+    assert_replay_matches(first)
+    first.say("guardar 3")
+
+    later = Game(two_parts, db)
+    assert later.state.current_episode_id == "noche"
     text = later.say("cargar 3")
-    assert text == "Partida cargada de la ranura 3."
-    assert later.state.current_episode_id == "episode-02"
+    assert text == "Partida cargada de la ranura 3.\nEntras en el prado."
+    assert later.state.current_episode_id == "dia"
     assert later.state.to_dict() == first.state.to_dict()
-    later.say(*script[30:])
+    later.say("ir loma")
     assert "error_output" not in {e.type for e in later.events}
     assert "game_completed" in {e.type for e in later.events}
 
