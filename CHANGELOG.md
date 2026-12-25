@@ -4,6 +4,8 @@
 
 - Operators accept `@target`, `@context` and `@instrument`, the things the command
   names, in any field that holds an entity; conditions accept `@instrument` too.
+- The condition `container_has_none` asks whether anything in a place has a component
+  with a value.
 - Worlds load several times faster where PyYAML has its C loader.
 - An action with `time_passes: false` answers without spending the turn.
 - The solver understands conditions about `@context`.

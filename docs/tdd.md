@@ -1127,6 +1127,7 @@ Metas, Hiper-Aristas y aristas Macro usan el mismo lenguaje y el mismo evaluador
 | `entity_dead` (`entity`) | Su `spatial_anchor` es `None` |
 | `is_dark` (`room`) | Ahí no se ve nada: es un lugar `dark` sin luz (§4.4) |
 | `container_empty` (`room`) | No hay nada ahí; con `player`, no lleva nada |
+| `container_has_none` (`room`, `component`, `value`) | Nada de lo que hay ahí tiene ese componente con ese valor; vacío también vale. No mira dentro de otras cosas |
 | `flag_is_set` / `flag_is_not_set` (`flag`) | La bandera está o no activa; una ausente cuenta como inactiva, igual que 0 y el texto vacío |
 | `entity_has_component` (`entity`, `component`, `value`) | Tiene ese componente con ese valor exacto; uno ausente nunca coincide |
 | `flag_compare` (`flag`, `op`, `value`) | La bandera guarda esa relación con el valor; una sin fijar vale 0 |
