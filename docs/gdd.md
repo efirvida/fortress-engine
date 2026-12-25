@@ -73,8 +73,9 @@ Solo estos componentes son leídos por el código del motor. Todo lo demás es d
 
 | Componente | Quién lo lee | Semántica |
 |------------|--------------|-----------|
-| `weight` | Operadores (TRANSFER) | Peso de la entidad al calcular la carga de un contenedor. |
+| `weight` | Operadores (TRANSFER) | Peso de la entidad; al calcular la carga se suma el de lo que contiene. |
 | `max_weight` | `inventory_capacity` (`entities/components.py`) | Capacidad máxima del contenedor. Ausente, `null` o `false`: ilimitada. `0` numérico: capacidad cero. Sin default numérico en el motor. |
+| `reach_inside` | Percepción, alcance (`WorldState.within_reach`) | Si es `true`, lo que contiene se puede ver y usar desde fuera. |
 | `portable` | Operadores (TRANSFER) | Si es `false`, el TRANSFER falla con el código `not_portable`. |
 
 Los errores de peso se devuelven como códigos (`not_portable`, `too_heavy`); el texto vive en el narrador (`DEFAULT_SPANISH_MESSAGES` de `plugins/template_narrator.py`: «Usted no puede cargar con eso.» / «Sería demasiado peso.»).

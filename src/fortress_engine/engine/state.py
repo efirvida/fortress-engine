@@ -8,7 +8,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field, fields
 from typing import Any, TYPE_CHECKING, Union
 
-from fortress_engine.entities.components import POSITION, WEIGHT
+from fortress_engine.entities.components import POSITION, REACH_INSIDE, WEIGHT
 
 if TYPE_CHECKING:
     from fortress_engine.entities.entity import Entity
@@ -93,6 +93,50 @@ class WorldState:
         ]
         return sorted(held, key=self.listing_order)  # stable
 
+    def within_reach(self, container_id: str) -> list[Entity]:
+        """Return what *container_id* holds and what can be used through it.
+
+        Each thing is followed by what it holds, if it lets reach inside.
+        Nobody the player controls gives access to what they carry.
+        """
+        found: dict[str, Entity] = {}
+
+        def add(inside: str) -> None:
+            for entity in self.get_entities_in_container(inside):
+                if entity.entity_id in found:
+                    continue
+                found[entity.entity_id] = entity
+                if (
+                    entity.components.get(REACH_INSIDE) is True
+                    and entity.entity_id not in self.player_controlled_entities
+                ):
+                    add(entity.entity_id)
+
+        add(container_id)
+        return list(found.values())
+
+    def holds(self, container_id: str, entity_id: str | None) -> bool:
+        """Tell whether *entity_id* is in *container_id*, however deep."""
+        seen: set[str] = set()
+        while entity_id in self.entities and entity_id not in seen:
+            seen.add(entity_id)
+            entity_id = self.entities[entity_id].spatial_anchor
+            if entity_id == container_id:
+                return True
+        return False
+
+    def total_weight(self, entity_id: str) -> int:
+        """Return the ``WEIGHT`` of *entity_id* and all it holds."""
+        own = self.get_entity(entity_id).components.get(WEIGHT) or 0
+        return own + self._weight_inside(entity_id)
+
+    def _weight_inside(self, container_id: str) -> int:
+        return sum(
+            e.components[WEIGHT]
+            for e in self.entities.values()
+            if e.components.get(WEIGHT) and self.holds(container_id, e.entity_id)
+        )
+
     def listing_order(self, entity: Entity) -> tuple[int, float]:
         """Return the sort key of *entity* in its place (tdd.md §4.4).
 
@@ -127,13 +171,10 @@ class WorldState:
         return self.get_entities_in_container(protagonist_id)
 
     def get_inventory_weight(self, protagonist_id: str) -> int:
-        """Sum the ``WEIGHT`` component of every entity in the protagonist's
-        inventory.  Absent ``WEIGHT`` contributes 0.
+        """Return the ``WEIGHT`` of all the protagonist carries, and of what
+        that holds.  Absent ``WEIGHT`` contributes 0.
         """
-        return sum(
-            e.components.get(WEIGHT) or 0
-            for e in self.get_entities_in_container(protagonist_id)
-        )
+        return self._weight_inside(protagonist_id)
 
     def replace_with(self, other: WorldState) -> None:
         """Become *other*, keeping the identity everyone holds a reference to."""

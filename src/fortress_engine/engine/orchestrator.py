@@ -594,7 +594,7 @@ class TurnOrchestrator:
         ``{name}`` and ``{description}`` against it.  ``{said_target}`` is
         the target as the player said it, like ``{said_instrument}`` and
         ``{said_context}``; ``{contents}`` and ``{contents_lines}`` list what
-        is in sight.  A name in capitals gives its text in capitals, and
+        is in sight, and ``{inside}`` what the target holds.  A name in capitals gives its text in capitals, and
         ``{flag:name}`` the value of a
         flag, 0 when it is not set.  Unknown placeholders are left untouched.
 
@@ -657,6 +657,11 @@ class TurnOrchestrator:
                 if passage is not None:
                     values["name"] = passage.passage_name.replace("_", " ")
                     values["description"] = passage.passage_description
+        values["inside"] = ", ".join(
+            e.name
+            for e in self._state.get_entities_in_container(target.entity_id)
+            if e.entity_id not in self._state.player_controlled_entities
+        )
         for role in ("target", "instrument", "context"):
             values[f"said_{role}"] = (
                 parsed.words.get(role) or getattr(parsed, role) or ""
@@ -1434,9 +1439,12 @@ class TurnOrchestrator:
 
     def _is_present(self, entity_id: str, protagonist_id: str) -> bool:
         """Tell whether the protagonist has *entity_id* around or on them."""
-        return self._state.get_entity(entity_id).spatial_anchor in (
-            protagonist_id,
-            self._state.get_entity(protagonist_id).spatial_anchor,
+        here = self._state.get_entity(protagonist_id).spatial_anchor
+        return any(
+            entity_id == e.entity_id
+            for place in (here, protagonist_id)
+            if place is not None
+            for e in self._state.within_reach(place)
         )
 
     def _emit_player_death(

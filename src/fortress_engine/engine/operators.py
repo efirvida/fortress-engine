@@ -153,19 +153,18 @@ def execute_transfer(
         )
 
     # Nothing can end up inside itself, however deep.
-    outer, seen = to_container, set()
-    while outer not in seen and outer is not None and state.entity_exists(outer):
-        seen.add(outer)
-        if outer == entity_id:
-            return OperatorResult(
-                success=False,
-                code="inside_itself",
-                data={"entity_id": entity_id, "container_id": to_container},
-            )
-        outer = state.get_entity(outer).spatial_anchor
+    if to_container == entity_id or state.holds(entity_id, to_container):
+        return OperatorResult(
+            success=False,
+            code="inside_itself",
+            data={"entity_id": entity_id, "container_id": to_container},
+        )
 
-    # --- weight / portability validation (protagonist inventory only) ---
-    if to_container is not None and to_container == protagonist_id:
+    # --- weight / portability validation (what the protagonist picks up) ---
+    if to_container == protagonist_id or (
+        state.holds(protagonist_id, to_container)
+        and not state.holds(protagonist_id, entity_id)
+    ):
         # Non-portable check: 'portable' defaults to True (GDD 2.3).
         if entity.components.get("portable", True) is False:
             return OperatorResult(
@@ -174,7 +173,7 @@ def execute_transfer(
                 data={"entity_id": entity_id},
             )
 
-        item_weight: int = entity.components.get(WEIGHT) or 0
+        item_weight: int = state.total_weight(entity_id)
 
         protagonist = state.get_entity(protagonist_id)
         max_capacity = inventory_capacity(protagonist)
@@ -193,6 +192,8 @@ def execute_transfer(
 
         # Inventory capacity check.
         current_weight = state.get_inventory_weight(protagonist_id)
+        if state.holds(protagonist_id, entity_id):
+            current_weight -= item_weight  # it only changes hands
         if max_capacity is not None and current_weight + item_weight > max_capacity:
             return OperatorResult(
                 success=False,
