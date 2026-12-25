@@ -8,7 +8,7 @@
   output: You can't go that way.
 - hyper_edge_id: tick_52
   name: tick_52
-  priority: 90
+  priority: 90000
   clique:
     verb: '@tick'
   when:
@@ -26,7 +26,7 @@
   output: ''
 - hyper_edge_id: tick_53
   name: tick_53
-  priority: 90
+  priority: 90000
   clique:
     verb: '@tick'
   when:
@@ -44,7 +44,7 @@
   output: ''
 - hyper_edge_id: tick_54
   name: tick_54
-  priority: 90
+  priority: 90000
   clique:
     verb: '@tick'
   when:
@@ -62,7 +62,7 @@
   output: ''
 - hyper_edge_id: tick_55
   name: tick_55
-  priority: 90
+  priority: 90000
   clique:
     verb: '@tick'
   when:
@@ -80,7 +80,7 @@
   output: ''
 - hyper_edge_id: tick_56
   name: tick_56
-  priority: 90
+  priority: 90000
   clique:
     verb: '@tick'
   when:
@@ -98,7 +98,7 @@
   output: ''
 - hyper_edge_id: tick_57
   name: tick_57
-  priority: 90
+  priority: 90000
   clique:
     verb: '@tick'
   when:
@@ -116,7 +116,7 @@
   output: ''
 - hyper_edge_id: tick_58
   name: tick_58
-  priority: 90
+  priority: 90000
   clique:
     verb: '@tick'
   when:

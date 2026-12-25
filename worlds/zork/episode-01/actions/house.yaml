@@ -357,7 +357,7 @@
   output: The door is locked from above.
 - hyper_edge_id: tick_116
   name: tick_116
-  priority: 60
+  priority: 60000
   clique:
     verb: '@tick'
   when:

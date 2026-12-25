@@ -150,6 +150,7 @@
   components:
     aliases:
     - brown elongated smelly bag sack
+    - bag
     takeable: true
     here: There is a brown sack here.
     first: On the table is an elongated brown sack, smelling of hot peppers.
@@ -352,6 +353,7 @@
   components:
     aliases:
     - old leather bag coins treasure
+    - bag
     takeable: true
     here: An old leather bag, bulging with coins, is here.
     fresh: false
@@ -396,6 +398,45 @@
     reach_inside: false
     opens: true
   spatial_anchor: treasure_room
+- entity_id: thief
+  type: thing
+  name: thief
+  components:
+    aliases:
+    - shady suspicious seedy thief robber man person
+    takeable: false
+    here: There is a suspicious-looking individual, holding a large bag, leaning against one wall. He
+      is armed with a deadly stiletto.
+    portable: false
+    fresh: false
+    reach_inside: true
+    opens: false
+  spatial_anchor: null
+- entity_id: stiletto
+  type: thing
+  name: stiletto
+  components:
+    aliases:
+    - vicious stiletto
+    takeable: true
+    here: There is a stiletto here.
+    hidden: false
+    fresh: false
+    weight: 10
+  spatial_anchor: thief
+- entity_id: large_bag
+  type: thing
+  name: large bag
+  components:
+    aliases:
+    - large thiefs bag
+    - bag
+    takeable: false
+    here: There is a large bag here.
+    portable: false
+    hidden: true
+    fresh: false
+  spatial_anchor: thief
 - entity_id: trap_door_below
   type: thing
   name: trap door
@@ -504,3 +545,21 @@
     hidden: true
     fresh: false
   spatial_anchor: grating_room
+- entity_id: prowler
+  type: marker
+  name: (prowler)
+  components:
+    portable: false
+    hidden: true
+    takeable: false
+    fresh: false
+  spatial_anchor: round_room
+- entity_id: stash
+  type: marker
+  name: (stash)
+  components:
+    portable: false
+    hidden: true
+    takeable: false
+    fresh: false
+  spatial_anchor: null

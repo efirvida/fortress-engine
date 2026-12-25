@@ -102,7 +102,7 @@
   output: You can't turn that off.
 - hyper_edge_id: tick_124
   name: tick_124
-  priority: 41
+  priority: 41000
   clique:
     verb: '@tick'
   when:
@@ -128,7 +128,7 @@
     {contents:@scene|newest}
 - hyper_edge_id: tick_125
   name: tick_125
-  priority: 40
+  priority: 40000
   clique:
     verb: '@tick'
   when:
@@ -145,7 +145,7 @@
     {contents:@scene|newest}
 - hyper_edge_id: tick_126
   name: tick_126
-  priority: 41
+  priority: 41000
   clique:
     verb: '@tick'
   when:
@@ -160,7 +160,7 @@
   output: It is now pitch black.
 - hyper_edge_id: tick_127
   name: tick_127
-  priority: 40
+  priority: 40000
   clique:
     verb: '@tick'
   when:

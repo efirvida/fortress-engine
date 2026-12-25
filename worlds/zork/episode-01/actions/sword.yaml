@@ -1,6 +1,6 @@
 - hyper_edge_id: tick_128
   name: tick_128
-  priority: 13
+  priority: 13000
   clique:
     verb: '@tick'
   operators:
@@ -10,7 +10,7 @@
   output: ''
 - hyper_edge_id: tick_129
   name: tick_129
-  priority: 12
+  priority: 12000
   clique:
     verb: '@tick'
   when:
@@ -27,7 +27,7 @@
   output: ''
 - hyper_edge_id: tick_130
   name: tick_130
-  priority: 12
+  priority: 12000
   clique:
     verb: '@tick'
   when:
@@ -44,7 +44,7 @@
   output: ''
 - hyper_edge_id: tick_131
   name: tick_131
-  priority: 12
+  priority: 12000
   clique:
     verb: '@tick'
   when:
@@ -61,7 +61,7 @@
   output: ''
 - hyper_edge_id: tick_132
   name: tick_132
-  priority: 11
+  priority: 11000
   clique:
     verb: '@tick'
   when:
@@ -78,7 +78,7 @@
   output: ''
 - hyper_edge_id: tick_133
   name: tick_133
-  priority: 12
+  priority: 12000
   clique:
     verb: '@tick'
   when:
@@ -95,7 +95,7 @@
   output: ''
 - hyper_edge_id: tick_134
   name: tick_134
-  priority: 12
+  priority: 12000
   clique:
     verb: '@tick'
   when:
@@ -112,7 +112,7 @@
   output: ''
 - hyper_edge_id: tick_135
   name: tick_135
-  priority: 11
+  priority: 11000
   clique:
     verb: '@tick'
   when:
@@ -129,7 +129,21 @@
   output: ''
 - hyper_edge_id: tick_136
   name: tick_136
-  priority: 10
+  priority: 11000
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_in_room
+    entity: thief
+    room: '@anchor'
+  operators:
+  - type: FLAG
+    flag: danger
+    value: 2
+  output: ''
+- hyper_edge_id: tick_137
+  name: tick_137
+  priority: 10000
   clique:
     verb: '@tick'
   when:
@@ -152,9 +166,9 @@
     flag: glow
     value: 2
   output: Your sword has begun to glow very brightly.
-- hyper_edge_id: tick_137
-  name: tick_137
-  priority: 10
+- hyper_edge_id: tick_138
+  name: tick_138
+  priority: 10000
   clique:
     verb: '@tick'
   when:
@@ -177,9 +191,9 @@
     flag: glow
     value: 1
   output: Your sword is glowing with a faint blue glow.
-- hyper_edge_id: tick_138
-  name: tick_138
-  priority: 10
+- hyper_edge_id: tick_139
+  name: tick_139
+  priority: 10000
   clique:
     verb: '@tick'
   when:

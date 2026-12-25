@@ -23,7 +23,7 @@
     {contents:@scene|newest}
 - hyper_edge_id: tick_3
   name: tick_3
-  priority: 70
+  priority: 70000
   clique:
     verb: '@tick'
   when:
@@ -38,7 +38,7 @@
   output: You have moved into a dark place.
 - hyper_edge_id: tick_4
   name: tick_4
-  priority: 52
+  priority: 52000
   clique:
     verb: '@tick'
   when:
@@ -57,7 +57,7 @@
   output: It is pitch black. You are likely to be eaten by a grue.
 - hyper_edge_id: tick_5
   name: tick_5
-  priority: 51
+  priority: 51000
   clique:
     verb: '@tick'
   when:
@@ -82,7 +82,7 @@
     {contents:@scene|newest}
 - hyper_edge_id: tick_6
   name: tick_6
-  priority: 51
+  priority: 51000
   clique:
     verb: '@tick'
   when:
@@ -112,7 +112,7 @@
     {contents:@scene|newest}
 - hyper_edge_id: tick_7
   name: tick_7
-  priority: 50
+  priority: 50000
   clique:
     verb: '@tick'
   when:

@@ -108,6 +108,11 @@ speech_markers: []
 speech_verbs: []
 movement_verbs:
 - go
+carried_first_verbs:
+- give
+- drop
+- put
+- throw
 system_commands:
   wait: []
 conjunctions:
@@ -159,3 +164,60 @@ messages:
   error_output.wrong_instrument: You don't have the {instrument}.
   error_output.too_heavy: Your load is too heavy.
   error_output.inside_itself: How can you do that?
+  error_output.wrong_target: You can't do that.
+  error_output.wrong_context: You can't do that.
+  error_output.not_now: You can't do that.
+  error_output.parser_error: You can't do that.
+  error_output.no_action: You can't do that.
+  error_output.already_open: You can't do that.
+  error_output.text_closed: You can't do that.
+  error_output.text_rejected: You can't do that.
+  error_output.blocked: You can't do that.
+  error_output.operator_failed: You can't do that.
+  error_output.transform_component_missing: You can't do that.
+  error_output.not_a_number: You can't do that.
+  error_output.combine_inputs_missing: You can't do that.
+  error_output.unknown_operator: You can't do that.
+  error_output.unhandled_operator: You can't do that.
+  error_output.needs_context: You can't do that.
+  error_output.condition: You can't do that.
+  error_output.requires_item: You can't do that.
+  error_output.forbids_item: You can't do that.
+  error_output.requires_flag: You can't do that.
+  error_output.forbids_flag: You can't do that.
+  error_output.not_portable: You can't do that.
+  error_output.entity_not_found: You can't do that.
+  error_output.entity_not_in_container: You can't do that.
+  error_output.container_not_found: You can't do that.
+  error_output.teleport_entity_not_found: You can't do that.
+  error_output.teleport_anchor_not_found: You can't do that.
+  error_output.needs_target: What do you want to {verb}?
+  error_output.riddle: '{question}'
+  error_output.riddle_rejected: '{question}'
+  error_output.no_repository: Games cannot be saved here.
+  error_output.save_failed: 'The game could not be saved: {reason}'
+  error_output.load_failed: 'The game could not be restored: {reason}'
+  error_output.save_incompatible: That game was saved with another version of the world.
+  error_output.invalid_protagonist: There is nobody called {name}.
+  error_output.nothing_to_move: There's nothing here you can take.
+  error_output.ambiguous: 'Which do you mean: {candidates}?'
+  error_output.nothing_to_undo: There is nothing to undo.
+  error_output.no_hint: There is no hint for this moment.
+  error_output.no_saves: There are no saved games.
+  error_output.saves_unreadable: The saved games cannot be read.
+  error_output.invalid_slot: There is no such slot.
+  error_output.missing_slot: There is no game in slot {slot}.
+  system_message.game_saved: Ok. (Slot {slot}.)
+  system_message.game_loaded: Ok. (Slot {slot}.)
+  system_message.turn_undone: 'Undone: "{command}".'
+  system_message.save_slot: 'Slot {slot}: {episode_name}, turn {turn_number} ({date}).'
+  system_message.save_slot_outdated: 'Slot {slot}: made with another version of the world; it cannot be
+    restored.'
+  system_message.protagonist_switched: You are now {name}.
+  system_message.party_active: You are {name}, in {location_name}.
+  system_message.party_member: '{name} is in {location_name}.'
+  system_message.protagonists_listed: |-
+    Party: {names}.
+    {places}
+  system_message.passage_opened: Opened.
+  system_message.progress: You have been in {visited} of {total} places.
