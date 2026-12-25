@@ -1690,6 +1690,13 @@ class NarratorInterface(ABC):
         """Si muestra los textos del mundo tal cual. Por defecto, no."""
         return False
 
+    def narrates(self, event_type: str) -> bool:
+        """Si los eventos de ese tipo pueden darle algo que decir. Por defecto, todos.
+
+        Solo para esos se calcula la vista y se llama a handle_event.
+        """
+        return True
+
     @abstractmethod
     def initialize(self, event_bus: 'EventBus') -> None:
         """

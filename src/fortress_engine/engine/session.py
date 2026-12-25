@@ -144,6 +144,8 @@ def build_session(
     if output is not None:
 
         def narrate(event: Any) -> None:
+            if not narrator.narrates(event.type):
+                return
             view = perceive(state, manager.graph, recent)
             text = narrator.handle_event(event, view)
             if text:  # an empty one is a world that prefers silence

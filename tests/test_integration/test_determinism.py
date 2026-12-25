@@ -98,3 +98,39 @@ def test_the_setting(world):  # noqa: F811
     world.write("world.yaml", {**config, "text_fidelity": "casi"})
     with pytest.raises(ValueError, match="text_fidelity"):
         loader.load_world_config()
+
+
+@pytest.mark.parametrize("told", [True, False])
+def test_a_narrator_hears_only_what_it_narrates(
+    monkeypatch, world, told  # noqa: F811
+):
+    heard = []
+
+    class Listener(Decorator):
+        def handle_event(self, event, view):
+            heard.append((event.type, view.place.entity_id))
+            return event.type
+
+        if not told:
+            def narrates(self, event_type):
+                return event_type == "turn_ended"
+
+    monkeypatch.setattr(
+        session_module, "create_narrator", lambda *args: Listener()
+    )
+    printed = []
+    session = build_session(world.path, output=printed.append)
+    heard.clear()
+    printed.clear()
+    session.orchestrator.execute_turn("mirar")
+    assert printed == [kind for kind, _ in heard]
+    if told:
+        assert {"turn_started", "turn_ended"} < set(printed)
+    else:
+        assert heard == [("turn_ended", "casa")]
+
+
+def test_what_each_narrator_narrates():
+    kinds = ("action_output", "flag_set", "turn_ended")
+    assert [TemplateNarrator().narrates(k) for k in kinds] == [True, False, False]
+    assert [Decorator().narrates(k) for k in kinds] == [True, True, True]
