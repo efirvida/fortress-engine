@@ -48,6 +48,13 @@ class NarratorInterface(ABC):
         """
         return False
 
+    def narrates(self, event_type: str) -> bool:
+        """Tell whether events of *event_type* can make this narrator speak.
+
+        The view of the world is worked out only for those (tdd.md §4.14).
+        """
+        return True
+
     @abstractmethod
     def initialize(self, event_bus: EventBus) -> None:
         """Register event handlers on the bus."""
