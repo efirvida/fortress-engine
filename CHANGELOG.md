@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- A saved game goes on after the world changes, as long as the world still has everything
+  that took part in it. Before, any change, even of a text, left it out.
 - `full_progress`: an episode may say how many visited places make 100 %. It replaces
   `percent_of_rest`, the way one game had to count, which is gone from `progress_shown`.
 - `loose_orders`: the stopwords before an order do not count, nor what follows a system

@@ -23,7 +23,7 @@ def make_state() -> WorldState:
     return WorldState(
         entities={
             i: Entity(i, "thing", i, {}, "room") for i in ("a", "b", "c", "hero")
-        },
+        } | {i: Entity(i, "place", i, {}, None) for i in ("room", "attic")},
         player_controlled_entities=["hero", "a"],
         active_protagonist_id="hero",
     )

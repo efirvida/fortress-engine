@@ -229,7 +229,7 @@ class HyperEdge:
 
 - `std/<nombre>` es una biblioteca que viene con el motor (`src/fortress_engine/stdlib/`). Son datos y nadie está obligado a usarlos. `std/es` trae mirar, examinar, tomar y dejar. Cualquier otro nombre es una ruta relativa al mundo.
 - Las acciones de `std` tienen prioridad −1: cualquiera del mundo que encaje va antes (E5, §4.2). Para sustituir una del todo se define otra con el mismo `hyper_edge_id`; entre bibliotecas gana la primera.
-- Lo importado forma parte del mundo: `validate` lo comprueba y cuenta en su huella, así que si cambia, las partidas guardadas antes no se cargan (§4.11).
+- Lo importado forma parte del mundo: `validate` lo comprueba y cuenta en su huella, que distingue una versión del mundo de otra (§4.11).
 
 ### 3.3 MacroEdge
 
@@ -1448,7 +1448,7 @@ Errores: `RepositoryError` y sus subclases `CorruptEventError(event_id, cause)` 
 - **P3 — Se escribe al guardar.** Los eventos esperan en memoria hasta `GUARDAR`, que los escribe junto con la ranura en una sola transacción. Lo no guardado se pierde al salir.
 - **P4 — Cargar es reproducir.** El replay parte de un mundo recién leído, no emite nada por el bus y usa el mismo código que el juego para entrar y salir de episodios. Al terminar se cambian a la vez estado, grafo y meta. No hay snapshots: reproducir cuesta lo que cuesta leer los YAML.
 - **P5 — Los fallos se dicen.** Guardar y cargar son llamadas directas, no handlers del bus: un error emite `error_output` (`save_failed`, `load_failed`, `save_incompatible`, `missing_slot`, `invalid_slot`, `no_repository`, `no_saves`, `saves_unreadable`), la partida en curso queda como estaba y se puede volver a guardar.
-- **P6 — Versión.** `LOG_VERSION` sube cuando cambia el significado o el payload de un evento persistido. La ranura guarda además una huella (SHA-256) de todos los YAML del mundo: `world.yaml`, `episodes/`, `shared/`, la carpeta de cada episodio y lo importado. Lo demás que haya en su carpeta (`tui/`, `tests/`) no cuenta. Una partida de otra versión del log o del mundo se rechaza con `save_incompatible`, aunque el cambio sea solo de texto. Un evento ilegible o que no encaja falla con `CorruptEventError`.
+- **P6 — Versión.** `LOG_VERSION` sube cuando cambia el significado o el payload de un evento persistido. La ranura guarda además una huella (SHA-256) de todos los YAML del mundo: `world.yaml`, `episodes/`, `shared/`, la carpeta de cada episodio y lo importado. Lo demás que haya en su carpeta (`tui/`, `tests/`) no cuenta. Una partida de otra versión del log se rechaza con `save_incompatible`. Una de otra versión del mundo se reproduce sobre el mundo de hoy, y solo se rechaza con `save_incompatible` si falta algo de lo que nombra: una entidad, un sitio, un paso o un episodio. Así una mejora de los textos o de las reglas no deja sin partidas a nadie; lo que ya pasó no cambia, y lo nuevo vale desde que se carga. Al guardarla de nuevo queda con la huella de hoy. `loadable`, en la lista de ranuras, lo comprueba igual. En una partida de la misma versión, un evento ilegible o que no encaja falla con `CorruptEventError`.
 
 ### 4.12 `entities/loader.py` — Cargador YAML de Entidades
 
