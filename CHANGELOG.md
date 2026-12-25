@@ -3,6 +3,8 @@
 ## Unreleased
 
 - New world: `worlds/zork`, the whole of Zork I, playable and winnable.
+- `asks`: a rule may ask for what is missing, and the player answers with those words alone.
+- A conjunction followed by a verb starts another order: «take the lamp and go north».
 - `except_words`: «take all but the lamp».
 - Orders to others: with `address_marks` and `address_verbs`, «robot, go east» is answered by the rules of the robot (`subject`), and `TELEPORT` accepts `@passage` as a destination.
 - Operators accept `@target`, `@context` and `@instrument`, the things the command
