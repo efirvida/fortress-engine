@@ -80,6 +80,7 @@ def apply_event(state: WorldState, event: EngineEvent) -> None:
         state.move(payload["output_entity_id"], payload["anchor_id"])
     elif event.type == FLAG_SET:
         state.set_flag(payload["flag_name"], payload["new_value"])
+        state.chance = payload.get("chance", state.chance)
     elif event.type == ENTITY_TELEPORTED:
         state.move(payload["entity_id"], payload["to_anchor_id"])
     elif event.type == PASSAGE_OPENED:

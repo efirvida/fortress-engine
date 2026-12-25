@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import secrets
 import sys
 from collections.abc import Callable
 from pathlib import Path
@@ -38,6 +39,7 @@ def _build_engine(
     episode_id: str | None = None,
     output: Callable[[str], None] | None = None,
     saves: Path | None = None,
+    seed: int = 0,
 ) -> GameSession:
     """Validate the world and build its session.
 
@@ -61,6 +63,7 @@ def _build_engine(
             narrator_name=narrator_name,
             output=output,
             repository=SQLiteWorldStateRepository(saves) if saves else None,
+            seed=seed,
         )
     except Exception as e:
         print(f"Error building engine: {e}", file=sys.stderr)
@@ -90,6 +93,10 @@ def main() -> None:
     run_parser.add_argument(
         "--saves", metavar="FILE", default="saves/games.db",
         help="Where games are saved (default: saves/games.db)",
+    )
+    run_parser.add_argument(
+        "--seed", type=int, default=None,
+        help="Repeat the luck of a game (default: a new one each time)",
     )
     run_parser.add_argument("--parser", default=None, help="Parser plugin (default: the world's)")
     run_parser.add_argument("--narrator", default=None, help="Narrator plugin (default: the world's)")
@@ -199,6 +206,7 @@ def cmd_run(args: argparse.Namespace) -> None:
         narrator_name=args.narrator,
         output=show,
         saves=Path(args.saves),
+        seed=secrets.randbits(32) if args.seed is None else args.seed,
     )
     if args.load is not None:
         muted = False

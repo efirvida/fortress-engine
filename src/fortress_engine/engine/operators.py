@@ -57,11 +57,12 @@ class CombineOp:
 
 @dataclass
 class FlagOp:
-    """FLAG: set a global flag, or *add* to a counter."""
+    """FLAG: set a global flag, *add* to a counter, or *roll* a number."""
     type: str = "FLAG"
     flag: str = ""
     value: FlagValue = False
     add: int | float | None = None
+    roll: int | None = None
 
 
 @dataclass
@@ -326,6 +327,9 @@ def execute_combine(
 def execute_flag(state: WorldState, op: FlagOp) -> OperatorResult:
     """Set *op.flag* to *op.value*, or add *op.add* to it.
 
+    With *op.roll* it takes a number by chance, from 1 to that one; the event
+    carries the number and the luck left, so replaying does not roll again.
+
     Setting always succeeds.  Adding needs a number; a flag that is not set
     counts as 0.
     """
@@ -338,6 +342,10 @@ def execute_flag(state: WorldState, op: FlagOp) -> OperatorResult:
                 success=False, code="not_a_number", data={"flag": op.flag}
             )
         new_value = number + op.add
+    luck: dict[str, str] = {}
+    if op.roll is not None:
+        new_value = state.roll(op.roll)
+        luck = {"chance": state.chance}
     state.set_flag(op.flag, new_value)
 
     return OperatorResult(
@@ -346,6 +354,7 @@ def execute_flag(state: WorldState, op: FlagOp) -> OperatorResult:
             "flag_name": op.flag,
             "old_value": old_value,
             "new_value": new_value,
+            **luck,
         },
     )
 
@@ -442,6 +451,13 @@ def operator_from_dict(data: dict[str, Any]) -> Operator:
             raise ValueError(f"{op_type} 'add' must be a number")
         if {"value", "old_value", "new_value"} & set(data):
             raise ValueError(f"{op_type} either adds or sets a value, not both")
+
+    if "roll" in data:
+        sides = data["roll"]
+        if type(sides) is not int or sides < 1:
+            raise ValueError(f"{op_type} 'roll' must be a whole number from 1")
+        if {"value", "add"} & set(data):
+            raise ValueError(f"{op_type} either rolls or sets a value, not both")
 
     kwargs: dict[str, Any] = {
         k: v for k, v in data.items() if k != "type"
@@ -542,6 +558,7 @@ def execute_operator_sequence(
     ]
     flags = dict(state.flag_book)
     arrivals, visited = list(state.arrivals), set(state.visited)
+    chance = state.chance
 
     results: list[OperatorResult] = []
     committed = False
@@ -562,3 +579,4 @@ def execute_operator_sequence(
             state.flag_book.clear()
             state.flag_book.update(flags)
             state.arrivals, state.visited = arrivals, visited
+            state.chance = chance

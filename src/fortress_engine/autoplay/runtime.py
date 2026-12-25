@@ -51,6 +51,7 @@ class Checkpoint:
         active_protagonist_id: who the player controls.
         arrivals: the entities moved during play, in order.
         visited: where the protagonists have been.
+        chance: the luck left.
     """
 
     entities: dict[str, tuple[str | None, dict[str, Any]]] = field(
@@ -62,6 +63,7 @@ class Checkpoint:
     active_protagonist_id: str = ""
     arrivals: tuple[str, ...] = ()
     visited: frozenset[str] = frozenset()
+    chance: str = "0"
 
 
 def _freeze(value: Any) -> Hashable:
@@ -189,6 +191,7 @@ class GameRuntime:
             active_protagonist_id=self.state.active_protagonist_id,
             arrivals=tuple(self.state.arrivals),
             visited=frozenset(self.state.visited),
+            chance=self.state.chance,
         )
 
     def restore(self, cp: Checkpoint) -> None:
@@ -210,12 +213,14 @@ class GameRuntime:
         )
         self.state.arrivals = list(cp.arrivals)
         self.state.visited = set(cp.visited)
+        self.state.chance = cp.chance
 
     def state_key(self, cp: Checkpoint | None = None) -> Hashable:
         """Canonical gameplay-relevant key.
 
         Leaves out ``turn_number`` and what only changes how things are told:
-        ``arrivals`` and ``visited``.
+        ``arrivals`` and ``visited``.  So is ``chance``: what matters is the
+        number a roll left in its flag.
         """
         if cp is None:
             cp = self.checkpoint()
