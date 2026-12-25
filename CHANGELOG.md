@@ -16,6 +16,8 @@
   taken from the rules of that verb; with `|newest`, the last to move first.
 - A passage may have its own `refusal`, told when it does not let through.
 - Vocabularies accept `order_separators`, `repeat_words` and `pronouns`.
+- `conjunctions` let a command act on several things, and rules of `@each <verb>`
+  make «everything» do it one by one.
 - Operators can act on the place itself, with `entity: "@anchor"`.
 
 ## 1.0.0 — 2026-12-24

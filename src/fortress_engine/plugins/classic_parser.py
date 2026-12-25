@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import unicodedata
 from collections.abc import Iterable, Mapping
+from dataclasses import replace
 from typing import TYPE_CHECKING
 
 from fortress_engine.engine.graph import EVERYTHING
@@ -169,6 +170,10 @@ class ClassicParser(ParserInterface):
         self._pronouns: frozenset[str] = frozenset(
             _normalize(w) for w in vocab_dict.get("pronouns", [])
         )
+        # Words that join several things for the same verb.
+        self._conjunctions: frozenset[str] = frozenset(
+            _normalize(w) for w in vocab_dict.get("conjunctions", [])
+        )
         self._movement_verbs: list[str] = [
             w.lower() for w in vocab_dict.get("movement_verbs", [])
         ]
@@ -240,6 +245,8 @@ class ClassicParser(ParserInterface):
         """
         text = _normalize(raw_text)
 
+        if "," in self._conjunctions:
+            text = text.replace(",", " , ")
         tokens = text.split()
         if not tokens:
             return ParsedCommand(
@@ -295,6 +302,14 @@ class ClassicParser(ParserInterface):
         )
 
         # --- Entity resolution ------------------------------------------
+        scope = self._scopes.get(
+            verb,
+            _CARRIED_FIRST
+            if verb in self._carried_first_verbs
+            else _AROUND_FIRST,
+        )
+        parts = self._split_things(target_tokens, view, scope)
+        target_tokens = parts[0]
         target: str | None
         if len(target_tokens) == 1 and target_tokens[0] in self._all_words:
             target = EVERYTHING
@@ -305,16 +320,7 @@ class ClassicParser(ParserInterface):
                 problems.append(ParseProblem("not_in_scope", "target", target))
         else:
             target = self._resolve_phrase(
-                "target",
-                target_tokens,
-                view,
-                problems,
-                self._scopes.get(
-                    verb,
-                    _CARRIED_FIRST
-                    if verb in self._carried_first_verbs
-                    else _AROUND_FIRST,
-                ),
+                "target", target_tokens, view, problems, scope
             )
         instrument = self._resolve_phrase(
             "instrument",
@@ -331,7 +337,7 @@ class ClassicParser(ParserInterface):
             self._scopes.get("@context", _AROUND_FIRST),
         )
 
-        return ParsedCommand(
+        command = ParsedCommand(
             subject=view.protagonist_id,
             verb=verb,
             target=target,
@@ -349,6 +355,39 @@ class ClassicParser(ParserInterface):
                 if words
             },
         )
+        others: list[ParsedCommand] = []
+        rest_of = tuple(p for p in problems if p.role != "target")
+        for tokens in parts[1:]:
+            lost: list[ParseProblem] = []
+            thing = self._resolve_phrase("target", tokens, view, lost, scope)
+            others.append(replace(
+                command,
+                target=thing,
+                problems=(*lost, *rest_of),
+                words={**command.words, "target": " ".join(tokens)},
+            ))
+        return replace(command, others=tuple(others))
+
+    def _split_things(
+        self, tokens: list[str], view: PerceptionView, scope: list[str]
+    ) -> list[list[str]]:
+        """Return the phrases that conjunctions join in *tokens*.
+
+        A thing whose own name has the word is still one thing.
+        """
+        if self._conjunctions.isdisjoint(tokens):
+            return [tokens]
+        lost: list[ParseProblem] = []
+        self._resolve_phrase("target", list(tokens), view, lost, scope)
+        if not lost:
+            return [tokens]
+        parts: list[list[str]] = [[]]
+        for token in tokens:
+            if token in self._conjunctions:
+                parts.append([])
+            else:
+                parts[-1].append(token)
+        return [part for part in parts if part] or [[]]
 
     def choose(self, raw_text: str, names: Mapping[str, str]) -> str | None:
         """Return the key of the only name that fits *raw_text*."""
@@ -610,4 +649,5 @@ def _vocabulary_to_dict(v: Vocabulary) -> dict:
         "directions": {k: list(w) for k, w in v.directions.items()},
         "movement_verbs": list(v.movement_verbs),
         "pronouns": list(v.pronouns),
+        "conjunctions": list(v.conjunctions),
     }

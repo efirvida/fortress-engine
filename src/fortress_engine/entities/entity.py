@@ -70,6 +70,8 @@ class ParsedCommand:
               reads it only when nothing answers the command.
         words: The player's words for each role, when the field may no longer
               hold them.
+        others: The same command about each of the other things it names,
+              in order: «take the lamp and the sword».
     """
 
     subject: str | None
@@ -80,6 +82,7 @@ class ParsedCommand:
     text: str | None = None
     problems: tuple[ParseProblem, ...] = ()
     words: dict[str, str] = field(default_factory=dict)
+    others: tuple[ParsedCommand, ...] = ()
 
 
 @dataclass

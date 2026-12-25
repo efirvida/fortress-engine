@@ -106,6 +106,7 @@ DEFAULT_SPANISH_MESSAGES: dict[str, str] = {
 _DEFAULT_TEMPLATES: dict[str, str] = {
     "entity_entered": "Entras en {entity_name}.",
     "action_output": "{text}",
+    "about_each": "{name}: {text}",
     "episode_started": "{episode_name}\n{description}",
     "episode_completed": "{victory_text}",
     "game_completed": "Has completado la aventura.",
@@ -263,8 +264,11 @@ class TemplateNarrator(NarratorInterface):
         handler_name = _DISPATCH.get(event.type)
         if handler_name is None:
             return None
-        handler = getattr(self, handler_name)
-        return handler(event, view)
+        text = getattr(self, handler_name)(event, view)
+        about = event.payload.get("about")
+        if text and about:
+            return self._templates["about_each"].format(name=about, text=text)
+        return text
 
     # ------------------------------------------------------------------
     # Handlers — one per event type
