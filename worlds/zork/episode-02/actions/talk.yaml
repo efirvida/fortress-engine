@@ -1,0 +1,5123 @@
+- hyper_edge_id: tick_9982
+  name: tick_9982
+  priority: 90000
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_has_component
+    entity: '@anchor'
+    component: has_bridge
+    value: true
+  - type: entity_not_in_room
+    entity: bridge
+    room: '@anchor'
+  operators:
+  - type: TRANSFER
+    entity: bridge
+    to_container: '@anchor'
+  output: ''
+- hyper_edge_id: tick_9983
+  name: tick_9983
+  priority: 90000
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_has_component
+    entity: '@anchor'
+    component: has_chasm
+    value: true
+  - type: entity_not_in_room
+    entity: chasm
+    room: '@anchor'
+  operators:
+  - type: TRANSFER
+    entity: chasm
+    to_container: '@anchor'
+  output: ''
+- hyper_edge_id: tick_9984
+  name: tick_9984
+  priority: 90000
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_has_component
+    entity: '@anchor'
+    component: has_stream
+    value: true
+  - type: entity_not_in_room
+    entity: stream
+    room: '@anchor'
+  operators:
+  - type: TRANSFER
+    entity: stream
+    to_container: '@anchor'
+  output: ''
+- hyper_edge_id: tick_9985
+  name: tick_9985
+  priority: 90000
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_has_component
+    entity: '@anchor'
+    component: has_moss
+    value: true
+  - type: entity_not_in_room
+    entity: moss
+    room: '@anchor'
+  operators:
+  - type: TRANSFER
+    entity: moss
+    to_container: '@anchor'
+  output: ''
+- hyper_edge_id: tick_9986
+  name: tick_9986
+  priority: 90000
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_has_component
+    entity: '@anchor'
+    component: has_global_water
+    value: true
+  - type: entity_not_in_room
+    entity: global_water
+    room: '@anchor'
+  operators:
+  - type: TRANSFER
+    entity: global_water
+    to_container: '@anchor'
+  output: ''
+- hyper_edge_id: tick_9987
+  name: tick_9987
+  priority: 90000
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_has_component
+    entity: '@anchor'
+    component: has_gazebo
+    value: true
+  - type: entity_not_in_room
+    entity: gazebo
+    room: '@anchor'
+  operators:
+  - type: TRANSFER
+    entity: gazebo
+    to_container: '@anchor'
+  output: ''
+- hyper_edge_id: tick_9988
+  name: tick_9988
+  priority: 90000
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_has_component
+    entity: '@anchor'
+    component: has_rose_bush
+    value: true
+  - type: entity_not_in_room
+    entity: rose_bush
+    room: '@anchor'
+  operators:
+  - type: TRANSFER
+    entity: rose_bush
+    to_container: '@anchor'
+  output: ''
+- hyper_edge_id: tick_9989
+  name: tick_9989
+  priority: 90000
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_has_component
+    entity: '@anchor'
+    component: has_stairs
+    value: true
+  - type: entity_not_in_room
+    entity: stairs
+    room: '@anchor'
+  operators:
+  - type: TRANSFER
+    entity: stairs
+    to_container: '@anchor'
+  output: ''
+- hyper_edge_id: tick_9990
+  name: tick_9990
+  priority: 90000
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_has_component
+    entity: '@anchor'
+    component: has_dwindow
+    value: true
+  - type: entity_not_in_room
+    entity: dwindow
+    room: '@anchor'
+  operators:
+  - type: TRANSFER
+    entity: dwindow
+    to_container: '@anchor'
+  output: ''
+- hyper_edge_id: tick_9991
+  name: tick_9991
+  priority: 90000
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_has_component
+    entity: '@anchor'
+    component: has_crypt_door
+    value: true
+  - type: entity_not_in_room
+    entity: crypt_door
+    room: '@anchor'
+  operators:
+  - type: TRANSFER
+    entity: crypt_door
+    to_container: '@anchor'
+  output: ''
+- hyper_edge_id: tick_9992
+  name: tick_9992
+  priority: 90000
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_has_component
+    entity: '@anchor'
+    component: has_wiz_door
+    value: true
+  - type: entity_not_in_room
+    entity: wiz_door
+    room: '@anchor'
+  operators:
+  - type: TRANSFER
+    entity: wiz_door
+    to_container: '@anchor'
+  output: ''
+- hyper_edge_id: tick_9993
+  name: tick_9993
+  priority: 90000
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_has_component
+    entity: '@anchor'
+    component: has_global_menhir
+    value: true
+  - type: entity_not_in_room
+    entity: global_menhir
+    room: '@anchor'
+  operators:
+  - type: TRANSFER
+    entity: global_menhir
+    to_container: '@anchor'
+  output: ''
+- hyper_edge_id: tick_9994
+  name: tick_9994
+  priority: 90000
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_has_component
+    entity: '@anchor'
+    component: has_global_cerberus
+    value: true
+  - type: entity_not_in_room
+    entity: global_cerberus
+    room: '@anchor'
+  operators:
+  - type: TRANSFER
+    entity: global_cerberus
+    to_container: '@anchor'
+  output: ''
+- hyper_edge_id: tick_9995
+  name: tick_9995
+  priority: 90000
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_has_component
+    entity: '@anchor'
+    component: has_global_wizard_case
+    value: true
+  - type: entity_not_in_room
+    entity: global_wizard_case
+    room: '@anchor'
+  operators:
+  - type: TRANSFER
+    entity: global_wizard_case
+    to_container: '@anchor'
+  output: ''
+- hyper_edge_id: tick_9996
+  name: tick_9996
+  priority: 90000
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_has_component
+    entity: '@anchor'
+    component: has_well
+    value: true
+  - type: entity_not_in_room
+    entity: well
+    room: '@anchor'
+  operators:
+  - type: TRANSFER
+    entity: well
+    to_container: '@anchor'
+  output: ''
+- hyper_edge_id: tick_9997
+  name: tick_9997
+  priority: 90000
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_has_component
+    entity: '@anchor'
+    component: has_sewl
+    value: true
+  - type: entity_not_in_room
+    entity: sewl
+    room: '@anchor'
+  operators:
+  - type: TRANSFER
+    entity: sewl
+    to_container: '@anchor'
+  output: ''
+- hyper_edge_id: tick_9998
+  name: tick_9998
+  priority: 90000
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_has_component
+    entity: '@anchor'
+    component: has_swwl
+    value: true
+  - type: entity_not_in_room
+    entity: swwl
+    room: '@anchor'
+  operators:
+  - type: TRANSFER
+    entity: swwl
+    to_container: '@anchor'
+  output: ''
+- hyper_edge_id: tick_9999
+  name: tick_9999
+  priority: 90000
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_has_component
+    entity: '@anchor'
+    component: has_snwl
+    value: true
+  - type: entity_not_in_room
+    entity: snwl
+    room: '@anchor'
+  operators:
+  - type: TRANSFER
+    entity: snwl
+    to_container: '@anchor'
+  output: ''
+- hyper_edge_id: tick_10000
+  name: tick_10000
+  priority: 90000
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_has_component
+    entity: '@anchor'
+    component: has_sswl
+    value: true
+  - type: entity_not_in_room
+    entity: sswl
+    room: '@anchor'
+  operators:
+  - type: TRANSFER
+    entity: sswl
+    to_container: '@anchor'
+  output: ''
+- hyper_edge_id: tick_10001
+  name: tick_10001
+  priority: 90000
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_has_component
+    entity: '@anchor'
+    component: has_pdoor
+    value: true
+  - type: entity_not_in_room
+    entity: pdoor
+    room: '@anchor'
+  operators:
+  - type: TRANSFER
+    entity: pdoor
+    to_container: '@anchor'
+  output: ''
+- hyper_edge_id: tick_10002
+  name: tick_10002
+  priority: 90000
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_has_component
+    entity: '@anchor'
+    component: has_pwindow
+    value: true
+  - type: entity_not_in_room
+    entity: pwindow
+    room: '@anchor'
+  operators:
+  - type: TRANSFER
+    entity: pwindow
+    to_container: '@anchor'
+  output: ''
+- hyper_edge_id: tick_10003
+  name: tick_10003
+  priority: 90000
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_has_component
+    entity: '@anchor'
+    component: has_global_palantir
+    value: true
+  - type: entity_not_in_room
+    entity: global_palantir
+    room: '@anchor'
+  operators:
+  - type: TRANSFER
+    entity: global_palantir
+    to_container: '@anchor'
+  output: ''
+- hyper_edge_id: tick_10004
+  name: tick_10004
+  priority: 90000
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_has_component
+    entity: '@anchor'
+    component: has_crack
+    value: true
+  - type: entity_not_in_room
+    entity: crack
+    room: '@anchor'
+  operators:
+  - type: TRANSFER
+    entity: crack
+    to_container: '@anchor'
+  output: ''
+- hyper_edge_id: tick_10005
+  name: tick_10005
+  priority: 90000
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_has_component
+    entity: '@anchor'
+    component: has_mortar
+    value: true
+  - type: entity_not_in_room
+    entity: mortar
+    room: '@anchor'
+  operators:
+  - type: TRANSFER
+    entity: mortar
+    to_container: '@anchor'
+  output: ''
+- hyper_edge_id: tick_10006
+  name: tick_10006
+  priority: 90000
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_has_component
+    entity: '@anchor'
+    component: has_mouse_hole
+    value: true
+  - type: entity_not_in_room
+    entity: mouse_hole
+    room: '@anchor'
+  operators:
+  - type: TRANSFER
+    entity: mouse_hole
+    to_container: '@anchor'
+  output: ''
+- hyper_edge_id: tick_10007
+  name: tick_10007
+  priority: 90000
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_has_component
+    entity: '@anchor'
+    component: has_owl
+    value: true
+  - type: entity_not_in_room
+    entity: owl
+    room: '@anchor'
+  operators:
+  - type: TRANSFER
+    entity: owl
+    to_container: '@anchor'
+  output: ''
+- hyper_edge_id: tick_10008
+  name: tick_10008
+  priority: 90000
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_has_component
+    entity: '@anchor'
+    component: has_riddle
+    value: true
+  - type: entity_not_in_room
+    entity: riddle
+    room: '@anchor'
+  operators:
+  - type: TRANSFER
+    entity: riddle
+    to_container: '@anchor'
+  output: ''
+- hyper_edge_id: tick_10009
+  name: tick_10009
+  priority: 90000
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_has_component
+    entity: '@anchor'
+    component: has_stala
+    value: true
+  - type: entity_not_in_room
+    entity: stala
+    room: '@anchor'
+  operators:
+  - type: TRANSFER
+    entity: stala
+    to_container: '@anchor'
+  output: ''
+- hyper_edge_id: tick_10010
+  name: tick_10010
+  priority: 90000
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_has_component
+    entity: '@anchor'
+    component: has_tomb
+    value: true
+  - type: entity_not_in_room
+    entity: tomb
+    room: '@anchor'
+  operators:
+  - type: TRANSFER
+    entity: tomb
+    to_container: '@anchor'
+  output: ''
+- hyper_edge_id: tick_10011
+  name: tick_10011
+  priority: -90000
+  clique:
+    verb: '@tick'
+  operators:
+  - type: FLAG
+    flag: moves
+    add: 1
+  - type: FLAG
+    flag: quip
+    roll: 60
+  output: ''
+- hyper_edge_id: tick_10012
+  name: tick_10012
+  priority: 80000
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_in_room
+    entity: statuette
+    room: player
+  - type: flag_is_not_set
+    flag: took_statuette
+  operators:
+  - type: FLAG
+    flag: took_statuette
+    value: true
+  - type: FLAG
+    flag: score
+    add: 20
+  output: ''
+- hyper_edge_id: tick_10013
+  name: tick_10013
+  priority: 80000
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_in_room
+    entity: collar
+    room: player
+  - type: flag_is_not_set
+    flag: took_collar
+  operators:
+  - type: FLAG
+    flag: took_collar
+    value: true
+  - type: FLAG
+    flag: score
+    add: 15
+  output: ''
+- hyper_edge_id: tick_10014
+  name: tick_10014
+  priority: 80000
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_in_room
+    entity: palantir_4
+    room: player
+  - type: flag_is_not_set
+    flag: took_palantir_4
+  operators:
+  - type: FLAG
+    flag: took_palantir_4
+    value: true
+  - type: FLAG
+    flag: score
+    add: 30
+  output: ''
+- hyper_edge_id: tick_10015
+  name: tick_10015
+  priority: 80000
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_in_room
+    entity: palantir_3
+    room: player
+  - type: flag_is_not_set
+    flag: took_palantir_3
+  operators:
+  - type: FLAG
+    flag: took_palantir_3
+    value: true
+  - type: FLAG
+    flag: score
+    add: 20
+  output: ''
+- hyper_edge_id: tick_10016
+  name: tick_10016
+  priority: 80000
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_in_room
+    entity: crown
+    room: player
+  - type: flag_is_not_set
+    flag: took_crown
+  operators:
+  - type: FLAG
+    flag: took_crown
+    value: true
+  - type: FLAG
+    flag: score
+    add: 20
+  output: ''
+- hyper_edge_id: tick_10017
+  name: tick_10017
+  priority: 80000
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_in_room
+    entity: palantir_1
+    room: player
+  - type: flag_is_not_set
+    flag: took_palantir_1
+  operators:
+  - type: FLAG
+    flag: took_palantir_1
+    value: true
+  - type: FLAG
+    flag: score
+    add: 20
+  output: ''
+- hyper_edge_id: tick_10018
+  name: tick_10018
+  priority: 80000
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_in_room
+    entity: violin
+    room: player
+  - type: flag_is_not_set
+    flag: took_violin
+  operators:
+  - type: FLAG
+    flag: took_violin
+    value: true
+  - type: FLAG
+    flag: score
+    add: 20
+  output: ''
+- hyper_edge_id: tick_10019
+  name: tick_10019
+  priority: 80000
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_in_room
+    entity: pearl
+    room: player
+  - type: flag_is_not_set
+    flag: took_pearl
+  operators:
+  - type: FLAG
+    flag: took_pearl
+    value: true
+  - type: FLAG
+    flag: score
+    add: 15
+  output: ''
+- hyper_edge_id: tick_10020
+  name: tick_10020
+  priority: 80000
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_in_room
+    entity: coin
+    room: player
+  - type: flag_is_not_set
+    flag: took_coin
+  operators:
+  - type: FLAG
+    flag: took_coin
+    value: true
+  - type: FLAG
+    flag: score
+    add: 20
+  output: ''
+- hyper_edge_id: tick_10021
+  name: tick_10021
+  priority: 80000
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_in_room
+    entity: stamp
+    room: player
+  - type: flag_is_not_set
+    flag: took_stamp
+  operators:
+  - type: FLAG
+    flag: took_stamp
+    value: true
+  - type: FLAG
+    flag: score
+    add: 10
+  output: ''
+- hyper_edge_id: tick_10022
+  name: tick_10022
+  priority: 80000
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_in_room
+    entity: ruby
+    room: player
+  - type: flag_is_not_set
+    flag: took_ruby
+  operators:
+  - type: FLAG
+    flag: took_ruby
+    value: true
+  - type: FLAG
+    flag: score
+    add: 15
+  output: ''
+- hyper_edge_id: tick_10023
+  name: tick_10023
+  priority: 80000
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_in_room
+    entity: candy
+    room: player
+  - type: flag_is_not_set
+    flag: took_candy
+  operators:
+  - type: FLAG
+    flag: took_candy
+    value: true
+  - type: FLAG
+    flag: score
+    add: 15
+  output: ''
+- hyper_edge_id: tick_10024
+  name: tick_10024
+  priority: 80000
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_in_room
+    entity: bills
+    room: player
+  - type: flag_is_not_set
+    flag: took_bills
+  operators:
+  - type: FLAG
+    flag: took_bills
+    value: true
+  - type: FLAG
+    flag: score
+    add: 25
+  output: ''
+- hyper_edge_id: tick_10025
+  name: tick_10025
+  priority: 80000
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_in_room
+    entity: portrait
+    room: player
+  - type: flag_is_not_set
+    flag: took_portrait
+  operators:
+  - type: FLAG
+    flag: took_portrait
+    value: true
+  - type: FLAG
+    flag: score
+    add: 20
+  output: ''
+- hyper_edge_id: tick_10026
+  name: tick_10026
+  priority: 80000
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_in_room
+    entity: palantir_2
+    room: player
+  - type: flag_is_not_set
+    flag: took_palantir_2
+  operators:
+  - type: FLAG
+    flag: took_palantir_2
+    value: true
+  - type: FLAG
+    flag: score
+    add: 20
+  output: ''
+- hyper_edge_id: tick_10027
+  name: tick_10027
+  priority: 80000
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_in_room
+    entity: gold_key
+    room: player
+  - type: flag_is_not_set
+    flag: took_gold_key
+  operators:
+  - type: FLAG
+    flag: took_gold_key
+    value: true
+  - type: FLAG
+    flag: score
+    add: 15
+  output: ''
+- hyper_edge_id: tick_10028
+  name: tick_10028
+  priority: 80000
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_in_room
+    entity: wand
+    room: player
+  - type: flag_is_not_set
+    flag: took_wand
+  operators:
+  - type: FLAG
+    flag: took_wand
+    value: true
+  - type: FLAG
+    flag: score
+    add: 30
+  output: ''
+- hyper_edge_id: tick_10029
+  name: tick_10029
+  priority: 80000
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_in_room
+    entity: player
+    room: cerberus_room
+  - type: flag_is_not_set
+    flag: been_cerberus_room
+  operators:
+  - type: FLAG
+    flag: been_cerberus_room
+    value: true
+  - type: FLAG
+    flag: score
+    add: 10
+  output: ''
+- hyper_edge_id: tick_10030
+  name: tick_10030
+  priority: 80000
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_in_room
+    entity: player
+    room: crypt_anteroom
+  - type: flag_is_not_set
+    flag: been_crypt_anteroom
+  operators:
+  - type: FLAG
+    flag: been_crypt_anteroom
+    value: true
+  - type: FLAG
+    flag: score
+    add: 3
+  output: ''
+- hyper_edge_id: tick_10031
+  name: tick_10031
+  priority: 80000
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_in_room
+    entity: player
+    room: crypt_room
+  - type: flag_is_not_set
+    flag: been_crypt_room
+  operators:
+  - type: FLAG
+    flag: been_crypt_room
+    value: true
+  - type: FLAG
+    flag: score
+    add: 2
+  output: ''
+- hyper_edge_id: tick_10032
+  name: tick_10032
+  priority: 80000
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_in_room
+    entity: player
+    room: wizards_workshop
+  - type: flag_is_not_set
+    flag: been_wizards_workshop
+  operators:
+  - type: FLAG
+    flag: been_wizards_workshop
+    value: true
+  - type: FLAG
+    flag: score
+    add: 10
+  output: ''
+- hyper_edge_id: tick_10033
+  name: tick_10033
+  priority: 80000
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_in_room
+    entity: player
+    room: well_top
+  - type: flag_is_not_set
+    flag: been_well_top
+  operators:
+  - type: FLAG
+    flag: been_well_top
+    value: true
+  - type: FLAG
+    flag: score
+    add: 10
+  output: ''
+- hyper_edge_id: score_10034
+  name: score_10034
+  priority: 0
+  clique:
+    subject: player
+    verb: score
+    target: '@none'
+  when:
+  - type: flag_compare
+    flag: score
+    op: gte
+    value: 0
+  - type: flag_compare
+    flag: moves
+    op: ne
+    value: 1
+  output: |-
+    Your score would be {flag:score} (total of 400 points), in {flag:moves} moves.
+    This score gives you the rank of Beginner.
+  time_passes: false
+- hyper_edge_id: score_10035
+  name: score_10035
+  priority: 0
+  clique:
+    subject: player
+    verb: score
+    target: '@none'
+  when:
+  - type: flag_compare
+    flag: score
+    op: gte
+    value: 0
+  - type: flag_compare
+    flag: moves
+    op: eq
+    value: 1
+  output: |-
+    Your score would be {flag:score} (total of 400 points), in {flag:moves} move.
+    This score gives you the rank of Beginner.
+  time_passes: false
+- hyper_edge_id: score_10036
+  name: score_10036
+  priority: 41
+  clique:
+    subject: player
+    verb: score
+    target: '@none'
+  when:
+  - type: flag_compare
+    flag: score
+    op: gte
+    value: 41
+  - type: flag_compare
+    flag: moves
+    op: ne
+    value: 1
+  output: |-
+    Your score would be {flag:score} (total of 400 points), in {flag:moves} moves.
+    This score gives you the rank of Amateur Adventurer.
+  time_passes: false
+- hyper_edge_id: score_10037
+  name: score_10037
+  priority: 41
+  clique:
+    subject: player
+    verb: score
+    target: '@none'
+  when:
+  - type: flag_compare
+    flag: score
+    op: gte
+    value: 41
+  - type: flag_compare
+    flag: moves
+    op: eq
+    value: 1
+  output: |-
+    Your score would be {flag:score} (total of 400 points), in {flag:moves} move.
+    This score gives you the rank of Amateur Adventurer.
+  time_passes: false
+- hyper_edge_id: score_10038
+  name: score_10038
+  priority: 81
+  clique:
+    subject: player
+    verb: score
+    target: '@none'
+  when:
+  - type: flag_compare
+    flag: score
+    op: gte
+    value: 81
+  - type: flag_compare
+    flag: moves
+    op: ne
+    value: 1
+  output: |-
+    Your score would be {flag:score} (total of 400 points), in {flag:moves} moves.
+    This score gives you the rank of Novice Adventurer.
+  time_passes: false
+- hyper_edge_id: score_10039
+  name: score_10039
+  priority: 81
+  clique:
+    subject: player
+    verb: score
+    target: '@none'
+  when:
+  - type: flag_compare
+    flag: score
+    op: gte
+    value: 81
+  - type: flag_compare
+    flag: moves
+    op: eq
+    value: 1
+  output: |-
+    Your score would be {flag:score} (total of 400 points), in {flag:moves} move.
+    This score gives you the rank of Novice Adventurer.
+  time_passes: false
+- hyper_edge_id: score_10040
+  name: score_10040
+  priority: 161
+  clique:
+    subject: player
+    verb: score
+    target: '@none'
+  when:
+  - type: flag_compare
+    flag: score
+    op: gte
+    value: 161
+  - type: flag_compare
+    flag: moves
+    op: ne
+    value: 1
+  output: |-
+    Your score would be {flag:score} (total of 400 points), in {flag:moves} moves.
+    This score gives you the rank of Junior Adventurer.
+  time_passes: false
+- hyper_edge_id: score_10041
+  name: score_10041
+  priority: 161
+  clique:
+    subject: player
+    verb: score
+    target: '@none'
+  when:
+  - type: flag_compare
+    flag: score
+    op: gte
+    value: 161
+  - type: flag_compare
+    flag: moves
+    op: eq
+    value: 1
+  output: |-
+    Your score would be {flag:score} (total of 400 points), in {flag:moves} move.
+    This score gives you the rank of Junior Adventurer.
+  time_passes: false
+- hyper_edge_id: score_10042
+  name: score_10042
+  priority: 241
+  clique:
+    subject: player
+    verb: score
+    target: '@none'
+  when:
+  - type: flag_compare
+    flag: score
+    op: gte
+    value: 241
+  - type: flag_compare
+    flag: moves
+    op: ne
+    value: 1
+  output: |-
+    Your score would be {flag:score} (total of 400 points), in {flag:moves} moves.
+    This score gives you the rank of Adventurer.
+  time_passes: false
+- hyper_edge_id: score_10043
+  name: score_10043
+  priority: 241
+  clique:
+    subject: player
+    verb: score
+    target: '@none'
+  when:
+  - type: flag_compare
+    flag: score
+    op: gte
+    value: 241
+  - type: flag_compare
+    flag: moves
+    op: eq
+    value: 1
+  output: |-
+    Your score would be {flag:score} (total of 400 points), in {flag:moves} move.
+    This score gives you the rank of Adventurer.
+  time_passes: false
+- hyper_edge_id: score_10044
+  name: score_10044
+  priority: 321
+  clique:
+    subject: player
+    verb: score
+    target: '@none'
+  when:
+  - type: flag_compare
+    flag: score
+    op: gte
+    value: 321
+  - type: flag_compare
+    flag: moves
+    op: ne
+    value: 1
+  output: |-
+    Your score would be {flag:score} (total of 400 points), in {flag:moves} moves.
+    This score gives you the rank of Master.
+  time_passes: false
+- hyper_edge_id: score_10045
+  name: score_10045
+  priority: 321
+  clique:
+    subject: player
+    verb: score
+    target: '@none'
+  when:
+  - type: flag_compare
+    flag: score
+    op: gte
+    value: 321
+  - type: flag_compare
+    flag: moves
+    op: eq
+    value: 1
+  output: |-
+    Your score would be {flag:score} (total of 400 points), in {flag:moves} move.
+    This score gives you the rank of Master.
+  time_passes: false
+- hyper_edge_id: score_10046
+  name: score_10046
+  priority: 361
+  clique:
+    subject: player
+    verb: score
+    target: '@none'
+  when:
+  - type: flag_compare
+    flag: score
+    op: gte
+    value: 361
+  - type: flag_compare
+    flag: moves
+    op: ne
+    value: 1
+  output: |-
+    Your score would be {flag:score} (total of 400 points), in {flag:moves} moves.
+    This score gives you the rank of Wizard.
+  time_passes: false
+- hyper_edge_id: score_10047
+  name: score_10047
+  priority: 361
+  clique:
+    subject: player
+    verb: score
+    target: '@none'
+  when:
+  - type: flag_compare
+    flag: score
+    op: gte
+    value: 361
+  - type: flag_compare
+    flag: moves
+    op: eq
+    value: 1
+  output: |-
+    Your score would be {flag:score} (total of 400 points), in {flag:moves} move.
+    This score gives you the rank of Wizard.
+  time_passes: false
+- hyper_edge_id: score_10048
+  name: score_10048
+  priority: 400
+  clique:
+    subject: player
+    verb: score
+    target: '@none'
+  when:
+  - type: flag_compare
+    flag: score
+    op: gte
+    value: 400
+  - type: flag_compare
+    flag: moves
+    op: ne
+    value: 1
+  output: |-
+    Your score would be {flag:score} (total of 400 points), in {flag:moves} moves.
+    This score gives you the rank of Master Adventurer, but somehow you don't feel done.
+  time_passes: false
+- hyper_edge_id: score_10049
+  name: score_10049
+  priority: 400
+  clique:
+    subject: player
+    verb: score
+    target: '@none'
+  when:
+  - type: flag_compare
+    flag: score
+    op: gte
+    value: 400
+  - type: flag_compare
+    flag: moves
+    op: eq
+    value: 1
+  output: |-
+    Your score would be {flag:score} (total of 400 points), in {flag:moves} move.
+    This score gives you the rank of Master Adventurer, but somehow you don't feel done.
+  time_passes: false
+- hyper_edge_id: any_10050
+  name: any_10050
+  priority: -9
+  clique:
+    subject: player
+    verb: '@any'
+    target: '@absent'
+  output: You can't see any {said_target} here!
+- hyper_edge_id: inventory_10051
+  name: inventory_10051
+  priority: 30
+  clique:
+    subject: player
+    verb: inventory
+    target: '@absent'
+  when:
+  - type: is_dark
+    room: '@anchor'
+  output: It's too dark to see!
+  time_passes: false
+- hyper_edge_id: inventory_10052
+  name: inventory_10052
+  priority: 130
+  clique:
+    subject: player
+    verb: inventory
+    target: '*'
+    context: '@absent'
+  output: You can't see any {said_context} here!
+- hyper_edge_id: inventory_10053
+  name: inventory_10053
+  priority: 130
+  clique:
+    subject: player
+    verb: inventory
+    target: '*'
+    instrument: '@absent'
+  output: You can't see any {said_instrument} here!
+- hyper_edge_id: take_10054
+  name: take_10054
+  priority: 30
+  clique:
+    subject: player
+    verb: take
+    target: '@absent'
+  when:
+  - type: is_dark
+    room: '@anchor'
+  output: It's too dark to see!
+  time_passes: false
+- hyper_edge_id: take_10055
+  name: take_10055
+  priority: 130
+  clique:
+    subject: player
+    verb: take
+    target: '*'
+    context: '@absent'
+  output: You can't see any {said_context} here!
+- hyper_edge_id: take_10056
+  name: take_10056
+  priority: 130
+  clique:
+    subject: player
+    verb: take
+    target: '*'
+    instrument: '@absent'
+  output: You can't see any {said_instrument} here!
+- hyper_edge_id: drop_10057
+  name: drop_10057
+  priority: 30
+  clique:
+    subject: player
+    verb: drop
+    target: '@absent'
+  when:
+  - type: is_dark
+    room: '@anchor'
+  output: It's too dark to see!
+  time_passes: false
+- hyper_edge_id: drop_10058
+  name: drop_10058
+  priority: 130
+  clique:
+    subject: player
+    verb: drop
+    target: '*'
+    context: '@absent'
+  output: You can't see any {said_context} here!
+- hyper_edge_id: drop_10059
+  name: drop_10059
+  priority: 130
+  clique:
+    subject: player
+    verb: drop
+    target: '*'
+    instrument: '@absent'
+  output: You can't see any {said_instrument} here!
+- hyper_edge_id: put_10060
+  name: put_10060
+  priority: 30
+  clique:
+    subject: player
+    verb: put
+    target: '@absent'
+  when:
+  - type: is_dark
+    room: '@anchor'
+  output: It's too dark to see!
+  time_passes: false
+- hyper_edge_id: put_10061
+  name: put_10061
+  priority: 130
+  clique:
+    subject: player
+    verb: put
+    target: '*'
+    context: '@absent'
+  output: You can't see any {said_context} here!
+- hyper_edge_id: put_10062
+  name: put_10062
+  priority: 130
+  clique:
+    subject: player
+    verb: put
+    target: '*'
+    instrument: '@absent'
+  output: You can't see any {said_instrument} here!
+- hyper_edge_id: open_10063
+  name: open_10063
+  priority: 30
+  clique:
+    subject: player
+    verb: open
+    target: '@absent'
+  when:
+  - type: is_dark
+    room: '@anchor'
+  output: It's too dark to see!
+  time_passes: false
+- hyper_edge_id: open_10064
+  name: open_10064
+  priority: 130
+  clique:
+    subject: player
+    verb: open
+    target: '*'
+    context: '@absent'
+  output: You can't see any {said_context} here!
+- hyper_edge_id: open_10065
+  name: open_10065
+  priority: 130
+  clique:
+    subject: player
+    verb: open
+    target: '*'
+    instrument: '@absent'
+  output: You can't see any {said_instrument} here!
+- hyper_edge_id: close_10066
+  name: close_10066
+  priority: 30
+  clique:
+    subject: player
+    verb: close
+    target: '@absent'
+  when:
+  - type: is_dark
+    room: '@anchor'
+  output: It's too dark to see!
+  time_passes: false
+- hyper_edge_id: close_10067
+  name: close_10067
+  priority: 130
+  clique:
+    subject: player
+    verb: close
+    target: '*'
+    context: '@absent'
+  output: You can't see any {said_context} here!
+- hyper_edge_id: close_10068
+  name: close_10068
+  priority: 130
+  clique:
+    subject: player
+    verb: close
+    target: '*'
+    instrument: '@absent'
+  output: You can't see any {said_instrument} here!
+- hyper_edge_id: read_10069
+  name: read_10069
+  priority: 30
+  clique:
+    subject: player
+    verb: read
+    target: '@absent'
+  when:
+  - type: is_dark
+    room: '@anchor'
+  output: It's too dark to see!
+  time_passes: false
+- hyper_edge_id: read_10070
+  name: read_10070
+  priority: 130
+  clique:
+    subject: player
+    verb: read
+    target: '*'
+    context: '@absent'
+  output: You can't see any {said_context} here!
+- hyper_edge_id: read_10071
+  name: read_10071
+  priority: 130
+  clique:
+    subject: player
+    verb: read
+    target: '*'
+    instrument: '@absent'
+  output: You can't see any {said_instrument} here!
+- hyper_edge_id: examine_10072
+  name: examine_10072
+  priority: 30
+  clique:
+    subject: player
+    verb: examine
+    target: '@absent'
+  when:
+  - type: is_dark
+    room: '@anchor'
+  output: It's too dark to see!
+  time_passes: false
+- hyper_edge_id: examine_10073
+  name: examine_10073
+  priority: 130
+  clique:
+    subject: player
+    verb: examine
+    target: '*'
+    context: '@absent'
+  output: You can't see any {said_context} here!
+- hyper_edge_id: examine_10074
+  name: examine_10074
+  priority: 130
+  clique:
+    subject: player
+    verb: examine
+    target: '*'
+    instrument: '@absent'
+  output: You can't see any {said_instrument} here!
+- hyper_edge_id: move_10075
+  name: move_10075
+  priority: 30
+  clique:
+    subject: player
+    verb: move
+    target: '@absent'
+  when:
+  - type: is_dark
+    room: '@anchor'
+  output: It's too dark to see!
+  time_passes: false
+- hyper_edge_id: move_10076
+  name: move_10076
+  priority: 130
+  clique:
+    subject: player
+    verb: move
+    target: '*'
+    context: '@absent'
+  output: You can't see any {said_context} here!
+- hyper_edge_id: move_10077
+  name: move_10077
+  priority: 130
+  clique:
+    subject: player
+    verb: move
+    target: '*'
+    instrument: '@absent'
+  output: You can't see any {said_instrument} here!
+- hyper_edge_id: climb_10078
+  name: climb_10078
+  priority: 30
+  clique:
+    subject: player
+    verb: climb
+    target: '@absent'
+  when:
+  - type: is_dark
+    room: '@anchor'
+  output: It's too dark to see!
+  time_passes: false
+- hyper_edge_id: climb_10079
+  name: climb_10079
+  priority: 130
+  clique:
+    subject: player
+    verb: climb
+    target: '*'
+    context: '@absent'
+  output: You can't see any {said_context} here!
+- hyper_edge_id: climb_10080
+  name: climb_10080
+  priority: 130
+  clique:
+    subject: player
+    verb: climb
+    target: '*'
+    instrument: '@absent'
+  output: You can't see any {said_instrument} here!
+- hyper_edge_id: jump_10081
+  name: jump_10081
+  priority: 30
+  clique:
+    subject: player
+    verb: jump
+    target: '@absent'
+  when:
+  - type: is_dark
+    room: '@anchor'
+  output: It's too dark to see!
+  time_passes: false
+- hyper_edge_id: jump_10082
+  name: jump_10082
+  priority: 130
+  clique:
+    subject: player
+    verb: jump
+    target: '*'
+    context: '@absent'
+  output: You can't see any {said_context} here!
+- hyper_edge_id: jump_10083
+  name: jump_10083
+  priority: 130
+  clique:
+    subject: player
+    verb: jump
+    target: '*'
+    instrument: '@absent'
+  output: You can't see any {said_instrument} here!
+- hyper_edge_id: count_10084
+  name: count_10084
+  priority: 30
+  clique:
+    subject: player
+    verb: count
+    target: '@absent'
+  when:
+  - type: is_dark
+    room: '@anchor'
+  output: It's too dark to see!
+  time_passes: false
+- hyper_edge_id: count_10085
+  name: count_10085
+  priority: 130
+  clique:
+    subject: player
+    verb: count
+    target: '*'
+    context: '@absent'
+  output: You can't see any {said_context} here!
+- hyper_edge_id: count_10086
+  name: count_10086
+  priority: 130
+  clique:
+    subject: player
+    verb: count
+    target: '*'
+    instrument: '@absent'
+  output: You can't see any {said_instrument} here!
+- hyper_edge_id: listen_10087
+  name: listen_10087
+  priority: 30
+  clique:
+    subject: player
+    verb: listen
+    target: '@absent'
+  when:
+  - type: is_dark
+    room: '@anchor'
+  output: It's too dark to see!
+  time_passes: false
+- hyper_edge_id: listen_10088
+  name: listen_10088
+  priority: 130
+  clique:
+    subject: player
+    verb: listen
+    target: '*'
+    context: '@absent'
+  output: You can't see any {said_context} here!
+- hyper_edge_id: listen_10089
+  name: listen_10089
+  priority: 130
+  clique:
+    subject: player
+    verb: listen
+    target: '*'
+    instrument: '@absent'
+  output: You can't see any {said_instrument} here!
+- hyper_edge_id: look_under_10090
+  name: look_under_10090
+  priority: 30
+  clique:
+    subject: player
+    verb: look under
+    target: '@absent'
+  when:
+  - type: is_dark
+    room: '@anchor'
+  output: It's too dark to see!
+  time_passes: false
+- hyper_edge_id: look_under_10091
+  name: look_under_10091
+  priority: 130
+  clique:
+    subject: player
+    verb: look under
+    target: '*'
+    context: '@absent'
+  output: You can't see any {said_context} here!
+- hyper_edge_id: look_under_10092
+  name: look_under_10092
+  priority: 130
+  clique:
+    subject: player
+    verb: look under
+    target: '*'
+    instrument: '@absent'
+  output: You can't see any {said_instrument} here!
+- hyper_edge_id: score_10093
+  name: score_10093
+  priority: 30
+  clique:
+    subject: player
+    verb: score
+    target: '@absent'
+  when:
+  - type: is_dark
+    room: '@anchor'
+  output: It's too dark to see!
+  time_passes: false
+- hyper_edge_id: score_10094
+  name: score_10094
+  priority: 130
+  clique:
+    subject: player
+    verb: score
+    target: '*'
+    context: '@absent'
+  output: You can't see any {said_context} here!
+- hyper_edge_id: score_10095
+  name: score_10095
+  priority: 130
+  clique:
+    subject: player
+    verb: score
+    target: '*'
+    instrument: '@absent'
+  output: You can't see any {said_instrument} here!
+- hyper_edge_id: wait_10096
+  name: wait_10096
+  priority: 30
+  clique:
+    subject: player
+    verb: wait
+    target: '@absent'
+  when:
+  - type: is_dark
+    room: '@anchor'
+  output: It's too dark to see!
+  time_passes: false
+- hyper_edge_id: wait_10097
+  name: wait_10097
+  priority: 130
+  clique:
+    subject: player
+    verb: wait
+    target: '*'
+    context: '@absent'
+  output: You can't see any {said_context} here!
+- hyper_edge_id: wait_10098
+  name: wait_10098
+  priority: 130
+  clique:
+    subject: player
+    verb: wait
+    target: '*'
+    instrument: '@absent'
+  output: You can't see any {said_instrument} here!
+- hyper_edge_id: xyzzy_10099
+  name: xyzzy_10099
+  priority: 30
+  clique:
+    subject: player
+    verb: xyzzy
+    target: '@absent'
+  when:
+  - type: is_dark
+    room: '@anchor'
+  output: It's too dark to see!
+  time_passes: false
+- hyper_edge_id: xyzzy_10100
+  name: xyzzy_10100
+  priority: 130
+  clique:
+    subject: player
+    verb: xyzzy
+    target: '*'
+    context: '@absent'
+  output: You can't see any {said_context} here!
+- hyper_edge_id: xyzzy_10101
+  name: xyzzy_10101
+  priority: 130
+  clique:
+    subject: player
+    verb: xyzzy
+    target: '*'
+    instrument: '@absent'
+  output: You can't see any {said_instrument} here!
+- hyper_edge_id: eat_10102
+  name: eat_10102
+  priority: 30
+  clique:
+    subject: player
+    verb: eat
+    target: '@absent'
+  when:
+  - type: is_dark
+    room: '@anchor'
+  output: It's too dark to see!
+  time_passes: false
+- hyper_edge_id: eat_10103
+  name: eat_10103
+  priority: 130
+  clique:
+    subject: player
+    verb: eat
+    target: '*'
+    context: '@absent'
+  output: You can't see any {said_context} here!
+- hyper_edge_id: eat_10104
+  name: eat_10104
+  priority: 130
+  clique:
+    subject: player
+    verb: eat
+    target: '*'
+    instrument: '@absent'
+  output: You can't see any {said_instrument} here!
+- hyper_edge_id: attack_10105
+  name: attack_10105
+  priority: 30
+  clique:
+    subject: player
+    verb: attack
+    target: '@absent'
+  when:
+  - type: is_dark
+    room: '@anchor'
+  output: It's too dark to see!
+  time_passes: false
+- hyper_edge_id: attack_10106
+  name: attack_10106
+  priority: 130
+  clique:
+    subject: player
+    verb: attack
+    target: '*'
+    context: '@absent'
+  output: You can't see any {said_context} here!
+- hyper_edge_id: attack_10107
+  name: attack_10107
+  priority: 130
+  clique:
+    subject: player
+    verb: attack
+    target: '*'
+    instrument: '@absent'
+  output: You can't see any {said_instrument} here!
+- hyper_edge_id: give_10108
+  name: give_10108
+  priority: 30
+  clique:
+    subject: player
+    verb: give
+    target: '@absent'
+  when:
+  - type: is_dark
+    room: '@anchor'
+  output: It's too dark to see!
+  time_passes: false
+- hyper_edge_id: give_10109
+  name: give_10109
+  priority: 130
+  clique:
+    subject: player
+    verb: give
+    target: '*'
+    context: '@absent'
+  output: You can't see any {said_context} here!
+- hyper_edge_id: give_10110
+  name: give_10110
+  priority: 130
+  clique:
+    subject: player
+    verb: give
+    target: '*'
+    instrument: '@absent'
+  output: You can't see any {said_instrument} here!
+- hyper_edge_id: throw_10111
+  name: throw_10111
+  priority: 30
+  clique:
+    subject: player
+    verb: throw
+    target: '@absent'
+  when:
+  - type: is_dark
+    room: '@anchor'
+  output: It's too dark to see!
+  time_passes: false
+- hyper_edge_id: throw_10112
+  name: throw_10112
+  priority: 130
+  clique:
+    subject: player
+    verb: throw
+    target: '*'
+    context: '@absent'
+  output: You can't see any {said_context} here!
+- hyper_edge_id: throw_10113
+  name: throw_10113
+  priority: 130
+  clique:
+    subject: player
+    verb: throw
+    target: '*'
+    instrument: '@absent'
+  output: You can't see any {said_instrument} here!
+- hyper_edge_id: talk_10114
+  name: talk_10114
+  priority: 30
+  clique:
+    subject: player
+    verb: talk
+    target: '@absent'
+  when:
+  - type: is_dark
+    room: '@anchor'
+  output: It's too dark to see!
+  time_passes: false
+- hyper_edge_id: talk_10115
+  name: talk_10115
+  priority: 130
+  clique:
+    subject: player
+    verb: talk
+    target: '*'
+    context: '@absent'
+  output: You can't see any {said_context} here!
+- hyper_edge_id: talk_10116
+  name: talk_10116
+  priority: 130
+  clique:
+    subject: player
+    verb: talk
+    target: '*'
+    instrument: '@absent'
+  output: You can't see any {said_instrument} here!
+- hyper_edge_id: hello_10117
+  name: hello_10117
+  priority: 30
+  clique:
+    subject: player
+    verb: hello
+    target: '@absent'
+  when:
+  - type: is_dark
+    room: '@anchor'
+  output: It's too dark to see!
+  time_passes: false
+- hyper_edge_id: hello_10118
+  name: hello_10118
+  priority: 130
+  clique:
+    subject: player
+    verb: hello
+    target: '*'
+    context: '@absent'
+  output: You can't see any {said_context} here!
+- hyper_edge_id: hello_10119
+  name: hello_10119
+  priority: 130
+  clique:
+    subject: player
+    verb: hello
+    target: '*'
+    instrument: '@absent'
+  output: You can't see any {said_instrument} here!
+- hyper_edge_id: unlock_10120
+  name: unlock_10120
+  priority: 30
+  clique:
+    subject: player
+    verb: unlock
+    target: '@absent'
+  when:
+  - type: is_dark
+    room: '@anchor'
+  output: It's too dark to see!
+  time_passes: false
+- hyper_edge_id: unlock_10121
+  name: unlock_10121
+  priority: 130
+  clique:
+    subject: player
+    verb: unlock
+    target: '*'
+    context: '@absent'
+  output: You can't see any {said_context} here!
+- hyper_edge_id: unlock_10122
+  name: unlock_10122
+  priority: 130
+  clique:
+    subject: player
+    verb: unlock
+    target: '*'
+    instrument: '@absent'
+  output: You can't see any {said_instrument} here!
+- hyper_edge_id: lock_10123
+  name: lock_10123
+  priority: 30
+  clique:
+    subject: player
+    verb: lock
+    target: '@absent'
+  when:
+  - type: is_dark
+    room: '@anchor'
+  output: It's too dark to see!
+  time_passes: false
+- hyper_edge_id: lock_10124
+  name: lock_10124
+  priority: 130
+  clique:
+    subject: player
+    verb: lock
+    target: '*'
+    context: '@absent'
+  output: You can't see any {said_context} here!
+- hyper_edge_id: lock_10125
+  name: lock_10125
+  priority: 130
+  clique:
+    subject: player
+    verb: lock
+    target: '*'
+    instrument: '@absent'
+  output: You can't see any {said_instrument} here!
+- hyper_edge_id: diagnose_10126
+  name: diagnose_10126
+  priority: 30
+  clique:
+    subject: player
+    verb: diagnose
+    target: '@absent'
+  when:
+  - type: is_dark
+    room: '@anchor'
+  output: It's too dark to see!
+  time_passes: false
+- hyper_edge_id: diagnose_10127
+  name: diagnose_10127
+  priority: 130
+  clique:
+    subject: player
+    verb: diagnose
+    target: '*'
+    context: '@absent'
+  output: You can't see any {said_context} here!
+- hyper_edge_id: diagnose_10128
+  name: diagnose_10128
+  priority: 130
+  clique:
+    subject: player
+    verb: diagnose
+    target: '*'
+    instrument: '@absent'
+  output: You can't see any {said_instrument} here!
+- hyper_edge_id: odysseus_10129
+  name: odysseus_10129
+  priority: 30
+  clique:
+    subject: player
+    verb: odysseus
+    target: '@absent'
+  when:
+  - type: is_dark
+    room: '@anchor'
+  output: It's too dark to see!
+  time_passes: false
+- hyper_edge_id: odysseus_10130
+  name: odysseus_10130
+  priority: 130
+  clique:
+    subject: player
+    verb: odysseus
+    target: '*'
+    context: '@absent'
+  output: You can't see any {said_context} here!
+- hyper_edge_id: odysseus_10131
+  name: odysseus_10131
+  priority: 130
+  clique:
+    subject: player
+    verb: odysseus
+    target: '*'
+    instrument: '@absent'
+  output: You can't see any {said_instrument} here!
+- hyper_edge_id: kiss_10132
+  name: kiss_10132
+  priority: 30
+  clique:
+    subject: player
+    verb: kiss
+    target: '@absent'
+  when:
+  - type: is_dark
+    room: '@anchor'
+  output: It's too dark to see!
+  time_passes: false
+- hyper_edge_id: kiss_10133
+  name: kiss_10133
+  priority: 130
+  clique:
+    subject: player
+    verb: kiss
+    target: '*'
+    context: '@absent'
+  output: You can't see any {said_context} here!
+- hyper_edge_id: kiss_10134
+  name: kiss_10134
+  priority: 130
+  clique:
+    subject: player
+    verb: kiss
+    target: '*'
+    instrument: '@absent'
+  output: You can't see any {said_instrument} here!
+- hyper_edge_id: kick_10135
+  name: kick_10135
+  priority: 30
+  clique:
+    subject: player
+    verb: kick
+    target: '@absent'
+  when:
+  - type: is_dark
+    room: '@anchor'
+  output: It's too dark to see!
+  time_passes: false
+- hyper_edge_id: kick_10136
+  name: kick_10136
+  priority: 130
+  clique:
+    subject: player
+    verb: kick
+    target: '*'
+    context: '@absent'
+  output: You can't see any {said_context} here!
+- hyper_edge_id: kick_10137
+  name: kick_10137
+  priority: 130
+  clique:
+    subject: player
+    verb: kick
+    target: '*'
+    instrument: '@absent'
+  output: You can't see any {said_instrument} here!
+- hyper_edge_id: push_10138
+  name: push_10138
+  priority: 30
+  clique:
+    subject: player
+    verb: push
+    target: '@absent'
+  when:
+  - type: is_dark
+    room: '@anchor'
+  output: It's too dark to see!
+  time_passes: false
+- hyper_edge_id: push_10139
+  name: push_10139
+  priority: 130
+  clique:
+    subject: player
+    verb: push
+    target: '*'
+    context: '@absent'
+  output: You can't see any {said_context} here!
+- hyper_edge_id: push_10140
+  name: push_10140
+  priority: 130
+  clique:
+    subject: player
+    verb: push
+    target: '*'
+    instrument: '@absent'
+  output: You can't see any {said_instrument} here!
+- hyper_edge_id: wave_10141
+  name: wave_10141
+  priority: 30
+  clique:
+    subject: player
+    verb: wave
+    target: '@absent'
+  when:
+  - type: is_dark
+    room: '@anchor'
+  output: It's too dark to see!
+  time_passes: false
+- hyper_edge_id: wave_10142
+  name: wave_10142
+  priority: 130
+  clique:
+    subject: player
+    verb: wave
+    target: '*'
+    context: '@absent'
+  output: You can't see any {said_context} here!
+- hyper_edge_id: wave_10143
+  name: wave_10143
+  priority: 130
+  clique:
+    subject: player
+    verb: wave
+    target: '*'
+    instrument: '@absent'
+  output: You can't see any {said_instrument} here!
+- hyper_edge_id: raise_10144
+  name: raise_10144
+  priority: 30
+  clique:
+    subject: player
+    verb: raise
+    target: '@absent'
+  when:
+  - type: is_dark
+    room: '@anchor'
+  output: It's too dark to see!
+  time_passes: false
+- hyper_edge_id: raise_10145
+  name: raise_10145
+  priority: 130
+  clique:
+    subject: player
+    verb: raise
+    target: '*'
+    context: '@absent'
+  output: You can't see any {said_context} here!
+- hyper_edge_id: raise_10146
+  name: raise_10146
+  priority: 130
+  clique:
+    subject: player
+    verb: raise
+    target: '*'
+    instrument: '@absent'
+  output: You can't see any {said_instrument} here!
+- hyper_edge_id: lower_10147
+  name: lower_10147
+  priority: 30
+  clique:
+    subject: player
+    verb: lower
+    target: '@absent'
+  when:
+  - type: is_dark
+    room: '@anchor'
+  output: It's too dark to see!
+  time_passes: false
+- hyper_edge_id: lower_10148
+  name: lower_10148
+  priority: 130
+  clique:
+    subject: player
+    verb: lower
+    target: '*'
+    context: '@absent'
+  output: You can't see any {said_context} here!
+- hyper_edge_id: lower_10149
+  name: lower_10149
+  priority: 130
+  clique:
+    subject: player
+    verb: lower
+    target: '*'
+    instrument: '@absent'
+  output: You can't see any {said_instrument} here!
+- hyper_edge_id: smell_10150
+  name: smell_10150
+  priority: 30
+  clique:
+    subject: player
+    verb: smell
+    target: '@absent'
+  when:
+  - type: is_dark
+    room: '@anchor'
+  output: It's too dark to see!
+  time_passes: false
+- hyper_edge_id: smell_10151
+  name: smell_10151
+  priority: 130
+  clique:
+    subject: player
+    verb: smell
+    target: '*'
+    context: '@absent'
+  output: You can't see any {said_context} here!
+- hyper_edge_id: smell_10152
+  name: smell_10152
+  priority: 130
+  clique:
+    subject: player
+    verb: smell
+    target: '*'
+    instrument: '@absent'
+  output: You can't see any {said_instrument} here!
+- hyper_edge_id: rub_10153
+  name: rub_10153
+  priority: 30
+  clique:
+    subject: player
+    verb: rub
+    target: '@absent'
+  when:
+  - type: is_dark
+    room: '@anchor'
+  output: It's too dark to see!
+  time_passes: false
+- hyper_edge_id: rub_10154
+  name: rub_10154
+  priority: 130
+  clique:
+    subject: player
+    verb: rub
+    target: '*'
+    context: '@absent'
+  output: You can't see any {said_context} here!
+- hyper_edge_id: rub_10155
+  name: rub_10155
+  priority: 130
+  clique:
+    subject: player
+    verb: rub
+    target: '*'
+    instrument: '@absent'
+  output: You can't see any {said_instrument} here!
+- hyper_edge_id: wake_10156
+  name: wake_10156
+  priority: 30
+  clique:
+    subject: player
+    verb: wake
+    target: '@absent'
+  when:
+  - type: is_dark
+    room: '@anchor'
+  output: It's too dark to see!
+  time_passes: false
+- hyper_edge_id: wake_10157
+  name: wake_10157
+  priority: 130
+  clique:
+    subject: player
+    verb: wake
+    target: '*'
+    context: '@absent'
+  output: You can't see any {said_context} here!
+- hyper_edge_id: wake_10158
+  name: wake_10158
+  priority: 130
+  clique:
+    subject: player
+    verb: wake
+    target: '*'
+    instrument: '@absent'
+  output: You can't see any {said_instrument} here!
+- hyper_edge_id: turn_on_10159
+  name: turn_on_10159
+  priority: 30
+  clique:
+    subject: player
+    verb: turn on
+    target: '@absent'
+  when:
+  - type: is_dark
+    room: '@anchor'
+  output: It's too dark to see!
+  time_passes: false
+- hyper_edge_id: turn_on_10160
+  name: turn_on_10160
+  priority: 130
+  clique:
+    subject: player
+    verb: turn on
+    target: '*'
+    context: '@absent'
+  output: You can't see any {said_context} here!
+- hyper_edge_id: turn_on_10161
+  name: turn_on_10161
+  priority: 130
+  clique:
+    subject: player
+    verb: turn on
+    target: '*'
+    instrument: '@absent'
+  output: You can't see any {said_instrument} here!
+- hyper_edge_id: turn_off_10162
+  name: turn_off_10162
+  priority: 30
+  clique:
+    subject: player
+    verb: turn off
+    target: '@absent'
+  when:
+  - type: is_dark
+    room: '@anchor'
+  output: It's too dark to see!
+  time_passes: false
+- hyper_edge_id: turn_off_10163
+  name: turn_off_10163
+  priority: 130
+  clique:
+    subject: player
+    verb: turn off
+    target: '*'
+    context: '@absent'
+  output: You can't see any {said_context} here!
+- hyper_edge_id: turn_off_10164
+  name: turn_off_10164
+  priority: 130
+  clique:
+    subject: player
+    verb: turn off
+    target: '*'
+    instrument: '@absent'
+  output: You can't see any {said_instrument} here!
+- hyper_edge_id: turn_10165
+  name: turn_10165
+  priority: 30
+  clique:
+    subject: player
+    verb: turn
+    target: '@absent'
+  when:
+  - type: is_dark
+    room: '@anchor'
+  output: It's too dark to see!
+  time_passes: false
+- hyper_edge_id: turn_10166
+  name: turn_10166
+  priority: 130
+  clique:
+    subject: player
+    verb: turn
+    target: '*'
+    context: '@absent'
+  output: You can't see any {said_context} here!
+- hyper_edge_id: turn_10167
+  name: turn_10167
+  priority: 130
+  clique:
+    subject: player
+    verb: turn
+    target: '*'
+    instrument: '@absent'
+  output: You can't see any {said_instrument} here!
+- hyper_edge_id: tie_10168
+  name: tie_10168
+  priority: 30
+  clique:
+    subject: player
+    verb: tie
+    target: '@absent'
+  when:
+  - type: is_dark
+    room: '@anchor'
+  output: It's too dark to see!
+  time_passes: false
+- hyper_edge_id: tie_10169
+  name: tie_10169
+  priority: 130
+  clique:
+    subject: player
+    verb: tie
+    target: '*'
+    context: '@absent'
+  output: You can't see any {said_context} here!
+- hyper_edge_id: tie_10170
+  name: tie_10170
+  priority: 130
+  clique:
+    subject: player
+    verb: tie
+    target: '*'
+    instrument: '@absent'
+  output: You can't see any {said_instrument} here!
+- hyper_edge_id: untie_10171
+  name: untie_10171
+  priority: 30
+  clique:
+    subject: player
+    verb: untie
+    target: '@absent'
+  when:
+  - type: is_dark
+    room: '@anchor'
+  output: It's too dark to see!
+  time_passes: false
+- hyper_edge_id: untie_10172
+  name: untie_10172
+  priority: 130
+  clique:
+    subject: player
+    verb: untie
+    target: '*'
+    context: '@absent'
+  output: You can't see any {said_context} here!
+- hyper_edge_id: untie_10173
+  name: untie_10173
+  priority: 130
+  clique:
+    subject: player
+    verb: untie
+    target: '*'
+    instrument: '@absent'
+  output: You can't see any {said_instrument} here!
+- hyper_edge_id: ring_10174
+  name: ring_10174
+  priority: 30
+  clique:
+    subject: player
+    verb: ring
+    target: '@absent'
+  when:
+  - type: is_dark
+    room: '@anchor'
+  output: It's too dark to see!
+  time_passes: false
+- hyper_edge_id: ring_10175
+  name: ring_10175
+  priority: 130
+  clique:
+    subject: player
+    verb: ring
+    target: '*'
+    context: '@absent'
+  output: You can't see any {said_context} here!
+- hyper_edge_id: ring_10176
+  name: ring_10176
+  priority: 130
+  clique:
+    subject: player
+    verb: ring
+    target: '*'
+    instrument: '@absent'
+  output: You can't see any {said_instrument} here!
+- hyper_edge_id: pray_10177
+  name: pray_10177
+  priority: 30
+  clique:
+    subject: player
+    verb: pray
+    target: '@absent'
+  when:
+  - type: is_dark
+    room: '@anchor'
+  output: It's too dark to see!
+  time_passes: false
+- hyper_edge_id: pray_10178
+  name: pray_10178
+  priority: 130
+  clique:
+    subject: player
+    verb: pray
+    target: '*'
+    context: '@absent'
+  output: You can't see any {said_context} here!
+- hyper_edge_id: pray_10179
+  name: pray_10179
+  priority: 130
+  clique:
+    subject: player
+    verb: pray
+    target: '*'
+    instrument: '@absent'
+  output: You can't see any {said_instrument} here!
+- hyper_edge_id: echo_10180
+  name: echo_10180
+  priority: 30
+  clique:
+    subject: player
+    verb: echo
+    target: '@absent'
+  when:
+  - type: is_dark
+    room: '@anchor'
+  output: It's too dark to see!
+  time_passes: false
+- hyper_edge_id: echo_10181
+  name: echo_10181
+  priority: 130
+  clique:
+    subject: player
+    verb: echo
+    target: '*'
+    context: '@absent'
+  output: You can't see any {said_context} here!
+- hyper_edge_id: echo_10182
+  name: echo_10182
+  priority: 130
+  clique:
+    subject: player
+    verb: echo
+    target: '*'
+    instrument: '@absent'
+  output: You can't see any {said_instrument} here!
+- hyper_edge_id: plug_10183
+  name: plug_10183
+  priority: 30
+  clique:
+    subject: player
+    verb: plug
+    target: '@absent'
+  when:
+  - type: is_dark
+    room: '@anchor'
+  output: It's too dark to see!
+  time_passes: false
+- hyper_edge_id: plug_10184
+  name: plug_10184
+  priority: 130
+  clique:
+    subject: player
+    verb: plug
+    target: '*'
+    context: '@absent'
+  output: You can't see any {said_context} here!
+- hyper_edge_id: plug_10185
+  name: plug_10185
+  priority: 130
+  clique:
+    subject: player
+    verb: plug
+    target: '*'
+    instrument: '@absent'
+  output: You can't see any {said_instrument} here!
+- hyper_edge_id: squeeze_10186
+  name: squeeze_10186
+  priority: 30
+  clique:
+    subject: player
+    verb: squeeze
+    target: '@absent'
+  when:
+  - type: is_dark
+    room: '@anchor'
+  output: It's too dark to see!
+  time_passes: false
+- hyper_edge_id: squeeze_10187
+  name: squeeze_10187
+  priority: 130
+  clique:
+    subject: player
+    verb: squeeze
+    target: '*'
+    context: '@absent'
+  output: You can't see any {said_context} here!
+- hyper_edge_id: squeeze_10188
+  name: squeeze_10188
+  priority: 130
+  clique:
+    subject: player
+    verb: squeeze
+    target: '*'
+    instrument: '@absent'
+  output: You can't see any {said_instrument} here!
+- hyper_edge_id: oil_10189
+  name: oil_10189
+  priority: 30
+  clique:
+    subject: player
+    verb: oil
+    target: '@absent'
+  when:
+  - type: is_dark
+    room: '@anchor'
+  output: It's too dark to see!
+  time_passes: false
+- hyper_edge_id: oil_10190
+  name: oil_10190
+  priority: 130
+  clique:
+    subject: player
+    verb: oil
+    target: '*'
+    context: '@absent'
+  output: You can't see any {said_context} here!
+- hyper_edge_id: oil_10191
+  name: oil_10191
+  priority: 130
+  clique:
+    subject: player
+    verb: oil
+    target: '*'
+    instrument: '@absent'
+  output: You can't see any {said_instrument} here!
+- hyper_edge_id: burn_10192
+  name: burn_10192
+  priority: 30
+  clique:
+    subject: player
+    verb: burn
+    target: '@absent'
+  when:
+  - type: is_dark
+    room: '@anchor'
+  output: It's too dark to see!
+  time_passes: false
+- hyper_edge_id: burn_10193
+  name: burn_10193
+  priority: 130
+  clique:
+    subject: player
+    verb: burn
+    target: '*'
+    context: '@absent'
+  output: You can't see any {said_context} here!
+- hyper_edge_id: burn_10194
+  name: burn_10194
+  priority: 130
+  clique:
+    subject: player
+    verb: burn
+    target: '*'
+    instrument: '@absent'
+  output: You can't see any {said_instrument} here!
+- hyper_edge_id: break_10195
+  name: break_10195
+  priority: 30
+  clique:
+    subject: player
+    verb: break
+    target: '@absent'
+  when:
+  - type: is_dark
+    room: '@anchor'
+  output: It's too dark to see!
+  time_passes: false
+- hyper_edge_id: break_10196
+  name: break_10196
+  priority: 130
+  clique:
+    subject: player
+    verb: break
+    target: '*'
+    context: '@absent'
+  output: You can't see any {said_context} here!
+- hyper_edge_id: break_10197
+  name: break_10197
+  priority: 130
+  clique:
+    subject: player
+    verb: break
+    target: '*'
+    instrument: '@absent'
+  output: You can't see any {said_instrument} here!
+- hyper_edge_id: exorcise_10198
+  name: exorcise_10198
+  priority: 30
+  clique:
+    subject: player
+    verb: exorcise
+    target: '@absent'
+  when:
+  - type: is_dark
+    room: '@anchor'
+  output: It's too dark to see!
+  time_passes: false
+- hyper_edge_id: exorcise_10199
+  name: exorcise_10199
+  priority: 130
+  clique:
+    subject: player
+    verb: exorcise
+    target: '*'
+    context: '@absent'
+  output: You can't see any {said_context} here!
+- hyper_edge_id: exorcise_10200
+  name: exorcise_10200
+  priority: 130
+  clique:
+    subject: player
+    verb: exorcise
+    target: '*'
+    instrument: '@absent'
+  output: You can't see any {said_instrument} here!
+- hyper_edge_id: drink_10201
+  name: drink_10201
+  priority: 30
+  clique:
+    subject: player
+    verb: drink
+    target: '@absent'
+  when:
+  - type: is_dark
+    room: '@anchor'
+  output: It's too dark to see!
+  time_passes: false
+- hyper_edge_id: drink_10202
+  name: drink_10202
+  priority: 130
+  clique:
+    subject: player
+    verb: drink
+    target: '*'
+    context: '@absent'
+  output: You can't see any {said_context} here!
+- hyper_edge_id: drink_10203
+  name: drink_10203
+  priority: 130
+  clique:
+    subject: player
+    verb: drink
+    target: '*'
+    instrument: '@absent'
+  output: You can't see any {said_instrument} here!
+- hyper_edge_id: fill_10204
+  name: fill_10204
+  priority: 30
+  clique:
+    subject: player
+    verb: fill
+    target: '@absent'
+  when:
+  - type: is_dark
+    room: '@anchor'
+  output: It's too dark to see!
+  time_passes: false
+- hyper_edge_id: fill_10205
+  name: fill_10205
+  priority: 130
+  clique:
+    subject: player
+    verb: fill
+    target: '*'
+    context: '@absent'
+  output: You can't see any {said_context} here!
+- hyper_edge_id: fill_10206
+  name: fill_10206
+  priority: 130
+  clique:
+    subject: player
+    verb: fill
+    target: '*'
+    instrument: '@absent'
+  output: You can't see any {said_instrument} here!
+- hyper_edge_id: pour_10207
+  name: pour_10207
+  priority: 30
+  clique:
+    subject: player
+    verb: pour
+    target: '@absent'
+  when:
+  - type: is_dark
+    room: '@anchor'
+  output: It's too dark to see!
+  time_passes: false
+- hyper_edge_id: pour_10208
+  name: pour_10208
+  priority: 130
+  clique:
+    subject: player
+    verb: pour
+    target: '*'
+    context: '@absent'
+  output: You can't see any {said_context} here!
+- hyper_edge_id: pour_10209
+  name: pour_10209
+  priority: 130
+  clique:
+    subject: player
+    verb: pour
+    target: '*'
+    instrument: '@absent'
+  output: You can't see any {said_instrument} here!
+- hyper_edge_id: swim_10210
+  name: swim_10210
+  priority: 30
+  clique:
+    subject: player
+    verb: swim
+    target: '@absent'
+  when:
+  - type: is_dark
+    room: '@anchor'
+  output: It's too dark to see!
+  time_passes: false
+- hyper_edge_id: swim_10211
+  name: swim_10211
+  priority: 130
+  clique:
+    subject: player
+    verb: swim
+    target: '*'
+    context: '@absent'
+  output: You can't see any {said_context} here!
+- hyper_edge_id: swim_10212
+  name: swim_10212
+  priority: 130
+  clique:
+    subject: player
+    verb: swim
+    target: '*'
+    instrument: '@absent'
+  output: You can't see any {said_instrument} here!
+- hyper_edge_id: cross_10213
+  name: cross_10213
+  priority: 30
+  clique:
+    subject: player
+    verb: cross
+    target: '@absent'
+  when:
+  - type: is_dark
+    room: '@anchor'
+  output: It's too dark to see!
+  time_passes: false
+- hyper_edge_id: cross_10214
+  name: cross_10214
+  priority: 130
+  clique:
+    subject: player
+    verb: cross
+    target: '*'
+    context: '@absent'
+  output: You can't see any {said_context} here!
+- hyper_edge_id: cross_10215
+  name: cross_10215
+  priority: 130
+  clique:
+    subject: player
+    verb: cross
+    target: '*'
+    instrument: '@absent'
+  output: You can't see any {said_instrument} here!
+- hyper_edge_id: stand_10216
+  name: stand_10216
+  priority: 30
+  clique:
+    subject: player
+    verb: stand
+    target: '@absent'
+  when:
+  - type: is_dark
+    room: '@anchor'
+  output: It's too dark to see!
+  time_passes: false
+- hyper_edge_id: stand_10217
+  name: stand_10217
+  priority: 130
+  clique:
+    subject: player
+    verb: stand
+    target: '*'
+    context: '@absent'
+  output: You can't see any {said_context} here!
+- hyper_edge_id: stand_10218
+  name: stand_10218
+  priority: 130
+  clique:
+    subject: player
+    verb: stand
+    target: '*'
+    instrument: '@absent'
+  output: You can't see any {said_instrument} here!
+- hyper_edge_id: yell_10219
+  name: yell_10219
+  priority: 30
+  clique:
+    subject: player
+    verb: yell
+    target: '@absent'
+  when:
+  - type: is_dark
+    room: '@anchor'
+  output: It's too dark to see!
+  time_passes: false
+- hyper_edge_id: yell_10220
+  name: yell_10220
+  priority: 130
+  clique:
+    subject: player
+    verb: yell
+    target: '*'
+    context: '@absent'
+  output: You can't see any {said_context} here!
+- hyper_edge_id: yell_10221
+  name: yell_10221
+  priority: 130
+  clique:
+    subject: player
+    verb: yell
+    target: '*'
+    instrument: '@absent'
+  output: You can't see any {said_instrument} here!
+- hyper_edge_id: curse_10222
+  name: curse_10222
+  priority: 30
+  clique:
+    subject: player
+    verb: curse
+    target: '@absent'
+  when:
+  - type: is_dark
+    room: '@anchor'
+  output: It's too dark to see!
+  time_passes: false
+- hyper_edge_id: curse_10223
+  name: curse_10223
+  priority: 130
+  clique:
+    subject: player
+    verb: curse
+    target: '*'
+    context: '@absent'
+  output: You can't see any {said_context} here!
+- hyper_edge_id: curse_10224
+  name: curse_10224
+  priority: 130
+  clique:
+    subject: player
+    verb: curse
+    target: '*'
+    instrument: '@absent'
+  output: You can't see any {said_instrument} here!
+- hyper_edge_id: shake_10225
+  name: shake_10225
+  priority: 30
+  clique:
+    subject: player
+    verb: shake
+    target: '@absent'
+  when:
+  - type: is_dark
+    room: '@anchor'
+  output: It's too dark to see!
+  time_passes: false
+- hyper_edge_id: shake_10226
+  name: shake_10226
+  priority: 130
+  clique:
+    subject: player
+    verb: shake
+    target: '*'
+    context: '@absent'
+  output: You can't see any {said_context} here!
+- hyper_edge_id: shake_10227
+  name: shake_10227
+  priority: 130
+  clique:
+    subject: player
+    verb: shake
+    target: '*'
+    instrument: '@absent'
+  output: You can't see any {said_instrument} here!
+- hyper_edge_id: pull_10228
+  name: pull_10228
+  priority: 30
+  clique:
+    subject: player
+    verb: pull
+    target: '@absent'
+  when:
+  - type: is_dark
+    room: '@anchor'
+  output: It's too dark to see!
+  time_passes: false
+- hyper_edge_id: pull_10229
+  name: pull_10229
+  priority: 130
+  clique:
+    subject: player
+    verb: pull
+    target: '*'
+    context: '@absent'
+  output: You can't see any {said_context} here!
+- hyper_edge_id: pull_10230
+  name: pull_10230
+  priority: 130
+  clique:
+    subject: player
+    verb: pull
+    target: '*'
+    instrument: '@absent'
+  output: You can't see any {said_instrument} here!
+- hyper_edge_id: inflate_10231
+  name: inflate_10231
+  priority: 30
+  clique:
+    subject: player
+    verb: inflate
+    target: '@absent'
+  when:
+  - type: is_dark
+    room: '@anchor'
+  output: It's too dark to see!
+  time_passes: false
+- hyper_edge_id: inflate_10232
+  name: inflate_10232
+  priority: 130
+  clique:
+    subject: player
+    verb: inflate
+    target: '*'
+    context: '@absent'
+  output: You can't see any {said_context} here!
+- hyper_edge_id: inflate_10233
+  name: inflate_10233
+  priority: 130
+  clique:
+    subject: player
+    verb: inflate
+    target: '*'
+    instrument: '@absent'
+  output: You can't see any {said_instrument} here!
+- hyper_edge_id: deflate_10234
+  name: deflate_10234
+  priority: 30
+  clique:
+    subject: player
+    verb: deflate
+    target: '@absent'
+  when:
+  - type: is_dark
+    room: '@anchor'
+  output: It's too dark to see!
+  time_passes: false
+- hyper_edge_id: deflate_10235
+  name: deflate_10235
+  priority: 130
+  clique:
+    subject: player
+    verb: deflate
+    target: '*'
+    context: '@absent'
+  output: You can't see any {said_context} here!
+- hyper_edge_id: deflate_10236
+  name: deflate_10236
+  priority: 130
+  clique:
+    subject: player
+    verb: deflate
+    target: '*'
+    instrument: '@absent'
+  output: You can't see any {said_instrument} here!
+- hyper_edge_id: board_10237
+  name: board_10237
+  priority: 30
+  clique:
+    subject: player
+    verb: board
+    target: '@absent'
+  when:
+  - type: is_dark
+    room: '@anchor'
+  output: It's too dark to see!
+  time_passes: false
+- hyper_edge_id: board_10238
+  name: board_10238
+  priority: 130
+  clique:
+    subject: player
+    verb: board
+    target: '*'
+    context: '@absent'
+  output: You can't see any {said_context} here!
+- hyper_edge_id: board_10239
+  name: board_10239
+  priority: 130
+  clique:
+    subject: player
+    verb: board
+    target: '*'
+    instrument: '@absent'
+  output: You can't see any {said_instrument} here!
+- hyper_edge_id: disembark_10240
+  name: disembark_10240
+  priority: 30
+  clique:
+    subject: player
+    verb: disembark
+    target: '@absent'
+  when:
+  - type: is_dark
+    room: '@anchor'
+  output: It's too dark to see!
+  time_passes: false
+- hyper_edge_id: disembark_10241
+  name: disembark_10241
+  priority: 130
+  clique:
+    subject: player
+    verb: disembark
+    target: '*'
+    context: '@absent'
+  output: You can't see any {said_context} here!
+- hyper_edge_id: disembark_10242
+  name: disembark_10242
+  priority: 130
+  clique:
+    subject: player
+    verb: disembark
+    target: '*'
+    instrument: '@absent'
+  output: You can't see any {said_instrument} here!
+- hyper_edge_id: launch_10243
+  name: launch_10243
+  priority: 30
+  clique:
+    subject: player
+    verb: launch
+    target: '@absent'
+  when:
+  - type: is_dark
+    room: '@anchor'
+  output: It's too dark to see!
+  time_passes: false
+- hyper_edge_id: launch_10244
+  name: launch_10244
+  priority: 130
+  clique:
+    subject: player
+    verb: launch
+    target: '*'
+    context: '@absent'
+  output: You can't see any {said_context} here!
+- hyper_edge_id: launch_10245
+  name: launch_10245
+  priority: 130
+  clique:
+    subject: player
+    verb: launch
+    target: '*'
+    instrument: '@absent'
+  output: You can't see any {said_instrument} here!
+- hyper_edge_id: dig_10246
+  name: dig_10246
+  priority: 30
+  clique:
+    subject: player
+    verb: dig
+    target: '@absent'
+  when:
+  - type: is_dark
+    room: '@anchor'
+  output: It's too dark to see!
+  time_passes: false
+- hyper_edge_id: dig_10247
+  name: dig_10247
+  priority: 130
+  clique:
+    subject: player
+    verb: dig
+    target: '*'
+    context: '@absent'
+  output: You can't see any {said_context} here!
+- hyper_edge_id: dig_10248
+  name: dig_10248
+  priority: 130
+  clique:
+    subject: player
+    verb: dig
+    target: '*'
+    instrument: '@absent'
+  output: You can't see any {said_instrument} here!
+- hyper_edge_id: wind_10249
+  name: wind_10249
+  priority: 30
+  clique:
+    subject: player
+    verb: wind
+    target: '@absent'
+  when:
+  - type: is_dark
+    room: '@anchor'
+  output: It's too dark to see!
+  time_passes: false
+- hyper_edge_id: wind_10250
+  name: wind_10250
+  priority: 130
+  clique:
+    subject: player
+    verb: wind
+    target: '*'
+    context: '@absent'
+  output: You can't see any {said_context} here!
+- hyper_edge_id: wind_10251
+  name: wind_10251
+  priority: 130
+  clique:
+    subject: player
+    verb: wind
+    target: '*'
+    instrument: '@absent'
+  output: You can't see any {said_instrument} here!
+- hyper_edge_id: answer_10252
+  name: answer_10252
+  priority: 30
+  clique:
+    subject: player
+    verb: answer
+    target: '@absent'
+  when:
+  - type: is_dark
+    room: '@anchor'
+  output: It's too dark to see!
+  time_passes: false
+- hyper_edge_id: answer_10253
+  name: answer_10253
+  priority: 130
+  clique:
+    subject: player
+    verb: answer
+    target: '*'
+    context: '@absent'
+  output: You can't see any {said_context} here!
+- hyper_edge_id: answer_10254
+  name: answer_10254
+  priority: 130
+  clique:
+    subject: player
+    verb: answer
+    target: '*'
+    instrument: '@absent'
+  output: You can't see any {said_instrument} here!
+- hyper_edge_id: back_10255
+  name: back_10255
+  priority: 30
+  clique:
+    subject: player
+    verb: back
+    target: '@absent'
+  when:
+  - type: is_dark
+    room: '@anchor'
+  output: It's too dark to see!
+  time_passes: false
+- hyper_edge_id: back_10256
+  name: back_10256
+  priority: 130
+  clique:
+    subject: player
+    verb: back
+    target: '*'
+    context: '@absent'
+  output: You can't see any {said_context} here!
+- hyper_edge_id: back_10257
+  name: back_10257
+  priority: 130
+  clique:
+    subject: player
+    verb: back
+    target: '*'
+    instrument: '@absent'
+  output: You can't see any {said_instrument} here!
+- hyper_edge_id: blast_10258
+  name: blast_10258
+  priority: 30
+  clique:
+    subject: player
+    verb: blast
+    target: '@absent'
+  when:
+  - type: is_dark
+    room: '@anchor'
+  output: It's too dark to see!
+  time_passes: false
+- hyper_edge_id: blast_10259
+  name: blast_10259
+  priority: 130
+  clique:
+    subject: player
+    verb: blast
+    target: '*'
+    context: '@absent'
+  output: You can't see any {said_context} here!
+- hyper_edge_id: blast_10260
+  name: blast_10260
+  priority: 130
+  clique:
+    subject: player
+    verb: blast
+    target: '*'
+    instrument: '@absent'
+  output: You can't see any {said_instrument} here!
+- hyper_edge_id: bug_10261
+  name: bug_10261
+  priority: 30
+  clique:
+    subject: player
+    verb: bug
+    target: '@absent'
+  when:
+  - type: is_dark
+    room: '@anchor'
+  output: It's too dark to see!
+  time_passes: false
+- hyper_edge_id: bug_10262
+  name: bug_10262
+  priority: 130
+  clique:
+    subject: player
+    verb: bug
+    target: '*'
+    context: '@absent'
+  output: You can't see any {said_context} here!
+- hyper_edge_id: bug_10263
+  name: bug_10263
+  priority: 130
+  clique:
+    subject: player
+    verb: bug
+    target: '*'
+    instrument: '@absent'
+  output: You can't see any {said_instrument} here!
+- hyper_edge_id: chomp_10264
+  name: chomp_10264
+  priority: 30
+  clique:
+    subject: player
+    verb: chomp
+    target: '@absent'
+  when:
+  - type: is_dark
+    room: '@anchor'
+  output: It's too dark to see!
+  time_passes: false
+- hyper_edge_id: chomp_10265
+  name: chomp_10265
+  priority: 130
+  clique:
+    subject: player
+    verb: chomp
+    target: '*'
+    context: '@absent'
+  output: You can't see any {said_context} here!
+- hyper_edge_id: chomp_10266
+  name: chomp_10266
+  priority: 130
+  clique:
+    subject: player
+    verb: chomp
+    target: '*'
+    instrument: '@absent'
+  output: You can't see any {said_instrument} here!
+- hyper_edge_id: follow_10267
+  name: follow_10267
+  priority: 30
+  clique:
+    subject: player
+    verb: follow
+    target: '@absent'
+  when:
+  - type: is_dark
+    room: '@anchor'
+  output: It's too dark to see!
+  time_passes: false
+- hyper_edge_id: follow_10268
+  name: follow_10268
+  priority: 130
+  clique:
+    subject: player
+    verb: follow
+    target: '*'
+    context: '@absent'
+  output: You can't see any {said_context} here!
+- hyper_edge_id: follow_10269
+  name: follow_10269
+  priority: 130
+  clique:
+    subject: player
+    verb: follow
+    target: '*'
+    instrument: '@absent'
+  output: You can't see any {said_instrument} here!
+- hyper_edge_id: frobozz_10270
+  name: frobozz_10270
+  priority: 30
+  clique:
+    subject: player
+    verb: frobozz
+    target: '@absent'
+  when:
+  - type: is_dark
+    room: '@anchor'
+  output: It's too dark to see!
+  time_passes: false
+- hyper_edge_id: frobozz_10271
+  name: frobozz_10271
+  priority: 130
+  clique:
+    subject: player
+    verb: frobozz
+    target: '*'
+    context: '@absent'
+  output: You can't see any {said_context} here!
+- hyper_edge_id: frobozz_10272
+  name: frobozz_10272
+  priority: 130
+  clique:
+    subject: player
+    verb: frobozz
+    target: '*'
+    instrument: '@absent'
+  output: You can't see any {said_instrument} here!
+- hyper_edge_id: incant_10273
+  name: incant_10273
+  priority: 30
+  clique:
+    subject: player
+    verb: incant
+    target: '@absent'
+  when:
+  - type: is_dark
+    room: '@anchor'
+  output: It's too dark to see!
+  time_passes: false
+- hyper_edge_id: incant_10274
+  name: incant_10274
+  priority: 130
+  clique:
+    subject: player
+    verb: incant
+    target: '*'
+    context: '@absent'
+  output: You can't see any {said_context} here!
+- hyper_edge_id: incant_10275
+  name: incant_10275
+  priority: 130
+  clique:
+    subject: player
+    verb: incant
+    target: '*'
+    instrument: '@absent'
+  output: You can't see any {said_instrument} here!
+- hyper_edge_id: mumble_10276
+  name: mumble_10276
+  priority: 30
+  clique:
+    subject: player
+    verb: mumble
+    target: '@absent'
+  when:
+  - type: is_dark
+    room: '@anchor'
+  output: It's too dark to see!
+  time_passes: false
+- hyper_edge_id: mumble_10277
+  name: mumble_10277
+  priority: 130
+  clique:
+    subject: player
+    verb: mumble
+    target: '*'
+    context: '@absent'
+  output: You can't see any {said_context} here!
+- hyper_edge_id: mumble_10278
+  name: mumble_10278
+  priority: 130
+  clique:
+    subject: player
+    verb: mumble
+    target: '*'
+    instrument: '@absent'
+  output: You can't see any {said_instrument} here!
+- hyper_edge_id: repent_10279
+  name: repent_10279
+  priority: 30
+  clique:
+    subject: player
+    verb: repent
+    target: '@absent'
+  when:
+  - type: is_dark
+    room: '@anchor'
+  output: It's too dark to see!
+  time_passes: false
+- hyper_edge_id: repent_10280
+  name: repent_10280
+  priority: 130
+  clique:
+    subject: player
+    verb: repent
+    target: '*'
+    context: '@absent'
+  output: You can't see any {said_context} here!
+- hyper_edge_id: repent_10281
+  name: repent_10281
+  priority: 130
+  clique:
+    subject: player
+    verb: repent
+    target: '*'
+    instrument: '@absent'
+  output: You can't see any {said_instrument} here!
+- hyper_edge_id: say_10282
+  name: say_10282
+  priority: 30
+  clique:
+    subject: player
+    verb: say
+    target: '@absent'
+  when:
+  - type: is_dark
+    room: '@anchor'
+  output: It's too dark to see!
+  time_passes: false
+- hyper_edge_id: say_10283
+  name: say_10283
+  priority: 130
+  clique:
+    subject: player
+    verb: say
+    target: '*'
+    context: '@absent'
+  output: You can't see any {said_context} here!
+- hyper_edge_id: say_10284
+  name: say_10284
+  priority: 130
+  clique:
+    subject: player
+    verb: say
+    target: '*'
+    instrument: '@absent'
+  output: You can't see any {said_instrument} here!
+- hyper_edge_id: stay_10285
+  name: stay_10285
+  priority: 30
+  clique:
+    subject: player
+    verb: stay
+    target: '@absent'
+  when:
+  - type: is_dark
+    room: '@anchor'
+  output: It's too dark to see!
+  time_passes: false
+- hyper_edge_id: stay_10286
+  name: stay_10286
+  priority: 130
+  clique:
+    subject: player
+    verb: stay
+    target: '*'
+    context: '@absent'
+  output: You can't see any {said_context} here!
+- hyper_edge_id: stay_10287
+  name: stay_10287
+  priority: 130
+  clique:
+    subject: player
+    verb: stay
+    target: '*'
+    instrument: '@absent'
+  output: You can't see any {said_instrument} here!
+- hyper_edge_id: treasure_10288
+  name: treasure_10288
+  priority: 30
+  clique:
+    subject: player
+    verb: treasure
+    target: '@absent'
+  when:
+  - type: is_dark
+    room: '@anchor'
+  output: It's too dark to see!
+  time_passes: false
+- hyper_edge_id: treasure_10289
+  name: treasure_10289
+  priority: 130
+  clique:
+    subject: player
+    verb: treasure
+    target: '*'
+    context: '@absent'
+  output: You can't see any {said_context} here!
+- hyper_edge_id: treasure_10290
+  name: treasure_10290
+  priority: 130
+  clique:
+    subject: player
+    verb: treasure
+    target: '*'
+    instrument: '@absent'
+  output: You can't see any {said_instrument} here!
+- hyper_edge_id: win_10291
+  name: win_10291
+  priority: 30
+  clique:
+    subject: player
+    verb: win
+    target: '@absent'
+  when:
+  - type: is_dark
+    room: '@anchor'
+  output: It's too dark to see!
+  time_passes: false
+- hyper_edge_id: win_10292
+  name: win_10292
+  priority: 130
+  clique:
+    subject: player
+    verb: win
+    target: '*'
+    context: '@absent'
+  output: You can't see any {said_context} here!
+- hyper_edge_id: win_10293
+  name: win_10293
+  priority: 130
+  clique:
+    subject: player
+    verb: win
+    target: '*'
+    instrument: '@absent'
+  output: You can't see any {said_instrument} here!
+- hyper_edge_id: wish_10294
+  name: wish_10294
+  priority: 30
+  clique:
+    subject: player
+    verb: wish
+    target: '@absent'
+  when:
+  - type: is_dark
+    room: '@anchor'
+  output: It's too dark to see!
+  time_passes: false
+- hyper_edge_id: wish_10295
+  name: wish_10295
+  priority: 130
+  clique:
+    subject: player
+    verb: wish
+    target: '*'
+    context: '@absent'
+  output: You can't see any {said_context} here!
+- hyper_edge_id: wish_10296
+  name: wish_10296
+  priority: 130
+  clique:
+    subject: player
+    verb: wish
+    target: '*'
+    instrument: '@absent'
+  output: You can't see any {said_instrument} here!
+- hyper_edge_id: zork_10297
+  name: zork_10297
+  priority: 30
+  clique:
+    subject: player
+    verb: zork
+    target: '@absent'
+  when:
+  - type: is_dark
+    room: '@anchor'
+  output: It's too dark to see!
+  time_passes: false
+- hyper_edge_id: zork_10298
+  name: zork_10298
+  priority: 130
+  clique:
+    subject: player
+    verb: zork
+    target: '*'
+    context: '@absent'
+  output: You can't see any {said_context} here!
+- hyper_edge_id: zork_10299
+  name: zork_10299
+  priority: 130
+  clique:
+    subject: player
+    verb: zork
+    target: '*'
+    instrument: '@absent'
+  output: You can't see any {said_instrument} here!
+- hyper_edge_id: walk_around_10300
+  name: walk_around_10300
+  priority: 30
+  clique:
+    subject: player
+    verb: walk around
+    target: '@absent'
+  when:
+  - type: is_dark
+    room: '@anchor'
+  output: It's too dark to see!
+  time_passes: false
+- hyper_edge_id: walk_around_10301
+  name: walk_around_10301
+  priority: 130
+  clique:
+    subject: player
+    verb: walk around
+    target: '*'
+    context: '@absent'
+  output: You can't see any {said_context} here!
+- hyper_edge_id: walk_around_10302
+  name: walk_around_10302
+  priority: 130
+  clique:
+    subject: player
+    verb: walk around
+    target: '*'
+    instrument: '@absent'
+  output: You can't see any {said_instrument} here!
+- hyper_edge_id: verbose_10303
+  name: verbose_10303
+  priority: 30
+  clique:
+    subject: player
+    verb: verbose
+    target: '@absent'
+  when:
+  - type: is_dark
+    room: '@anchor'
+  output: It's too dark to see!
+  time_passes: false
+- hyper_edge_id: verbose_10304
+  name: verbose_10304
+  priority: 130
+  clique:
+    subject: player
+    verb: verbose
+    target: '*'
+    context: '@absent'
+  output: You can't see any {said_context} here!
+- hyper_edge_id: verbose_10305
+  name: verbose_10305
+  priority: 130
+  clique:
+    subject: player
+    verb: verbose
+    target: '*'
+    instrument: '@absent'
+  output: You can't see any {said_instrument} here!
+- hyper_edge_id: brief_10306
+  name: brief_10306
+  priority: 30
+  clique:
+    subject: player
+    verb: brief
+    target: '@absent'
+  when:
+  - type: is_dark
+    room: '@anchor'
+  output: It's too dark to see!
+  time_passes: false
+- hyper_edge_id: brief_10307
+  name: brief_10307
+  priority: 130
+  clique:
+    subject: player
+    verb: brief
+    target: '*'
+    context: '@absent'
+  output: You can't see any {said_context} here!
+- hyper_edge_id: brief_10308
+  name: brief_10308
+  priority: 130
+  clique:
+    subject: player
+    verb: brief
+    target: '*'
+    instrument: '@absent'
+  output: You can't see any {said_instrument} here!
+- hyper_edge_id: superbrief_10309
+  name: superbrief_10309
+  priority: 30
+  clique:
+    subject: player
+    verb: superbrief
+    target: '@absent'
+  when:
+  - type: is_dark
+    room: '@anchor'
+  output: It's too dark to see!
+  time_passes: false
+- hyper_edge_id: superbrief_10310
+  name: superbrief_10310
+  priority: 130
+  clique:
+    subject: player
+    verb: superbrief
+    target: '*'
+    context: '@absent'
+  output: You can't see any {said_context} here!
+- hyper_edge_id: superbrief_10311
+  name: superbrief_10311
+  priority: 130
+  clique:
+    subject: player
+    verb: superbrief
+    target: '*'
+    instrument: '@absent'
+  output: You can't see any {said_instrument} here!
+- hyper_edge_id: version_10312
+  name: version_10312
+  priority: 30
+  clique:
+    subject: player
+    verb: version
+    target: '@absent'
+  when:
+  - type: is_dark
+    room: '@anchor'
+  output: It's too dark to see!
+  time_passes: false
+- hyper_edge_id: version_10313
+  name: version_10313
+  priority: 130
+  clique:
+    subject: player
+    verb: version
+    target: '*'
+    context: '@absent'
+  output: You can't see any {said_context} here!
+- hyper_edge_id: version_10314
+  name: version_10314
+  priority: 130
+  clique:
+    subject: player
+    verb: version
+    target: '*'
+    instrument: '@absent'
+  output: You can't see any {said_instrument} here!
+- hyper_edge_id: brush_10315
+  name: brush_10315
+  priority: 30
+  clique:
+    subject: player
+    verb: brush
+    target: '@absent'
+  when:
+  - type: is_dark
+    room: '@anchor'
+  output: It's too dark to see!
+  time_passes: false
+- hyper_edge_id: brush_10316
+  name: brush_10316
+  priority: 130
+  clique:
+    subject: player
+    verb: brush
+    target: '*'
+    context: '@absent'
+  output: You can't see any {said_context} here!
+- hyper_edge_id: brush_10317
+  name: brush_10317
+  priority: 130
+  clique:
+    subject: player
+    verb: brush
+    target: '*'
+    instrument: '@absent'
+  output: You can't see any {said_instrument} here!
+- hyper_edge_id: disenchant_10318
+  name: disenchant_10318
+  priority: 30
+  clique:
+    subject: player
+    verb: disenchant
+    target: '@absent'
+  when:
+  - type: is_dark
+    room: '@anchor'
+  output: It's too dark to see!
+  time_passes: false
+- hyper_edge_id: disenchant_10319
+  name: disenchant_10319
+  priority: 130
+  clique:
+    subject: player
+    verb: disenchant
+    target: '*'
+    context: '@absent'
+  output: You can't see any {said_context} here!
+- hyper_edge_id: disenchant_10320
+  name: disenchant_10320
+  priority: 130
+  clique:
+    subject: player
+    verb: disenchant
+    target: '*'
+    instrument: '@absent'
+  output: You can't see any {said_instrument} here!
+- hyper_edge_id: enchant_10321
+  name: enchant_10321
+  priority: 30
+  clique:
+    subject: player
+    verb: enchant
+    target: '@absent'
+  when:
+  - type: is_dark
+    room: '@anchor'
+  output: It's too dark to see!
+  time_passes: false
+- hyper_edge_id: enchant_10322
+  name: enchant_10322
+  priority: 130
+  clique:
+    subject: player
+    verb: enchant
+    target: '*'
+    context: '@absent'
+  output: You can't see any {said_context} here!
+- hyper_edge_id: enchant_10323
+  name: enchant_10323
+  priority: 130
+  clique:
+    subject: player
+    verb: enchant
+    target: '*'
+    instrument: '@absent'
+  output: You can't see any {said_instrument} here!
+- hyper_edge_id: drink_from_10324
+  name: drink_from_10324
+  priority: 30
+  clique:
+    subject: player
+    verb: drink from
+    target: '@absent'
+  when:
+  - type: is_dark
+    room: '@anchor'
+  output: It's too dark to see!
+  time_passes: false
+- hyper_edge_id: drink_from_10325
+  name: drink_from_10325
+  priority: 130
+  clique:
+    subject: player
+    verb: drink from
+    target: '*'
+    context: '@absent'
+  output: You can't see any {said_context} here!
+- hyper_edge_id: drink_from_10326
+  name: drink_from_10326
+  priority: 130
+  clique:
+    subject: player
+    verb: drink from
+    target: '*'
+    instrument: '@absent'
+  output: You can't see any {said_instrument} here!
+- hyper_edge_id: hatch_10327
+  name: hatch_10327
+  priority: 30
+  clique:
+    subject: player
+    verb: hatch
+    target: '@absent'
+  when:
+  - type: is_dark
+    room: '@anchor'
+  output: It's too dark to see!
+  time_passes: false
+- hyper_edge_id: hatch_10328
+  name: hatch_10328
+  priority: 130
+  clique:
+    subject: player
+    verb: hatch
+    target: '*'
+    context: '@absent'
+  output: You can't see any {said_context} here!
+- hyper_edge_id: hatch_10329
+  name: hatch_10329
+  priority: 130
+  clique:
+    subject: player
+    verb: hatch
+    target: '*'
+    instrument: '@absent'
+  output: You can't see any {said_instrument} here!
+- hyper_edge_id: knock_10330
+  name: knock_10330
+  priority: 30
+  clique:
+    subject: player
+    verb: knock
+    target: '@absent'
+  when:
+  - type: is_dark
+    room: '@anchor'
+  output: It's too dark to see!
+  time_passes: false
+- hyper_edge_id: knock_10331
+  name: knock_10331
+  priority: 130
+  clique:
+    subject: player
+    verb: knock
+    target: '*'
+    context: '@absent'
+  output: You can't see any {said_context} here!
+- hyper_edge_id: knock_10332
+  name: knock_10332
+  priority: 130
+  clique:
+    subject: player
+    verb: knock
+    target: '*'
+    instrument: '@absent'
+  output: You can't see any {said_instrument} here!
+- hyper_edge_id: lean_on_10333
+  name: lean_on_10333
+  priority: 30
+  clique:
+    subject: player
+    verb: lean on
+    target: '@absent'
+  when:
+  - type: is_dark
+    room: '@anchor'
+  output: It's too dark to see!
+  time_passes: false
+- hyper_edge_id: lean_on_10334
+  name: lean_on_10334
+  priority: 130
+  clique:
+    subject: player
+    verb: lean on
+    target: '*'
+    context: '@absent'
+  output: You can't see any {said_context} here!
+- hyper_edge_id: lean_on_10335
+  name: lean_on_10335
+  priority: 130
+  clique:
+    subject: player
+    verb: lean on
+    target: '*'
+    instrument: '@absent'
+  output: You can't see any {said_instrument} here!
+- hyper_edge_id: look_behind_10336
+  name: look_behind_10336
+  priority: 30
+  clique:
+    subject: player
+    verb: look behind
+    target: '@absent'
+  when:
+  - type: is_dark
+    room: '@anchor'
+  output: It's too dark to see!
+  time_passes: false
+- hyper_edge_id: look_behind_10337
+  name: look_behind_10337
+  priority: 130
+  clique:
+    subject: player
+    verb: look behind
+    target: '*'
+    context: '@absent'
+  output: You can't see any {said_context} here!
+- hyper_edge_id: look_behind_10338
+  name: look_behind_10338
+  priority: 130
+  clique:
+    subject: player
+    verb: look behind
+    target: '*'
+    instrument: '@absent'
+  output: You can't see any {said_instrument} here!
+- hyper_edge_id: look_on_10339
+  name: look_on_10339
+  priority: 30
+  clique:
+    subject: player
+    verb: look on
+    target: '@absent'
+  when:
+  - type: is_dark
+    room: '@anchor'
+  output: It's too dark to see!
+  time_passes: false
+- hyper_edge_id: look_on_10340
+  name: look_on_10340
+  priority: 130
+  clique:
+    subject: player
+    verb: look on
+    target: '*'
+    context: '@absent'
+  output: You can't see any {said_context} here!
+- hyper_edge_id: look_on_10341
+  name: look_on_10341
+  priority: 130
+  clique:
+    subject: player
+    verb: look on
+    target: '*'
+    instrument: '@absent'
+  output: You can't see any {said_instrument} here!
+- hyper_edge_id: make_10342
+  name: make_10342
+  priority: 30
+  clique:
+    subject: player
+    verb: make
+    target: '@absent'
+  when:
+  - type: is_dark
+    room: '@anchor'
+  output: It's too dark to see!
+  time_passes: false
+- hyper_edge_id: make_10343
+  name: make_10343
+  priority: 130
+  clique:
+    subject: player
+    verb: make
+    target: '*'
+    context: '@absent'
+  output: You can't see any {said_context} here!
+- hyper_edge_id: make_10344
+  name: make_10344
+  priority: 130
+  clique:
+    subject: player
+    verb: make
+    target: '*'
+    instrument: '@absent'
+  output: You can't see any {said_instrument} here!
+- hyper_edge_id: melt_10345
+  name: melt_10345
+  priority: 30
+  clique:
+    subject: player
+    verb: melt
+    target: '@absent'
+  when:
+  - type: is_dark
+    room: '@anchor'
+  output: It's too dark to see!
+  time_passes: false
+- hyper_edge_id: melt_10346
+  name: melt_10346
+  priority: 130
+  clique:
+    subject: player
+    verb: melt
+    target: '*'
+    context: '@absent'
+  output: You can't see any {said_context} here!
+- hyper_edge_id: melt_10347
+  name: melt_10347
+  priority: 130
+  clique:
+    subject: player
+    verb: melt
+    target: '*'
+    instrument: '@absent'
+  output: You can't see any {said_instrument} here!
+- hyper_edge_id: pick_10348
+  name: pick_10348
+  priority: 30
+  clique:
+    subject: player
+    verb: pick
+    target: '@absent'
+  when:
+  - type: is_dark
+    room: '@anchor'
+  output: It's too dark to see!
+  time_passes: false
+- hyper_edge_id: pick_10349
+  name: pick_10349
+  priority: 130
+  clique:
+    subject: player
+    verb: pick
+    target: '*'
+    context: '@absent'
+  output: You can't see any {said_context} here!
+- hyper_edge_id: pick_10350
+  name: pick_10350
+  priority: 130
+  clique:
+    subject: player
+    verb: pick
+    target: '*'
+    instrument: '@absent'
+  output: You can't see any {said_instrument} here!
+- hyper_edge_id: play_10351
+  name: play_10351
+  priority: 30
+  clique:
+    subject: player
+    verb: play
+    target: '@absent'
+  when:
+  - type: is_dark
+    room: '@anchor'
+  output: It's too dark to see!
+  time_passes: false
+- hyper_edge_id: play_10352
+  name: play_10352
+  priority: 130
+  clique:
+    subject: player
+    verb: play
+    target: '*'
+    context: '@absent'
+  output: You can't see any {said_context} here!
+- hyper_edge_id: play_10353
+  name: play_10353
+  priority: 130
+  clique:
+    subject: player
+    verb: play
+    target: '*'
+    instrument: '@absent'
+  output: You can't see any {said_instrument} here!
+- hyper_edge_id: pump_10354
+  name: pump_10354
+  priority: 30
+  clique:
+    subject: player
+    verb: pump
+    target: '@absent'
+  when:
+  - type: is_dark
+    room: '@anchor'
+  output: It's too dark to see!
+  time_passes: false
+- hyper_edge_id: pump_10355
+  name: pump_10355
+  priority: 130
+  clique:
+    subject: player
+    verb: pump
+    target: '*'
+    context: '@absent'
+  output: You can't see any {said_context} here!
+- hyper_edge_id: pump_10356
+  name: pump_10356
+  priority: 130
+  clique:
+    subject: player
+    verb: pump
+    target: '*'
+    instrument: '@absent'
+  output: You can't see any {said_instrument} here!
+- hyper_edge_id: search_10357
+  name: search_10357
+  priority: 30
+  clique:
+    subject: player
+    verb: search
+    target: '@absent'
+  when:
+  - type: is_dark
+    room: '@anchor'
+  output: It's too dark to see!
+  time_passes: false
+- hyper_edge_id: search_10358
+  name: search_10358
+  priority: 130
+  clique:
+    subject: player
+    verb: search
+    target: '*'
+    context: '@absent'
+  output: You can't see any {said_context} here!
+- hyper_edge_id: search_10359
+  name: search_10359
+  priority: 130
+  clique:
+    subject: player
+    verb: search
+    target: '*'
+    instrument: '@absent'
+  output: You can't see any {said_instrument} here!
+- hyper_edge_id: send_for_10360
+  name: send_for_10360
+  priority: 30
+  clique:
+    subject: player
+    verb: send for
+    target: '@absent'
+  when:
+  - type: is_dark
+    room: '@anchor'
+  output: It's too dark to see!
+  time_passes: false
+- hyper_edge_id: send_for_10361
+  name: send_for_10361
+  priority: 130
+  clique:
+    subject: player
+    verb: send for
+    target: '*'
+    context: '@absent'
+  output: You can't see any {said_context} here!
+- hyper_edge_id: send_for_10362
+  name: send_for_10362
+  priority: 130
+  clique:
+    subject: player
+    verb: send for
+    target: '*'
+    instrument: '@absent'
+  output: You can't see any {said_instrument} here!
+- hyper_edge_id: slide_10363
+  name: slide_10363
+  priority: 30
+  clique:
+    subject: player
+    verb: slide
+    target: '@absent'
+  when:
+  - type: is_dark
+    room: '@anchor'
+  output: It's too dark to see!
+  time_passes: false
+- hyper_edge_id: slide_10364
+  name: slide_10364
+  priority: 130
+  clique:
+    subject: player
+    verb: slide
+    target: '*'
+    context: '@absent'
+  output: You can't see any {said_context} here!
+- hyper_edge_id: slide_10365
+  name: slide_10365
+  priority: 130
+  clique:
+    subject: player
+    verb: slide
+    target: '*'
+    instrument: '@absent'
+  output: You can't see any {said_instrument} here!
+- hyper_edge_id: spin_10366
+  name: spin_10366
+  priority: 30
+  clique:
+    subject: player
+    verb: spin
+    target: '@absent'
+  when:
+  - type: is_dark
+    room: '@anchor'
+  output: It's too dark to see!
+  time_passes: false
+- hyper_edge_id: spin_10367
+  name: spin_10367
+  priority: 130
+  clique:
+    subject: player
+    verb: spin
+    target: '*'
+    context: '@absent'
+  output: You can't see any {said_context} here!
+- hyper_edge_id: spin_10368
+  name: spin_10368
+  priority: 130
+  clique:
+    subject: player
+    verb: spin
+    target: '*'
+    instrument: '@absent'
+  output: You can't see any {said_instrument} here!
+- hyper_edge_id: spray_10369
+  name: spray_10369
+  priority: 30
+  clique:
+    subject: player
+    verb: spray
+    target: '@absent'
+  when:
+  - type: is_dark
+    room: '@anchor'
+  output: It's too dark to see!
+  time_passes: false
+- hyper_edge_id: spray_10370
+  name: spray_10370
+  priority: 130
+  clique:
+    subject: player
+    verb: spray
+    target: '*'
+    context: '@absent'
+  output: You can't see any {said_context} here!
+- hyper_edge_id: spray_10371
+  name: spray_10371
+  priority: 130
+  clique:
+    subject: player
+    verb: spray
+    target: '*'
+    instrument: '@absent'
+  output: You can't see any {said_instrument} here!
+- hyper_edge_id: tell_10372
+  name: tell_10372
+  priority: 30
+  clique:
+    subject: player
+    verb: tell
+    target: '@absent'
+  when:
+  - type: is_dark
+    room: '@anchor'
+  output: It's too dark to see!
+  time_passes: false
+- hyper_edge_id: tell_10373
+  name: tell_10373
+  priority: 130
+  clique:
+    subject: player
+    verb: tell
+    target: '*'
+    context: '@absent'
+  output: You can't see any {said_context} here!
+- hyper_edge_id: tell_10374
+  name: tell_10374
+  priority: 130
+  clique:
+    subject: player
+    verb: tell
+    target: '*'
+    instrument: '@absent'
+  output: You can't see any {said_instrument} here!
+- hyper_edge_id: wear_10375
+  name: wear_10375
+  priority: 30
+  clique:
+    subject: player
+    verb: wear
+    target: '@absent'
+  when:
+  - type: is_dark
+    room: '@anchor'
+  output: It's too dark to see!
+  time_passes: false
+- hyper_edge_id: wear_10376
+  name: wear_10376
+  priority: 130
+  clique:
+    subject: player
+    verb: wear
+    target: '*'
+    context: '@absent'
+  output: You can't see any {said_context} here!
+- hyper_edge_id: wear_10377
+  name: wear_10377
+  priority: 130
+  clique:
+    subject: player
+    verb: wear
+    target: '*'
+    instrument: '@absent'
+  output: You can't see any {said_instrument} here!
+- hyper_edge_id: jump_over_10378
+  name: jump_over_10378
+  priority: 30
+  clique:
+    subject: player
+    verb: jump over
+    target: '@absent'
+  when:
+  - type: is_dark
+    room: '@anchor'
+  output: It's too dark to see!
+  time_passes: false
+- hyper_edge_id: jump_over_10379
+  name: jump_over_10379
+  priority: 130
+  clique:
+    subject: player
+    verb: jump over
+    target: '*'
+    context: '@absent'
+  output: You can't see any {said_context} here!
+- hyper_edge_id: jump_over_10380
+  name: jump_over_10380
+  priority: 130
+  clique:
+    subject: player
+    verb: jump over
+    target: '*'
+    instrument: '@absent'
+  output: You can't see any {said_instrument} here!
+- hyper_edge_id: go_through_10381
+  name: go_through_10381
+  priority: 30
+  clique:
+    subject: player
+    verb: go through
+    target: '@absent'
+  when:
+  - type: is_dark
+    room: '@anchor'
+  output: It's too dark to see!
+  time_passes: false
+- hyper_edge_id: go_through_10382
+  name: go_through_10382
+  priority: 130
+  clique:
+    subject: player
+    verb: go through
+    target: '*'
+    context: '@absent'
+  output: You can't see any {said_context} here!
+- hyper_edge_id: go_through_10383
+  name: go_through_10383
+  priority: 130
+  clique:
+    subject: player
+    verb: go through
+    target: '*'
+    instrument: '@absent'
+  output: You can't see any {said_instrument} here!
+- hyper_edge_id: climb_on_10384
+  name: climb_on_10384
+  priority: 30
+  clique:
+    subject: player
+    verb: climb on
+    target: '@absent'
+  when:
+  - type: is_dark
+    room: '@anchor'
+  output: It's too dark to see!
+  time_passes: false
+- hyper_edge_id: climb_on_10385
+  name: climb_on_10385
+  priority: 130
+  clique:
+    subject: player
+    verb: climb on
+    target: '*'
+    context: '@absent'
+  output: You can't see any {said_context} here!
+- hyper_edge_id: climb_on_10386
+  name: climb_on_10386
+  priority: 130
+  clique:
+    subject: player
+    verb: climb on
+    target: '*'
+    instrument: '@absent'
+  output: You can't see any {said_instrument} here!
+- hyper_edge_id: find_10387
+  name: find_10387
+  priority: 30
+  clique:
+    subject: player
+    verb: find
+    target: '@absent'
+  when:
+  - type: is_dark
+    room: '@anchor'
+  output: It's too dark to see!
+  time_passes: false
+- hyper_edge_id: find_10388
+  name: find_10388
+  priority: 130
+  clique:
+    subject: player
+    verb: find
+    target: '*'
+    context: '@absent'
+  output: You can't see any {said_context} here!
+- hyper_edge_id: find_10389
+  name: find_10389
+  priority: 130
+  clique:
+    subject: player
+    verb: find
+    target: '*'
+    instrument: '@absent'
+  output: You can't see any {said_instrument} here!
+- hyper_edge_id: cut_10390
+  name: cut_10390
+  priority: 30
+  clique:
+    subject: player
+    verb: cut
+    target: '@absent'
+  when:
+  - type: is_dark
+    room: '@anchor'
+  output: It's too dark to see!
+  time_passes: false
+- hyper_edge_id: cut_10391
+  name: cut_10391
+  priority: 130
+  clique:
+    subject: player
+    verb: cut
+    target: '*'
+    context: '@absent'
+  output: You can't see any {said_context} here!
+- hyper_edge_id: cut_10392
+  name: cut_10392
+  priority: 130
+  clique:
+    subject: player
+    verb: cut
+    target: '*'
+    instrument: '@absent'
+  output: You can't see any {said_instrument} here!
+- hyper_edge_id: swing_10393
+  name: swing_10393
+  priority: 30
+  clique:
+    subject: player
+    verb: swing
+    target: '@absent'
+  when:
+  - type: is_dark
+    room: '@anchor'
+  output: It's too dark to see!
+  time_passes: false
+- hyper_edge_id: swing_10394
+  name: swing_10394
+  priority: 130
+  clique:
+    subject: player
+    verb: swing
+    target: '*'
+    context: '@absent'
+  output: You can't see any {said_context} here!
+- hyper_edge_id: swing_10395
+  name: swing_10395
+  priority: 130
+  clique:
+    subject: player
+    verb: swing
+    target: '*'
+    instrument: '@absent'
+  output: You can't see any {said_instrument} here!
+- hyper_edge_id: look_in_10396
+  name: look_in_10396
+  priority: 30
+  clique:
+    subject: player
+    verb: look in
+    target: '@absent'
+  when:
+  - type: is_dark
+    room: '@anchor'
+  output: It's too dark to see!
+  time_passes: false
+- hyper_edge_id: look_in_10397
+  name: look_in_10397
+  priority: 130
+  clique:
+    subject: player
+    verb: look in
+    target: '*'
+    context: '@absent'
+  output: You can't see any {said_context} here!
+- hyper_edge_id: look_in_10398
+  name: look_in_10398
+  priority: 130
+  clique:
+    subject: player
+    verb: look in
+    target: '*'
+    instrument: '@absent'
+  output: You can't see any {said_instrument} here!
+- hyper_edge_id: climb_in_10399
+  name: climb_in_10399
+  priority: 30
+  clique:
+    subject: player
+    verb: climb in
+    target: '@absent'
+  when:
+  - type: is_dark
+    room: '@anchor'
+  output: It's too dark to see!
+  time_passes: false
+- hyper_edge_id: climb_in_10400
+  name: climb_in_10400
+  priority: 130
+  clique:
+    subject: player
+    verb: climb in
+    target: '*'
+    context: '@absent'
+  output: You can't see any {said_context} here!
+- hyper_edge_id: climb_in_10401
+  name: climb_in_10401
+  priority: 130
+  clique:
+    subject: player
+    verb: climb in
+    target: '*'
+    instrument: '@absent'
+  output: You can't see any {said_instrument} here!
+- hyper_edge_id: hide_10402
+  name: hide_10402
+  priority: 30
+  clique:
+    subject: player
+    verb: hide
+    target: '@absent'
+  when:
+  - type: is_dark
+    room: '@anchor'
+  output: It's too dark to see!
+  time_passes: false
+- hyper_edge_id: hide_10403
+  name: hide_10403
+  priority: 130
+  clique:
+    subject: player
+    verb: hide
+    target: '*'
+    context: '@absent'
+  output: You can't see any {said_context} here!
+- hyper_edge_id: hide_10404
+  name: hide_10404
+  priority: 130
+  clique:
+    subject: player
+    verb: hide
+    target: '*'
+    instrument: '@absent'
+  output: You can't see any {said_instrument} here!
+- hyper_edge_id: knock_down_10405
+  name: knock_down_10405
+  priority: 30
+  clique:
+    subject: player
+    verb: knock down
+    target: '@absent'
+  when:
+  - type: is_dark
+    room: '@anchor'
+  output: It's too dark to see!
+  time_passes: false
+- hyper_edge_id: knock_down_10406
+  name: knock_down_10406
+  priority: 130
+  clique:
+    subject: player
+    verb: knock down
+    target: '*'
+    context: '@absent'
+  output: You can't see any {said_context} here!
+- hyper_edge_id: knock_down_10407
+  name: knock_down_10407
+  priority: 130
+  clique:
+    subject: player
+    verb: knock down
+    target: '*'
+    instrument: '@absent'
+  output: You can't see any {said_instrument} here!
+- hyper_edge_id: put_on_top_10408
+  name: put_on_top_10408
+  priority: 30
+  clique:
+    subject: player
+    verb: put on top
+    target: '@absent'
+  when:
+  - type: is_dark
+    room: '@anchor'
+  output: It's too dark to see!
+  time_passes: false
+- hyper_edge_id: put_on_top_10409
+  name: put_on_top_10409
+  priority: 130
+  clique:
+    subject: player
+    verb: put on top
+    target: '*'
+    context: '@absent'
+  output: You can't see any {said_context} here!
+- hyper_edge_id: put_on_top_10410
+  name: put_on_top_10410
+  priority: 130
+  clique:
+    subject: player
+    verb: put on top
+    target: '*'
+    instrument: '@absent'
+  output: You can't see any {said_instrument} here!
+- hyper_edge_id: climb_up_10411
+  name: climb_up_10411
+  priority: 30
+  clique:
+    subject: player
+    verb: climb up
+    target: '@absent'
+  when:
+  - type: is_dark
+    room: '@anchor'
+  output: It's too dark to see!
+  time_passes: false
+- hyper_edge_id: climb_up_10412
+  name: climb_up_10412
+  priority: 130
+  clique:
+    subject: player
+    verb: climb up
+    target: '*'
+    context: '@absent'
+  output: You can't see any {said_context} here!
+- hyper_edge_id: climb_up_10413
+  name: climb_up_10413
+  priority: 130
+  clique:
+    subject: player
+    verb: climb up
+    target: '*'
+    instrument: '@absent'
+  output: You can't see any {said_instrument} here!
+- hyper_edge_id: climb_down_10414
+  name: climb_down_10414
+  priority: 30
+  clique:
+    subject: player
+    verb: climb down
+    target: '@absent'
+  when:
+  - type: is_dark
+    room: '@anchor'
+  output: It's too dark to see!
+  time_passes: false
+- hyper_edge_id: climb_down_10415
+  name: climb_down_10415
+  priority: 130
+  clique:
+    subject: player
+    verb: climb down
+    target: '*'
+    context: '@absent'
+  output: You can't see any {said_context} here!
+- hyper_edge_id: climb_down_10416
+  name: climb_down_10416
+  priority: 130
+  clique:
+    subject: player
+    verb: climb down
+    target: '*'
+    instrument: '@absent'
+  output: You can't see any {said_instrument} here!
+- hyper_edge_id: give_me_10417
+  name: give_me_10417
+  priority: 30
+  clique:
+    subject: player
+    verb: give me
+    target: '@absent'
+  when:
+  - type: is_dark
+    room: '@anchor'
+  output: It's too dark to see!
+  time_passes: false
+- hyper_edge_id: give_me_10418
+  name: give_me_10418
+  priority: 130
+  clique:
+    subject: player
+    verb: give me
+    target: '*'
+    context: '@absent'
+  output: You can't see any {said_context} here!
+- hyper_edge_id: give_me_10419
+  name: give_me_10419
+  priority: 130
+  clique:
+    subject: player
+    verb: give me
+    target: '*'
+    instrument: '@absent'
+  output: You can't see any {said_instrument} here!
+- hyper_edge_id: blow_up_10420
+  name: blow_up_10420
+  priority: 30
+  clique:
+    subject: player
+    verb: blow up
+    target: '@absent'
+  when:
+  - type: is_dark
+    room: '@anchor'
+  output: It's too dark to see!
+  time_passes: false
+- hyper_edge_id: blow_up_10421
+  name: blow_up_10421
+  priority: 130
+  clique:
+    subject: player
+    verb: blow up
+    target: '*'
+    context: '@absent'
+  output: You can't see any {said_context} here!
+- hyper_edge_id: blow_up_10422
+  name: blow_up_10422
+  priority: 130
+  clique:
+    subject: player
+    verb: blow up
+    target: '*'
+    instrument: '@absent'
+  output: You can't see any {said_instrument} here!
+- hyper_edge_id: give_10423
+  name: give_10423
+  priority: 9
+  clique:
+    subject: player
+    verb: give
+    target: '@absent'
+  output: You don't have that!
+  time_passes: false
+- hyper_edge_id: drop_10424
+  name: drop_10424
+  priority: 9
+  clique:
+    subject: player
+    verb: drop
+    target: '@absent'
+  output: You don't have that!
+  time_passes: false
+- hyper_edge_id: put_10425
+  name: put_10425
+  priority: 9
+  clique:
+    subject: player
+    verb: put
+    target: '@absent'
+  output: You don't have that!
+  time_passes: false
+- hyper_edge_id: throw_10426
+  name: throw_10426
+  priority: 9
+  clique:
+    subject: player
+    verb: throw
+    target: '@absent'
+  output: You don't have that!
+  time_passes: false
+- hyper_edge_id: wave_10427
+  name: wave_10427
+  priority: 9
+  clique:
+    subject: player
+    verb: wave
+    target: '@absent'
+  output: You don't have that!
+  time_passes: false
+- hyper_edge_id: turn_off_10428
+  name: turn_off_10428
+  priority: 9
+  clique:
+    subject: player
+    verb: turn off
+    target: '@absent'
+  output: You don't have that!
+  time_passes: false
+- hyper_edge_id: attack_10429
+  name: attack_10429
+  priority: 210
+  clique:
+    subject: player
+    verb: attack
+    target: '*'
+    instrument: '@absent'
+  output: You don't have that!
+  time_passes: false
+- hyper_edge_id: break_10430
+  name: break_10430
+  priority: 210
+  clique:
+    subject: player
+    verb: break
+    target: '*'
+    instrument: '@absent'
+  output: You don't have that!
+  time_passes: false
+- hyper_edge_id: cut_10431
+  name: cut_10431
+  priority: 210
+  clique:
+    subject: player
+    verb: cut
+    target: '*'
+    instrument: '@absent'
+  output: You don't have that!
+  time_passes: false
+- hyper_edge_id: dig_10432
+  name: dig_10432
+  priority: 210
+  clique:
+    subject: player
+    verb: dig
+    target: '*'
+    instrument: '@absent'
+  output: You don't have that!
+  time_passes: false
+- hyper_edge_id: throw_10433
+  name: throw_10433
+  priority: 10
+  clique:
+    subject: player
+    verb: throw
+    target: '@absent'
+    context: '@none'
+  output: |-
+    (at the you)
+    You don't have that!
+  time_passes: false
+- hyper_edge_id: go_10434
+  name: go_10434
+  priority: 0
+  clique:
+    subject: player
+    verb: go
+    target: '@absent'
+  output: You can't go that way.
+- hyper_edge_id: go_10435
+  name: go_10435
+  priority: -9
+  clique:
+    subject: player
+    verb: go
+    target: '@none'
+  output: Use compass directions for movement.

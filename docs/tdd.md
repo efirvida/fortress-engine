@@ -344,6 +344,8 @@ Operator = Union[TransferOp, TransformOp, CombineOp, FlagOp, TeleportOp]
 
 **Azar.** `FLAG` con `roll: 6` deja en la bandera un número del 1 al 6; no admite `value` ni `add`. Las reglas siguientes lo miran con `flag_compare`: así se escriben un golpe que a veces falla o un personaje que vaga.
 
+**El número que se dice.** En una acción cuya clique pide `@number`, `FLAG` con `value: "@number"` deja en la bandera el número que nombra la orden: una rueda, un volumen, una página. `min` y `max` son opcionales y solo valen ahí; fuera de ellos la acción no se hace y habla su `refusal`. El evento lleva el número, así que reproducir la partida no necesita la orden. `solve` no se inventa números y deja fuera estas acciones.
+
 - Toda la suerte sale de `WorldState.chance`: la misma semilla y las mismas órdenes dan la misma partida. `run` elige una nueva cada vez; `run --seed N` y `build_session(seed=N)` la fijan.
 - Se guarda y se deshace con el resto: volver atrás y repetir la orden da el mismo número. El evento `flag_set` lleva el número y la suerte que queda (`chance`), así que reproducir no vuelve a tirar. Una partida guardada antes de la primera tirada no recuerda su semilla.
 - Si los operadores de una acción fallan, su tirada no cuenta.
@@ -829,6 +831,8 @@ class DualGraphEngine:
         - context: misma regla que target.
         - "@absent" (target, instrument, context): lo nombrado no se encuentra
           al alcance. Sirve para decirlo con palabras del mundo.
+        - "@number" (target, instrument, context): lo nombrado es un número
+          entero y nada al alcance se llama así. Un operador puede guardarlo (§4.3).
         - instrument_not: el instrumento nombrado NO debe ser este. Si lo es, clique no se forma.
         - instrument_any: True = el instrumento nombrado es un ítem portable del inventario.
         - flag: la bandera debe estar activa (True).
@@ -872,7 +876,7 @@ class DualGraphEngine:
 - Las Hiper-Aristas se indexan por `verb` para búsqueda O(1); el filtrado por escena ocurre en `validate_clique` (regla E2).
 - **E5 — Qué regla va primero.** Las Hiper-Aristas de un verbo se ordenan al insertarlas, comparando en este orden:
   1. `priority`, la mayor primero. Es opcional y vale 0.
-  2. El objetivo: concreto, después `@none`/`@all`/`@passage`/`@absent`, después `*`, después ninguno.
+  2. El objetivo: concreto o `@number`, después `@none`/`@all`/`@passage`/`@absent`, después `*`, después ninguno.
   3. El instrumento, con la misma escala; `instrument_any` e `instrument_not` cuentan como `*`.
   4. El contexto, con la misma escala.
   5. Cuántas condiciones tiene, sumando campos cortos y `when`.
@@ -1888,7 +1892,7 @@ class ClassicParser(ParserInterface):
 - `pronouns` (`[lo, la]`) son la última cosa que fue objeto de un comando (`PerceptionView.mentioned`), si sigue al alcance. Ni ella ni la última orden se guardan en la partida.
 - `conjunctions` (`[y, ","]`) unen varias cosas para un verbo: «toma la vela y la pala». El parser da un comando por cosa (`ParsedCommand.others`) y el motor los resuelve de uno en uno **en un solo turno**: cada uno con su regla y su respuesta (`vela: Tomada.`, plantilla `about_each`), aunque otro falle; las reglas `@tick` y la meta van una vez, al final. Una cosa cuyo nombre contiene la conjunción sigue siendo una. Solo une objetivos, y no pasajes. Si lo que sigue a la conjunción empieza por un verbo y no es una cosa a la vista, es otra orden, con su propio turno (`ParsedCommand.then`): «toma la vela y ve al norte»; una dirección sola también.
 - `except_words` (`[menos]`) dejan cosas fuera de «todo»: «toma todo menos la vela y la pala» (`ParsedCommand.spared`). Lo que no está al alcance no hace falta excluirlo.
-- `address_marks` (`[","]`) y `address_verbs` (`{decir: [que]}`) parten a quién se habla de lo que debe hacer (E10): «robot, sal» o «di al robot que salga». Lo que empieza por otro verbo o una dirección es una orden normal, así que la coma puede ser también conjunción.
+- `address_marks` (`[","]`) y `address_verbs` (`{decir: [que]}`) parten a quién se habla de lo que debe hacer (E10): «robot, sal» o «di al robot que salga». Un signo entre las palabras de `address_verbs` abre lo que se dice, y el que lo cierra se quita: con `{decir: [que, '"']}`, «di al robot "sal"». Lo que empieza por otro verbo o una dirección es una orden normal, así que la coma puede ser también conjunción.
 - **«Todo», cosa por cosa.** Si el mundo escribe reglas del verbo `@each <verbo>`, «todo» con ese verbo son las cosas al alcance que alguna acepta, primero lo último que se movió, y cada una se resuelve como arriba. Si no acepta ninguna, o no hay reglas, responde la regla con `@all`.
 - `directions`: `{norte: [n]}` hace que «norte» o «n», solos o tras un verbo de movimiento, sean cruzar el pasaje de ese nombre, con sus condiciones. Si no lo hay, la orden no nombra a nadie y una regla con `@absent` puede contestar.
 - El componente `aliases` de una cosa es la lista de sus otros nombres. El nombre exacto gana al alias exacto; dos cosas con el mismo alias en el mismo sitio son `ambiguous`.
@@ -1964,7 +1968,7 @@ class TemplateNarrator(NarratorInterface):
 - `greetings` (opción del narrador): `{hora: texto}`. Al empezar se lee el de la última hora ya pasada; antes de la primera, ninguno.
 - `{NOMBRE}` en mayúsculas escribe el valor de `{nombre}` en mayúsculas.
 - Al abrir: `system_message.text_spoken` (lo que se dice), `riddle_solved` (el pasaje tenía pregunta) y `passage_one_way` (no hay vuelta). `error_output.closed_on_crossing` es para quien cruza sin abrir.
-- **Listas con texto propio.** `{contents:@escena}`, `{inside:@escena}` y `{carried:@escena}` presentan, una por línea, las cosas del lugar, las que contiene el objetivo o las que lleva el protagonista. Lo que se dice de cada una lo deciden las reglas del verbo `@escena`, que el mundo nombra como quiera: habla la primera que acepta la cosa como `target`, con sus condiciones, prioridad y comodines. Si no hay ninguna, o su texto es vacío, la cosa no aparece; una lista vacía se lleva su salto de línea.
+- **Listas con texto propio.** `{contents:@escena}`, `{inside:@escena}` y `{carried:@escena}` presentan, una por línea, las cosas del lugar, las que contiene el objetivo o las que lleva el protagonista. Lo que se dice de cada una lo deciden las reglas del verbo `@escena`, que el mundo nombra como quiera: habla la primera que acepta la cosa como `target`, con sus condiciones, prioridad y comodines. Si no hay ninguna, o su texto es vacío, la cosa no aparece; una lista vacía se lleva su salto de línea. Si el texto de una acción o de una regla de turno se queda en nada, no se emite `action_output`: no se dice nada, tampoco el «Hecho.» del narrador.
   - El texto de una regla puede abrir otra lista (`{inside:@fila}`) para lo que hay dentro. Nada se presenta dentro de su propia presentación.
   - Son verbos que empiezan por `@` (salvo `@tick`): ningún comando los dispara, no llevan operadores, y ni el solucionador ni `available_actions` los ven. `validate` avisa de una lista sin reglas.
   - El orden es el de siempre (§4.4); con `{contents:@escena|newest}`, primero lo último que se movió.

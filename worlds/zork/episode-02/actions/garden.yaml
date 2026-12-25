@@ -1,0 +1,7247 @@
+- hyper_edge_id: scene_273
+  name: scene_273
+  priority: 10
+  clique:
+    subject: player
+    verb: '@scene'
+    target: unicorn
+  output: '{here}'
+- hyper_edge_id: scene_274
+  name: scene_274
+  priority: 10
+  clique:
+    subject: player
+    verb: '@scene'
+    target: wizard
+  output: '{here}'
+- hyper_edge_id: scene_275
+  name: scene_275
+  priority: 10
+  clique:
+    subject: player
+    verb: '@scene'
+    target: gnome_of_zurich
+  output: '{here}'
+- hyper_edge_id: scene_276
+  name: scene_276
+  priority: 10
+  clique:
+    subject: player
+    verb: '@scene'
+    target: cerberus
+  output: '{here}'
+- hyper_edge_id: tick_277
+  name: tick_277
+  priority: 85000
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_in_room
+    entity: player
+    room: garden_north
+  operators:
+  - type: FLAG
+    flag: garden
+    value: true
+  output: ''
+- hyper_edge_id: tick_278
+  name: tick_278
+  priority: 85000
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_in_room
+    entity: player
+    room: formal_garden
+  operators:
+  - type: FLAG
+    flag: garden
+    value: true
+  output: ''
+- hyper_edge_id: tick_279
+  name: tick_279
+  priority: 85000
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_in_room
+    entity: player
+    room: topiary_room
+  operators:
+  - type: FLAG
+    flag: garden
+    value: true
+  output: ''
+- hyper_edge_id: tick_280
+  name: tick_280
+  priority: 38000
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_not_set
+    flag: dying
+  - type: flag_is_set
+    flag: garden
+  - type: entity_not_in_room
+    entity: player
+    room: garden_north
+  - type: entity_not_in_room
+    entity: player
+    room: gazebo_room
+  - type: entity_not_in_room
+    entity: player
+    room: topiary_room
+  - type: entity_not_in_room
+    entity: player
+    room: formal_garden
+  operators:
+  - type: FLAG
+    flag: garden
+    value: false
+  - type: TRANSFER
+    entity: unicorn
+    to_container: null
+  output: ''
+- hyper_edge_id: tick_281
+  name: tick_281
+  priority: 37999
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_not_set
+    flag: dying
+  - type: flag_is_set
+    flag: garden
+  operators:
+  - type: FLAG
+    flag: graze_now
+    value: true
+  - type: FLAG
+    flag: hoof
+    roll: 100
+  - type: FLAG
+    flag: glimpse
+    roll: 100
+  output: ''
+- hyper_edge_id: tick_282
+  name: tick_282
+  priority: 37998
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_not_set
+    flag: dying
+  - type: flag_is_set
+    flag: graze_now
+  - type: entity_in_room
+    entity: unicorn
+    room: garden_north
+  - type: flag_compare
+    flag: hoof
+    op: lte
+    value: 33
+  - type: entity_in_room
+    entity: player
+    room: topiary_room
+  operators:
+  - type: FLAG
+    flag: graze_now
+    value: false
+  - type: TRANSFER
+    entity: unicorn
+    to_container: null
+  output: ''
+- hyper_edge_id: tick_283
+  name: tick_283
+  priority: 37997
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_not_set
+    flag: dying
+  - type: flag_is_set
+    flag: graze_now
+  - type: entity_in_room
+    entity: unicorn
+    room: garden_north
+  - type: flag_compare
+    flag: hoof
+    op: lte
+    value: 33
+  operators:
+  - type: FLAG
+    flag: graze_now
+    value: false
+  - type: TRANSFER
+    entity: unicorn
+    to_container: null
+  output: The unicorn bounds lightly away.
+- hyper_edge_id: tick_284
+  name: tick_284
+  priority: 37996
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_not_set
+    flag: dying
+  - type: flag_is_set
+    flag: graze_now
+  - type: entity_not_in_room
+    entity: unicorn
+    room: garden_north
+  - type: entity_in_room
+    entity: princess
+    room: dragon_lair
+  - type: flag_compare
+    flag: hoof
+    op: lte
+    value: 25
+  - type: entity_not_in_room
+    entity: player
+    room: topiary_room
+  - type: flag_is_set
+    flag: unicorn_frightened
+  operators:
+  - type: FLAG
+    flag: graze_now
+    value: false
+  - type: FLAG
+    flag: unicorn_frightened
+    value: false
+  output: ''
+- hyper_edge_id: tick_285
+  name: tick_285
+  priority: 37995
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_not_set
+    flag: dying
+  - type: flag_is_set
+    flag: graze_now
+  - type: entity_not_in_room
+    entity: unicorn
+    room: garden_north
+  - type: entity_in_room
+    entity: princess
+    room: dragon_lair
+  - type: flag_compare
+    flag: hoof
+    op: lte
+    value: 25
+  - type: entity_not_in_room
+    entity: player
+    room: topiary_room
+  - type: entity_in_room
+    entity: player
+    room: garden_north
+  - type: flag_compare
+    flag: glimpse
+    op: gte
+    value: 1
+  - type: flag_compare
+    flag: glimpse
+    op: lte
+    value: 25
+  operators:
+  - type: FLAG
+    flag: graze_now
+    value: false
+  - type: TRANSFER
+    entity: unicorn
+    to_container: garden_north
+  output: There is a large, white animal partly hidden behind some trees.
+- hyper_edge_id: tick_286
+  name: tick_286
+  priority: 37994
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_not_set
+    flag: dying
+  - type: flag_is_set
+    flag: graze_now
+  - type: entity_not_in_room
+    entity: unicorn
+    room: garden_north
+  - type: entity_in_room
+    entity: princess
+    room: dragon_lair
+  - type: flag_compare
+    flag: hoof
+    op: lte
+    value: 25
+  - type: entity_not_in_room
+    entity: player
+    room: topiary_room
+  - type: entity_in_room
+    entity: player
+    room: garden_north
+  - type: flag_compare
+    flag: glimpse
+    op: gte
+    value: 26
+  - type: flag_compare
+    flag: glimpse
+    op: lte
+    value: 50
+  operators:
+  - type: FLAG
+    flag: graze_now
+    value: false
+  - type: TRANSFER
+    entity: unicorn
+    to_container: garden_north
+  output: You catch a glimpse of something white between two hedges.
+- hyper_edge_id: tick_287
+  name: tick_287
+  priority: 37993
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_not_set
+    flag: dying
+  - type: flag_is_set
+    flag: graze_now
+  - type: entity_not_in_room
+    entity: unicorn
+    room: garden_north
+  - type: entity_in_room
+    entity: princess
+    room: dragon_lair
+  - type: flag_compare
+    flag: hoof
+    op: lte
+    value: 25
+  - type: entity_not_in_room
+    entity: player
+    room: topiary_room
+  - type: entity_in_room
+    entity: player
+    room: garden_north
+  - type: flag_compare
+    flag: glimpse
+    op: gte
+    value: 51
+  - type: flag_compare
+    flag: glimpse
+    op: lte
+    value: 75
+  operators:
+  - type: FLAG
+    flag: graze_now
+    value: false
+  - type: TRANSFER
+    entity: unicorn
+    to_container: garden_north
+  output: A unicorn is cropping grass on the other side of the room. A gold key hangs from a ribbon around
+    its neck.
+- hyper_edge_id: tick_288
+  name: tick_288
+  priority: 37992
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_not_set
+    flag: dying
+  - type: flag_is_set
+    flag: graze_now
+  - type: entity_not_in_room
+    entity: unicorn
+    room: garden_north
+  - type: entity_in_room
+    entity: princess
+    room: dragon_lair
+  - type: flag_compare
+    flag: hoof
+    op: lte
+    value: 25
+  - type: entity_not_in_room
+    entity: player
+    room: topiary_room
+  - type: entity_in_room
+    entity: player
+    room: garden_north
+  - type: flag_compare
+    flag: glimpse
+    op: gte
+    value: 76
+  - type: flag_compare
+    flag: glimpse
+    op: lte
+    value: 100
+  operators:
+  - type: FLAG
+    flag: graze_now
+    value: false
+  - type: TRANSFER
+    entity: unicorn
+    to_container: garden_north
+  output: There is a beautiful unicorn eating roses here. Around his neck is a red satin ribbon on which
+    is strung a tiny key.
+- hyper_edge_id: tick_289
+  name: tick_289
+  priority: 37991
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_not_set
+    flag: dying
+  - type: flag_is_set
+    flag: graze_now
+  - type: entity_not_in_room
+    entity: unicorn
+    room: garden_north
+  - type: entity_in_room
+    entity: princess
+    room: dragon_lair
+  - type: flag_compare
+    flag: hoof
+    op: lte
+    value: 25
+  - type: entity_not_in_room
+    entity: player
+    room: topiary_room
+  operators:
+  - type: FLAG
+    flag: graze_now
+    value: false
+  - type: TRANSFER
+    entity: unicorn
+    to_container: garden_north
+  output: A unicorn is peacefully cropping grass at the north end of the garden. There is something hanging
+    around its neck.
+- hyper_edge_id: tick_290
+  name: tick_290
+  priority: 37990
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_not_set
+    flag: dying
+  - type: flag_is_set
+    flag: graze_now
+  - type: entity_in_room
+    entity: player
+    room: topiary_room
+  - type: flag_is_not_set
+    flag: topiary_moved
+  - type: flag_compare
+    flag: hoof
+    op: lte
+    value: 12
+  operators:
+  - type: FLAG
+    flag: graze_now
+    value: false
+  - type: FLAG
+    flag: topiary_moved
+    value: true
+  output: You look around, and strangely, the topiary animals seem to have changed position slightly.
+- hyper_edge_id: tick_291
+  name: tick_291
+  priority: 37989
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_not_set
+    flag: dying
+  - type: flag_is_set
+    flag: graze_now
+  - type: entity_in_room
+    entity: player
+    room: topiary_room
+  - type: flag_is_set
+    flag: topiary_moved
+  - type: flag_is_not_set
+    flag: topiary_near
+  - type: flag_compare
+    flag: hoof
+    op: lte
+    value: 8
+  operators:
+  - type: FLAG
+    flag: graze_now
+    value: false
+  - type: FLAG
+    flag: topiary_near
+    value: true
+  output: The topiary animals seem to close in on you. You turn and they are very close. They seem to
+    be leering at you.
+- hyper_edge_id: tick_292
+  name: tick_292
+  priority: 37988
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_not_set
+    flag: dying
+  - type: flag_is_set
+    flag: graze_now
+  - type: entity_in_room
+    entity: player
+    room: topiary_room
+  - type: flag_is_set
+    flag: topiary_near
+  - type: flag_compare
+    flag: hoof
+    op: lte
+    value: 4
+  operators:
+  - type: FLAG
+    flag: graze_now
+    value: false
+  - type: FLAG
+    flag: topiary_moved
+    value: false
+  - type: FLAG
+    flag: topiary_near
+    value: false
+  - type: FLAG
+    flag: dying
+    value: true
+  output: The topiary animals attack! You are crushed by their branches and clawed by their thorns.
+- hyper_edge_id: tick_293
+  name: tick_293
+  priority: 37987
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_not_set
+    flag: dying
+  - type: flag_is_set
+    flag: graze_now
+  operators:
+  - type: FLAG
+    flag: graze_now
+    value: false
+  output: ''
+- hyper_edge_id: tick_294
+  name: tick_294
+  priority: 90000
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_has_component
+    entity: '@anchor'
+    component: has_global_unicorn
+    value: true
+  - type: entity_not_in_room
+    entity: unicorn
+    room: '@anchor'
+  - type: entity_not_in_room
+    entity: global_unicorn
+    room: '@anchor'
+  operators:
+  - type: TRANSFER
+    entity: global_unicorn
+    to_container: '@anchor'
+  output: ''
+- hyper_edge_id: tick_295
+  name: tick_295
+  priority: 32000
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_in_room
+    entity: unicorn
+    room: '@anchor'
+  - type: entity_in_room
+    entity: global_unicorn
+    room: '@anchor'
+  operators:
+  - type: TRANSFER
+    entity: global_unicorn
+    to_container: null
+  output: ''
+- hyper_edge_id: tick_296
+  name: tick_296
+  priority: 31900
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_has_component
+    entity: '@anchor'
+    component: has_global_unicorn
+    value: true
+  - type: entity_not_in_room
+    entity: unicorn
+    room: '@anchor'
+  - type: entity_not_in_room
+    entity: global_unicorn
+    room: '@anchor'
+  operators:
+  - type: TRANSFER
+    entity: global_unicorn
+    to_container: '@anchor'
+  output: ''
+- hyper_edge_id: any_297
+  name: any_297
+  priority: 20
+  clique:
+    subject: player
+    verb: '@any'
+    target: global_unicorn
+  output: Unicorn? What unicorn?
+- hyper_edge_id: find_298
+  name: find_298
+  priority: 21
+  clique:
+    subject: player
+    verb: find
+    target: global_unicorn
+  output: The unicorn is a mythical beast.
+- hyper_edge_id: find_299
+  name: find_299
+  priority: 22
+  clique:
+    subject: player
+    verb: find
+    target: global_unicorn
+  when:
+  - type: flag_is_set
+    flag: unicorn_touched
+  output: I don't know where it is now.
+- hyper_edge_id: follow_300
+  name: follow_300
+  priority: 21
+  clique:
+    subject: player
+    verb: follow
+    target: global_unicorn
+  output: The unicorn is a mythical beast.
+- hyper_edge_id: follow_301
+  name: follow_301
+  priority: 22
+  clique:
+    subject: player
+    verb: follow
+    target: global_unicorn
+  when:
+  - type: flag_is_set
+    flag: unicorn_touched
+  output: I don't know where it is now.
+- hyper_edge_id: any_302
+  name: any_302
+  priority: 30
+  clique:
+    subject: player
+    verb: '@any'
+    target: global_unicorn
+  when:
+  - type: entity_in_room
+    entity: unicorn
+    room: garden_north
+  output: The unicorn is way up at the north end of the garden.
+- hyper_edge_id: hello_303
+  name: hello_303
+  priority: 20
+  clique:
+    subject: player
+    verb: hello
+    target: unicorn
+  output: The unicorn listens distractedly, then goes back to cropping grass.
+- hyper_edge_id: talk_304
+  name: talk_304
+  priority: 20
+  clique:
+    subject: player
+    verb: talk
+    target: unicorn
+  output: The unicorn listens distractedly, then goes back to cropping grass.
+- hyper_edge_id: tell_305
+  name: tell_305
+  priority: 20
+  clique:
+    subject: player
+    verb: tell
+    target: unicorn
+  output: The unicorn listens distractedly, then goes back to cropping grass.
+- hyper_edge_id: answer_306
+  name: answer_306
+  priority: 20
+  clique:
+    subject: player
+    verb: answer
+    target: unicorn
+  output: The unicorn listens distractedly, then goes back to cropping grass.
+- hyper_edge_id: say_307
+  name: say_307
+  priority: 20
+  clique:
+    subject: player
+    verb: say
+    target: unicorn
+  output: The unicorn listens distractedly, then goes back to cropping grass.
+- hyper_edge_id: any_308
+  name: any_308
+  priority: 20
+  clique:
+    subject: unicorn
+    verb: '@any'
+  output: The unicorn listens distractedly, then goes back to cropping grass.
+- hyper_edge_id: follow_309
+  name: follow_309
+  priority: 20
+  clique:
+    subject: player
+    verb: follow
+    target: unicorn
+  when:
+  - type: entity_in_room
+    entity: gold_key
+    room: unicorn
+  output: The unicorn shies away as you approach.
+- hyper_edge_id: examine_310
+  name: examine_310
+  priority: 20
+  clique:
+    subject: player
+    verb: examine
+    target: unicorn
+  when:
+  - type: entity_in_room
+    entity: gold_key
+    room: unicorn
+  output: The unicorn shies away as you approach for a closer look, but you do notice a tiny gold key
+    hanging from a red satin ribbon looped around the animal's neck.
+- hyper_edge_id: take_311
+  name: take_311
+  priority: 20
+  clique:
+    subject: player
+    verb: take
+    target: unicorn
+  when:
+  - type: entity_in_room
+    entity: gold_key
+    room: unicorn
+  operators:
+  - type: TRANSFER
+    entity: unicorn
+    to_container: null
+  - type: FLAG
+    flag: unicorn_frightened
+    value: true
+  output: The unicorn, unsurprised by this evidence that you are indeed the uncouth sort of vagabond it
+    suspected you were, melts into the hedges and is gone.
+- hyper_edge_id: take_312
+  name: take_312
+  priority: 20
+  clique:
+    subject: player
+    verb: take
+    target: unicorn
+    instrument: '*'
+  when:
+  - type: entity_in_room
+    entity: gold_key
+    room: unicorn
+  operators:
+  - type: TRANSFER
+    entity: unicorn
+    to_container: null
+  - type: FLAG
+    flag: unicorn_frightened
+    value: true
+  output: The unicorn, unsurprised by this evidence that you are indeed the uncouth sort of vagabond it
+    suspected you were, melts into the hedges and is gone.
+- hyper_edge_id: rub_313
+  name: rub_313
+  priority: 20
+  clique:
+    subject: player
+    verb: rub
+    target: unicorn
+  when:
+  - type: entity_in_room
+    entity: gold_key
+    room: unicorn
+  operators:
+  - type: TRANSFER
+    entity: unicorn
+    to_container: null
+  - type: FLAG
+    flag: unicorn_frightened
+    value: true
+  output: The unicorn, unsurprised by this evidence that you are indeed the uncouth sort of vagabond it
+    suspected you were, melts into the hedges and is gone.
+- hyper_edge_id: rub_314
+  name: rub_314
+  priority: 20
+  clique:
+    subject: player
+    verb: rub
+    target: unicorn
+    instrument: '*'
+  when:
+  - type: entity_in_room
+    entity: gold_key
+    room: unicorn
+  operators:
+  - type: TRANSFER
+    entity: unicorn
+    to_container: null
+  - type: FLAG
+    flag: unicorn_frightened
+    value: true
+  output: The unicorn, unsurprised by this evidence that you are indeed the uncouth sort of vagabond it
+    suspected you were, melts into the hedges and is gone.
+- hyper_edge_id: break_315
+  name: break_315
+  priority: 20
+  clique:
+    subject: player
+    verb: break
+    target: unicorn
+  when:
+  - type: entity_in_room
+    entity: gold_key
+    room: unicorn
+  operators:
+  - type: TRANSFER
+    entity: unicorn
+    to_container: null
+  - type: FLAG
+    flag: unicorn_frightened
+    value: true
+  output: The unicorn, unsurprised by this evidence that you are indeed the uncouth sort of vagabond it
+    suspected you were, melts into the hedges and is gone.
+- hyper_edge_id: break_316
+  name: break_316
+  priority: 20
+  clique:
+    subject: player
+    verb: break
+    target: unicorn
+    instrument: '*'
+  when:
+  - type: entity_in_room
+    entity: gold_key
+    room: unicorn
+  operators:
+  - type: TRANSFER
+    entity: unicorn
+    to_container: null
+  - type: FLAG
+    flag: unicorn_frightened
+    value: true
+  output: The unicorn, unsurprised by this evidence that you are indeed the uncouth sort of vagabond it
+    suspected you were, melts into the hedges and is gone.
+- hyper_edge_id: attack_317
+  name: attack_317
+  priority: 20
+  clique:
+    subject: player
+    verb: attack
+    target: unicorn
+  when:
+  - type: entity_in_room
+    entity: gold_key
+    room: unicorn
+  operators:
+  - type: TRANSFER
+    entity: unicorn
+    to_container: null
+  - type: FLAG
+    flag: unicorn_frightened
+    value: true
+  output: The unicorn, unsurprised by this evidence that you are indeed the uncouth sort of vagabond it
+    suspected you were, melts into the hedges and is gone.
+- hyper_edge_id: attack_318
+  name: attack_318
+  priority: 20
+  clique:
+    subject: player
+    verb: attack
+    target: unicorn
+    instrument: '*'
+  when:
+  - type: entity_in_room
+    entity: gold_key
+    room: unicorn
+  operators:
+  - type: TRANSFER
+    entity: unicorn
+    to_container: null
+  - type: FLAG
+    flag: unicorn_frightened
+    value: true
+  output: The unicorn, unsurprised by this evidence that you are indeed the uncouth sort of vagabond it
+    suspected you were, melts into the hedges and is gone.
+- hyper_edge_id: follow_319
+  name: follow_319
+  priority: 20
+  clique:
+    subject: player
+    verb: follow
+    target: gold_key
+  when:
+  - type: entity_in_room
+    entity: gold_key
+    room: unicorn
+  output: The unicorn shies away as you approach.
+- hyper_edge_id: examine_320
+  name: examine_320
+  priority: 20
+  clique:
+    subject: player
+    verb: examine
+    target: gold_key
+  when:
+  - type: entity_in_room
+    entity: gold_key
+    room: unicorn
+  output: The unicorn shies away as you approach.
+- hyper_edge_id: take_321
+  name: take_321
+  priority: 20
+  clique:
+    subject: player
+    verb: take
+    target: gold_key
+  when:
+  - type: entity_in_room
+    entity: gold_key
+    room: unicorn
+  operators:
+  - type: TRANSFER
+    entity: unicorn
+    to_container: null
+  - type: FLAG
+    flag: unicorn_frightened
+    value: true
+  output: The unicorn, unsurprised by this evidence that you are indeed the uncouth sort of vagabond it
+    suspected you were, melts into the hedges and is gone.
+- hyper_edge_id: take_322
+  name: take_322
+  priority: 20
+  clique:
+    subject: player
+    verb: take
+    target: gold_key
+    instrument: '*'
+  when:
+  - type: entity_in_room
+    entity: gold_key
+    room: unicorn
+  operators:
+  - type: TRANSFER
+    entity: unicorn
+    to_container: null
+  - type: FLAG
+    flag: unicorn_frightened
+    value: true
+  output: The unicorn, unsurprised by this evidence that you are indeed the uncouth sort of vagabond it
+    suspected you were, melts into the hedges and is gone.
+- hyper_edge_id: rub_323
+  name: rub_323
+  priority: 20
+  clique:
+    subject: player
+    verb: rub
+    target: gold_key
+  when:
+  - type: entity_in_room
+    entity: gold_key
+    room: unicorn
+  operators:
+  - type: TRANSFER
+    entity: unicorn
+    to_container: null
+  - type: FLAG
+    flag: unicorn_frightened
+    value: true
+  output: The unicorn, unsurprised by this evidence that you are indeed the uncouth sort of vagabond it
+    suspected you were, melts into the hedges and is gone.
+- hyper_edge_id: rub_324
+  name: rub_324
+  priority: 20
+  clique:
+    subject: player
+    verb: rub
+    target: gold_key
+    instrument: '*'
+  when:
+  - type: entity_in_room
+    entity: gold_key
+    room: unicorn
+  operators:
+  - type: TRANSFER
+    entity: unicorn
+    to_container: null
+  - type: FLAG
+    flag: unicorn_frightened
+    value: true
+  output: The unicorn, unsurprised by this evidence that you are indeed the uncouth sort of vagabond it
+    suspected you were, melts into the hedges and is gone.
+- hyper_edge_id: break_325
+  name: break_325
+  priority: 20
+  clique:
+    subject: player
+    verb: break
+    target: gold_key
+  when:
+  - type: entity_in_room
+    entity: gold_key
+    room: unicorn
+  operators:
+  - type: TRANSFER
+    entity: unicorn
+    to_container: null
+  - type: FLAG
+    flag: unicorn_frightened
+    value: true
+  output: The unicorn, unsurprised by this evidence that you are indeed the uncouth sort of vagabond it
+    suspected you were, melts into the hedges and is gone.
+- hyper_edge_id: break_326
+  name: break_326
+  priority: 20
+  clique:
+    subject: player
+    verb: break
+    target: gold_key
+    instrument: '*'
+  when:
+  - type: entity_in_room
+    entity: gold_key
+    room: unicorn
+  operators:
+  - type: TRANSFER
+    entity: unicorn
+    to_container: null
+  - type: FLAG
+    flag: unicorn_frightened
+    value: true
+  output: The unicorn, unsurprised by this evidence that you are indeed the uncouth sort of vagabond it
+    suspected you were, melts into the hedges and is gone.
+- hyper_edge_id: attack_327
+  name: attack_327
+  priority: 20
+  clique:
+    subject: player
+    verb: attack
+    target: gold_key
+  when:
+  - type: entity_in_room
+    entity: gold_key
+    room: unicorn
+  operators:
+  - type: TRANSFER
+    entity: unicorn
+    to_container: null
+  - type: FLAG
+    flag: unicorn_frightened
+    value: true
+  output: The unicorn, unsurprised by this evidence that you are indeed the uncouth sort of vagabond it
+    suspected you were, melts into the hedges and is gone.
+- hyper_edge_id: attack_328
+  name: attack_328
+  priority: 20
+  clique:
+    subject: player
+    verb: attack
+    target: gold_key
+    instrument: '*'
+  when:
+  - type: entity_in_room
+    entity: gold_key
+    room: unicorn
+  operators:
+  - type: TRANSFER
+    entity: unicorn
+    to_container: null
+  - type: FLAG
+    flag: unicorn_frightened
+    value: true
+  output: The unicorn, unsurprised by this evidence that you are indeed the uncouth sort of vagabond it
+    suspected you were, melts into the hedges and is gone.
+- hyper_edge_id: follow_329
+  name: follow_329
+  priority: 20
+  clique:
+    subject: player
+    verb: follow
+    target: ribbon
+  when:
+  - type: entity_in_room
+    entity: gold_key
+    room: unicorn
+  output: The unicorn shies away as you approach.
+- hyper_edge_id: examine_330
+  name: examine_330
+  priority: 20
+  clique:
+    subject: player
+    verb: examine
+    target: ribbon
+  when:
+  - type: entity_in_room
+    entity: gold_key
+    room: unicorn
+  output: The unicorn shies away as you approach.
+- hyper_edge_id: take_331
+  name: take_331
+  priority: 20
+  clique:
+    subject: player
+    verb: take
+    target: ribbon
+  when:
+  - type: entity_in_room
+    entity: gold_key
+    room: unicorn
+  operators:
+  - type: TRANSFER
+    entity: unicorn
+    to_container: null
+  - type: FLAG
+    flag: unicorn_frightened
+    value: true
+  output: The unicorn, unsurprised by this evidence that you are indeed the uncouth sort of vagabond it
+    suspected you were, melts into the hedges and is gone.
+- hyper_edge_id: take_332
+  name: take_332
+  priority: 20
+  clique:
+    subject: player
+    verb: take
+    target: ribbon
+    instrument: '*'
+  when:
+  - type: entity_in_room
+    entity: gold_key
+    room: unicorn
+  operators:
+  - type: TRANSFER
+    entity: unicorn
+    to_container: null
+  - type: FLAG
+    flag: unicorn_frightened
+    value: true
+  output: The unicorn, unsurprised by this evidence that you are indeed the uncouth sort of vagabond it
+    suspected you were, melts into the hedges and is gone.
+- hyper_edge_id: rub_333
+  name: rub_333
+  priority: 20
+  clique:
+    subject: player
+    verb: rub
+    target: ribbon
+  when:
+  - type: entity_in_room
+    entity: gold_key
+    room: unicorn
+  operators:
+  - type: TRANSFER
+    entity: unicorn
+    to_container: null
+  - type: FLAG
+    flag: unicorn_frightened
+    value: true
+  output: The unicorn, unsurprised by this evidence that you are indeed the uncouth sort of vagabond it
+    suspected you were, melts into the hedges and is gone.
+- hyper_edge_id: rub_334
+  name: rub_334
+  priority: 20
+  clique:
+    subject: player
+    verb: rub
+    target: ribbon
+    instrument: '*'
+  when:
+  - type: entity_in_room
+    entity: gold_key
+    room: unicorn
+  operators:
+  - type: TRANSFER
+    entity: unicorn
+    to_container: null
+  - type: FLAG
+    flag: unicorn_frightened
+    value: true
+  output: The unicorn, unsurprised by this evidence that you are indeed the uncouth sort of vagabond it
+    suspected you were, melts into the hedges and is gone.
+- hyper_edge_id: break_335
+  name: break_335
+  priority: 20
+  clique:
+    subject: player
+    verb: break
+    target: ribbon
+  when:
+  - type: entity_in_room
+    entity: gold_key
+    room: unicorn
+  operators:
+  - type: TRANSFER
+    entity: unicorn
+    to_container: null
+  - type: FLAG
+    flag: unicorn_frightened
+    value: true
+  output: The unicorn, unsurprised by this evidence that you are indeed the uncouth sort of vagabond it
+    suspected you were, melts into the hedges and is gone.
+- hyper_edge_id: break_336
+  name: break_336
+  priority: 20
+  clique:
+    subject: player
+    verb: break
+    target: ribbon
+    instrument: '*'
+  when:
+  - type: entity_in_room
+    entity: gold_key
+    room: unicorn
+  operators:
+  - type: TRANSFER
+    entity: unicorn
+    to_container: null
+  - type: FLAG
+    flag: unicorn_frightened
+    value: true
+  output: The unicorn, unsurprised by this evidence that you are indeed the uncouth sort of vagabond it
+    suspected you were, melts into the hedges and is gone.
+- hyper_edge_id: attack_337
+  name: attack_337
+  priority: 20
+  clique:
+    subject: player
+    verb: attack
+    target: ribbon
+  when:
+  - type: entity_in_room
+    entity: gold_key
+    room: unicorn
+  operators:
+  - type: TRANSFER
+    entity: unicorn
+    to_container: null
+  - type: FLAG
+    flag: unicorn_frightened
+    value: true
+  output: The unicorn, unsurprised by this evidence that you are indeed the uncouth sort of vagabond it
+    suspected you were, melts into the hedges and is gone.
+- hyper_edge_id: attack_338
+  name: attack_338
+  priority: 20
+  clique:
+    subject: player
+    verb: attack
+    target: ribbon
+    instrument: '*'
+  when:
+  - type: entity_in_room
+    entity: gold_key
+    room: unicorn
+  operators:
+  - type: TRANSFER
+    entity: unicorn
+    to_container: null
+  - type: FLAG
+    flag: unicorn_frightened
+    value: true
+  output: The unicorn, unsurprised by this evidence that you are indeed the uncouth sort of vagabond it
+    suspected you were, melts into the hedges and is gone.
+- hyper_edge_id: take_339
+  name: take_339
+  priority: 9
+  clique:
+    subject: player
+    verb: take
+    target: rose_bush
+  output: You prick your finger trying to take a rose, and jump back annoyed. The rose almost seemed to
+    move its thorns into your path.
+- hyper_edge_id: take_340
+  name: take_340
+  priority: 9
+  clique:
+    subject: player
+    verb: take
+    target: moss
+  output: Some of the moss rubs off on you, but it stops glowing very quickly once plucked from its environment.
+- hyper_edge_id: rub_341
+  name: rub_341
+  priority: 9
+  clique:
+    subject: player
+    verb: rub
+    target: moss
+  output: Some of the moss rubs off on you, but it stops glowing very quickly once plucked from its environment.
+- hyper_edge_id: take_342
+  name: take_342
+  priority: 9
+  clique:
+    subject: player
+    verb: take
+    target: stala
+  output: The only ones you can reach are too large to successfully break off.
+- hyper_edge_id: take_343
+  name: take_343
+  priority: 9
+  clique:
+    subject: player
+    verb: take
+    target: stala
+    instrument: '*'
+  output: The only ones you can reach are too large to successfully break off.
+- hyper_edge_id: break_344
+  name: break_344
+  priority: 9
+  clique:
+    subject: player
+    verb: break
+    target: stala
+  output: The only ones you can reach are too large to successfully break off.
+- hyper_edge_id: break_345
+  name: break_345
+  priority: 9
+  clique:
+    subject: player
+    verb: break
+    target: stala
+    instrument: '*'
+  output: The only ones you can reach are too large to successfully break off.
+- hyper_edge_id: open_346
+  name: open_346
+  priority: 20
+  clique:
+    subject: player
+    verb: open
+    target: chest
+  when:
+  - type: entity_has_component
+    entity: chest
+    component: reach_inside
+    value: false
+  - type: flag_is_not_set
+    flag: chest_tried
+  - type: flag_compare
+    flag: quip
+    op: lte
+    value: 15
+  operators:
+  - type: TRANSFORM
+    entity: chest
+    component: reach_inside
+    old_value: false
+    new_value: true
+  - type: FLAG
+    flag: chest_tried
+    value: true
+  output: |-
+    The rotten wooden chest opens.
+    Nestled in the chest is a wrought gold statuette of a dragon.
+- hyper_edge_id: open_347
+  name: open_347
+  priority: 22
+  clique:
+    subject: player
+    verb: open
+    target: chest
+  when:
+  - type: entity_has_component
+    entity: chest
+    component: reach_inside
+    value: false
+  - type: flag_is_not_set
+    flag: chest_tried
+  - type: flag_compare
+    flag: quip
+    op: lte
+    value: 15
+  - type: entity_in_room
+    entity: princess
+    room: '@anchor'
+  - type: flag_is_not_set
+    flag: princess_awake
+  operators:
+  - type: TRANSFORM
+    entity: chest
+    component: reach_inside
+    old_value: false
+    new_value: true
+  - type: FLAG
+    flag: chest_tried
+    value: true
+  - type: FLAG
+    flag: princess_awake
+    value: true
+  - type: FLAG
+    flag: princess_in
+    value: 2
+  output: |-
+    The rotten wooden chest opens.
+    Nestled in the chest is a wrought gold statuette of a dragon.
+    The opening of the squeaky lid startles the young woman.
+    The princess (for she is obviously one) shakes herself awake, then notices you for the first time. She smiles. "Thank you for rescuing me from that horrid worm," she says. "I must depart. My parents will be worried about me." With that, she arises, looking purposefully out of the lair.
+- hyper_edge_id: open_348
+  name: open_348
+  priority: 24
+  clique:
+    subject: player
+    verb: open
+    target: chest
+  when:
+  - type: entity_has_component
+    entity: chest
+    component: reach_inside
+    value: false
+  - type: flag_is_not_set
+    flag: chest_tried
+  - type: flag_compare
+    flag: quip
+    op: lte
+    value: 15
+  - type: entity_has_component
+    entity: chest
+    component: fresh
+    value: true
+  operators:
+  - type: TRANSFORM
+    entity: chest
+    component: reach_inside
+    old_value: false
+    new_value: true
+  - type: FLAG
+    flag: chest_tried
+    value: true
+  - type: TRANSFORM
+    entity: chest
+    component: fresh
+    old_value: true
+    new_value: false
+  output: |-
+    The rotten wooden chest opens.
+    Nestled in the chest is a wrought gold statuette of a dragon.
+- hyper_edge_id: open_349
+  name: open_349
+  priority: 26
+  clique:
+    subject: player
+    verb: open
+    target: chest
+  when:
+  - type: entity_has_component
+    entity: chest
+    component: reach_inside
+    value: false
+  - type: flag_is_not_set
+    flag: chest_tried
+  - type: flag_compare
+    flag: quip
+    op: lte
+    value: 15
+  - type: entity_in_room
+    entity: princess
+    room: '@anchor'
+  - type: flag_is_not_set
+    flag: princess_awake
+  - type: entity_has_component
+    entity: chest
+    component: fresh
+    value: true
+  operators:
+  - type: TRANSFORM
+    entity: chest
+    component: reach_inside
+    old_value: false
+    new_value: true
+  - type: FLAG
+    flag: chest_tried
+    value: true
+  - type: TRANSFORM
+    entity: chest
+    component: fresh
+    old_value: true
+    new_value: false
+  - type: FLAG
+    flag: princess_awake
+    value: true
+  - type: FLAG
+    flag: princess_in
+    value: 2
+  output: |-
+    The rotten wooden chest opens.
+    Nestled in the chest is a wrought gold statuette of a dragon.
+    The opening of the squeaky lid startles the young woman.
+    The princess (for she is obviously one) shakes herself awake, then notices you for the first time. She smiles. "Thank you for rescuing me from that horrid worm," she says. "I must depart. My parents will be worried about me." With that, she arises, looking purposefully out of the lair.
+- hyper_edge_id: open_350
+  name: open_350
+  priority: 21
+  clique:
+    subject: player
+    verb: open
+    target: chest
+  when:
+  - type: entity_has_component
+    entity: chest
+    component: reach_inside
+    value: false
+  - type: flag_is_not_set
+    flag: chest_tried
+  - type: flag_compare
+    flag: quip
+    op: lte
+    value: 15
+  - type: container_empty
+    room: chest
+  operators:
+  - type: TRANSFORM
+    entity: chest
+    component: reach_inside
+    old_value: false
+    new_value: true
+  - type: FLAG
+    flag: chest_tried
+    value: true
+  output: Opened.
+- hyper_edge_id: open_351
+  name: open_351
+  priority: 23
+  clique:
+    subject: player
+    verb: open
+    target: chest
+  when:
+  - type: entity_has_component
+    entity: chest
+    component: reach_inside
+    value: false
+  - type: flag_is_not_set
+    flag: chest_tried
+  - type: flag_compare
+    flag: quip
+    op: lte
+    value: 15
+  - type: entity_in_room
+    entity: princess
+    room: '@anchor'
+  - type: flag_is_not_set
+    flag: princess_awake
+  - type: container_empty
+    room: chest
+  operators:
+  - type: TRANSFORM
+    entity: chest
+    component: reach_inside
+    old_value: false
+    new_value: true
+  - type: FLAG
+    flag: chest_tried
+    value: true
+  - type: FLAG
+    flag: princess_awake
+    value: true
+  - type: FLAG
+    flag: princess_in
+    value: 2
+  output: |-
+    Opened.
+    The opening of the squeaky lid startles the young woman.
+    The princess (for she is obviously one) shakes herself awake, then notices you for the first time. She smiles. "Thank you for rescuing me from that horrid worm," she says. "I must depart. My parents will be worried about me." With that, she arises, looking purposefully out of the lair.
+- hyper_edge_id: open_352
+  name: open_352
+  priority: 25
+  clique:
+    subject: player
+    verb: open
+    target: chest
+  when:
+  - type: entity_has_component
+    entity: chest
+    component: reach_inside
+    value: false
+  - type: flag_is_not_set
+    flag: chest_tried
+  - type: flag_compare
+    flag: quip
+    op: lte
+    value: 15
+  - type: container_empty
+    room: chest
+  - type: entity_has_component
+    entity: chest
+    component: fresh
+    value: true
+  operators:
+  - type: TRANSFORM
+    entity: chest
+    component: reach_inside
+    old_value: false
+    new_value: true
+  - type: FLAG
+    flag: chest_tried
+    value: true
+  - type: TRANSFORM
+    entity: chest
+    component: fresh
+    old_value: true
+    new_value: false
+  output: Opened.
+- hyper_edge_id: open_353
+  name: open_353
+  priority: 27
+  clique:
+    subject: player
+    verb: open
+    target: chest
+  when:
+  - type: entity_has_component
+    entity: chest
+    component: reach_inside
+    value: false
+  - type: flag_is_not_set
+    flag: chest_tried
+  - type: flag_compare
+    flag: quip
+    op: lte
+    value: 15
+  - type: entity_in_room
+    entity: princess
+    room: '@anchor'
+  - type: flag_is_not_set
+    flag: princess_awake
+  - type: container_empty
+    room: chest
+  - type: entity_has_component
+    entity: chest
+    component: fresh
+    value: true
+  operators:
+  - type: TRANSFORM
+    entity: chest
+    component: reach_inside
+    old_value: false
+    new_value: true
+  - type: FLAG
+    flag: chest_tried
+    value: true
+  - type: TRANSFORM
+    entity: chest
+    component: fresh
+    old_value: true
+    new_value: false
+  - type: FLAG
+    flag: princess_awake
+    value: true
+  - type: FLAG
+    flag: princess_in
+    value: 2
+  output: |-
+    Opened.
+    The opening of the squeaky lid startles the young woman.
+    The princess (for she is obviously one) shakes herself awake, then notices you for the first time. She smiles. "Thank you for rescuing me from that horrid worm," she says. "I must depart. My parents will be worried about me." With that, she arises, looking purposefully out of the lair.
+- hyper_edge_id: open_354
+  name: open_354
+  priority: 30
+  clique:
+    subject: player
+    verb: open
+    target: chest
+  when:
+  - type: entity_has_component
+    entity: chest
+    component: reach_inside
+    value: false
+  - type: flag_is_set
+    flag: chest_tried
+  - type: entity_in_room
+    entity: statuette
+    room: chest
+  - type: entity_not_in_room
+    entity: collar
+    room: chest
+  - type: entity_not_in_room
+    entity: palantir_4
+    room: chest
+  - type: entity_not_in_room
+    entity: palantir_3
+    room: chest
+  - type: entity_not_in_room
+    entity: crown
+    room: chest
+  - type: entity_not_in_room
+    entity: palantir_1
+    room: chest
+  - type: entity_not_in_room
+    entity: violin
+    room: chest
+  - type: entity_not_in_room
+    entity: pearl
+    room: chest
+  - type: entity_not_in_room
+    entity: coin
+    room: chest
+  - type: entity_not_in_room
+    entity: stamp
+    room: chest
+  - type: entity_not_in_room
+    entity: ruby
+    room: chest
+  - type: entity_not_in_room
+    entity: candy
+    room: chest
+  - type: entity_not_in_room
+    entity: bills
+    room: chest
+  - type: entity_not_in_room
+    entity: portrait
+    room: chest
+  - type: entity_not_in_room
+    entity: palantir_2
+    room: chest
+  - type: entity_not_in_room
+    entity: gold_key
+    room: chest
+  - type: entity_not_in_room
+    entity: wand
+    room: chest
+  operators:
+  - type: TRANSFORM
+    entity: chest
+    component: reach_inside
+    old_value: false
+    new_value: true
+  output: |-
+    The rotten wooden chest opens.
+    Nestled in the chest is a wrought gold statuette of a dragon.
+- hyper_edge_id: open_355
+  name: open_355
+  priority: 31
+  clique:
+    subject: player
+    verb: open
+    target: chest
+  when:
+  - type: entity_has_component
+    entity: chest
+    component: reach_inside
+    value: false
+  - type: flag_is_set
+    flag: chest_tried
+  - type: entity_in_room
+    entity: statuette
+    room: chest
+  - type: entity_not_in_room
+    entity: collar
+    room: chest
+  - type: entity_not_in_room
+    entity: palantir_4
+    room: chest
+  - type: entity_not_in_room
+    entity: palantir_3
+    room: chest
+  - type: entity_not_in_room
+    entity: crown
+    room: chest
+  - type: entity_not_in_room
+    entity: palantir_1
+    room: chest
+  - type: entity_not_in_room
+    entity: violin
+    room: chest
+  - type: entity_not_in_room
+    entity: pearl
+    room: chest
+  - type: entity_not_in_room
+    entity: coin
+    room: chest
+  - type: entity_not_in_room
+    entity: stamp
+    room: chest
+  - type: entity_not_in_room
+    entity: ruby
+    room: chest
+  - type: entity_not_in_room
+    entity: candy
+    room: chest
+  - type: entity_not_in_room
+    entity: bills
+    room: chest
+  - type: entity_not_in_room
+    entity: portrait
+    room: chest
+  - type: entity_not_in_room
+    entity: palantir_2
+    room: chest
+  - type: entity_not_in_room
+    entity: gold_key
+    room: chest
+  - type: entity_not_in_room
+    entity: wand
+    room: chest
+  - type: entity_has_component
+    entity: chest
+    component: fresh
+    value: true
+  operators:
+  - type: TRANSFORM
+    entity: chest
+    component: reach_inside
+    old_value: false
+    new_value: true
+  - type: TRANSFORM
+    entity: chest
+    component: fresh
+    old_value: true
+    new_value: false
+  output: |-
+    The rotten wooden chest opens.
+    Nestled in the chest is a wrought gold statuette of a dragon.
+- hyper_edge_id: open_356
+  name: open_356
+  priority: 10
+  clique:
+    subject: player
+    verb: open
+    target: chest
+  when:
+  - type: entity_has_component
+    entity: chest
+    component: reach_inside
+    value: false
+  - type: flag_is_not_set
+    flag: chest_tried
+  operators:
+  - type: FLAG
+    flag: chest_tried
+    value: true
+  output: The hinges are very rusty, but they seem to be starting to give. You can probably open it if
+    you try again. There is something bumping around inside.
+- hyper_edge_id: open_357
+  name: open_357
+  priority: 11
+  clique:
+    subject: player
+    verb: open
+    target: chest
+  when:
+  - type: entity_has_component
+    entity: chest
+    component: reach_inside
+    value: false
+  - type: flag_is_not_set
+    flag: chest_tried
+  - type: entity_in_room
+    entity: princess
+    room: '@anchor'
+  - type: flag_is_not_set
+    flag: princess_awake
+  operators:
+  - type: FLAG
+    flag: chest_tried
+    value: true
+  - type: FLAG
+    flag: princess_awake
+    value: true
+  - type: FLAG
+    flag: princess_in
+    value: 2
+  output: |-
+    The hinges are very rusty, but they seem to be starting to give. You can probably open it if you try again. There is something bumping around inside. All this rummaging around has startled the young woman.
+    The princess (for she is obviously one) shakes herself awake, then notices you for the first time. She smiles. "Thank you for rescuing me from that horrid worm," she says. "I must depart. My parents will be worried about me." With that, she arises, looking purposefully out of the lair.
+- hyper_edge_id: scene_358
+  name: scene_358
+  priority: 10
+  clique:
+    subject: player
+    verb: '@scene'
+    target: princess
+  when:
+  - type: flag_is_set
+    flag: princess_awake
+  output: There is a dishevelled and slightly unkempt princess here.
+- hyper_edge_id: any_359
+  name: any_359
+  priority: 20
+  clique:
+    subject: player
+    verb: '@any'
+    target: global_princess
+  output: There is no princess here.
+- hyper_edge_id: follow_360
+  name: follow_360
+  priority: 30
+  clique:
+    subject: player
+    verb: follow
+    target: princess
+  output: I seem to have lost track of her.
+- hyper_edge_id: follow_361
+  name: follow_361
+  priority: 32
+  clique:
+    subject: player
+    verb: follow
+    target: princess
+  when:
+  - type: entity_in_room
+    entity: princess
+    room: '@anchor'
+  output: You can't follow her until she leaves...
+- hyper_edge_id: follow_362
+  name: follow_362
+  priority: 31
+  clique:
+    subject: player
+    verb: follow
+    target: princess
+  when:
+  - type: flag_compare
+    flag: princess_went
+    op: eq
+    value: 1
+  operators:
+  - type: TELEPORT
+    entity: player
+    to_anchor: dragon_room
+  output: ''
+- hyper_edge_id: follow_363
+  name: follow_363
+  priority: 31
+  clique:
+    subject: player
+    verb: follow
+    target: princess
+  when:
+  - type: flag_compare
+    flag: princess_went
+    op: eq
+    value: 2
+  operators:
+  - type: TELEPORT
+    entity: player
+    to_anchor: ledge_tunnel
+  output: ''
+- hyper_edge_id: follow_364
+  name: follow_364
+  priority: 31
+  clique:
+    subject: player
+    verb: follow
+    target: princess
+  when:
+  - type: flag_compare
+    flag: princess_went
+    op: eq
+    value: 3
+  operators:
+  - type: TELEPORT
+    entity: player
+    to_anchor: ravine_ledge
+  output: ''
+- hyper_edge_id: follow_365
+  name: follow_365
+  priority: 31
+  clique:
+    subject: player
+    verb: follow
+    target: princess
+  when:
+  - type: flag_compare
+    flag: princess_went
+    op: eq
+    value: 4
+  operators:
+  - type: TELEPORT
+    entity: player
+    to_anchor: deep_ford
+  output: ''
+- hyper_edge_id: follow_366
+  name: follow_366
+  priority: 31
+  clique:
+    subject: player
+    verb: follow
+    target: princess
+  when:
+  - type: flag_compare
+    flag: princess_went
+    op: eq
+    value: 5
+  operators:
+  - type: TELEPORT
+    entity: player
+    to_anchor: marble_hall
+  output: ''
+- hyper_edge_id: follow_367
+  name: follow_367
+  priority: 31
+  clique:
+    subject: player
+    verb: follow
+    target: princess
+  when:
+  - type: flag_compare
+    flag: princess_went
+    op: eq
+    value: 6
+  operators:
+  - type: TELEPORT
+    entity: player
+    to_anchor: stream_path
+  output: ''
+- hyper_edge_id: follow_368
+  name: follow_368
+  priority: 31
+  clique:
+    subject: player
+    verb: follow
+    target: princess
+  when:
+  - type: flag_compare
+    flag: princess_went
+    op: eq
+    value: 7
+  operators:
+  - type: TELEPORT
+    entity: player
+    to_anchor: formal_garden
+  output: ''
+- hyper_edge_id: follow_369
+  name: follow_369
+  priority: 31
+  clique:
+    subject: player
+    verb: follow
+    target: princess
+  when:
+  - type: flag_compare
+    flag: princess_went
+    op: eq
+    value: 8
+  operators:
+  - type: TELEPORT
+    entity: player
+    to_anchor: garden_north
+  output: ''
+- hyper_edge_id: follow_370
+  name: follow_370
+  priority: 31
+  clique:
+    subject: player
+    verb: follow
+    target: princess
+  when:
+  - type: flag_compare
+    flag: princess_went
+    op: eq
+    value: 9
+  operators:
+  - type: TELEPORT
+    entity: player
+    to_anchor: gazebo_room
+  output: ''
+- hyper_edge_id: follow_371
+  name: follow_371
+  priority: 30
+  clique:
+    subject: player
+    verb: follow
+    target: global_princess
+  output: I seem to have lost track of her.
+- hyper_edge_id: follow_372
+  name: follow_372
+  priority: 32
+  clique:
+    subject: player
+    verb: follow
+    target: global_princess
+  when:
+  - type: entity_in_room
+    entity: princess
+    room: '@anchor'
+  output: You can't follow her until she leaves...
+- hyper_edge_id: follow_373
+  name: follow_373
+  priority: 31
+  clique:
+    subject: player
+    verb: follow
+    target: global_princess
+  when:
+  - type: flag_compare
+    flag: princess_went
+    op: eq
+    value: 1
+  operators:
+  - type: TELEPORT
+    entity: player
+    to_anchor: dragon_room
+  output: ''
+- hyper_edge_id: follow_374
+  name: follow_374
+  priority: 31
+  clique:
+    subject: player
+    verb: follow
+    target: global_princess
+  when:
+  - type: flag_compare
+    flag: princess_went
+    op: eq
+    value: 2
+  operators:
+  - type: TELEPORT
+    entity: player
+    to_anchor: ledge_tunnel
+  output: ''
+- hyper_edge_id: follow_375
+  name: follow_375
+  priority: 31
+  clique:
+    subject: player
+    verb: follow
+    target: global_princess
+  when:
+  - type: flag_compare
+    flag: princess_went
+    op: eq
+    value: 3
+  operators:
+  - type: TELEPORT
+    entity: player
+    to_anchor: ravine_ledge
+  output: ''
+- hyper_edge_id: follow_376
+  name: follow_376
+  priority: 31
+  clique:
+    subject: player
+    verb: follow
+    target: global_princess
+  when:
+  - type: flag_compare
+    flag: princess_went
+    op: eq
+    value: 4
+  operators:
+  - type: TELEPORT
+    entity: player
+    to_anchor: deep_ford
+  output: ''
+- hyper_edge_id: follow_377
+  name: follow_377
+  priority: 31
+  clique:
+    subject: player
+    verb: follow
+    target: global_princess
+  when:
+  - type: flag_compare
+    flag: princess_went
+    op: eq
+    value: 5
+  operators:
+  - type: TELEPORT
+    entity: player
+    to_anchor: marble_hall
+  output: ''
+- hyper_edge_id: follow_378
+  name: follow_378
+  priority: 31
+  clique:
+    subject: player
+    verb: follow
+    target: global_princess
+  when:
+  - type: flag_compare
+    flag: princess_went
+    op: eq
+    value: 6
+  operators:
+  - type: TELEPORT
+    entity: player
+    to_anchor: stream_path
+  output: ''
+- hyper_edge_id: follow_379
+  name: follow_379
+  priority: 31
+  clique:
+    subject: player
+    verb: follow
+    target: global_princess
+  when:
+  - type: flag_compare
+    flag: princess_went
+    op: eq
+    value: 7
+  operators:
+  - type: TELEPORT
+    entity: player
+    to_anchor: formal_garden
+  output: ''
+- hyper_edge_id: follow_380
+  name: follow_380
+  priority: 31
+  clique:
+    subject: player
+    verb: follow
+    target: global_princess
+  when:
+  - type: flag_compare
+    flag: princess_went
+    op: eq
+    value: 8
+  operators:
+  - type: TELEPORT
+    entity: player
+    to_anchor: garden_north
+  output: ''
+- hyper_edge_id: follow_381
+  name: follow_381
+  priority: 31
+  clique:
+    subject: player
+    verb: follow
+    target: global_princess
+  when:
+  - type: flag_compare
+    flag: princess_went
+    op: eq
+    value: 9
+  operators:
+  - type: TELEPORT
+    entity: player
+    to_anchor: gazebo_room
+  output: ''
+- hyper_edge_id: attack_382
+  name: attack_382
+  priority: 30
+  clique:
+    subject: player
+    verb: attack
+    target: princess
+  operators:
+  - type: TRANSFER
+    entity: princess
+    to_container: null
+  - type: FLAG
+    flag: dying
+    value: true
+  output: The princess screams as you approach. "Won't someone deliver me from this awful fate?" she cries.
+    Just in time, the Wizard of Frobozz appears, seeming to unroll himself out of nothing like a window
+    shade. "Fry!" he intones, and a massive bolt of lightning reduces you to a pile of smoking ashes.
+    (Serves you right, too, if you ask me.)
+- hyper_edge_id: attack_383
+  name: attack_383
+  priority: 30
+  clique:
+    subject: player
+    verb: attack
+    target: princess
+    instrument: '*'
+  operators:
+  - type: TRANSFER
+    entity: princess
+    to_container: null
+  - type: FLAG
+    flag: dying
+    value: true
+  output: The princess screams as you approach. "Won't someone deliver me from this awful fate?" she cries.
+    Just in time, the Wizard of Frobozz appears, seeming to unroll himself out of nothing like a window
+    shade. "Fry!" he intones, and a massive bolt of lightning reduces you to a pile of smoking ashes.
+    (Serves you right, too, if you ask me.)
+- hyper_edge_id: attack_384
+  name: attack_384
+  priority: 31
+  clique:
+    subject: player
+    verb: attack
+    target: princess
+  when:
+  - type: entity_in_room
+    entity: wizard
+    room: '@anchor'
+  operators:
+  - type: TRANSFER
+    entity: princess
+    to_container: null
+  - type: FLAG
+    flag: dying
+    value: true
+  output: The princess screams as you approach. "Won't someone deliver me from this awful fate?" she cries.
+    Shocked, the Wizard of Frobozz turns toward you. "Fry!" he intones, and a massive bolt of lightning
+    reduces you to a pile of smoking ashes. (Serves you right, too, if you ask me.)
+- hyper_edge_id: attack_385
+  name: attack_385
+  priority: 31
+  clique:
+    subject: player
+    verb: attack
+    target: princess
+    instrument: '*'
+  when:
+  - type: entity_in_room
+    entity: wizard
+    room: '@anchor'
+  operators:
+  - type: TRANSFER
+    entity: princess
+    to_container: null
+  - type: FLAG
+    flag: dying
+    value: true
+  output: The princess screams as you approach. "Won't someone deliver me from this awful fate?" she cries.
+    Shocked, the Wizard of Frobozz turns toward you. "Fry!" he intones, and a massive bolt of lightning
+    reduces you to a pile of smoking ashes. (Serves you right, too, if you ask me.)
+- hyper_edge_id: break_386
+  name: break_386
+  priority: 30
+  clique:
+    subject: player
+    verb: break
+    target: princess
+  operators:
+  - type: TRANSFER
+    entity: princess
+    to_container: null
+  - type: FLAG
+    flag: dying
+    value: true
+  output: The princess screams as you approach. "Won't someone deliver me from this awful fate?" she cries.
+    Just in time, the Wizard of Frobozz appears, seeming to unroll himself out of nothing like a window
+    shade. "Fry!" he intones, and a massive bolt of lightning reduces you to a pile of smoking ashes.
+    (Serves you right, too, if you ask me.)
+- hyper_edge_id: break_387
+  name: break_387
+  priority: 30
+  clique:
+    subject: player
+    verb: break
+    target: princess
+    instrument: '*'
+  operators:
+  - type: TRANSFER
+    entity: princess
+    to_container: null
+  - type: FLAG
+    flag: dying
+    value: true
+  output: The princess screams as you approach. "Won't someone deliver me from this awful fate?" she cries.
+    Just in time, the Wizard of Frobozz appears, seeming to unroll himself out of nothing like a window
+    shade. "Fry!" he intones, and a massive bolt of lightning reduces you to a pile of smoking ashes.
+    (Serves you right, too, if you ask me.)
+- hyper_edge_id: break_388
+  name: break_388
+  priority: 31
+  clique:
+    subject: player
+    verb: break
+    target: princess
+  when:
+  - type: entity_in_room
+    entity: wizard
+    room: '@anchor'
+  operators:
+  - type: TRANSFER
+    entity: princess
+    to_container: null
+  - type: FLAG
+    flag: dying
+    value: true
+  output: The princess screams as you approach. "Won't someone deliver me from this awful fate?" she cries.
+    Shocked, the Wizard of Frobozz turns toward you. "Fry!" he intones, and a massive bolt of lightning
+    reduces you to a pile of smoking ashes. (Serves you right, too, if you ask me.)
+- hyper_edge_id: break_389
+  name: break_389
+  priority: 31
+  clique:
+    subject: player
+    verb: break
+    target: princess
+    instrument: '*'
+  when:
+  - type: entity_in_room
+    entity: wizard
+    room: '@anchor'
+  operators:
+  - type: TRANSFER
+    entity: princess
+    to_container: null
+  - type: FLAG
+    flag: dying
+    value: true
+  output: The princess screams as you approach. "Won't someone deliver me from this awful fate?" she cries.
+    Shocked, the Wizard of Frobozz turns toward you. "Fry!" he intones, and a massive bolt of lightning
+    reduces you to a pile of smoking ashes. (Serves you right, too, if you ask me.)
+- hyper_edge_id: any_390
+  name: any_390
+  priority: 15
+  clique:
+    subject: player
+    verb: '@any'
+    target: princess
+  when:
+  - type: flag_is_not_set
+    flag: princess_awake
+  output: She's in a trance!
+- hyper_edge_id: hello_391
+  name: hello_391
+  priority: 22
+  clique:
+    subject: player
+    verb: hello
+    target: princess
+  when:
+  - type: flag_compare
+    flag: princess_step
+    op: eq
+    value: 0
+  output: The princess ignores you. She looks about the room, but her eyes fix on the south.
+- hyper_edge_id: talk_392
+  name: talk_392
+  priority: 22
+  clique:
+    subject: player
+    verb: talk
+    target: princess
+  when:
+  - type: flag_compare
+    flag: princess_step
+    op: eq
+    value: 0
+  output: The princess ignores you. She looks about the room, but her eyes fix on the south.
+- hyper_edge_id: tell_393
+  name: tell_393
+  priority: 22
+  clique:
+    subject: player
+    verb: tell
+    target: princess
+  when:
+  - type: flag_compare
+    flag: princess_step
+    op: eq
+    value: 0
+  output: The princess ignores you. She looks about the room, but her eyes fix on the south.
+- hyper_edge_id: answer_394
+  name: answer_394
+  priority: 22
+  clique:
+    subject: player
+    verb: answer
+    target: princess
+  when:
+  - type: flag_compare
+    flag: princess_step
+    op: eq
+    value: 0
+  output: The princess ignores you. She looks about the room, but her eyes fix on the south.
+- hyper_edge_id: say_395
+  name: say_395
+  priority: 22
+  clique:
+    subject: player
+    verb: say
+    target: princess
+  when:
+  - type: flag_compare
+    flag: princess_step
+    op: eq
+    value: 0
+  output: The princess ignores you. She looks about the room, but her eyes fix on the south.
+- hyper_edge_id: any_396
+  name: any_396
+  priority: 22
+  clique:
+    subject: princess
+    verb: '@any'
+  when:
+  - type: flag_compare
+    flag: princess_step
+    op: eq
+    value: 0
+  output: The princess ignores you. She looks about the room, but her eyes fix on the south.
+- hyper_edge_id: wake_397
+  name: wake_397
+  priority: 22
+  clique:
+    subject: player
+    verb: wake
+    target: princess
+  when:
+  - type: flag_compare
+    flag: princess_step
+    op: eq
+    value: 0
+  output: The princess ignores you. She looks about the room, but her eyes fix on the south.
+- hyper_edge_id: kiss_398
+  name: kiss_398
+  priority: 22
+  clique:
+    subject: player
+    verb: kiss
+    target: princess
+  when:
+  - type: flag_compare
+    flag: princess_step
+    op: eq
+    value: 0
+  output: The princess ignores you. She looks about the room, but her eyes fix on the south.
+- hyper_edge_id: examine_399
+  name: examine_399
+  priority: 22
+  clique:
+    subject: player
+    verb: examine
+    target: princess
+  when:
+  - type: flag_compare
+    flag: princess_step
+    op: eq
+    value: 0
+  output: The princess ignores you. She looks about the room, but her eyes fix on the south.
+- hyper_edge_id: rub_400
+  name: rub_400
+  priority: 22
+  clique:
+    subject: player
+    verb: rub
+    target: princess
+  when:
+  - type: flag_compare
+    flag: princess_step
+    op: eq
+    value: 0
+  output: The princess ignores you. She looks about the room, but her eyes fix on the south.
+- hyper_edge_id: hello_401
+  name: hello_401
+  priority: 22
+  clique:
+    subject: player
+    verb: hello
+    target: princess
+  when:
+  - type: flag_compare
+    flag: princess_step
+    op: eq
+    value: 1
+  output: The princess ignores you. She looks about the room, but her eyes fix on the east.
+- hyper_edge_id: talk_402
+  name: talk_402
+  priority: 22
+  clique:
+    subject: player
+    verb: talk
+    target: princess
+  when:
+  - type: flag_compare
+    flag: princess_step
+    op: eq
+    value: 1
+  output: The princess ignores you. She looks about the room, but her eyes fix on the east.
+- hyper_edge_id: tell_403
+  name: tell_403
+  priority: 22
+  clique:
+    subject: player
+    verb: tell
+    target: princess
+  when:
+  - type: flag_compare
+    flag: princess_step
+    op: eq
+    value: 1
+  output: The princess ignores you. She looks about the room, but her eyes fix on the east.
+- hyper_edge_id: answer_404
+  name: answer_404
+  priority: 22
+  clique:
+    subject: player
+    verb: answer
+    target: princess
+  when:
+  - type: flag_compare
+    flag: princess_step
+    op: eq
+    value: 1
+  output: The princess ignores you. She looks about the room, but her eyes fix on the east.
+- hyper_edge_id: say_405
+  name: say_405
+  priority: 22
+  clique:
+    subject: player
+    verb: say
+    target: princess
+  when:
+  - type: flag_compare
+    flag: princess_step
+    op: eq
+    value: 1
+  output: The princess ignores you. She looks about the room, but her eyes fix on the east.
+- hyper_edge_id: any_406
+  name: any_406
+  priority: 22
+  clique:
+    subject: princess
+    verb: '@any'
+  when:
+  - type: flag_compare
+    flag: princess_step
+    op: eq
+    value: 1
+  output: The princess ignores you. She looks about the room, but her eyes fix on the east.
+- hyper_edge_id: wake_407
+  name: wake_407
+  priority: 22
+  clique:
+    subject: player
+    verb: wake
+    target: princess
+  when:
+  - type: flag_compare
+    flag: princess_step
+    op: eq
+    value: 1
+  output: The princess ignores you. She looks about the room, but her eyes fix on the east.
+- hyper_edge_id: kiss_408
+  name: kiss_408
+  priority: 22
+  clique:
+    subject: player
+    verb: kiss
+    target: princess
+  when:
+  - type: flag_compare
+    flag: princess_step
+    op: eq
+    value: 1
+  output: The princess ignores you. She looks about the room, but her eyes fix on the east.
+- hyper_edge_id: examine_409
+  name: examine_409
+  priority: 22
+  clique:
+    subject: player
+    verb: examine
+    target: princess
+  when:
+  - type: flag_compare
+    flag: princess_step
+    op: eq
+    value: 1
+  output: The princess ignores you. She looks about the room, but her eyes fix on the east.
+- hyper_edge_id: rub_410
+  name: rub_410
+  priority: 22
+  clique:
+    subject: player
+    verb: rub
+    target: princess
+  when:
+  - type: flag_compare
+    flag: princess_step
+    op: eq
+    value: 1
+  output: The princess ignores you. She looks about the room, but her eyes fix on the east.
+- hyper_edge_id: hello_411
+  name: hello_411
+  priority: 22
+  clique:
+    subject: player
+    verb: hello
+    target: princess
+  when:
+  - type: flag_compare
+    flag: princess_step
+    op: eq
+    value: 2
+  output: The princess ignores you. She looks about the room, but her eyes fix on the east.
+- hyper_edge_id: talk_412
+  name: talk_412
+  priority: 22
+  clique:
+    subject: player
+    verb: talk
+    target: princess
+  when:
+  - type: flag_compare
+    flag: princess_step
+    op: eq
+    value: 2
+  output: The princess ignores you. She looks about the room, but her eyes fix on the east.
+- hyper_edge_id: tell_413
+  name: tell_413
+  priority: 22
+  clique:
+    subject: player
+    verb: tell
+    target: princess
+  when:
+  - type: flag_compare
+    flag: princess_step
+    op: eq
+    value: 2
+  output: The princess ignores you. She looks about the room, but her eyes fix on the east.
+- hyper_edge_id: answer_414
+  name: answer_414
+  priority: 22
+  clique:
+    subject: player
+    verb: answer
+    target: princess
+  when:
+  - type: flag_compare
+    flag: princess_step
+    op: eq
+    value: 2
+  output: The princess ignores you. She looks about the room, but her eyes fix on the east.
+- hyper_edge_id: say_415
+  name: say_415
+  priority: 22
+  clique:
+    subject: player
+    verb: say
+    target: princess
+  when:
+  - type: flag_compare
+    flag: princess_step
+    op: eq
+    value: 2
+  output: The princess ignores you. She looks about the room, but her eyes fix on the east.
+- hyper_edge_id: any_416
+  name: any_416
+  priority: 22
+  clique:
+    subject: princess
+    verb: '@any'
+  when:
+  - type: flag_compare
+    flag: princess_step
+    op: eq
+    value: 2
+  output: The princess ignores you. She looks about the room, but her eyes fix on the east.
+- hyper_edge_id: wake_417
+  name: wake_417
+  priority: 22
+  clique:
+    subject: player
+    verb: wake
+    target: princess
+  when:
+  - type: flag_compare
+    flag: princess_step
+    op: eq
+    value: 2
+  output: The princess ignores you. She looks about the room, but her eyes fix on the east.
+- hyper_edge_id: kiss_418
+  name: kiss_418
+  priority: 22
+  clique:
+    subject: player
+    verb: kiss
+    target: princess
+  when:
+  - type: flag_compare
+    flag: princess_step
+    op: eq
+    value: 2
+  output: The princess ignores you. She looks about the room, but her eyes fix on the east.
+- hyper_edge_id: examine_419
+  name: examine_419
+  priority: 22
+  clique:
+    subject: player
+    verb: examine
+    target: princess
+  when:
+  - type: flag_compare
+    flag: princess_step
+    op: eq
+    value: 2
+  output: The princess ignores you. She looks about the room, but her eyes fix on the east.
+- hyper_edge_id: rub_420
+  name: rub_420
+  priority: 22
+  clique:
+    subject: player
+    verb: rub
+    target: princess
+  when:
+  - type: flag_compare
+    flag: princess_step
+    op: eq
+    value: 2
+  output: The princess ignores you. She looks about the room, but her eyes fix on the east.
+- hyper_edge_id: hello_421
+  name: hello_421
+  priority: 22
+  clique:
+    subject: player
+    verb: hello
+    target: princess
+  when:
+  - type: flag_compare
+    flag: princess_step
+    op: eq
+    value: 3
+  output: The princess ignores you. She looks about the room, but her eyes fix on the down.
+- hyper_edge_id: talk_422
+  name: talk_422
+  priority: 22
+  clique:
+    subject: player
+    verb: talk
+    target: princess
+  when:
+  - type: flag_compare
+    flag: princess_step
+    op: eq
+    value: 3
+  output: The princess ignores you. She looks about the room, but her eyes fix on the down.
+- hyper_edge_id: tell_423
+  name: tell_423
+  priority: 22
+  clique:
+    subject: player
+    verb: tell
+    target: princess
+  when:
+  - type: flag_compare
+    flag: princess_step
+    op: eq
+    value: 3
+  output: The princess ignores you. She looks about the room, but her eyes fix on the down.
+- hyper_edge_id: answer_424
+  name: answer_424
+  priority: 22
+  clique:
+    subject: player
+    verb: answer
+    target: princess
+  when:
+  - type: flag_compare
+    flag: princess_step
+    op: eq
+    value: 3
+  output: The princess ignores you. She looks about the room, but her eyes fix on the down.
+- hyper_edge_id: say_425
+  name: say_425
+  priority: 22
+  clique:
+    subject: player
+    verb: say
+    target: princess
+  when:
+  - type: flag_compare
+    flag: princess_step
+    op: eq
+    value: 3
+  output: The princess ignores you. She looks about the room, but her eyes fix on the down.
+- hyper_edge_id: any_426
+  name: any_426
+  priority: 22
+  clique:
+    subject: princess
+    verb: '@any'
+  when:
+  - type: flag_compare
+    flag: princess_step
+    op: eq
+    value: 3
+  output: The princess ignores you. She looks about the room, but her eyes fix on the down.
+- hyper_edge_id: wake_427
+  name: wake_427
+  priority: 22
+  clique:
+    subject: player
+    verb: wake
+    target: princess
+  when:
+  - type: flag_compare
+    flag: princess_step
+    op: eq
+    value: 3
+  output: The princess ignores you. She looks about the room, but her eyes fix on the down.
+- hyper_edge_id: kiss_428
+  name: kiss_428
+  priority: 22
+  clique:
+    subject: player
+    verb: kiss
+    target: princess
+  when:
+  - type: flag_compare
+    flag: princess_step
+    op: eq
+    value: 3
+  output: The princess ignores you. She looks about the room, but her eyes fix on the down.
+- hyper_edge_id: examine_429
+  name: examine_429
+  priority: 22
+  clique:
+    subject: player
+    verb: examine
+    target: princess
+  when:
+  - type: flag_compare
+    flag: princess_step
+    op: eq
+    value: 3
+  output: The princess ignores you. She looks about the room, but her eyes fix on the down.
+- hyper_edge_id: rub_430
+  name: rub_430
+  priority: 22
+  clique:
+    subject: player
+    verb: rub
+    target: princess
+  when:
+  - type: flag_compare
+    flag: princess_step
+    op: eq
+    value: 3
+  output: The princess ignores you. She looks about the room, but her eyes fix on the down.
+- hyper_edge_id: hello_431
+  name: hello_431
+  priority: 22
+  clique:
+    subject: player
+    verb: hello
+    target: princess
+  when:
+  - type: flag_compare
+    flag: princess_step
+    op: eq
+    value: 4
+  output: The princess ignores you. She looks about the room, but her eyes fix on the south.
+- hyper_edge_id: talk_432
+  name: talk_432
+  priority: 22
+  clique:
+    subject: player
+    verb: talk
+    target: princess
+  when:
+  - type: flag_compare
+    flag: princess_step
+    op: eq
+    value: 4
+  output: The princess ignores you. She looks about the room, but her eyes fix on the south.
+- hyper_edge_id: tell_433
+  name: tell_433
+  priority: 22
+  clique:
+    subject: player
+    verb: tell
+    target: princess
+  when:
+  - type: flag_compare
+    flag: princess_step
+    op: eq
+    value: 4
+  output: The princess ignores you. She looks about the room, but her eyes fix on the south.
+- hyper_edge_id: answer_434
+  name: answer_434
+  priority: 22
+  clique:
+    subject: player
+    verb: answer
+    target: princess
+  when:
+  - type: flag_compare
+    flag: princess_step
+    op: eq
+    value: 4
+  output: The princess ignores you. She looks about the room, but her eyes fix on the south.
+- hyper_edge_id: say_435
+  name: say_435
+  priority: 22
+  clique:
+    subject: player
+    verb: say
+    target: princess
+  when:
+  - type: flag_compare
+    flag: princess_step
+    op: eq
+    value: 4
+  output: The princess ignores you. She looks about the room, but her eyes fix on the south.
+- hyper_edge_id: any_436
+  name: any_436
+  priority: 22
+  clique:
+    subject: princess
+    verb: '@any'
+  when:
+  - type: flag_compare
+    flag: princess_step
+    op: eq
+    value: 4
+  output: The princess ignores you. She looks about the room, but her eyes fix on the south.
+- hyper_edge_id: wake_437
+  name: wake_437
+  priority: 22
+  clique:
+    subject: player
+    verb: wake
+    target: princess
+  when:
+  - type: flag_compare
+    flag: princess_step
+    op: eq
+    value: 4
+  output: The princess ignores you. She looks about the room, but her eyes fix on the south.
+- hyper_edge_id: kiss_438
+  name: kiss_438
+  priority: 22
+  clique:
+    subject: player
+    verb: kiss
+    target: princess
+  when:
+  - type: flag_compare
+    flag: princess_step
+    op: eq
+    value: 4
+  output: The princess ignores you. She looks about the room, but her eyes fix on the south.
+- hyper_edge_id: examine_439
+  name: examine_439
+  priority: 22
+  clique:
+    subject: player
+    verb: examine
+    target: princess
+  when:
+  - type: flag_compare
+    flag: princess_step
+    op: eq
+    value: 4
+  output: The princess ignores you. She looks about the room, but her eyes fix on the south.
+- hyper_edge_id: rub_440
+  name: rub_440
+  priority: 22
+  clique:
+    subject: player
+    verb: rub
+    target: princess
+  when:
+  - type: flag_compare
+    flag: princess_step
+    op: eq
+    value: 4
+  output: The princess ignores you. She looks about the room, but her eyes fix on the south.
+- hyper_edge_id: hello_441
+  name: hello_441
+  priority: 22
+  clique:
+    subject: player
+    verb: hello
+    target: princess
+  when:
+  - type: flag_compare
+    flag: princess_step
+    op: eq
+    value: 5
+  output: The princess ignores you. She looks about the room, but her eyes fix on the east.
+- hyper_edge_id: talk_442
+  name: talk_442
+  priority: 22
+  clique:
+    subject: player
+    verb: talk
+    target: princess
+  when:
+  - type: flag_compare
+    flag: princess_step
+    op: eq
+    value: 5
+  output: The princess ignores you. She looks about the room, but her eyes fix on the east.
+- hyper_edge_id: tell_443
+  name: tell_443
+  priority: 22
+  clique:
+    subject: player
+    verb: tell
+    target: princess
+  when:
+  - type: flag_compare
+    flag: princess_step
+    op: eq
+    value: 5
+  output: The princess ignores you. She looks about the room, but her eyes fix on the east.
+- hyper_edge_id: answer_444
+  name: answer_444
+  priority: 22
+  clique:
+    subject: player
+    verb: answer
+    target: princess
+  when:
+  - type: flag_compare
+    flag: princess_step
+    op: eq
+    value: 5
+  output: The princess ignores you. She looks about the room, but her eyes fix on the east.
+- hyper_edge_id: say_445
+  name: say_445
+  priority: 22
+  clique:
+    subject: player
+    verb: say
+    target: princess
+  when:
+  - type: flag_compare
+    flag: princess_step
+    op: eq
+    value: 5
+  output: The princess ignores you. She looks about the room, but her eyes fix on the east.
+- hyper_edge_id: any_446
+  name: any_446
+  priority: 22
+  clique:
+    subject: princess
+    verb: '@any'
+  when:
+  - type: flag_compare
+    flag: princess_step
+    op: eq
+    value: 5
+  output: The princess ignores you. She looks about the room, but her eyes fix on the east.
+- hyper_edge_id: wake_447
+  name: wake_447
+  priority: 22
+  clique:
+    subject: player
+    verb: wake
+    target: princess
+  when:
+  - type: flag_compare
+    flag: princess_step
+    op: eq
+    value: 5
+  output: The princess ignores you. She looks about the room, but her eyes fix on the east.
+- hyper_edge_id: kiss_448
+  name: kiss_448
+  priority: 22
+  clique:
+    subject: player
+    verb: kiss
+    target: princess
+  when:
+  - type: flag_compare
+    flag: princess_step
+    op: eq
+    value: 5
+  output: The princess ignores you. She looks about the room, but her eyes fix on the east.
+- hyper_edge_id: examine_449
+  name: examine_449
+  priority: 22
+  clique:
+    subject: player
+    verb: examine
+    target: princess
+  when:
+  - type: flag_compare
+    flag: princess_step
+    op: eq
+    value: 5
+  output: The princess ignores you. She looks about the room, but her eyes fix on the east.
+- hyper_edge_id: rub_450
+  name: rub_450
+  priority: 22
+  clique:
+    subject: player
+    verb: rub
+    target: princess
+  when:
+  - type: flag_compare
+    flag: princess_step
+    op: eq
+    value: 5
+  output: The princess ignores you. She looks about the room, but her eyes fix on the east.
+- hyper_edge_id: hello_451
+  name: hello_451
+  priority: 22
+  clique:
+    subject: player
+    verb: hello
+    target: princess
+  when:
+  - type: flag_compare
+    flag: princess_step
+    op: eq
+    value: 6
+  output: The princess ignores you. She looks about the room, but her eyes fix on the east.
+- hyper_edge_id: talk_452
+  name: talk_452
+  priority: 22
+  clique:
+    subject: player
+    verb: talk
+    target: princess
+  when:
+  - type: flag_compare
+    flag: princess_step
+    op: eq
+    value: 6
+  output: The princess ignores you. She looks about the room, but her eyes fix on the east.
+- hyper_edge_id: tell_453
+  name: tell_453
+  priority: 22
+  clique:
+    subject: player
+    verb: tell
+    target: princess
+  when:
+  - type: flag_compare
+    flag: princess_step
+    op: eq
+    value: 6
+  output: The princess ignores you. She looks about the room, but her eyes fix on the east.
+- hyper_edge_id: answer_454
+  name: answer_454
+  priority: 22
+  clique:
+    subject: player
+    verb: answer
+    target: princess
+  when:
+  - type: flag_compare
+    flag: princess_step
+    op: eq
+    value: 6
+  output: The princess ignores you. She looks about the room, but her eyes fix on the east.
+- hyper_edge_id: say_455
+  name: say_455
+  priority: 22
+  clique:
+    subject: player
+    verb: say
+    target: princess
+  when:
+  - type: flag_compare
+    flag: princess_step
+    op: eq
+    value: 6
+  output: The princess ignores you. She looks about the room, but her eyes fix on the east.
+- hyper_edge_id: any_456
+  name: any_456
+  priority: 22
+  clique:
+    subject: princess
+    verb: '@any'
+  when:
+  - type: flag_compare
+    flag: princess_step
+    op: eq
+    value: 6
+  output: The princess ignores you. She looks about the room, but her eyes fix on the east.
+- hyper_edge_id: wake_457
+  name: wake_457
+  priority: 22
+  clique:
+    subject: player
+    verb: wake
+    target: princess
+  when:
+  - type: flag_compare
+    flag: princess_step
+    op: eq
+    value: 6
+  output: The princess ignores you. She looks about the room, but her eyes fix on the east.
+- hyper_edge_id: kiss_458
+  name: kiss_458
+  priority: 22
+  clique:
+    subject: player
+    verb: kiss
+    target: princess
+  when:
+  - type: flag_compare
+    flag: princess_step
+    op: eq
+    value: 6
+  output: The princess ignores you. She looks about the room, but her eyes fix on the east.
+- hyper_edge_id: examine_459
+  name: examine_459
+  priority: 22
+  clique:
+    subject: player
+    verb: examine
+    target: princess
+  when:
+  - type: flag_compare
+    flag: princess_step
+    op: eq
+    value: 6
+  output: The princess ignores you. She looks about the room, but her eyes fix on the east.
+- hyper_edge_id: rub_460
+  name: rub_460
+  priority: 22
+  clique:
+    subject: player
+    verb: rub
+    target: princess
+  when:
+  - type: flag_compare
+    flag: princess_step
+    op: eq
+    value: 6
+  output: The princess ignores you. She looks about the room, but her eyes fix on the east.
+- hyper_edge_id: hello_461
+  name: hello_461
+  priority: 22
+  clique:
+    subject: player
+    verb: hello
+    target: princess
+  when:
+  - type: flag_compare
+    flag: princess_step
+    op: eq
+    value: 7
+  output: The princess ignores you. She looks about the room, but her eyes fix on the north.
+- hyper_edge_id: talk_462
+  name: talk_462
+  priority: 22
+  clique:
+    subject: player
+    verb: talk
+    target: princess
+  when:
+  - type: flag_compare
+    flag: princess_step
+    op: eq
+    value: 7
+  output: The princess ignores you. She looks about the room, but her eyes fix on the north.
+- hyper_edge_id: tell_463
+  name: tell_463
+  priority: 22
+  clique:
+    subject: player
+    verb: tell
+    target: princess
+  when:
+  - type: flag_compare
+    flag: princess_step
+    op: eq
+    value: 7
+  output: The princess ignores you. She looks about the room, but her eyes fix on the north.
+- hyper_edge_id: answer_464
+  name: answer_464
+  priority: 22
+  clique:
+    subject: player
+    verb: answer
+    target: princess
+  when:
+  - type: flag_compare
+    flag: princess_step
+    op: eq
+    value: 7
+  output: The princess ignores you. She looks about the room, but her eyes fix on the north.
+- hyper_edge_id: say_465
+  name: say_465
+  priority: 22
+  clique:
+    subject: player
+    verb: say
+    target: princess
+  when:
+  - type: flag_compare
+    flag: princess_step
+    op: eq
+    value: 7
+  output: The princess ignores you. She looks about the room, but her eyes fix on the north.
+- hyper_edge_id: any_466
+  name: any_466
+  priority: 22
+  clique:
+    subject: princess
+    verb: '@any'
+  when:
+  - type: flag_compare
+    flag: princess_step
+    op: eq
+    value: 7
+  output: The princess ignores you. She looks about the room, but her eyes fix on the north.
+- hyper_edge_id: wake_467
+  name: wake_467
+  priority: 22
+  clique:
+    subject: player
+    verb: wake
+    target: princess
+  when:
+  - type: flag_compare
+    flag: princess_step
+    op: eq
+    value: 7
+  output: The princess ignores you. She looks about the room, but her eyes fix on the north.
+- hyper_edge_id: kiss_468
+  name: kiss_468
+  priority: 22
+  clique:
+    subject: player
+    verb: kiss
+    target: princess
+  when:
+  - type: flag_compare
+    flag: princess_step
+    op: eq
+    value: 7
+  output: The princess ignores you. She looks about the room, but her eyes fix on the north.
+- hyper_edge_id: examine_469
+  name: examine_469
+  priority: 22
+  clique:
+    subject: player
+    verb: examine
+    target: princess
+  when:
+  - type: flag_compare
+    flag: princess_step
+    op: eq
+    value: 7
+  output: The princess ignores you. She looks about the room, but her eyes fix on the north.
+- hyper_edge_id: rub_470
+  name: rub_470
+  priority: 22
+  clique:
+    subject: player
+    verb: rub
+    target: princess
+  when:
+  - type: flag_compare
+    flag: princess_step
+    op: eq
+    value: 7
+  output: The princess ignores you. She looks about the room, but her eyes fix on the north.
+- hyper_edge_id: hello_471
+  name: hello_471
+  priority: 22
+  clique:
+    subject: player
+    verb: hello
+    target: princess
+  when:
+  - type: flag_compare
+    flag: princess_step
+    op: eq
+    value: 8
+  output: The princess ignores you. She looks about the room, but her eyes fix on the in.
+- hyper_edge_id: talk_472
+  name: talk_472
+  priority: 22
+  clique:
+    subject: player
+    verb: talk
+    target: princess
+  when:
+  - type: flag_compare
+    flag: princess_step
+    op: eq
+    value: 8
+  output: The princess ignores you. She looks about the room, but her eyes fix on the in.
+- hyper_edge_id: tell_473
+  name: tell_473
+  priority: 22
+  clique:
+    subject: player
+    verb: tell
+    target: princess
+  when:
+  - type: flag_compare
+    flag: princess_step
+    op: eq
+    value: 8
+  output: The princess ignores you. She looks about the room, but her eyes fix on the in.
+- hyper_edge_id: answer_474
+  name: answer_474
+  priority: 22
+  clique:
+    subject: player
+    verb: answer
+    target: princess
+  when:
+  - type: flag_compare
+    flag: princess_step
+    op: eq
+    value: 8
+  output: The princess ignores you. She looks about the room, but her eyes fix on the in.
+- hyper_edge_id: say_475
+  name: say_475
+  priority: 22
+  clique:
+    subject: player
+    verb: say
+    target: princess
+  when:
+  - type: flag_compare
+    flag: princess_step
+    op: eq
+    value: 8
+  output: The princess ignores you. She looks about the room, but her eyes fix on the in.
+- hyper_edge_id: any_476
+  name: any_476
+  priority: 22
+  clique:
+    subject: princess
+    verb: '@any'
+  when:
+  - type: flag_compare
+    flag: princess_step
+    op: eq
+    value: 8
+  output: The princess ignores you. She looks about the room, but her eyes fix on the in.
+- hyper_edge_id: wake_477
+  name: wake_477
+  priority: 22
+  clique:
+    subject: player
+    verb: wake
+    target: princess
+  when:
+  - type: flag_compare
+    flag: princess_step
+    op: eq
+    value: 8
+  output: The princess ignores you. She looks about the room, but her eyes fix on the in.
+- hyper_edge_id: kiss_478
+  name: kiss_478
+  priority: 22
+  clique:
+    subject: player
+    verb: kiss
+    target: princess
+  when:
+  - type: flag_compare
+    flag: princess_step
+    op: eq
+    value: 8
+  output: The princess ignores you. She looks about the room, but her eyes fix on the in.
+- hyper_edge_id: examine_479
+  name: examine_479
+  priority: 22
+  clique:
+    subject: player
+    verb: examine
+    target: princess
+  when:
+  - type: flag_compare
+    flag: princess_step
+    op: eq
+    value: 8
+  output: The princess ignores you. She looks about the room, but her eyes fix on the in.
+- hyper_edge_id: rub_480
+  name: rub_480
+  priority: 22
+  clique:
+    subject: player
+    verb: rub
+    target: princess
+  when:
+  - type: flag_compare
+    flag: princess_step
+    op: eq
+    value: 8
+  output: The princess ignores you. She looks about the room, but her eyes fix on the in.
+- hyper_edge_id: hello_481
+  name: hello_481
+  priority: 23
+  clique:
+    subject: player
+    verb: hello
+    target: princess
+  when:
+  - type: entity_in_room
+    entity: princess
+    room: gazebo_room
+  output: The princess ignores you. She looks about the room, but her eyes fix on the garden outside.
+- hyper_edge_id: talk_482
+  name: talk_482
+  priority: 23
+  clique:
+    subject: player
+    verb: talk
+    target: princess
+  when:
+  - type: entity_in_room
+    entity: princess
+    room: gazebo_room
+  output: The princess ignores you. She looks about the room, but her eyes fix on the garden outside.
+- hyper_edge_id: tell_483
+  name: tell_483
+  priority: 23
+  clique:
+    subject: player
+    verb: tell
+    target: princess
+  when:
+  - type: entity_in_room
+    entity: princess
+    room: gazebo_room
+  output: The princess ignores you. She looks about the room, but her eyes fix on the garden outside.
+- hyper_edge_id: answer_484
+  name: answer_484
+  priority: 23
+  clique:
+    subject: player
+    verb: answer
+    target: princess
+  when:
+  - type: entity_in_room
+    entity: princess
+    room: gazebo_room
+  output: The princess ignores you. She looks about the room, but her eyes fix on the garden outside.
+- hyper_edge_id: say_485
+  name: say_485
+  priority: 23
+  clique:
+    subject: player
+    verb: say
+    target: princess
+  when:
+  - type: entity_in_room
+    entity: princess
+    room: gazebo_room
+  output: The princess ignores you. She looks about the room, but her eyes fix on the garden outside.
+- hyper_edge_id: any_486
+  name: any_486
+  priority: 23
+  clique:
+    subject: princess
+    verb: '@any'
+  when:
+  - type: entity_in_room
+    entity: princess
+    room: gazebo_room
+  output: The princess ignores you. She looks about the room, but her eyes fix on the garden outside.
+- hyper_edge_id: wake_487
+  name: wake_487
+  priority: 23
+  clique:
+    subject: player
+    verb: wake
+    target: princess
+  when:
+  - type: entity_in_room
+    entity: princess
+    room: gazebo_room
+  output: The princess ignores you. She looks about the room, but her eyes fix on the garden outside.
+- hyper_edge_id: kiss_488
+  name: kiss_488
+  priority: 23
+  clique:
+    subject: player
+    verb: kiss
+    target: princess
+  when:
+  - type: entity_in_room
+    entity: princess
+    room: gazebo_room
+  output: The princess ignores you. She looks about the room, but her eyes fix on the garden outside.
+- hyper_edge_id: examine_489
+  name: examine_489
+  priority: 23
+  clique:
+    subject: player
+    verb: examine
+    target: princess
+  when:
+  - type: entity_in_room
+    entity: princess
+    room: gazebo_room
+  output: The princess ignores you. She looks about the room, but her eyes fix on the garden outside.
+- hyper_edge_id: rub_490
+  name: rub_490
+  priority: 23
+  clique:
+    subject: player
+    verb: rub
+    target: princess
+  when:
+  - type: entity_in_room
+    entity: princess
+    room: gazebo_room
+  output: The princess ignores you. She looks about the room, but her eyes fix on the garden outside.
+- hyper_edge_id: hello_491
+  name: hello_491
+  priority: 24
+  clique:
+    subject: player
+    verb: hello
+    target: princess
+  when:
+  - type: entity_in_room
+    entity: princess
+    room: garden_north
+  output: The princess ignores you. She looks about the room, but her eyes fix on the gazebo.
+- hyper_edge_id: talk_492
+  name: talk_492
+  priority: 24
+  clique:
+    subject: player
+    verb: talk
+    target: princess
+  when:
+  - type: entity_in_room
+    entity: princess
+    room: garden_north
+  output: The princess ignores you. She looks about the room, but her eyes fix on the gazebo.
+- hyper_edge_id: tell_493
+  name: tell_493
+  priority: 24
+  clique:
+    subject: player
+    verb: tell
+    target: princess
+  when:
+  - type: entity_in_room
+    entity: princess
+    room: garden_north
+  output: The princess ignores you. She looks about the room, but her eyes fix on the gazebo.
+- hyper_edge_id: answer_494
+  name: answer_494
+  priority: 24
+  clique:
+    subject: player
+    verb: answer
+    target: princess
+  when:
+  - type: entity_in_room
+    entity: princess
+    room: garden_north
+  output: The princess ignores you. She looks about the room, but her eyes fix on the gazebo.
+- hyper_edge_id: say_495
+  name: say_495
+  priority: 24
+  clique:
+    subject: player
+    verb: say
+    target: princess
+  when:
+  - type: entity_in_room
+    entity: princess
+    room: garden_north
+  output: The princess ignores you. She looks about the room, but her eyes fix on the gazebo.
+- hyper_edge_id: any_496
+  name: any_496
+  priority: 24
+  clique:
+    subject: princess
+    verb: '@any'
+  when:
+  - type: entity_in_room
+    entity: princess
+    room: garden_north
+  output: The princess ignores you. She looks about the room, but her eyes fix on the gazebo.
+- hyper_edge_id: wake_497
+  name: wake_497
+  priority: 24
+  clique:
+    subject: player
+    verb: wake
+    target: princess
+  when:
+  - type: entity_in_room
+    entity: princess
+    room: garden_north
+  output: The princess ignores you. She looks about the room, but her eyes fix on the gazebo.
+- hyper_edge_id: kiss_498
+  name: kiss_498
+  priority: 24
+  clique:
+    subject: player
+    verb: kiss
+    target: princess
+  when:
+  - type: entity_in_room
+    entity: princess
+    room: garden_north
+  output: The princess ignores you. She looks about the room, but her eyes fix on the gazebo.
+- hyper_edge_id: examine_499
+  name: examine_499
+  priority: 24
+  clique:
+    subject: player
+    verb: examine
+    target: princess
+  when:
+  - type: entity_in_room
+    entity: princess
+    room: garden_north
+  output: The princess ignores you. She looks about the room, but her eyes fix on the gazebo.
+- hyper_edge_id: rub_500
+  name: rub_500
+  priority: 24
+  clique:
+    subject: player
+    verb: rub
+    target: princess
+  when:
+  - type: entity_in_room
+    entity: princess
+    room: garden_north
+  output: The princess ignores you. She looks about the room, but her eyes fix on the gazebo.
+- hyper_edge_id: hello_501
+  name: hello_501
+  priority: 25
+  clique:
+    subject: player
+    verb: hello
+    target: princess
+  when:
+  - type: entity_in_room
+    entity: princess
+    room: ravine_ledge
+  output: The princess ignores you. She looks about the room, but her eyes fix on the ledge.
+- hyper_edge_id: talk_502
+  name: talk_502
+  priority: 25
+  clique:
+    subject: player
+    verb: talk
+    target: princess
+  when:
+  - type: entity_in_room
+    entity: princess
+    room: ravine_ledge
+  output: The princess ignores you. She looks about the room, but her eyes fix on the ledge.
+- hyper_edge_id: tell_503
+  name: tell_503
+  priority: 25
+  clique:
+    subject: player
+    verb: tell
+    target: princess
+  when:
+  - type: entity_in_room
+    entity: princess
+    room: ravine_ledge
+  output: The princess ignores you. She looks about the room, but her eyes fix on the ledge.
+- hyper_edge_id: answer_504
+  name: answer_504
+  priority: 25
+  clique:
+    subject: player
+    verb: answer
+    target: princess
+  when:
+  - type: entity_in_room
+    entity: princess
+    room: ravine_ledge
+  output: The princess ignores you. She looks about the room, but her eyes fix on the ledge.
+- hyper_edge_id: say_505
+  name: say_505
+  priority: 25
+  clique:
+    subject: player
+    verb: say
+    target: princess
+  when:
+  - type: entity_in_room
+    entity: princess
+    room: ravine_ledge
+  output: The princess ignores you. She looks about the room, but her eyes fix on the ledge.
+- hyper_edge_id: any_506
+  name: any_506
+  priority: 25
+  clique:
+    subject: princess
+    verb: '@any'
+  when:
+  - type: entity_in_room
+    entity: princess
+    room: ravine_ledge
+  output: The princess ignores you. She looks about the room, but her eyes fix on the ledge.
+- hyper_edge_id: wake_507
+  name: wake_507
+  priority: 25
+  clique:
+    subject: player
+    verb: wake
+    target: princess
+  when:
+  - type: entity_in_room
+    entity: princess
+    room: ravine_ledge
+  output: The princess ignores you. She looks about the room, but her eyes fix on the ledge.
+- hyper_edge_id: kiss_508
+  name: kiss_508
+  priority: 25
+  clique:
+    subject: player
+    verb: kiss
+    target: princess
+  when:
+  - type: entity_in_room
+    entity: princess
+    room: ravine_ledge
+  output: The princess ignores you. She looks about the room, but her eyes fix on the ledge.
+- hyper_edge_id: examine_509
+  name: examine_509
+  priority: 25
+  clique:
+    subject: player
+    verb: examine
+    target: princess
+  when:
+  - type: entity_in_room
+    entity: princess
+    room: ravine_ledge
+  output: The princess ignores you. She looks about the room, but her eyes fix on the ledge.
+- hyper_edge_id: rub_510
+  name: rub_510
+  priority: 25
+  clique:
+    subject: player
+    verb: rub
+    target: princess
+  when:
+  - type: entity_in_room
+    entity: princess
+    room: ravine_ledge
+  output: The princess ignores you. She looks about the room, but her eyes fix on the ledge.
+- hyper_edge_id: hello_511
+  name: hello_511
+  priority: 27
+  clique:
+    subject: player
+    verb: hello
+    target: princess
+  when:
+  - type: entity_in_room
+    entity: princess
+    room: dragon_lair
+  - type: flag_compare
+    flag: princess_in
+    op: eq
+    value: 0
+  operators:
+  - type: FLAG
+    flag: princess_awake
+    value: true
+  - type: FLAG
+    flag: princess_in
+    value: 2
+  output: The princess (for she is obviously one) shakes herself awake, then notices you for the first
+    time. She smiles. "Thank you for rescuing me from that horrid worm," she says. "I must depart. My
+    parents will be worried about me." With that, she arises, looking purposefully out of the lair.
+- hyper_edge_id: talk_512
+  name: talk_512
+  priority: 27
+  clique:
+    subject: player
+    verb: talk
+    target: princess
+  when:
+  - type: entity_in_room
+    entity: princess
+    room: dragon_lair
+  - type: flag_compare
+    flag: princess_in
+    op: eq
+    value: 0
+  operators:
+  - type: FLAG
+    flag: princess_awake
+    value: true
+  - type: FLAG
+    flag: princess_in
+    value: 2
+  output: The princess (for she is obviously one) shakes herself awake, then notices you for the first
+    time. She smiles. "Thank you for rescuing me from that horrid worm," she says. "I must depart. My
+    parents will be worried about me." With that, she arises, looking purposefully out of the lair.
+- hyper_edge_id: tell_513
+  name: tell_513
+  priority: 27
+  clique:
+    subject: player
+    verb: tell
+    target: princess
+  when:
+  - type: entity_in_room
+    entity: princess
+    room: dragon_lair
+  - type: flag_compare
+    flag: princess_in
+    op: eq
+    value: 0
+  operators:
+  - type: FLAG
+    flag: princess_awake
+    value: true
+  - type: FLAG
+    flag: princess_in
+    value: 2
+  output: The princess (for she is obviously one) shakes herself awake, then notices you for the first
+    time. She smiles. "Thank you for rescuing me from that horrid worm," she says. "I must depart. My
+    parents will be worried about me." With that, she arises, looking purposefully out of the lair.
+- hyper_edge_id: answer_514
+  name: answer_514
+  priority: 27
+  clique:
+    subject: player
+    verb: answer
+    target: princess
+  when:
+  - type: entity_in_room
+    entity: princess
+    room: dragon_lair
+  - type: flag_compare
+    flag: princess_in
+    op: eq
+    value: 0
+  operators:
+  - type: FLAG
+    flag: princess_awake
+    value: true
+  - type: FLAG
+    flag: princess_in
+    value: 2
+  output: The princess (for she is obviously one) shakes herself awake, then notices you for the first
+    time. She smiles. "Thank you for rescuing me from that horrid worm," she says. "I must depart. My
+    parents will be worried about me." With that, she arises, looking purposefully out of the lair.
+- hyper_edge_id: say_515
+  name: say_515
+  priority: 27
+  clique:
+    subject: player
+    verb: say
+    target: princess
+  when:
+  - type: entity_in_room
+    entity: princess
+    room: dragon_lair
+  - type: flag_compare
+    flag: princess_in
+    op: eq
+    value: 0
+  operators:
+  - type: FLAG
+    flag: princess_awake
+    value: true
+  - type: FLAG
+    flag: princess_in
+    value: 2
+  output: The princess (for she is obviously one) shakes herself awake, then notices you for the first
+    time. She smiles. "Thank you for rescuing me from that horrid worm," she says. "I must depart. My
+    parents will be worried about me." With that, she arises, looking purposefully out of the lair.
+- hyper_edge_id: any_516
+  name: any_516
+  priority: 27
+  clique:
+    subject: princess
+    verb: '@any'
+  when:
+  - type: entity_in_room
+    entity: princess
+    room: dragon_lair
+  - type: flag_compare
+    flag: princess_in
+    op: eq
+    value: 0
+  operators:
+  - type: FLAG
+    flag: princess_awake
+    value: true
+  - type: FLAG
+    flag: princess_in
+    value: 2
+  output: The princess (for she is obviously one) shakes herself awake, then notices you for the first
+    time. She smiles. "Thank you for rescuing me from that horrid worm," she says. "I must depart. My
+    parents will be worried about me." With that, she arises, looking purposefully out of the lair.
+- hyper_edge_id: wake_517
+  name: wake_517
+  priority: 27
+  clique:
+    subject: player
+    verb: wake
+    target: princess
+  when:
+  - type: entity_in_room
+    entity: princess
+    room: dragon_lair
+  - type: flag_compare
+    flag: princess_in
+    op: eq
+    value: 0
+  operators:
+  - type: FLAG
+    flag: princess_awake
+    value: true
+  - type: FLAG
+    flag: princess_in
+    value: 2
+  output: The princess (for she is obviously one) shakes herself awake, then notices you for the first
+    time. She smiles. "Thank you for rescuing me from that horrid worm," she says. "I must depart. My
+    parents will be worried about me." With that, she arises, looking purposefully out of the lair.
+- hyper_edge_id: kiss_518
+  name: kiss_518
+  priority: 27
+  clique:
+    subject: player
+    verb: kiss
+    target: princess
+  when:
+  - type: entity_in_room
+    entity: princess
+    room: dragon_lair
+  - type: flag_compare
+    flag: princess_in
+    op: eq
+    value: 0
+  operators:
+  - type: FLAG
+    flag: princess_awake
+    value: true
+  - type: FLAG
+    flag: princess_in
+    value: 2
+  output: The princess (for she is obviously one) shakes herself awake, then notices you for the first
+    time. She smiles. "Thank you for rescuing me from that horrid worm," she says. "I must depart. My
+    parents will be worried about me." With that, she arises, looking purposefully out of the lair.
+- hyper_edge_id: examine_519
+  name: examine_519
+  priority: 27
+  clique:
+    subject: player
+    verb: examine
+    target: princess
+  when:
+  - type: entity_in_room
+    entity: princess
+    room: dragon_lair
+  - type: flag_compare
+    flag: princess_in
+    op: eq
+    value: 0
+  operators:
+  - type: FLAG
+    flag: princess_awake
+    value: true
+  - type: FLAG
+    flag: princess_in
+    value: 2
+  output: The princess (for she is obviously one) shakes herself awake, then notices you for the first
+    time. She smiles. "Thank you for rescuing me from that horrid worm," she says. "I must depart. My
+    parents will be worried about me." With that, she arises, looking purposefully out of the lair.
+- hyper_edge_id: rub_520
+  name: rub_520
+  priority: 27
+  clique:
+    subject: player
+    verb: rub
+    target: princess
+  when:
+  - type: entity_in_room
+    entity: princess
+    room: dragon_lair
+  - type: flag_compare
+    flag: princess_in
+    op: eq
+    value: 0
+  operators:
+  - type: FLAG
+    flag: princess_awake
+    value: true
+  - type: FLAG
+    flag: princess_in
+    value: 2
+  output: The princess (for she is obviously one) shakes herself awake, then notices you for the first
+    time. She smiles. "Thank you for rescuing me from that horrid worm," she says. "I must depart. My
+    parents will be worried about me." With that, she arises, looking purposefully out of the lair.
+- hyper_edge_id: tick_521
+  name: tick_521
+  priority: 37986
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_not_set
+    flag: dying
+  - type: flag_compare
+    flag: princess_went
+    op: gte
+    value: 1
+  - type: entity_not_in_room
+    entity: player
+    room: '@anchor'
+  operators:
+  - type: FLAG
+    flag: princess_went
+    value: 0
+  output: ''
+- hyper_edge_id: tick_522
+  name: tick_522
+  priority: 37985
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_not_set
+    flag: dying
+  - type: flag_compare
+    flag: princess_in
+    op: eq
+    value: 1
+  operators:
+  - type: FLAG
+    flag: princess_in
+    value: 0
+  - type: FLAG
+    flag: princess_in_now
+    value: true
+  output: ''
+- hyper_edge_id: tick_523
+  name: tick_523
+  priority: 37984
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_not_set
+    flag: dying
+  - type: flag_compare
+    flag: princess_in
+    op: gt
+    value: 1
+  operators:
+  - type: FLAG
+    flag: princess_in
+    add: -1
+  output: ''
+- hyper_edge_id: tick_524
+  name: tick_524
+  priority: 37983
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_not_set
+    flag: dying
+  - type: flag_is_set
+    flag: princess_in_now
+  - type: flag_compare
+    flag: princess_step
+    op: eq
+    value: 0
+  - type: entity_in_room
+    entity: player
+    room: dragon_lair
+  operators:
+  - type: FLAG
+    flag: princess_in_now
+    value: false
+  - type: TRANSFER
+    entity: princess
+    to_container: dragon_room
+  - type: FLAG
+    flag: princess_step
+    add: 1
+  - type: FLAG
+    flag: princess_in
+    value: 1
+  - type: FLAG
+    flag: princess_went
+    value: 0
+  - type: FLAG
+    flag: princess_went
+    value: 1
+  output: The princess walks south. She glances back at you as she goes.
+- hyper_edge_id: tick_525
+  name: tick_525
+  priority: 37982
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_not_set
+    flag: dying
+  - type: flag_is_set
+    flag: princess_in_now
+  - type: flag_compare
+    flag: princess_step
+    op: eq
+    value: 0
+  - type: entity_in_room
+    entity: player
+    room: dragon_room
+  operators:
+  - type: FLAG
+    flag: princess_in_now
+    value: false
+  - type: TRANSFER
+    entity: princess
+    to_container: dragon_room
+  - type: FLAG
+    flag: princess_step
+    add: 1
+  - type: FLAG
+    flag: princess_in
+    value: 1
+  - type: FLAG
+    flag: princess_went
+    value: 0
+  output: The princess enters from the north. She seems surprised to see you.
+- hyper_edge_id: tick_526
+  name: tick_526
+  priority: 37981
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_not_set
+    flag: dying
+  - type: flag_is_set
+    flag: princess_in_now
+  - type: flag_compare
+    flag: princess_step
+    op: eq
+    value: 0
+  operators:
+  - type: FLAG
+    flag: princess_in_now
+    value: false
+  - type: TRANSFER
+    entity: princess
+    to_container: dragon_room
+  - type: FLAG
+    flag: princess_step
+    add: 1
+  - type: FLAG
+    flag: princess_in
+    value: 1
+  - type: FLAG
+    flag: princess_went
+    value: 0
+  output: ''
+- hyper_edge_id: tick_527
+  name: tick_527
+  priority: 37980
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_not_set
+    flag: dying
+  - type: flag_is_set
+    flag: princess_in_now
+  - type: flag_compare
+    flag: princess_step
+    op: eq
+    value: 1
+  - type: entity_in_room
+    entity: player
+    room: dragon_room
+  operators:
+  - type: FLAG
+    flag: princess_in_now
+    value: false
+  - type: TRANSFER
+    entity: princess
+    to_container: ledge_tunnel
+  - type: FLAG
+    flag: princess_step
+    add: 1
+  - type: FLAG
+    flag: princess_in
+    value: 1
+  - type: FLAG
+    flag: princess_went
+    value: 0
+  - type: FLAG
+    flag: princess_went
+    value: 2
+  output: The princess walks east. She glances back at you as she goes.
+- hyper_edge_id: tick_528
+  name: tick_528
+  priority: 37979
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_not_set
+    flag: dying
+  - type: flag_is_set
+    flag: princess_in_now
+  - type: flag_compare
+    flag: princess_step
+    op: eq
+    value: 1
+  - type: entity_in_room
+    entity: player
+    room: ledge_tunnel
+  operators:
+  - type: FLAG
+    flag: princess_in_now
+    value: false
+  - type: TRANSFER
+    entity: princess
+    to_container: ledge_tunnel
+  - type: FLAG
+    flag: princess_step
+    add: 1
+  - type: FLAG
+    flag: princess_in
+    value: 1
+  - type: FLAG
+    flag: princess_went
+    value: 0
+  output: The princess enters from the west. She seems surprised to see you.
+- hyper_edge_id: tick_529
+  name: tick_529
+  priority: 37978
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_not_set
+    flag: dying
+  - type: flag_is_set
+    flag: princess_in_now
+  - type: flag_compare
+    flag: princess_step
+    op: eq
+    value: 1
+  operators:
+  - type: FLAG
+    flag: princess_in_now
+    value: false
+  - type: TRANSFER
+    entity: princess
+    to_container: ledge_tunnel
+  - type: FLAG
+    flag: princess_step
+    add: 1
+  - type: FLAG
+    flag: princess_in
+    value: 1
+  - type: FLAG
+    flag: princess_went
+    value: 0
+  output: ''
+- hyper_edge_id: tick_530
+  name: tick_530
+  priority: 37977
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_not_set
+    flag: dying
+  - type: flag_is_set
+    flag: princess_in_now
+  - type: flag_compare
+    flag: princess_step
+    op: eq
+    value: 2
+  - type: entity_in_room
+    entity: player
+    room: ledge_tunnel
+  operators:
+  - type: FLAG
+    flag: princess_in_now
+    value: false
+  - type: TRANSFER
+    entity: princess
+    to_container: ravine_ledge
+  - type: FLAG
+    flag: princess_step
+    add: 1
+  - type: FLAG
+    flag: princess_in
+    value: 1
+  - type: FLAG
+    flag: princess_went
+    value: 0
+  - type: FLAG
+    flag: princess_went
+    value: 3
+  output: The princess walks east. She glances back at you as she goes.
+- hyper_edge_id: tick_531
+  name: tick_531
+  priority: 37976
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_not_set
+    flag: dying
+  - type: flag_is_set
+    flag: princess_in_now
+  - type: flag_compare
+    flag: princess_step
+    op: eq
+    value: 2
+  - type: entity_in_room
+    entity: player
+    room: ravine_ledge
+  operators:
+  - type: FLAG
+    flag: princess_in_now
+    value: false
+  - type: TRANSFER
+    entity: princess
+    to_container: ravine_ledge
+  - type: FLAG
+    flag: princess_step
+    add: 1
+  - type: FLAG
+    flag: princess_in
+    value: 1
+  - type: FLAG
+    flag: princess_went
+    value: 0
+  output: The princess enters from the west. She seems surprised to see you.
+- hyper_edge_id: tick_532
+  name: tick_532
+  priority: 37975
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_not_set
+    flag: dying
+  - type: flag_is_set
+    flag: princess_in_now
+  - type: flag_compare
+    flag: princess_step
+    op: eq
+    value: 2
+  operators:
+  - type: FLAG
+    flag: princess_in_now
+    value: false
+  - type: TRANSFER
+    entity: princess
+    to_container: ravine_ledge
+  - type: FLAG
+    flag: princess_step
+    add: 1
+  - type: FLAG
+    flag: princess_in
+    value: 1
+  - type: FLAG
+    flag: princess_went
+    value: 0
+  output: ''
+- hyper_edge_id: tick_533
+  name: tick_533
+  priority: 37974
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_not_set
+    flag: dying
+  - type: flag_is_set
+    flag: princess_in_now
+  - type: flag_compare
+    flag: princess_step
+    op: eq
+    value: 3
+  - type: entity_in_room
+    entity: player
+    room: ravine_ledge
+  operators:
+  - type: FLAG
+    flag: princess_in_now
+    value: false
+  - type: TRANSFER
+    entity: princess
+    to_container: deep_ford
+  - type: FLAG
+    flag: princess_step
+    add: 1
+  - type: FLAG
+    flag: princess_in
+    value: 1
+  - type: FLAG
+    flag: princess_went
+    value: 0
+  - type: FLAG
+    flag: princess_went
+    value: 4
+  output: The princess climbs daintily down the rock face.
+- hyper_edge_id: tick_534
+  name: tick_534
+  priority: 37973
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_not_set
+    flag: dying
+  - type: flag_is_set
+    flag: princess_in_now
+  - type: flag_compare
+    flag: princess_step
+    op: eq
+    value: 3
+  - type: entity_in_room
+    entity: player
+    room: deep_ford
+  operators:
+  - type: FLAG
+    flag: princess_in_now
+    value: false
+  - type: TRANSFER
+    entity: princess
+    to_container: deep_ford
+  - type: FLAG
+    flag: princess_step
+    add: 1
+  - type: FLAG
+    flag: princess_in
+    value: 1
+  - type: FLAG
+    flag: princess_went
+    value: 0
+  output: The princess climbs down the rock wall onto the beach.
+- hyper_edge_id: tick_535
+  name: tick_535
+  priority: 37972
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_not_set
+    flag: dying
+  - type: flag_is_set
+    flag: princess_in_now
+  - type: flag_compare
+    flag: princess_step
+    op: eq
+    value: 3
+  operators:
+  - type: FLAG
+    flag: princess_in_now
+    value: false
+  - type: TRANSFER
+    entity: princess
+    to_container: deep_ford
+  - type: FLAG
+    flag: princess_step
+    add: 1
+  - type: FLAG
+    flag: princess_in
+    value: 1
+  - type: FLAG
+    flag: princess_went
+    value: 0
+  output: ''
+- hyper_edge_id: tick_536
+  name: tick_536
+  priority: 37971
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_not_set
+    flag: dying
+  - type: flag_is_set
+    flag: princess_in_now
+  - type: flag_compare
+    flag: princess_step
+    op: eq
+    value: 4
+  - type: entity_in_room
+    entity: player
+    room: deep_ford
+  operators:
+  - type: FLAG
+    flag: princess_in_now
+    value: false
+  - type: TRANSFER
+    entity: princess
+    to_container: marble_hall
+  - type: FLAG
+    flag: princess_step
+    add: 1
+  - type: FLAG
+    flag: princess_in
+    value: 1
+  - type: FLAG
+    flag: princess_went
+    value: 0
+  - type: FLAG
+    flag: princess_went
+    value: 5
+  output: The princess walks south. She glances back at you as she goes.
+- hyper_edge_id: tick_537
+  name: tick_537
+  priority: 37970
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_not_set
+    flag: dying
+  - type: flag_is_set
+    flag: princess_in_now
+  - type: flag_compare
+    flag: princess_step
+    op: eq
+    value: 4
+  - type: entity_in_room
+    entity: player
+    room: marble_hall
+  operators:
+  - type: FLAG
+    flag: princess_in_now
+    value: false
+  - type: TRANSFER
+    entity: princess
+    to_container: marble_hall
+  - type: FLAG
+    flag: princess_step
+    add: 1
+  - type: FLAG
+    flag: princess_in
+    value: 1
+  - type: FLAG
+    flag: princess_went
+    value: 0
+  output: The princess enters from the north. She seems surprised to see you.
+- hyper_edge_id: tick_538
+  name: tick_538
+  priority: 37969
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_not_set
+    flag: dying
+  - type: flag_is_set
+    flag: princess_in_now
+  - type: flag_compare
+    flag: princess_step
+    op: eq
+    value: 4
+  operators:
+  - type: FLAG
+    flag: princess_in_now
+    value: false
+  - type: TRANSFER
+    entity: princess
+    to_container: marble_hall
+  - type: FLAG
+    flag: princess_step
+    add: 1
+  - type: FLAG
+    flag: princess_in
+    value: 1
+  - type: FLAG
+    flag: princess_went
+    value: 0
+  output: ''
+- hyper_edge_id: tick_539
+  name: tick_539
+  priority: 37968
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_not_set
+    flag: dying
+  - type: flag_is_set
+    flag: princess_in_now
+  - type: flag_compare
+    flag: princess_step
+    op: eq
+    value: 5
+  - type: entity_in_room
+    entity: player
+    room: marble_hall
+  operators:
+  - type: FLAG
+    flag: princess_in_now
+    value: false
+  - type: TRANSFER
+    entity: princess
+    to_container: stream_path
+  - type: FLAG
+    flag: princess_step
+    add: 1
+  - type: FLAG
+    flag: princess_in
+    value: 1
+  - type: FLAG
+    flag: princess_went
+    value: 0
+  - type: FLAG
+    flag: princess_went
+    value: 6
+  - type: FLAG
+    flag: secret_door
+    value: true
+  output: The princess presses a loose piece of marble in the wall and a large section of the wall slides
+    away, revealing a passage to the east. She enters it.
+- hyper_edge_id: tick_540
+  name: tick_540
+  priority: 37967
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_not_set
+    flag: dying
+  - type: flag_is_set
+    flag: princess_in_now
+  - type: flag_compare
+    flag: princess_step
+    op: eq
+    value: 5
+  - type: entity_in_room
+    entity: player
+    room: stream_path
+  operators:
+  - type: FLAG
+    flag: princess_in_now
+    value: false
+  - type: TRANSFER
+    entity: princess
+    to_container: stream_path
+  - type: FLAG
+    flag: princess_step
+    add: 1
+  - type: FLAG
+    flag: princess_in
+    value: 1
+  - type: FLAG
+    flag: princess_went
+    value: 0
+  - type: FLAG
+    flag: secret_door
+    value: true
+  output: The princess appears from behind some rocks, as though she had walked through a wall.
+- hyper_edge_id: tick_541
+  name: tick_541
+  priority: 37966
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_not_set
+    flag: dying
+  - type: flag_is_set
+    flag: princess_in_now
+  - type: flag_compare
+    flag: princess_step
+    op: eq
+    value: 5
+  - type: entity_in_room
+    entity: player
+    room: marble_hall
+  operators:
+  - type: FLAG
+    flag: princess_in_now
+    value: false
+  - type: TRANSFER
+    entity: princess
+    to_container: stream_path
+  - type: FLAG
+    flag: princess_step
+    add: 1
+  - type: FLAG
+    flag: princess_in
+    value: 1
+  - type: FLAG
+    flag: princess_went
+    value: 0
+  - type: FLAG
+    flag: princess_went
+    value: 6
+  output: The princess walks east. She glances back at you as she goes.
+- hyper_edge_id: tick_542
+  name: tick_542
+  priority: 37965
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_not_set
+    flag: dying
+  - type: flag_is_set
+    flag: princess_in_now
+  - type: flag_compare
+    flag: princess_step
+    op: eq
+    value: 5
+  - type: entity_in_room
+    entity: player
+    room: stream_path
+  operators:
+  - type: FLAG
+    flag: princess_in_now
+    value: false
+  - type: TRANSFER
+    entity: princess
+    to_container: stream_path
+  - type: FLAG
+    flag: princess_step
+    add: 1
+  - type: FLAG
+    flag: princess_in
+    value: 1
+  - type: FLAG
+    flag: princess_went
+    value: 0
+  output: The princess enters from the west. She seems surprised to see you.
+- hyper_edge_id: tick_543
+  name: tick_543
+  priority: 37964
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_not_set
+    flag: dying
+  - type: flag_is_set
+    flag: princess_in_now
+  - type: flag_compare
+    flag: princess_step
+    op: eq
+    value: 5
+  operators:
+  - type: FLAG
+    flag: princess_in_now
+    value: false
+  - type: TRANSFER
+    entity: princess
+    to_container: stream_path
+  - type: FLAG
+    flag: princess_step
+    add: 1
+  - type: FLAG
+    flag: princess_in
+    value: 1
+  - type: FLAG
+    flag: princess_went
+    value: 0
+  output: ''
+- hyper_edge_id: tick_544
+  name: tick_544
+  priority: 37963
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_not_set
+    flag: dying
+  - type: flag_is_set
+    flag: princess_in_now
+  - type: flag_compare
+    flag: princess_step
+    op: eq
+    value: 6
+  - type: entity_in_room
+    entity: player
+    room: stream_path
+  operators:
+  - type: FLAG
+    flag: princess_in_now
+    value: false
+  - type: TRANSFER
+    entity: princess
+    to_container: formal_garden
+  - type: FLAG
+    flag: princess_step
+    add: 1
+  - type: FLAG
+    flag: princess_in
+    value: 1
+  - type: FLAG
+    flag: princess_went
+    value: 0
+  - type: FLAG
+    flag: princess_went
+    value: 7
+  output: The princess walks east. She glances back at you as she goes.
+- hyper_edge_id: tick_545
+  name: tick_545
+  priority: 37962
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_not_set
+    flag: dying
+  - type: flag_is_set
+    flag: princess_in_now
+  - type: flag_compare
+    flag: princess_step
+    op: eq
+    value: 6
+  - type: entity_in_room
+    entity: player
+    room: formal_garden
+  operators:
+  - type: FLAG
+    flag: princess_in_now
+    value: false
+  - type: TRANSFER
+    entity: princess
+    to_container: formal_garden
+  - type: FLAG
+    flag: princess_step
+    add: 1
+  - type: FLAG
+    flag: princess_in
+    value: 1
+  - type: FLAG
+    flag: princess_went
+    value: 0
+  output: The princess enters from the west. She seems surprised to see you.
+- hyper_edge_id: tick_546
+  name: tick_546
+  priority: 37961
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_not_set
+    flag: dying
+  - type: flag_is_set
+    flag: princess_in_now
+  - type: flag_compare
+    flag: princess_step
+    op: eq
+    value: 6
+  operators:
+  - type: FLAG
+    flag: princess_in_now
+    value: false
+  - type: TRANSFER
+    entity: princess
+    to_container: formal_garden
+  - type: FLAG
+    flag: princess_step
+    add: 1
+  - type: FLAG
+    flag: princess_in
+    value: 1
+  - type: FLAG
+    flag: princess_went
+    value: 0
+  output: ''
+- hyper_edge_id: tick_547
+  name: tick_547
+  priority: 37960
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_not_set
+    flag: dying
+  - type: flag_is_set
+    flag: princess_in_now
+  - type: flag_compare
+    flag: princess_step
+    op: eq
+    value: 7
+  - type: entity_in_room
+    entity: player
+    room: formal_garden
+  operators:
+  - type: FLAG
+    flag: princess_in_now
+    value: false
+  - type: TRANSFER
+    entity: princess
+    to_container: garden_north
+  - type: FLAG
+    flag: princess_step
+    add: 1
+  - type: FLAG
+    flag: princess_in
+    value: 1
+  - type: FLAG
+    flag: princess_went
+    value: 0
+  - type: FLAG
+    flag: princess_went
+    value: 8
+  output: The princess walks north. She glances back at you as she goes.
+- hyper_edge_id: tick_548
+  name: tick_548
+  priority: 37959
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_not_set
+    flag: dying
+  - type: flag_is_set
+    flag: princess_in_now
+  - type: flag_compare
+    flag: princess_step
+    op: eq
+    value: 7
+  - type: entity_in_room
+    entity: player
+    room: garden_north
+  operators:
+  - type: FLAG
+    flag: princess_in_now
+    value: false
+  - type: TRANSFER
+    entity: princess
+    to_container: garden_north
+  - type: FLAG
+    flag: princess_step
+    add: 1
+  - type: FLAG
+    flag: princess_in
+    value: 1
+  - type: FLAG
+    flag: princess_went
+    value: 0
+  output: The princess enters from the south. She seems surprised to see you.
+- hyper_edge_id: tick_549
+  name: tick_549
+  priority: 37958
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_not_set
+    flag: dying
+  - type: flag_is_set
+    flag: princess_in_now
+  - type: flag_compare
+    flag: princess_step
+    op: eq
+    value: 7
+  operators:
+  - type: FLAG
+    flag: princess_in_now
+    value: false
+  - type: TRANSFER
+    entity: princess
+    to_container: garden_north
+  - type: FLAG
+    flag: princess_step
+    add: 1
+  - type: FLAG
+    flag: princess_in
+    value: 1
+  - type: FLAG
+    flag: princess_went
+    value: 0
+  output: ''
+- hyper_edge_id: tick_550
+  name: tick_550
+  priority: 37957
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_not_set
+    flag: dying
+  - type: flag_is_set
+    flag: princess_in_now
+  - type: flag_compare
+    flag: princess_step
+    op: eq
+    value: 8
+  - type: entity_in_room
+    entity: player
+    room: garden_north
+  - or:
+    - type: flag_is_set
+      flag: vapors_gazebo_room
+    - type: flag_is_set
+      flag: debris_gazebo_room
+  operators:
+  - type: FLAG
+    flag: princess_in_now
+    value: false
+  - type: TRANSFER
+    entity: princess
+    to_container: gazebo_room
+  - type: FLAG
+    flag: unicorn_in
+    value: 6
+  - type: FLAG
+    flag: princess_went
+    value: 0
+  - type: FLAG
+    flag: princess_went
+    value: 9
+  output: The princess enters the gazebo, although you would never get past the debris. She must be magically
+    protected.
+- hyper_edge_id: tick_551
+  name: tick_551
+  priority: 37956
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_not_set
+    flag: dying
+  - type: flag_is_set
+    flag: princess_in_now
+  - type: flag_compare
+    flag: princess_step
+    op: eq
+    value: 8
+  - type: entity_in_room
+    entity: player
+    room: garden_north
+  operators:
+  - type: FLAG
+    flag: princess_in_now
+    value: false
+  - type: TRANSFER
+    entity: princess
+    to_container: gazebo_room
+  - type: FLAG
+    flag: unicorn_in
+    value: 6
+  - type: FLAG
+    flag: princess_went
+    value: 0
+  - type: FLAG
+    flag: princess_went
+    value: 9
+  output: The princess enters the gazebo.
+- hyper_edge_id: tick_552
+  name: tick_552
+  priority: 37955
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_not_set
+    flag: dying
+  - type: flag_is_set
+    flag: princess_in_now
+  - type: flag_compare
+    flag: princess_step
+    op: eq
+    value: 8
+  - type: entity_in_room
+    entity: player
+    room: gazebo_room
+  operators:
+  - type: FLAG
+    flag: princess_in_now
+    value: false
+  - type: TRANSFER
+    entity: princess
+    to_container: gazebo_room
+  - type: FLAG
+    flag: unicorn_in
+    value: 6
+  - type: FLAG
+    flag: princess_went
+    value: 0
+  output: The princess joins you in the gazebo.
+- hyper_edge_id: tick_553
+  name: tick_553
+  priority: 37954
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_not_set
+    flag: dying
+  - type: flag_is_set
+    flag: princess_in_now
+  - type: flag_compare
+    flag: princess_step
+    op: eq
+    value: 8
+  operators:
+  - type: FLAG
+    flag: princess_in_now
+    value: false
+  - type: TRANSFER
+    entity: princess
+    to_container: gazebo_room
+  - type: FLAG
+    flag: unicorn_in
+    value: 6
+  - type: FLAG
+    flag: princess_went
+    value: 0
+  output: ''
+- hyper_edge_id: tick_554
+  name: tick_554
+  priority: 37953
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_not_set
+    flag: dying
+  - type: flag_is_set
+    flag: princess_in_now
+  operators:
+  - type: FLAG
+    flag: princess_in_now
+    value: false
+  output: ''
+- hyper_edge_id: tick_555
+  name: tick_555
+  priority: 37952
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_not_set
+    flag: dying
+  operators:
+  - type: FLAG
+    flag: dawdle
+    roll: 100
+  output: ''
+- hyper_edge_id: tick_556
+  name: tick_556
+  priority: 37951
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_not_set
+    flag: dying
+  - type: flag_is_set
+    flag: princess_awake
+  - type: flag_compare
+    flag: princess_in
+    op: eq
+    value: 1
+  - type: flag_compare
+    flag: dawdle
+    op: gt
+    value: 75
+  operators:
+  - type: FLAG
+    flag: princess_in
+    value: 2
+  output: ''
+- hyper_edge_id: tick_557
+  name: tick_557
+  priority: 37950
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_not_set
+    flag: dying
+  - type: flag_compare
+    flag: unicorn_in
+    op: eq
+    value: 1
+  operators:
+  - type: FLAG
+    flag: unicorn_in
+    value: 0
+  - type: FLAG
+    flag: unicorn_in_now
+    value: true
+  output: ''
+- hyper_edge_id: tick_558
+  name: tick_558
+  priority: 37949
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_not_set
+    flag: dying
+  - type: flag_compare
+    flag: unicorn_in
+    op: gt
+    value: 1
+  operators:
+  - type: FLAG
+    flag: unicorn_in
+    add: -1
+  output: ''
+- hyper_edge_id: tick_559
+  name: tick_559
+  priority: 37948
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_not_set
+    flag: dying
+  - type: flag_is_set
+    flag: unicorn_in_now
+  - or:
+    - type: entity_in_room
+      entity: player
+      room: gazebo_room
+    - type: entity_in_room
+      entity: player
+      room: garden_north
+  operators:
+  - type: FLAG
+    flag: unicorn_in_now
+    value: false
+  - type: TRANSFORM
+    entity: gold_key
+    component: hidden
+    old_value: true
+    new_value: false
+  - type: TRANSFER
+    entity: rose
+    to_container: player
+  - type: TRANSFER
+    entity: gold_key
+    to_container: player
+  - type: TRANSFER
+    entity: princess
+    to_container: null
+  - type: TRANSFER
+    entity: unicorn
+    to_container: null
+  output: Shyly, a unicorn peeks out of the hedges. It notices the princess and seems captivated. It approaches
+    her and bows its head as though curtseying to her. Around its neck is a red satin ribbon on which
+    is strung a delicate gold key. The princess takes the ribbon and uses it to tie up her hair. She looks
+    at you and then, smiling, hands you the key and a fresh rose which she plucks from the arbor. "You
+    may have use of such a thing," she says. "It is the least I can do for one who rescued me from a fate
+    I dare not contemplate." With that, she mounts the unicorn (side-saddle, of course) and rides off
+    into the gloom.
+- hyper_edge_id: tick_560
+  name: tick_560
+  priority: 37947
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_not_set
+    flag: dying
+  - type: flag_is_set
+    flag: unicorn_in_now
+  - or:
+    - type: entity_in_room
+      entity: player
+      room: gazebo_room
+    - type: entity_in_room
+      entity: player
+      room: garden_north
+  operators:
+  - type: FLAG
+    flag: unicorn_in_now
+    value: false
+  - type: TRANSFORM
+    entity: gold_key
+    component: hidden
+    old_value: true
+    new_value: false
+  - type: TRANSFER
+    entity: rose
+    to_container: '@anchor'
+  - type: TRANSFER
+    entity: gold_key
+    to_container: '@anchor'
+  - type: TRANSFER
+    entity: princess
+    to_container: null
+  - type: TRANSFER
+    entity: unicorn
+    to_container: null
+  output: Shyly, a unicorn peeks out of the hedges. It notices the princess and seems captivated. It approaches
+    her and bows its head as though curtseying to her. Around its neck is a red satin ribbon on which
+    is strung a delicate gold key. The princess takes the ribbon and uses it to tie up her hair. She looks
+    at you and then, smiling, hands you the key and a fresh rose which she plucks from the arbor. "You
+    may have use of such a thing," she says. "It is the least I can do for one who rescued me from a fate
+    I dare not contemplate." With that, she mounts the unicorn (side-saddle, of course) and rides off
+    into the gloom.
+- hyper_edge_id: tick_561
+  name: tick_561
+  priority: 37946
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_not_set
+    flag: dying
+  - type: flag_is_set
+    flag: unicorn_in_now
+  operators:
+  - type: FLAG
+    flag: unicorn_in_now
+    value: false
+  - type: TRANSFER
+    entity: princess
+    to_container: null
+  - type: TRANSFER
+    entity: rose
+    to_container: gazebo_room
+  output: ''
+- hyper_edge_id: tick_562
+  name: tick_562
+  priority: 37945
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_not_set
+    flag: dying
+  - type: flag_is_set
+    flag: unicorn_in_now
+  operators:
+  - type: FLAG
+    flag: unicorn_in_now
+    value: false
+  output: ''
+- hyper_edge_id: hello_563
+  name: hello_563
+  priority: 20
+  clique:
+    subject: player
+    verb: hello
+    target: dragon
+  operators:
+  - type: FLAG
+    flag: anger
+    add: 2
+  - type: FLAG
+    flag: dragon_on
+    value: true
+  output: The dragon looks amused. He speaks in a voice so deep you feel it rather than hear it, but the
+    tongue is unknown to you. You find yourself almost hypnotized.
+- hyper_edge_id: talk_564
+  name: talk_564
+  priority: 20
+  clique:
+    subject: player
+    verb: talk
+    target: dragon
+  operators:
+  - type: FLAG
+    flag: anger
+    add: 2
+  - type: FLAG
+    flag: dragon_on
+    value: true
+  output: The dragon looks amused. He speaks in a voice so deep you feel it rather than hear it, but the
+    tongue is unknown to you. You find yourself almost hypnotized.
+- hyper_edge_id: tell_565
+  name: tell_565
+  priority: 20
+  clique:
+    subject: player
+    verb: tell
+    target: dragon
+  operators:
+  - type: FLAG
+    flag: anger
+    add: 2
+  - type: FLAG
+    flag: dragon_on
+    value: true
+  output: The dragon looks amused. He speaks in a voice so deep you feel it rather than hear it, but the
+    tongue is unknown to you. You find yourself almost hypnotized.
+- hyper_edge_id: answer_566
+  name: answer_566
+  priority: 20
+  clique:
+    subject: player
+    verb: answer
+    target: dragon
+  operators:
+  - type: FLAG
+    flag: anger
+    add: 2
+  - type: FLAG
+    flag: dragon_on
+    value: true
+  output: The dragon looks amused. He speaks in a voice so deep you feel it rather than hear it, but the
+    tongue is unknown to you. You find yourself almost hypnotized.
+- hyper_edge_id: say_567
+  name: say_567
+  priority: 20
+  clique:
+    subject: player
+    verb: say
+    target: dragon
+  operators:
+  - type: FLAG
+    flag: anger
+    add: 2
+  - type: FLAG
+    flag: dragon_on
+    value: true
+  output: The dragon looks amused. He speaks in a voice so deep you feel it rather than hear it, but the
+    tongue is unknown to you. You find yourself almost hypnotized.
+- hyper_edge_id: any_568
+  name: any_568
+  priority: 20
+  clique:
+    subject: dragon
+    verb: '@any'
+  operators:
+  - type: FLAG
+    flag: anger
+    add: 2
+  - type: FLAG
+    flag: dragon_on
+    value: true
+  output: The dragon looks amused. He speaks in a voice so deep you feel it rather than hear it, but the
+    tongue is unknown to you. You find yourself almost hypnotized.
+- hyper_edge_id: examine_569
+  name: examine_569
+  priority: 20
+  clique:
+    subject: player
+    verb: examine
+    target: dragon
+  operators:
+  - type: FLAG
+    flag: anger
+    add: 1
+  - type: FLAG
+    flag: dragon_on
+    value: true
+  output: He turns and looks back at you, his cat's eyes yellow in the gloom. You start to feel weak,
+    and quickly turn away.
+- hyper_edge_id: attack_570
+  name: attack_570
+  priority: 20
+  clique:
+    subject: player
+    verb: attack
+    target: dragon
+    instrument: '*'
+  when:
+  - type: flag_compare
+    flag: quip
+    op: lte
+    value: 12
+  operators:
+  - type: FLAG
+    flag: anger
+    add: 4
+  - type: FLAG
+    flag: dragon_on
+    value: true
+  output: Dragon hide is tough as steel, but you have succeeded in annoying him a bit. He looks at you
+    as if deciding whether or not to eat you.
+- hyper_edge_id: attack_571
+  name: attack_571
+  priority: 20
+  clique:
+    subject: player
+    verb: attack
+    target: dragon
+    instrument: '*'
+  when:
+  - type: flag_compare
+    flag: quip
+    op: gt
+    value: 12
+  - type: flag_compare
+    flag: quip
+    op: lte
+    value: 24
+  operators:
+  - type: FLAG
+    flag: anger
+    add: 4
+  - type: FLAG
+    flag: dragon_on
+    value: true
+  output: That captured his interest. He stares at you balefully.
+- hyper_edge_id: attack_572
+  name: attack_572
+  priority: 20
+  clique:
+    subject: player
+    verb: attack
+    target: dragon
+    instrument: '*'
+  when:
+  - type: flag_compare
+    flag: quip
+    op: gt
+    value: 24
+  - type: flag_compare
+    flag: quip
+    op: lte
+    value: 36
+  operators:
+  - type: FLAG
+    flag: anger
+    add: 4
+  - type: FLAG
+    flag: dragon_on
+    value: true
+  output: The dragon is surprised and interested (for the moment).
+- hyper_edge_id: attack_573
+  name: attack_573
+  priority: 20
+  clique:
+    subject: player
+    verb: attack
+    target: dragon
+    instrument: '*'
+  when:
+  - type: flag_compare
+    flag: quip
+    op: gt
+    value: 36
+  - type: flag_compare
+    flag: quip
+    op: lte
+    value: 48
+  operators:
+  - type: FLAG
+    flag: anger
+    add: 4
+  - type: FLAG
+    flag: dragon_on
+    value: true
+  output: You've made him rather angry. You had better be very careful now.
+- hyper_edge_id: attack_574
+  name: attack_574
+  priority: 20
+  clique:
+    subject: player
+    verb: attack
+    target: dragon
+    instrument: '*'
+  when:
+  - type: flag_compare
+    flag: quip
+    op: gt
+    value: 48
+  operators:
+  - type: FLAG
+    flag: anger
+    add: 4
+  - type: FLAG
+    flag: dragon_on
+    value: true
+  output: That did no damage, but he turns his smoky yellow eyes in your direction and sighs.
+- hyper_edge_id: attack_575
+  name: attack_575
+  priority: 19
+  clique:
+    subject: player
+    verb: attack
+    target: dragon
+  when:
+  - type: entity_in_room
+    entity: sword
+    room: player
+  - type: flag_compare
+    flag: quip
+    op: lte
+    value: 12
+  operators:
+  - type: FLAG
+    flag: anger
+    add: 4
+  - type: FLAG
+    flag: dragon_on
+    value: true
+  output: |-
+    (with the elvish sword)
+    Dragon hide is tough as steel, but you have succeeded in annoying him a bit. He looks at you as if deciding whether or not to eat you.
+- hyper_edge_id: attack_576
+  name: attack_576
+  priority: 19
+  clique:
+    subject: player
+    verb: attack
+    target: dragon
+  when:
+  - type: entity_in_room
+    entity: sword
+    room: player
+  - type: flag_compare
+    flag: quip
+    op: gt
+    value: 12
+  - type: flag_compare
+    flag: quip
+    op: lte
+    value: 24
+  operators:
+  - type: FLAG
+    flag: anger
+    add: 4
+  - type: FLAG
+    flag: dragon_on
+    value: true
+  output: |-
+    (with the elvish sword)
+    That captured his interest. He stares at you balefully.
+- hyper_edge_id: attack_577
+  name: attack_577
+  priority: 19
+  clique:
+    subject: player
+    verb: attack
+    target: dragon
+  when:
+  - type: entity_in_room
+    entity: sword
+    room: player
+  - type: flag_compare
+    flag: quip
+    op: gt
+    value: 24
+  - type: flag_compare
+    flag: quip
+    op: lte
+    value: 36
+  operators:
+  - type: FLAG
+    flag: anger
+    add: 4
+  - type: FLAG
+    flag: dragon_on
+    value: true
+  output: |-
+    (with the elvish sword)
+    The dragon is surprised and interested (for the moment).
+- hyper_edge_id: attack_578
+  name: attack_578
+  priority: 19
+  clique:
+    subject: player
+    verb: attack
+    target: dragon
+  when:
+  - type: entity_in_room
+    entity: sword
+    room: player
+  - type: flag_compare
+    flag: quip
+    op: gt
+    value: 36
+  - type: flag_compare
+    flag: quip
+    op: lte
+    value: 48
+  operators:
+  - type: FLAG
+    flag: anger
+    add: 4
+  - type: FLAG
+    flag: dragon_on
+    value: true
+  output: |-
+    (with the elvish sword)
+    You've made him rather angry. You had better be very careful now.
+- hyper_edge_id: attack_579
+  name: attack_579
+  priority: 19
+  clique:
+    subject: player
+    verb: attack
+    target: dragon
+  when:
+  - type: entity_in_room
+    entity: sword
+    room: player
+  - type: flag_compare
+    flag: quip
+    op: gt
+    value: 48
+  operators:
+  - type: FLAG
+    flag: anger
+    add: 4
+  - type: FLAG
+    flag: dragon_on
+    value: true
+  output: |-
+    (with the elvish sword)
+    That did no damage, but he turns his smoky yellow eyes in your direction and sighs.
+- hyper_edge_id: break_580
+  name: break_580
+  priority: 20
+  clique:
+    subject: player
+    verb: break
+    target: dragon
+    instrument: '*'
+  when:
+  - type: flag_compare
+    flag: quip
+    op: lte
+    value: 12
+  operators:
+  - type: FLAG
+    flag: anger
+    add: 4
+  - type: FLAG
+    flag: dragon_on
+    value: true
+  output: Dragon hide is tough as steel, but you have succeeded in annoying him a bit. He looks at you
+    as if deciding whether or not to eat you.
+- hyper_edge_id: break_581
+  name: break_581
+  priority: 20
+  clique:
+    subject: player
+    verb: break
+    target: dragon
+    instrument: '*'
+  when:
+  - type: flag_compare
+    flag: quip
+    op: gt
+    value: 12
+  - type: flag_compare
+    flag: quip
+    op: lte
+    value: 24
+  operators:
+  - type: FLAG
+    flag: anger
+    add: 4
+  - type: FLAG
+    flag: dragon_on
+    value: true
+  output: That captured his interest. He stares at you balefully.
+- hyper_edge_id: break_582
+  name: break_582
+  priority: 20
+  clique:
+    subject: player
+    verb: break
+    target: dragon
+    instrument: '*'
+  when:
+  - type: flag_compare
+    flag: quip
+    op: gt
+    value: 24
+  - type: flag_compare
+    flag: quip
+    op: lte
+    value: 36
+  operators:
+  - type: FLAG
+    flag: anger
+    add: 4
+  - type: FLAG
+    flag: dragon_on
+    value: true
+  output: The dragon is surprised and interested (for the moment).
+- hyper_edge_id: break_583
+  name: break_583
+  priority: 20
+  clique:
+    subject: player
+    verb: break
+    target: dragon
+    instrument: '*'
+  when:
+  - type: flag_compare
+    flag: quip
+    op: gt
+    value: 36
+  - type: flag_compare
+    flag: quip
+    op: lte
+    value: 48
+  operators:
+  - type: FLAG
+    flag: anger
+    add: 4
+  - type: FLAG
+    flag: dragon_on
+    value: true
+  output: You've made him rather angry. You had better be very careful now.
+- hyper_edge_id: break_584
+  name: break_584
+  priority: 20
+  clique:
+    subject: player
+    verb: break
+    target: dragon
+    instrument: '*'
+  when:
+  - type: flag_compare
+    flag: quip
+    op: gt
+    value: 48
+  operators:
+  - type: FLAG
+    flag: anger
+    add: 4
+  - type: FLAG
+    flag: dragon_on
+    value: true
+  output: That did no damage, but he turns his smoky yellow eyes in your direction and sighs.
+- hyper_edge_id: break_585
+  name: break_585
+  priority: 19
+  clique:
+    subject: player
+    verb: break
+    target: dragon
+  when:
+  - type: entity_in_room
+    entity: sword
+    room: player
+  - type: flag_compare
+    flag: quip
+    op: lte
+    value: 12
+  operators:
+  - type: FLAG
+    flag: anger
+    add: 4
+  - type: FLAG
+    flag: dragon_on
+    value: true
+  output: |-
+    (with the elvish sword)
+    Dragon hide is tough as steel, but you have succeeded in annoying him a bit. He looks at you as if deciding whether or not to eat you.
+- hyper_edge_id: break_586
+  name: break_586
+  priority: 19
+  clique:
+    subject: player
+    verb: break
+    target: dragon
+  when:
+  - type: entity_in_room
+    entity: sword
+    room: player
+  - type: flag_compare
+    flag: quip
+    op: gt
+    value: 12
+  - type: flag_compare
+    flag: quip
+    op: lte
+    value: 24
+  operators:
+  - type: FLAG
+    flag: anger
+    add: 4
+  - type: FLAG
+    flag: dragon_on
+    value: true
+  output: |-
+    (with the elvish sword)
+    That captured his interest. He stares at you balefully.
+- hyper_edge_id: break_587
+  name: break_587
+  priority: 19
+  clique:
+    subject: player
+    verb: break
+    target: dragon
+  when:
+  - type: entity_in_room
+    entity: sword
+    room: player
+  - type: flag_compare
+    flag: quip
+    op: gt
+    value: 24
+  - type: flag_compare
+    flag: quip
+    op: lte
+    value: 36
+  operators:
+  - type: FLAG
+    flag: anger
+    add: 4
+  - type: FLAG
+    flag: dragon_on
+    value: true
+  output: |-
+    (with the elvish sword)
+    The dragon is surprised and interested (for the moment).
+- hyper_edge_id: break_588
+  name: break_588
+  priority: 19
+  clique:
+    subject: player
+    verb: break
+    target: dragon
+  when:
+  - type: entity_in_room
+    entity: sword
+    room: player
+  - type: flag_compare
+    flag: quip
+    op: gt
+    value: 36
+  - type: flag_compare
+    flag: quip
+    op: lte
+    value: 48
+  operators:
+  - type: FLAG
+    flag: anger
+    add: 4
+  - type: FLAG
+    flag: dragon_on
+    value: true
+  output: |-
+    (with the elvish sword)
+    You've made him rather angry. You had better be very careful now.
+- hyper_edge_id: break_589
+  name: break_589
+  priority: 19
+  clique:
+    subject: player
+    verb: break
+    target: dragon
+  when:
+  - type: entity_in_room
+    entity: sword
+    room: player
+  - type: flag_compare
+    flag: quip
+    op: gt
+    value: 48
+  operators:
+  - type: FLAG
+    flag: anger
+    add: 4
+  - type: FLAG
+    flag: dragon_on
+    value: true
+  output: |-
+    (with the elvish sword)
+    That did no damage, but he turns his smoky yellow eyes in your direction and sighs.
+- hyper_edge_id: kick_590
+  name: kick_590
+  priority: 20
+  clique:
+    subject: player
+    verb: kick
+    target: dragon
+  when:
+  - type: flag_compare
+    flag: quip
+    op: lte
+    value: 12
+  operators:
+  - type: FLAG
+    flag: anger
+    add: 4
+  - type: FLAG
+    flag: dragon_on
+    value: true
+  output: Dragon hide is tough as steel, but you have succeeded in annoying him a bit. He looks at you
+    as if deciding whether or not to eat you.
+- hyper_edge_id: kick_591
+  name: kick_591
+  priority: 20
+  clique:
+    subject: player
+    verb: kick
+    target: dragon
+  when:
+  - type: flag_compare
+    flag: quip
+    op: gt
+    value: 12
+  - type: flag_compare
+    flag: quip
+    op: lte
+    value: 24
+  operators:
+  - type: FLAG
+    flag: anger
+    add: 4
+  - type: FLAG
+    flag: dragon_on
+    value: true
+  output: That captured his interest. He stares at you balefully.
+- hyper_edge_id: kick_592
+  name: kick_592
+  priority: 20
+  clique:
+    subject: player
+    verb: kick
+    target: dragon
+  when:
+  - type: flag_compare
+    flag: quip
+    op: gt
+    value: 24
+  - type: flag_compare
+    flag: quip
+    op: lte
+    value: 36
+  operators:
+  - type: FLAG
+    flag: anger
+    add: 4
+  - type: FLAG
+    flag: dragon_on
+    value: true
+  output: The dragon is surprised and interested (for the moment).
+- hyper_edge_id: kick_593
+  name: kick_593
+  priority: 20
+  clique:
+    subject: player
+    verb: kick
+    target: dragon
+  when:
+  - type: flag_compare
+    flag: quip
+    op: gt
+    value: 36
+  - type: flag_compare
+    flag: quip
+    op: lte
+    value: 48
+  operators:
+  - type: FLAG
+    flag: anger
+    add: 4
+  - type: FLAG
+    flag: dragon_on
+    value: true
+  output: You've made him rather angry. You had better be very careful now.
+- hyper_edge_id: kick_594
+  name: kick_594
+  priority: 20
+  clique:
+    subject: player
+    verb: kick
+    target: dragon
+  when:
+  - type: flag_compare
+    flag: quip
+    op: gt
+    value: 48
+  operators:
+  - type: FLAG
+    flag: anger
+    add: 4
+  - type: FLAG
+    flag: dragon_on
+    value: true
+  output: That did no damage, but he turns his smoky yellow eyes in your direction and sighs.
+- hyper_edge_id: turn_on_595
+  name: turn_on_595
+  priority: 20
+  clique:
+    subject: player
+    verb: turn on
+    target: dragon
+  operators:
+  - type: FLAG
+    flag: anger
+    add: 4
+  - type: FLAG
+    flag: dragon_on
+    value: true
+  output: With your bare hands? I doubt the dragon even noticed.
+- hyper_edge_id: turn_on_596
+  name: turn_on_596
+  priority: 20
+  clique:
+    subject: player
+    verb: turn on
+    target: dragon
+    instrument: '*'
+  operators:
+  - type: FLAG
+    flag: anger
+    add: 4
+  - type: FLAG
+    flag: dragon_on
+    value: true
+  output: With your bare hands? I doubt the dragon even noticed.
+- hyper_edge_id: attack_597
+  name: attack_597
+  priority: 21
+  clique:
+    subject: player
+    verb: attack
+    target: dragon
+    instrument: hands
+  operators:
+  - type: FLAG
+    flag: anger
+    add: 4
+  - type: FLAG
+    flag: dragon_on
+    value: true
+  output: With your bare hands? I doubt the dragon even noticed.
+- hyper_edge_id: give_598
+  name: give_598
+  priority: 20
+  clique:
+    subject: player
+    verb: give
+    target: '*'
+    context: dragon
+  operators:
+  - type: FLAG
+    flag: anger
+    add: 1
+  - type: FLAG
+    flag: dragon_on
+    value: true
+  output: The dragon refuses your gift.
+- hyper_edge_id: give_599
+  name: give_599
+  priority: 21
+  clique:
+    subject: player
+    verb: give
+    target: statuette
+    context: dragon
+  when:
+  - type: entity_in_room
+    entity: statuette
+    room: player
+  operators:
+  - type: FLAG
+    flag: anger
+    add: 1
+  - type: FLAG
+    flag: dragon_on
+    value: true
+  - type: TRANSFER
+    entity: statuette
+    to_container: chest
+  output: The dragon is pleased by your gift, excuses himself for a moment, and returns without it.
+  refusal: The dragon refuses your gift.
+- hyper_edge_id: give_600
+  name: give_600
+  priority: 21
+  clique:
+    subject: player
+    verb: give
+    target: collar
+    context: dragon
+  when:
+  - type: entity_in_room
+    entity: collar
+    room: player
+  operators:
+  - type: FLAG
+    flag: anger
+    add: 1
+  - type: FLAG
+    flag: dragon_on
+    value: true
+  - type: TRANSFER
+    entity: collar
+    to_container: chest
+  output: The dragon is pleased by your gift, excuses himself for a moment, and returns without it.
+  refusal: The dragon refuses your gift.
+- hyper_edge_id: give_601
+  name: give_601
+  priority: 21
+  clique:
+    subject: player
+    verb: give
+    target: palantir_4
+    context: dragon
+  when:
+  - type: entity_in_room
+    entity: palantir_4
+    room: player
+  operators:
+  - type: FLAG
+    flag: anger
+    add: 1
+  - type: FLAG
+    flag: dragon_on
+    value: true
+  - type: TRANSFER
+    entity: palantir_4
+    to_container: chest
+  output: The dragon is pleased by your gift, excuses himself for a moment, and returns without it.
+  refusal: The dragon refuses your gift.
+- hyper_edge_id: give_602
+  name: give_602
+  priority: 21
+  clique:
+    subject: player
+    verb: give
+    target: palantir_3
+    context: dragon
+  when:
+  - type: entity_in_room
+    entity: palantir_3
+    room: player
+  operators:
+  - type: FLAG
+    flag: anger
+    add: 1
+  - type: FLAG
+    flag: dragon_on
+    value: true
+  - type: TRANSFER
+    entity: palantir_3
+    to_container: chest
+  output: The dragon is pleased by your gift, excuses himself for a moment, and returns without it.
+  refusal: The dragon refuses your gift.
+- hyper_edge_id: give_603
+  name: give_603
+  priority: 21
+  clique:
+    subject: player
+    verb: give
+    target: crown
+    context: dragon
+  when:
+  - type: entity_in_room
+    entity: crown
+    room: player
+  operators:
+  - type: FLAG
+    flag: anger
+    add: 1
+  - type: FLAG
+    flag: dragon_on
+    value: true
+  - type: TRANSFER
+    entity: crown
+    to_container: chest
+  output: The dragon is pleased by your gift, excuses himself for a moment, and returns without it.
+  refusal: The dragon refuses your gift.
+- hyper_edge_id: give_604
+  name: give_604
+  priority: 21
+  clique:
+    subject: player
+    verb: give
+    target: palantir_1
+    context: dragon
+  when:
+  - type: entity_in_room
+    entity: palantir_1
+    room: player
+  operators:
+  - type: FLAG
+    flag: anger
+    add: 1
+  - type: FLAG
+    flag: dragon_on
+    value: true
+  - type: TRANSFER
+    entity: palantir_1
+    to_container: chest
+  output: The dragon is pleased by your gift, excuses himself for a moment, and returns without it.
+  refusal: The dragon refuses your gift.
+- hyper_edge_id: give_605
+  name: give_605
+  priority: 21
+  clique:
+    subject: player
+    verb: give
+    target: violin
+    context: dragon
+  when:
+  - type: entity_in_room
+    entity: violin
+    room: player
+  operators:
+  - type: FLAG
+    flag: anger
+    add: 1
+  - type: FLAG
+    flag: dragon_on
+    value: true
+  - type: TRANSFER
+    entity: violin
+    to_container: chest
+  output: The dragon is pleased by your gift, excuses himself for a moment, and returns without it.
+  refusal: The dragon refuses your gift.
+- hyper_edge_id: give_606
+  name: give_606
+  priority: 21
+  clique:
+    subject: player
+    verb: give
+    target: pearl
+    context: dragon
+  when:
+  - type: entity_in_room
+    entity: pearl
+    room: player
+  operators:
+  - type: FLAG
+    flag: anger
+    add: 1
+  - type: FLAG
+    flag: dragon_on
+    value: true
+  - type: TRANSFER
+    entity: pearl
+    to_container: chest
+  output: The dragon is pleased by your gift, excuses himself for a moment, and returns without it.
+  refusal: The dragon refuses your gift.
+- hyper_edge_id: give_607
+  name: give_607
+  priority: 21
+  clique:
+    subject: player
+    verb: give
+    target: coin
+    context: dragon
+  when:
+  - type: entity_in_room
+    entity: coin
+    room: player
+  operators:
+  - type: FLAG
+    flag: anger
+    add: 1
+  - type: FLAG
+    flag: dragon_on
+    value: true
+  - type: TRANSFER
+    entity: coin
+    to_container: chest
+  output: The dragon is pleased by your gift, excuses himself for a moment, and returns without it.
+  refusal: The dragon refuses your gift.
+- hyper_edge_id: give_608
+  name: give_608
+  priority: 21
+  clique:
+    subject: player
+    verb: give
+    target: stamp
+    context: dragon
+  when:
+  - type: entity_in_room
+    entity: stamp
+    room: player
+  operators:
+  - type: FLAG
+    flag: anger
+    add: 1
+  - type: FLAG
+    flag: dragon_on
+    value: true
+  - type: TRANSFER
+    entity: stamp
+    to_container: chest
+  output: The dragon is pleased by your gift, excuses himself for a moment, and returns without it.
+  refusal: The dragon refuses your gift.
+- hyper_edge_id: give_609
+  name: give_609
+  priority: 21
+  clique:
+    subject: player
+    verb: give
+    target: ruby
+    context: dragon
+  when:
+  - type: entity_in_room
+    entity: ruby
+    room: player
+  operators:
+  - type: FLAG
+    flag: anger
+    add: 1
+  - type: FLAG
+    flag: dragon_on
+    value: true
+  - type: TRANSFER
+    entity: ruby
+    to_container: chest
+  output: The dragon is pleased by your gift, excuses himself for a moment, and returns without it.
+  refusal: The dragon refuses your gift.
+- hyper_edge_id: give_610
+  name: give_610
+  priority: 21
+  clique:
+    subject: player
+    verb: give
+    target: candy
+    context: dragon
+  when:
+  - type: entity_in_room
+    entity: candy
+    room: player
+  operators:
+  - type: FLAG
+    flag: anger
+    add: 1
+  - type: FLAG
+    flag: dragon_on
+    value: true
+  - type: TRANSFER
+    entity: candy
+    to_container: chest
+  output: The dragon is pleased by your gift, excuses himself for a moment, and returns without it.
+  refusal: The dragon refuses your gift.
+- hyper_edge_id: give_611
+  name: give_611
+  priority: 21
+  clique:
+    subject: player
+    verb: give
+    target: bills
+    context: dragon
+  when:
+  - type: entity_in_room
+    entity: bills
+    room: player
+  operators:
+  - type: FLAG
+    flag: anger
+    add: 1
+  - type: FLAG
+    flag: dragon_on
+    value: true
+  - type: TRANSFER
+    entity: bills
+    to_container: chest
+  output: The dragon is pleased by your gift, excuses himself for a moment, and returns without it.
+  refusal: The dragon refuses your gift.
+- hyper_edge_id: give_612
+  name: give_612
+  priority: 21
+  clique:
+    subject: player
+    verb: give
+    target: portrait
+    context: dragon
+  when:
+  - type: entity_in_room
+    entity: portrait
+    room: player
+  operators:
+  - type: FLAG
+    flag: anger
+    add: 1
+  - type: FLAG
+    flag: dragon_on
+    value: true
+  - type: TRANSFER
+    entity: portrait
+    to_container: chest
+  output: The dragon is pleased by your gift, excuses himself for a moment, and returns without it.
+  refusal: The dragon refuses your gift.
+- hyper_edge_id: give_613
+  name: give_613
+  priority: 21
+  clique:
+    subject: player
+    verb: give
+    target: palantir_2
+    context: dragon
+  when:
+  - type: entity_in_room
+    entity: palantir_2
+    room: player
+  operators:
+  - type: FLAG
+    flag: anger
+    add: 1
+  - type: FLAG
+    flag: dragon_on
+    value: true
+  - type: TRANSFER
+    entity: palantir_2
+    to_container: chest
+  output: The dragon is pleased by your gift, excuses himself for a moment, and returns without it.
+  refusal: The dragon refuses your gift.
+- hyper_edge_id: give_614
+  name: give_614
+  priority: 21
+  clique:
+    subject: player
+    verb: give
+    target: gold_key
+    context: dragon
+  when:
+  - type: entity_in_room
+    entity: gold_key
+    room: player
+  operators:
+  - type: FLAG
+    flag: anger
+    add: 1
+  - type: FLAG
+    flag: dragon_on
+    value: true
+  - type: TRANSFER
+    entity: gold_key
+    to_container: chest
+  output: The dragon is pleased by your gift, excuses himself for a moment, and returns without it.
+  refusal: The dragon refuses your gift.
+- hyper_edge_id: give_615
+  name: give_615
+  priority: 21
+  clique:
+    subject: player
+    verb: give
+    target: wand
+    context: dragon
+  when:
+  - type: entity_in_room
+    entity: wand
+    room: player
+  operators:
+  - type: FLAG
+    flag: anger
+    add: 1
+  - type: FLAG
+    flag: dragon_on
+    value: true
+  - type: TRANSFER
+    entity: wand
+    to_container: chest
+  output: The dragon is pleased by your gift, excuses himself for a moment, and returns without it.
+  refusal: The dragon refuses your gift.
+- hyper_edge_id: give_616
+  name: give_616
+  priority: 22
+  clique:
+    subject: player
+    verb: give
+    target: brick
+    context: dragon
+  when:
+  - type: entity_in_room
+    entity: brick
+    room: player
+  - type: flag_is_set
+    flag: fuse_lit
+  - type: entity_in_room
+    entity: fuse
+    room: brick
+  operators:
+  - type: FLAG
+    flag: anger
+    add: 3
+  - type: FLAG
+    flag: dragon_on
+    value: true
+  - type: TRANSFER
+    entity: brick
+    to_container: null
+  output: The dragon snakes his long red tongue around the bomb and politely swallows it. A few moments
+    later he belches and smoke curls out of his nostrils.
+- hyper_edge_id: tick_617
+  name: tick_617
+  priority: 37944
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_not_set
+    flag: dying
+  - type: flag_is_set
+    flag: dragon_on
+  operators:
+  - type: FLAG
+    flag: dragon_now
+    value: true
+  - type: FLAG
+    flag: scales
+    roll: 100
+  output: ''
+- hyper_edge_id: tick_618
+  name: tick_618
+  priority: 37943
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_not_set
+    flag: dying
+  - type: flag_is_set
+    flag: dragon_now
+  - type: flag_compare
+    flag: anger
+    op: gt
+    value: 6
+  - type: flag_compare
+    flag: spell
+    op: eq
+    value: 10
+  operators:
+  - type: FLAG
+    flag: dragon_now
+    value: false
+  output: The dragon tires of this game. With an almost bored yawn, he opens his mouth and blasts you
+    with a great gout of fire, but it washes over you harmlessly.
+- hyper_edge_id: tick_619
+  name: tick_619
+  priority: 37942
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_not_set
+    flag: dying
+  - type: flag_is_set
+    flag: dragon_now
+  - type: flag_compare
+    flag: anger
+    op: gt
+    value: 6
+  operators:
+  - type: FLAG
+    flag: dragon_now
+    value: false
+  - type: TRANSFER
+    entity: dragon
+    to_container: dragon_room
+  - type: FLAG
+    flag: anger
+    value: 0
+  - type: FLAG
+    flag: dragon_on
+    value: false
+  - type: FLAG
+    flag: dying
+    value: true
+  output: The dragon tires of this game. With an almost bored yawn, he opens his mouth and incinerates
+    you in a blast of white-hot dragon fire.
+- hyper_edge_id: tick_620
+  name: tick_620
+  priority: 37941
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_not_set
+    flag: dying
+  - type: flag_is_set
+    flag: dragon_now
+  - type: entity_in_room
+    entity: player
+    room: dragon_room
+  - type: entity_not_in_room
+    entity: dragon
+    room: dragon_room
+  - type: flag_compare
+    flag: spell
+    op: eq
+    value: 10
+  operators:
+  - type: FLAG
+    flag: dragon_now
+    value: false
+  - type: TRANSFER
+    entity: dragon
+    to_container: dragon_room
+  - type: FLAG
+    flag: dying
+    value: true
+  output: |-
+    The dragon doubles back and charges into the room, maddened by your attempt to sneak past him. His eyes glow with a white heat of anger.
+    A huge ball of flame envelops you, but you don't even feel the heat. The dragon is puzzled, but not too puzzled to crush you in his jaws.
+- hyper_edge_id: tick_621
+  name: tick_621
+  priority: 37940
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_not_set
+    flag: dying
+  - type: flag_is_set
+    flag: dragon_now
+  - type: entity_in_room
+    entity: player
+    room: dragon_room
+  - type: entity_not_in_room
+    entity: dragon
+    room: dragon_room
+  operators:
+  - type: FLAG
+    flag: dragon_now
+    value: false
+  - type: TRANSFER
+    entity: dragon
+    to_container: dragon_room
+  - type: FLAG
+    flag: dying
+    value: true
+  output: |-
+    The dragon doubles back and charges into the room, maddened by your attempt to sneak past him. His eyes glow with a white heat of anger.
+    Worse for you, his mouth opens and a great gout of flame puffs out and consumes you on the spot.
+- hyper_edge_id: tick_622
+  name: tick_622
+  priority: 37939
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_not_set
+    flag: dying
+  - type: flag_is_set
+    flag: dragon_now
+  - type: flag_compare
+    flag: anger
+    op: lte
+    value: 0
+  - type: flag_compare
+    flag: scales
+    op: lte
+    value: 50
+  - type: entity_in_room
+    entity: dragon
+    room: '@anchor'
+  operators:
+  - type: FLAG
+    flag: dragon_now
+    value: false
+  output: The dragon looks bored.
+- hyper_edge_id: tick_623
+  name: tick_623
+  priority: 37938
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_not_set
+    flag: dying
+  - type: flag_is_set
+    flag: dragon_now
+  - type: flag_compare
+    flag: anger
+    op: lte
+    value: 0
+  - type: entity_in_room
+    entity: player
+    room: glacier_room
+  operators:
+  - type: FLAG
+    flag: dragon_now
+    value: false
+  - type: TRANSFER
+    entity: dragon
+    to_container: dragon_room
+  - type: FLAG
+    flag: anger
+    value: 0
+  - type: FLAG
+    flag: dragon_on
+    value: false
+  output: The dragon is no longer around. He must have become bored with you.
+- hyper_edge_id: tick_624
+  name: tick_624
+  priority: 37937
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_not_set
+    flag: dying
+  - type: flag_is_set
+    flag: dragon_now
+  - type: flag_compare
+    flag: anger
+    op: lte
+    value: 0
+  - type: entity_in_room
+    entity: dragon
+    room: '@anchor'
+  - type: entity_in_room
+    entity: player
+    room: dragon_room
+  operators:
+  - type: FLAG
+    flag: dragon_now
+    value: false
+  - type: TRANSFER
+    entity: dragon
+    to_container: dragon_room
+  - type: FLAG
+    flag: anger
+    value: 0
+  - type: FLAG
+    flag: dragon_on
+    value: false
+  output: The dragon seems to have lost interest in you.
+- hyper_edge_id: tick_625
+  name: tick_625
+  priority: 37936
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_not_set
+    flag: dying
+  - type: flag_is_set
+    flag: dragon_now
+  - type: flag_compare
+    flag: anger
+    op: lte
+    value: 0
+  - type: entity_in_room
+    entity: dragon
+    room: '@anchor'
+  operators:
+  - type: FLAG
+    flag: dragon_now
+    value: false
+  - type: TRANSFER
+    entity: dragon
+    to_container: dragon_room
+  - type: FLAG
+    flag: anger
+    value: 0
+  - type: FLAG
+    flag: dragon_on
+    value: false
+  output: The dragon seems to have lost interest in you. He wanders off.
+- hyper_edge_id: tick_626
+  name: tick_626
+  priority: 37935
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_not_set
+    flag: dying
+  - type: flag_is_set
+    flag: dragon_now
+  - type: flag_compare
+    flag: anger
+    op: lte
+    value: 0
+  operators:
+  - type: FLAG
+    flag: dragon_now
+    value: false
+  - type: TRANSFER
+    entity: dragon
+    to_container: dragon_room
+  - type: FLAG
+    flag: anger
+    value: 0
+  - type: FLAG
+    flag: dragon_on
+    value: false
+  output: ''
+- hyper_edge_id: tick_627
+  name: tick_627
+  priority: 37934
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_not_set
+    flag: dying
+  - type: flag_is_set
+    flag: dragon_now
+  - or:
+    - type: entity_in_room
+      entity: player
+      room: carousel_room
+    - type: entity_in_room
+      entity: player
+      room: tiny_room
+    - type: entity_in_room
+      entity: player
+      room: ravine_ledge
+    - type: entity_in_room
+      entity: player
+      room: fresco_room
+  - type: flag_compare
+    flag: scales
+    op: lte
+    value: 25
+  operators:
+  - type: FLAG
+    flag: dragon_now
+    value: false
+  - type: TRANSFER
+    entity: dragon
+    to_container: dragon_room
+  - type: FLAG
+    flag: anger
+    value: 0
+  - type: FLAG
+    flag: dragon_on
+    value: false
+  output: The dragon will follow no further.
+- hyper_edge_id: tick_628
+  name: tick_628
+  priority: 37933
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_not_set
+    flag: dying
+  - type: flag_is_set
+    flag: dragon_now
+  - or:
+    - type: entity_in_room
+      entity: player
+      room: carousel_room
+    - type: entity_in_room
+      entity: player
+      room: tiny_room
+    - type: entity_in_room
+      entity: player
+      room: ravine_ledge
+    - type: entity_in_room
+      entity: player
+      room: fresco_room
+  operators:
+  - type: FLAG
+    flag: dragon_now
+    value: false
+  output: The dragon will follow no further.
+- hyper_edge_id: tick_629
+  name: tick_629
+  priority: 37932
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_not_set
+    flag: dying
+  - type: flag_is_set
+    flag: dragon_now
+  - type: entity_in_room
+    entity: player
+    room: glacier_room
+  operators:
+  - type: FLAG
+    flag: dragon_now
+    value: false
+  - type: TRANSFER
+    entity: dragon
+    to_container: null
+  - type: TRANSFER
+    entity: ice
+    to_container: null
+  - type: TRANSFER
+    entity: dead_dragon
+    to_container: deep_ford
+  - type: FLAG
+    flag: dragon_on
+    value: false
+  - type: FLAG
+    flag: score
+    add: 5
+  - type: FLAG
+    flag: ice_melted
+    value: true
+  output: |-
+    As the dragon enters, he sees his reflection on the icy surface of the glacier at its western end. He becomes enraged: There is another dragon here, behind that glass, he thinks! Dragons are smart, but sometimes naive, and this one has never seen ice before. He rears up to his full height to challenge this intruder into his territory. He roars a challenge! The intruder responds! The dragon takes a deep breath, and out of his mouth pours a massive gout of flame. It washes over the ice, which melts rapidly, sending out torrents of water and a huge cloud of steam! You manage to clamber up to a small shelf, but the dragon is terrified! A huge splash goes down his throat! There is a muffled explosion and the dragon, a puzzled expression on his face, dies. He is carried away by the water.
+
+    When the flood recedes you climb gingerly down. While no trace of the dragon can be found, the melting of the ice has revealed a passage leading west.
+- hyper_edge_id: tick_630
+  name: tick_630
+  priority: 37931
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_not_set
+    flag: dying
+  - type: flag_is_set
+    flag: dragon_now
+  - type: entity_not_in_room
+    entity: dragon
+    room: '@anchor'
+  operators:
+  - type: FLAG
+    flag: dragon_now
+    value: false
+  - type: TRANSFER
+    entity: dragon
+    to_container: '@anchor'
+  output: The dragon follows you, out of mingled curiosity and anger.
+- hyper_edge_id: tick_631
+  name: tick_631
+  priority: 37930
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_not_set
+    flag: dying
+  - type: flag_is_set
+    flag: dragon_now
+  operators:
+  - type: FLAG
+    flag: dragon_now
+    value: false
+  output: The dragon continues to watch you carefully.
+- hyper_edge_id: tick_632
+  name: tick_632
+  priority: 37929
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_not_set
+    flag: dying
+  - type: flag_is_set
+    flag: dragon_now
+  operators:
+  - type: FLAG
+    flag: dragon_now
+    value: false
+  output: ''
+- hyper_edge_id: tick_633
+  name: tick_633
+  priority: 37928
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_not_set
+    flag: dying
+  - type: flag_is_set
+    flag: dragon_on
+  operators:
+  - type: FLAG
+    flag: anger
+    add: -2
+  output: ''
+- hyper_edge_id: tick_634
+  name: tick_634
+  priority: 37927
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_not_set
+    flag: dying
+  - type: flag_compare
+    flag: anger
+    op: lt
+    value: 0
+  operators:
+  - type: FLAG
+    flag: anger
+    value: 0
+  output: ''
+- hyper_edge_id: melt_635
+  name: melt_635
+  priority: 9
+  clique:
+    subject: player
+    verb: melt
+    target: ice
+  output: What do you want to melt the {said_target} with?
+  asks: with
+  time_passes: false
+- hyper_edge_id: melt_636
+  name: melt_636
+  priority: 9
+  clique:
+    subject: player
+    verb: melt
+    target: ice
+    instrument: '*'
+  output: This is a big glacier; you'll need a lot of heat.
+- hyper_edge_id: room_637
+  name: room_637
+  priority: 0
+  clique:
+    subject: player
+    verb: '@room'
+    target: eye
+    location: glacier_room
+  output: This is a large hall of ancient lava, since worn smooth by the movement of a glacier. A large
+    passage exits to the east and an upward lava tube is at the top of a jumble of fallen rocks.
+- hyper_edge_id: room_638
+  name: room_638
+  priority: 1
+  clique:
+    subject: player
+    verb: '@room'
+    target: eye
+    location: glacier_room
+  when:
+  - type: flag_is_set
+    flag: ice_melted
+  output: |-
+    This is a large hall of ancient lava, since worn smooth by the movement of a glacier. A large passage exits to the east and an upward lava tube is at the top of a jumble of fallen rocks.
+    A damp and scorched passage leads west. It is still partly full of steam.
+- hyper_edge_id: tick_639
+  name: tick_639
+  priority: 85000
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_in_room
+    entity: sword
+    room: player
+  - type: flag_is_not_set
+    flag: sword_on
+  operators:
+  - type: FLAG
+    flag: sword_on
+    value: true
+  output: ''
+- hyper_edge_id: examine_640
+  name: examine_640
+  priority: 20
+  clique:
+    subject: player
+    verb: examine
+    target: hedges
+  output: 'The hedges are shaped like various animals: dogs, serpents, dragons, and the like, and they
+    are vaguely troubling to look at.'
+- hyper_edge_id: go_through_641
+  name: go_through_641
+  priority: 20
+  clique:
+    subject: player
+    verb: go through
+    target: gazebo
+    location: garden_north
+  operators:
+  - type: TELEPORT
+    entity: player
+    to_anchor: gazebo_room
+  output: ''
+- hyper_edge_id: go_through_642
+  name: go_through_642
+  priority: 20
+  clique:
+    subject: player
+    verb: go through
+    target: gazebo
+    location: gazebo_room
+  output: You're already in it.

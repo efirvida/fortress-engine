@@ -259,7 +259,7 @@ class ClassicParser(ParserInterface):
 
         if "," in self._conjunctions | self._address_marks:
             text = text.replace(",", " , ")
-        tokens = text.split()
+        tokens = self._part_quotes(text.split())
         addressed = self._split_addressed(tokens)
         if addressed is not None:
             command = self._parse_for(*addressed, view)
@@ -439,6 +439,26 @@ class ClassicParser(ParserInterface):
             if lost:
                 return at
         return None
+
+    def _part_quotes(self, tokens: list[str]) -> list[str]:
+        """Set apart the signs that open and close what somebody is told.
+
+        Only those that the verb declares in ``address_verbs``: «tell the
+        robot "go east"».  The one that closes says nothing and is left out.
+        """
+        signs = [
+            mark for mark in self._address_verbs.get(self._split_verb(tokens)[0], ())
+            if not any(ch.isalnum() for ch in mark)
+        ] if tokens else []
+        if not signs:
+            return tokens
+        said = " ".join(tokens)
+        for sign in signs:
+            said = said.replace(sign, f" {sign} ")
+        parted = said.split()
+        if parted[-1] in signs:
+            parted.pop()
+        return parted if self._split_addressed(parted) else tokens
 
     def _split_addressed(
         self, tokens: list[str]

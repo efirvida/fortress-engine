@@ -1,0 +1,17 @@
+id: episode-02
+name: 'ZORK II: The Wizard of Frobozz'
+order: 2
+requires:
+- episode-01
+start_anchor: inside_barrow
+description: |-
+  Inside the Barrow
+  You are inside an ancient barrow hidden deep within a dark forest. The barrow opens into a narrow tunnel at its southern end. You can see a faint glow at the far end.
+  A sword of Elvish workmanship is on the ground.
+  A strangely familiar brass lantern is lying on the ground.
+goal:
+  conditions:
+  - type: flag_is_set
+    flag: won
+  output: '(The ultimate adventure concludes in "Zork III: The Dungeon Master".)'
+carry_over: {}

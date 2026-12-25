@@ -22,6 +22,7 @@ from fortress_engine.engine.conditions import (
     ANCHOR,
     CONTEXT,
     INSTRUMENT,
+    NUMBER,
     SUBJECT,
     SUBJECT_ANCHOR,
     TARGET,
@@ -37,8 +38,10 @@ from fortress_engine.engine.graph import (
     PASSAGE,
     RULE_MARK,
     TICK,
+    number_said,
 )
 from fortress_engine.engine.operators import (
+    bind_number,
     bind_roles,
     OperatorResult,
     execute_operator_sequence,
@@ -624,18 +627,23 @@ class TurnOrchestrator:
             subject_id=parsed.subject,
             passage_to=self._way_named(selected, parsed),
             spared=parsed.spared,
+            number=self._number_said(selected, parsed),
         )
 
         # 10. Emit action_output if the edge has output text.  A failed action
         # was already reported as an error: never narrate it as a success.
-        if ops_executed is not None and selected.output:
+        # One whose lists had nothing to tell says nothing.
+        text = (
+            self._resolve_output(selected.output, resolved_target, parsed)
+            if ops_executed is not None and selected.output
+            else ""
+        )
+        if text:
             self._emit(
                 ACTION_OUTPUT,
                 {
                     "hyper_edge_id": selected.hyper_edge_id,
-                    "text": self._resolve_output(
-                        selected.output, resolved_target, parsed
-                    ),
+                    "text": text,
                     "protagonist_id": protagonist_id,
                 },
             )
@@ -690,6 +698,14 @@ class TurnOrchestrator:
         """Delegate to the graph engine's clique validator."""
         return self._graph.validate_clique(hyper_edge, parsed, state)
 
+    @staticmethod
+    def _number_said(edge: HyperEdge, parsed: ParsedCommand) -> int | None:
+        """Return the number the command says where *edge* asks for one."""
+        for role in ("target", "context", "instrument"):
+            if getattr(edge.clique, role) == NUMBER:
+                return number_said(parsed, role)
+        return None
+
     # ------------------------------------------------------------------
     # Private: operator execution
     # ------------------------------------------------------------------
@@ -706,6 +722,7 @@ class TurnOrchestrator:
         subject_id: str | None = None,
         passage_to: str | None = None,
         spared: tuple[str, ...] = (),
+        number: int | None = None,
     ) -> list[str] | None:
         """Execute a list of operator dicts, all or nothing.
 
@@ -720,7 +737,8 @@ class TurnOrchestrator:
         the player named; ``@target``, ``@context`` and ``@instrument`` stand
         for the things the command names, in any field that holds an entity;
         ``@subject`` for who acts and ``@passage`` for *passage_to*, where
-        the passage it names leads.  Everything leaves out what is *spared*.
+        the passage it names leads; ``@number`` for the *number* it says.
+        Everything leaves out what is *spared*.
         """
         named = {
             TARGET: resolved_target_id,
@@ -732,7 +750,7 @@ class TurnOrchestrator:
         bound_ops: list[dict[str, object]] = []
         nothing_to_move = False
         for declared in operators:
-            op = bind_roles(declared, named)
+            op = bind_number(bind_roles(declared, named), number)
             if op.get("entity") == EVERYTHING:
                 expanded = [
                     one for one in self._expand_everything(op, protagonist_id)
@@ -1729,15 +1747,18 @@ class TurnOrchestrator:
             if executed is None:
                 continue
             seen = seen or self._is_present(str(actor), protagonist_id)
-            if rule.output and seen:
+            text = (
+                self._resolve_output(rule.output, actor, nothing_said)
+                if rule.output and seen
+                else ""
+            )
+            if text:
                 said = True
                 self._emit(
                     ACTION_OUTPUT,
                     {
                         "hyper_edge_id": rule.hyper_edge_id,
-                        "text": self._resolve_output(
-                            rule.output, actor, nothing_said
-                        ),
+                        "text": text,
                         "protagonist_id": protagonist_id,
                     },
                 )
