@@ -15,6 +15,8 @@
   it lets several go by, until something happens.
 - An action may have its own `refusal`, told when its operators cannot be carried out;
   failing then takes the time the action takes.
+- `max_weight` limits what any container holds, not only who plays; what does not fit
+  fails with the code `no_room`.
 - The solver understands conditions about `@context`.
 - Nothing can be moved inside itself.
 - Rules of the verb `@any` answer whatever is ordered, understood or not; `{said}` and

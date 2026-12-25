@@ -32,7 +32,8 @@ from fortress_engine.engine.graph import (
     rule_order,
 )
 from fortress_engine.engine.operators import ENTITY_FIELDS, operator_from_dict
-from fortress_engine.entities.entity import Episode
+from fortress_engine.entities.components import MAX_WEIGHT, WEIGHT
+from fortress_engine.entities.entity import Entity, Episode
 
 if TYPE_CHECKING:
     from fortress_engine.engine.graph import HyperEdge
@@ -99,6 +100,7 @@ def validate_world(loader: EntityLoader) -> list[str]:
                 f"Shared entity '{entity.entity_id}' has dangling "
                 f"spatial_anchor '{entity.spatial_anchor}'"
             )
+        problems.extend(f"Shared {p}" for p in _weight_problems(entity))
     for ep in episodes:
         for required in ep.requires:
             if required not in own_ids:
@@ -144,6 +146,7 @@ def _episode_problems(
                 f"entity '{entity.entity_id}' has dangling spatial_anchor "
                 f"'{entity.spatial_anchor}'"
             )
+        yield from _weight_problems(entity)
 
     for edge in loader.load_macro_edges(ep.id):
         for field in ("from_anchor", "to_anchor", "requires_item", "forbids_item"):
@@ -193,6 +196,17 @@ def _episode_problems(
         yield from _condition_problems(
             f"hint {number}", hint.when, known, frozenset({PLAYER, ANCHOR})
         )
+
+
+def _weight_problems(entity: Entity) -> Iterator[str]:
+    """Yield the weights of *entity* that are not numbers."""
+    for name in (WEIGHT, MAX_WEIGHT):
+        value = entity.components.get(name)
+        if value is True or not isinstance(value, (int, float, type(None))):
+            yield (
+                f"entity '{entity.entity_id}' has {name} {value!r}: "
+                "it must be a number"
+            )
 
 
 def _action_problems(he: HyperEdge, known: set[str]) -> Iterator[str]:

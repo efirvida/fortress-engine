@@ -64,6 +64,7 @@ DEFAULT_SPANISH_MESSAGES: dict[str, str] = {
     "error_output.condition": "No puedes pasar por {passage_name} aún.",
     "error_output.not_portable": "Usted no puede cargar con eso.",
     "error_output.too_heavy": "Sería demasiado peso.",
+    "error_output.no_room": "No cabe.",
     "error_output.entity_not_found": "No se encuentra.",
     "error_output.entity_not_in_container": "No está donde lo buscas.",
     "error_output.inside_itself": "Nada cabe dentro de sí mismo.",
