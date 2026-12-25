@@ -464,7 +464,7 @@ class TurnOrchestrator:
                 )
             passage = self._graph.named_passage(parsed, anchor_id, state)
             if passage is not None:
-                self._handle_opening(passage, protagonist_id, said)
+                self._handle_opening(passage, protagonist_id, said, parsed)
                 return
 
         # Check for movement: a movement verb whose target matches a
@@ -477,7 +477,7 @@ class TurnOrchestrator:
         if movement_edge is not None:
             # _handle_movement closes the turn itself on every path.
             self._handle_movement(
-                movement_edge, protagonist_id, anchor_id, said
+                movement_edge, protagonist_id, anchor_id, said, parsed
             )
             return
 
@@ -1084,7 +1084,11 @@ class TurnOrchestrator:
         return self._graph.named_passage(parsed, anchor_id, self._state)
 
     def _handle_opening(
-        self, edge: MacroEdge, protagonist_id: str, text: str | None
+        self,
+        edge: MacroEdge,
+        protagonist_id: str,
+        text: str | None,
+        parsed: ParsedCommand,
     ) -> None:
         """Open a passage without crossing it (only its text gate counts)."""
         self._emit(
@@ -1116,7 +1120,7 @@ class TurnOrchestrator:
             )
             self._end_turn(actions_resolved=0)
             return
-        self._open_passages(edge, gate.opens, crossing=False)
+        self._open_passages(edge, gate.opens, text, parsed, crossing=False)
         self._emit(
             ACTION_RESOLVED,
             {
@@ -1129,9 +1133,32 @@ class TurnOrchestrator:
         self._finish_action()
 
     def _open_passages(
-        self, edge: MacroEdge, opened: tuple[str, ...], crossing: bool
+        self,
+        edge: MacroEdge,
+        opened: tuple[str, ...],
+        text: str | None,
+        parsed: ParsedCommand,
+        crossing: bool,
     ) -> None:
-        """Record *opened* passages in the state and announce them."""
+        """Record *opened* passages in the state and announce them.
+
+        With ``name_choice: first`` the other side is not the same door, but
+        the first thing there that fits what was said, if it can be opened.
+        """
+        if self._vocabulary is not None and self._vocabulary.name_choice == "first":
+            back = self._graph.first_fitting(
+                edge.to_anchor,
+                parsed.words.get("target", edge.passage_name),
+                self._state,
+            )
+            opened = (edge.macro_edge_id,)
+            if isinstance(back, MacroEdge):
+                opened += self._graph.try_text(back, self._state, text).opens[:1]
+            one_way = back is None
+        else:
+            one_way = not self._graph.passages_named(
+                edge.to_anchor, edge.passage_name, self._state
+            )
         self._state.opened_passages.update(opened)
         self._emit(
             PASSAGE_OPENED,
@@ -1140,9 +1167,7 @@ class TurnOrchestrator:
                 "macro_edge_ids": list(opened),
                 "crossing": crossing,
                 "riddle": edge.question is not None,
-                "one_way": not self._graph.passages_named(
-                    edge.to_anchor, edge.passage_name, self._state
-                ),
+                "one_way": one_way,
             },
         )
 
@@ -1168,7 +1193,8 @@ class TurnOrchestrator:
         edge: MacroEdge,
         protagonist_id: str,
         current_anchor: str,
-        text: str | None = None,
+        text: str | None,
+        parsed: ParsedCommand,
     ) -> None:
         """Execute a movement through a macro edge.
 
@@ -1219,7 +1245,7 @@ class TurnOrchestrator:
             return
 
         if gate.opens:
-            self._open_passages(edge, gate.opens, crossing=True)
+            self._open_passages(edge, gate.opens, text, parsed, crossing=True)
         if edge.crossing_text:
             self._emit(
                 ACTION_OUTPUT,
@@ -1378,9 +1404,17 @@ class TurnOrchestrator:
         ``switch`` surfaces are matched as PREFIX (strip surface + trailing
         space).  ``save``/``load`` surfaces also allow a trailing space
         (for slot numbers like ``guardar 1``). Longest-surface-first
-        ordering avoids prefix collisions.
+        ordering avoids prefix collisions.  With ``loose_orders`` any of them
+        may have words after it, and stopwords before.
         """
         lower = raw_text.strip().lower()
+        loose = self._vocabulary is not None and self._vocabulary.loose_orders
+        if loose:
+            words = lower.split()
+            empty = {word.lower() for word in self._vocabulary.stopwords}
+            while words and words[0] in empty:
+                del words[0]
+            lower = " ".join(words)
         if not lower:
             return None
 
@@ -1404,7 +1438,7 @@ class TurnOrchestrator:
                         return kind
                     if lower[len(surface)] == " ":
                         return kind
-            elif kind in ("save", "load"):
+            elif loose or kind in ("save", "load"):
                 # save/load can be bare ("guardar") or with slot ("guardar 1")
                 if lower == surface:
                     return kind
@@ -1665,17 +1699,16 @@ class TurnOrchestrator:
             total = sum(
                 e.type == kind_of_place for e in state.entities.values()
             )
+            whole = self._episode_manager.full_progress(
+                state.current_episode_id
+            ) or total
             self._emit(
                 PROGRESS_SHOWN,
                 {
                     "visited": visited,
                     "total": total,
-                    "percent": round(visited / total * 100),
-                    # The sum of the original Fortaleza: the first place
-                    # counts as seen, but not in the total.
-                    "percent_of_rest": round(
-                        visited / max(total - 1, 1) * 100
-                    ),
+                    # The nearest whole number, and a half goes up.
+                    "percent": (200 * visited + whole) // (2 * whole),
                 },
             )
             return

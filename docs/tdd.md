@@ -75,7 +75,7 @@ Comprobado con mundos diminutos sobre la versión 1.0.0. Al ampliar el motor se 
 | Ver lo que hay dentro de algo sin poder tocarlo (una urna de cristal) | Tenerlo al alcance y una regla que se niegue | Un componente como `reach_inside`, solo para ver |
 | Que una regla abra un pasaje cerrado | Una bandera y `requires_flag` en el pasaje | Un operador `FLAG` que acepte un pasaje, o su equivalente |
 
-**Deuda conocida.** Dos restos de Fortaleza siguen en el código y no deben imitarse: `percent_of_rest` en `progress_shown`, que es su manera particular de contar el avance, y el vocabulario por defecto del parser clásico, que es el suyo.
+**Deuda conocida.** Un resto de Fortaleza sigue en el código y no debe imitarse: el vocabulario por defecto del parser clásico, que es el suyo.
 
 ---
 
@@ -509,6 +509,7 @@ class Episode:
     goal: GoalConditions             # condiciones de victoria
     carry_over: CarryOver            # reglas de continuidad
     hints: list[Hint]                # pistas; [] = no hay
+    full_progress: int | None = None # lugares visitados que suman el 100 %; None = todos
 
 
 @dataclass
@@ -517,6 +518,8 @@ class Hint:
     texts: list[str]                 # de vago a claro; al menos uno
     when: list[Condition]            # cuándo viene al caso; [] = siempre
 ```
+
+**Avance.** `progress` cuenta los lugares visitados sobre los que hay. Un episodio puede decir con `full_progress` cuántos bastan para el 100 % (los secretos quedan fuera de la cuenta, y con ellos se pasa de 100). Se redondea al entero más cercano; la mitad, hacia arriba.
 
 **Pistas.** `PISTA` da la primera de `hints` cuyas condiciones se cumplen, en el lenguaje de §4.5 (`player` y `@anchor` incluidos). Conviene ordenarlas de lo más urgente a lo último que falta.
 
@@ -1574,6 +1577,7 @@ class Vocabulary:
     recipient_verbs: list[str] = field(default_factory=list)      # vacío = todos
     directions: dict[str, list[str]] = field(default_factory=dict)  # pasaje → otras palabras; solas, es moverse
     strip_speech: bool = False                                    # quitar las stopwords de lo que se dice
+    loose_orders: bool = False                                    # la orden es la primera palabra que dice algo
 
 
 class PluginConfigYAML(BaseModel):
@@ -1870,7 +1874,7 @@ class ClassicParser(ParserInterface):
 
 **Cómo busca los nombres.** Cada mundo elige en `shared/vocabulary.yaml`:
 
-- `name_choice: best` (lo normal): gana el nombre que mejor encaja, y un empate se pregunta (§3.7). Con `first` gana el primero de la lista de lo que se ve (§4.4) que contiene lo escrito, sin preguntar.
+- `name_choice: best` (lo normal): gana el nombre que mejor encaja, y un empate se pregunta (§3.7). Con `first` gana el primero de la lista de lo que se ve (§4.4) que contiene lo escrito, sin preguntar. Al abrir un pasaje, su otro lado se busca igual: lo primero de allí que contiene lo escrito, que puede no ser la misma puerta, y se abre si puede.
 - `scopes`: dónde busca cada verbo, `around` (el lugar) o `carried` (lo que se lleva). `@instrument` y `@context` lo dicen para esos papeles.
 - `speaking_verbs`, `instrument_verbs`, `recipient_verbs`: qué verbos aceptan palabras, un «con» o un «a». En los demás, eso es parte del nombre.
 - Un verbo puede tener varias palabras (`echar abajo`). Gana el más largo, y sus últimas palabras pueden cerrar la orden: «echar abajo la puerta» y «echar la puerta abajo».
@@ -1884,6 +1888,7 @@ class ClassicParser(ParserInterface):
 - `directions`: `{norte: [n]}` hace que «norte» o «n», solos o tras un verbo de movimiento, sean cruzar el pasaje de ese nombre, con sus condiciones. Si no lo hay, la orden no nombra a nadie y una regla con `@absent` puede contestar.
 - El componente `aliases` de una cosa es la lista de sus otros nombres. El nombre exacto gana al alias exacto; dos cosas con el mismo alias en el mismo sitio son `ambiguous`.
 - `strip_speech`: también se quitan las stopwords de lo que se dice.
+- `loose_orders: true`: manda la primera palabra que dice algo. Las stopwords que tenga delante no cuentan («la toma vela»), ni lo que siga a un comando de sistema («inventario vela»). Sin ella, eso no se entiende.
 
 Los robots (`solve`, el explorador) leen lo mismo: si el verbo de moverse no acepta palabras, dicen la contraseña al abrir y luego cruzan.
 

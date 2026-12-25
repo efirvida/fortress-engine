@@ -7,6 +7,7 @@ from datetime import datetime
 from unittest.mock import patch
 
 import pytest
+import yaml
 
 from fortress_engine.autoplay.domain import ActionDomain
 from fortress_engine.autoplay.explorer import BlindExplorer
@@ -348,9 +349,41 @@ def test_progress_is_for_the_worlds_that_name_it(world):  # noqa: F811
     ]
     shown = [e.payload for e in world.events if e.type == "progress_shown"]
     assert shown == [
-        {"visited": 1, "total": 2, "percent": 50, "percent_of_rest": 100},
-        {"visited": 2, "total": 2, "percent": 100, "percent_of_rest": 200},
+        {"visited": 1, "total": 2, "percent": 50},
+        {"visited": 2, "total": 2, "percent": 100},
     ]
+
+
+def full_progress(world, places):  # noqa: F811
+    path = world.path / "episodes/uno.yaml"
+    episode = yaml.safe_load(path.read_text(encoding="utf-8"))
+    world.write("episodes/uno.yaml", {**episode, "full_progress": places})
+
+
+@pytest.mark.parametrize("whole, percents", [(8, [13, 25]), (1, [100, 200])])
+def test_an_episode_says_how_many_places_are_all(world, whole, percents):  # noqa: F811
+    for place in ("casa", "sotano"):
+        world.write(
+            f"episode-01/sitios/{place}.yaml",
+            {**thing(place, None), "type": "sitio"},
+        )
+    vocabulary(world, system_commands={"progress": ["progreso"]})
+    full_progress(world, whole)
+    world.play("progreso", "ir puerta", "progreso")
+    assert [
+        e.payload for e in world.events if e.type == "progress_shown"
+    ] == [
+        {"visited": n, "total": 2, "percent": percent}
+        for n, percent in enumerate(percents, start=1)
+    ]
+
+
+def test_the_places_that_are_all_are_one_at_least(world):  # noqa: F811
+    full_progress(world, 0)
+    with pytest.raises(ValueError, match=(
+        r"\nfull_progress\n  Input should be greater than or equal to 1 "
+    )):
+        world.problems()
 
 
 @pytest.mark.parametrize("hour, said", [(3, "Uno"), (6, "Uno\n\nHola."), (22, "Uno\n\nChao.")])
@@ -395,3 +428,96 @@ def test_the_world_asks_in_its_own_words(world, monkeypatch, capsys):  # noqa: F
         main()
     assert (ended.value.code, asked) == (0, ["¿Y ahora?"])
     assert capsys.readouterr().out == "Uno\n"
+
+
+# --- orders with words to spare ---------------------------------------------
+
+
+def test_words_to_spare_are_not_understood(world):  # noqa: F811
+    unknown = "No conozco la palabra «{}»."
+    assert world.play("inventario vela", "la tomar vela") == [
+        unknown.format("inventario"), unknown.format("la"),
+    ]
+
+
+def test_loose_orders_begin_with_the_first_word_that_says_something(world):  # noqa: F811
+    world.write("episode-01/actions/a.yaml", MOVES)
+    vocabulary(
+        world, loose_orders=True, system_commands={"inventory": ["qué llevo"]},
+        messages={"error_output.empty": "¿Cómo?"},
+    )
+    bag, taken = world.play("qué llevo", "tomar vela")
+    assert world.play(
+        "qué llevo", "La  Qué  llevo vela", "qué llevos", "la tomar vela", "la la",
+    ) == [bag, bag, "No conozco la palabra «que».", taken, "¿Cómo?"]
+
+
+def test_a_message_without_text_says_nothing(world):  # noqa: F811
+    vocabulary(world, system_commands={"progress": ["progreso"]}, messages={
+        "error_output.unknown_verb": "", "system_message.progress": "",
+    })
+    assert world.play("saltar", "progreso") == ["", ""]
+
+
+def test_a_second_preposition_is_part_of_what_is_said(world):  # noqa: F811
+    world.write("episode-01/macros/m.yaml", [
+        passage("p1", "Puerta", requires_text="uno con dos", open=False),
+    ])
+    said = world.play("abrir puerta con uno con tres", "abrir puerta con uno con dos")
+    assert [
+        e.payload["text"] for e in world.events if e.type == "text_spoken"
+    ] == ["uno con tres", "uno con dos"]
+    assert [text.splitlines()[-1] for text in said] == [
+        'Puerta sigue cerrada.', "Puerta se abre.",
+    ]
+
+
+@pytest.mark.parametrize("markers", [["diciendo", "con"], ["con", "diciendo"]])
+def test_the_first_mark_opens_what_is_said(world, markers):  # noqa: F811
+    vocabulary(world, speech_markers=markers)
+    world.play("abrir puerta con hola diciendo adiós", "abrir puerta diciendo con", "abrir puerta con")
+    assert [
+        e.payload["text"] for e in world.events if e.type == "text_spoken"
+    ] == ["hola diciendo adios", "con"]
+
+
+BELOW = {"from_anchor": "sotano", "to": "casa", "open": False}
+
+
+@pytest.mark.parametrize("choice, order, opened, one_way", [
+    ("best", "abrir roja", {"roja", "vuelta"}, False),
+    ("best", "abrir puerta", {"roja", "vuelta"}, False),
+    ("first", "abrir puerta roja", {"roja", "vuelta"}, False),
+    ("first", "abrir puerta", {"roja", "verde"}, False),  # the first door there
+    ("first", "abrir roja", {"roja"}, False),  # it is a carpet
+    ("first", "abrir la gran", {"roja"}, False),  # an alias of the carpet
+    ("first", "abrir grande", {"roja"}, True),  # nothing there is called so
+    ("first", "ir puerta", {"roja", "verde"}, False),
+])
+def test_the_other_side_is_what_fits_what_was_said(  # noqa: F811
+    world, choice, order, opened, one_way
+):
+    vocabulary(world, name_choice=choice)
+    world.write("episode-01/cosas/alfombra.yaml", thing(
+        "alfombra", "sotano", "Alfombra roja", position=0, aliases=["la gran alfombra"],
+    ))
+    world.write("episode-01/macros/m.yaml", [
+        passage("roja", "Gran puerta grande roja" if "gran" in order else "Puerta roja", open=False),
+        passage("verde", "Puerta verde", position=1, **BELOW),
+        passage("vuelta", "Puerta roja", position=2, **BELOW),
+    ])
+    world.play(order)
+    assert world.state.opened_passages == opened
+    (event,) = [e for e in world.events if e.type == "passage_opened"]
+    assert event.payload["one_way"] is one_way
+
+
+@pytest.mark.parametrize("word, opened", [("uno", {"roja"}), ("dos", {"roja", "verde"})])
+def test_the_other_side_has_its_own_word(world, word, opened):  # noqa: F811
+    vocabulary(world, name_choice="first")
+    world.write("episode-01/macros/m.yaml", [
+        passage("roja", "Puerta roja", open=False, requires_text=word),
+        passage("verde", "Puerta verde", requires_text="dos", **BELOW),
+    ])
+    world.play(f"abrir puerta con {word}")
+    assert world.state.opened_passages == opened
