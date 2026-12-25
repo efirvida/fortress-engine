@@ -1,5 +1,5 @@
-- hyper_edge_id: tick_419
-  name: tick_419
+- hyper_edge_id: tick_679
+  name: tick_679
   priority: -90
   clique:
     verb: '@tick'
@@ -7,9 +7,12 @@
   - type: FLAG
     flag: moves
     add: 1
+  - type: FLAG
+    flag: quip
+    roll: 60
   output: ''
-- hyper_edge_id: tick_420
-  name: tick_420
+- hyper_edge_id: tick_680
+  name: tick_680
   priority: 80
   clique:
     verb: '@tick'
@@ -27,8 +30,8 @@
     flag: score
     add: 5
   output: ''
-- hyper_edge_id: tick_421
-  name: tick_421
+- hyper_edge_id: tick_681
+  name: tick_681
   priority: 80
   clique:
     verb: '@tick'
@@ -46,8 +49,274 @@
     flag: score
     add: 6
   output: ''
-- hyper_edge_id: tick_422
-  name: tick_422
+- hyper_edge_id: tick_682
+  name: tick_682
+  priority: 80
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_in_room
+    entity: bag_of_coins
+    room: player
+  - type: flag_is_not_set
+    flag: took_bag_of_coins
+  operators:
+  - type: FLAG
+    flag: took_bag_of_coins
+    value: true
+  - type: FLAG
+    flag: score
+    add: 10
+  output: ''
+- hyper_edge_id: tick_683
+  name: tick_683
+  priority: 80
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_in_room
+    entity: chalice
+    room: player
+  - type: flag_is_not_set
+    flag: took_chalice
+  operators:
+  - type: FLAG
+    flag: took_chalice
+    value: true
+  - type: FLAG
+    flag: score
+    add: 10
+  output: ''
+- hyper_edge_id: tick_684
+  name: tick_684
+  priority: 80
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_in_room
+    entity: egg
+    room: trophy_case
+  - type: flag_is_not_set
+    flag: cased_egg
+  operators:
+  - type: FLAG
+    flag: cased_egg
+    value: true
+  - type: FLAG
+    flag: score
+    add: 5
+  output: ''
+- hyper_edge_id: tick_685
+  name: tick_685
+  priority: 80
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_not_in_room
+    entity: egg
+    room: trophy_case
+  - type: flag_is_set
+    flag: cased_egg
+  operators:
+  - type: FLAG
+    flag: cased_egg
+    value: false
+  - type: FLAG
+    flag: score
+    add: -5
+  output: ''
+- hyper_edge_id: tick_686
+  name: tick_686
+  priority: 80
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_in_room
+    entity: canary
+    room: trophy_case
+  - type: flag_is_not_set
+    flag: cased_canary
+  operators:
+  - type: FLAG
+    flag: cased_canary
+    value: true
+  - type: FLAG
+    flag: score
+    add: 4
+  output: ''
+- hyper_edge_id: tick_687
+  name: tick_687
+  priority: 80
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_not_in_room
+    entity: canary
+    room: trophy_case
+  - type: flag_is_set
+    flag: cased_canary
+  operators:
+  - type: FLAG
+    flag: cased_canary
+    value: false
+  - type: FLAG
+    flag: score
+    add: -4
+  output: ''
+- hyper_edge_id: tick_688
+  name: tick_688
+  priority: 80
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_in_room
+    entity: broken_egg
+    room: trophy_case
+  - type: flag_is_not_set
+    flag: cased_broken_egg
+  operators:
+  - type: FLAG
+    flag: cased_broken_egg
+    value: true
+  - type: FLAG
+    flag: score
+    add: 2
+  output: ''
+- hyper_edge_id: tick_689
+  name: tick_689
+  priority: 80
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_not_in_room
+    entity: broken_egg
+    room: trophy_case
+  - type: flag_is_set
+    flag: cased_broken_egg
+  operators:
+  - type: FLAG
+    flag: cased_broken_egg
+    value: false
+  - type: FLAG
+    flag: score
+    add: -2
+  output: ''
+- hyper_edge_id: tick_690
+  name: tick_690
+  priority: 80
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_in_room
+    entity: broken_canary
+    room: trophy_case
+  - type: flag_is_not_set
+    flag: cased_broken_canary
+  operators:
+  - type: FLAG
+    flag: cased_broken_canary
+    value: true
+  - type: FLAG
+    flag: score
+    add: 1
+  output: ''
+- hyper_edge_id: tick_691
+  name: tick_691
+  priority: 80
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_not_in_room
+    entity: broken_canary
+    room: trophy_case
+  - type: flag_is_set
+    flag: cased_broken_canary
+  operators:
+  - type: FLAG
+    flag: cased_broken_canary
+    value: false
+  - type: FLAG
+    flag: score
+    add: -1
+  output: ''
+- hyper_edge_id: tick_692
+  name: tick_692
+  priority: 80
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_in_room
+    entity: bag_of_coins
+    room: trophy_case
+  - type: flag_is_not_set
+    flag: cased_bag_of_coins
+  operators:
+  - type: FLAG
+    flag: cased_bag_of_coins
+    value: true
+  - type: FLAG
+    flag: score
+    add: 5
+  output: ''
+- hyper_edge_id: tick_693
+  name: tick_693
+  priority: 80
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_not_in_room
+    entity: bag_of_coins
+    room: trophy_case
+  - type: flag_is_set
+    flag: cased_bag_of_coins
+  operators:
+  - type: FLAG
+    flag: cased_bag_of_coins
+    value: false
+  - type: FLAG
+    flag: score
+    add: -5
+  output: ''
+- hyper_edge_id: tick_694
+  name: tick_694
+  priority: 80
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_in_room
+    entity: chalice
+    room: trophy_case
+  - type: flag_is_not_set
+    flag: cased_chalice
+  operators:
+  - type: FLAG
+    flag: cased_chalice
+    value: true
+  - type: FLAG
+    flag: score
+    add: 5
+  output: ''
+- hyper_edge_id: tick_695
+  name: tick_695
+  priority: 80
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_not_in_room
+    entity: chalice
+    room: trophy_case
+  - type: flag_is_set
+    flag: cased_chalice
+  operators:
+  - type: FLAG
+    flag: cased_chalice
+    value: false
+  - type: FLAG
+    flag: score
+    add: -5
+  output: ''
+- hyper_edge_id: tick_696
+  name: tick_696
   priority: 80
   clique:
     verb: '@tick'
@@ -65,8 +334,8 @@
     flag: score
     add: 10
   output: ''
-- hyper_edge_id: tick_423
-  name: tick_423
+- hyper_edge_id: tick_697
+  name: tick_697
   priority: 80
   clique:
     verb: '@tick'
@@ -84,8 +353,46 @@
     flag: score
     add: 25
   output: ''
-- hyper_edge_id: score_424
-  name: score_424
+- hyper_edge_id: tick_698
+  name: tick_698
+  priority: 80
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_in_room
+    entity: player
+    room: ew_passage
+  - type: flag_is_not_set
+    flag: been_ew_passage
+  operators:
+  - type: FLAG
+    flag: been_ew_passage
+    value: true
+  - type: FLAG
+    flag: score
+    add: 5
+  output: ''
+- hyper_edge_id: tick_699
+  name: tick_699
+  priority: 80
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_in_room
+    entity: player
+    room: treasure_room
+  - type: flag_is_not_set
+    flag: been_treasure_room
+  operators:
+  - type: FLAG
+    flag: been_treasure_room
+    value: true
+  - type: FLAG
+    flag: score
+    add: 25
+  output: ''
+- hyper_edge_id: score_700
+  name: score_700
   priority: 0
   clique:
     subject: player
@@ -99,8 +406,8 @@
   output: |-
     Your score is {flag:score} (total of 350 points), in {flag:moves} moves.
     This gives you the rank of Beginner.
-- hyper_edge_id: score_425
-  name: score_425
+- hyper_edge_id: score_701
+  name: score_701
   priority: 26
   clique:
     subject: player
@@ -114,8 +421,8 @@
   output: |-
     Your score is {flag:score} (total of 350 points), in {flag:moves} moves.
     This gives you the rank of Amateur Adventurer.
-- hyper_edge_id: score_426
-  name: score_426
+- hyper_edge_id: score_702
+  name: score_702
   priority: 51
   clique:
     subject: player
@@ -129,8 +436,8 @@
   output: |-
     Your score is {flag:score} (total of 350 points), in {flag:moves} moves.
     This gives you the rank of Novice Adventurer.
-- hyper_edge_id: score_427
-  name: score_427
+- hyper_edge_id: score_703
+  name: score_703
   priority: 101
   clique:
     subject: player
@@ -144,8 +451,8 @@
   output: |-
     Your score is {flag:score} (total of 350 points), in {flag:moves} moves.
     This gives you the rank of Junior Adventurer.
-- hyper_edge_id: score_428
-  name: score_428
+- hyper_edge_id: score_704
+  name: score_704
   priority: 201
   clique:
     subject: player
@@ -159,8 +466,8 @@
   output: |-
     Your score is {flag:score} (total of 350 points), in {flag:moves} moves.
     This gives you the rank of Adventurer.
-- hyper_edge_id: score_429
-  name: score_429
+- hyper_edge_id: score_705
+  name: score_705
   priority: 301
   clique:
     subject: player
@@ -174,8 +481,8 @@
   output: |-
     Your score is {flag:score} (total of 350 points), in {flag:moves} moves.
     This gives you the rank of Master.
-- hyper_edge_id: score_430
-  name: score_430
+- hyper_edge_id: score_706
+  name: score_706
   priority: 331
   clique:
     subject: player
@@ -189,8 +496,8 @@
   output: |-
     Your score is {flag:score} (total of 350 points), in {flag:moves} moves.
     This gives you the rank of Wizard.
-- hyper_edge_id: score_431
-  name: score_431
+- hyper_edge_id: score_707
+  name: score_707
   priority: 350
   clique:
     subject: player
@@ -204,24 +511,703 @@
   output: |-
     Your score is {flag:score} (total of 350 points), in {flag:moves} moves.
     This gives you the rank of Master Adventurer.
-- hyper_edge_id: wait_432
-  name: wait_432
+- hyper_edge_id: examine_708
+  name: examine_708
+  priority: 30
+  clique:
+    subject: player
+    verb: examine
+    target: '@absent'
+  when:
+  - type: is_dark
+    room: '@anchor'
+  output: It's too dark to see!
+  time_passes: false
+- hyper_edge_id: take_709
+  name: take_709
+  priority: 30
+  clique:
+    subject: player
+    verb: take
+    target: '@absent'
+  when:
+  - type: is_dark
+    room: '@anchor'
+  output: It's too dark to see!
+  time_passes: false
+- hyper_edge_id: open_710
+  name: open_710
+  priority: 30
+  clique:
+    subject: player
+    verb: open
+    target: '@absent'
+  when:
+  - type: is_dark
+    room: '@anchor'
+  output: It's too dark to see!
+  time_passes: false
+- hyper_edge_id: close_711
+  name: close_711
+  priority: 30
+  clique:
+    subject: player
+    verb: close
+    target: '@absent'
+  when:
+  - type: is_dark
+    room: '@anchor'
+  output: It's too dark to see!
+  time_passes: false
+- hyper_edge_id: read_712
+  name: read_712
+  priority: 30
+  clique:
+    subject: player
+    verb: read
+    target: '@absent'
+  when:
+  - type: is_dark
+    room: '@anchor'
+  output: It's too dark to see!
+  time_passes: false
+- hyper_edge_id: move_713
+  name: move_713
+  priority: 30
+  clique:
+    subject: player
+    verb: move
+    target: '@absent'
+  when:
+  - type: is_dark
+    room: '@anchor'
+  output: It's too dark to see!
+  time_passes: false
+- hyper_edge_id: turn_on_714
+  name: turn_on_714
+  priority: 30
+  clique:
+    subject: player
+    verb: turn on
+    target: '@absent'
+  when:
+  - type: is_dark
+    room: '@anchor'
+  output: It's too dark to see!
+  time_passes: false
+- hyper_edge_id: turn_off_715
+  name: turn_off_715
+  priority: 30
+  clique:
+    subject: player
+    verb: turn off
+    target: '@absent'
+  when:
+  - type: is_dark
+    room: '@anchor'
+  output: It's too dark to see!
+  time_passes: false
+- hyper_edge_id: attack_716
+  name: attack_716
+  priority: 30
+  clique:
+    subject: player
+    verb: attack
+    target: '@absent'
+  when:
+  - type: is_dark
+    room: '@anchor'
+  output: It's too dark to see!
+  time_passes: false
+- hyper_edge_id: listen_717
+  name: listen_717
+  priority: 30
+  clique:
+    subject: player
+    verb: listen
+    target: '@absent'
+  when:
+  - type: is_dark
+    room: '@anchor'
+  output: It's too dark to see!
+  time_passes: false
+- hyper_edge_id: push_718
+  name: push_718
+  priority: 30
+  clique:
+    subject: player
+    verb: push
+    target: '@absent'
+  when:
+  - type: is_dark
+    room: '@anchor'
+  output: It's too dark to see!
+  time_passes: false
+- hyper_edge_id: kick_719
+  name: kick_719
+  priority: 30
+  clique:
+    subject: player
+    verb: kick
+    target: '@absent'
+  when:
+  - type: is_dark
+    room: '@anchor'
+  output: It's too dark to see!
+  time_passes: false
+- hyper_edge_id: rub_720
+  name: rub_720
+  priority: 30
+  clique:
+    subject: player
+    verb: rub
+    target: '@absent'
+  when:
+  - type: is_dark
+    room: '@anchor'
+  output: It's too dark to see!
+  time_passes: false
+- hyper_edge_id: climb_721
+  name: climb_721
+  priority: 30
+  clique:
+    subject: player
+    verb: climb
+    target: '@absent'
+  when:
+  - type: is_dark
+    room: '@anchor'
+  output: It's too dark to see!
+  time_passes: false
+- hyper_edge_id: eat_722
+  name: eat_722
+  priority: 30
+  clique:
+    subject: player
+    verb: eat
+    target: '@absent'
+  when:
+  - type: is_dark
+    room: '@anchor'
+  output: It's too dark to see!
+  time_passes: false
+- hyper_edge_id: look_under_723
+  name: look_under_723
+  priority: 30
+  clique:
+    subject: player
+    verb: look under
+    target: '@absent'
+  when:
+  - type: is_dark
+    room: '@anchor'
+  output: It's too dark to see!
+  time_passes: false
+- hyper_edge_id: unlock_724
+  name: unlock_724
+  priority: 30
+  clique:
+    subject: player
+    verb: unlock
+    target: '@absent'
+  when:
+  - type: is_dark
+    room: '@anchor'
+  output: It's too dark to see!
+  time_passes: false
+- hyper_edge_id: lock_725
+  name: lock_725
+  priority: 30
+  clique:
+    subject: player
+    verb: lock
+    target: '@absent'
+  when:
+  - type: is_dark
+    room: '@anchor'
+  output: It's too dark to see!
+  time_passes: false
+- hyper_edge_id: wake_726
+  name: wake_726
+  priority: 30
+  clique:
+    subject: player
+    verb: wake
+    target: '@absent'
+  when:
+  - type: is_dark
+    room: '@anchor'
+  output: It's too dark to see!
+  time_passes: false
+- hyper_edge_id: smell_727
+  name: smell_727
+  priority: 30
+  clique:
+    subject: player
+    verb: smell
+    target: '@absent'
+  when:
+  - type: is_dark
+    room: '@anchor'
+  output: It's too dark to see!
+  time_passes: false
+- hyper_edge_id: raise_728
+  name: raise_728
+  priority: 30
+  clique:
+    subject: player
+    verb: raise
+    target: '@absent'
+  when:
+  - type: is_dark
+    room: '@anchor'
+  output: It's too dark to see!
+  time_passes: false
+- hyper_edge_id: lower_729
+  name: lower_729
+  priority: 30
+  clique:
+    subject: player
+    verb: lower
+    target: '@absent'
+  when:
+  - type: is_dark
+    room: '@anchor'
+  output: It's too dark to see!
+  time_passes: false
+- hyper_edge_id: wave_730
+  name: wave_730
+  priority: 30
+  clique:
+    subject: player
+    verb: wave
+    target: '@absent'
+  when:
+  - type: is_dark
+    room: '@anchor'
+  output: It's too dark to see!
+  time_passes: false
+- hyper_edge_id: talk_731
+  name: talk_731
+  priority: 30
+  clique:
+    subject: player
+    verb: talk
+    target: '@absent'
+  when:
+  - type: is_dark
+    room: '@anchor'
+  output: It's too dark to see!
+  time_passes: false
+- hyper_edge_id: hello_732
+  name: hello_732
+  priority: 30
+  clique:
+    subject: player
+    verb: hello
+    target: '@absent'
+  when:
+  - type: is_dark
+    room: '@anchor'
+  output: It's too dark to see!
+  time_passes: false
+- hyper_edge_id: open_733
+  name: open_733
+  priority: 9
+  clique:
+    subject: player
+    verb: open
+    target: trophy_case
+  when:
+  - type: flag_is_not_set
+    flag: case_open
+  operators:
+  - type: FLAG
+    flag: case_open
+    value: true
+  output: Opened.
+- hyper_edge_id: examine_734
+  name: examine_734
+  priority: 9
+  clique:
+    subject: player
+    verb: examine
+    target: lamp
+  when:
+  - type: entity_has_component
+    entity: lamp
+    component: light
+    value: true
+  output: The lamp is on.
+- hyper_edge_id: examine_735
+  name: examine_735
+  priority: 8
+  clique:
+    subject: player
+    verb: examine
+    target: lamp
+  output: The lamp is turned off.
+- hyper_edge_id: close_736
+  name: close_736
+  priority: 9
+  clique:
+    subject: player
+    verb: close
+    target: trophy_case
+  when:
+  - type: flag_is_set
+    flag: case_open
+  operators:
+  - type: FLAG
+    flag: case_open
+    value: false
+  output: Closed.
+- hyper_edge_id: close_737
+  name: close_737
+  priority: 8
+  clique:
+    subject: player
+    verb: close
+    target: trophy_case
+  output: It is already closed.
+- hyper_edge_id: put_738
+  name: put_738
+  priority: 9
+  clique:
+    subject: player
+    verb: put
+    target: '*'
+    context: trophy_case
+  when:
+  - type: flag_is_not_set
+    flag: case_open
+  output: The trophy case isn't open.
+- hyper_edge_id: take_739
+  name: take_739
+  priority: 12
+  clique:
+    subject: player
+    verb: take
+    target: leaves
+  when:
+  - type: entity_in_room
+    entity: leaves
+    room: trophy_case
+  - type: flag_is_not_set
+    flag: case_open
+  output: You can't reach something that's inside a closed container.
+- hyper_edge_id: take_740
+  name: take_740
+  priority: 12
+  clique:
+    subject: player
+    verb: take
+    target: nest
+  when:
+  - type: entity_in_room
+    entity: nest
+    room: trophy_case
+  - type: flag_is_not_set
+    flag: case_open
+  output: You can't reach something that's inside a closed container.
+- hyper_edge_id: take_741
+  name: take_741
+  priority: 12
+  clique:
+    subject: player
+    verb: take
+    target: egg
+  when:
+  - type: entity_in_room
+    entity: egg
+    room: trophy_case
+  - type: flag_is_not_set
+    flag: case_open
+  output: You can't reach something that's inside a closed container.
+- hyper_edge_id: take_742
+  name: take_742
+  priority: 12
+  clique:
+    subject: player
+    verb: take
+    target: canary
+  when:
+  - type: entity_in_room
+    entity: canary
+    room: trophy_case
+  - type: flag_is_not_set
+    flag: case_open
+  output: You can't reach something that's inside a closed container.
+- hyper_edge_id: take_743
+  name: take_743
+  priority: 12
+  clique:
+    subject: player
+    verb: take
+    target: broken_egg
+  when:
+  - type: entity_in_room
+    entity: broken_egg
+    room: trophy_case
+  - type: flag_is_not_set
+    flag: case_open
+  output: You can't reach something that's inside a closed container.
+- hyper_edge_id: take_744
+  name: take_744
+  priority: 12
+  clique:
+    subject: player
+    verb: take
+    target: broken_canary
+  when:
+  - type: entity_in_room
+    entity: broken_canary
+    room: trophy_case
+  - type: flag_is_not_set
+    flag: case_open
+  output: You can't reach something that's inside a closed container.
+- hyper_edge_id: take_745
+  name: take_745
+  priority: 12
+  clique:
+    subject: player
+    verb: take
+    target: advertisement
+  when:
+  - type: entity_in_room
+    entity: advertisement
+    room: trophy_case
+  - type: flag_is_not_set
+    flag: case_open
+  output: You can't reach something that's inside a closed container.
+- hyper_edge_id: take_746
+  name: take_746
+  priority: 12
+  clique:
+    subject: player
+    verb: take
+    target: bottle
+  when:
+  - type: entity_in_room
+    entity: bottle
+    room: trophy_case
+  - type: flag_is_not_set
+    flag: case_open
+  output: You can't reach something that's inside a closed container.
+- hyper_edge_id: take_747
+  name: take_747
+  priority: 12
+  clique:
+    subject: player
+    verb: take
+    target: water
+  when:
+  - type: entity_in_room
+    entity: water
+    room: trophy_case
+  - type: flag_is_not_set
+    flag: case_open
+  output: You can't reach something that's inside a closed container.
+- hyper_edge_id: take_748
+  name: take_748
+  priority: 12
+  clique:
+    subject: player
+    verb: take
+    target: sandwich_bag
+  when:
+  - type: entity_in_room
+    entity: sandwich_bag
+    room: trophy_case
+  - type: flag_is_not_set
+    flag: case_open
+  output: You can't reach something that's inside a closed container.
+- hyper_edge_id: take_749
+  name: take_749
+  priority: 12
+  clique:
+    subject: player
+    verb: take
+    target: lunch
+  when:
+  - type: entity_in_room
+    entity: lunch
+    room: trophy_case
+  - type: flag_is_not_set
+    flag: case_open
+  output: You can't reach something that's inside a closed container.
+- hyper_edge_id: take_750
+  name: take_750
+  priority: 12
+  clique:
+    subject: player
+    verb: take
+    target: garlic
+  when:
+  - type: entity_in_room
+    entity: garlic
+    room: trophy_case
+  - type: flag_is_not_set
+    flag: case_open
+  output: You can't reach something that's inside a closed container.
+- hyper_edge_id: take_751
+  name: take_751
+  priority: 12
+  clique:
+    subject: player
+    verb: take
+    target: sword
+  when:
+  - type: entity_in_room
+    entity: sword
+    room: trophy_case
+  - type: flag_is_not_set
+    flag: case_open
+  output: You can't reach something that's inside a closed container.
+- hyper_edge_id: take_752
+  name: take_752
+  priority: 12
+  clique:
+    subject: player
+    verb: take
+    target: lamp
+  when:
+  - type: entity_in_room
+    entity: lamp
+    room: trophy_case
+  - type: flag_is_not_set
+    flag: case_open
+  output: You can't reach something that's inside a closed container.
+- hyper_edge_id: take_753
+  name: take_753
+  priority: 12
+  clique:
+    subject: player
+    verb: take
+    target: knife
+  when:
+  - type: entity_in_room
+    entity: knife
+    room: trophy_case
+  - type: flag_is_not_set
+    flag: case_open
+  output: You can't reach something that's inside a closed container.
+- hyper_edge_id: take_754
+  name: take_754
+  priority: 12
+  clique:
+    subject: player
+    verb: take
+    target: rope
+  when:
+  - type: entity_in_room
+    entity: rope
+    room: trophy_case
+  - type: flag_is_not_set
+    flag: case_open
+  output: You can't reach something that's inside a closed container.
+- hyper_edge_id: take_755
+  name: take_755
+  priority: 12
+  clique:
+    subject: player
+    verb: take
+    target: axe
+  when:
+  - type: entity_in_room
+    entity: axe
+    room: trophy_case
+  - type: flag_is_not_set
+    flag: case_open
+  output: You can't reach something that's inside a closed container.
+- hyper_edge_id: take_756
+  name: take_756
+  priority: 12
+  clique:
+    subject: player
+    verb: take
+    target: burned_out_lantern
+  when:
+  - type: entity_in_room
+    entity: burned_out_lantern
+    room: trophy_case
+  - type: flag_is_not_set
+    flag: case_open
+  output: You can't reach something that's inside a closed container.
+- hyper_edge_id: take_757
+  name: take_757
+  priority: 12
+  clique:
+    subject: player
+    verb: take
+    target: bag_of_coins
+  when:
+  - type: entity_in_room
+    entity: bag_of_coins
+    room: trophy_case
+  - type: flag_is_not_set
+    flag: case_open
+  output: You can't reach something that's inside a closed container.
+- hyper_edge_id: take_758
+  name: take_758
+  priority: 12
+  clique:
+    subject: player
+    verb: take
+    target: rusty_knife
+  when:
+  - type: entity_in_room
+    entity: rusty_knife
+    room: trophy_case
+  - type: flag_is_not_set
+    flag: case_open
+  output: You can't reach something that's inside a closed container.
+- hyper_edge_id: take_759
+  name: take_759
+  priority: 12
+  clique:
+    subject: player
+    verb: take
+    target: keys
+  when:
+  - type: entity_in_room
+    entity: keys
+    room: trophy_case
+  - type: flag_is_not_set
+    flag: case_open
+  output: You can't reach something that's inside a closed container.
+- hyper_edge_id: take_760
+  name: take_760
+  priority: 12
+  clique:
+    subject: player
+    verb: take
+    target: chalice
+  when:
+  - type: entity_in_room
+    entity: chalice
+    room: trophy_case
+  - type: flag_is_not_set
+    flag: case_open
+  output: You can't reach something that's inside a closed container.
+- hyper_edge_id: wait_761
+  name: wait_761
   priority: 0
   clique:
     subject: player
     verb: wait
     target: '@none'
   output: Time passes...
-- hyper_edge_id: xyzzy_433
-  name: xyzzy_433
+- hyper_edge_id: xyzzy_762
+  name: xyzzy_762
   priority: 0
   clique:
     subject: player
     verb: xyzzy
     target: '@none'
   output: A hollow voice says "Fool."
-- hyper_edge_id: eat_434
-  name: eat_434
+- hyper_edge_id: eat_763
+  name: eat_763
   priority: -1
   clique:
     subject: player

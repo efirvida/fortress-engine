@@ -59,6 +59,27 @@ verbs:
   - talk to
   hello:
   - hi
+  unlock: []
+  lock: []
+  diagnose: []
+  odysseus:
+  - ulysses
+  kiss: []
+  kick: []
+  push:
+  - press
+  wave:
+  - brandish
+  raise:
+  - lift
+  lower: []
+  smell:
+  - sniff
+  rub:
+  - touch
+  - feel
+  wake:
+  - awake
   turn on:
   - switch on
   - light

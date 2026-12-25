@@ -1,5 +1,92 @@
-- hyper_edge_id: open_67
-  name: open_67
+- hyper_edge_id: room_91
+  name: room_91
+  priority: 2
+  clique:
+    subject: player
+    verb: '@room'
+    target: eye
+    location: grating_room
+  when:
+  - type: flag_is_set
+    flag: grate_open
+  output: |-
+    You are in a small room near the maze. There are twisty passages in the immediate vicinity.
+    Above you is an open grating with sunlight pouring in.
+- hyper_edge_id: room_92
+  name: room_92
+  priority: 1
+  clique:
+    subject: player
+    verb: '@room'
+    target: eye
+    location: grating_room
+  when:
+  - type: flag_is_set
+    flag: unlocked
+  output: |-
+    You are in a small room near the maze. There are twisty passages in the immediate vicinity.
+    Above you is a grating.
+- hyper_edge_id: room_93
+  name: room_93
+  priority: 0
+  clique:
+    subject: player
+    verb: '@room'
+    target: eye
+    location: grating_room
+  output: |-
+    You are in a small room near the maze. There are twisty passages in the immediate vicinity.
+    Above you is a grating locked with a skull-and-crossbones lock.
+- hyper_edge_id: room_94
+  name: room_94
+  priority: 5
+  clique:
+    subject: player
+    verb: '@room'
+    target: eye
+    location: living_room
+  when:
+  - type: flag_is_set
+    flag: magic_flag
+  - type: flag_is_set
+    flag: rug_moved
+  - type: flag_is_set
+    flag: trap_open
+  output: You are in the living room. There is a doorway to the east. To the west is a cyclops-shaped
+    opening in an old wooden door, above which is some strange gothic lettering, a trophy case, and a
+    rug lying beside an open trap door.
+- hyper_edge_id: room_95
+  name: room_95
+  priority: 4
+  clique:
+    subject: player
+    verb: '@room'
+    target: eye
+    location: living_room
+  when:
+  - type: flag_is_set
+    flag: magic_flag
+  - type: flag_is_set
+    flag: rug_moved
+  output: You are in the living room. There is a doorway to the east. To the west is a cyclops-shaped
+    opening in an old wooden door, above which is some strange gothic lettering, a trophy case, and a
+    closed trap door at your feet.
+- hyper_edge_id: room_96
+  name: room_96
+  priority: 3
+  clique:
+    subject: player
+    verb: '@room'
+    target: eye
+    location: living_room
+  when:
+  - type: flag_is_set
+    flag: magic_flag
+  output: You are in the living room. There is a doorway to the east. To the west is a cyclops-shaped
+    opening in an old wooden door, above which is some strange gothic lettering, a trophy case, and a
+    large oriental rug in the center of the room.
+- hyper_edge_id: open_97
+  name: open_97
   priority: 5
   clique:
     subject: player
@@ -13,16 +100,51 @@
     flag: window_open
     value: true
   output: With great effort, you open the window far enough to allow entry.
-- hyper_edge_id: open_68
-  name: open_68
+- hyper_edge_id: open_98
+  name: open_98
   priority: 4
   clique:
     subject: player
     verb: open
     target: kitchen_window
+  when:
+  - type: flag_compare
+    flag: quip
+    op: lte
+    value: 20
+  output: Look around.
+- hyper_edge_id: open_99
+  name: open_99
+  priority: 4
+  clique:
+    subject: player
+    verb: open
+    target: kitchen_window
+  when:
+  - type: flag_compare
+    flag: quip
+    op: gt
+    value: 20
+  - type: flag_compare
+    flag: quip
+    op: lte
+    value: 40
   output: Too late for that.
-- hyper_edge_id: close_69
-  name: close_69
+- hyper_edge_id: open_100
+  name: open_100
+  priority: 4
+  clique:
+    subject: player
+    verb: open
+    target: kitchen_window
+  when:
+  - type: flag_compare
+    flag: quip
+    op: gt
+    value: 40
+  output: Have your eyes checked.
+- hyper_edge_id: close_101
+  name: close_101
   priority: 5
   clique:
     subject: player
@@ -36,16 +158,51 @@
     flag: window_open
     value: false
   output: The window closes (more easily than it opened).
-- hyper_edge_id: close_70
-  name: close_70
+- hyper_edge_id: close_102
+  name: close_102
   priority: 4
   clique:
     subject: player
     verb: close
     target: kitchen_window
+  when:
+  - type: flag_compare
+    flag: quip
+    op: lte
+    value: 20
+  output: Look around.
+- hyper_edge_id: close_103
+  name: close_103
+  priority: 4
+  clique:
+    subject: player
+    verb: close
+    target: kitchen_window
+  when:
+  - type: flag_compare
+    flag: quip
+    op: gt
+    value: 20
+  - type: flag_compare
+    flag: quip
+    op: lte
+    value: 40
   output: Too late for that.
-- hyper_edge_id: move_71
-  name: move_71
+- hyper_edge_id: close_104
+  name: close_104
+  priority: 4
+  clique:
+    subject: player
+    verb: close
+    target: kitchen_window
+  when:
+  - type: flag_compare
+    flag: quip
+    op: gt
+    value: 40
+  output: Have your eyes checked.
+- hyper_edge_id: move_105
+  name: move_105
   priority: 1
   clique:
     subject: player
@@ -63,16 +220,16 @@
     to_container: living_room
   output: With a great effort, the rug is moved to one side of the room, revealing the dusty cover of
     a closed trap door.
-- hyper_edge_id: move_72
-  name: move_72
+- hyper_edge_id: move_106
+  name: move_106
   priority: 0
   clique:
     subject: player
     verb: move
     target: rug
   output: Having moved the carpet previously, you find it impossible to move it again.
-- hyper_edge_id: open_73
-  name: open_73
+- hyper_edge_id: open_107
+  name: open_107
   priority: 5
   clique:
     subject: player
@@ -86,16 +243,94 @@
     flag: trap_open
     value: true
   output: The door reluctantly opens to reveal a rickety staircase descending into darkness.
-- hyper_edge_id: open_74
-  name: open_74
+- hyper_edge_id: open_108
+  name: open_108
   priority: 4
   clique:
     subject: player
     verb: open
     target: trap_door
+  when:
+  - type: flag_compare
+    flag: quip
+    op: lte
+    value: 20
+  output: Look around.
+- hyper_edge_id: open_109
+  name: open_109
+  priority: 4
+  clique:
+    subject: player
+    verb: open
+    target: trap_door
+  when:
+  - type: flag_compare
+    flag: quip
+    op: gt
+    value: 20
+  - type: flag_compare
+    flag: quip
+    op: lte
+    value: 40
   output: Too late for that.
-- hyper_edge_id: close_75
-  name: close_75
+- hyper_edge_id: open_110
+  name: open_110
+  priority: 4
+  clique:
+    subject: player
+    verb: open
+    target: trap_door
+  when:
+  - type: flag_compare
+    flag: quip
+    op: gt
+    value: 40
+  output: Have your eyes checked.
+- hyper_edge_id: close_111
+  name: close_111
+  priority: 4
+  clique:
+    subject: player
+    verb: close
+    target: trap_door
+  when:
+  - type: flag_compare
+    flag: quip
+    op: lte
+    value: 20
+  output: Look around.
+- hyper_edge_id: close_112
+  name: close_112
+  priority: 4
+  clique:
+    subject: player
+    verb: close
+    target: trap_door
+  when:
+  - type: flag_compare
+    flag: quip
+    op: gt
+    value: 20
+  - type: flag_compare
+    flag: quip
+    op: lte
+    value: 40
+  output: Too late for that.
+- hyper_edge_id: close_113
+  name: close_113
+  priority: 4
+  clique:
+    subject: player
+    verb: close
+    target: trap_door
+  when:
+  - type: flag_compare
+    flag: quip
+    op: gt
+    value: 40
+  output: Have your eyes checked.
+- hyper_edge_id: close_114
+  name: close_114
   priority: 5
   clique:
     subject: player
@@ -109,8 +344,8 @@
     flag: trap_open
     value: false
   output: The door swings shut and closes.
-- hyper_edge_id: open_76
-  name: open_76
+- hyper_edge_id: open_115
+  name: open_115
   priority: 5
   clique:
     subject: player
@@ -120,8 +355,8 @@
   - type: flag_is_not_set
     flag: trap_open
   output: The door is locked from above.
-- hyper_edge_id: tick_77
-  name: tick_77
+- hyper_edge_id: tick_116
+  name: tick_116
   priority: 60
   clique:
     verb: '@tick'

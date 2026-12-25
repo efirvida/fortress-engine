@@ -1,5 +1,5 @@
-- hyper_edge_id: attack_124
-  name: attack_124
+- hyper_edge_id: attack_195
+  name: attack_195
   priority: 5
   clique:
     subject: player
@@ -27,8 +27,8 @@
     flag: troll_angry
     value: true
   output: ''
-- hyper_edge_id: attack_125
-  name: attack_125
+- hyper_edge_id: attack_196
+  name: attack_196
   priority: 4
   clique:
     subject: player
@@ -58,8 +58,8 @@
     flag: troll_angry
     value: true
   output: (with the sword)
-- hyper_edge_id: attack_126
-  name: attack_126
+- hyper_edge_id: attack_197
+  name: attack_197
   priority: 5
   clique:
     subject: player
@@ -87,8 +87,8 @@
     flag: troll_angry
     value: true
   output: ''
-- hyper_edge_id: attack_127
-  name: attack_127
+- hyper_edge_id: attack_198
+  name: attack_198
   priority: 3
   clique:
     subject: player
@@ -118,8 +118,8 @@
     flag: troll_angry
     value: true
   output: (with the nasty knife)
-- hyper_edge_id: attack_128
-  name: attack_128
+- hyper_edge_id: attack_199
+  name: attack_199
   priority: 5
   clique:
     subject: player
@@ -147,8 +147,8 @@
     flag: troll_angry
     value: true
   output: ''
-- hyper_edge_id: attack_129
-  name: attack_129
+- hyper_edge_id: attack_200
+  name: attack_200
   priority: 2
   clique:
     subject: player
@@ -178,8 +178,68 @@
     flag: troll_angry
     value: true
   output: (with the bloody axe)
-- hyper_edge_id: attack_130
-  name: attack_130
+- hyper_edge_id: attack_201
+  name: attack_201
+  priority: 5
+  clique:
+    subject: player
+    verb: attack
+    target: troll
+    instrument: rusty_knife
+    instrument_any: true
+  operators:
+  - type: FLAG
+    flag: die
+    roll: 9
+  - type: FLAG
+    flag: word
+    roll: 60
+  - type: FLAG
+    flag: quarter
+    roll: 4
+  - type: FLAG
+    flag: blow
+    value: rusty_knife
+  - type: FLAG
+    flag: weapon
+    value: rusty knife
+  - type: FLAG
+    flag: troll_angry
+    value: true
+  output: ''
+- hyper_edge_id: attack_202
+  name: attack_202
+  priority: 1
+  clique:
+    subject: player
+    verb: attack
+    target: troll
+  when:
+  - type: entity_in_room
+    entity: rusty_knife
+    room: player
+  operators:
+  - type: FLAG
+    flag: die
+    roll: 9
+  - type: FLAG
+    flag: word
+    roll: 60
+  - type: FLAG
+    flag: quarter
+    roll: 4
+  - type: FLAG
+    flag: blow
+    value: rusty_knife
+  - type: FLAG
+    flag: weapon
+    value: rusty knife
+  - type: FLAG
+    flag: troll_angry
+    value: true
+  output: (with the rusty knife)
+- hyper_edge_id: attack_203
+  name: attack_203
   priority: 6
   clique:
     subject: player
@@ -188,8 +248,8 @@
     instrument: leaves
     instrument_any: true
   output: Trying to attack the {name} with a pile of leaves is suicidal.
-- hyper_edge_id: attack_131
-  name: attack_131
+- hyper_edge_id: attack_204
+  name: attack_204
   priority: 6
   clique:
     subject: player
@@ -198,8 +258,8 @@
     instrument: nest
     instrument_any: true
   output: Trying to attack the {name} with a bird's nest is suicidal.
-- hyper_edge_id: attack_132
-  name: attack_132
+- hyper_edge_id: attack_205
+  name: attack_205
   priority: 6
   clique:
     subject: player
@@ -208,8 +268,8 @@
     instrument: egg
     instrument_any: true
   output: Trying to attack the {name} with a jewel-encrusted egg is suicidal.
-- hyper_edge_id: attack_133
-  name: attack_133
+- hyper_edge_id: attack_206
+  name: attack_206
   priority: 6
   clique:
     subject: player
@@ -218,8 +278,8 @@
     instrument: canary
     instrument_any: true
   output: Trying to attack the {name} with a golden clockwork canary is suicidal.
-- hyper_edge_id: attack_134
-  name: attack_134
+- hyper_edge_id: attack_207
+  name: attack_207
   priority: 6
   clique:
     subject: player
@@ -228,8 +288,8 @@
     instrument: broken_egg
     instrument_any: true
   output: Trying to attack the {name} with a broken jewel-encrusted egg is suicidal.
-- hyper_edge_id: attack_135
-  name: attack_135
+- hyper_edge_id: attack_208
+  name: attack_208
   priority: 6
   clique:
     subject: player
@@ -238,8 +298,8 @@
     instrument: broken_canary
     instrument_any: true
   output: Trying to attack the {name} with a broken clockwork canary is suicidal.
-- hyper_edge_id: attack_136
-  name: attack_136
+- hyper_edge_id: attack_209
+  name: attack_209
   priority: 6
   clique:
     subject: player
@@ -248,8 +308,8 @@
     instrument: advertisement
     instrument_any: true
   output: Trying to attack the {name} with a leaflet is suicidal.
-- hyper_edge_id: attack_137
-  name: attack_137
+- hyper_edge_id: attack_210
+  name: attack_210
   priority: 6
   clique:
     subject: player
@@ -258,8 +318,8 @@
     instrument: bottle
     instrument_any: true
   output: Trying to attack the {name} with a glass bottle is suicidal.
-- hyper_edge_id: attack_138
-  name: attack_138
+- hyper_edge_id: attack_211
+  name: attack_211
   priority: 6
   clique:
     subject: player
@@ -268,8 +328,8 @@
     instrument: water
     instrument_any: true
   output: Trying to attack the {name} with a quantity of water is suicidal.
-- hyper_edge_id: attack_139
-  name: attack_139
+- hyper_edge_id: attack_212
+  name: attack_212
   priority: 6
   clique:
     subject: player
@@ -278,8 +338,8 @@
     instrument: sandwich_bag
     instrument_any: true
   output: Trying to attack the {name} with a brown sack is suicidal.
-- hyper_edge_id: attack_140
-  name: attack_140
+- hyper_edge_id: attack_213
+  name: attack_213
   priority: 6
   clique:
     subject: player
@@ -288,8 +348,8 @@
     instrument: lunch
     instrument_any: true
   output: Trying to attack the {name} with a lunch is suicidal.
-- hyper_edge_id: attack_141
-  name: attack_141
+- hyper_edge_id: attack_214
+  name: attack_214
   priority: 6
   clique:
     subject: player
@@ -298,8 +358,8 @@
     instrument: garlic
     instrument_any: true
   output: Trying to attack the {name} with a clove of garlic is suicidal.
-- hyper_edge_id: attack_142
-  name: attack_142
+- hyper_edge_id: attack_215
+  name: attack_215
   priority: 6
   clique:
     subject: player
@@ -308,8 +368,8 @@
     instrument: lamp
     instrument_any: true
   output: Trying to attack the {name} with a brass lantern is suicidal.
-- hyper_edge_id: attack_143
-  name: attack_143
+- hyper_edge_id: attack_216
+  name: attack_216
   priority: 6
   clique:
     subject: player
@@ -318,8 +378,48 @@
     instrument: rope
     instrument_any: true
   output: Trying to attack the {name} with a rope is suicidal.
-- hyper_edge_id: attack_144
-  name: attack_144
+- hyper_edge_id: attack_217
+  name: attack_217
+  priority: 6
+  clique:
+    subject: player
+    verb: attack
+    target: troll
+    instrument: burned_out_lantern
+    instrument_any: true
+  output: Trying to attack the {name} with a burned-out lantern is suicidal.
+- hyper_edge_id: attack_218
+  name: attack_218
+  priority: 6
+  clique:
+    subject: player
+    verb: attack
+    target: troll
+    instrument: bag_of_coins
+    instrument_any: true
+  output: Trying to attack the {name} with a leather bag of coins is suicidal.
+- hyper_edge_id: attack_219
+  name: attack_219
+  priority: 6
+  clique:
+    subject: player
+    verb: attack
+    target: troll
+    instrument: keys
+    instrument_any: true
+  output: Trying to attack the {name} with a skeleton key is suicidal.
+- hyper_edge_id: attack_220
+  name: attack_220
+  priority: 6
+  clique:
+    subject: player
+    verb: attack
+    target: troll
+    instrument: chalice
+    instrument_any: true
+  output: Trying to attack the {name} with a chalice is suicidal.
+- hyper_edge_id: attack_221
+  name: attack_221
   priority: 4
   clique:
     subject: player
@@ -328,8 +428,8 @@
     instrument: '*'
     instrument_any: true
   output: I've known strange people, but fighting a {name}?
-- hyper_edge_id: attack_145
-  name: attack_145
+- hyper_edge_id: attack_222
+  name: attack_222
   priority: 8
   clique:
     subject: player
@@ -338,8 +438,8 @@
     instrument: '@absent'
   output: You don't have that!
   time_passes: false
-- hyper_edge_id: attack_146
-  name: attack_146
+- hyper_edge_id: attack_223
+  name: attack_223
   priority: -1
   clique:
     subject: player
@@ -347,8 +447,8 @@
     target: '*'
   output: What do you want to attack the {said_target} with?
   time_passes: false
-- hyper_edge_id: attack_147
-  name: attack_147
+- hyper_edge_id: attack_224
+  name: attack_224
   priority: 7
   clique:
     subject: player
@@ -361,8 +461,8 @@
     room: player
   output: You don't have the sword.
   time_passes: false
-- hyper_edge_id: attack_148
-  name: attack_148
+- hyper_edge_id: attack_225
+  name: attack_225
   priority: 7
   clique:
     subject: player
@@ -375,8 +475,8 @@
     room: player
   output: You don't have the nasty knife.
   time_passes: false
-- hyper_edge_id: attack_149
-  name: attack_149
+- hyper_edge_id: attack_226
+  name: attack_226
   priority: 7
   clique:
     subject: player
@@ -389,8 +489,22 @@
     room: player
   output: You don't have the bloody axe.
   time_passes: false
-- hyper_edge_id: attack_150
-  name: attack_150
+- hyper_edge_id: attack_227
+  name: attack_227
+  priority: 7
+  clique:
+    subject: player
+    verb: attack
+    target: '*'
+    instrument: rusty_knife
+  when:
+  - type: entity_not_in_room
+    entity: rusty_knife
+    room: player
+  output: You don't have the rusty knife.
+  time_passes: false
+- hyper_edge_id: attack_228
+  name: attack_228
   priority: 3
   clique:
     subject: player
@@ -403,8 +517,8 @@
   output: |-
     (with the sword)
     I've known strange people, but fighting a {name}?
-- hyper_edge_id: attack_151
-  name: attack_151
+- hyper_edge_id: attack_229
+  name: attack_229
   priority: 2
   clique:
     subject: player
@@ -417,8 +531,8 @@
   output: |-
     (with the nasty knife)
     I've known strange people, but fighting a {name}?
-- hyper_edge_id: attack_152
-  name: attack_152
+- hyper_edge_id: attack_230
+  name: attack_230
   priority: 1
   clique:
     subject: player
@@ -431,8 +545,22 @@
   output: |-
     (with the bloody axe)
     I've known strange people, but fighting a {name}?
-- hyper_edge_id: tick_153
-  name: tick_153
+- hyper_edge_id: attack_231
+  name: attack_231
+  priority: 0
+  clique:
+    subject: player
+    verb: attack
+    target: '*'
+  when:
+  - type: entity_in_room
+    entity: rusty_knife
+    room: player
+  output: |-
+    (with the rusty knife)
+    I've known strange people, but fighting a {name}?
+- hyper_edge_id: tick_232
+  name: tick_232
   priority: 39
   clique:
     verb: '@tick'
@@ -449,8 +577,8 @@
     flag: hit
     value: 9
   output: You are still recovering from that last blow, so your attack is ineffective.
-- hyper_edge_id: tick_154
-  name: tick_154
+- hyper_edge_id: tick_233
+  name: tick_233
   priority: 38
   clique:
     verb: '@tick'
@@ -467,8 +595,8 @@
     flag: silent
     value: true
   output: 'The unconscious troll cannot defend himself: He dies.'
-- hyper_edge_id: tick_155
-  name: tick_155
+- hyper_edge_id: tick_234
+  name: tick_234
   priority: 38
   clique:
     verb: '@tick'
@@ -488,8 +616,8 @@
     flag: silent
     value: true
   output: 'The unarmed troll cannot defend himself: He dies.'
-- hyper_edge_id: tick_156
-  name: tick_156
+- hyper_edge_id: tick_235
+  name: tick_235
   priority: 37
   clique:
     verb: '@tick'
@@ -521,8 +649,8 @@
     flag: hit
     value: 1
   output: ''
-- hyper_edge_id: tick_157
-  name: tick_157
+- hyper_edge_id: tick_236
+  name: tick_236
   priority: 37
   clique:
     verb: '@tick'
@@ -554,8 +682,8 @@
     flag: hit
     value: 6
   output: ''
-- hyper_edge_id: tick_158
-  name: tick_158
+- hyper_edge_id: tick_237
+  name: tick_237
   priority: 37
   clique:
     verb: '@tick'
@@ -587,8 +715,8 @@
     flag: hit
     value: 2
   output: ''
-- hyper_edge_id: tick_159
-  name: tick_159
+- hyper_edge_id: tick_238
+  name: tick_238
   priority: 37
   clique:
     verb: '@tick'
@@ -620,8 +748,8 @@
     flag: hit
     value: 3
   output: ''
-- hyper_edge_id: tick_160
-  name: tick_160
+- hyper_edge_id: tick_239
+  name: tick_239
   priority: 37
   clique:
     verb: '@tick'
@@ -655,8 +783,8 @@
     flag: hit
     value: 1
   output: ''
-- hyper_edge_id: tick_161
-  name: tick_161
+- hyper_edge_id: tick_240
+  name: tick_240
   priority: 37
   clique:
     verb: '@tick'
@@ -690,8 +818,8 @@
     flag: hit
     value: 6
   output: ''
-- hyper_edge_id: tick_162
-  name: tick_162
+- hyper_edge_id: tick_241
+  name: tick_241
   priority: 37
   clique:
     verb: '@tick'
@@ -725,8 +853,8 @@
     flag: hit
     value: 2
   output: ''
-- hyper_edge_id: tick_163
-  name: tick_163
+- hyper_edge_id: tick_242
+  name: tick_242
   priority: 37
   clique:
     verb: '@tick'
@@ -760,8 +888,8 @@
     flag: hit
     value: 3
   output: ''
-- hyper_edge_id: tick_164
-  name: tick_164
+- hyper_edge_id: tick_243
+  name: tick_243
   priority: 37
   clique:
     verb: '@tick'
@@ -795,8 +923,8 @@
     flag: hit
     value: 1
   output: ''
-- hyper_edge_id: tick_165
-  name: tick_165
+- hyper_edge_id: tick_244
+  name: tick_244
   priority: 37
   clique:
     verb: '@tick'
@@ -830,8 +958,8 @@
     flag: hit
     value: 6
   output: ''
-- hyper_edge_id: tick_166
-  name: tick_166
+- hyper_edge_id: tick_245
+  name: tick_245
   priority: 37
   clique:
     verb: '@tick'
@@ -865,8 +993,8 @@
     flag: hit
     value: 4
   output: ''
-- hyper_edge_id: tick_167
-  name: tick_167
+- hyper_edge_id: tick_246
+  name: tick_246
   priority: 37
   clique:
     verb: '@tick'
@@ -898,8 +1026,8 @@
     flag: hit
     value: 1
   output: ''
-- hyper_edge_id: tick_168
-  name: tick_168
+- hyper_edge_id: tick_247
+  name: tick_247
   priority: 37
   clique:
     verb: '@tick'
@@ -931,8 +1059,8 @@
     flag: hit
     value: 6
   output: ''
-- hyper_edge_id: tick_169
-  name: tick_169
+- hyper_edge_id: tick_248
+  name: tick_248
   priority: 37
   clique:
     verb: '@tick'
@@ -964,8 +1092,8 @@
     flag: hit
     value: 2
   output: ''
-- hyper_edge_id: tick_170
-  name: tick_170
+- hyper_edge_id: tick_249
+  name: tick_249
   priority: 37
   clique:
     verb: '@tick'
@@ -997,8 +1125,8 @@
     flag: hit
     value: 3
   output: ''
-- hyper_edge_id: tick_171
-  name: tick_171
+- hyper_edge_id: tick_250
+  name: tick_250
   priority: 37
   clique:
     verb: '@tick'
@@ -1032,8 +1160,8 @@
     flag: hit
     value: 1
   output: ''
-- hyper_edge_id: tick_172
-  name: tick_172
+- hyper_edge_id: tick_251
+  name: tick_251
   priority: 37
   clique:
     verb: '@tick'
@@ -1067,8 +1195,8 @@
     flag: hit
     value: 6
   output: ''
-- hyper_edge_id: tick_173
-  name: tick_173
+- hyper_edge_id: tick_252
+  name: tick_252
   priority: 37
   clique:
     verb: '@tick'
@@ -1102,8 +1230,8 @@
     flag: hit
     value: 2
   output: ''
-- hyper_edge_id: tick_174
-  name: tick_174
+- hyper_edge_id: tick_253
+  name: tick_253
   priority: 37
   clique:
     verb: '@tick'
@@ -1137,8 +1265,8 @@
     flag: hit
     value: 3
   output: ''
-- hyper_edge_id: tick_175
-  name: tick_175
+- hyper_edge_id: tick_254
+  name: tick_254
   priority: 37
   clique:
     verb: '@tick'
@@ -1172,8 +1300,8 @@
     flag: hit
     value: 1
   output: ''
-- hyper_edge_id: tick_176
-  name: tick_176
+- hyper_edge_id: tick_255
+  name: tick_255
   priority: 37
   clique:
     verb: '@tick'
@@ -1207,8 +1335,8 @@
     flag: hit
     value: 6
   output: ''
-- hyper_edge_id: tick_177
-  name: tick_177
+- hyper_edge_id: tick_256
+  name: tick_256
   priority: 37
   clique:
     verb: '@tick'
@@ -1242,8 +1370,8 @@
     flag: hit
     value: 4
   output: ''
-- hyper_edge_id: tick_178
-  name: tick_178
+- hyper_edge_id: tick_257
+  name: tick_257
   priority: 37
   clique:
     verb: '@tick'
@@ -1277,8 +1405,8 @@
     flag: hit
     value: 2
   output: ''
-- hyper_edge_id: tick_179
-  name: tick_179
+- hyper_edge_id: tick_258
+  name: tick_258
   priority: 37
   clique:
     verb: '@tick'
@@ -1310,8 +1438,8 @@
     flag: hit
     value: 1
   output: ''
-- hyper_edge_id: tick_180
-  name: tick_180
+- hyper_edge_id: tick_259
+  name: tick_259
   priority: 37
   clique:
     verb: '@tick'
@@ -1343,8 +1471,8 @@
     flag: hit
     value: 6
   output: ''
-- hyper_edge_id: tick_181
-  name: tick_181
+- hyper_edge_id: tick_260
+  name: tick_260
   priority: 37
   clique:
     verb: '@tick'
@@ -1376,8 +1504,8 @@
     flag: hit
     value: 2
   output: ''
-- hyper_edge_id: tick_182
-  name: tick_182
+- hyper_edge_id: tick_261
+  name: tick_261
   priority: 37
   clique:
     verb: '@tick'
@@ -1409,8 +1537,8 @@
     flag: hit
     value: 3
   output: ''
-- hyper_edge_id: tick_183
-  name: tick_183
+- hyper_edge_id: tick_262
+  name: tick_262
   priority: 37
   clique:
     verb: '@tick'
@@ -1444,8 +1572,8 @@
     flag: hit
     value: 1
   output: ''
-- hyper_edge_id: tick_184
-  name: tick_184
+- hyper_edge_id: tick_263
+  name: tick_263
   priority: 37
   clique:
     verb: '@tick'
@@ -1479,8 +1607,8 @@
     flag: hit
     value: 6
   output: ''
-- hyper_edge_id: tick_185
-  name: tick_185
+- hyper_edge_id: tick_264
+  name: tick_264
   priority: 37
   clique:
     verb: '@tick'
@@ -1514,8 +1642,8 @@
     flag: hit
     value: 2
   output: ''
-- hyper_edge_id: tick_186
-  name: tick_186
+- hyper_edge_id: tick_265
+  name: tick_265
   priority: 37
   clique:
     verb: '@tick'
@@ -1549,8 +1677,8 @@
     flag: hit
     value: 3
   output: ''
-- hyper_edge_id: tick_187
-  name: tick_187
+- hyper_edge_id: tick_266
+  name: tick_266
   priority: 37
   clique:
     verb: '@tick'
@@ -1584,8 +1712,8 @@
     flag: hit
     value: 1
   output: ''
-- hyper_edge_id: tick_188
-  name: tick_188
+- hyper_edge_id: tick_267
+  name: tick_267
   priority: 37
   clique:
     verb: '@tick'
@@ -1619,8 +1747,8 @@
     flag: hit
     value: 6
   output: ''
-- hyper_edge_id: tick_189
-  name: tick_189
+- hyper_edge_id: tick_268
+  name: tick_268
   priority: 37
   clique:
     verb: '@tick'
@@ -1654,8 +1782,8 @@
     flag: hit
     value: 4
   output: ''
-- hyper_edge_id: tick_190
-  name: tick_190
+- hyper_edge_id: tick_269
+  name: tick_269
   priority: 37
   clique:
     verb: '@tick'
@@ -1689,8 +1817,8 @@
     flag: hit
     value: 2
   output: ''
-- hyper_edge_id: tick_191
-  name: tick_191
+- hyper_edge_id: tick_270
+  name: tick_270
   priority: 37
   clique:
     verb: '@tick'
@@ -1724,8 +1852,8 @@
     flag: hit
     value: 3
   output: ''
-- hyper_edge_id: tick_192
-  name: tick_192
+- hyper_edge_id: tick_271
+  name: tick_271
   priority: 37
   clique:
     verb: '@tick'
@@ -1757,8 +1885,8 @@
     flag: hit
     value: 1
   output: ''
-- hyper_edge_id: tick_193
-  name: tick_193
+- hyper_edge_id: tick_272
+  name: tick_272
   priority: 37
   clique:
     verb: '@tick'
@@ -1790,8 +1918,8 @@
     flag: hit
     value: 6
   output: ''
-- hyper_edge_id: tick_194
-  name: tick_194
+- hyper_edge_id: tick_273
+  name: tick_273
   priority: 37
   clique:
     verb: '@tick'
@@ -1823,8 +1951,8 @@
     flag: hit
     value: 2
   output: ''
-- hyper_edge_id: tick_195
-  name: tick_195
+- hyper_edge_id: tick_274
+  name: tick_274
   priority: 37
   clique:
     verb: '@tick'
@@ -1856,8 +1984,8 @@
     flag: hit
     value: 3
   output: ''
-- hyper_edge_id: tick_196
-  name: tick_196
+- hyper_edge_id: tick_275
+  name: tick_275
   priority: 37
   clique:
     verb: '@tick'
@@ -1891,8 +2019,8 @@
     flag: hit
     value: 1
   output: ''
-- hyper_edge_id: tick_197
-  name: tick_197
+- hyper_edge_id: tick_276
+  name: tick_276
   priority: 37
   clique:
     verb: '@tick'
@@ -1926,8 +2054,8 @@
     flag: hit
     value: 6
   output: ''
-- hyper_edge_id: tick_198
-  name: tick_198
+- hyper_edge_id: tick_277
+  name: tick_277
   priority: 37
   clique:
     verb: '@tick'
@@ -1961,8 +2089,8 @@
     flag: hit
     value: 2
   output: ''
-- hyper_edge_id: tick_199
-  name: tick_199
+- hyper_edge_id: tick_278
+  name: tick_278
   priority: 37
   clique:
     verb: '@tick'
@@ -1996,8 +2124,8 @@
     flag: hit
     value: 3
   output: ''
-- hyper_edge_id: tick_200
-  name: tick_200
+- hyper_edge_id: tick_279
+  name: tick_279
   priority: 37
   clique:
     verb: '@tick'
@@ -2031,8 +2159,8 @@
     flag: hit
     value: 1
   output: ''
-- hyper_edge_id: tick_201
-  name: tick_201
+- hyper_edge_id: tick_280
+  name: tick_280
   priority: 37
   clique:
     verb: '@tick'
@@ -2066,8 +2194,8 @@
     flag: hit
     value: 6
   output: ''
-- hyper_edge_id: tick_202
-  name: tick_202
+- hyper_edge_id: tick_281
+  name: tick_281
   priority: 37
   clique:
     verb: '@tick'
@@ -2101,8 +2229,8 @@
     flag: hit
     value: 4
   output: ''
-- hyper_edge_id: tick_203
-  name: tick_203
+- hyper_edge_id: tick_282
+  name: tick_282
   priority: 37
   clique:
     verb: '@tick'
@@ -2136,8 +2264,8 @@
     flag: hit
     value: 2
   output: ''
-- hyper_edge_id: tick_204
-  name: tick_204
+- hyper_edge_id: tick_283
+  name: tick_283
   priority: 37
   clique:
     verb: '@tick'
@@ -2171,8 +2299,8 @@
     flag: hit
     value: 3
   output: ''
-- hyper_edge_id: tick_205
-  name: tick_205
+- hyper_edge_id: tick_284
+  name: tick_284
   priority: 36
   clique:
     verb: '@tick'
@@ -2192,8 +2320,8 @@
     flag: hit
     value: 7
   output: ''
-- hyper_edge_id: tick_206
-  name: tick_206
+- hyper_edge_id: tick_285
+  name: tick_285
   priority: 35
   clique:
     verb: '@tick'
@@ -2215,8 +2343,8 @@
     op: lte
     value: 10
   output: Your {flag:weapon} misses the troll by an inch.
-- hyper_edge_id: tick_207
-  name: tick_207
+- hyper_edge_id: tick_286
+  name: tick_286
   priority: 35
   clique:
     verb: '@tick'
@@ -2238,8 +2366,8 @@
     op: lte
     value: 20
   output: A good slash, but it misses the troll by a mile.
-- hyper_edge_id: tick_208
-  name: tick_208
+- hyper_edge_id: tick_287
+  name: tick_287
   priority: 35
   clique:
     verb: '@tick'
@@ -2261,8 +2389,8 @@
     op: lte
     value: 30
   output: You charge, but the troll jumps nimbly aside.
-- hyper_edge_id: tick_209
-  name: tick_209
+- hyper_edge_id: tick_288
+  name: tick_288
   priority: 35
   clique:
     verb: '@tick'
@@ -2284,8 +2412,8 @@
     op: lte
     value: 40
   output: Clang! Crash! The troll parries.
-- hyper_edge_id: tick_210
-  name: tick_210
+- hyper_edge_id: tick_289
+  name: tick_289
   priority: 35
   clique:
     verb: '@tick'
@@ -2307,8 +2435,8 @@
     op: lte
     value: 50
   output: A quick stroke, but the troll is on guard.
-- hyper_edge_id: tick_211
-  name: tick_211
+- hyper_edge_id: tick_290
+  name: tick_290
   priority: 35
   clique:
     verb: '@tick'
@@ -2330,8 +2458,8 @@
     op: lte
     value: 60
   output: A good stroke, but it's too slow; the troll dodges.
-- hyper_edge_id: tick_212
-  name: tick_212
+- hyper_edge_id: tick_291
+  name: tick_291
   priority: 35
   clique:
     verb: '@tick'
@@ -2353,8 +2481,8 @@
     op: lte
     value: 12
   output: Your {flag:weapon} crashes down, knocking the troll into dreamland.
-- hyper_edge_id: tick_213
-  name: tick_213
+- hyper_edge_id: tick_292
+  name: tick_292
   priority: 35
   clique:
     verb: '@tick'
@@ -2376,8 +2504,8 @@
     op: lte
     value: 24
   output: The troll is battered into unconsciousness.
-- hyper_edge_id: tick_214
-  name: tick_214
+- hyper_edge_id: tick_293
+  name: tick_293
   priority: 35
   clique:
     verb: '@tick'
@@ -2399,8 +2527,8 @@
     op: lte
     value: 36
   output: A furious exchange, and the troll is knocked out!
-- hyper_edge_id: tick_215
-  name: tick_215
+- hyper_edge_id: tick_294
+  name: tick_294
   priority: 35
   clique:
     verb: '@tick'
@@ -2422,8 +2550,8 @@
     op: lte
     value: 48
   output: The haft of your {flag:weapon} knocks out the troll.
-- hyper_edge_id: tick_216
-  name: tick_216
+- hyper_edge_id: tick_295
+  name: tick_295
   priority: 35
   clique:
     verb: '@tick'
@@ -2445,8 +2573,8 @@
     op: lte
     value: 60
   output: The troll is knocked out!
-- hyper_edge_id: tick_217
-  name: tick_217
+- hyper_edge_id: tick_296
+  name: tick_296
   priority: 35
   clique:
     verb: '@tick'
@@ -2468,8 +2596,8 @@
     op: lte
     value: 20
   output: It's curtains for the troll as your {flag:weapon} removes his head.
-- hyper_edge_id: tick_218
-  name: tick_218
+- hyper_edge_id: tick_297
+  name: tick_297
   priority: 35
   clique:
     verb: '@tick'
@@ -2491,8 +2619,8 @@
     op: lte
     value: 40
   output: 'The fatal blow strikes the troll square in the heart: He dies.'
-- hyper_edge_id: tick_219
-  name: tick_219
+- hyper_edge_id: tick_298
+  name: tick_298
   priority: 35
   clique:
     verb: '@tick'
@@ -2514,8 +2642,8 @@
     op: lte
     value: 60
   output: The troll takes a fatal blow and slumps to the floor dead.
-- hyper_edge_id: tick_220
-  name: tick_220
+- hyper_edge_id: tick_299
+  name: tick_299
   priority: 35
   clique:
     verb: '@tick'
@@ -2537,8 +2665,8 @@
     op: lte
     value: 15
   output: The troll is struck on the arm; blood begins to trickle down.
-- hyper_edge_id: tick_221
-  name: tick_221
+- hyper_edge_id: tick_300
+  name: tick_300
   priority: 35
   clique:
     verb: '@tick'
@@ -2560,8 +2688,8 @@
     op: lte
     value: 30
   output: Your {flag:weapon} pinks the troll on the wrist, but it's not serious.
-- hyper_edge_id: tick_222
-  name: tick_222
+- hyper_edge_id: tick_301
+  name: tick_301
   priority: 35
   clique:
     verb: '@tick'
@@ -2583,8 +2711,8 @@
     op: lte
     value: 45
   output: Your stroke lands, but it was only the flat of the blade.
-- hyper_edge_id: tick_223
-  name: tick_223
+- hyper_edge_id: tick_302
+  name: tick_302
   priority: 35
   clique:
     verb: '@tick'
@@ -2606,8 +2734,8 @@
     op: lte
     value: 60
   output: The blow lands, making a shallow gash in the troll's arm!
-- hyper_edge_id: tick_224
-  name: tick_224
+- hyper_edge_id: tick_303
+  name: tick_303
   priority: 35
   clique:
     verb: '@tick'
@@ -2629,8 +2757,8 @@
     op: lte
     value: 15
   output: The troll receives a deep gash in his side.
-- hyper_edge_id: tick_225
-  name: tick_225
+- hyper_edge_id: tick_304
+  name: tick_304
   priority: 35
   clique:
     verb: '@tick'
@@ -2652,8 +2780,8 @@
     op: lte
     value: 30
   output: A savage blow on the thigh! The troll is stunned but can still fight!
-- hyper_edge_id: tick_226
-  name: tick_226
+- hyper_edge_id: tick_305
+  name: tick_305
   priority: 35
   clique:
     verb: '@tick'
@@ -2675,8 +2803,8 @@
     op: lte
     value: 45
   output: Slash! Your blow lands! That one hit an artery, it could be serious!
-- hyper_edge_id: tick_227
-  name: tick_227
+- hyper_edge_id: tick_306
+  name: tick_306
   priority: 35
   clique:
     verb: '@tick'
@@ -2698,8 +2826,8 @@
     op: lte
     value: 60
   output: Slash! Your stroke connects! This could be serious!
-- hyper_edge_id: tick_228
-  name: tick_228
+- hyper_edge_id: tick_307
+  name: tick_307
   priority: 35
   clique:
     verb: '@tick'
@@ -2721,8 +2849,8 @@
     op: lte
     value: 12
   output: The troll is staggered, and drops to his knees.
-- hyper_edge_id: tick_229
-  name: tick_229
+- hyper_edge_id: tick_308
+  name: tick_308
   priority: 35
   clique:
     verb: '@tick'
@@ -2744,8 +2872,8 @@
     op: lte
     value: 24
   output: The troll is momentarily disoriented and can't fight back.
-- hyper_edge_id: tick_230
-  name: tick_230
+- hyper_edge_id: tick_309
+  name: tick_309
   priority: 35
   clique:
     verb: '@tick'
@@ -2767,8 +2895,8 @@
     op: lte
     value: 36
   output: The force of your blow knocks the troll back, stunned.
-- hyper_edge_id: tick_231
-  name: tick_231
+- hyper_edge_id: tick_310
+  name: tick_310
   priority: 35
   clique:
     verb: '@tick'
@@ -2790,8 +2918,8 @@
     op: lte
     value: 48
   output: The troll is confused and can't fight back.
-- hyper_edge_id: tick_232
-  name: tick_232
+- hyper_edge_id: tick_311
+  name: tick_311
   priority: 35
   clique:
     verb: '@tick'
@@ -2813,8 +2941,8 @@
     op: lte
     value: 60
   output: The quickness of your thrust knocks the troll back, stunned.
-- hyper_edge_id: tick_233
-  name: tick_233
+- hyper_edge_id: tick_312
+  name: tick_312
   priority: 35
   clique:
     verb: '@tick'
@@ -2836,8 +2964,8 @@
     op: lte
     value: 30
   output: The troll's weapon is knocked to the floor, leaving him unarmed.
-- hyper_edge_id: tick_234
-  name: tick_234
+- hyper_edge_id: tick_313
+  name: tick_313
   priority: 35
   clique:
     verb: '@tick'
@@ -2859,8 +2987,8 @@
     op: lte
     value: 60
   output: The troll is disarmed by a subtle feint past his guard.
-- hyper_edge_id: tick_235
-  name: tick_235
+- hyper_edge_id: tick_314
+  name: tick_314
   priority: 34
   clique:
     verb: '@tick'
@@ -2879,8 +3007,8 @@
     entity: axe
     to_container: troll_room
   output: ''
-- hyper_edge_id: tick_236
-  name: tick_236
+- hyper_edge_id: tick_315
+  name: tick_315
   priority: 33
   clique:
     verb: '@tick'
@@ -2905,8 +3033,8 @@
     flag: stirring
     value: 0
   output: ''
-- hyper_edge_id: tick_237
-  name: tick_237
+- hyper_edge_id: tick_316
+  name: tick_316
   priority: 33
   clique:
     verb: '@tick'
@@ -2922,8 +3050,8 @@
     flag: troll_dizzy
     value: true
   output: ''
-- hyper_edge_id: tick_238
-  name: tick_238
+- hyper_edge_id: tick_317
+  name: tick_317
   priority: 33
   clique:
     verb: '@tick'
@@ -2939,8 +3067,8 @@
     entity: axe
     to_container: troll_room
   output: ''
-- hyper_edge_id: tick_239
-  name: tick_239
+- hyper_edge_id: tick_318
+  name: tick_318
   priority: 33
   clique:
     verb: '@tick'
@@ -2956,8 +3084,8 @@
     flag: troll_hurt
     value: true
   output: ''
-- hyper_edge_id: tick_240
-  name: tick_240
+- hyper_edge_id: tick_319
+  name: tick_319
   priority: 32
   clique:
     verb: '@tick'
@@ -2975,8 +3103,8 @@
     flag: troll_hurt
     value: true
   output: ''
-- hyper_edge_id: tick_241
-  name: tick_241
+- hyper_edge_id: tick_320
+  name: tick_320
   priority: 32
   clique:
     verb: '@tick'
@@ -2995,8 +3123,8 @@
     entity: axe
     to_container: troll_room
   output: ''
-- hyper_edge_id: tick_242
-  name: tick_242
+- hyper_edge_id: tick_321
+  name: tick_321
   priority: 31
   clique:
     verb: '@tick'
@@ -3022,8 +3150,8 @@
     value: false
   output: Almost as soon as the troll breathes his last breath, a cloud of sinister black fog envelops
     him, and when the fog lifts, the carcass has disappeared.
-- hyper_edge_id: tick_243
-  name: tick_243
+- hyper_edge_id: tick_322
+  name: tick_322
   priority: 30
   clique:
     verb: '@tick'
@@ -3041,8 +3169,8 @@
     flag: blow
     value: false
   output: ''
-- hyper_edge_id: tick_244
-  name: tick_244
+- hyper_edge_id: tick_323
+  name: tick_323
   priority: 31
   clique:
     verb: '@tick'
@@ -3056,8 +3184,8 @@
     flag: sworded
     value: true
   output: ''
-- hyper_edge_id: tick_245
-  name: tick_245
+- hyper_edge_id: tick_324
+  name: tick_324
   priority: 8
   clique:
     verb: '@tick'
@@ -3087,8 +3215,8 @@
     flag: busy
     value: false
   output: ''
-- hyper_edge_id: tick_246
-  name: tick_246
+- hyper_edge_id: tick_325
+  name: tick_325
   priority: 7
   clique:
     verb: '@tick'
@@ -3120,8 +3248,8 @@
     flag: stirring
     value: 9
   output: The troll stirs, quickly resuming a fighting stance.
-- hyper_edge_id: tick_247
-  name: tick_247
+- hyper_edge_id: tick_326
+  name: tick_326
   priority: 7
   clique:
     verb: '@tick'
@@ -3153,8 +3281,8 @@
     flag: stirring
     value: 9
   output: The troll stirs, quickly resuming a fighting stance.
-- hyper_edge_id: tick_248
-  name: tick_248
+- hyper_edge_id: tick_327
+  name: tick_327
   priority: 7
   clique:
     verb: '@tick'
@@ -3186,8 +3314,8 @@
     flag: stirring
     value: 9
   output: The troll stirs, quickly resuming a fighting stance.
-- hyper_edge_id: tick_249
-  name: tick_249
+- hyper_edge_id: tick_328
+  name: tick_328
   priority: 7
   clique:
     verb: '@tick'
@@ -3219,8 +3347,8 @@
     flag: stirring
     value: 9
   output: The troll stirs, quickly resuming a fighting stance.
-- hyper_edge_id: tick_250
-  name: tick_250
+- hyper_edge_id: tick_329
+  name: tick_329
   priority: 6
   clique:
     verb: '@tick'
@@ -3244,8 +3372,8 @@
     flag: stirring
     add: 1
   output: ''
-- hyper_edge_id: tick_251
-  name: tick_251
+- hyper_edge_id: tick_330
+  name: tick_330
   priority: 5
   clique:
     verb: '@tick'
@@ -3264,8 +3392,8 @@
     entity: axe
     to_container: troll
   output: ''
-- hyper_edge_id: tick_252
-  name: tick_252
+- hyper_edge_id: tick_331
+  name: tick_331
   priority: 4
   clique:
     verb: '@tick'
@@ -3293,8 +3421,8 @@
     flag: busy
     value: true
   output: ''
-- hyper_edge_id: tick_253
-  name: tick_253
+- hyper_edge_id: tick_332
+  name: tick_332
   priority: 5
   clique:
     verb: '@tick'
@@ -3327,8 +3455,8 @@
     flag: chance
     roll: 100
   output: ''
-- hyper_edge_id: tick_254
-  name: tick_254
+- hyper_edge_id: tick_333
+  name: tick_333
   priority: 3
   clique:
     verb: '@tick'
@@ -3367,8 +3495,8 @@
     value: true
   output: The troll, angered and humiliated, recovers his weapon. He appears to have an axe to grind with
     you.
-- hyper_edge_id: tick_255
-  name: tick_255
+- hyper_edge_id: tick_334
+  name: tick_334
   priority: 2
   clique:
     verb: '@tick'
@@ -3395,8 +3523,8 @@
     flag: busy
     value: true
   output: The troll, disarmed, cowers in terror, pleading for his life in the guttural tongue of the trolls.
-- hyper_edge_id: tick_256
-  name: tick_256
+- hyper_edge_id: tick_335
+  name: tick_335
   priority: 1
   clique:
     verb: '@tick'
@@ -3423,8 +3551,8 @@
     flag: weapon
     value: ''
   output: ''
-- hyper_edge_id: tick_257
-  name: tick_257
+- hyper_edge_id: tick_336
+  name: tick_336
   priority: 0
   clique:
     verb: '@tick'
@@ -3453,8 +3581,8 @@
     flag: busy
     value: true
   output: The troll slowly regains his feet.
-- hyper_edge_id: tick_258
-  name: tick_258
+- hyper_edge_id: tick_337
+  name: tick_337
   priority: -1
   clique:
     verb: '@tick'
@@ -3481,8 +3609,8 @@
     flag: weapon
     value: bloody axe
   output: ''
-- hyper_edge_id: tick_259
-  name: tick_259
+- hyper_edge_id: tick_338
+  name: tick_338
   priority: -2
   clique:
     verb: '@tick'
@@ -3509,8 +3637,8 @@
     flag: weapon
     value: nasty knife
   output: ''
-- hyper_edge_id: tick_260
-  name: tick_260
+- hyper_edge_id: tick_339
+  name: tick_339
   priority: -3
   clique:
     verb: '@tick'
@@ -3537,8 +3665,8 @@
     flag: weapon
     value: sword
   output: ''
-- hyper_edge_id: tick_261
-  name: tick_261
+- hyper_edge_id: tick_340
+  name: tick_340
   priority: -4
   clique:
     verb: '@tick'
@@ -3580,8 +3708,8 @@
     flag: wound
     value: 1
   output: ''
-- hyper_edge_id: tick_262
-  name: tick_262
+- hyper_edge_id: tick_341
+  name: tick_341
   priority: -4
   clique:
     verb: '@tick'
@@ -3623,8 +3751,8 @@
     flag: wound
     value: 6
   output: ''
-- hyper_edge_id: tick_263
-  name: tick_263
+- hyper_edge_id: tick_342
+  name: tick_342
   priority: -4
   clique:
     verb: '@tick'
@@ -3666,8 +3794,8 @@
     flag: wound
     value: 2
   output: ''
-- hyper_edge_id: tick_264
-  name: tick_264
+- hyper_edge_id: tick_343
+  name: tick_343
   priority: -4
   clique:
     verb: '@tick'
@@ -3709,8 +3837,8 @@
     flag: wound
     value: 3
   output: ''
-- hyper_edge_id: tick_265
-  name: tick_265
+- hyper_edge_id: tick_344
+  name: tick_344
   priority: -4
   clique:
     verb: '@tick'
@@ -3754,8 +3882,8 @@
     flag: wound
     value: 1
   output: ''
-- hyper_edge_id: tick_266
-  name: tick_266
+- hyper_edge_id: tick_345
+  name: tick_345
   priority: -4
   clique:
     verb: '@tick'
@@ -3799,8 +3927,8 @@
     flag: wound
     value: 6
   output: ''
-- hyper_edge_id: tick_267
-  name: tick_267
+- hyper_edge_id: tick_346
+  name: tick_346
   priority: -4
   clique:
     verb: '@tick'
@@ -3844,8 +3972,8 @@
     flag: wound
     value: 2
   output: ''
-- hyper_edge_id: tick_268
-  name: tick_268
+- hyper_edge_id: tick_347
+  name: tick_347
   priority: -4
   clique:
     verb: '@tick'
@@ -3889,8 +4017,8 @@
     flag: wound
     value: 3
   output: ''
-- hyper_edge_id: tick_269
-  name: tick_269
+- hyper_edge_id: tick_348
+  name: tick_348
   priority: -4
   clique:
     verb: '@tick'
@@ -3934,8 +4062,8 @@
     flag: wound
     value: 1
   output: ''
-- hyper_edge_id: tick_270
-  name: tick_270
+- hyper_edge_id: tick_349
+  name: tick_349
   priority: -4
   clique:
     verb: '@tick'
@@ -3979,8 +4107,8 @@
     flag: wound
     value: 6
   output: ''
-- hyper_edge_id: tick_271
-  name: tick_271
+- hyper_edge_id: tick_350
+  name: tick_350
   priority: -4
   clique:
     verb: '@tick'
@@ -4024,8 +4152,8 @@
     flag: wound
     value: 2
   output: ''
-- hyper_edge_id: tick_272
-  name: tick_272
+- hyper_edge_id: tick_351
+  name: tick_351
   priority: -4
   clique:
     verb: '@tick'
@@ -4069,8 +4197,8 @@
     flag: wound
     value: 3
   output: ''
-- hyper_edge_id: tick_273
-  name: tick_273
+- hyper_edge_id: tick_352
+  name: tick_352
   priority: -4
   clique:
     verb: '@tick'
@@ -4112,8 +4240,8 @@
     flag: wound
     value: 1
   output: ''
-- hyper_edge_id: tick_274
-  name: tick_274
+- hyper_edge_id: tick_353
+  name: tick_353
   priority: -4
   clique:
     verb: '@tick'
@@ -4155,8 +4283,8 @@
     flag: wound
     value: 6
   output: ''
-- hyper_edge_id: tick_275
-  name: tick_275
+- hyper_edge_id: tick_354
+  name: tick_354
   priority: -4
   clique:
     verb: '@tick'
@@ -4198,8 +4326,8 @@
     flag: wound
     value: 4
   output: ''
-- hyper_edge_id: tick_276
-  name: tick_276
+- hyper_edge_id: tick_355
+  name: tick_355
   priority: -4
   clique:
     verb: '@tick'
@@ -4243,8 +4371,8 @@
     flag: wound
     value: 1
   output: ''
-- hyper_edge_id: tick_277
-  name: tick_277
+- hyper_edge_id: tick_356
+  name: tick_356
   priority: -4
   clique:
     verb: '@tick'
@@ -4288,8 +4416,8 @@
     flag: wound
     value: 6
   output: ''
-- hyper_edge_id: tick_278
-  name: tick_278
+- hyper_edge_id: tick_357
+  name: tick_357
   priority: -4
   clique:
     verb: '@tick'
@@ -4333,8 +4461,8 @@
     flag: wound
     value: 4
   output: ''
-- hyper_edge_id: tick_279
-  name: tick_279
+- hyper_edge_id: tick_358
+  name: tick_358
   priority: -4
   clique:
     verb: '@tick'
@@ -4378,8 +4506,8 @@
     flag: wound
     value: 1
   output: ''
-- hyper_edge_id: tick_280
-  name: tick_280
+- hyper_edge_id: tick_359
+  name: tick_359
   priority: -4
   clique:
     verb: '@tick'
@@ -4423,8 +4551,8 @@
     flag: wound
     value: 6
   output: ''
-- hyper_edge_id: tick_281
-  name: tick_281
+- hyper_edge_id: tick_360
+  name: tick_360
   priority: -4
   clique:
     verb: '@tick'
@@ -4468,8 +4596,8 @@
     flag: wound
     value: 4
   output: ''
-- hyper_edge_id: tick_282
-  name: tick_282
+- hyper_edge_id: tick_361
+  name: tick_361
   priority: -4
   clique:
     verb: '@tick'
@@ -4513,8 +4641,8 @@
     flag: wound
     value: 2
   output: ''
-- hyper_edge_id: tick_283
-  name: tick_283
+- hyper_edge_id: tick_362
+  name: tick_362
   priority: -4
   clique:
     verb: '@tick'
@@ -4556,8 +4684,8 @@
     flag: wound
     value: 1
   output: ''
-- hyper_edge_id: tick_284
-  name: tick_284
+- hyper_edge_id: tick_363
+  name: tick_363
   priority: -4
   clique:
     verb: '@tick'
@@ -4599,8 +4727,8 @@
     flag: wound
     value: 6
   output: ''
-- hyper_edge_id: tick_285
-  name: tick_285
+- hyper_edge_id: tick_364
+  name: tick_364
   priority: -4
   clique:
     verb: '@tick'
@@ -4642,8 +4770,8 @@
     flag: wound
     value: 4
   output: ''
-- hyper_edge_id: tick_286
-  name: tick_286
+- hyper_edge_id: tick_365
+  name: tick_365
   priority: -4
   clique:
     verb: '@tick'
@@ -4687,8 +4815,8 @@
     flag: wound
     value: 1
   output: ''
-- hyper_edge_id: tick_287
-  name: tick_287
+- hyper_edge_id: tick_366
+  name: tick_366
   priority: -4
   clique:
     verb: '@tick'
@@ -4732,8 +4860,8 @@
     flag: wound
     value: 6
   output: ''
-- hyper_edge_id: tick_288
-  name: tick_288
+- hyper_edge_id: tick_367
+  name: tick_367
   priority: -4
   clique:
     verb: '@tick'
@@ -4777,8 +4905,8 @@
     flag: wound
     value: 4
   output: ''
-- hyper_edge_id: tick_289
-  name: tick_289
+- hyper_edge_id: tick_368
+  name: tick_368
   priority: -4
   clique:
     verb: '@tick'
@@ -4822,8 +4950,8 @@
     flag: wound
     value: 1
   output: ''
-- hyper_edge_id: tick_290
-  name: tick_290
+- hyper_edge_id: tick_369
+  name: tick_369
   priority: -4
   clique:
     verb: '@tick'
@@ -4867,8 +4995,8 @@
     flag: wound
     value: 6
   output: ''
-- hyper_edge_id: tick_291
-  name: tick_291
+- hyper_edge_id: tick_370
+  name: tick_370
   priority: -4
   clique:
     verb: '@tick'
@@ -4912,8 +5040,8 @@
     flag: wound
     value: 4
   output: ''
-- hyper_edge_id: tick_292
-  name: tick_292
+- hyper_edge_id: tick_371
+  name: tick_371
   priority: -4
   clique:
     verb: '@tick'
@@ -4957,8 +5085,8 @@
     flag: wound
     value: 5
   output: ''
-- hyper_edge_id: tick_293
-  name: tick_293
+- hyper_edge_id: tick_372
+  name: tick_372
   priority: -4
   clique:
     verb: '@tick'
@@ -5000,8 +5128,8 @@
     flag: wound
     value: 1
   output: ''
-- hyper_edge_id: tick_294
-  name: tick_294
+- hyper_edge_id: tick_373
+  name: tick_373
   priority: -4
   clique:
     verb: '@tick'
@@ -5043,8 +5171,8 @@
     flag: wound
     value: 6
   output: ''
-- hyper_edge_id: tick_295
-  name: tick_295
+- hyper_edge_id: tick_374
+  name: tick_374
   priority: -4
   clique:
     verb: '@tick'
@@ -5086,8 +5214,8 @@
     flag: wound
     value: 4
   output: ''
-- hyper_edge_id: tick_296
-  name: tick_296
+- hyper_edge_id: tick_375
+  name: tick_375
   priority: -4
   clique:
     verb: '@tick'
@@ -5131,8 +5259,8 @@
     flag: wound
     value: 1
   output: ''
-- hyper_edge_id: tick_297
-  name: tick_297
+- hyper_edge_id: tick_376
+  name: tick_376
   priority: -4
   clique:
     verb: '@tick'
@@ -5176,8 +5304,8 @@
     flag: wound
     value: 6
   output: ''
-- hyper_edge_id: tick_298
-  name: tick_298
+- hyper_edge_id: tick_377
+  name: tick_377
   priority: -4
   clique:
     verb: '@tick'
@@ -5221,8 +5349,8 @@
     flag: wound
     value: 4
   output: ''
-- hyper_edge_id: tick_299
-  name: tick_299
+- hyper_edge_id: tick_378
+  name: tick_378
   priority: -4
   clique:
     verb: '@tick'
@@ -5266,8 +5394,8 @@
     flag: wound
     value: 1
   output: ''
-- hyper_edge_id: tick_300
-  name: tick_300
+- hyper_edge_id: tick_379
+  name: tick_379
   priority: -4
   clique:
     verb: '@tick'
@@ -5311,8 +5439,8 @@
     flag: wound
     value: 6
   output: ''
-- hyper_edge_id: tick_301
-  name: tick_301
+- hyper_edge_id: tick_380
+  name: tick_380
   priority: -4
   clique:
     verb: '@tick'
@@ -5356,8 +5484,8 @@
     flag: wound
     value: 4
   output: ''
-- hyper_edge_id: tick_302
-  name: tick_302
+- hyper_edge_id: tick_381
+  name: tick_381
   priority: -12
   clique:
     verb: '@tick'
@@ -5369,8 +5497,8 @@
     flag: sworded
     value: false
   output: ''
-- hyper_edge_id: tick_303
-  name: tick_303
+- hyper_edge_id: tick_382
+  name: tick_382
   priority: -5
   clique:
     verb: '@tick'
@@ -5406,8 +5534,8 @@
     flag: wound
     value: 7
   output: ''
-- hyper_edge_id: tick_304
-  name: tick_304
+- hyper_edge_id: tick_383
+  name: tick_383
   priority: -6
   clique:
     verb: '@tick'
@@ -5439,8 +5567,8 @@
     op: lte
     value: 15
   output: The troll swings his axe, but it misses.
-- hyper_edge_id: tick_305
-  name: tick_305
+- hyper_edge_id: tick_384
+  name: tick_384
   priority: -6
   clique:
     verb: '@tick'
@@ -5472,8 +5600,8 @@
     op: lte
     value: 30
   output: The troll's axe barely misses your ear.
-- hyper_edge_id: tick_306
-  name: tick_306
+- hyper_edge_id: tick_385
+  name: tick_385
   priority: -6
   clique:
     verb: '@tick'
@@ -5505,8 +5633,8 @@
     op: lte
     value: 45
   output: The axe sweeps past as you jump aside.
-- hyper_edge_id: tick_307
-  name: tick_307
+- hyper_edge_id: tick_386
+  name: tick_386
   priority: -6
   clique:
     verb: '@tick'
@@ -5538,8 +5666,8 @@
     op: lte
     value: 60
   output: The axe crashes against the rock, throwing sparks!
-- hyper_edge_id: tick_308
-  name: tick_308
+- hyper_edge_id: tick_387
+  name: tick_387
   priority: -6
   clique:
     verb: '@tick'
@@ -5571,8 +5699,8 @@
     op: lte
     value: 60
   output: The flat of the troll's axe hits you delicately on the head, knocking you out.
-- hyper_edge_id: tick_309
-  name: tick_309
+- hyper_edge_id: tick_388
+  name: tick_388
   priority: -6
   clique:
     verb: '@tick'
@@ -5604,8 +5732,8 @@
     op: lte
     value: 20
   output: The troll neatly removes your head.
-- hyper_edge_id: tick_310
-  name: tick_310
+- hyper_edge_id: tick_389
+  name: tick_389
   priority: -6
   clique:
     verb: '@tick'
@@ -5637,8 +5765,8 @@
     op: lte
     value: 40
   output: The troll's axe stroke cleaves you from the nave to the chops.
-- hyper_edge_id: tick_311
-  name: tick_311
+- hyper_edge_id: tick_390
+  name: tick_390
   priority: -6
   clique:
     verb: '@tick'
@@ -5670,8 +5798,8 @@
     op: lte
     value: 60
   output: The troll's axe removes your head.
-- hyper_edge_id: tick_312
-  name: tick_312
+- hyper_edge_id: tick_391
+  name: tick_391
   priority: -6
   clique:
     verb: '@tick'
@@ -5703,8 +5831,8 @@
     op: lte
     value: 15
   output: The axe gets you right in the side. Ouch!
-- hyper_edge_id: tick_313
-  name: tick_313
+- hyper_edge_id: tick_392
+  name: tick_392
   priority: -6
   clique:
     verb: '@tick'
@@ -5736,8 +5864,8 @@
     op: lte
     value: 30
   output: The flat of the troll's axe skins across your forearm.
-- hyper_edge_id: tick_314
-  name: tick_314
+- hyper_edge_id: tick_393
+  name: tick_393
   priority: -6
   clique:
     verb: '@tick'
@@ -5769,8 +5897,8 @@
     op: lte
     value: 45
   output: The troll's swing almost knocks you over as you barely parry in time.
-- hyper_edge_id: tick_315
-  name: tick_315
+- hyper_edge_id: tick_394
+  name: tick_394
   priority: -6
   clique:
     verb: '@tick'
@@ -5802,8 +5930,8 @@
     op: lte
     value: 60
   output: The troll swings his axe, and it nicks your arm as you dodge.
-- hyper_edge_id: tick_316
-  name: tick_316
+- hyper_edge_id: tick_395
+  name: tick_395
   priority: -6
   clique:
     verb: '@tick'
@@ -5835,8 +5963,8 @@
     op: lte
     value: 20
   output: The troll charges, and his axe slashes you on your {flag:weapon} arm.
-- hyper_edge_id: tick_317
-  name: tick_317
+- hyper_edge_id: tick_396
+  name: tick_396
   priority: -6
   clique:
     verb: '@tick'
@@ -5868,8 +5996,8 @@
     op: lte
     value: 40
   output: An axe stroke makes a deep wound in your leg.
-- hyper_edge_id: tick_318
-  name: tick_318
+- hyper_edge_id: tick_397
+  name: tick_397
   priority: -6
   clique:
     verb: '@tick'
@@ -5901,8 +6029,8 @@
     op: lte
     value: 60
   output: The troll's axe swings down, gashing your shoulder.
-- hyper_edge_id: tick_319
-  name: tick_319
+- hyper_edge_id: tick_398
+  name: tick_398
   priority: -6
   clique:
     verb: '@tick'
@@ -5934,8 +6062,8 @@
     op: lte
     value: 15
   output: The troll hits you with a glancing blow, and you are momentarily stunned.
-- hyper_edge_id: tick_320
-  name: tick_320
+- hyper_edge_id: tick_399
+  name: tick_399
   priority: -6
   clique:
     verb: '@tick'
@@ -5967,8 +6095,8 @@
     op: lte
     value: 30
   output: The troll swings; the blade turns on your armor but crashes broadside into your head.
-- hyper_edge_id: tick_321
-  name: tick_321
+- hyper_edge_id: tick_400
+  name: tick_400
   priority: -6
   clique:
     verb: '@tick'
@@ -6000,8 +6128,8 @@
     op: lte
     value: 45
   output: You stagger back under a hail of axe strokes.
-- hyper_edge_id: tick_322
-  name: tick_322
+- hyper_edge_id: tick_401
+  name: tick_401
   priority: -6
   clique:
     verb: '@tick'
@@ -6033,8 +6161,8 @@
     op: lte
     value: 60
   output: The troll's mighty blow drops you to your knees.
-- hyper_edge_id: tick_323
-  name: tick_323
+- hyper_edge_id: tick_402
+  name: tick_402
   priority: -6
   clique:
     verb: '@tick'
@@ -6066,8 +6194,8 @@
     op: lte
     value: 20
   output: The axe hits your {flag:weapon} and knocks it spinning.
-- hyper_edge_id: tick_324
-  name: tick_324
+- hyper_edge_id: tick_403
+  name: tick_403
   priority: -6
   clique:
     verb: '@tick'
@@ -6099,8 +6227,8 @@
     op: lte
     value: 40
   output: The troll swings, you parry, but the force of his blow knocks your {flag:weapon} away.
-- hyper_edge_id: tick_325
-  name: tick_325
+- hyper_edge_id: tick_404
+  name: tick_404
   priority: -6
   clique:
     verb: '@tick'
@@ -6132,8 +6260,8 @@
     op: lte
     value: 60
   output: The axe knocks your {flag:weapon} out of your hand. It falls to the floor.
-- hyper_edge_id: tick_326
-  name: tick_326
+- hyper_edge_id: tick_405
+  name: tick_405
   priority: -7
   clique:
     verb: '@tick'
@@ -6154,8 +6282,8 @@
     component: max_weight
     add: -10
   output: ''
-- hyper_edge_id: tick_327
-  name: tick_327
+- hyper_edge_id: tick_406
+  name: tick_406
   priority: -7
   clique:
     verb: '@tick'
@@ -6176,8 +6304,8 @@
     component: max_weight
     add: -20
   output: ''
-- hyper_edge_id: tick_328
-  name: tick_328
+- hyper_edge_id: tick_407
+  name: tick_407
   priority: -7
   clique:
     verb: '@tick'
@@ -6191,8 +6319,8 @@
     flag: dizzy
     value: true
   output: ''
-- hyper_edge_id: tick_329
-  name: tick_329
+- hyper_edge_id: tick_408
+  name: tick_408
   priority: -7
   clique:
     verb: '@tick'
@@ -6216,8 +6344,8 @@
     flag: lost
     value: sword
   output: ''
-- hyper_edge_id: tick_330
-  name: tick_330
+- hyper_edge_id: tick_409
+  name: tick_409
   priority: -7
   clique:
     verb: '@tick'
@@ -6241,8 +6369,8 @@
     flag: lost
     value: nasty knife
   output: ''
-- hyper_edge_id: tick_331
-  name: tick_331
+- hyper_edge_id: tick_410
+  name: tick_410
   priority: -7
   clique:
     verb: '@tick'
@@ -6266,8 +6394,33 @@
     flag: lost
     value: bloody axe
   output: ''
-- hyper_edge_id: tick_332
-  name: tick_332
+- hyper_edge_id: tick_411
+  name: tick_411
+  priority: -7
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_compare
+    flag: wound
+    op: eq
+    value: 7
+  - type: flag_compare
+    flag: weapon
+    op: eq
+    value: rusty knife
+  - type: entity_in_room
+    entity: rusty_knife
+    room: player
+  operators:
+  - type: TRANSFER
+    entity: rusty_knife
+    to_container: troll_room
+  - type: FLAG
+    flag: lost
+    value: rusty knife
+  output: ''
+- hyper_edge_id: tick_412
+  name: tick_412
   priority: -8
   clique:
     verb: '@tick'
@@ -6282,8 +6435,8 @@
     flag: lost
     value: false
   output: Fortunately, you still have a sword.
-- hyper_edge_id: tick_333
-  name: tick_333
+- hyper_edge_id: tick_413
+  name: tick_413
   priority: -8
   clique:
     verb: '@tick'
@@ -6298,8 +6451,8 @@
     flag: lost
     value: false
   output: Fortunately, you still have a nasty knife.
-- hyper_edge_id: tick_334
-  name: tick_334
+- hyper_edge_id: tick_414
+  name: tick_414
   priority: -8
   clique:
     verb: '@tick'
@@ -6314,8 +6467,24 @@
     flag: lost
     value: false
   output: Fortunately, you still have a bloody axe.
-- hyper_edge_id: tick_335
-  name: tick_335
+- hyper_edge_id: tick_415
+  name: tick_415
+  priority: -8
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: lost
+  - type: entity_in_room
+    entity: rusty_knife
+    room: player
+  operators:
+  - type: FLAG
+    flag: lost
+    value: false
+  output: Fortunately, you still have a rusty knife.
+- hyper_edge_id: tick_416
+  name: tick_416
   priority: -9
   clique:
     verb: '@tick'
@@ -6329,8 +6498,8 @@
     flag: dying
     value: true
   output: It appears that that last blow was too much for you. I'm afraid you are dead.
-- hyper_edge_id: tick_336
-  name: tick_336
+- hyper_edge_id: tick_417
+  name: tick_417
   priority: -10
   clique:
     verb: '@tick'
@@ -6350,9 +6519,142 @@
     flag: dying
     value: true
   output: It appears that that last blow was too much for you. I'm afraid you are dead.
-- hyper_edge_id: tick_337
-  name: tick_337
+- hyper_edge_id: tick_418
+  name: tick_418
   priority: -11
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_compare
+    flag: wound
+    op: gte
+    value: 1
+  - type: flag_compare
+    flag: wounds
+    op: eq
+    value: 1
+  operators:
+  - type: FLAG
+    flag: heal
+    value: 31
+  output: ''
+- hyper_edge_id: tick_419
+  name: tick_419
+  priority: -11
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_compare
+    flag: wound
+    op: gte
+    value: 1
+  - type: flag_compare
+    flag: wounds
+    op: eq
+    value: 2
+  operators:
+  - type: FLAG
+    flag: heal
+    value: 61
+  output: ''
+- hyper_edge_id: tick_420
+  name: tick_420
+  priority: -11
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_compare
+    flag: wound
+    op: gte
+    value: 1
+  - type: flag_compare
+    flag: wounds
+    op: eq
+    value: 3
+  operators:
+  - type: FLAG
+    flag: heal
+    value: 91
+  output: ''
+- hyper_edge_id: tick_421
+  name: tick_421
+  priority: -11
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_compare
+    flag: wound
+    op: gte
+    value: 1
+  - type: flag_compare
+    flag: wounds
+    op: eq
+    value: 4
+  operators:
+  - type: FLAG
+    flag: heal
+    value: 121
+  output: ''
+- hyper_edge_id: tick_422
+  name: tick_422
+  priority: -11
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_compare
+    flag: wound
+    op: gte
+    value: 1
+  - type: flag_compare
+    flag: wounds
+    op: eq
+    value: 5
+  operators:
+  - type: FLAG
+    flag: heal
+    value: 151
+  output: ''
+- hyper_edge_id: tick_423
+  name: tick_423
+  priority: -11
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_compare
+    flag: wound
+    op: gte
+    value: 1
+  - type: flag_compare
+    flag: wounds
+    op: eq
+    value: 6
+  operators:
+  - type: FLAG
+    flag: heal
+    value: 181
+  output: ''
+- hyper_edge_id: tick_424
+  name: tick_424
+  priority: -11
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_compare
+    flag: wound
+    op: gte
+    value: 1
+  - type: flag_compare
+    flag: wounds
+    op: eq
+    value: 7
+  operators:
+  - type: FLAG
+    flag: heal
+    value: 211
+  output: ''
+- hyper_edge_id: tick_425
+  name: tick_425
+  priority: -12
   clique:
     verb: '@tick'
   when:
@@ -6367,12 +6669,9 @@
   - type: FLAG
     flag: lost
     value: false
-  - type: FLAG
-    flag: cure
-    value: 0
   output: ''
-- hyper_edge_id: tick_338
-  name: tick_338
+- hyper_edge_id: tick_426
+  name: tick_426
   priority: -12
   clique:
     verb: '@tick'
@@ -6391,8 +6690,8 @@
     entity: axe
     to_container: troll
   output: ''
-- hyper_edge_id: tick_339
-  name: tick_339
+- hyper_edge_id: tick_427
+  name: tick_427
   priority: -12
   clique:
     verb: '@tick'
@@ -6416,8 +6715,8 @@
     flag: stirring
     value: 0
   output: ''
-- hyper_edge_id: tick_340
-  name: tick_340
+- hyper_edge_id: tick_428
+  name: tick_428
   priority: -13
   clique:
     verb: '@tick'
@@ -6436,8 +6735,8 @@
     flag: troll_dizzy
     value: false
   output: ''
-- hyper_edge_id: tick_341
-  name: tick_341
+- hyper_edge_id: tick_429
+  name: tick_429
   priority: -14
   clique:
     verb: '@tick'
@@ -6448,23 +6747,24 @@
     value: 1
   operators:
   - type: FLAG
-    flag: cure
-    add: 1
+    flag: heal
+    add: -1
   output: ''
-- hyper_edge_id: tick_342
-  name: tick_342
+- hyper_edge_id: tick_430
+  name: tick_430
   priority: -15
   clique:
     verb: '@tick'
   when:
   - type: flag_compare
-    flag: cure
-    op: gte
-    value: 30
-  operators:
-  - type: FLAG
-    flag: cure
+    flag: wounds
+    op: eq
+    value: 1
+  - type: flag_compare
+    flag: heal
+    op: lte
     value: 0
+  operators:
   - type: FLAG
     flag: might
     add: 1
@@ -6476,8 +6776,1584 @@
     component: max_weight
     add: 10
   output: ''
-- hyper_edge_id: tick_343
-  name: tick_343
+- hyper_edge_id: tick_431
+  name: tick_431
+  priority: -15
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_compare
+    flag: wounds
+    op: eq
+    value: 2
+  - type: flag_compare
+    flag: heal
+    op: lte
+    value: 30
+  operators:
+  - type: FLAG
+    flag: might
+    add: 1
+  - type: FLAG
+    flag: wounds
+    add: -1
+  - type: TRANSFORM
+    entity: player
+    component: max_weight
+    add: 10
+  output: ''
+- hyper_edge_id: tick_432
+  name: tick_432
+  priority: -15
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_compare
+    flag: wounds
+    op: eq
+    value: 3
+  - type: flag_compare
+    flag: heal
+    op: lte
+    value: 60
+  operators:
+  - type: FLAG
+    flag: might
+    add: 1
+  - type: FLAG
+    flag: wounds
+    add: -1
+  - type: TRANSFORM
+    entity: player
+    component: max_weight
+    add: 10
+  output: ''
+- hyper_edge_id: tick_433
+  name: tick_433
+  priority: -15
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_compare
+    flag: wounds
+    op: eq
+    value: 4
+  - type: flag_compare
+    flag: heal
+    op: lte
+    value: 90
+  operators:
+  - type: FLAG
+    flag: might
+    add: 1
+  - type: FLAG
+    flag: wounds
+    add: -1
+  - type: TRANSFORM
+    entity: player
+    component: max_weight
+    add: 10
+  output: ''
+- hyper_edge_id: tick_434
+  name: tick_434
+  priority: -15
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_compare
+    flag: wounds
+    op: eq
+    value: 5
+  - type: flag_compare
+    flag: heal
+    op: lte
+    value: 120
+  operators:
+  - type: FLAG
+    flag: might
+    add: 1
+  - type: FLAG
+    flag: wounds
+    add: -1
+  - type: TRANSFORM
+    entity: player
+    component: max_weight
+    add: 10
+  output: ''
+- hyper_edge_id: tick_435
+  name: tick_435
+  priority: -15
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_compare
+    flag: wounds
+    op: eq
+    value: 6
+  - type: flag_compare
+    flag: heal
+    op: lte
+    value: 150
+  operators:
+  - type: FLAG
+    flag: might
+    add: 1
+  - type: FLAG
+    flag: wounds
+    add: -1
+  - type: TRANSFORM
+    entity: player
+    component: max_weight
+    add: 10
+  output: ''
+- hyper_edge_id: tick_436
+  name: tick_436
+  priority: -15
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_compare
+    flag: wounds
+    op: eq
+    value: 7
+  - type: flag_compare
+    flag: heal
+    op: lte
+    value: 180
+  operators:
+  - type: FLAG
+    flag: might
+    add: 1
+  - type: FLAG
+    flag: wounds
+    add: -1
+  - type: TRANSFORM
+    entity: player
+    component: max_weight
+    add: 10
+  output: ''
+- hyper_edge_id: diagnose_437
+  name: diagnose_437
+  priority: 0
+  clique:
+    subject: player
+    verb: diagnose
+    target: '@none'
+  when:
+  - type: flag_compare
+    flag: wounds
+    op: gte
+    value: 0
+  - type: flag_compare
+    flag: might
+    op: gte
+    value: -1
+  - type: flag_compare
+    flag: deaths
+    op: eq
+    value: 0
+  output: |-
+    You are in perfect health.
+    You can be killed by one more light wound.
+- hyper_edge_id: diagnose_438
+  name: diagnose_438
+  priority: 0
+  clique:
+    subject: player
+    verb: diagnose
+    target: '@none'
+  when:
+  - type: flag_compare
+    flag: wounds
+    op: gte
+    value: 0
+  - type: flag_compare
+    flag: might
+    op: gte
+    value: -1
+  - type: flag_compare
+    flag: deaths
+    op: eq
+    value: 1
+  output: |-
+    You are in perfect health.
+    You can be killed by one more light wound.
+    You have been killed once.
+- hyper_edge_id: diagnose_439
+  name: diagnose_439
+  priority: 0
+  clique:
+    subject: player
+    verb: diagnose
+    target: '@none'
+  when:
+  - type: flag_compare
+    flag: wounds
+    op: gte
+    value: 0
+  - type: flag_compare
+    flag: might
+    op: gte
+    value: -1
+  - type: flag_compare
+    flag: deaths
+    op: eq
+    value: 2
+  output: |-
+    You are in perfect health.
+    You can be killed by one more light wound.
+    You have been killed twice.
+- hyper_edge_id: diagnose_440
+  name: diagnose_440
+  priority: 1
+  clique:
+    subject: player
+    verb: diagnose
+    target: '@none'
+  when:
+  - type: flag_compare
+    flag: wounds
+    op: gte
+    value: 0
+  - type: flag_compare
+    flag: might
+    op: gte
+    value: 0
+  - type: flag_compare
+    flag: deaths
+    op: eq
+    value: 0
+  output: |-
+    You are in perfect health.
+    You can be killed by a serious wound.
+- hyper_edge_id: diagnose_441
+  name: diagnose_441
+  priority: 1
+  clique:
+    subject: player
+    verb: diagnose
+    target: '@none'
+  when:
+  - type: flag_compare
+    flag: wounds
+    op: gte
+    value: 0
+  - type: flag_compare
+    flag: might
+    op: gte
+    value: 0
+  - type: flag_compare
+    flag: deaths
+    op: eq
+    value: 1
+  output: |-
+    You are in perfect health.
+    You can be killed by a serious wound.
+    You have been killed once.
+- hyper_edge_id: diagnose_442
+  name: diagnose_442
+  priority: 1
+  clique:
+    subject: player
+    verb: diagnose
+    target: '@none'
+  when:
+  - type: flag_compare
+    flag: wounds
+    op: gte
+    value: 0
+  - type: flag_compare
+    flag: might
+    op: gte
+    value: 0
+  - type: flag_compare
+    flag: deaths
+    op: eq
+    value: 2
+  output: |-
+    You are in perfect health.
+    You can be killed by a serious wound.
+    You have been killed twice.
+- hyper_edge_id: diagnose_443
+  name: diagnose_443
+  priority: 2
+  clique:
+    subject: player
+    verb: diagnose
+    target: '@none'
+  when:
+  - type: flag_compare
+    flag: wounds
+    op: gte
+    value: 0
+  - type: flag_compare
+    flag: might
+    op: gte
+    value: 1
+  - type: flag_compare
+    flag: deaths
+    op: eq
+    value: 0
+  output: |-
+    You are in perfect health.
+    You can survive one serious wound.
+- hyper_edge_id: diagnose_444
+  name: diagnose_444
+  priority: 2
+  clique:
+    subject: player
+    verb: diagnose
+    target: '@none'
+  when:
+  - type: flag_compare
+    flag: wounds
+    op: gte
+    value: 0
+  - type: flag_compare
+    flag: might
+    op: gte
+    value: 1
+  - type: flag_compare
+    flag: deaths
+    op: eq
+    value: 1
+  output: |-
+    You are in perfect health.
+    You can survive one serious wound.
+    You have been killed once.
+- hyper_edge_id: diagnose_445
+  name: diagnose_445
+  priority: 2
+  clique:
+    subject: player
+    verb: diagnose
+    target: '@none'
+  when:
+  - type: flag_compare
+    flag: wounds
+    op: gte
+    value: 0
+  - type: flag_compare
+    flag: might
+    op: gte
+    value: 1
+  - type: flag_compare
+    flag: deaths
+    op: eq
+    value: 2
+  output: |-
+    You are in perfect health.
+    You can survive one serious wound.
+    You have been killed twice.
+- hyper_edge_id: diagnose_446
+  name: diagnose_446
+  priority: 3
+  clique:
+    subject: player
+    verb: diagnose
+    target: '@none'
+  when:
+  - type: flag_compare
+    flag: wounds
+    op: gte
+    value: 0
+  - type: flag_compare
+    flag: might
+    op: gte
+    value: 2
+  - type: flag_compare
+    flag: deaths
+    op: eq
+    value: 0
+  output: |-
+    You are in perfect health.
+    You can survive several wounds.
+- hyper_edge_id: diagnose_447
+  name: diagnose_447
+  priority: 3
+  clique:
+    subject: player
+    verb: diagnose
+    target: '@none'
+  when:
+  - type: flag_compare
+    flag: wounds
+    op: gte
+    value: 0
+  - type: flag_compare
+    flag: might
+    op: gte
+    value: 2
+  - type: flag_compare
+    flag: deaths
+    op: eq
+    value: 1
+  output: |-
+    You are in perfect health.
+    You can survive several wounds.
+    You have been killed once.
+- hyper_edge_id: diagnose_448
+  name: diagnose_448
+  priority: 3
+  clique:
+    subject: player
+    verb: diagnose
+    target: '@none'
+  when:
+  - type: flag_compare
+    flag: wounds
+    op: gte
+    value: 0
+  - type: flag_compare
+    flag: might
+    op: gte
+    value: 2
+  - type: flag_compare
+    flag: deaths
+    op: eq
+    value: 2
+  output: |-
+    You are in perfect health.
+    You can survive several wounds.
+    You have been killed twice.
+- hyper_edge_id: diagnose_449
+  name: diagnose_449
+  priority: 10
+  clique:
+    subject: player
+    verb: diagnose
+    target: '@none'
+  when:
+  - type: flag_compare
+    flag: wounds
+    op: gte
+    value: 1
+  - type: flag_compare
+    flag: might
+    op: gte
+    value: -1
+  - type: flag_compare
+    flag: deaths
+    op: eq
+    value: 0
+  output: |-
+    You have a light wound, which will be cured after {flag:heal} moves.
+    You can be killed by one more light wound.
+- hyper_edge_id: diagnose_450
+  name: diagnose_450
+  priority: 10
+  clique:
+    subject: player
+    verb: diagnose
+    target: '@none'
+  when:
+  - type: flag_compare
+    flag: wounds
+    op: gte
+    value: 1
+  - type: flag_compare
+    flag: might
+    op: gte
+    value: -1
+  - type: flag_compare
+    flag: deaths
+    op: eq
+    value: 1
+  output: |-
+    You have a light wound, which will be cured after {flag:heal} moves.
+    You can be killed by one more light wound.
+    You have been killed once.
+- hyper_edge_id: diagnose_451
+  name: diagnose_451
+  priority: 10
+  clique:
+    subject: player
+    verb: diagnose
+    target: '@none'
+  when:
+  - type: flag_compare
+    flag: wounds
+    op: gte
+    value: 1
+  - type: flag_compare
+    flag: might
+    op: gte
+    value: -1
+  - type: flag_compare
+    flag: deaths
+    op: eq
+    value: 2
+  output: |-
+    You have a light wound, which will be cured after {flag:heal} moves.
+    You can be killed by one more light wound.
+    You have been killed twice.
+- hyper_edge_id: diagnose_452
+  name: diagnose_452
+  priority: 11
+  clique:
+    subject: player
+    verb: diagnose
+    target: '@none'
+  when:
+  - type: flag_compare
+    flag: wounds
+    op: gte
+    value: 1
+  - type: flag_compare
+    flag: might
+    op: gte
+    value: 0
+  - type: flag_compare
+    flag: deaths
+    op: eq
+    value: 0
+  output: |-
+    You have a light wound, which will be cured after {flag:heal} moves.
+    You can be killed by a serious wound.
+- hyper_edge_id: diagnose_453
+  name: diagnose_453
+  priority: 11
+  clique:
+    subject: player
+    verb: diagnose
+    target: '@none'
+  when:
+  - type: flag_compare
+    flag: wounds
+    op: gte
+    value: 1
+  - type: flag_compare
+    flag: might
+    op: gte
+    value: 0
+  - type: flag_compare
+    flag: deaths
+    op: eq
+    value: 1
+  output: |-
+    You have a light wound, which will be cured after {flag:heal} moves.
+    You can be killed by a serious wound.
+    You have been killed once.
+- hyper_edge_id: diagnose_454
+  name: diagnose_454
+  priority: 11
+  clique:
+    subject: player
+    verb: diagnose
+    target: '@none'
+  when:
+  - type: flag_compare
+    flag: wounds
+    op: gte
+    value: 1
+  - type: flag_compare
+    flag: might
+    op: gte
+    value: 0
+  - type: flag_compare
+    flag: deaths
+    op: eq
+    value: 2
+  output: |-
+    You have a light wound, which will be cured after {flag:heal} moves.
+    You can be killed by a serious wound.
+    You have been killed twice.
+- hyper_edge_id: diagnose_455
+  name: diagnose_455
+  priority: 12
+  clique:
+    subject: player
+    verb: diagnose
+    target: '@none'
+  when:
+  - type: flag_compare
+    flag: wounds
+    op: gte
+    value: 1
+  - type: flag_compare
+    flag: might
+    op: gte
+    value: 1
+  - type: flag_compare
+    flag: deaths
+    op: eq
+    value: 0
+  output: |-
+    You have a light wound, which will be cured after {flag:heal} moves.
+    You can survive one serious wound.
+- hyper_edge_id: diagnose_456
+  name: diagnose_456
+  priority: 12
+  clique:
+    subject: player
+    verb: diagnose
+    target: '@none'
+  when:
+  - type: flag_compare
+    flag: wounds
+    op: gte
+    value: 1
+  - type: flag_compare
+    flag: might
+    op: gte
+    value: 1
+  - type: flag_compare
+    flag: deaths
+    op: eq
+    value: 1
+  output: |-
+    You have a light wound, which will be cured after {flag:heal} moves.
+    You can survive one serious wound.
+    You have been killed once.
+- hyper_edge_id: diagnose_457
+  name: diagnose_457
+  priority: 12
+  clique:
+    subject: player
+    verb: diagnose
+    target: '@none'
+  when:
+  - type: flag_compare
+    flag: wounds
+    op: gte
+    value: 1
+  - type: flag_compare
+    flag: might
+    op: gte
+    value: 1
+  - type: flag_compare
+    flag: deaths
+    op: eq
+    value: 2
+  output: |-
+    You have a light wound, which will be cured after {flag:heal} moves.
+    You can survive one serious wound.
+    You have been killed twice.
+- hyper_edge_id: diagnose_458
+  name: diagnose_458
+  priority: 13
+  clique:
+    subject: player
+    verb: diagnose
+    target: '@none'
+  when:
+  - type: flag_compare
+    flag: wounds
+    op: gte
+    value: 1
+  - type: flag_compare
+    flag: might
+    op: gte
+    value: 2
+  - type: flag_compare
+    flag: deaths
+    op: eq
+    value: 0
+  output: |-
+    You have a light wound, which will be cured after {flag:heal} moves.
+    You can survive several wounds.
+- hyper_edge_id: diagnose_459
+  name: diagnose_459
+  priority: 13
+  clique:
+    subject: player
+    verb: diagnose
+    target: '@none'
+  when:
+  - type: flag_compare
+    flag: wounds
+    op: gte
+    value: 1
+  - type: flag_compare
+    flag: might
+    op: gte
+    value: 2
+  - type: flag_compare
+    flag: deaths
+    op: eq
+    value: 1
+  output: |-
+    You have a light wound, which will be cured after {flag:heal} moves.
+    You can survive several wounds.
+    You have been killed once.
+- hyper_edge_id: diagnose_460
+  name: diagnose_460
+  priority: 13
+  clique:
+    subject: player
+    verb: diagnose
+    target: '@none'
+  when:
+  - type: flag_compare
+    flag: wounds
+    op: gte
+    value: 1
+  - type: flag_compare
+    flag: might
+    op: gte
+    value: 2
+  - type: flag_compare
+    flag: deaths
+    op: eq
+    value: 2
+  output: |-
+    You have a light wound, which will be cured after {flag:heal} moves.
+    You can survive several wounds.
+    You have been killed twice.
+- hyper_edge_id: diagnose_461
+  name: diagnose_461
+  priority: 20
+  clique:
+    subject: player
+    verb: diagnose
+    target: '@none'
+  when:
+  - type: flag_compare
+    flag: wounds
+    op: gte
+    value: 2
+  - type: flag_compare
+    flag: might
+    op: gte
+    value: -1
+  - type: flag_compare
+    flag: deaths
+    op: eq
+    value: 0
+  output: |-
+    You have a serious wound, which will be cured after {flag:heal} moves.
+    You can be killed by one more light wound.
+- hyper_edge_id: diagnose_462
+  name: diagnose_462
+  priority: 20
+  clique:
+    subject: player
+    verb: diagnose
+    target: '@none'
+  when:
+  - type: flag_compare
+    flag: wounds
+    op: gte
+    value: 2
+  - type: flag_compare
+    flag: might
+    op: gte
+    value: -1
+  - type: flag_compare
+    flag: deaths
+    op: eq
+    value: 1
+  output: |-
+    You have a serious wound, which will be cured after {flag:heal} moves.
+    You can be killed by one more light wound.
+    You have been killed once.
+- hyper_edge_id: diagnose_463
+  name: diagnose_463
+  priority: 20
+  clique:
+    subject: player
+    verb: diagnose
+    target: '@none'
+  when:
+  - type: flag_compare
+    flag: wounds
+    op: gte
+    value: 2
+  - type: flag_compare
+    flag: might
+    op: gte
+    value: -1
+  - type: flag_compare
+    flag: deaths
+    op: eq
+    value: 2
+  output: |-
+    You have a serious wound, which will be cured after {flag:heal} moves.
+    You can be killed by one more light wound.
+    You have been killed twice.
+- hyper_edge_id: diagnose_464
+  name: diagnose_464
+  priority: 21
+  clique:
+    subject: player
+    verb: diagnose
+    target: '@none'
+  when:
+  - type: flag_compare
+    flag: wounds
+    op: gte
+    value: 2
+  - type: flag_compare
+    flag: might
+    op: gte
+    value: 0
+  - type: flag_compare
+    flag: deaths
+    op: eq
+    value: 0
+  output: |-
+    You have a serious wound, which will be cured after {flag:heal} moves.
+    You can be killed by a serious wound.
+- hyper_edge_id: diagnose_465
+  name: diagnose_465
+  priority: 21
+  clique:
+    subject: player
+    verb: diagnose
+    target: '@none'
+  when:
+  - type: flag_compare
+    flag: wounds
+    op: gte
+    value: 2
+  - type: flag_compare
+    flag: might
+    op: gte
+    value: 0
+  - type: flag_compare
+    flag: deaths
+    op: eq
+    value: 1
+  output: |-
+    You have a serious wound, which will be cured after {flag:heal} moves.
+    You can be killed by a serious wound.
+    You have been killed once.
+- hyper_edge_id: diagnose_466
+  name: diagnose_466
+  priority: 21
+  clique:
+    subject: player
+    verb: diagnose
+    target: '@none'
+  when:
+  - type: flag_compare
+    flag: wounds
+    op: gte
+    value: 2
+  - type: flag_compare
+    flag: might
+    op: gte
+    value: 0
+  - type: flag_compare
+    flag: deaths
+    op: eq
+    value: 2
+  output: |-
+    You have a serious wound, which will be cured after {flag:heal} moves.
+    You can be killed by a serious wound.
+    You have been killed twice.
+- hyper_edge_id: diagnose_467
+  name: diagnose_467
+  priority: 22
+  clique:
+    subject: player
+    verb: diagnose
+    target: '@none'
+  when:
+  - type: flag_compare
+    flag: wounds
+    op: gte
+    value: 2
+  - type: flag_compare
+    flag: might
+    op: gte
+    value: 1
+  - type: flag_compare
+    flag: deaths
+    op: eq
+    value: 0
+  output: |-
+    You have a serious wound, which will be cured after {flag:heal} moves.
+    You can survive one serious wound.
+- hyper_edge_id: diagnose_468
+  name: diagnose_468
+  priority: 22
+  clique:
+    subject: player
+    verb: diagnose
+    target: '@none'
+  when:
+  - type: flag_compare
+    flag: wounds
+    op: gte
+    value: 2
+  - type: flag_compare
+    flag: might
+    op: gte
+    value: 1
+  - type: flag_compare
+    flag: deaths
+    op: eq
+    value: 1
+  output: |-
+    You have a serious wound, which will be cured after {flag:heal} moves.
+    You can survive one serious wound.
+    You have been killed once.
+- hyper_edge_id: diagnose_469
+  name: diagnose_469
+  priority: 22
+  clique:
+    subject: player
+    verb: diagnose
+    target: '@none'
+  when:
+  - type: flag_compare
+    flag: wounds
+    op: gte
+    value: 2
+  - type: flag_compare
+    flag: might
+    op: gte
+    value: 1
+  - type: flag_compare
+    flag: deaths
+    op: eq
+    value: 2
+  output: |-
+    You have a serious wound, which will be cured after {flag:heal} moves.
+    You can survive one serious wound.
+    You have been killed twice.
+- hyper_edge_id: diagnose_470
+  name: diagnose_470
+  priority: 23
+  clique:
+    subject: player
+    verb: diagnose
+    target: '@none'
+  when:
+  - type: flag_compare
+    flag: wounds
+    op: gte
+    value: 2
+  - type: flag_compare
+    flag: might
+    op: gte
+    value: 2
+  - type: flag_compare
+    flag: deaths
+    op: eq
+    value: 0
+  output: |-
+    You have a serious wound, which will be cured after {flag:heal} moves.
+    You can survive several wounds.
+- hyper_edge_id: diagnose_471
+  name: diagnose_471
+  priority: 23
+  clique:
+    subject: player
+    verb: diagnose
+    target: '@none'
+  when:
+  - type: flag_compare
+    flag: wounds
+    op: gte
+    value: 2
+  - type: flag_compare
+    flag: might
+    op: gte
+    value: 2
+  - type: flag_compare
+    flag: deaths
+    op: eq
+    value: 1
+  output: |-
+    You have a serious wound, which will be cured after {flag:heal} moves.
+    You can survive several wounds.
+    You have been killed once.
+- hyper_edge_id: diagnose_472
+  name: diagnose_472
+  priority: 23
+  clique:
+    subject: player
+    verb: diagnose
+    target: '@none'
+  when:
+  - type: flag_compare
+    flag: wounds
+    op: gte
+    value: 2
+  - type: flag_compare
+    flag: might
+    op: gte
+    value: 2
+  - type: flag_compare
+    flag: deaths
+    op: eq
+    value: 2
+  output: |-
+    You have a serious wound, which will be cured after {flag:heal} moves.
+    You can survive several wounds.
+    You have been killed twice.
+- hyper_edge_id: diagnose_473
+  name: diagnose_473
+  priority: 30
+  clique:
+    subject: player
+    verb: diagnose
+    target: '@none'
+  when:
+  - type: flag_compare
+    flag: wounds
+    op: gte
+    value: 3
+  - type: flag_compare
+    flag: might
+    op: gte
+    value: -1
+  - type: flag_compare
+    flag: deaths
+    op: eq
+    value: 0
+  output: |-
+    You have several wounds, which will be cured after {flag:heal} moves.
+    You can be killed by one more light wound.
+- hyper_edge_id: diagnose_474
+  name: diagnose_474
+  priority: 30
+  clique:
+    subject: player
+    verb: diagnose
+    target: '@none'
+  when:
+  - type: flag_compare
+    flag: wounds
+    op: gte
+    value: 3
+  - type: flag_compare
+    flag: might
+    op: gte
+    value: -1
+  - type: flag_compare
+    flag: deaths
+    op: eq
+    value: 1
+  output: |-
+    You have several wounds, which will be cured after {flag:heal} moves.
+    You can be killed by one more light wound.
+    You have been killed once.
+- hyper_edge_id: diagnose_475
+  name: diagnose_475
+  priority: 30
+  clique:
+    subject: player
+    verb: diagnose
+    target: '@none'
+  when:
+  - type: flag_compare
+    flag: wounds
+    op: gte
+    value: 3
+  - type: flag_compare
+    flag: might
+    op: gte
+    value: -1
+  - type: flag_compare
+    flag: deaths
+    op: eq
+    value: 2
+  output: |-
+    You have several wounds, which will be cured after {flag:heal} moves.
+    You can be killed by one more light wound.
+    You have been killed twice.
+- hyper_edge_id: diagnose_476
+  name: diagnose_476
+  priority: 31
+  clique:
+    subject: player
+    verb: diagnose
+    target: '@none'
+  when:
+  - type: flag_compare
+    flag: wounds
+    op: gte
+    value: 3
+  - type: flag_compare
+    flag: might
+    op: gte
+    value: 0
+  - type: flag_compare
+    flag: deaths
+    op: eq
+    value: 0
+  output: |-
+    You have several wounds, which will be cured after {flag:heal} moves.
+    You can be killed by a serious wound.
+- hyper_edge_id: diagnose_477
+  name: diagnose_477
+  priority: 31
+  clique:
+    subject: player
+    verb: diagnose
+    target: '@none'
+  when:
+  - type: flag_compare
+    flag: wounds
+    op: gte
+    value: 3
+  - type: flag_compare
+    flag: might
+    op: gte
+    value: 0
+  - type: flag_compare
+    flag: deaths
+    op: eq
+    value: 1
+  output: |-
+    You have several wounds, which will be cured after {flag:heal} moves.
+    You can be killed by a serious wound.
+    You have been killed once.
+- hyper_edge_id: diagnose_478
+  name: diagnose_478
+  priority: 31
+  clique:
+    subject: player
+    verb: diagnose
+    target: '@none'
+  when:
+  - type: flag_compare
+    flag: wounds
+    op: gte
+    value: 3
+  - type: flag_compare
+    flag: might
+    op: gte
+    value: 0
+  - type: flag_compare
+    flag: deaths
+    op: eq
+    value: 2
+  output: |-
+    You have several wounds, which will be cured after {flag:heal} moves.
+    You can be killed by a serious wound.
+    You have been killed twice.
+- hyper_edge_id: diagnose_479
+  name: diagnose_479
+  priority: 32
+  clique:
+    subject: player
+    verb: diagnose
+    target: '@none'
+  when:
+  - type: flag_compare
+    flag: wounds
+    op: gte
+    value: 3
+  - type: flag_compare
+    flag: might
+    op: gte
+    value: 1
+  - type: flag_compare
+    flag: deaths
+    op: eq
+    value: 0
+  output: |-
+    You have several wounds, which will be cured after {flag:heal} moves.
+    You can survive one serious wound.
+- hyper_edge_id: diagnose_480
+  name: diagnose_480
+  priority: 32
+  clique:
+    subject: player
+    verb: diagnose
+    target: '@none'
+  when:
+  - type: flag_compare
+    flag: wounds
+    op: gte
+    value: 3
+  - type: flag_compare
+    flag: might
+    op: gte
+    value: 1
+  - type: flag_compare
+    flag: deaths
+    op: eq
+    value: 1
+  output: |-
+    You have several wounds, which will be cured after {flag:heal} moves.
+    You can survive one serious wound.
+    You have been killed once.
+- hyper_edge_id: diagnose_481
+  name: diagnose_481
+  priority: 32
+  clique:
+    subject: player
+    verb: diagnose
+    target: '@none'
+  when:
+  - type: flag_compare
+    flag: wounds
+    op: gte
+    value: 3
+  - type: flag_compare
+    flag: might
+    op: gte
+    value: 1
+  - type: flag_compare
+    flag: deaths
+    op: eq
+    value: 2
+  output: |-
+    You have several wounds, which will be cured after {flag:heal} moves.
+    You can survive one serious wound.
+    You have been killed twice.
+- hyper_edge_id: diagnose_482
+  name: diagnose_482
+  priority: 33
+  clique:
+    subject: player
+    verb: diagnose
+    target: '@none'
+  when:
+  - type: flag_compare
+    flag: wounds
+    op: gte
+    value: 3
+  - type: flag_compare
+    flag: might
+    op: gte
+    value: 2
+  - type: flag_compare
+    flag: deaths
+    op: eq
+    value: 0
+  output: |-
+    You have several wounds, which will be cured after {flag:heal} moves.
+    You can survive several wounds.
+- hyper_edge_id: diagnose_483
+  name: diagnose_483
+  priority: 33
+  clique:
+    subject: player
+    verb: diagnose
+    target: '@none'
+  when:
+  - type: flag_compare
+    flag: wounds
+    op: gte
+    value: 3
+  - type: flag_compare
+    flag: might
+    op: gte
+    value: 2
+  - type: flag_compare
+    flag: deaths
+    op: eq
+    value: 1
+  output: |-
+    You have several wounds, which will be cured after {flag:heal} moves.
+    You can survive several wounds.
+    You have been killed once.
+- hyper_edge_id: diagnose_484
+  name: diagnose_484
+  priority: 33
+  clique:
+    subject: player
+    verb: diagnose
+    target: '@none'
+  when:
+  - type: flag_compare
+    flag: wounds
+    op: gte
+    value: 3
+  - type: flag_compare
+    flag: might
+    op: gte
+    value: 2
+  - type: flag_compare
+    flag: deaths
+    op: eq
+    value: 2
+  output: |-
+    You have several wounds, which will be cured after {flag:heal} moves.
+    You can survive several wounds.
+    You have been killed twice.
+- hyper_edge_id: diagnose_485
+  name: diagnose_485
+  priority: 40
+  clique:
+    subject: player
+    verb: diagnose
+    target: '@none'
+  when:
+  - type: flag_compare
+    flag: wounds
+    op: gte
+    value: 4
+  - type: flag_compare
+    flag: might
+    op: gte
+    value: -1
+  - type: flag_compare
+    flag: deaths
+    op: eq
+    value: 0
+  output: |-
+    You have serious wounds, which will be cured after {flag:heal} moves.
+    You can be killed by one more light wound.
+- hyper_edge_id: diagnose_486
+  name: diagnose_486
+  priority: 40
+  clique:
+    subject: player
+    verb: diagnose
+    target: '@none'
+  when:
+  - type: flag_compare
+    flag: wounds
+    op: gte
+    value: 4
+  - type: flag_compare
+    flag: might
+    op: gte
+    value: -1
+  - type: flag_compare
+    flag: deaths
+    op: eq
+    value: 1
+  output: |-
+    You have serious wounds, which will be cured after {flag:heal} moves.
+    You can be killed by one more light wound.
+    You have been killed once.
+- hyper_edge_id: diagnose_487
+  name: diagnose_487
+  priority: 40
+  clique:
+    subject: player
+    verb: diagnose
+    target: '@none'
+  when:
+  - type: flag_compare
+    flag: wounds
+    op: gte
+    value: 4
+  - type: flag_compare
+    flag: might
+    op: gte
+    value: -1
+  - type: flag_compare
+    flag: deaths
+    op: eq
+    value: 2
+  output: |-
+    You have serious wounds, which will be cured after {flag:heal} moves.
+    You can be killed by one more light wound.
+    You have been killed twice.
+- hyper_edge_id: diagnose_488
+  name: diagnose_488
+  priority: 41
+  clique:
+    subject: player
+    verb: diagnose
+    target: '@none'
+  when:
+  - type: flag_compare
+    flag: wounds
+    op: gte
+    value: 4
+  - type: flag_compare
+    flag: might
+    op: gte
+    value: 0
+  - type: flag_compare
+    flag: deaths
+    op: eq
+    value: 0
+  output: |-
+    You have serious wounds, which will be cured after {flag:heal} moves.
+    You can be killed by a serious wound.
+- hyper_edge_id: diagnose_489
+  name: diagnose_489
+  priority: 41
+  clique:
+    subject: player
+    verb: diagnose
+    target: '@none'
+  when:
+  - type: flag_compare
+    flag: wounds
+    op: gte
+    value: 4
+  - type: flag_compare
+    flag: might
+    op: gte
+    value: 0
+  - type: flag_compare
+    flag: deaths
+    op: eq
+    value: 1
+  output: |-
+    You have serious wounds, which will be cured after {flag:heal} moves.
+    You can be killed by a serious wound.
+    You have been killed once.
+- hyper_edge_id: diagnose_490
+  name: diagnose_490
+  priority: 41
+  clique:
+    subject: player
+    verb: diagnose
+    target: '@none'
+  when:
+  - type: flag_compare
+    flag: wounds
+    op: gte
+    value: 4
+  - type: flag_compare
+    flag: might
+    op: gte
+    value: 0
+  - type: flag_compare
+    flag: deaths
+    op: eq
+    value: 2
+  output: |-
+    You have serious wounds, which will be cured after {flag:heal} moves.
+    You can be killed by a serious wound.
+    You have been killed twice.
+- hyper_edge_id: diagnose_491
+  name: diagnose_491
+  priority: 42
+  clique:
+    subject: player
+    verb: diagnose
+    target: '@none'
+  when:
+  - type: flag_compare
+    flag: wounds
+    op: gte
+    value: 4
+  - type: flag_compare
+    flag: might
+    op: gte
+    value: 1
+  - type: flag_compare
+    flag: deaths
+    op: eq
+    value: 0
+  output: |-
+    You have serious wounds, which will be cured after {flag:heal} moves.
+    You can survive one serious wound.
+- hyper_edge_id: diagnose_492
+  name: diagnose_492
+  priority: 42
+  clique:
+    subject: player
+    verb: diagnose
+    target: '@none'
+  when:
+  - type: flag_compare
+    flag: wounds
+    op: gte
+    value: 4
+  - type: flag_compare
+    flag: might
+    op: gte
+    value: 1
+  - type: flag_compare
+    flag: deaths
+    op: eq
+    value: 1
+  output: |-
+    You have serious wounds, which will be cured after {flag:heal} moves.
+    You can survive one serious wound.
+    You have been killed once.
+- hyper_edge_id: diagnose_493
+  name: diagnose_493
+  priority: 42
+  clique:
+    subject: player
+    verb: diagnose
+    target: '@none'
+  when:
+  - type: flag_compare
+    flag: wounds
+    op: gte
+    value: 4
+  - type: flag_compare
+    flag: might
+    op: gte
+    value: 1
+  - type: flag_compare
+    flag: deaths
+    op: eq
+    value: 2
+  output: |-
+    You have serious wounds, which will be cured after {flag:heal} moves.
+    You can survive one serious wound.
+    You have been killed twice.
+- hyper_edge_id: diagnose_494
+  name: diagnose_494
+  priority: 43
+  clique:
+    subject: player
+    verb: diagnose
+    target: '@none'
+  when:
+  - type: flag_compare
+    flag: wounds
+    op: gte
+    value: 4
+  - type: flag_compare
+    flag: might
+    op: gte
+    value: 2
+  - type: flag_compare
+    flag: deaths
+    op: eq
+    value: 0
+  output: |-
+    You have serious wounds, which will be cured after {flag:heal} moves.
+    You can survive several wounds.
+- hyper_edge_id: diagnose_495
+  name: diagnose_495
+  priority: 43
+  clique:
+    subject: player
+    verb: diagnose
+    target: '@none'
+  when:
+  - type: flag_compare
+    flag: wounds
+    op: gte
+    value: 4
+  - type: flag_compare
+    flag: might
+    op: gte
+    value: 2
+  - type: flag_compare
+    flag: deaths
+    op: eq
+    value: 1
+  output: |-
+    You have serious wounds, which will be cured after {flag:heal} moves.
+    You can survive several wounds.
+    You have been killed once.
+- hyper_edge_id: diagnose_496
+  name: diagnose_496
+  priority: 43
+  clique:
+    subject: player
+    verb: diagnose
+    target: '@none'
+  when:
+  - type: flag_compare
+    flag: wounds
+    op: gte
+    value: 4
+  - type: flag_compare
+    flag: might
+    op: gte
+    value: 2
+  - type: flag_compare
+    flag: deaths
+    op: eq
+    value: 2
+  output: |-
+    You have serious wounds, which will be cured after {flag:heal} moves.
+    You can survive several wounds.
+    You have been killed twice.
+- hyper_edge_id: tick_497
+  name: tick_497
   priority: 78
   clique:
     verb: '@tick'
@@ -6498,8 +8374,8 @@
     flag: might
     add: 1
   output: ''
-- hyper_edge_id: tick_344
-  name: tick_344
+- hyper_edge_id: tick_498
+  name: tick_498
   priority: 78
   clique:
     verb: '@tick'
@@ -6520,8 +8396,8 @@
     flag: might
     add: -1
   output: ''
-- hyper_edge_id: tick_345
-  name: tick_345
+- hyper_edge_id: tick_499
+  name: tick_499
   priority: 78
   clique:
     verb: '@tick'
@@ -6542,8 +8418,8 @@
     flag: might
     add: 1
   output: ''
-- hyper_edge_id: tick_346
-  name: tick_346
+- hyper_edge_id: tick_500
+  name: tick_500
   priority: 78
   clique:
     verb: '@tick'
@@ -6564,8 +8440,8 @@
     flag: might
     add: -1
   output: ''
-- hyper_edge_id: tick_347
-  name: tick_347
+- hyper_edge_id: tick_501
+  name: tick_501
   priority: 78
   clique:
     verb: '@tick'
@@ -6586,8 +8462,8 @@
     flag: might
     add: 1
   output: ''
-- hyper_edge_id: tick_348
-  name: tick_348
+- hyper_edge_id: tick_502
+  name: tick_502
   priority: 78
   clique:
     verb: '@tick'
@@ -6608,8 +8484,8 @@
     flag: might
     add: -1
   output: ''
-- hyper_edge_id: tick_349
-  name: tick_349
+- hyper_edge_id: tick_503
+  name: tick_503
   priority: 78
   clique:
     verb: '@tick'
@@ -6630,8 +8506,8 @@
     flag: might
     add: 1
   output: ''
-- hyper_edge_id: tick_350
-  name: tick_350
+- hyper_edge_id: tick_504
+  name: tick_504
   priority: 78
   clique:
     verb: '@tick'
@@ -6652,8 +8528,8 @@
     flag: might
     add: -1
   output: ''
-- hyper_edge_id: tick_351
-  name: tick_351
+- hyper_edge_id: tick_505
+  name: tick_505
   priority: 78
   clique:
     verb: '@tick'
@@ -6674,8 +8550,8 @@
     flag: might
     add: 1
   output: ''
-- hyper_edge_id: tick_352
-  name: tick_352
+- hyper_edge_id: tick_506
+  name: tick_506
   priority: 78
   clique:
     verb: '@tick'
@@ -6696,8 +8572,8 @@
     flag: might
     add: -1
   output: ''
-- hyper_edge_id: tick_353
-  name: tick_353
+- hyper_edge_id: tick_507
+  name: tick_507
   priority: -20
   clique:
     verb: '@tick'
@@ -6715,8 +8591,8 @@
   output: You clearly are a suicidal maniac. We don't allow psychotics in the cave, since they may harm
     other adventurers. Your remains will be installed in the Land of the Living Dead, where your fellow
     adventurers may gloat over them.
-- hyper_edge_id: tick_354
-  name: tick_354
+- hyper_edge_id: tick_508
+  name: tick_508
   priority: -21
   clique:
     verb: '@tick'
@@ -6748,8 +8624,8 @@
     ****  You have died  ****
 
     Now, let's take a look here... Well, you probably deserve another chance. I can't quite fix you up completely, but you can't have everything.
-- hyper_edge_id: tick_355
-  name: tick_355
+- hyper_edge_id: tick_509
+  name: tick_509
   priority: -22
   clique:
     verb: '@tick'
@@ -6764,9 +8640,12 @@
   - type: FLAG
     flag: wounds
     value: 1
+  - type: FLAG
+    flag: heal
+    value: 30
   output: ''
-- hyper_edge_id: tick_356
-  name: tick_356
+- hyper_edge_id: tick_510
+  name: tick_510
   priority: -22
   clique:
     verb: '@tick'
@@ -6781,9 +8660,12 @@
   - type: FLAG
     flag: wounds
     value: 2
+  - type: FLAG
+    flag: heal
+    value: 60
   output: ''
-- hyper_edge_id: tick_357
-  name: tick_357
+- hyper_edge_id: tick_511
+  name: tick_511
   priority: -22
   clique:
     verb: '@tick'
@@ -6798,9 +8680,12 @@
   - type: FLAG
     flag: wounds
     value: 3
+  - type: FLAG
+    flag: heal
+    value: 90
   output: ''
-- hyper_edge_id: tick_358
-  name: tick_358
+- hyper_edge_id: tick_512
+  name: tick_512
   priority: -22
   clique:
     verb: '@tick'
@@ -6815,9 +8700,12 @@
   - type: FLAG
     flag: wounds
     value: 4
+  - type: FLAG
+    flag: heal
+    value: 120
   output: ''
-- hyper_edge_id: tick_359
-  name: tick_359
+- hyper_edge_id: tick_513
+  name: tick_513
   priority: -22
   clique:
     verb: '@tick'
@@ -6832,9 +8720,12 @@
   - type: FLAG
     flag: wounds
     value: 5
+  - type: FLAG
+    flag: heal
+    value: 150
   output: ''
-- hyper_edge_id: tick_360
-  name: tick_360
+- hyper_edge_id: tick_514
+  name: tick_514
   priority: -22
   clique:
     verb: '@tick'
@@ -6849,9 +8740,12 @@
   - type: FLAG
     flag: wounds
     value: 6
+  - type: FLAG
+    flag: heal
+    value: 180
   output: ''
-- hyper_edge_id: tick_361
-  name: tick_361
+- hyper_edge_id: tick_515
+  name: tick_515
   priority: -22
   clique:
     verb: '@tick'
@@ -6866,8 +8760,8 @@
     entity: lamp
     to_container: living_room
   output: ''
-- hyper_edge_id: tick_362
-  name: tick_362
+- hyper_edge_id: tick_516
+  name: tick_516
   priority: -22
   clique:
     verb: '@tick'
@@ -6879,8 +8773,8 @@
     flag: scatter
     value: 0
   output: ''
-- hyper_edge_id: tick_363
-  name: tick_363
+- hyper_edge_id: tick_517
+  name: tick_517
   priority: -23
   clique:
     verb: '@tick'
@@ -6895,8 +8789,8 @@
     entity: leaves
     to_container: west_of_house
   output: ''
-- hyper_edge_id: tick_364
-  name: tick_364
+- hyper_edge_id: tick_518
+  name: tick_518
   priority: -23
   clique:
     verb: '@tick'
@@ -6911,8 +8805,8 @@
     entity: nest
     to_container: forest_2
   output: ''
-- hyper_edge_id: tick_365
-  name: tick_365
+- hyper_edge_id: tick_519
+  name: tick_519
   priority: -23
   clique:
     verb: '@tick'
@@ -6927,8 +8821,8 @@
     entity: egg
     to_container: canyon_view
   output: ''
-- hyper_edge_id: tick_366
-  name: tick_366
+- hyper_edge_id: tick_520
+  name: tick_520
   priority: -23
   clique:
     verb: '@tick'
@@ -6943,8 +8837,8 @@
     entity: canary
     to_container: forest_1
   output: ''
-- hyper_edge_id: tick_367
-  name: tick_367
+- hyper_edge_id: tick_521
+  name: tick_521
   priority: -23
   clique:
     verb: '@tick'
@@ -6959,8 +8853,8 @@
     entity: broken_egg
     to_container: grating_clearing
   output: ''
-- hyper_edge_id: tick_368
-  name: tick_368
+- hyper_edge_id: tick_522
+  name: tick_522
   priority: -23
   clique:
     verb: '@tick'
@@ -6975,8 +8869,8 @@
     entity: broken_canary
     to_container: south_of_house
   output: ''
-- hyper_edge_id: tick_369
-  name: tick_369
+- hyper_edge_id: tick_523
+  name: tick_523
   priority: -23
   clique:
     verb: '@tick'
@@ -6991,8 +8885,8 @@
     entity: advertisement
     to_container: clearing
   output: ''
-- hyper_edge_id: tick_370
-  name: tick_370
+- hyper_edge_id: tick_524
+  name: tick_524
   priority: -23
   clique:
     verb: '@tick'
@@ -7007,8 +8901,8 @@
     entity: bottle
     to_container: east_of_house
   output: ''
-- hyper_edge_id: tick_371
-  name: tick_371
+- hyper_edge_id: tick_525
+  name: tick_525
   priority: -23
   clique:
     verb: '@tick'
@@ -7023,8 +8917,8 @@
     entity: water
     to_container: path
   output: ''
-- hyper_edge_id: tick_372
-  name: tick_372
+- hyper_edge_id: tick_526
+  name: tick_526
   priority: -23
   clique:
     verb: '@tick'
@@ -7039,8 +8933,8 @@
     entity: sandwich_bag
     to_container: north_of_house
   output: ''
-- hyper_edge_id: tick_373
-  name: tick_373
+- hyper_edge_id: tick_527
+  name: tick_527
   priority: -23
   clique:
     verb: '@tick'
@@ -7055,8 +8949,8 @@
     entity: lunch
     to_container: forest_3
   output: ''
-- hyper_edge_id: tick_374
-  name: tick_374
+- hyper_edge_id: tick_528
+  name: tick_528
   priority: -23
   clique:
     verb: '@tick'
@@ -7071,8 +8965,8 @@
     entity: garlic
     to_container: west_of_house
   output: ''
-- hyper_edge_id: tick_375
-  name: tick_375
+- hyper_edge_id: tick_529
+  name: tick_529
   priority: -23
   clique:
     verb: '@tick'
@@ -7087,8 +8981,8 @@
     entity: sword
     to_container: forest_2
   output: ''
-- hyper_edge_id: tick_376
-  name: tick_376
+- hyper_edge_id: tick_530
+  name: tick_530
   priority: -23
   clique:
     verb: '@tick'
@@ -7103,8 +8997,8 @@
     entity: knife
     to_container: canyon_view
   output: ''
-- hyper_edge_id: tick_377
-  name: tick_377
+- hyper_edge_id: tick_531
+  name: tick_531
   priority: -23
   clique:
     verb: '@tick'
@@ -7119,8 +9013,8 @@
     entity: rope
     to_container: forest_1
   output: ''
-- hyper_edge_id: tick_378
-  name: tick_378
+- hyper_edge_id: tick_532
+  name: tick_532
   priority: -23
   clique:
     verb: '@tick'
@@ -7135,8 +9029,88 @@
     entity: axe
     to_container: grating_clearing
   output: ''
-- hyper_edge_id: tick_379
-  name: tick_379
+- hyper_edge_id: tick_533
+  name: tick_533
+  priority: -23
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: reborn
+  - type: entity_in_room
+    entity: burned_out_lantern
+    room: player
+  operators:
+  - type: TRANSFER
+    entity: burned_out_lantern
+    to_container: south_of_house
+  output: ''
+- hyper_edge_id: tick_534
+  name: tick_534
+  priority: -23
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: reborn
+  - type: entity_in_room
+    entity: bag_of_coins
+    room: player
+  operators:
+  - type: TRANSFER
+    entity: bag_of_coins
+    to_container: clearing
+  output: ''
+- hyper_edge_id: tick_535
+  name: tick_535
+  priority: -23
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: reborn
+  - type: entity_in_room
+    entity: rusty_knife
+    room: player
+  operators:
+  - type: TRANSFER
+    entity: rusty_knife
+    to_container: east_of_house
+  output: ''
+- hyper_edge_id: tick_536
+  name: tick_536
+  priority: -23
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: reborn
+  - type: entity_in_room
+    entity: keys
+    room: player
+  operators:
+  - type: TRANSFER
+    entity: keys
+    to_container: path
+  output: ''
+- hyper_edge_id: tick_537
+  name: tick_537
+  priority: -23
+  clique:
+    verb: '@tick'
+  when:
+  - type: flag_is_set
+    flag: reborn
+  - type: entity_in_room
+    entity: chalice
+    room: player
+  operators:
+  - type: TRANSFER
+    entity: chalice
+    to_container: north_of_house
+  output: ''
+- hyper_edge_id: tick_538
+  name: tick_538
   priority: -24
   clique:
     verb: '@tick'
@@ -7154,17 +9128,14 @@
     flag: reborn
     value: false
   - type: FLAG
-    flag: glow_strong
-    value: false
-  - type: FLAG
-    flag: glow_faint
-    value: false
+    flag: glow
+    value: 0
   - type: FLAG
     flag: newborn
     value: true
   output: ''
-- hyper_edge_id: tick_380
-  name: tick_380
+- hyper_edge_id: tick_539
+  name: tick_539
   priority: -25
   clique:
     verb: '@tick'
@@ -7180,8 +9151,8 @@
     {description}{contents:@room}
     {contents:@fresh}
     {contents:@scene|newest}
-- hyper_edge_id: go_381
-  name: go_381
+- hyper_edge_id: go_540
+  name: go_540
   priority: 5
   clique:
     subject: player
@@ -7195,8 +9166,8 @@
     flag: groping
     value: true
   output: ''
-- hyper_edge_id: tick_382
-  name: tick_382
+- hyper_edge_id: tick_541
+  name: tick_541
   priority: 75
   clique:
     verb: '@tick'
@@ -7208,8 +9179,8 @@
     flag: grue
     roll: 100
   output: ''
-- hyper_edge_id: tick_383
-  name: tick_383
+- hyper_edge_id: tick_542
+  name: tick_542
   priority: 74
   clique:
     verb: '@tick'
@@ -7228,8 +9199,8 @@
     flag: dying
     value: true
   output: Oh, no! You have walked into the slavering fangs of a lurking grue!
-- hyper_edge_id: tick_384
-  name: tick_384
+- hyper_edge_id: tick_543
+  name: tick_543
   priority: 73
   clique:
     verb: '@tick'
@@ -7241,8 +9212,8 @@
     flag: groping
     value: false
   output: You can't go that way.
-- hyper_edge_id: tick_385
-  name: tick_385
+- hyper_edge_id: tick_544
+  name: tick_544
   priority: 72
   clique:
     verb: '@tick'
@@ -7266,8 +9237,8 @@
     flag: dying
     value: true
   output: Oh, no! A lurking grue slithered into the room and devoured you!
-- hyper_edge_id: tick_386
-  name: tick_386
+- hyper_edge_id: tick_545
+  name: tick_545
   priority: -30
   clique:
     verb: '@tick'
@@ -7279,8 +9250,8 @@
     flag: was_dark
     value: false
   output: ''
-- hyper_edge_id: tick_387
-  name: tick_387
+- hyper_edge_id: tick_546
+  name: tick_546
   priority: -31
   clique:
     verb: '@tick'
@@ -7292,8 +9263,8 @@
     flag: was_dark
     value: true
   output: ''
-- hyper_edge_id: scene_388
-  name: scene_388
+- hyper_edge_id: scene_547
+  name: scene_547
   priority: 12
   clique:
     subject: player
@@ -7303,8 +9274,8 @@
   - type: flag_is_set
     flag: troll_out
   output: An unconscious troll is sprawled on the floor. All passages out of the room are open.
-- hyper_edge_id: scene_389
-  name: scene_389
+- hyper_edge_id: scene_548
+  name: scene_548
   priority: 11
   clique:
     subject: player
@@ -7315,16 +9286,16 @@
     entity: axe
     room: troll
   output: A nasty-looking troll, brandishing a bloody axe, blocks all passages out of the room.
-- hyper_edge_id: scene_390
-  name: scene_390
+- hyper_edge_id: scene_549
+  name: scene_549
   priority: 10
   clique:
     subject: player
     verb: '@scene'
     target: troll
   output: A pathetically babbling troll is here.
-- hyper_edge_id: examine_391
-  name: examine_391
+- hyper_edge_id: examine_550
+  name: examine_550
   priority: 12
   clique:
     subject: player
@@ -7334,8 +9305,8 @@
   - type: flag_is_set
     flag: troll_out
   output: An unconscious troll is sprawled on the floor. All passages out of the room are open.
-- hyper_edge_id: examine_392
-  name: examine_392
+- hyper_edge_id: examine_551
+  name: examine_551
   priority: 11
   clique:
     subject: player
@@ -7346,16 +9317,16 @@
     entity: axe
     room: troll
   output: A nasty-looking troll, brandishing a bloody axe, blocks all passages out of the room.
-- hyper_edge_id: examine_393
-  name: examine_393
+- hyper_edge_id: examine_552
+  name: examine_552
   priority: 10
   clique:
     subject: player
     verb: examine
     target: troll
   output: A pathetically babbling troll is here.
-- hyper_edge_id: take_394
-  name: take_394
+- hyper_edge_id: take_553
+  name: take_553
   priority: 10
   clique:
     subject: player
@@ -7366,8 +9337,8 @@
     entity: axe
     room: troll
   output: The troll swings it out of your reach.
-- hyper_edge_id: take_395
-  name: take_395
+- hyper_edge_id: take_554
+  name: take_554
   priority: 10
   clique:
     subject: player
@@ -7383,40 +9354,40 @@
   - type: flag_is_not_set
     flag: troll_flag
   output: The bloody axe seems white-hot. You can't hold on to it.
-- hyper_edge_id: take_396
-  name: take_396
+- hyper_edge_id: take_555
+  name: take_555
   priority: 5
   clique:
     subject: player
     verb: take
     target: troll
   output: The troll spits in your face, grunting "Better luck next time" in a rather barbarous accent.
-- hyper_edge_id: move_397
-  name: move_397
+- hyper_edge_id: move_556
+  name: move_556
   priority: 5
   clique:
     subject: player
     verb: move
     target: troll
   output: The troll spits in your face, grunting "Better luck next time" in a rather barbarous accent.
-- hyper_edge_id: listen_398
-  name: listen_398
+- hyper_edge_id: listen_557
+  name: listen_557
   priority: 0
   clique:
     subject: player
     verb: listen
     target: troll
   output: Every so often the troll says something, probably uncomplimentary, in his guttural tongue.
-- hyper_edge_id: talk_399
-  name: talk_399
+- hyper_edge_id: talk_558
+  name: talk_558
   priority: 0
   clique:
     subject: player
     verb: talk
     target: troll
   output: The troll isn't much of a conversationalist.
-- hyper_edge_id: give_400
-  name: give_400
+- hyper_edge_id: give_559
+  name: give_559
   priority: 6
   clique:
     subject: player
@@ -7435,8 +9406,8 @@
     flag: troll_angry
     value: true
   output: The troll scratches his head in confusion, then takes the axe.
-- hyper_edge_id: give_401
-  name: give_401
+- hyper_edge_id: give_560
+  name: give_560
   priority: 3
   clique:
     subject: player
@@ -7453,8 +9424,8 @@
     to_container: null
   output: The troll, who is not overly proud, graciously accepts the gift and not having the most discriminating
     tastes, gleefully eats it.
-- hyper_edge_id: give_402
-  name: give_402
+- hyper_edge_id: give_561
+  name: give_561
   priority: 5
   clique:
     subject: player
@@ -7479,8 +9450,8 @@
     flag: how
     value: give
   output: ''
-- hyper_edge_id: tick_403
-  name: tick_403
+- hyper_edge_id: tick_562
+  name: tick_562
   priority: 29
   clique:
     verb: '@tick'
@@ -7515,8 +9486,8 @@
     value: false
   output: The troll, who is not overly proud, graciously accepts the gift and eats it hungrily. Poor troll,
     he dies from an internal hemorrhage and his carcass disappears in a sinister black fog.
-- hyper_edge_id: tick_404
-  name: tick_404
+- hyper_edge_id: tick_563
+  name: tick_563
   priority: 28
   clique:
     verb: '@tick'
@@ -7539,8 +9510,8 @@
   output: The troll, who is not overly proud, graciously accepts the gift and, being for the moment sated,
     throws it back. Fortunately, the troll has poor control, and the sword falls to the floor. He does
     not look pleased.
-- hyper_edge_id: give_405
-  name: give_405
+- hyper_edge_id: give_564
+  name: give_564
   priority: 5
   clique:
     subject: player
@@ -7565,8 +9536,8 @@
     flag: how
     value: give
   output: ''
-- hyper_edge_id: tick_406
-  name: tick_406
+- hyper_edge_id: tick_565
+  name: tick_565
   priority: 29
   clique:
     verb: '@tick'
@@ -7601,8 +9572,8 @@
     value: false
   output: The troll, who is not overly proud, graciously accepts the gift and eats it hungrily. Poor troll,
     he dies from an internal hemorrhage and his carcass disappears in a sinister black fog.
-- hyper_edge_id: tick_407
-  name: tick_407
+- hyper_edge_id: tick_566
+  name: tick_566
   priority: 28
   clique:
     verb: '@tick'
@@ -7625,8 +9596,8 @@
   output: The troll, who is not overly proud, graciously accepts the gift and, being for the moment sated,
     throws it back. Fortunately, the troll has poor control, and the nasty knife falls to the floor. He
     does not look pleased.
-- hyper_edge_id: give_408
-  name: give_408
+- hyper_edge_id: give_567
+  name: give_567
   priority: -1
   clique:
     subject: player
@@ -7634,8 +9605,8 @@
     target: '*'
     context: '*'
   output: You don't have the {name}.
-- hyper_edge_id: throw_409
-  name: throw_409
+- hyper_edge_id: throw_568
+  name: throw_568
   priority: 6
   clique:
     subject: player
@@ -7654,8 +9625,8 @@
     flag: troll_angry
     value: true
   output: The troll scratches his head in confusion, then takes the axe.
-- hyper_edge_id: throw_410
-  name: throw_410
+- hyper_edge_id: throw_569
+  name: throw_569
   priority: 3
   clique:
     subject: player
@@ -7672,8 +9643,8 @@
     to_container: null
   output: The troll, who is remarkably coordinated, catches the {name} and not having the most discriminating
     tastes, gleefully eats it.
-- hyper_edge_id: throw_411
-  name: throw_411
+- hyper_edge_id: throw_570
+  name: throw_570
   priority: 5
   clique:
     subject: player
@@ -7698,8 +9669,8 @@
     flag: how
     value: throw
   output: ''
-- hyper_edge_id: tick_412
-  name: tick_412
+- hyper_edge_id: tick_571
+  name: tick_571
   priority: 29
   clique:
     verb: '@tick'
@@ -7734,8 +9705,8 @@
     value: false
   output: The troll, who is remarkably coordinated, catches the sword and eats it hungrily. Poor troll,
     he dies from an internal hemorrhage and his carcass disappears in a sinister black fog.
-- hyper_edge_id: tick_413
-  name: tick_413
+- hyper_edge_id: tick_572
+  name: tick_572
   priority: 28
   clique:
     verb: '@tick'
@@ -7758,8 +9729,8 @@
   output: The troll, who is remarkably coordinated, catches the sword and, being for the moment sated,
     throws it back. Fortunately, the troll has poor control, and the sword falls to the floor. He does
     not look pleased.
-- hyper_edge_id: throw_414
-  name: throw_414
+- hyper_edge_id: throw_573
+  name: throw_573
   priority: 5
   clique:
     subject: player
@@ -7784,8 +9755,8 @@
     flag: how
     value: throw
   output: ''
-- hyper_edge_id: tick_415
-  name: tick_415
+- hyper_edge_id: tick_574
+  name: tick_574
   priority: 29
   clique:
     verb: '@tick'
@@ -7820,8 +9791,8 @@
     value: false
   output: The troll, who is remarkably coordinated, catches the nasty knife and eats it hungrily. Poor
     troll, he dies from an internal hemorrhage and his carcass disappears in a sinister black fog.
-- hyper_edge_id: tick_416
-  name: tick_416
+- hyper_edge_id: tick_575
+  name: tick_575
   priority: 28
   clique:
     verb: '@tick'
@@ -7844,8 +9815,8 @@
   output: The troll, who is remarkably coordinated, catches the nasty knife and, being for the moment
     sated, throws it back. Fortunately, the troll has poor control, and the nasty knife falls to the floor.
     He does not look pleased.
-- hyper_edge_id: throw_417
-  name: throw_417
+- hyper_edge_id: throw_576
+  name: throw_576
   priority: -1
   clique:
     subject: player
@@ -7853,11 +9824,457 @@
     target: '*'
     context: '*'
   output: You don't have the {name}.
-- hyper_edge_id: hello_418
-  name: hello_418
+- hyper_edge_id: hello_577
+  name: hello_577
   priority: 0
   clique:
     subject: player
     verb: hello
     target: '@none'
+  when:
+  - type: flag_compare
+    flag: quip
+    op: lte
+    value: 15
+  output: Hello.
+- hyper_edge_id: hello_578
+  name: hello_578
+  priority: 0
+  clique:
+    subject: player
+    verb: hello
+    target: '@none'
+  when:
+  - type: flag_compare
+    flag: quip
+    op: gt
+    value: 15
+  - type: flag_compare
+    flag: quip
+    op: lte
+    value: 30
+  output: Good day.
+- hyper_edge_id: hello_579
+  name: hello_579
+  priority: 0
+  clique:
+    subject: player
+    verb: hello
+    target: '@none'
+  when:
+  - type: flag_compare
+    flag: quip
+    op: gt
+    value: 30
+  - type: flag_compare
+    flag: quip
+    op: lte
+    value: 45
+  output: Nice weather we've been having lately.
+- hyper_edge_id: hello_580
+  name: hello_580
+  priority: 0
+  clique:
+    subject: player
+    verb: hello
+    target: '@none'
+  when:
+  - type: flag_compare
+    flag: quip
+    op: gt
+    value: 45
   output: Goodbye.
+- hyper_edge_id: give_581
+  name: give_581
+  priority: 9
+  clique:
+    subject: player
+    verb: give
+    target: '@absent'
+  output: You don't have that!
+  time_passes: false
+- hyper_edge_id: drop_582
+  name: drop_582
+  priority: 9
+  clique:
+    subject: player
+    verb: drop
+    target: '@absent'
+  output: You don't have that!
+  time_passes: false
+- hyper_edge_id: throw_583
+  name: throw_583
+  priority: 9
+  clique:
+    subject: player
+    verb: throw
+    target: '@absent'
+  output: You don't have that!
+  time_passes: false
+- hyper_edge_id: put_584
+  name: put_584
+  priority: 9
+  clique:
+    subject: player
+    verb: put
+    target: '@absent'
+  output: You don't have that!
+  time_passes: false
+- hyper_edge_id: hello_585
+  name: hello_585
+  priority: -1
+  clique:
+    subject: player
+    verb: hello
+    target: '*'
+  output: It's a well known fact that only schizophrenics say "Hello" to a {name}.
+- hyper_edge_id: hello_586
+  name: hello_586
+  priority: 0
+  clique:
+    subject: player
+    verb: hello
+    target: troll
+  output: The {name} bows his head to you in greeting.
+- hyper_edge_id: hello_587
+  name: hello_587
+  priority: 0
+  clique:
+    subject: player
+    verb: hello
+    target: cyclops
+  output: The {name} bows his head to you in greeting.
+- hyper_edge_id: jump_588
+  name: jump_588
+  priority: 0
+  clique:
+    subject: player
+    verb: jump
+    target: '@none'
+  when:
+  - type: flag_compare
+    flag: quip
+    op: lte
+    value: 15
+  output: Very good. Now you can go to the second grade.
+- hyper_edge_id: jump_589
+  name: jump_589
+  priority: 0
+  clique:
+    subject: player
+    verb: jump
+    target: '@none'
+  when:
+  - type: flag_compare
+    flag: quip
+    op: gt
+    value: 15
+  - type: flag_compare
+    flag: quip
+    op: lte
+    value: 30
+  output: Are you enjoying yourself?
+- hyper_edge_id: jump_590
+  name: jump_590
+  priority: 0
+  clique:
+    subject: player
+    verb: jump
+    target: '@none'
+  when:
+  - type: flag_compare
+    flag: quip
+    op: gt
+    value: 30
+  - type: flag_compare
+    flag: quip
+    op: lte
+    value: 45
+  output: Wheeeeeeeeee!!!!!
+- hyper_edge_id: jump_591
+  name: jump_591
+  priority: 0
+  clique:
+    subject: player
+    verb: jump
+    target: '@none'
+  when:
+  - type: flag_compare
+    flag: quip
+    op: gt
+    value: 45
+  output: Do you expect me to applaud?
+- hyper_edge_id: kick_592
+  name: kick_592
+  priority: -1
+  clique:
+    subject: player
+    verb: kick
+    target: '*'
+  when:
+  - type: flag_compare
+    flag: quip
+    op: lte
+    value: 20
+  output: Kicking the {name} doesn't seem to work.
+- hyper_edge_id: kick_593
+  name: kick_593
+  priority: -1
+  clique:
+    subject: player
+    verb: kick
+    target: '*'
+  when:
+  - type: flag_compare
+    flag: quip
+    op: gt
+    value: 20
+  - type: flag_compare
+    flag: quip
+    op: lte
+    value: 40
+  output: Kicking the {name} isn't notably helpful.
+- hyper_edge_id: kick_594
+  name: kick_594
+  priority: -1
+  clique:
+    subject: player
+    verb: kick
+    target: '*'
+  when:
+  - type: flag_compare
+    flag: quip
+    op: gt
+    value: 40
+  output: Kicking the {name} has no effect.
+- hyper_edge_id: push_595
+  name: push_595
+  priority: -1
+  clique:
+    subject: player
+    verb: push
+    target: '*'
+  when:
+  - type: flag_compare
+    flag: quip
+    op: lte
+    value: 20
+  output: Pushing the {name} doesn't seem to work.
+- hyper_edge_id: push_596
+  name: push_596
+  priority: -1
+  clique:
+    subject: player
+    verb: push
+    target: '*'
+  when:
+  - type: flag_compare
+    flag: quip
+    op: gt
+    value: 20
+  - type: flag_compare
+    flag: quip
+    op: lte
+    value: 40
+  output: Pushing the {name} isn't notably helpful.
+- hyper_edge_id: push_597
+  name: push_597
+  priority: -1
+  clique:
+    subject: player
+    verb: push
+    target: '*'
+  when:
+  - type: flag_compare
+    flag: quip
+    op: gt
+    value: 40
+  output: Pushing the {name} has no effect.
+- hyper_edge_id: rub_598
+  name: rub_598
+  priority: -1
+  clique:
+    subject: player
+    verb: rub
+    target: '*'
+  when:
+  - type: flag_compare
+    flag: quip
+    op: lte
+    value: 20
+  output: Fiddling with the {name} doesn't seem to work.
+- hyper_edge_id: rub_599
+  name: rub_599
+  priority: -1
+  clique:
+    subject: player
+    verb: rub
+    target: '*'
+  when:
+  - type: flag_compare
+    flag: quip
+    op: gt
+    value: 20
+  - type: flag_compare
+    flag: quip
+    op: lte
+    value: 40
+  output: Fiddling with the {name} isn't notably helpful.
+- hyper_edge_id: rub_600
+  name: rub_600
+  priority: -1
+  clique:
+    subject: player
+    verb: rub
+    target: '*'
+  when:
+  - type: flag_compare
+    flag: quip
+    op: gt
+    value: 40
+  output: Fiddling with the {name} has no effect.
+- hyper_edge_id: wave_601
+  name: wave_601
+  priority: -1
+  clique:
+    subject: player
+    verb: wave
+    target: '*'
+  when:
+  - type: flag_compare
+    flag: quip
+    op: lte
+    value: 20
+  output: Waving the {name} doesn't seem to work.
+- hyper_edge_id: wave_602
+  name: wave_602
+  priority: -1
+  clique:
+    subject: player
+    verb: wave
+    target: '*'
+  when:
+  - type: flag_compare
+    flag: quip
+    op: gt
+    value: 20
+  - type: flag_compare
+    flag: quip
+    op: lte
+    value: 40
+  output: Waving the {name} isn't notably helpful.
+- hyper_edge_id: wave_603
+  name: wave_603
+  priority: -1
+  clique:
+    subject: player
+    verb: wave
+    target: '*'
+  when:
+  - type: flag_compare
+    flag: quip
+    op: gt
+    value: 40
+  output: Waving the {name} has no effect.
+- hyper_edge_id: raise_604
+  name: raise_604
+  priority: -1
+  clique:
+    subject: player
+    verb: raise
+    target: '*'
+  when:
+  - type: flag_compare
+    flag: quip
+    op: lte
+    value: 20
+  output: Playing in this way with the {name} doesn't seem to work.
+- hyper_edge_id: raise_605
+  name: raise_605
+  priority: -1
+  clique:
+    subject: player
+    verb: raise
+    target: '*'
+  when:
+  - type: flag_compare
+    flag: quip
+    op: gt
+    value: 20
+  - type: flag_compare
+    flag: quip
+    op: lte
+    value: 40
+  output: Playing in this way with the {name} isn't notably helpful.
+- hyper_edge_id: raise_606
+  name: raise_606
+  priority: -1
+  clique:
+    subject: player
+    verb: raise
+    target: '*'
+  when:
+  - type: flag_compare
+    flag: quip
+    op: gt
+    value: 40
+  output: Playing in this way with the {name} has no effect.
+- hyper_edge_id: lower_607
+  name: lower_607
+  priority: -1
+  clique:
+    subject: player
+    verb: lower
+    target: '*'
+  when:
+  - type: flag_compare
+    flag: quip
+    op: lte
+    value: 20
+  output: Playing in this way with the {name} doesn't seem to work.
+- hyper_edge_id: lower_608
+  name: lower_608
+  priority: -1
+  clique:
+    subject: player
+    verb: lower
+    target: '*'
+  when:
+  - type: flag_compare
+    flag: quip
+    op: gt
+    value: 20
+  - type: flag_compare
+    flag: quip
+    op: lte
+    value: 40
+  output: Playing in this way with the {name} isn't notably helpful.
+- hyper_edge_id: lower_609
+  name: lower_609
+  priority: -1
+  clique:
+    subject: player
+    verb: lower
+    target: '*'
+  when:
+  - type: flag_compare
+    flag: quip
+    op: gt
+    value: 40
+  output: Playing in this way with the {name} has no effect.
+- hyper_edge_id: listen_610
+  name: listen_610
+  priority: -1
+  clique:
+    subject: player
+    verb: listen
+    target: '*'
+  output: The {name} makes no sound.
+- hyper_edge_id: smell_611
+  name: smell_611
+  priority: -1
+  clique:
+    subject: player
+    verb: smell
+    target: '*'
+  output: It smells like a {name}.

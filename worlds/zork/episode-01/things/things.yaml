@@ -193,7 +193,7 @@
     portable: false
     hidden: true
     fresh: false
-    reach_inside: false
+    reach_inside: true
     opens: true
   spatial_anchor: living_room
 - entity_id: sword
@@ -309,6 +309,93 @@
     fresh: false
     weight: 25
   spatial_anchor: troll
+- entity_id: cyclops
+  type: thing
+  name: cyclops
+  components:
+    aliases:
+    - hungry giant cyclops monster eye
+    takeable: false
+    here: There is a cyclops here.
+    portable: false
+    hidden: true
+    fresh: false
+  spatial_anchor: cyclops_room
+- entity_id: bones
+  type: thing
+  name: skeleton
+  components:
+    aliases:
+    - bones skeleton body
+    takeable: false
+    here: There is a skeleton here.
+    portable: false
+    hidden: true
+    fresh: false
+  spatial_anchor: maze_5
+- entity_id: burned_out_lantern
+  type: thing
+  name: burned-out lantern
+  components:
+    aliases:
+    - rusty burned dead useless lantern lamp
+    takeable: true
+    here: There is a burned-out lantern here.
+    first: The deceased adventurer's useless lantern is here.
+    fresh: true
+    weight: 20
+    position: 2
+  spatial_anchor: maze_5
+- entity_id: bag_of_coins
+  type: thing
+  name: leather bag of coins
+  components:
+    aliases:
+    - old leather bag coins treasure
+    takeable: true
+    here: An old leather bag, bulging with coins, is here.
+    fresh: false
+    weight: 15
+    position: 4
+  spatial_anchor: maze_5
+- entity_id: rusty_knife
+  type: thing
+  name: rusty knife
+  components:
+    aliases:
+    - rusty knives knife
+    takeable: true
+    here: There is a rusty knife here.
+    first: Beside the skeleton is a rusty knife.
+    fresh: true
+    weight: 20
+    position: 1
+  spatial_anchor: maze_5
+- entity_id: keys
+  type: thing
+  name: skeleton key
+  components:
+    aliases:
+    - skeleton key
+    takeable: true
+    here: There is a skeleton key here.
+    fresh: false
+    weight: 10
+    position: 3
+  spatial_anchor: maze_5
+- entity_id: chalice
+  type: thing
+  name: chalice
+  components:
+    aliases:
+    - silver engravings chalice cup silver treasure
+    takeable: true
+    here: There is a silver chalice, intricately engraved, here.
+    fresh: false
+    weight: 10
+    reach_inside: false
+    opens: true
+  spatial_anchor: treasure_room
 - entity_id: trap_door_below
   type: thing
   name: trap door
@@ -416,4 +503,4 @@
     portable: false
     hidden: true
     fresh: false
-  spatial_anchor: null
+  spatial_anchor: grating_room

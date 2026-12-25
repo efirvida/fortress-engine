@@ -56,11 +56,11 @@ def assert_same_game(script, seed, ours=0, ignore=(SONG,)):
         assert (command, mine) == (command, theirs)
 
 
-# Seeds in which the troll does not strike (ours is always 1).
+# Seeds in which the troll does not strike (ours is always 5).
 @pytest.mark.parametrize("seed", [50, 63, 110])
 def test_from_the_mailbox_to_the_cellar(seed):
     assert len(SCRIPT) == 49
-    assert_same_game(SCRIPT, seed, 1)
+    assert_same_game(SCRIPT, seed, 5)
 
 
 def test_the_forest_and_the_canyon():

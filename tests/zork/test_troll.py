@@ -9,12 +9,9 @@ from collections import Counter
 import pytest
 
 from fortress_engine.engine.session import build_session
+from tests.zork.find_fights import TO_THE_TROLL
 from tests.zork.test_white_house import SONG, WORLD, assert_same_game, lines
 
-TO_THE_CELLAR = (
-    "s,e,open window,in,w,take lamp,take sword,move rug,open trap door,d,"
-    "turn on lamp"
-).split(",")
 
 BLOWS = {
     "The troll swings his axe, but it misses.",
@@ -36,29 +33,29 @@ BLOWS = {
 }
 
 
-# (our seed, seed of the original, blows until he dies)
+# (our seed, seed of the original, blows): python -m tests.zork.find_fights
 @pytest.mark.parametrize("ours, theirs, blows", [
-    (68, 172, 3), (149, 194, 3), (152, 311, 3), (428, 431, 3), (182, 476, 3),
-    (454, 573, 3), (214, 578, 3), (379, 622, 3), (412, 783, 3), (131, 876, 3),
-    (234, 1253, 3), (398, 120, 2), (245, 153, 2), (80, 217, 2), (651, 246, 2),
-    (24, 249, 2), (145, 338, 2), (490, 343, 2), (285, 489, 2), (213, 522, 2),
-    (443, 535, 2), (620, 594, 2), (72, 696, 2), (159, 899, 2), (327, 1073, 2),
-    (279, 1075, 2),
+    (46, 2, 2), (107, 3, 1), (382, 7, 2), (26, 9, 2), (20, 11, 1),
+    (77, 23, 2), (101, 24, 2), (303, 31, 2), (2, 38, 2), (580, 50, 2),
+    (554, 53, 2), (329, 84, 2), (23, 93, 2), (227, 109, 2), (456, 192, 3),
+    (154, 194, 3), (205, 231, 2), (529, 274, 2), (349, 323, 2), (575, 343, 2),
+    (4, 430, 2), (178, 453, 2), (317, 469, 3), (300, 522, 2), (171, 531, 3),
+    (51, 839, 3), (0, 890, 3),
 ])
 def test_a_whole_fight(ours, theirs, blows):
-    script = [*TO_THE_CELLAR, "n", *["attack troll with sword"] * blows,
-              "attack troll with sword"]
+    script = [*TO_THE_TROLL, *["attack troll with sword"] * blows,
+              "diagnose", "i", "look"]
     assert_same_game(script, theirs, ours)
 
 
 def test_what_the_troll_answers():
-    script = [*TO_THE_CELLAR, *(
-        "n,drop sword,attack troll with sword,attack troll,"
+    script = [*TO_THE_TROLL, *(
+        "drop sword,attack troll with sword,attack troll,"
         "attack troll with lamp,attack troll with axe,take axe,take sword,"
         "talk to troll,listen to troll,take troll,examine troll,attack lamp,"
         "e,w,n"
     ).split(",")]
-    assert_same_game(script, 5, 2, ignore=BLOWS)
+    assert_same_game(script, 5, 1, ignore=BLOWS)
 
 
 def test_what_nobody_would_fight():

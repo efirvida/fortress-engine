@@ -69,6 +69,31 @@
       flag: dying
   - type: entity_has_component
     entity: '@anchor'
+    component: maze
+    value: true
+  operators:
+  - type: TRANSFER
+    entity: eye
+    to_container: '@anchor'
+  output: |-
+    {name}
+    {description}{contents:@room}
+    {contents:@fresh}
+    {contents:@scene|newest}
+- hyper_edge_id: tick_6
+  name: tick_6
+  priority: 51
+  clique:
+    verb: '@tick'
+  when:
+  - and:
+    - type: entity_not_in_room
+      entity: eye
+      room: '@anchor'
+    - type: flag_is_not_set
+      flag: dying
+  - type: entity_has_component
+    entity: '@anchor'
     component: seen
     value: false
   operators:
@@ -85,8 +110,8 @@
     {description}{contents:@room}
     {contents:@fresh}
     {contents:@scene|newest}
-- hyper_edge_id: tick_6
-  name: tick_6
+- hyper_edge_id: tick_7
+  name: tick_7
   priority: 50
   clique:
     verb: '@tick'
@@ -105,28 +130,29 @@
     {name}
     {contents:@fresh}
     {contents:@scene|newest}
-- hyper_edge_id: fresh_7
-  name: fresh_7
-  priority: 1
-  clique:
-    subject: player
-    verb: '@fresh'
-    target: '*'
-  when:
-  - type: entity_has_component
-    entity: '@target'
-    component: fresh
-    value: true
-  - type: entity_has_component
-    entity: '@target'
-    component: reach_inside
-    value: true
-  output: |-
-    {first}
-    The {name} contains:
-    {inside:@held}
 - hyper_edge_id: fresh_8
   name: fresh_8
+  priority: 1
+  clique:
+    subject: player
+    verb: '@fresh'
+    target: '*'
+  when:
+  - type: entity_has_component
+    entity: '@target'
+    component: fresh
+    value: true
+  - type: entity_has_component
+    entity: '@target'
+    component: reach_inside
+    value: true
+  output: |-
+    {first}
+    {inside:@fresh}
+    The {name} contains:
+    {inside:@listed|newest}
+- hyper_edge_id: fresh_9
+  name: fresh_9
   priority: 2
   clique:
     subject: player
@@ -137,11 +163,19 @@
     entity: '@target'
     component: fresh
     value: true
-  - type: container_empty
+  - type: entity_has_component
+    entity: '@target'
+    component: reach_inside
+    value: true
+  - type: container_has_none
     room: '@target'
-  output: '{first}'
-- hyper_edge_id: fresh_9
-  name: fresh_9
+    component: fresh
+    value: false
+  output: |-
+    {first}
+    {inside:@fresh}
+- hyper_edge_id: fresh_10
+  name: fresh_10
   priority: 0
   clique:
     subject: player
@@ -153,8 +187,8 @@
     component: fresh
     value: true
   output: '{first}'
-- hyper_edge_id: scene_10
-  name: scene_10
+- hyper_edge_id: scene_11
+  name: scene_11
   priority: 1
   clique:
     subject: player
@@ -167,69 +201,301 @@
     value: true
   output: |-
     {here}
+    {inside:@fresh}
     The {name} contains:
-    {inside:@held}
-- hyper_edge_id: scene_11
-  name: scene_11
+    {inside:@listed|newest}
+- hyper_edge_id: scene_12
+  name: scene_12
   priority: 2
   clique:
     subject: player
     verb: '@scene'
     target: '*'
   when:
-  - type: container_empty
+  - type: entity_has_component
+    entity: '@target'
+    component: reach_inside
+    value: true
+  - type: container_has_none
     room: '@target'
-  output: '{here}'
-- hyper_edge_id: scene_12
-  name: scene_12
+    component: fresh
+    value: false
+  output: |-
+    {here}
+    {inside:@fresh}
+- hyper_edge_id: scene_13
+  name: scene_13
   priority: 0
   clique:
     subject: player
     verb: '@scene'
     target: '*'
   output: '{here}'
-- hyper_edge_id: fresh_13
-  name: fresh_13
-  priority: 7
-  clique:
-    subject: player
-    verb: '@fresh'
-    target: nest
-  when:
-  - type: entity_in_room
-    entity: egg
-    room: nest
-  - type: entity_has_component
-    entity: egg
-    component: fresh
-    value: true
-  - type: entity_has_component
-    entity: nest
-    component: fresh
-    value: true
-  output: |-
-    {first}
-    {inside:@fresh}
 - hyper_edge_id: scene_14
   name: scene_14
-  priority: 7
+  priority: 13
   clique:
     subject: player
     verb: '@scene'
-    target: nest
-  when:
-  - type: entity_in_room
-    entity: egg
-    room: nest
-  - type: entity_has_component
-    entity: egg
-    component: fresh
-    value: true
+    target: kitchen_table
   output: |-
-    {here}
     {inside:@fresh}
+    Sitting on the {name} is:
+    {inside:@listed|newest}
 - hyper_edge_id: scene_15
   name: scene_15
+  priority: 16
+  clique:
+    subject: player
+    verb: '@scene'
+    target: kitchen_table
+  when:
+  - type: container_has_none
+    room: '@target'
+    component: fresh
+    value: false
+  output: '{inside:@fresh}'
+- hyper_edge_id: scene_16
+  name: scene_16
+  priority: 13
+  clique:
+    subject: player
+    verb: '@scene'
+    target: attic_table
+  output: |-
+    {inside:@fresh}
+    Sitting on the {name} is:
+    {inside:@listed|newest}
+- hyper_edge_id: scene_17
+  name: scene_17
+  priority: 16
+  clique:
+    subject: player
+    verb: '@scene'
+    target: attic_table
+  when:
+  - type: container_has_none
+    room: '@target'
+    component: fresh
+    value: false
+  output: '{inside:@fresh}'
+- hyper_edge_id: scene_18
+  name: scene_18
+  priority: 14
+  clique:
+    subject: player
+    verb: '@scene'
+    target: kitchen_table
+  when:
+  - type: entity_in_room
+    entity: bottle
+    room: kitchen_table
+  - type: entity_has_component
+    entity: bottle
+    component: fresh
+    value: true
+  - type: entity_in_room
+    entity: water
+    room: bottle
+  output: |-
+    {inside:@fresh}
+    {inside:@scene|newest}
+- hyper_edge_id: scene_19
+  name: scene_19
+  priority: 13
+  clique:
+    subject: player
+    verb: '@scene'
+    target: trophy_case
+  output: |-
+    Your collection of treasures consists of:
+    {inside:@listed|newest}
+- hyper_edge_id: examine_20
+  name: examine_20
+  priority: 13
+  clique:
+    subject: player
+    verb: examine
+    target: kitchen_table
+  output: |-
+    {inside:@fresh}
+    Sitting on the {name} is:
+    {inside:@listed|newest}
+- hyper_edge_id: examine_21
+  name: examine_21
+  priority: 16
+  clique:
+    subject: player
+    verb: examine
+    target: kitchen_table
+  when:
+  - type: container_has_none
+    room: '@target'
+    component: fresh
+    value: false
+  output: '{inside:@fresh}'
+- hyper_edge_id: examine_22
+  name: examine_22
+  priority: 13
+  clique:
+    subject: player
+    verb: examine
+    target: attic_table
+  output: |-
+    {inside:@fresh}
+    Sitting on the {name} is:
+    {inside:@listed|newest}
+- hyper_edge_id: examine_23
+  name: examine_23
+  priority: 16
+  clique:
+    subject: player
+    verb: examine
+    target: attic_table
+  when:
+  - type: container_has_none
+    room: '@target'
+    component: fresh
+    value: false
+  output: '{inside:@fresh}'
+- hyper_edge_id: examine_24
+  name: examine_24
+  priority: 14
+  clique:
+    subject: player
+    verb: examine
+    target: kitchen_table
+  when:
+  - type: entity_in_room
+    entity: bottle
+    room: kitchen_table
+  - type: entity_has_component
+    entity: bottle
+    component: fresh
+    value: true
+  - type: entity_in_room
+    entity: water
+    room: bottle
+  output: |-
+    {inside:@fresh}
+    {inside:@scene|newest}
+- hyper_edge_id: examine_25
+  name: examine_25
+  priority: 13
+  clique:
+    subject: player
+    verb: examine
+    target: trophy_case
+  output: |-
+    Your collection of treasures consists of:
+    {inside:@listed|newest}
+- hyper_edge_id: scene_26
+  name: scene_26
+  priority: 14
+  clique:
+    subject: player
+    verb: '@scene'
+    target: trophy_case
+  when:
+  - type: container_empty
+    room: '@target'
+  output: ''
+- hyper_edge_id: examine_27
+  name: examine_27
+  priority: 14
+  clique:
+    subject: player
+    verb: examine
+    target: trophy_case
+  when:
+  - type: container_empty
+    room: '@target'
+  output: The {name} is empty.
+- hyper_edge_id: examine_28
+  name: examine_28
+  priority: 17
+  clique:
+    subject: player
+    verb: examine
+    target: kitchen_table
+  when:
+  - type: container_empty
+    room: '@target'
+  output: There's nothing on the {name}.
+- hyper_edge_id: examine_29
+  name: examine_29
+  priority: 17
+  clique:
+    subject: player
+    verb: examine
+    target: attic_table
+  when:
+  - type: container_empty
+    room: '@target'
+  output: There's nothing on the {name}.
+- hyper_edge_id: listed_30
+  name: listed_30
+  priority: 9
+  clique:
+    subject: player
+    verb: '@listed'
+    target: '*'
+  when:
+  - type: entity_has_component
+    entity: '@target'
+    component: fresh
+    value: true
+  output: ''
+- hyper_edge_id: listed_31
+  name: listed_31
+  priority: 1
+  clique:
+    subject: player
+    verb: '@listed'
+    target: '*'
+  when:
+  - type: entity_has_component
+    entity: '@target'
+    component: reach_inside
+    value: true
+  output: |2-
+      A {name}
+      The {name} contains:
+    {inside:@held2|newest}
+- hyper_edge_id: listed_32
+  name: listed_32
+  priority: 2
+  clique:
+    subject: player
+    verb: '@listed'
+    target: '*'
+  when:
+  - type: container_empty
+    room: '@target'
+  output: '  A {name}'
+- hyper_edge_id: listed_33
+  name: listed_33
+  priority: 3
+  clique:
+    subject: player
+    verb: '@listed'
+    target: '*'
+  when:
+  - type: entity_has_component
+    entity: '@target'
+    component: light
+    value: true
+  output: '  A {name} (providing light)'
+- hyper_edge_id: listed_34
+  name: listed_34
+  priority: 0
+  clique:
+    subject: player
+    verb: '@listed'
+    target: '*'
+  output: '  A {name}'
+- hyper_edge_id: scene_35
+  name: scene_35
   priority: 9
   clique:
     subject: player
@@ -241,8 +507,8 @@
     component: hidden
     value: true
   output: ''
-- hyper_edge_id: scene_16
-  name: scene_16
+- hyper_edge_id: scene_36
+  name: scene_36
   priority: 8
   clique:
     subject: player
@@ -254,24 +520,8 @@
     component: fresh
     value: true
   output: ''
-- hyper_edge_id: scene_17
-  name: scene_17
-  priority: 10
-  clique:
-    subject: player
-    verb: '@scene'
-    target: kitchen_table
-  output: '{inside:@fresh}'
-- hyper_edge_id: scene_18
-  name: scene_18
-  priority: 10
-  clique:
-    subject: player
-    verb: '@scene'
-    target: attic_table
-  output: '{inside:@fresh}'
-- hyper_edge_id: held_19
-  name: held_19
+- hyper_edge_id: held_37
+  name: held_37
   priority: 1
   clique:
     subject: player
@@ -286,16 +536,16 @@
       A {name}
       The {name} contains:
     {inside:@held2|newest}
-- hyper_edge_id: held2_20
-  name: held2_20
+- hyper_edge_id: held2_38
+  name: held2_38
   priority: 0
   clique:
     subject: player
     verb: '@held2'
     target: '*'
   output: '    A {name}'
-- hyper_edge_id: held_21
-  name: held_21
+- hyper_edge_id: held_39
+  name: held_39
   priority: 2
   clique:
     subject: player
@@ -305,8 +555,8 @@
   - type: container_empty
     room: '@target'
   output: '  A {name}'
-- hyper_edge_id: held_22
-  name: held_22
+- hyper_edge_id: held_40
+  name: held_40
   priority: 3
   clique:
     subject: player
@@ -318,16 +568,16 @@
     component: light
     value: true
   output: '  A {name} (providing light)'
-- hyper_edge_id: held_23
-  name: held_23
+- hyper_edge_id: held_41
+  name: held_41
   priority: 0
   clique:
     subject: player
     verb: '@held'
     target: '*'
   output: '  A {name}'
-- hyper_edge_id: inventory_24
-  name: inventory_24
+- hyper_edge_id: inventory_42
+  name: inventory_42
   priority: 0
   clique:
     subject: player
@@ -336,8 +586,8 @@
   output: |-
     You are carrying:
     {carried:@held|newest}
-- hyper_edge_id: inventory_25
-  name: inventory_25
+- hyper_edge_id: inventory_43
+  name: inventory_43
   priority: 1
   clique:
     subject: player

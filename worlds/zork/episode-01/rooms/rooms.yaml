@@ -213,3 +213,218 @@
     seen: false
     dark: true
   spatial_anchor: null
+- entity_id: maze_1
+  type: room
+  name: Maze
+  components:
+    description: This is part of a maze of twisty little passages, all alike.
+    seen: true
+    maze: true
+    dark: true
+  spatial_anchor: null
+- entity_id: maze_2
+  type: room
+  name: Maze
+  components:
+    description: This is part of a maze of twisty little passages, all alike.
+    seen: true
+    maze: true
+    dark: true
+  spatial_anchor: null
+- entity_id: maze_3
+  type: room
+  name: Maze
+  components:
+    description: This is part of a maze of twisty little passages, all alike.
+    seen: true
+    maze: true
+    dark: true
+  spatial_anchor: null
+- entity_id: maze_4
+  type: room
+  name: Maze
+  components:
+    description: This is part of a maze of twisty little passages, all alike.
+    seen: true
+    maze: true
+    dark: true
+  spatial_anchor: null
+- entity_id: maze_5
+  type: room
+  name: Maze
+  components:
+    description: This is part of a maze of twisty little passages, all alike. A skeleton, probably the
+      remains of a luckless adventurer, lies here.
+    seen: true
+    maze: true
+    dark: true
+  spatial_anchor: null
+- entity_id: maze_6
+  type: room
+  name: Maze
+  components:
+    description: This is part of a maze of twisty little passages, all alike.
+    seen: true
+    maze: true
+    dark: true
+  spatial_anchor: null
+- entity_id: maze_7
+  type: room
+  name: Maze
+  components:
+    description: This is part of a maze of twisty little passages, all alike.
+    seen: true
+    maze: true
+    dark: true
+  spatial_anchor: null
+- entity_id: maze_8
+  type: room
+  name: Maze
+  components:
+    description: This is part of a maze of twisty little passages, all alike.
+    seen: true
+    maze: true
+    dark: true
+  spatial_anchor: null
+- entity_id: maze_9
+  type: room
+  name: Maze
+  components:
+    description: This is part of a maze of twisty little passages, all alike.
+    seen: true
+    maze: true
+    dark: true
+  spatial_anchor: null
+- entity_id: maze_10
+  type: room
+  name: Maze
+  components:
+    description: This is part of a maze of twisty little passages, all alike.
+    seen: true
+    maze: true
+    dark: true
+  spatial_anchor: null
+- entity_id: maze_11
+  type: room
+  name: Maze
+  components:
+    description: This is part of a maze of twisty little passages, all alike.
+    seen: true
+    maze: true
+    dark: true
+  spatial_anchor: null
+- entity_id: maze_12
+  type: room
+  name: Maze
+  components:
+    description: This is part of a maze of twisty little passages, all alike.
+    seen: true
+    maze: true
+    dark: true
+  spatial_anchor: null
+- entity_id: maze_13
+  type: room
+  name: Maze
+  components:
+    description: This is part of a maze of twisty little passages, all alike.
+    seen: true
+    maze: true
+    dark: true
+  spatial_anchor: null
+- entity_id: maze_14
+  type: room
+  name: Maze
+  components:
+    description: This is part of a maze of twisty little passages, all alike.
+    seen: true
+    maze: true
+    dark: true
+  spatial_anchor: null
+- entity_id: maze_15
+  type: room
+  name: Maze
+  components:
+    description: This is part of a maze of twisty little passages, all alike.
+    seen: true
+    maze: true
+    dark: true
+  spatial_anchor: null
+- entity_id: dead_end_1
+  type: room
+  name: Dead End
+  components:
+    description: You have come to a dead end in the maze.
+    seen: true
+    maze: true
+    dark: true
+  spatial_anchor: null
+- entity_id: dead_end_2
+  type: room
+  name: Dead End
+  components:
+    description: You have come to a dead end in the maze.
+    seen: true
+    maze: true
+    dark: true
+  spatial_anchor: null
+- entity_id: dead_end_3
+  type: room
+  name: Dead End
+  components:
+    description: You have come to a dead end in the maze.
+    seen: true
+    maze: true
+    dark: true
+  spatial_anchor: null
+- entity_id: dead_end_4
+  type: room
+  name: Dead End
+  components:
+    description: You have come to a dead end in the maze.
+    seen: true
+    maze: true
+    dark: true
+  spatial_anchor: null
+- entity_id: grating_room
+  type: room
+  name: Grating Room
+  components:
+    description: ''
+    seen: false
+    dark: true
+  spatial_anchor: null
+- entity_id: cyclops_room
+  type: room
+  name: Cyclops Room
+  components:
+    description: ''
+    seen: false
+    dark: true
+  spatial_anchor: null
+- entity_id: strange_passage
+  type: room
+  name: Strange Passage
+  components:
+    description: This is a long passage. To the west is one entrance. On the east there is an old wooden
+      door, with a large opening in it (about cyclops sized).
+    seen: false
+    dark: true
+  spatial_anchor: null
+- entity_id: treasure_room
+  type: room
+  name: Treasure Room
+  components:
+    description: This is a large room, whose east wall is solid granite. A number of discarded bags, which
+      crumble at your touch, are scattered about on the floor. There is an exit down a staircase.
+    seen: false
+    dark: true
+  spatial_anchor: null
+- entity_id: land_of_living_dead
+  type: room
+  name: Land of the Dead
+  components:
+    description: You have entered the Land of the Living Dead. Thousands of lost souls can be heard weeping
+      and moaning. In the corner are stacked the remains of dozens of previous adventurers less fortunate
+      than yourself. A passage exits to the north.
+    seen: false
+  spatial_anchor: null
