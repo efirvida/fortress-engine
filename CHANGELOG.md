@@ -14,6 +14,8 @@
   it lets several go by, until something happens.
 - The solver understands conditions about `@context`.
 - Nothing can be moved inside itself.
+- Rules of the verb `@any` answer whatever is ordered, understood or not; `{said}` and
+  `{last_word}` repeat it.
 - A thing with `reach_inside: true` lets what it holds be seen and used, and
   `{inside}` lists it.
 - What a carried thing holds now weighs too.

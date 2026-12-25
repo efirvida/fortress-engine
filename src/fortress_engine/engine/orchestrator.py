@@ -199,6 +199,7 @@ class TurnOrchestrator:
         self._mentioned: str | None = None
         # Which of several things the turn is about right now.
         self._about: str | None = None
+        self._said = ""  # the order as typed
         # True once the turn failed or ended the game.
         self._interrupted = False
         # What the player read last; whoever shows the texts notes them here.
@@ -392,6 +393,8 @@ class TurnOrchestrator:
             self._end_turn(actions_resolved=0)
             return
 
+        self._said = " ".join(raw_text.split())
+
         # 4. Emit input_received.
         self._emit(
             INPUT_RECEIVED,
@@ -432,7 +435,13 @@ class TurnOrchestrator:
             return
 
         # 6-11. Act: on one thing or, one by one, on each of several.
-        commands = self._one_by_one(parsed)
+        # A rule for whatever is said answers once, however much is named.
+        whatever = self._graph.answer_to_anything(parsed, state)
+        if whatever is not None and whatever.clique.target is None:
+            parsed = replace(parsed, others=())
+            commands = [parsed]
+        else:
+            commands = self._one_by_one(parsed)
         results: list[bool | None] = []
         for command in commands:
             self._about = (
@@ -518,6 +527,11 @@ class TurnOrchestrator:
             if self._validate_clique(he, parsed, state):
                 selected = he
                 break
+        whatever = self._graph.answer_to_anything(parsed, state)
+        if whatever is not None and (
+            selected is None or whatever.priority > selected.priority
+        ):
+            selected = whatever
 
         # 7. No clique → error_output.
         if selected is None:
@@ -727,7 +741,8 @@ class TurnOrchestrator:
         describes the room.  A target that names a passage resolves
         ``{name}`` and ``{description}`` against it.  ``{said_target}`` is
         the target as the player said it, like ``{said_instrument}`` and
-        ``{said_context}``; ``{contents}`` and ``{contents_lines}`` list what
+        ``{said_context}``, and ``{said}`` the whole order, ``{last_word}`` its
+        last word; ``{contents}`` and ``{contents_lines}`` list what
         is in sight, and ``{inside}`` what the target holds; ``{contents:@verb}``,
         ``{inside:@verb}`` and ``{carried:@verb}``, what the protagonist
         carries, let the rules of that verb present each thing (see
@@ -800,6 +815,8 @@ class TurnOrchestrator:
             for e in self._state.get_entities_in_container(target.entity_id)
             if e.entity_id not in self._state.player_controlled_entities
         )
+        values["said"] = self._said
+        values["last_word"] = self._said.rpartition(" ")[2]
         for role in ("target", "instrument", "context"):
             values[f"said_{role}"] = (
                 parsed.words.get(role) or getattr(parsed, role) or ""
