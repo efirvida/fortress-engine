@@ -74,7 +74,6 @@ Comprobado con mundos diminutos sobre la versión 1.0.0. Al ampliar el motor se 
 |---|---|---|
 | Ver lo que hay dentro de algo sin poder tocarlo (una urna de cristal) | Nada | Un componente como `reach_inside`, solo para ver |
 | Excluir cosas de «todo» (`take all but sack`) | Nombrar las que sí | Palabras de excepción en el parser |
-| Dar órdenes a otro (`robot, go south`) | Cambiar de protagonista | Destinatario del comando |
 
 **Deuda conocida.** Dos restos de Fortaleza siguen en el código y no deben imitarse: `percent_of_rest` en `progress_shown`, que es su manera particular de contar el avance, y el vocabulario por defecto del parser clásico, que es el suyo.
 
@@ -897,7 +896,12 @@ class DualGraphEngine:
   - Solo lee: ni cambia el estado ni emite eventos.
   - No comprueba si los operadores saldrían bien (por ejemplo, el peso).
   - No incluye los pasajes que cruzar (`get_visible_edges`) ni las reglas `@tick`.
-- **E8 — Cada uno hace lo suyo.** El jugador solo mueve al protagonista activo: una acción con `subject: bruno` no la dispara nadie más, ni estando Bruno delante. Para usarla se cambia de protagonista.
+- **E8 — Cada uno hace lo suyo.** El jugador solo mueve al protagonista activo: una acción con `subject: bruno` no la dispara nadie más, ni estando Bruno delante. Para usarla se cambia de protagonista o, si el mundo lo permite, se le ordena (E10).
+- **E10 — Dar órdenes a otro.** Si el vocabulario declara cómo se habla a alguien (`address_marks`, `address_verbs`; §4.15), «ayudante, toma la vela» es un comando cuyo sujeto es el ayudante. Lo contestan las reglas con `subject: ayudante` o, para cualquiera que no sea el protagonista, `subject: "*"` (la concreta va antes). Las de `player` no.
+  - El alcance, `@anchor`, `location` y `carries` son los de quien actúa; `player` sigue siendo quien lo ordena. `@subject` es quien actúa, en condiciones y operadores, y `{said_subject}` cómo se le llamó.
+  - Los pasajes no se abren ni se cruzan solos para otro: lo escribe una regla con `target: "@passage"` y `TELEPORT` a `to_anchor: "@passage"`, el sitio al que lleva el pasaje nombrado. Si el pasaje no deja pasar, el operador falla y habla `refusal`.
+  - Quien no está al alcance da `not_in_scope`; ninguna regla contesta.
+  - `solve` no da órdenes a otros: las cuenta entre lo que no sabe escribir. `available_actions` solo da las del protagonista.
 - **E9 — Contestar a cualquier orden.** Una regla con `verb: "@any"` contesta a lo que sea que se ordene: a quien duerme, a quien nadie oye. Sirve para no repetir la misma respuesta en cada verbo.
   - Compite con la acción que contestaría normalmente: gana la de mayor `priority` y, a igualdad, la del verbo. Sin acción que conteste, responde ella.
   - Sin `target` contesta incluso a lo que no se entiende, y una sola vez por orden aunque nombre varias cosas. Con `target` (`@none`, `*`, uno concreto) solo a verbos conocidos, como cualquier regla.
@@ -1879,6 +1883,7 @@ class ClassicParser(ParserInterface):
 - `repeat_words` (`[otra vez]`), solas, dan otra vez la última orden.
 - `pronouns` (`[lo, la]`) son la última cosa que fue objeto de un comando (`PerceptionView.mentioned`), si sigue al alcance. Ni ella ni la última orden se guardan en la partida.
 - `conjunctions` (`[y, ","]`) unen varias cosas para un verbo: «toma la vela y la pala». El parser da un comando por cosa (`ParsedCommand.others`) y el motor los resuelve de uno en uno **en un solo turno**: cada uno con su regla y su respuesta (`vela: Tomada.`, plantilla `about_each`), aunque otro falle; las reglas `@tick` y la meta van una vez, al final. Una cosa cuyo nombre contiene la conjunción sigue siendo una. Solo une objetivos, y no pasajes.
+- `address_marks` (`[","]`) y `address_verbs` (`{decir: [que]}`) parten a quién se habla de lo que debe hacer (E10): «robot, sal» o «di al robot que salga». Lo que empieza por otro verbo o una dirección es una orden normal, así que la coma puede ser también conjunción.
 - **«Todo», cosa por cosa.** Si el mundo escribe reglas del verbo `@each <verbo>`, «todo» con ese verbo son las cosas al alcance que alguna acepta, primero lo último que se movió, y cada una se resuelve como arriba. Si no acepta ninguna, o no hay reglas, responde la regla con `@all`.
 - `directions`: `{norte: [n]}` hace que «norte» o «n», solos o tras un verbo de movimiento, sean cruzar el pasaje de ese nombre, con sus condiciones. Si no lo hay, la orden no nombra a nadie y una regla con `@absent` puede contestar.
 - El componente `aliases` de una cosa es la lista de sus otros nombres. El nombre exacto gana al alias exacto; dos cosas con el mismo alias en el mismo sitio son `ambiguous`.

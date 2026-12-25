@@ -20,6 +20,7 @@ from fortress_engine.engine.conditions import (
     CONTEXT,
     INSTRUMENT,
     PLAYER,
+    SUBJECT,
     TARGET,
     Condition,
     all_hold,
@@ -552,7 +553,9 @@ class DualGraphEngine:
 
         Rules (GDD 2.3, TDD 4.2):
         - **verb**: exact match.
-        - **subject**: must be the active protagonist or co-located with target.
+        - **subject**: who the command is for: the active protagonist or, when
+          somebody else was addressed, that one (E10).  ``"*"`` is anyone but
+          the protagonist.  Reach is that of whoever acts.
         - **target**: ``None`` imposes no constraint.  A concrete target must
           resolve equal to the parsed target and be reachable (same anchor or
           inventory).  ``"*"`` matches any reachable parsed target.
@@ -579,8 +582,16 @@ class DualGraphEngine:
         if declared is None and clique.verb == TICK:
             declared = PLAYER
         subject_id = self.resolve_special_values(declared, state)
-        if subject_id is None:
-            return "subject"
+        if clique.verb != TICK:
+            hero = state.active_protagonist_id
+            addressed = parsed.subject or hero
+            if any(p.role == "subject" for p in parsed.problems):
+                return "subject"  # whoever was addressed is not here
+            if subject_id == "*" and addressed != hero:
+                subject_id = addressed
+            if subject_id != addressed:
+                return "subject"  # each one obeys their own rules
+        assert subject_id is not None  # nobody named is somebody by now
 
         # --- subject check ----------------------------------------------
         try:
@@ -594,8 +605,6 @@ class DualGraphEngine:
             roles = {ANCHOR: subject.spatial_anchor, **_NOBODY_NAMED}
             conditions = (*clique.conditions(subject_id), *hyper_edge.when)
             return None if all_hold(conditions, state, roles) else "not_now"
-        if subject_id != state.active_protagonist_id:
-            return "subject"  # the player only moves the active protagonist
 
         # --- target -----------------------------------------------------
         # resolved_target_id is the entity the clique matched; the component
@@ -705,7 +714,11 @@ class DualGraphEngine:
             return "wrong_instrument"
 
         # --- state ------------------------------------------------------
-        roles = {ANCHOR: subject.spatial_anchor, TARGET: resolved_target_id}
+        roles = {
+            SUBJECT: subject_id,
+            ANCHOR: subject.spatial_anchor,
+            TARGET: resolved_target_id,
+        }
         for role, name in ((CONTEXT, "context"), (INSTRUMENT, "instrument")):
             roles[role] = (
                 None if name in unplaced
@@ -1037,8 +1050,8 @@ def _how_specific(value: str | None) -> int:
 def rule_order(edge: HyperEdge) -> tuple[int, ...]:
     """Return the sort key of *edge*: the greatest goes first.
 
-    tdd.md §4.2, rule E5: the priority its author gave, then how much it
-    asks of the target, the instrument and the context, then how many
+    tdd.md §4.2, rule E5: the priority its author gave, then whether it is
+    for somebody in particular, how much it asks of the target, the instrument and the context, then how many
     conditions it has.
     """
     clique = edge.clique
@@ -1047,6 +1060,7 @@ def rule_order(edge: HyperEdge) -> tuple[int, ...]:
         instrument = max(instrument, 1)
     return (
         edge.priority,
+        int(clique.subject != "*"),
         _how_specific(clique.target),
         instrument,
         _how_specific(clique.context),
@@ -1063,6 +1077,9 @@ def order_conflict(a: HyperEdge, b: HyperEdge) -> bool:
     """
     if a.clique.verb == TICK:
         return False  # they all run
+    subjects = (a.clique.subject, b.clique.subject)
+    if None not in subjects and subjects[0] != subjects[1]:
+        return False
     if rule_order(a) != rule_order(b) or (a.clique.verb, a.clique.target) != (
         b.clique.verb,
         b.clique.target,

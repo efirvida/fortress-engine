@@ -174,6 +174,14 @@ class ClassicParser(ParserInterface):
         self._conjunctions: frozenset[str] = frozenset(
             _normalize(w) for w in vocab_dict.get("conjunctions", [])
         )
+        # What parts who has to act from what is to be done.
+        self._address_marks: frozenset[str] = frozenset(
+            _normalize(w) for w in vocab_dict.get("address_marks", [])
+        )
+        self._address_verbs: dict[str, frozenset[str]] = {
+            verb.lower(): self._address_marks | {_normalize(w) for w in words}
+            for verb, words in vocab_dict.get("address_verbs", {}).items()
+        }
         self._movement_verbs: list[str] = [
             w.lower() for w in vocab_dict.get("movement_verbs", [])
         ]
@@ -245,9 +253,12 @@ class ClassicParser(ParserInterface):
         """
         text = _normalize(raw_text)
 
-        if "," in self._conjunctions:
+        if "," in self._conjunctions | self._address_marks:
             text = text.replace(",", " , ")
         tokens = text.split()
+        addressed = self._split_addressed(tokens)
+        if addressed is not None:
+            return self._parse_for(*addressed, view)
         if not tokens:
             return ParsedCommand(
                 subject=view.protagonist_id,
@@ -367,6 +378,46 @@ class ClassicParser(ParserInterface):
                 words={**command.words, "target": " ".join(tokens)},
             ))
         return replace(command, others=tuple(others))
+
+    def _split_addressed(
+        self, tokens: list[str]
+    ) -> tuple[list[str], list[str]] | None:
+        """Return who *tokens* address and what they order them, if anyone.
+
+        «robot, go east» or «tell the robot to go east».  What starts with
+        any other verb, or a direction, is an order as usual.
+        """
+        if not tokens:
+            return None
+        verb, rest = self._split_verb(tokens)
+        marks = self._address_marks
+        if verb in self._address_verbs:
+            tokens, marks = rest, self._address_verbs[verb]
+        elif verb in self._verb_map or verb in self._directions:
+            return None
+        at = next((i for i, word in enumerate(tokens) if word in marks), 0)
+        return (tokens[:at], tokens[at + 1:]) if at else None
+
+    def _parse_for(
+        self, name: list[str], order: list[str], view: PerceptionView
+    ) -> ParsedCommand:
+        """Parse *order* as something whoever *name* means has to do."""
+        lost: list[ParseProblem] = []
+        name = self._strip_stopwords(name)
+        subject = self._resolve_phrase(
+            "subject", name, view, lost, _AROUND_FIRST
+        )
+
+        def told(command: ParsedCommand) -> ParsedCommand:
+            return replace(
+                command,
+                subject=subject,
+                problems=(*lost, *command.problems),
+                words={**command.words, "subject": " ".join(name)},
+                others=tuple(told(other) for other in command.others),
+            )
+
+        return told(self.parse(" ".join(order), view))
 
     def _split_things(
         self, tokens: list[str], view: PerceptionView, scope: list[str]
@@ -650,4 +701,6 @@ def _vocabulary_to_dict(v: Vocabulary) -> dict:
         "movement_verbs": list(v.movement_verbs),
         "pronouns": list(v.pronouns),
         "conjunctions": list(v.conjunctions),
+        "address_marks": list(v.address_marks),
+        "address_verbs": {k: list(w) for k, w in v.address_verbs.items()},
     }
