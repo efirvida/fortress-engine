@@ -10,6 +10,7 @@ import itertools
 import re
 import sys
 import unicodedata
+from bisect import bisect_left, bisect_right
 from collections.abc import Iterable, Iterator
 from dataclasses import dataclass, field, replace
 from typing import Any, TYPE_CHECKING
@@ -379,9 +380,17 @@ class DualGraphEngine:
         verb = hyper_edge.clique.verb
         edge_list = self._hyper_edges.setdefault(verb, [])
 
+        # What goes first is in front; ties are together, the oldest first.
+        def backwards(edge: HyperEdge) -> tuple[int, ...]:
+            return tuple(-n for n in rule_order(edge))
+
+        place = backwards(hyper_edge)
+        first = bisect_left(edge_list, place, key=backwards)
+        after = bisect_right(edge_list, place, lo=first, key=backwards)
+
         # Duplicate priority check
         target = hyper_edge.clique.target
-        for existing in edge_list:
+        for existing in edge_list[first:after]:
             if order_conflict(existing, hyper_edge):
                 print(
                     f"[DualGraphEngine] Warning: duplicate priority "
@@ -390,14 +399,7 @@ class DualGraphEngine:
                     file=sys.stderr,
                 )
                 break
-
-        # Insert keeping what goes first in front
-        idx = 0
-        for idx, existing in enumerate(edge_list):
-            if rule_order(hyper_edge) > rule_order(existing):
-                break
-            idx += 1
-        edge_list.insert(idx, hyper_edge)
+        edge_list.insert(after, hyper_edge)
 
     def build_macro_graph(
         self,
