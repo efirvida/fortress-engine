@@ -33,9 +33,7 @@ class TestRunCommand:
                 with patch("builtins.input", side_effect=KeyboardInterrupt):
                     main()
         assert exc_info.value.code == 0
-        captured = capsys.readouterr()
-        # Farewell should be printed (exact message TBD by narrator)
-        assert captured.out.strip() != "" or "adiós" in captured.out.lower() or "bye" in captured.out.lower()
+        assert capsys.readouterr().out.endswith("\n\n¡Adiós!\n")
 
     def test_run_processes_commands(self, capsys):
         """Non-empty lines must be processed by execute_turn."""

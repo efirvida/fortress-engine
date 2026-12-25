@@ -9,6 +9,7 @@ from fortress_engine.engine.session import build_session
 from fortress_engine.entities.loader import EntityLoader
 from fortress_engine.persistence import SQLiteWorldStateRepository
 from tests.test_integration.test_roles_and_passages import (  # noqa: F401
+    VOCABULARY,
     action,
     passage,
     thing,
@@ -160,6 +161,31 @@ def test_death_can_be_undone_in_a_session(capsys):
         "Deshecho: «mirar».",
         "Entras en la cabaña.",
     ]
+
+
+@pytest.mark.parametrize("words, offer", [(["back", "u"], ["Say BACK."]), ([], [])])
+def test_a_world_offers_it_in_its_own_words(world, capsys, words, offer):  # noqa: F811
+    world.write("shared/vocabulary.yaml", {
+        **VOCABULARY,
+        "system_commands": {"undo": words},
+        "messages": {"system_message.undo_offered": "Say {undo}."},
+    })
+    world.write("episode-01/actions/a.yaml", [
+        action("Boom.", verb="tomar", target="vela", operators=[
+            {"type": "FLAG", "flag": "dead", "value": True}])])
+    world.write("world.yaml", {
+        "world_id": "m", "name": "M", "protagonists": ["ana"], "defeat_flag": "dead"})
+    said = _run(world.path, ["tomar vela"], capsys)
+    assert said[said.index("Boom."):] == ["Boom.", "Fin del juego.", *offer]
+
+
+@pytest.mark.parametrize("own, left, reads", [
+    ({}, [], 1), ({"quit": ["partir"]}, ["No conozco la palabra «exit»."], 2)])
+def test_a_world_may_have_its_own_words_to_leave(world, capsys, own, left, reads):  # noqa: F811
+    world.write("shared/vocabulary.yaml", {**VOCABULARY, "system_commands": own})
+    said = _run(world.path, ["exit", "partir", "mirar"], capsys)
+    assert _run.read == reads
+    assert [line for line in said if "exit" in line] == left
 
 
 def test_leaving_still_ends_the_session(capsys):
