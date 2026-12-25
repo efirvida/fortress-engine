@@ -3,6 +3,8 @@
 ## Unreleased
 
 - New world: `worlds/zork`, the whole of Zork I, playable and winnable.
+- A rule of a movement verb with target `@passage` answers before the passage is crossed:
+  whoever is tied, asleep or lost does not go.
 - `asks`: a rule may ask for what is missing, and the player answers with those words alone.
 - A conjunction followed by a verb starts another order: «take the lamp and go north».
 - `except_words`: «take all but the lamp».
