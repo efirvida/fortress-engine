@@ -15,6 +15,9 @@
   it lets several go by, until something happens.
 - An action may have its own `refusal`, told when its operators cannot be carried out;
   failing then takes the time the action takes.
+- The terminal speaks the words of the world: `system_message.farewell` and
+  `system_message.undo_offered` are messages like any other, and `quit` and `exit` are
+  the world's when it declares its own words to leave.
 - `max_weight` limits what any container holds, not only who plays; what does not fit
   fails with the code `no_room`.
 - The solver understands conditions about `@context`.

@@ -219,6 +219,7 @@ def cmd_run(args: argparse.Namespace) -> None:
         bundle.event_bus.subscribe(event_type, ending_events.append)
 
     # Input loop
+    orchestrator = bundle.orchestrator
     prompt: str = bundle.world_config["prompt"]
     try:
         while not ending_events:
@@ -227,19 +228,21 @@ def cmd_run(args: argparse.Namespace) -> None:
             except EOFError:
                 break
             except KeyboardInterrupt:
-                print("\n¡Adiós!")
+                print()
+                orchestrator.tell("farewell")
                 break
 
             # Skip empty lines
             if not line.strip():
                 continue
 
-            # Check for quit
-            if line.strip().lower() in ("quit", "exit"):
+            # Words to leave, unless the world has its own
+            if line.strip().lower() in ("quit", "exit") and not (
+                orchestrator.names_command("quit")
+            ):
                 break
 
             # Execute turn
-            orchestrator = bundle.orchestrator
             orchestrator.execute_turn(line)
 
             # A death can be undone; leaving and winning end the session.
@@ -249,8 +252,7 @@ def cmd_run(args: argparse.Namespace) -> None:
                 and orchestrator.can_undo
             ):
                 ending_events.clear()
-                undo = orchestrator._system_commands()["undo"][0]
-                print(f"(Escribe {undo.upper()} para volver atrás.)")
+                orchestrator.offer_undo()
     except SystemExit:
         raise
     except Exception as e:

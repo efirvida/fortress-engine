@@ -2746,13 +2746,14 @@ El comportamiento real vive en `src/fortress_engine/cli/main.py` (`_build_engine
 5. `EpisodeManager.start_episode` con el primer episodio carga el episodio y construye el grafo.
 6. Construye `GoalEvaluator` y `TurnOrchestrator` con las dependencias inyectadas.
 7. Un suscriptor `*`, instalado antes de empezar el episodio, imprime lo que devuelve `narrator.handle_event`. Con `--load`, `cmd_run` continúa esa partida sin mostrar la introducción, o sale con código 1 si no puede.
-8. Bucle: `input("> ")`; EOF o Ctrl+C terminan; las líneas vacías se ignoran; `quit` / `exit` terminan; el resto va a `orchestrator.execute_turn(line)`. El bucle termina al recibir `game_over` o `game_completed` (T7).
+8. Bucle: `input("> ")`; EOF o Ctrl+C terminan; las líneas vacías se ignoran; `quit` / `exit` terminan, salvo que el mundo declare sus propias palabras para `quit` en `system_commands`; el resto va a `orchestrator.execute_turn(line)`. El bucle termina al recibir `game_over` o `game_completed` (T7).
 
 ### 10.3 Protocolo stdin/stdout
 
 - El motor lee **una línea por turno** de stdin.
 - La salida se escribe a stdout **a través del narrador**, que es un suscriptor del EventBus.
 - La CLI instala un suscriptor `*` que imprime con `print()` el texto que devuelve `narrator.handle_event`. Un narrador futuro (IA) podría escribir a stdout o a un callback.
+- Lo que dice la CLI por su cuenta (despedirse, ofrecer `DESHACER` tras una muerte) también pasa por el narrador, como `system_message` con los códigos `farewell` y `undo_offered`: cada mundo lo escribe en su idioma con `messages`.
 - Los errores del motor (no del juego) se escriben a stderr.
 - El código de salida: 0 = juego terminado normalmente, 1 = error de carga/validación.
 
