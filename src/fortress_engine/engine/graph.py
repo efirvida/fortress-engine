@@ -17,6 +17,7 @@ from typing import Any, TYPE_CHECKING
 from fortress_engine.engine.conditions import (
     ANCHOR,
     CONTEXT,
+    INSTRUMENT,
     PLAYER,
     TARGET,
     Condition,
@@ -684,10 +685,11 @@ class DualGraphEngine:
 
         # --- state ------------------------------------------------------
         roles = {ANCHOR: subject.spatial_anchor, TARGET: resolved_target_id}
-        roles[CONTEXT] = (
-            None if "context" in unplaced
-            else self.resolve_special_values(parsed.context, state)
-        )
+        for role, name in ((CONTEXT, "context"), (INSTRUMENT, "instrument")):
+            roles[role] = (
+                None if name in unplaced
+                else self.resolve_special_values(getattr(parsed, name), state)
+            )
         if not all_hold(
             (*clique.conditions(subject_id), *hyper_edge.when), state, roles
         ):

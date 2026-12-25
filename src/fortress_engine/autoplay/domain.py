@@ -33,9 +33,11 @@ from fortress_engine.engine.conditions import (
     ANCHOR,
     CONTEXT,
     ENTITY_PARAMS,
+    INSTRUMENT,
     PLAYER,
     TARGET,
     Condition,
+    atoms,
     holds,
 )
 from fortress_engine.engine.graph import (
@@ -298,7 +300,7 @@ class ActionDomain:
         speech = None if opened else edge.requires_text
         pre = {("at", edge.from_anchor)}
         for _, _, condition in edge.gates():
-            pre.update(self._needed(condition, None))
+            pre.update(self._needed(condition, {}))
         if edge.revealed_by is not None:
             pre.add(("flag", edge.revealed_by))
         spec = CommandSpec(
@@ -334,7 +336,9 @@ class ActionDomain:
         instruments = universe if c.instrument == "*" else [c.instrument]
         contexts = [c.context]
         if c.context == "*":
-            acted_on = any(CONTEXT in op.values() for op in edge.operators)
+            acted_on = any(CONTEXT in op.values() for op in edge.operators) or any(
+                CONTEXT in atom.params.values() for atom in atoms(edge.when)
+            )
             contexts = universe if acted_on else [None]
         for target, context, instrument in itertools.product(
             targets, contexts, instruments
@@ -350,10 +354,14 @@ class ActionDomain:
             ("here", ref) for ref in (spec.target, spec.context, spec.instrument)
             if ref is not None and ref != self._pid
         }
+        named = {
+            TARGET: target,
+            CONTEXT: spec.context,
+            INSTRUMENT: spec.instrument,
+        }
         for condition in (*c.conditions(self._pid), *edge.when):
-            pre.update(self._needed(condition, target))
+            pre.update(self._needed(condition, named))
         add: set[Fact] = set()
-        named = {TARGET: target, CONTEXT: spec.context}
         for declared in edge.operators:
             op = bind_roles(declared, named)
             kind = op.get("type")
@@ -397,13 +405,15 @@ class ActionDomain:
             return ("here", entity)
         return ("loc", entity, self._pid if container == PLAYER else container)
 
-    def _needed(self, condition: Condition, target: str | None) -> Iterator[Fact]:
+    def _needed(
+        self, condition: Condition, named: dict[str, str | None]
+    ) -> Iterator[Fact]:
         """Yield the facts *condition* asks for; alternatives are left out."""
         if isinstance(condition, dict):
             for child in condition.get("and", ()):
-                yield from self._needed(child, target)
+                yield from self._needed(child, named)
             return
-        roles = {PLAYER: self._pid, TARGET: target}
+        roles = {PLAYER: self._pid, **named}
         params = {
             name: roles.get(value, value) if name in ENTITY_PARAMS else value
             for name, value in condition.params.items()

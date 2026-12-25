@@ -53,7 +53,7 @@ El motor no sabe qué significa ningún verbo. Una regla tiene dos mitades, y el
 
 **A3 — Cómo se amplía el motor.** Con la pieza más pequeña, en este orden: usar un papel que ya existe donde aún no se admite; un parámetro nuevo; una condición nueva; una opción del vocabulario; un dato nuevo del estado. Los cinco operadores no aumentan.
 
-**A4 — Los papeles son simétricos.** Un papel que se puede consultar en una condición (`player`, `@anchor`, `@target`, `@context`) debería poder usarse en un operador. Donde no sea así, falta una pieza (tabla de abajo).
+**A4 — Los papeles son simétricos.** Un papel que se puede consultar en una condición (`player`, `@anchor`, `@target`, `@context`, `@instrument`) debería poder usarse en un operador. Donde no sea así, falta una pieza (tabla de abajo).
 
 **A5 — Toda ampliación cumple esto:**
 
@@ -231,7 +231,7 @@ class HyperEdge:
 - `subject == "player"` es un valor especial: el motor lo resuelve al `active_protagonist_id` en tiempo de validación. Cualquier otro valor se interpreta como un `entity_id` literal.
 - `target == "*"` e `instrument == "*"` son comodines: matchean cualquier entidad del tipo esperado en la room o inventario.
 - **Binding wildcard de operadores**: un operador con `entity: "*"` en una Hiper-Arista cuyo clique matcheó por wildcard se une al `entity_id` concreto que el jugador nombró. Ejemplo: el edge genérico `dejar <item>` con `target: "*"` y operador `TRANSFER entity: "*" from_container: "hero" to_container: "@anchor"` mueve el item exacto que el jugador dijo. Si no hay target resuelto, el operador queda sin cambios y falla con `entity_not_found` (nunca crashea).
-- **Lo que nombra el comando**: `@target` y `@context` valen en cualquier campo de un operador que guarde una entidad. Así `TRANSFER entity: "*" from_container: player to_container: "@context"` mete lo que sea en lo que sea. `validate` los rechaza si la clique no garantiza que haya alguien en ese papel, y en las reglas `@tick`, metas y efectos sin comando.
+- **Lo que nombra el comando**: `@target`, `@context` y `@instrument` valen en cualquier campo de un operador que guarde una entidad. Así `TRANSFER entity: "*" from_container: player to_container: "@context"` mete lo que sea en lo que sea. `validate` los rechaza si la clique no garantiza que haya alguien en ese papel, y en las reglas `@tick`, metas y efectos sin comando.
 - Nada puede acabar dentro de sí mismo, ni a través de otras cosas: el `TRANSFER` falla con `inside_itself`. Con `@all`, el destino no forma parte de «todo».
 - El orden lo decide la regla E5 (§4.2): primero `priority`, después lo específica que es cada regla. Esto reemplaza la lógica `if/else` (PRD 4.3): basta con definir varias Hiper-Aristas con el mismo par `(verb, target)`.
 - `operators` se almacena como `list[dict]` en el dataclass porque los datos vienen de YAML. El motor los convierte a los tipos concretos (`TransferOp`, `TransformOp`, etc.) al ejecutarlos.
@@ -1134,7 +1134,7 @@ Metas, Hiper-Aristas y aristas Macro usan el mismo lenguaje y el mismo evaluador
 
 Se combinan con `{and: [...]}` y `{or: [...]}`, anidados sin límite. Un tipo desconocido nunca se cumple, y `validate` lo señala.
 
-**Roles.** `entity` y `room` aceptan `player` (el protagonista activo). En `when` valen además `@anchor` (el lugar del sujeto o el origen del pasaje) y, solo en Hiper-Aristas, `@target` (la entidad sobre la que recae el comando) y `@context` (la otra que nombra, como a quién se le da algo).
+**Roles.** `entity` y `room` aceptan `player` (el protagonista activo). En `when` valen además `@anchor` (el lugar del sujeto o el origen del pasaje) y, solo en Hiper-Aristas, `@target` (la entidad sobre la que recae el comando), `@context` (la otra que nombra, como a quién se le da algo) e `@instrument` (con qué se hace).
 
 **`when`.** Hiper-Aristas y aristas Macro aceptan una lista de condiciones que deben cumplirse todas, además de sus campos cortos. En un pasaje, una que falla da el `gate_code` `condition`, y es fatal si hay `death_message`.
 
