@@ -225,7 +225,7 @@ class HyperEdge:
     operators: list[dict[str, Any]]  # secuencia de operadores atómicos (dicts, se castean a tipos concretos al ejecutar)
     output: str | None            # texto emitido como action_output al ejecutarse
     when: list                    # más condiciones, todas obligatorias (§4.5)
-    time_passes: bool = True      # si después actúan las reglas de turno (T11)
+    time_passes: bool | int = True  # si después actúan las reglas de turno (T11)
 ```
 
 **Notas de implementación**:
@@ -669,6 +669,7 @@ class TurnOrchestrator:
   - **Qué se lee.** El `output`, si el `subject` está donde el protagonista, o lo lleva encima, antes o después de actuar. Ahí `{name}` y `{description}` son los del `subject`, o los del lugar si es el protagonista.
   - Si un operador falla, la regla no hace nada y no se dice nada.
   - **Lo que no gasta turno.** Una acción con `time_passes: false` contesta y ya está: después no actúan las reglas de turno. Sirve para devolver una pregunta o una negativa, como cuando un comando no se entiende. Si el comando trata de varias cosas, basta con que una gaste turno. Las reglas `@…` no lo admiten.
+  - **Lo que gasta varios.** Con `time_passes: N` las reglas de turno actúan hasta N veces y paran en cuanto una dice algo, se cumple la meta o llega la derrota. Sirve para esperar o dormir. Sigue siendo un solo comando: `turn_number` avanza en 1.
   - No puede tener `target`, `context`, `instrument*` ni `component`: nadie ha nombrado nada. `validate` lo señala.
 - **T12 — Deshacer.** `DESHACER` devuelve la partida a justo antes del último turno que cambió algo del mundo, con su episodio, su protagonista activo y su número de turno.
   - Los comandos que no cambian nada (mirar, un error, `GUARDAR`) no cuentan como paso.
@@ -1600,7 +1601,7 @@ class HyperEdgeYAML(BaseModel):
     operators: list[dict[str, Any]] = []
     output: str | None = None
     when: list[dict[str, Any]] = []
-    time_passes: bool = True
+    time_passes: bool | int = True
 
 
 class CliqueYAML(BaseModel):
