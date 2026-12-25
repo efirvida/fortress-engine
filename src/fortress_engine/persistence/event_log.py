@@ -28,6 +28,7 @@ from fortress_engine.events.event_types import (
 from fortress_engine.persistence.repository import (
     CorruptEventError,
     IncompatibleSaveError,
+    SavedGame,
     WorldStateRepository,
 )
 
@@ -65,27 +66,34 @@ def apply_event(state: WorldState, event: EngineEvent) -> None:
     """Apply an event that happens within an episode to *state*.
 
     Raises:
+        KeyError: If it names something that the world does not have.
         ValueError: If *event* is not one of them.
     """
     payload = event.payload
 
+    def move(entity_id: str, anchor_id: str | None) -> None:
+        if anchor_id is not None:
+            state.get_entity(anchor_id)
+        state.move(entity_id, anchor_id)
+
     if event.type == ENTITY_TRANSFERRED:
-        state.move(payload["entity_id"], payload["to_container_id"])
+        move(payload["entity_id"], payload["to_container_id"])
     elif event.type == ENTITY_TRANSFORMED:
         entity = state.get_entity(payload["entity_id"])
         entity.components[payload["component_key"]] = payload["new_value"]
     elif event.type == ENTITY_COMBINED:
         for entity_id in payload["input_entity_ids"]:
-            state.move(entity_id, None)
-        state.move(payload["output_entity_id"], payload["anchor_id"])
+            move(entity_id, None)
+        move(payload["output_entity_id"], payload["anchor_id"])
     elif event.type == FLAG_SET:
         state.set_flag(payload["flag_name"], payload["new_value"])
         state.chance = payload.get("chance", state.chance)
     elif event.type == ENTITY_TELEPORTED:
-        state.move(payload["entity_id"], payload["to_anchor_id"])
+        move(payload["entity_id"], payload["to_anchor_id"])
     elif event.type == PASSAGE_OPENED:
         state.opened_passages.update(payload["macro_edge_ids"])
     elif event.type == PROTAGONIST_SWITCHED:
+        state.get_entity(payload["to_protagonist_id"])
         state.active_protagonist_id = payload["to_protagonist_id"]
     else:
         raise ValueError(f"unknown event type '{event.type}'")
@@ -154,6 +162,8 @@ class EventSourcingSaveSystem:
     def saves(self) -> list[dict[str, Any]]:
         """Describe the used slots, in order.
 
+        A save of another version of the world is loadable if it still fits.
+
         Raises:
             RepositoryError: If they could not be read.
         """
@@ -163,18 +173,29 @@ class EventSourcingSaveSystem:
                 "episode_id": save.episode_id,
                 "turn_number": save.game.turn_number,
                 "saved_at": save.saved_at.isoformat(),
-                "loadable": (
-                    save.game.log_version == LOG_VERSION
-                    and save.game.world_fingerprint == self._world_fingerprint
-                ),
+                "loadable": self._is_loadable(save.game),
             }
             for save in self._repository.list_saves(self._world_id)
         ]
+
+    def _is_loadable(self, saved: SavedGame) -> bool:
+        if saved.log_version != LOG_VERSION:
+            return False
+        if saved.world_fingerprint == self._world_fingerprint:
+            return True
+        try:
+            self.replay(self._repository.get_history(saved.head))
+        except CorruptEventError:
+            return False
+        return True
 
     def load(
         self, slot: str, state: WorldState
     ) -> DualGraphEngine | None:
         """Turn *state* into the game saved in *slot*.
+
+        The world may have changed since: what happened then happens again in
+        the one of today, as long as it has everything that took part.
 
         Returns:
             The graph of the saved episode, or ``None`` if the slot is empty.
@@ -190,10 +211,6 @@ class EventSourcingSaveSystem:
             raise IncompatibleSaveError(
                 "log version", saved.log_version, LOG_VERSION
             )
-        if saved.world_fingerprint != self._world_fingerprint:
-            raise IncompatibleSaveError(
-                "world", saved.world_fingerprint, self._world_fingerprint
-            )
 
         self._announce(SAVE_REPLAY_STARTED, slot, state.turn_number)
         try:
@@ -202,6 +219,12 @@ class EventSourcingSaveSystem:
             )
             restored.turn_number = saved.turn_number
             state.replace_with(restored)
+        except CorruptEventError as exc:
+            if saved.world_fingerprint == self._world_fingerprint:
+                raise
+            raise IncompatibleSaveError(
+                "world", saved.world_fingerprint, self._world_fingerprint
+            ) from exc
         finally:
             self._announce(SAVE_REPLAY_ENDED, slot, state.turn_number)
 
@@ -236,11 +259,21 @@ class EventSourcingSaveSystem:
                     )
                 else:
                     apply_event(state, event)
+                    if event.type == PASSAGE_OPENED:
+                        self._check_passages(graph, state)
             except (KeyError, TypeError, ValueError) as exc:
                 raise CorruptEventError(str(event.event_id), str(exc)) from exc
         if graph is None:
             raise CorruptEventError("-", "the history starts no episode")
         return state, graph
+
+    @staticmethod
+    def _check_passages(graph: DualGraphEngine | None, state: WorldState) -> None:
+        """Raise ``ValueError`` if a passage that was opened is not there."""
+        known = {e.macro_edge_id for e in graph.iter_macro_edges()} if graph else set()
+        gone = state.opened_passages - known
+        if gone:
+            raise ValueError(f"no passage {', '.join(sorted(gone))}")
 
     def _announce(self, event_type: str, slot: str, turn_number: int) -> None:
         self._event_bus.emit(

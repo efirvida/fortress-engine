@@ -1,6 +1,7 @@
 """Saving and loading real games, through the engine a player uses."""
 
 import copy
+import json
 import re
 import shutil
 import sqlite3
@@ -238,20 +239,39 @@ def test_a_save_of_another_log_version_is_refused(db):
     assert game.state.to_dict() == before
 
 
-def test_a_save_is_refused_after_the_world_changes(tmp_path, db):
-    """Replaying over another map could go wrong without anyone noticing."""
+def edited(world: Path, old: str, new: str) -> None:
+    """Replace *old* in the episodes of *world*."""
+    found = 0
+    for path in world.glob("episodes/*.yaml"):
+        text = path.read_text(encoding="utf-8")
+        found += text.count(old)
+        path.write_text(text.replace(old, new), encoding="utf-8")
+    assert found
+
+
+def test_a_game_goes_on_after_the_world_is_improved(tmp_path, db):
+    """Saved at any point, over a world with other texts, and won."""
     world = tmp_path / "world"
     shutil.copytree(FARO, world)
-    Game(world, db).say("guardar")
-    assert Game(world, db).say("cargar").startswith("Partida cargada")
-
+    order = commands(FARO, "walkthrough.txt")
+    old = Game(world, db)
+    old.say(*order[:-1], "guardar")
     with (world / "world.yaml").open("a", encoding="utf-8") as file:
         file.write("# edited\n")
+    edited(world, 'name: "La noche sin luz"', 'name: "La noche"')
+
     game = Game(world, db)
-    before = copy.deepcopy(game.state.to_dict())
-    game.say("cargar")
-    assert game.error()["error_code"] == "save_incompatible"
-    assert game.state.to_dict() == before
+    assert game.say("partidas").startswith("Ranura 1: La noche, turno ")
+    assert game.say("cargar").startswith("Partida cargada")
+    assert game.state.to_dict() == old.state.to_dict()
+    game.say(order[-1])
+    assert "episode_completed" in {e.type for e in game.events}
+
+    # Kept again, it belongs to the world of today.
+    game = Game(world, db)
+    game.say("cargar", "guardar")
+    summary = game.saves._repository.find_save(game.saves._world_id, "1")
+    assert summary.world_fingerprint == game.saves._world_fingerprint
 
 
 def test_a_corrupt_event_leaves_the_game_alone(db):
@@ -304,19 +324,44 @@ def test_the_saves_are_listed(db):
     ]
 
 
-def test_listing_says_which_saves_are_outdated(tmp_path, db):
-    world = tmp_path / "faro"
-    shutil.copytree(FARO, world)
-    Game(world, db).say("guardar 2")
-    episode = next((world / "episodes").glob("*.yaml"))
-    episode.write_text(
-        episode.read_text(encoding="utf-8").replace('id: "noche"', 'id: "noche"  # otra'),
-        encoding="utf-8",
-    )
-    game = Game(world, db)
-    assert game.say("saves") == (
-        "Ranura 2: de otra versión del mundo, no se puede cargar."
-    )
+@pytest.mark.parametrize("history, table, change", [
+    # What was carried, where one was, a door, an episode or a player is gone.
+    (["tomar llave"], "entity_transferred", {"entity_id": "gone"}),
+    (["tomar llave"], "entity_transferred", {"to_container_id": "gone"}),
+    (["tomar llave", "ir puerta"], "entity_teleported", {"to_anchor_id": "gone"}),
+    (["tomar llave", "ir puerta", "ir trampilla diciendo marea alta"], "passage_opened", {"macro_edge_ids": ["gone"]}),
+    (["cambiar a bruno"], "protagonist_switched", {"to_protagonist_id": "gone"}),
+    ([], "episode_started", {"episode_id": "gone"}),
+])
+def test_a_game_that_does_not_fit_the_world_is_refused(db, history, table, change):
+    game = Game(FARO, db)
+    game.say(*history, "guardar 2")
+    with sqlite3.connect(db) as connection:
+        [(row, payload)] = connection.execute(
+            "SELECT id, payload FROM event_log WHERE event_type = ? ORDER BY id DESC LIMIT 1",
+            (table,),
+        ).fetchall()
+        connection.execute(
+            "UPDATE event_log SET payload = ? WHERE id = ?",
+            (json.dumps({**json.loads(payload), **change}), row),
+        )
+        connection.execute("UPDATE save_slots SET world_fingerprint = 'old'")
+    connection.close()
+    before = copy.deepcopy(game.state.to_dict())
+    assert game.say("cargar 2") == "Esa partida se guardó con otra versión del juego."
+    assert game.error()["error_code"] == "save_incompatible"
+    assert game.error()["data"]["reason"].startswith("world old, expected ")
+    assert game.state.to_dict() == before
+    assert game.say("partidas") == "Ranura 2: de otra versión del mundo, no se puede cargar."
+
+
+def test_a_save_of_another_log_version_is_listed_as_such(db):
+    game = Game(FARO, db)
+    game.say("guardar 2")
+    with sqlite3.connect(db) as connection:
+        connection.execute("UPDATE save_slots SET log_version = 99")
+    connection.close()
+    assert game.say("partidas") == "Ranura 2: de otra versión del mundo, no se puede cargar."
 
 
 def test_listing_fails_without_a_place_or_with_a_broken_one(db):
