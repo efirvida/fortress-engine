@@ -22,6 +22,7 @@ from fortress_engine.engine.conditions import (
     ANCHOR,
     CONTEXT,
     INSTRUMENT,
+    SUBJECT_ANCHOR,
     TARGET,
     all_hold,
 )
@@ -1601,8 +1602,11 @@ class TurnOrchestrator:
                 else subject
             )
             seen = actor is None or self._is_present(actor, protagonist_id)
+            place = self._state.get_entity(actor or protagonist_id).spatial_anchor
             executed = self._execute_operators(
-                rule.operators, protagonist_id, report=False
+                [bind_roles(op, {SUBJECT_ANCHOR: place}) for op in rule.operators],
+                protagonist_id,
+                report=False,
             )
             if executed is None:
                 continue

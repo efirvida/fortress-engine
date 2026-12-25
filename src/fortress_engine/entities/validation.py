@@ -13,6 +13,7 @@ from fortress_engine.engine.conditions import (
     CONTEXT,
     ENTITY_PARAMS,
     INSTRUMENT,
+    SUBJECT_ANCHOR,
     PLAYER,
     TARGET,
     Condition,
@@ -222,6 +223,8 @@ def _action_problems(he: HyperEdge, known: set[str]) -> Iterator[str]:
         )
         if who is not None and who not in _UNNAMED
     }
+    if he.clique.verb == TICK:
+        named = {SUBJECT_ANCHOR}
     for op in he.operators:
         yield from _operator_problems(label, op, known, frozenset(named))
     yield from _condition_problems(
@@ -251,7 +254,7 @@ def _operator_problems(
     refs = [(field, op.get(field)) for field in _OPERATOR_REFS]
     refs += [("input_entities", value) for value in op.get("input_entities", [])]
     for field, value in refs:
-        if value in _NAMED:
+        if value in (*_NAMED, SUBJECT_ANCHOR):
             if field not in ENTITY_FIELDS or value not in named:
                 yield (
                     f"{label}: {op['type']} {field} '{value}' "
