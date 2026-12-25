@@ -174,6 +174,10 @@ class ClassicParser(ParserInterface):
         self._conjunctions: frozenset[str] = frozenset(
             _normalize(w) for w in vocab_dict.get("conjunctions", [])
         )
+        # Words that leave things out of "everything".
+        self._except_words: frozenset[str] = frozenset(
+            _normalize(w) for w in vocab_dict.get("except_words", [])
+        )
         # What parts who has to act from what is to be done.
         self._address_marks: frozenset[str] = frozenset(
             _normalize(w) for w in vocab_dict.get("address_marks", [])
@@ -319,6 +323,20 @@ class ClassicParser(ParserInterface):
             if verb in self._carried_first_verbs
             else _AROUND_FIRST,
         )
+        spared: list[str] = []
+        if (
+            len(target_tokens) > 1
+            and target_tokens[0] in self._all_words
+            and target_tokens[1] in self._except_words
+        ):
+            for tokens in self._split_things(target_tokens[2:], view, scope):
+                left_out: list[ParseProblem] = []
+                thing = self._resolve_phrase(
+                    "target", tokens, view, left_out, scope
+                )
+                if thing is not None and not left_out:
+                    spared.append(thing)
+            target_tokens = target_tokens[:1]
         parts = self._split_things(target_tokens, view, scope)
         target_tokens = parts[0]
         target: str | None
@@ -356,6 +374,7 @@ class ClassicParser(ParserInterface):
             instrument=instrument,
             text=spoken_text,
             problems=tuple(problems),
+            spared=tuple(spared),
             words={
                 role: " ".join(words)
                 for role, words in (
@@ -701,6 +720,7 @@ def _vocabulary_to_dict(v: Vocabulary) -> dict:
         "movement_verbs": list(v.movement_verbs),
         "pronouns": list(v.pronouns),
         "conjunctions": list(v.conjunctions),
+        "except_words": list(v.except_words),
         "address_marks": list(v.address_marks),
         "address_verbs": {k: list(w) for k, w in v.address_verbs.items()},
     }

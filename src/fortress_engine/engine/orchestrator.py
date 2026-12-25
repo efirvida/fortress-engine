@@ -512,7 +512,9 @@ class TurnOrchestrator:
                 *state.seen_around(hero.spatial_anchor or ""),
                 *state.within_reach(hero.entity_id),
             )
-            if rules and thing.entity_id not in state.player_controlled_entities
+            if rules and thing.entity_id not in (
+                *state.player_controlled_entities, *parsed.spared
+            )
         ]
         reach.sort(key=lambda thing: (
             -state.arrivals.index(thing) if thing in state.arrivals else 1
@@ -602,6 +604,7 @@ class TurnOrchestrator:
             ),
             subject_id=parsed.subject,
             passage_to=self._way_named(selected, parsed),
+            spared=parsed.spared,
         )
 
         # 10. Emit action_output if the edge has output text.  A failed action
@@ -672,6 +675,7 @@ class TurnOrchestrator:
         refusal: str | None = None,
         subject_id: str | None = None,
         passage_to: str | None = None,
+        spared: tuple[str, ...] = (),
     ) -> list[str] | None:
         """Execute a list of operator dicts, all or nothing.
 
@@ -686,7 +690,7 @@ class TurnOrchestrator:
         the player named; ``@target``, ``@context`` and ``@instrument`` stand
         for the things the command names, in any field that holds an entity;
         ``@subject`` for who acts and ``@passage`` for *passage_to*, where
-        the passage it names leads.
+        the passage it names leads.  Everything leaves out what is *spared*.
         """
         named = {
             TARGET: resolved_target_id,
@@ -700,7 +704,10 @@ class TurnOrchestrator:
         for declared in operators:
             op = bind_roles(declared, named)
             if op.get("entity") == EVERYTHING:
-                expanded = self._expand_everything(op, protagonist_id)
+                expanded = [
+                    one for one in self._expand_everything(op, protagonist_id)
+                    if one["entity"] not in spared
+                ]
                 nothing_to_move = nothing_to_move or not expanded
                 bound_ops.extend(expanded)
             else:

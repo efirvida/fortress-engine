@@ -248,7 +248,7 @@ class VocabularyYAML(BaseModel):
     Several orders at once: ``order_separators`` part them,
     ``repeat_words`` alone give the last one again, and ``pronouns`` stand
     for the last thing a command was about.  ``conjunctions`` join several
-    things for the same verb.
+    things for the same verb, and ``except_words`` leave some out of all.
 
     Orders to others: a name before one of ``address_marks``, or between one
     of ``address_verbs`` and a mark or one of its own words, is who has to do
@@ -279,6 +279,7 @@ class VocabularyYAML(BaseModel):
     repeat_words: list[str] = []
     pronouns: list[str] = []
     conjunctions: list[str] = []
+    except_words: list[str] = []
     address_marks: list[str] = []
     address_verbs: dict[str, list[str]] = {}
 
@@ -348,6 +349,7 @@ class Vocabulary:
     repeat_words: list[str] = dc_field(default_factory=list)
     pronouns: list[str] = dc_field(default_factory=list)
     conjunctions: list[str] = dc_field(default_factory=list)
+    except_words: list[str] = dc_field(default_factory=list)
     address_marks: list[str] = dc_field(default_factory=list)
     address_verbs: dict[str, list[str]] = dc_field(default_factory=dict)
 
@@ -647,6 +649,7 @@ class EntityLoader:
             repeat_words=list(v.repeat_words),
             pronouns=list(v.pronouns),
             conjunctions=list(v.conjunctions),
+            except_words=list(v.except_words),
             address_marks=list(v.address_marks),
             address_verbs={k: list(w) for k, w in v.address_verbs.items()},
         )
