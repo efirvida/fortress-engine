@@ -190,6 +190,7 @@ class HyperEdgeYAML(BaseModel):
     operators: list[dict[str, Any]] = []
     output: str | None = None
     when: list[dict[str, Any]] = []
+    time_passes: bool = True
 
 
 class MacroEdgeYAML(BaseModel):
@@ -435,6 +436,7 @@ def _hyper_edge_from_model(m: HyperEdgeYAML) -> HyperEdge:
         operators=list(m.operators),
         output=m.output,
         when=[_goal_item_from_dict(item) for item in m.when],
+        time_passes=m.time_passes,
     )
 
 
