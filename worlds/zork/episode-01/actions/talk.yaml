@@ -1,5 +1,5 @@
-- hyper_edge_id: put_6286
-  name: put_6286
+- hyper_edge_id: put_6287
+  name: put_6287
   priority: -20
   clique:
     subject: player
@@ -9,8 +9,8 @@
   output: What do you want to put the {said_target} in?
   asks: in
   time_passes: false
-- hyper_edge_id: give_6287
-  name: give_6287
+- hyper_edge_id: give_6288
+  name: give_6288
   priority: -20
   clique:
     subject: player
@@ -20,8 +20,8 @@
   output: What do you want to give the {said_target} to?
   asks: to
   time_passes: false
-- hyper_edge_id: tie_6288
-  name: tie_6288
+- hyper_edge_id: tie_6289
+  name: tie_6289
   priority: -20
   clique:
     subject: player
@@ -31,16 +31,16 @@
   output: What do you want to tie the {said_target} to?
   asks: to
   time_passes: false
-- hyper_edge_id: climb_6289
-  name: climb_6289
+- hyper_edge_id: climb_6290
+  name: climb_6290
   priority: -9
   clique:
     subject: player
     verb: climb
     target: '@none'
   output: You can't go that way.
-- hyper_edge_id: take_6290
-  name: take_6290
+- hyper_edge_id: take_6291
+  name: take_6291
   priority: -20
   clique:
     subject: player
@@ -49,8 +49,8 @@
   output: What do you want to {said}?
   asks: ''
   time_passes: false
-- hyper_edge_id: drop_6291
-  name: drop_6291
+- hyper_edge_id: drop_6292
+  name: drop_6292
   priority: -20
   clique:
     subject: player
@@ -59,8 +59,8 @@
   output: What do you want to {said}?
   asks: ''
   time_passes: false
-- hyper_edge_id: put_6292
-  name: put_6292
+- hyper_edge_id: put_6293
+  name: put_6293
   priority: -20
   clique:
     subject: player
@@ -69,8 +69,8 @@
   output: What do you want to {said}?
   asks: ''
   time_passes: false
-- hyper_edge_id: open_6293
-  name: open_6293
+- hyper_edge_id: open_6294
+  name: open_6294
   priority: -20
   clique:
     subject: player
@@ -79,8 +79,8 @@
   output: What do you want to {said}?
   asks: ''
   time_passes: false
-- hyper_edge_id: close_6294
-  name: close_6294
+- hyper_edge_id: close_6295
+  name: close_6295
   priority: -20
   clique:
     subject: player
@@ -89,8 +89,8 @@
   output: What do you want to {said}?
   asks: ''
   time_passes: false
-- hyper_edge_id: read_6295
-  name: read_6295
+- hyper_edge_id: read_6296
+  name: read_6296
   priority: -20
   clique:
     subject: player
@@ -99,8 +99,8 @@
   output: What do you want to {said}?
   asks: ''
   time_passes: false
-- hyper_edge_id: examine_6296
-  name: examine_6296
+- hyper_edge_id: examine_6297
+  name: examine_6297
   priority: -20
   clique:
     subject: player
@@ -109,8 +109,8 @@
   output: What do you want to {said}?
   asks: ''
   time_passes: false
-- hyper_edge_id: move_6297
-  name: move_6297
+- hyper_edge_id: move_6298
+  name: move_6298
   priority: -20
   clique:
     subject: player
@@ -119,8 +119,8 @@
   output: What do you want to {said}?
   asks: ''
   time_passes: false
-- hyper_edge_id: count_6298
-  name: count_6298
+- hyper_edge_id: count_6299
+  name: count_6299
   priority: -20
   clique:
     subject: player
@@ -129,18 +129,18 @@
   output: What do you want to {said}?
   asks: ''
   time_passes: false
-- hyper_edge_id: listen_6299
-  name: listen_6299
+- hyper_edge_id: listen_6300
+  name: listen_6300
   priority: -20
   clique:
     subject: player
     verb: listen
     target: '@none'
-  output: What do you want to {said}?
-  asks: ''
+  output: What do you want to {said} to?
+  asks: to
   time_passes: false
-- hyper_edge_id: look_under_6300
-  name: look_under_6300
+- hyper_edge_id: look_under_6301
+  name: look_under_6301
   priority: -20
   clique:
     subject: player
@@ -149,8 +149,8 @@
   output: What do you want to {said}?
   asks: ''
   time_passes: false
-- hyper_edge_id: eat_6301
-  name: eat_6301
+- hyper_edge_id: eat_6302
+  name: eat_6302
   priority: -20
   clique:
     subject: player
@@ -159,8 +159,8 @@
   output: What do you want to {said}?
   asks: ''
   time_passes: false
-- hyper_edge_id: attack_6302
-  name: attack_6302
+- hyper_edge_id: attack_6303
+  name: attack_6303
   priority: -20
   clique:
     subject: player
@@ -169,8 +169,8 @@
   output: What do you want to {said}?
   asks: ''
   time_passes: false
-- hyper_edge_id: give_6303
-  name: give_6303
+- hyper_edge_id: give_6304
+  name: give_6304
   priority: -20
   clique:
     subject: player
@@ -179,8 +179,8 @@
   output: What do you want to {said}?
   asks: ''
   time_passes: false
-- hyper_edge_id: throw_6304
-  name: throw_6304
+- hyper_edge_id: throw_6305
+  name: throw_6305
   priority: -20
   clique:
     subject: player
@@ -189,8 +189,8 @@
   output: What do you want to {said}?
   asks: ''
   time_passes: false
-- hyper_edge_id: talk_6305
-  name: talk_6305
+- hyper_edge_id: talk_6306
+  name: talk_6306
   priority: -20
   clique:
     subject: player
@@ -199,8 +199,8 @@
   output: What do you want to {said}?
   asks: ''
   time_passes: false
-- hyper_edge_id: unlock_6306
-  name: unlock_6306
+- hyper_edge_id: unlock_6307
+  name: unlock_6307
   priority: -20
   clique:
     subject: player
@@ -209,8 +209,8 @@
   output: What do you want to {said}?
   asks: ''
   time_passes: false
-- hyper_edge_id: lock_6307
-  name: lock_6307
+- hyper_edge_id: lock_6308
+  name: lock_6308
   priority: -20
   clique:
     subject: player
@@ -219,8 +219,8 @@
   output: What do you want to {said}?
   asks: ''
   time_passes: false
-- hyper_edge_id: kiss_6308
-  name: kiss_6308
+- hyper_edge_id: kiss_6309
+  name: kiss_6309
   priority: -20
   clique:
     subject: player
@@ -229,8 +229,8 @@
   output: What do you want to {said}?
   asks: ''
   time_passes: false
-- hyper_edge_id: kick_6309
-  name: kick_6309
+- hyper_edge_id: kick_6310
+  name: kick_6310
   priority: -20
   clique:
     subject: player
@@ -239,8 +239,8 @@
   output: What do you want to {said}?
   asks: ''
   time_passes: false
-- hyper_edge_id: push_6310
-  name: push_6310
+- hyper_edge_id: push_6311
+  name: push_6311
   priority: -20
   clique:
     subject: player
@@ -249,8 +249,8 @@
   output: What do you want to {said}?
   asks: ''
   time_passes: false
-- hyper_edge_id: wave_6311
-  name: wave_6311
+- hyper_edge_id: wave_6312
+  name: wave_6312
   priority: -20
   clique:
     subject: player
@@ -259,8 +259,8 @@
   output: What do you want to {said}?
   asks: ''
   time_passes: false
-- hyper_edge_id: raise_6312
-  name: raise_6312
+- hyper_edge_id: raise_6313
+  name: raise_6313
   priority: -20
   clique:
     subject: player
@@ -269,8 +269,8 @@
   output: What do you want to {said}?
   asks: ''
   time_passes: false
-- hyper_edge_id: lower_6313
-  name: lower_6313
+- hyper_edge_id: lower_6314
+  name: lower_6314
   priority: -20
   clique:
     subject: player
@@ -279,8 +279,8 @@
   output: What do you want to {said}?
   asks: ''
   time_passes: false
-- hyper_edge_id: smell_6314
-  name: smell_6314
+- hyper_edge_id: smell_6315
+  name: smell_6315
   priority: -20
   clique:
     subject: player
@@ -289,8 +289,8 @@
   output: What do you want to {said}?
   asks: ''
   time_passes: false
-- hyper_edge_id: rub_6315
-  name: rub_6315
+- hyper_edge_id: rub_6316
+  name: rub_6316
   priority: -20
   clique:
     subject: player
@@ -299,8 +299,8 @@
   output: What do you want to {said}?
   asks: ''
   time_passes: false
-- hyper_edge_id: wake_6316
-  name: wake_6316
+- hyper_edge_id: wake_6317
+  name: wake_6317
   priority: -20
   clique:
     subject: player
@@ -309,8 +309,8 @@
   output: What do you want to {said}?
   asks: ''
   time_passes: false
-- hyper_edge_id: turn_on_6317
-  name: turn_on_6317
+- hyper_edge_id: turn_on_6318
+  name: turn_on_6318
   priority: -20
   clique:
     subject: player
@@ -319,8 +319,8 @@
   output: What do you want to {said}?
   asks: ''
   time_passes: false
-- hyper_edge_id: turn_off_6318
-  name: turn_off_6318
+- hyper_edge_id: turn_off_6319
+  name: turn_off_6319
   priority: -20
   clique:
     subject: player
@@ -329,8 +329,8 @@
   output: What do you want to {said}?
   asks: ''
   time_passes: false
-- hyper_edge_id: turn_6319
-  name: turn_6319
+- hyper_edge_id: turn_6320
+  name: turn_6320
   priority: -20
   clique:
     subject: player
@@ -339,8 +339,8 @@
   output: What do you want to {said}?
   asks: ''
   time_passes: false
-- hyper_edge_id: tie_6320
-  name: tie_6320
+- hyper_edge_id: tie_6321
+  name: tie_6321
   priority: -20
   clique:
     subject: player
@@ -349,8 +349,8 @@
   output: What do you want to {said}?
   asks: ''
   time_passes: false
-- hyper_edge_id: untie_6321
-  name: untie_6321
+- hyper_edge_id: untie_6322
+  name: untie_6322
   priority: -20
   clique:
     subject: player
@@ -359,8 +359,8 @@
   output: What do you want to {said}?
   asks: ''
   time_passes: false
-- hyper_edge_id: ring_6322
-  name: ring_6322
+- hyper_edge_id: ring_6323
+  name: ring_6323
   priority: -20
   clique:
     subject: player
@@ -369,8 +369,8 @@
   output: What do you want to {said}?
   asks: ''
   time_passes: false
-- hyper_edge_id: plug_6323
-  name: plug_6323
+- hyper_edge_id: plug_6324
+  name: plug_6324
   priority: -20
   clique:
     subject: player
@@ -379,8 +379,8 @@
   output: What do you want to {said}?
   asks: ''
   time_passes: false
-- hyper_edge_id: squeeze_6324
-  name: squeeze_6324
+- hyper_edge_id: squeeze_6325
+  name: squeeze_6325
   priority: -20
   clique:
     subject: player
@@ -389,8 +389,8 @@
   output: What do you want to {said}?
   asks: ''
   time_passes: false
-- hyper_edge_id: oil_6325
-  name: oil_6325
+- hyper_edge_id: oil_6326
+  name: oil_6326
   priority: -20
   clique:
     subject: player
@@ -399,8 +399,8 @@
   output: What do you want to {said}?
   asks: ''
   time_passes: false
-- hyper_edge_id: burn_6326
-  name: burn_6326
+- hyper_edge_id: burn_6327
+  name: burn_6327
   priority: -20
   clique:
     subject: player
@@ -409,8 +409,8 @@
   output: What do you want to {said}?
   asks: ''
   time_passes: false
-- hyper_edge_id: break_6327
-  name: break_6327
+- hyper_edge_id: break_6328
+  name: break_6328
   priority: -20
   clique:
     subject: player
@@ -419,8 +419,8 @@
   output: What do you want to {said}?
   asks: ''
   time_passes: false
-- hyper_edge_id: drink_6328
-  name: drink_6328
+- hyper_edge_id: drink_6329
+  name: drink_6329
   priority: -20
   clique:
     subject: player
@@ -429,8 +429,8 @@
   output: What do you want to {said}?
   asks: ''
   time_passes: false
-- hyper_edge_id: fill_6329
-  name: fill_6329
+- hyper_edge_id: fill_6330
+  name: fill_6330
   priority: -20
   clique:
     subject: player
@@ -439,8 +439,8 @@
   output: What do you want to {said}?
   asks: ''
   time_passes: false
-- hyper_edge_id: pour_6330
-  name: pour_6330
+- hyper_edge_id: pour_6331
+  name: pour_6331
   priority: -20
   clique:
     subject: player
@@ -449,8 +449,8 @@
   output: What do you want to {said}?
   asks: ''
   time_passes: false
-- hyper_edge_id: cross_6331
-  name: cross_6331
+- hyper_edge_id: cross_6332
+  name: cross_6332
   priority: -20
   clique:
     subject: player
@@ -459,8 +459,8 @@
   output: What do you want to {said}?
   asks: ''
   time_passes: false
-- hyper_edge_id: shake_6332
-  name: shake_6332
+- hyper_edge_id: shake_6333
+  name: shake_6333
   priority: -20
   clique:
     subject: player
@@ -469,8 +469,8 @@
   output: What do you want to {said}?
   asks: ''
   time_passes: false
-- hyper_edge_id: pull_6333
-  name: pull_6333
+- hyper_edge_id: pull_6334
+  name: pull_6334
   priority: -20
   clique:
     subject: player
@@ -479,8 +479,8 @@
   output: What do you want to {said}?
   asks: ''
   time_passes: false
-- hyper_edge_id: inflate_6334
-  name: inflate_6334
+- hyper_edge_id: inflate_6335
+  name: inflate_6335
   priority: -20
   clique:
     subject: player
@@ -489,8 +489,8 @@
   output: What do you want to {said}?
   asks: ''
   time_passes: false
-- hyper_edge_id: deflate_6335
-  name: deflate_6335
+- hyper_edge_id: deflate_6336
+  name: deflate_6336
   priority: -20
   clique:
     subject: player
@@ -499,8 +499,8 @@
   output: What do you want to {said}?
   asks: ''
   time_passes: false
-- hyper_edge_id: board_6336
-  name: board_6336
+- hyper_edge_id: board_6337
+  name: board_6337
   priority: -20
   clique:
     subject: player
@@ -509,8 +509,8 @@
   output: What do you want to {said}?
   asks: ''
   time_passes: false
-- hyper_edge_id: wind_6337
-  name: wind_6337
+- hyper_edge_id: wind_6338
+  name: wind_6338
   priority: -20
   clique:
     subject: player
@@ -519,8 +519,8 @@
   output: What do you want to {said}?
   asks: ''
   time_passes: false
-- hyper_edge_id: brush_6338
-  name: brush_6338
+- hyper_edge_id: brush_6339
+  name: brush_6339
   priority: -20
   clique:
     subject: player
@@ -529,8 +529,8 @@
   output: What do you want to {said}?
   asks: ''
   time_passes: false
-- hyper_edge_id: disenchant_6339
-  name: disenchant_6339
+- hyper_edge_id: disenchant_6340
+  name: disenchant_6340
   priority: -20
   clique:
     subject: player
@@ -539,8 +539,8 @@
   output: What do you want to {said}?
   asks: ''
   time_passes: false
-- hyper_edge_id: enchant_6340
-  name: enchant_6340
+- hyper_edge_id: enchant_6341
+  name: enchant_6341
   priority: -20
   clique:
     subject: player
@@ -549,8 +549,8 @@
   output: What do you want to {said}?
   asks: ''
   time_passes: false
-- hyper_edge_id: drink_from_6341
-  name: drink_from_6341
+- hyper_edge_id: drink_from_6342
+  name: drink_from_6342
   priority: -20
   clique:
     subject: player
@@ -559,8 +559,8 @@
   output: What do you want to {said}?
   asks: ''
   time_passes: false
-- hyper_edge_id: hatch_6342
-  name: hatch_6342
+- hyper_edge_id: hatch_6343
+  name: hatch_6343
   priority: -20
   clique:
     subject: player
@@ -569,8 +569,8 @@
   output: What do you want to {said}?
   asks: ''
   time_passes: false
-- hyper_edge_id: knock_6343
-  name: knock_6343
+- hyper_edge_id: knock_6344
+  name: knock_6344
   priority: -20
   clique:
     subject: player
@@ -579,8 +579,8 @@
   output: What do you want to {said}?
   asks: ''
   time_passes: false
-- hyper_edge_id: lean_on_6344
-  name: lean_on_6344
+- hyper_edge_id: lean_on_6345
+  name: lean_on_6345
   priority: -20
   clique:
     subject: player
@@ -589,8 +589,8 @@
   output: What do you want to {said}?
   asks: ''
   time_passes: false
-- hyper_edge_id: look_behind_6345
-  name: look_behind_6345
+- hyper_edge_id: look_behind_6346
+  name: look_behind_6346
   priority: -20
   clique:
     subject: player
@@ -599,8 +599,8 @@
   output: What do you want to {said}?
   asks: ''
   time_passes: false
-- hyper_edge_id: look_on_6346
-  name: look_on_6346
+- hyper_edge_id: look_on_6347
+  name: look_on_6347
   priority: -20
   clique:
     subject: player
@@ -609,8 +609,8 @@
   output: What do you want to {said}?
   asks: ''
   time_passes: false
-- hyper_edge_id: make_6347
-  name: make_6347
+- hyper_edge_id: make_6348
+  name: make_6348
   priority: -20
   clique:
     subject: player
@@ -619,8 +619,8 @@
   output: What do you want to {said}?
   asks: ''
   time_passes: false
-- hyper_edge_id: melt_6348
-  name: melt_6348
+- hyper_edge_id: melt_6349
+  name: melt_6349
   priority: -20
   clique:
     subject: player
@@ -629,8 +629,8 @@
   output: What do you want to {said}?
   asks: ''
   time_passes: false
-- hyper_edge_id: pick_6349
-  name: pick_6349
+- hyper_edge_id: pick_6350
+  name: pick_6350
   priority: -20
   clique:
     subject: player
@@ -639,8 +639,8 @@
   output: What do you want to {said}?
   asks: ''
   time_passes: false
-- hyper_edge_id: play_6350
-  name: play_6350
+- hyper_edge_id: play_6351
+  name: play_6351
   priority: -20
   clique:
     subject: player
@@ -649,8 +649,8 @@
   output: What do you want to {said}?
   asks: ''
   time_passes: false
-- hyper_edge_id: pump_6351
-  name: pump_6351
+- hyper_edge_id: pump_6352
+  name: pump_6352
   priority: -20
   clique:
     subject: player
@@ -659,8 +659,8 @@
   output: What do you want to {said}?
   asks: ''
   time_passes: false
-- hyper_edge_id: search_6352
-  name: search_6352
+- hyper_edge_id: search_6353
+  name: search_6353
   priority: -20
   clique:
     subject: player
@@ -669,8 +669,8 @@
   output: What do you want to {said}?
   asks: ''
   time_passes: false
-- hyper_edge_id: send_for_6353
-  name: send_for_6353
+- hyper_edge_id: send_for_6354
+  name: send_for_6354
   priority: -20
   clique:
     subject: player
@@ -679,8 +679,8 @@
   output: What do you want to {said}?
   asks: ''
   time_passes: false
-- hyper_edge_id: slide_6354
-  name: slide_6354
+- hyper_edge_id: slide_6355
+  name: slide_6355
   priority: -20
   clique:
     subject: player
@@ -689,8 +689,8 @@
   output: What do you want to {said}?
   asks: ''
   time_passes: false
-- hyper_edge_id: spin_6355
-  name: spin_6355
+- hyper_edge_id: spin_6356
+  name: spin_6356
   priority: -20
   clique:
     subject: player
@@ -699,8 +699,8 @@
   output: What do you want to {said}?
   asks: ''
   time_passes: false
-- hyper_edge_id: spray_6356
-  name: spray_6356
+- hyper_edge_id: spray_6357
+  name: spray_6357
   priority: -20
   clique:
     subject: player
@@ -709,8 +709,8 @@
   output: What do you want to {said}?
   asks: ''
   time_passes: false
-- hyper_edge_id: tell_6357
-  name: tell_6357
+- hyper_edge_id: tell_6358
+  name: tell_6358
   priority: -20
   clique:
     subject: player
@@ -719,8 +719,8 @@
   output: What do you want to {said}?
   asks: ''
   time_passes: false
-- hyper_edge_id: wear_6358
-  name: wear_6358
+- hyper_edge_id: wear_6359
+  name: wear_6359
   priority: -20
   clique:
     subject: player
@@ -729,8 +729,8 @@
   output: What do you want to {said}?
   asks: ''
   time_passes: false
-- hyper_edge_id: jump_over_6359
-  name: jump_over_6359
+- hyper_edge_id: jump_over_6360
+  name: jump_over_6360
   priority: -20
   clique:
     subject: player
@@ -739,8 +739,8 @@
   output: What do you want to {said}?
   asks: ''
   time_passes: false
-- hyper_edge_id: climb_on_6360
-  name: climb_on_6360
+- hyper_edge_id: climb_on_6361
+  name: climb_on_6361
   priority: -20
   clique:
     subject: player
@@ -749,8 +749,8 @@
   output: What do you want to {said}?
   asks: ''
   time_passes: false
-- hyper_edge_id: find_6361
-  name: find_6361
+- hyper_edge_id: find_6362
+  name: find_6362
   priority: -20
   clique:
     subject: player
@@ -759,8 +759,8 @@
   output: What do you want to {said}?
   asks: ''
   time_passes: false
-- hyper_edge_id: cut_6362
-  name: cut_6362
+- hyper_edge_id: cut_6363
+  name: cut_6363
   priority: -20
   clique:
     subject: player
@@ -769,8 +769,8 @@
   output: What do you want to {said}?
   asks: ''
   time_passes: false
-- hyper_edge_id: swing_6363
-  name: swing_6363
+- hyper_edge_id: swing_6364
+  name: swing_6364
   priority: -20
   clique:
     subject: player
@@ -779,8 +779,8 @@
   output: What do you want to {said}?
   asks: ''
   time_passes: false
-- hyper_edge_id: look_in_6364
-  name: look_in_6364
+- hyper_edge_id: look_in_6365
+  name: look_in_6365
   priority: -20
   clique:
     subject: player
@@ -789,8 +789,8 @@
   output: What do you want to {said}?
   asks: ''
   time_passes: false
-- hyper_edge_id: climb_in_6365
-  name: climb_in_6365
+- hyper_edge_id: climb_in_6366
+  name: climb_in_6366
   priority: -20
   clique:
     subject: player
@@ -799,8 +799,8 @@
   output: What do you want to {said}?
   asks: ''
   time_passes: false
-- hyper_edge_id: knock_down_6366
-  name: knock_down_6366
+- hyper_edge_id: knock_down_6367
+  name: knock_down_6367
   priority: -20
   clique:
     subject: player
@@ -809,8 +809,8 @@
   output: What do you want to {said}?
   asks: ''
   time_passes: false
-- hyper_edge_id: put_on_top_6367
-  name: put_on_top_6367
+- hyper_edge_id: put_on_top_6368
+  name: put_on_top_6368
   priority: -20
   clique:
     subject: player

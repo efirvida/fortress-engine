@@ -1025,7 +1025,11 @@ class TurnOrchestrator:
             EPISODE_COMPLETED,
             {
                 "episode_id": self._state.current_episode_id,
-                "victory_text": goal.output,
+                "victory_text": self._resolve_output(
+                    goal.output,
+                    None,
+                    ParsedCommand(self._state.active_protagonist_id, TICK, None),
+                ),
                 "carry_over": {
                     "inventory": self._episode_manager
                     ._episodes[self._state.current_episode_id]

@@ -170,6 +170,7 @@ def looking(surfaces):
             rule(v, top+'{inside:@fresh}\n'+ON_IT, s_, p=13); rule(v, top+'{inside:@fresh}', s_, [new], p=16)
         bare = 'The {name} is empty.' if E == 'episode-02' else 'There is nothing on the {name}.'
         for v in ('examine', 'look in', 'look on'): rule(v, bare, s_, [empty(s_)], p=17)
+        if plain: rule('@scene', '', s_, [empty(s_)], p=17)
         for v in ('look in', 'look on'): rule(v, '{inside:@fresh}\n'+ON_IT, s_, p=13); rule(v, '{inside:@fresh}', s_, [new], p=16)
     rule('@listed', '', '*', [any_of(has('@target', 'fresh', True), has('@target', 'hidden', True))], p=9)
     for verb, sub in (('@listed', '@held2'), ('@held', '@held2')):
@@ -208,8 +209,10 @@ def handling():
     rule('examine', "There's nothing special about the {name}.", '*', p=-1); rule('examine', '{text}', '*', [has('@target', 'readable', True)])
     rule('examine', 'The {name} is closed.', '*', [opens, has('@target', 'reach_inside', False)], p=1); rule('examine', 'The {name} is empty.', '*', [open_, empty('@target')], p=4)
     rule('examine', '{inside:@fresh}'+IN_IT, '*', [open_], p=1)
+    known = {'type': 'container_has_none', 'room': '@target', 'component': 'fresh', 'value': True}
+    rule('examine', IN_IT.strip(), '*', [open_, known], p=2)
     rule('look in', "You can't look inside a {name}.", '*'); rule('look in', 'The {name} is closed.', '*', [has('@target', 'reach_inside', False)], p=1)
-    rule('look in', '{inside:@fresh}'+IN_IT, '*', [open_], p=2); rule('look in', 'The {name} is empty.', '*', [open_, empty('@target')], p=4)
+    rule('look in', '{inside:@fresh}'+IN_IT, '*', [open_], p=1); rule('look in', IN_IT.strip(), '*', [open_, known], p=2); rule('look in', 'The {name} is empty.', '*', [open_, empty('@target')], p=4)
     unseen = {'type': 'container_has_none', 'room': '@target', 'component': 'fresh', 'value': False}
     for v in ('examine', 'look in'):
         rule(v, '{inside:@fresh}', '*', [open_, unseen], p=3)

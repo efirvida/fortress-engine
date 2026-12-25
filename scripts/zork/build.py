@@ -8,5 +8,5 @@ from pathlib import Path
 
 HERE = Path(__file__).parent
 WORLD = Path(sys.argv[1]) if len(sys.argv) > 1 else HERE.parents[1] / "worlds" / "zork"
-for game in ("z1", "z2"):
+for game in ("z1", "z2", "z3"):
     subprocess.run([sys.executable, str(HERE / game / "build.py"), str(WORLD)], check=True)

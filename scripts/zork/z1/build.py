@@ -366,9 +366,10 @@ rule('drop','The egg falls to the ground and springs open, seriously damaged. '+
 rule('drop','The {name} falls to the ground.','*',[isin('@target','player')],[mv('*','path')],p=5,location='up_a_tree')
 rule('open','You have neither the tools nor the expertise.','egg',p=5)
 rule('examine','The {name} is closed.','*',[has('@target','reach_inside',False)],p=1)
-rule('examine','The {name} is empty.','*',[has('@target','reach_inside',True),filled],p=3)
+rule('examine','The {name} is empty.','*',[has('@target','reach_inside',True),filled],p=4)
 rule('examine','{inside:@fresh}'+LIST,'*',[has('@target','reach_inside',True)],p=1)
-rule('examine','{inside:@fresh}','*',[has('@target','reach_inside',True),ALLNEW],p=2)
+rule('examine','{inside:@fresh}','*',[has('@target','reach_inside',True),ALLNEW],p=3)
+rule('examine',LIST.strip(),'*',[has('@target','reach_inside',True),{'type':'container_has_none','room':'@target','component':'fresh','value':True}],p=2)
 rule('examine','The house is a beautiful colonial house which is painted white. It is clear that the owners must have been extremely wealthy.','white_house')
 rule('open',"I can't see how to get in from here.",'white_house',p=5); rule('go',"I can't see how to get in from here.",'white_house')
 rule('examine','The boards are securely fastened.','board'); rule('take','The boards are securely fastened.','board')
@@ -679,7 +680,7 @@ for v_,w_ in (('put','in'),('give','to'),('tie','to')): rule(v_,f'What do you wa
 rule('climb',"You can't go that way.",'@none',p=-9)
 silent={r_['clique']['verb'] for r_ in rules if r_['clique'].get('target','@none')=='@none'}
 for v_ in VERBS:
-    if v_ not in silent: rule(v_,'What do you want to {said}?','@none',p=-20,free=True)
+    if v_ not in silent: rule(v_,'What do you want to {said}'+(' to' if v_=='listen' else '')+'?','@none',p=-20,free=True)
 save('talk')
 NO="You can't do that."
 ENGLISH={'error_output.'+k:v for k,v in {

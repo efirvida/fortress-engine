@@ -1,5 +1,5 @@
-- hyper_edge_id: tick_9982
-  name: tick_9982
+- hyper_edge_id: tick_9991
+  name: tick_9991
   priority: 90000
   clique:
     verb: '@tick'
@@ -16,8 +16,8 @@
     entity: bridge
     to_container: '@anchor'
   output: ''
-- hyper_edge_id: tick_9983
-  name: tick_9983
+- hyper_edge_id: tick_9992
+  name: tick_9992
   priority: 90000
   clique:
     verb: '@tick'
@@ -34,8 +34,8 @@
     entity: chasm
     to_container: '@anchor'
   output: ''
-- hyper_edge_id: tick_9984
-  name: tick_9984
+- hyper_edge_id: tick_9993
+  name: tick_9993
   priority: 90000
   clique:
     verb: '@tick'
@@ -52,8 +52,8 @@
     entity: stream
     to_container: '@anchor'
   output: ''
-- hyper_edge_id: tick_9985
-  name: tick_9985
+- hyper_edge_id: tick_9994
+  name: tick_9994
   priority: 90000
   clique:
     verb: '@tick'
@@ -70,8 +70,8 @@
     entity: moss
     to_container: '@anchor'
   output: ''
-- hyper_edge_id: tick_9986
-  name: tick_9986
+- hyper_edge_id: tick_9995
+  name: tick_9995
   priority: 90000
   clique:
     verb: '@tick'
@@ -88,8 +88,8 @@
     entity: global_water
     to_container: '@anchor'
   output: ''
-- hyper_edge_id: tick_9987
-  name: tick_9987
+- hyper_edge_id: tick_9996
+  name: tick_9996
   priority: 90000
   clique:
     verb: '@tick'
@@ -106,8 +106,8 @@
     entity: gazebo
     to_container: '@anchor'
   output: ''
-- hyper_edge_id: tick_9988
-  name: tick_9988
+- hyper_edge_id: tick_9997
+  name: tick_9997
   priority: 90000
   clique:
     verb: '@tick'
@@ -124,8 +124,8 @@
     entity: rose_bush
     to_container: '@anchor'
   output: ''
-- hyper_edge_id: tick_9989
-  name: tick_9989
+- hyper_edge_id: tick_9998
+  name: tick_9998
   priority: 90000
   clique:
     verb: '@tick'
@@ -142,8 +142,8 @@
     entity: stairs
     to_container: '@anchor'
   output: ''
-- hyper_edge_id: tick_9990
-  name: tick_9990
+- hyper_edge_id: tick_9999
+  name: tick_9999
   priority: 90000
   clique:
     verb: '@tick'
@@ -160,8 +160,8 @@
     entity: dwindow
     to_container: '@anchor'
   output: ''
-- hyper_edge_id: tick_9991
-  name: tick_9991
+- hyper_edge_id: tick_10000
+  name: tick_10000
   priority: 90000
   clique:
     verb: '@tick'
@@ -178,8 +178,8 @@
     entity: crypt_door
     to_container: '@anchor'
   output: ''
-- hyper_edge_id: tick_9992
-  name: tick_9992
+- hyper_edge_id: tick_10001
+  name: tick_10001
   priority: 90000
   clique:
     verb: '@tick'
@@ -196,8 +196,8 @@
     entity: wiz_door
     to_container: '@anchor'
   output: ''
-- hyper_edge_id: tick_9993
-  name: tick_9993
+- hyper_edge_id: tick_10002
+  name: tick_10002
   priority: 90000
   clique:
     verb: '@tick'
@@ -214,8 +214,8 @@
     entity: global_menhir
     to_container: '@anchor'
   output: ''
-- hyper_edge_id: tick_9994
-  name: tick_9994
+- hyper_edge_id: tick_10003
+  name: tick_10003
   priority: 90000
   clique:
     verb: '@tick'
@@ -232,8 +232,8 @@
     entity: global_cerberus
     to_container: '@anchor'
   output: ''
-- hyper_edge_id: tick_9995
-  name: tick_9995
+- hyper_edge_id: tick_10004
+  name: tick_10004
   priority: 90000
   clique:
     verb: '@tick'
@@ -250,8 +250,8 @@
     entity: global_wizard_case
     to_container: '@anchor'
   output: ''
-- hyper_edge_id: tick_9996
-  name: tick_9996
+- hyper_edge_id: tick_10005
+  name: tick_10005
   priority: 90000
   clique:
     verb: '@tick'
@@ -268,8 +268,8 @@
     entity: well
     to_container: '@anchor'
   output: ''
-- hyper_edge_id: tick_9997
-  name: tick_9997
+- hyper_edge_id: tick_10006
+  name: tick_10006
   priority: 90000
   clique:
     verb: '@tick'
@@ -286,8 +286,8 @@
     entity: sewl
     to_container: '@anchor'
   output: ''
-- hyper_edge_id: tick_9998
-  name: tick_9998
+- hyper_edge_id: tick_10007
+  name: tick_10007
   priority: 90000
   clique:
     verb: '@tick'
@@ -304,8 +304,8 @@
     entity: swwl
     to_container: '@anchor'
   output: ''
-- hyper_edge_id: tick_9999
-  name: tick_9999
+- hyper_edge_id: tick_10008
+  name: tick_10008
   priority: 90000
   clique:
     verb: '@tick'
@@ -322,8 +322,8 @@
     entity: snwl
     to_container: '@anchor'
   output: ''
-- hyper_edge_id: tick_10000
-  name: tick_10000
+- hyper_edge_id: tick_10009
+  name: tick_10009
   priority: 90000
   clique:
     verb: '@tick'
@@ -340,8 +340,8 @@
     entity: sswl
     to_container: '@anchor'
   output: ''
-- hyper_edge_id: tick_10001
-  name: tick_10001
+- hyper_edge_id: tick_10010
+  name: tick_10010
   priority: 90000
   clique:
     verb: '@tick'
@@ -358,8 +358,8 @@
     entity: pdoor
     to_container: '@anchor'
   output: ''
-- hyper_edge_id: tick_10002
-  name: tick_10002
+- hyper_edge_id: tick_10011
+  name: tick_10011
   priority: 90000
   clique:
     verb: '@tick'
@@ -376,8 +376,8 @@
     entity: pwindow
     to_container: '@anchor'
   output: ''
-- hyper_edge_id: tick_10003
-  name: tick_10003
+- hyper_edge_id: tick_10012
+  name: tick_10012
   priority: 90000
   clique:
     verb: '@tick'
@@ -394,8 +394,8 @@
     entity: global_palantir
     to_container: '@anchor'
   output: ''
-- hyper_edge_id: tick_10004
-  name: tick_10004
+- hyper_edge_id: tick_10013
+  name: tick_10013
   priority: 90000
   clique:
     verb: '@tick'
@@ -412,8 +412,8 @@
     entity: crack
     to_container: '@anchor'
   output: ''
-- hyper_edge_id: tick_10005
-  name: tick_10005
+- hyper_edge_id: tick_10014
+  name: tick_10014
   priority: 90000
   clique:
     verb: '@tick'
@@ -430,8 +430,8 @@
     entity: mortar
     to_container: '@anchor'
   output: ''
-- hyper_edge_id: tick_10006
-  name: tick_10006
+- hyper_edge_id: tick_10015
+  name: tick_10015
   priority: 90000
   clique:
     verb: '@tick'
@@ -448,8 +448,8 @@
     entity: mouse_hole
     to_container: '@anchor'
   output: ''
-- hyper_edge_id: tick_10007
-  name: tick_10007
+- hyper_edge_id: tick_10016
+  name: tick_10016
   priority: 90000
   clique:
     verb: '@tick'
@@ -466,8 +466,8 @@
     entity: owl
     to_container: '@anchor'
   output: ''
-- hyper_edge_id: tick_10008
-  name: tick_10008
+- hyper_edge_id: tick_10017
+  name: tick_10017
   priority: 90000
   clique:
     verb: '@tick'
@@ -484,8 +484,8 @@
     entity: riddle
     to_container: '@anchor'
   output: ''
-- hyper_edge_id: tick_10009
-  name: tick_10009
+- hyper_edge_id: tick_10018
+  name: tick_10018
   priority: 90000
   clique:
     verb: '@tick'
@@ -502,8 +502,8 @@
     entity: stala
     to_container: '@anchor'
   output: ''
-- hyper_edge_id: tick_10010
-  name: tick_10010
+- hyper_edge_id: tick_10019
+  name: tick_10019
   priority: 90000
   clique:
     verb: '@tick'
@@ -520,8 +520,8 @@
     entity: tomb
     to_container: '@anchor'
   output: ''
-- hyper_edge_id: tick_10011
-  name: tick_10011
+- hyper_edge_id: tick_10020
+  name: tick_10020
   priority: -90000
   clique:
     verb: '@tick'
@@ -533,8 +533,8 @@
     flag: quip
     roll: 60
   output: ''
-- hyper_edge_id: tick_10012
-  name: tick_10012
+- hyper_edge_id: tick_10021
+  name: tick_10021
   priority: 80000
   clique:
     verb: '@tick'
@@ -552,8 +552,8 @@
     flag: score
     add: 20
   output: ''
-- hyper_edge_id: tick_10013
-  name: tick_10013
+- hyper_edge_id: tick_10022
+  name: tick_10022
   priority: 80000
   clique:
     verb: '@tick'
@@ -571,8 +571,8 @@
     flag: score
     add: 15
   output: ''
-- hyper_edge_id: tick_10014
-  name: tick_10014
+- hyper_edge_id: tick_10023
+  name: tick_10023
   priority: 80000
   clique:
     verb: '@tick'
@@ -590,8 +590,8 @@
     flag: score
     add: 30
   output: ''
-- hyper_edge_id: tick_10015
-  name: tick_10015
+- hyper_edge_id: tick_10024
+  name: tick_10024
   priority: 80000
   clique:
     verb: '@tick'
@@ -609,8 +609,8 @@
     flag: score
     add: 20
   output: ''
-- hyper_edge_id: tick_10016
-  name: tick_10016
+- hyper_edge_id: tick_10025
+  name: tick_10025
   priority: 80000
   clique:
     verb: '@tick'
@@ -628,8 +628,8 @@
     flag: score
     add: 20
   output: ''
-- hyper_edge_id: tick_10017
-  name: tick_10017
+- hyper_edge_id: tick_10026
+  name: tick_10026
   priority: 80000
   clique:
     verb: '@tick'
@@ -647,8 +647,8 @@
     flag: score
     add: 20
   output: ''
-- hyper_edge_id: tick_10018
-  name: tick_10018
+- hyper_edge_id: tick_10027
+  name: tick_10027
   priority: 80000
   clique:
     verb: '@tick'
@@ -666,8 +666,8 @@
     flag: score
     add: 20
   output: ''
-- hyper_edge_id: tick_10019
-  name: tick_10019
+- hyper_edge_id: tick_10028
+  name: tick_10028
   priority: 80000
   clique:
     verb: '@tick'
@@ -685,8 +685,8 @@
     flag: score
     add: 15
   output: ''
-- hyper_edge_id: tick_10020
-  name: tick_10020
+- hyper_edge_id: tick_10029
+  name: tick_10029
   priority: 80000
   clique:
     verb: '@tick'
@@ -704,8 +704,8 @@
     flag: score
     add: 20
   output: ''
-- hyper_edge_id: tick_10021
-  name: tick_10021
+- hyper_edge_id: tick_10030
+  name: tick_10030
   priority: 80000
   clique:
     verb: '@tick'
@@ -723,8 +723,8 @@
     flag: score
     add: 10
   output: ''
-- hyper_edge_id: tick_10022
-  name: tick_10022
+- hyper_edge_id: tick_10031
+  name: tick_10031
   priority: 80000
   clique:
     verb: '@tick'
@@ -742,8 +742,8 @@
     flag: score
     add: 15
   output: ''
-- hyper_edge_id: tick_10023
-  name: tick_10023
+- hyper_edge_id: tick_10032
+  name: tick_10032
   priority: 80000
   clique:
     verb: '@tick'
@@ -761,8 +761,8 @@
     flag: score
     add: 15
   output: ''
-- hyper_edge_id: tick_10024
-  name: tick_10024
+- hyper_edge_id: tick_10033
+  name: tick_10033
   priority: 80000
   clique:
     verb: '@tick'
@@ -780,8 +780,8 @@
     flag: score
     add: 25
   output: ''
-- hyper_edge_id: tick_10025
-  name: tick_10025
+- hyper_edge_id: tick_10034
+  name: tick_10034
   priority: 80000
   clique:
     verb: '@tick'
@@ -799,8 +799,8 @@
     flag: score
     add: 20
   output: ''
-- hyper_edge_id: tick_10026
-  name: tick_10026
+- hyper_edge_id: tick_10035
+  name: tick_10035
   priority: 80000
   clique:
     verb: '@tick'
@@ -818,8 +818,8 @@
     flag: score
     add: 20
   output: ''
-- hyper_edge_id: tick_10027
-  name: tick_10027
+- hyper_edge_id: tick_10036
+  name: tick_10036
   priority: 80000
   clique:
     verb: '@tick'
@@ -837,8 +837,8 @@
     flag: score
     add: 15
   output: ''
-- hyper_edge_id: tick_10028
-  name: tick_10028
+- hyper_edge_id: tick_10037
+  name: tick_10037
   priority: 80000
   clique:
     verb: '@tick'
@@ -856,8 +856,8 @@
     flag: score
     add: 30
   output: ''
-- hyper_edge_id: tick_10029
-  name: tick_10029
+- hyper_edge_id: tick_10038
+  name: tick_10038
   priority: 80000
   clique:
     verb: '@tick'
@@ -875,8 +875,8 @@
     flag: score
     add: 10
   output: ''
-- hyper_edge_id: tick_10030
-  name: tick_10030
+- hyper_edge_id: tick_10039
+  name: tick_10039
   priority: 80000
   clique:
     verb: '@tick'
@@ -894,8 +894,8 @@
     flag: score
     add: 3
   output: ''
-- hyper_edge_id: tick_10031
-  name: tick_10031
+- hyper_edge_id: tick_10040
+  name: tick_10040
   priority: 80000
   clique:
     verb: '@tick'
@@ -913,8 +913,8 @@
     flag: score
     add: 2
   output: ''
-- hyper_edge_id: tick_10032
-  name: tick_10032
+- hyper_edge_id: tick_10041
+  name: tick_10041
   priority: 80000
   clique:
     verb: '@tick'
@@ -932,8 +932,8 @@
     flag: score
     add: 10
   output: ''
-- hyper_edge_id: tick_10033
-  name: tick_10033
+- hyper_edge_id: tick_10042
+  name: tick_10042
   priority: 80000
   clique:
     verb: '@tick'
@@ -951,189 +951,9 @@
     flag: score
     add: 10
   output: ''
-- hyper_edge_id: score_10034
-  name: score_10034
-  priority: 0
-  clique:
-    subject: player
-    verb: score
-    target: '@none'
-  when:
-  - type: flag_compare
-    flag: score
-    op: gte
-    value: 0
-  - type: flag_compare
-    flag: moves
-    op: ne
-    value: 1
-  output: |-
-    Your score would be {flag:score} (total of 400 points), in {flag:moves} moves.
-    This score gives you the rank of Beginner.
-  time_passes: false
-- hyper_edge_id: score_10035
-  name: score_10035
-  priority: 0
-  clique:
-    subject: player
-    verb: score
-    target: '@none'
-  when:
-  - type: flag_compare
-    flag: score
-    op: gte
-    value: 0
-  - type: flag_compare
-    flag: moves
-    op: eq
-    value: 1
-  output: |-
-    Your score would be {flag:score} (total of 400 points), in {flag:moves} move.
-    This score gives you the rank of Beginner.
-  time_passes: false
-- hyper_edge_id: score_10036
-  name: score_10036
-  priority: 41
-  clique:
-    subject: player
-    verb: score
-    target: '@none'
-  when:
-  - type: flag_compare
-    flag: score
-    op: gte
-    value: 41
-  - type: flag_compare
-    flag: moves
-    op: ne
-    value: 1
-  output: |-
-    Your score would be {flag:score} (total of 400 points), in {flag:moves} moves.
-    This score gives you the rank of Amateur Adventurer.
-  time_passes: false
-- hyper_edge_id: score_10037
-  name: score_10037
-  priority: 41
-  clique:
-    subject: player
-    verb: score
-    target: '@none'
-  when:
-  - type: flag_compare
-    flag: score
-    op: gte
-    value: 41
-  - type: flag_compare
-    flag: moves
-    op: eq
-    value: 1
-  output: |-
-    Your score would be {flag:score} (total of 400 points), in {flag:moves} move.
-    This score gives you the rank of Amateur Adventurer.
-  time_passes: false
-- hyper_edge_id: score_10038
-  name: score_10038
-  priority: 81
-  clique:
-    subject: player
-    verb: score
-    target: '@none'
-  when:
-  - type: flag_compare
-    flag: score
-    op: gte
-    value: 81
-  - type: flag_compare
-    flag: moves
-    op: ne
-    value: 1
-  output: |-
-    Your score would be {flag:score} (total of 400 points), in {flag:moves} moves.
-    This score gives you the rank of Novice Adventurer.
-  time_passes: false
-- hyper_edge_id: score_10039
-  name: score_10039
-  priority: 81
-  clique:
-    subject: player
-    verb: score
-    target: '@none'
-  when:
-  - type: flag_compare
-    flag: score
-    op: gte
-    value: 81
-  - type: flag_compare
-    flag: moves
-    op: eq
-    value: 1
-  output: |-
-    Your score would be {flag:score} (total of 400 points), in {flag:moves} move.
-    This score gives you the rank of Novice Adventurer.
-  time_passes: false
-- hyper_edge_id: score_10040
-  name: score_10040
-  priority: 161
-  clique:
-    subject: player
-    verb: score
-    target: '@none'
-  when:
-  - type: flag_compare
-    flag: score
-    op: gte
-    value: 161
-  - type: flag_compare
-    flag: moves
-    op: ne
-    value: 1
-  output: |-
-    Your score would be {flag:score} (total of 400 points), in {flag:moves} moves.
-    This score gives you the rank of Junior Adventurer.
-  time_passes: false
-- hyper_edge_id: score_10041
-  name: score_10041
-  priority: 161
-  clique:
-    subject: player
-    verb: score
-    target: '@none'
-  when:
-  - type: flag_compare
-    flag: score
-    op: gte
-    value: 161
-  - type: flag_compare
-    flag: moves
-    op: eq
-    value: 1
-  output: |-
-    Your score would be {flag:score} (total of 400 points), in {flag:moves} move.
-    This score gives you the rank of Junior Adventurer.
-  time_passes: false
-- hyper_edge_id: score_10042
-  name: score_10042
-  priority: 241
-  clique:
-    subject: player
-    verb: score
-    target: '@none'
-  when:
-  - type: flag_compare
-    flag: score
-    op: gte
-    value: 241
-  - type: flag_compare
-    flag: moves
-    op: ne
-    value: 1
-  output: |-
-    Your score would be {flag:score} (total of 400 points), in {flag:moves} moves.
-    This score gives you the rank of Adventurer.
-  time_passes: false
 - hyper_edge_id: score_10043
   name: score_10043
-  priority: 241
+  priority: 0
   clique:
     subject: player
     verb: score
@@ -1142,18 +962,18 @@
   - type: flag_compare
     flag: score
     op: gte
-    value: 241
+    value: 0
   - type: flag_compare
     flag: moves
-    op: eq
+    op: ne
     value: 1
   output: |-
-    Your score would be {flag:score} (total of 400 points), in {flag:moves} move.
-    This score gives you the rank of Adventurer.
+    Your score would be {flag:score} (total of 400 points), in {flag:moves} moves.
+    This score gives you the rank of Beginner.
   time_passes: false
 - hyper_edge_id: score_10044
   name: score_10044
-  priority: 321
+  priority: 0
   clique:
     subject: player
     verb: score
@@ -1162,17 +982,197 @@
   - type: flag_compare
     flag: score
     op: gte
-    value: 321
+    value: 0
   - type: flag_compare
     flag: moves
-    op: ne
+    op: eq
     value: 1
   output: |-
-    Your score would be {flag:score} (total of 400 points), in {flag:moves} moves.
-    This score gives you the rank of Master.
+    Your score would be {flag:score} (total of 400 points), in {flag:moves} move.
+    This score gives you the rank of Beginner.
   time_passes: false
 - hyper_edge_id: score_10045
   name: score_10045
+  priority: 41
+  clique:
+    subject: player
+    verb: score
+    target: '@none'
+  when:
+  - type: flag_compare
+    flag: score
+    op: gte
+    value: 41
+  - type: flag_compare
+    flag: moves
+    op: ne
+    value: 1
+  output: |-
+    Your score would be {flag:score} (total of 400 points), in {flag:moves} moves.
+    This score gives you the rank of Amateur Adventurer.
+  time_passes: false
+- hyper_edge_id: score_10046
+  name: score_10046
+  priority: 41
+  clique:
+    subject: player
+    verb: score
+    target: '@none'
+  when:
+  - type: flag_compare
+    flag: score
+    op: gte
+    value: 41
+  - type: flag_compare
+    flag: moves
+    op: eq
+    value: 1
+  output: |-
+    Your score would be {flag:score} (total of 400 points), in {flag:moves} move.
+    This score gives you the rank of Amateur Adventurer.
+  time_passes: false
+- hyper_edge_id: score_10047
+  name: score_10047
+  priority: 81
+  clique:
+    subject: player
+    verb: score
+    target: '@none'
+  when:
+  - type: flag_compare
+    flag: score
+    op: gte
+    value: 81
+  - type: flag_compare
+    flag: moves
+    op: ne
+    value: 1
+  output: |-
+    Your score would be {flag:score} (total of 400 points), in {flag:moves} moves.
+    This score gives you the rank of Novice Adventurer.
+  time_passes: false
+- hyper_edge_id: score_10048
+  name: score_10048
+  priority: 81
+  clique:
+    subject: player
+    verb: score
+    target: '@none'
+  when:
+  - type: flag_compare
+    flag: score
+    op: gte
+    value: 81
+  - type: flag_compare
+    flag: moves
+    op: eq
+    value: 1
+  output: |-
+    Your score would be {flag:score} (total of 400 points), in {flag:moves} move.
+    This score gives you the rank of Novice Adventurer.
+  time_passes: false
+- hyper_edge_id: score_10049
+  name: score_10049
+  priority: 161
+  clique:
+    subject: player
+    verb: score
+    target: '@none'
+  when:
+  - type: flag_compare
+    flag: score
+    op: gte
+    value: 161
+  - type: flag_compare
+    flag: moves
+    op: ne
+    value: 1
+  output: |-
+    Your score would be {flag:score} (total of 400 points), in {flag:moves} moves.
+    This score gives you the rank of Junior Adventurer.
+  time_passes: false
+- hyper_edge_id: score_10050
+  name: score_10050
+  priority: 161
+  clique:
+    subject: player
+    verb: score
+    target: '@none'
+  when:
+  - type: flag_compare
+    flag: score
+    op: gte
+    value: 161
+  - type: flag_compare
+    flag: moves
+    op: eq
+    value: 1
+  output: |-
+    Your score would be {flag:score} (total of 400 points), in {flag:moves} move.
+    This score gives you the rank of Junior Adventurer.
+  time_passes: false
+- hyper_edge_id: score_10051
+  name: score_10051
+  priority: 241
+  clique:
+    subject: player
+    verb: score
+    target: '@none'
+  when:
+  - type: flag_compare
+    flag: score
+    op: gte
+    value: 241
+  - type: flag_compare
+    flag: moves
+    op: ne
+    value: 1
+  output: |-
+    Your score would be {flag:score} (total of 400 points), in {flag:moves} moves.
+    This score gives you the rank of Adventurer.
+  time_passes: false
+- hyper_edge_id: score_10052
+  name: score_10052
+  priority: 241
+  clique:
+    subject: player
+    verb: score
+    target: '@none'
+  when:
+  - type: flag_compare
+    flag: score
+    op: gte
+    value: 241
+  - type: flag_compare
+    flag: moves
+    op: eq
+    value: 1
+  output: |-
+    Your score would be {flag:score} (total of 400 points), in {flag:moves} move.
+    This score gives you the rank of Adventurer.
+  time_passes: false
+- hyper_edge_id: score_10053
+  name: score_10053
+  priority: 321
+  clique:
+    subject: player
+    verb: score
+    target: '@none'
+  when:
+  - type: flag_compare
+    flag: score
+    op: gte
+    value: 321
+  - type: flag_compare
+    flag: moves
+    op: ne
+    value: 1
+  output: |-
+    Your score would be {flag:score} (total of 400 points), in {flag:moves} moves.
+    This score gives you the rank of Master.
+  time_passes: false
+- hyper_edge_id: score_10054
+  name: score_10054
   priority: 321
   clique:
     subject: player
@@ -1191,8 +1191,8 @@
     Your score would be {flag:score} (total of 400 points), in {flag:moves} move.
     This score gives you the rank of Master.
   time_passes: false
-- hyper_edge_id: score_10046
-  name: score_10046
+- hyper_edge_id: score_10055
+  name: score_10055
   priority: 361
   clique:
     subject: player
@@ -1211,8 +1211,8 @@
     Your score would be {flag:score} (total of 400 points), in {flag:moves} moves.
     This score gives you the rank of Wizard.
   time_passes: false
-- hyper_edge_id: score_10047
-  name: score_10047
+- hyper_edge_id: score_10056
+  name: score_10056
   priority: 361
   clique:
     subject: player
@@ -1231,8 +1231,8 @@
     Your score would be {flag:score} (total of 400 points), in {flag:moves} move.
     This score gives you the rank of Wizard.
   time_passes: false
-- hyper_edge_id: score_10048
-  name: score_10048
+- hyper_edge_id: score_10057
+  name: score_10057
   priority: 400
   clique:
     subject: player
@@ -1251,8 +1251,8 @@
     Your score would be {flag:score} (total of 400 points), in {flag:moves} moves.
     This score gives you the rank of Master Adventurer, but somehow you don't feel done.
   time_passes: false
-- hyper_edge_id: score_10049
-  name: score_10049
+- hyper_edge_id: score_10058
+  name: score_10058
   priority: 400
   clique:
     subject: player
@@ -1271,16 +1271,16 @@
     Your score would be {flag:score} (total of 400 points), in {flag:moves} move.
     This score gives you the rank of Master Adventurer, but somehow you don't feel done.
   time_passes: false
-- hyper_edge_id: any_10050
-  name: any_10050
+- hyper_edge_id: any_10059
+  name: any_10059
   priority: -9
   clique:
     subject: player
     verb: '@any'
     target: '@absent'
   output: You can't see any {said_target} here!
-- hyper_edge_id: inventory_10051
-  name: inventory_10051
+- hyper_edge_id: inventory_10060
+  name: inventory_10060
   priority: 30
   clique:
     subject: player
@@ -1291,8 +1291,8 @@
     room: '@anchor'
   output: It's too dark to see!
   time_passes: false
-- hyper_edge_id: inventory_10052
-  name: inventory_10052
+- hyper_edge_id: inventory_10061
+  name: inventory_10061
   priority: 130
   clique:
     subject: player
@@ -1300,8 +1300,8 @@
     target: '*'
     context: '@absent'
   output: You can't see any {said_context} here!
-- hyper_edge_id: inventory_10053
-  name: inventory_10053
+- hyper_edge_id: inventory_10062
+  name: inventory_10062
   priority: 130
   clique:
     subject: player
@@ -1309,8 +1309,8 @@
     target: '*'
     instrument: '@absent'
   output: You can't see any {said_instrument} here!
-- hyper_edge_id: take_10054
-  name: take_10054
+- hyper_edge_id: take_10063
+  name: take_10063
   priority: 30
   clique:
     subject: player
@@ -1321,8 +1321,8 @@
     room: '@anchor'
   output: It's too dark to see!
   time_passes: false
-- hyper_edge_id: take_10055
-  name: take_10055
+- hyper_edge_id: take_10064
+  name: take_10064
   priority: 130
   clique:
     subject: player
@@ -1330,8 +1330,8 @@
     target: '*'
     context: '@absent'
   output: You can't see any {said_context} here!
-- hyper_edge_id: take_10056
-  name: take_10056
+- hyper_edge_id: take_10065
+  name: take_10065
   priority: 130
   clique:
     subject: player
@@ -1339,8 +1339,8 @@
     target: '*'
     instrument: '@absent'
   output: You can't see any {said_instrument} here!
-- hyper_edge_id: drop_10057
-  name: drop_10057
+- hyper_edge_id: drop_10066
+  name: drop_10066
   priority: 30
   clique:
     subject: player
@@ -1351,8 +1351,8 @@
     room: '@anchor'
   output: It's too dark to see!
   time_passes: false
-- hyper_edge_id: drop_10058
-  name: drop_10058
+- hyper_edge_id: drop_10067
+  name: drop_10067
   priority: 130
   clique:
     subject: player
@@ -1360,8 +1360,8 @@
     target: '*'
     context: '@absent'
   output: You can't see any {said_context} here!
-- hyper_edge_id: drop_10059
-  name: drop_10059
+- hyper_edge_id: drop_10068
+  name: drop_10068
   priority: 130
   clique:
     subject: player
@@ -1369,8 +1369,8 @@
     target: '*'
     instrument: '@absent'
   output: You can't see any {said_instrument} here!
-- hyper_edge_id: put_10060
-  name: put_10060
+- hyper_edge_id: put_10069
+  name: put_10069
   priority: 30
   clique:
     subject: player
@@ -1381,8 +1381,8 @@
     room: '@anchor'
   output: It's too dark to see!
   time_passes: false
-- hyper_edge_id: put_10061
-  name: put_10061
+- hyper_edge_id: put_10070
+  name: put_10070
   priority: 130
   clique:
     subject: player
@@ -1390,8 +1390,8 @@
     target: '*'
     context: '@absent'
   output: You can't see any {said_context} here!
-- hyper_edge_id: put_10062
-  name: put_10062
+- hyper_edge_id: put_10071
+  name: put_10071
   priority: 130
   clique:
     subject: player
@@ -1399,8 +1399,8 @@
     target: '*'
     instrument: '@absent'
   output: You can't see any {said_instrument} here!
-- hyper_edge_id: open_10063
-  name: open_10063
+- hyper_edge_id: open_10072
+  name: open_10072
   priority: 30
   clique:
     subject: player
@@ -1411,8 +1411,8 @@
     room: '@anchor'
   output: It's too dark to see!
   time_passes: false
-- hyper_edge_id: open_10064
-  name: open_10064
+- hyper_edge_id: open_10073
+  name: open_10073
   priority: 130
   clique:
     subject: player
@@ -1420,8 +1420,8 @@
     target: '*'
     context: '@absent'
   output: You can't see any {said_context} here!
-- hyper_edge_id: open_10065
-  name: open_10065
+- hyper_edge_id: open_10074
+  name: open_10074
   priority: 130
   clique:
     subject: player
@@ -1429,8 +1429,8 @@
     target: '*'
     instrument: '@absent'
   output: You can't see any {said_instrument} here!
-- hyper_edge_id: close_10066
-  name: close_10066
+- hyper_edge_id: close_10075
+  name: close_10075
   priority: 30
   clique:
     subject: player
@@ -1441,8 +1441,8 @@
     room: '@anchor'
   output: It's too dark to see!
   time_passes: false
-- hyper_edge_id: close_10067
-  name: close_10067
+- hyper_edge_id: close_10076
+  name: close_10076
   priority: 130
   clique:
     subject: player
@@ -1450,8 +1450,8 @@
     target: '*'
     context: '@absent'
   output: You can't see any {said_context} here!
-- hyper_edge_id: close_10068
-  name: close_10068
+- hyper_edge_id: close_10077
+  name: close_10077
   priority: 130
   clique:
     subject: player
@@ -1459,8 +1459,8 @@
     target: '*'
     instrument: '@absent'
   output: You can't see any {said_instrument} here!
-- hyper_edge_id: read_10069
-  name: read_10069
+- hyper_edge_id: read_10078
+  name: read_10078
   priority: 30
   clique:
     subject: player
@@ -1471,8 +1471,8 @@
     room: '@anchor'
   output: It's too dark to see!
   time_passes: false
-- hyper_edge_id: read_10070
-  name: read_10070
+- hyper_edge_id: read_10079
+  name: read_10079
   priority: 130
   clique:
     subject: player
@@ -1480,8 +1480,8 @@
     target: '*'
     context: '@absent'
   output: You can't see any {said_context} here!
-- hyper_edge_id: read_10071
-  name: read_10071
+- hyper_edge_id: read_10080
+  name: read_10080
   priority: 130
   clique:
     subject: player
@@ -1489,8 +1489,8 @@
     target: '*'
     instrument: '@absent'
   output: You can't see any {said_instrument} here!
-- hyper_edge_id: examine_10072
-  name: examine_10072
+- hyper_edge_id: examine_10081
+  name: examine_10081
   priority: 30
   clique:
     subject: player
@@ -1501,8 +1501,8 @@
     room: '@anchor'
   output: It's too dark to see!
   time_passes: false
-- hyper_edge_id: examine_10073
-  name: examine_10073
+- hyper_edge_id: examine_10082
+  name: examine_10082
   priority: 130
   clique:
     subject: player
@@ -1510,8 +1510,8 @@
     target: '*'
     context: '@absent'
   output: You can't see any {said_context} here!
-- hyper_edge_id: examine_10074
-  name: examine_10074
+- hyper_edge_id: examine_10083
+  name: examine_10083
   priority: 130
   clique:
     subject: player
@@ -1519,8 +1519,8 @@
     target: '*'
     instrument: '@absent'
   output: You can't see any {said_instrument} here!
-- hyper_edge_id: move_10075
-  name: move_10075
+- hyper_edge_id: move_10084
+  name: move_10084
   priority: 30
   clique:
     subject: player
@@ -1531,8 +1531,8 @@
     room: '@anchor'
   output: It's too dark to see!
   time_passes: false
-- hyper_edge_id: move_10076
-  name: move_10076
+- hyper_edge_id: move_10085
+  name: move_10085
   priority: 130
   clique:
     subject: player
@@ -1540,8 +1540,8 @@
     target: '*'
     context: '@absent'
   output: You can't see any {said_context} here!
-- hyper_edge_id: move_10077
-  name: move_10077
+- hyper_edge_id: move_10086
+  name: move_10086
   priority: 130
   clique:
     subject: player
@@ -1549,8 +1549,8 @@
     target: '*'
     instrument: '@absent'
   output: You can't see any {said_instrument} here!
-- hyper_edge_id: climb_10078
-  name: climb_10078
+- hyper_edge_id: climb_10087
+  name: climb_10087
   priority: 30
   clique:
     subject: player
@@ -1561,8 +1561,8 @@
     room: '@anchor'
   output: It's too dark to see!
   time_passes: false
-- hyper_edge_id: climb_10079
-  name: climb_10079
+- hyper_edge_id: climb_10088
+  name: climb_10088
   priority: 130
   clique:
     subject: player
@@ -1570,8 +1570,8 @@
     target: '*'
     context: '@absent'
   output: You can't see any {said_context} here!
-- hyper_edge_id: climb_10080
-  name: climb_10080
+- hyper_edge_id: climb_10089
+  name: climb_10089
   priority: 130
   clique:
     subject: player
@@ -1579,8 +1579,8 @@
     target: '*'
     instrument: '@absent'
   output: You can't see any {said_instrument} here!
-- hyper_edge_id: jump_10081
-  name: jump_10081
+- hyper_edge_id: jump_10090
+  name: jump_10090
   priority: 30
   clique:
     subject: player
@@ -1591,8 +1591,8 @@
     room: '@anchor'
   output: It's too dark to see!
   time_passes: false
-- hyper_edge_id: jump_10082
-  name: jump_10082
+- hyper_edge_id: jump_10091
+  name: jump_10091
   priority: 130
   clique:
     subject: player
@@ -1600,8 +1600,8 @@
     target: '*'
     context: '@absent'
   output: You can't see any {said_context} here!
-- hyper_edge_id: jump_10083
-  name: jump_10083
+- hyper_edge_id: jump_10092
+  name: jump_10092
   priority: 130
   clique:
     subject: player
@@ -1609,8 +1609,8 @@
     target: '*'
     instrument: '@absent'
   output: You can't see any {said_instrument} here!
-- hyper_edge_id: count_10084
-  name: count_10084
+- hyper_edge_id: count_10093
+  name: count_10093
   priority: 30
   clique:
     subject: player
@@ -1621,8 +1621,8 @@
     room: '@anchor'
   output: It's too dark to see!
   time_passes: false
-- hyper_edge_id: count_10085
-  name: count_10085
+- hyper_edge_id: count_10094
+  name: count_10094
   priority: 130
   clique:
     subject: player
@@ -1630,8 +1630,8 @@
     target: '*'
     context: '@absent'
   output: You can't see any {said_context} here!
-- hyper_edge_id: count_10086
-  name: count_10086
+- hyper_edge_id: count_10095
+  name: count_10095
   priority: 130
   clique:
     subject: player
@@ -1639,8 +1639,8 @@
     target: '*'
     instrument: '@absent'
   output: You can't see any {said_instrument} here!
-- hyper_edge_id: listen_10087
-  name: listen_10087
+- hyper_edge_id: listen_10096
+  name: listen_10096
   priority: 30
   clique:
     subject: player
@@ -1651,8 +1651,8 @@
     room: '@anchor'
   output: It's too dark to see!
   time_passes: false
-- hyper_edge_id: listen_10088
-  name: listen_10088
+- hyper_edge_id: listen_10097
+  name: listen_10097
   priority: 130
   clique:
     subject: player
@@ -1660,8 +1660,8 @@
     target: '*'
     context: '@absent'
   output: You can't see any {said_context} here!
-- hyper_edge_id: listen_10089
-  name: listen_10089
+- hyper_edge_id: listen_10098
+  name: listen_10098
   priority: 130
   clique:
     subject: player
@@ -1669,8 +1669,8 @@
     target: '*'
     instrument: '@absent'
   output: You can't see any {said_instrument} here!
-- hyper_edge_id: look_under_10090
-  name: look_under_10090
+- hyper_edge_id: look_under_10099
+  name: look_under_10099
   priority: 30
   clique:
     subject: player
@@ -1681,8 +1681,8 @@
     room: '@anchor'
   output: It's too dark to see!
   time_passes: false
-- hyper_edge_id: look_under_10091
-  name: look_under_10091
+- hyper_edge_id: look_under_10100
+  name: look_under_10100
   priority: 130
   clique:
     subject: player
@@ -1690,8 +1690,8 @@
     target: '*'
     context: '@absent'
   output: You can't see any {said_context} here!
-- hyper_edge_id: look_under_10092
-  name: look_under_10092
+- hyper_edge_id: look_under_10101
+  name: look_under_10101
   priority: 130
   clique:
     subject: player
@@ -1699,8 +1699,8 @@
     target: '*'
     instrument: '@absent'
   output: You can't see any {said_instrument} here!
-- hyper_edge_id: score_10093
-  name: score_10093
+- hyper_edge_id: score_10102
+  name: score_10102
   priority: 30
   clique:
     subject: player
@@ -1711,8 +1711,8 @@
     room: '@anchor'
   output: It's too dark to see!
   time_passes: false
-- hyper_edge_id: score_10094
-  name: score_10094
+- hyper_edge_id: score_10103
+  name: score_10103
   priority: 130
   clique:
     subject: player
@@ -1720,8 +1720,8 @@
     target: '*'
     context: '@absent'
   output: You can't see any {said_context} here!
-- hyper_edge_id: score_10095
-  name: score_10095
+- hyper_edge_id: score_10104
+  name: score_10104
   priority: 130
   clique:
     subject: player
@@ -1729,8 +1729,8 @@
     target: '*'
     instrument: '@absent'
   output: You can't see any {said_instrument} here!
-- hyper_edge_id: wait_10096
-  name: wait_10096
+- hyper_edge_id: wait_10105
+  name: wait_10105
   priority: 30
   clique:
     subject: player
@@ -1741,8 +1741,8 @@
     room: '@anchor'
   output: It's too dark to see!
   time_passes: false
-- hyper_edge_id: wait_10097
-  name: wait_10097
+- hyper_edge_id: wait_10106
+  name: wait_10106
   priority: 130
   clique:
     subject: player
@@ -1750,8 +1750,8 @@
     target: '*'
     context: '@absent'
   output: You can't see any {said_context} here!
-- hyper_edge_id: wait_10098
-  name: wait_10098
+- hyper_edge_id: wait_10107
+  name: wait_10107
   priority: 130
   clique:
     subject: player
@@ -1759,8 +1759,8 @@
     target: '*'
     instrument: '@absent'
   output: You can't see any {said_instrument} here!
-- hyper_edge_id: xyzzy_10099
-  name: xyzzy_10099
+- hyper_edge_id: xyzzy_10108
+  name: xyzzy_10108
   priority: 30
   clique:
     subject: player
@@ -1771,8 +1771,8 @@
     room: '@anchor'
   output: It's too dark to see!
   time_passes: false
-- hyper_edge_id: xyzzy_10100
-  name: xyzzy_10100
+- hyper_edge_id: xyzzy_10109
+  name: xyzzy_10109
   priority: 130
   clique:
     subject: player
@@ -1780,8 +1780,8 @@
     target: '*'
     context: '@absent'
   output: You can't see any {said_context} here!
-- hyper_edge_id: xyzzy_10101
-  name: xyzzy_10101
+- hyper_edge_id: xyzzy_10110
+  name: xyzzy_10110
   priority: 130
   clique:
     subject: player
@@ -1789,8 +1789,8 @@
     target: '*'
     instrument: '@absent'
   output: You can't see any {said_instrument} here!
-- hyper_edge_id: eat_10102
-  name: eat_10102
+- hyper_edge_id: eat_10111
+  name: eat_10111
   priority: 30
   clique:
     subject: player
@@ -1801,8 +1801,8 @@
     room: '@anchor'
   output: It's too dark to see!
   time_passes: false
-- hyper_edge_id: eat_10103
-  name: eat_10103
+- hyper_edge_id: eat_10112
+  name: eat_10112
   priority: 130
   clique:
     subject: player
@@ -1810,8 +1810,8 @@
     target: '*'
     context: '@absent'
   output: You can't see any {said_context} here!
-- hyper_edge_id: eat_10104
-  name: eat_10104
+- hyper_edge_id: eat_10113
+  name: eat_10113
   priority: 130
   clique:
     subject: player
@@ -1819,8 +1819,8 @@
     target: '*'
     instrument: '@absent'
   output: You can't see any {said_instrument} here!
-- hyper_edge_id: attack_10105
-  name: attack_10105
+- hyper_edge_id: attack_10114
+  name: attack_10114
   priority: 30
   clique:
     subject: player
@@ -1831,8 +1831,8 @@
     room: '@anchor'
   output: It's too dark to see!
   time_passes: false
-- hyper_edge_id: attack_10106
-  name: attack_10106
+- hyper_edge_id: attack_10115
+  name: attack_10115
   priority: 130
   clique:
     subject: player
@@ -1840,8 +1840,8 @@
     target: '*'
     context: '@absent'
   output: You can't see any {said_context} here!
-- hyper_edge_id: attack_10107
-  name: attack_10107
+- hyper_edge_id: attack_10116
+  name: attack_10116
   priority: 130
   clique:
     subject: player
@@ -1849,8 +1849,8 @@
     target: '*'
     instrument: '@absent'
   output: You can't see any {said_instrument} here!
-- hyper_edge_id: give_10108
-  name: give_10108
+- hyper_edge_id: give_10117
+  name: give_10117
   priority: 30
   clique:
     subject: player
@@ -1861,8 +1861,8 @@
     room: '@anchor'
   output: It's too dark to see!
   time_passes: false
-- hyper_edge_id: give_10109
-  name: give_10109
+- hyper_edge_id: give_10118
+  name: give_10118
   priority: 130
   clique:
     subject: player
@@ -1870,8 +1870,8 @@
     target: '*'
     context: '@absent'
   output: You can't see any {said_context} here!
-- hyper_edge_id: give_10110
-  name: give_10110
+- hyper_edge_id: give_10119
+  name: give_10119
   priority: 130
   clique:
     subject: player
@@ -1879,8 +1879,8 @@
     target: '*'
     instrument: '@absent'
   output: You can't see any {said_instrument} here!
-- hyper_edge_id: throw_10111
-  name: throw_10111
+- hyper_edge_id: throw_10120
+  name: throw_10120
   priority: 30
   clique:
     subject: player
@@ -1891,8 +1891,8 @@
     room: '@anchor'
   output: It's too dark to see!
   time_passes: false
-- hyper_edge_id: throw_10112
-  name: throw_10112
+- hyper_edge_id: throw_10121
+  name: throw_10121
   priority: 130
   clique:
     subject: player
@@ -1900,8 +1900,8 @@
     target: '*'
     context: '@absent'
   output: You can't see any {said_context} here!
-- hyper_edge_id: throw_10113
-  name: throw_10113
+- hyper_edge_id: throw_10122
+  name: throw_10122
   priority: 130
   clique:
     subject: player
@@ -1909,8 +1909,8 @@
     target: '*'
     instrument: '@absent'
   output: You can't see any {said_instrument} here!
-- hyper_edge_id: talk_10114
-  name: talk_10114
+- hyper_edge_id: talk_10123
+  name: talk_10123
   priority: 30
   clique:
     subject: player
@@ -1921,8 +1921,8 @@
     room: '@anchor'
   output: It's too dark to see!
   time_passes: false
-- hyper_edge_id: talk_10115
-  name: talk_10115
+- hyper_edge_id: talk_10124
+  name: talk_10124
   priority: 130
   clique:
     subject: player
@@ -1930,8 +1930,8 @@
     target: '*'
     context: '@absent'
   output: You can't see any {said_context} here!
-- hyper_edge_id: talk_10116
-  name: talk_10116
+- hyper_edge_id: talk_10125
+  name: talk_10125
   priority: 130
   clique:
     subject: player
@@ -1939,8 +1939,8 @@
     target: '*'
     instrument: '@absent'
   output: You can't see any {said_instrument} here!
-- hyper_edge_id: hello_10117
-  name: hello_10117
+- hyper_edge_id: hello_10126
+  name: hello_10126
   priority: 30
   clique:
     subject: player
@@ -1951,8 +1951,8 @@
     room: '@anchor'
   output: It's too dark to see!
   time_passes: false
-- hyper_edge_id: hello_10118
-  name: hello_10118
+- hyper_edge_id: hello_10127
+  name: hello_10127
   priority: 130
   clique:
     subject: player
@@ -1960,8 +1960,8 @@
     target: '*'
     context: '@absent'
   output: You can't see any {said_context} here!
-- hyper_edge_id: hello_10119
-  name: hello_10119
+- hyper_edge_id: hello_10128
+  name: hello_10128
   priority: 130
   clique:
     subject: player
@@ -1969,8 +1969,8 @@
     target: '*'
     instrument: '@absent'
   output: You can't see any {said_instrument} here!
-- hyper_edge_id: unlock_10120
-  name: unlock_10120
+- hyper_edge_id: unlock_10129
+  name: unlock_10129
   priority: 30
   clique:
     subject: player
@@ -1981,8 +1981,8 @@
     room: '@anchor'
   output: It's too dark to see!
   time_passes: false
-- hyper_edge_id: unlock_10121
-  name: unlock_10121
+- hyper_edge_id: unlock_10130
+  name: unlock_10130
   priority: 130
   clique:
     subject: player
@@ -1990,8 +1990,8 @@
     target: '*'
     context: '@absent'
   output: You can't see any {said_context} here!
-- hyper_edge_id: unlock_10122
-  name: unlock_10122
+- hyper_edge_id: unlock_10131
+  name: unlock_10131
   priority: 130
   clique:
     subject: player
@@ -1999,8 +1999,8 @@
     target: '*'
     instrument: '@absent'
   output: You can't see any {said_instrument} here!
-- hyper_edge_id: lock_10123
-  name: lock_10123
+- hyper_edge_id: lock_10132
+  name: lock_10132
   priority: 30
   clique:
     subject: player
@@ -2011,8 +2011,8 @@
     room: '@anchor'
   output: It's too dark to see!
   time_passes: false
-- hyper_edge_id: lock_10124
-  name: lock_10124
+- hyper_edge_id: lock_10133
+  name: lock_10133
   priority: 130
   clique:
     subject: player
@@ -2020,8 +2020,8 @@
     target: '*'
     context: '@absent'
   output: You can't see any {said_context} here!
-- hyper_edge_id: lock_10125
-  name: lock_10125
+- hyper_edge_id: lock_10134
+  name: lock_10134
   priority: 130
   clique:
     subject: player
@@ -2029,8 +2029,8 @@
     target: '*'
     instrument: '@absent'
   output: You can't see any {said_instrument} here!
-- hyper_edge_id: diagnose_10126
-  name: diagnose_10126
+- hyper_edge_id: diagnose_10135
+  name: diagnose_10135
   priority: 30
   clique:
     subject: player
@@ -2041,8 +2041,8 @@
     room: '@anchor'
   output: It's too dark to see!
   time_passes: false
-- hyper_edge_id: diagnose_10127
-  name: diagnose_10127
+- hyper_edge_id: diagnose_10136
+  name: diagnose_10136
   priority: 130
   clique:
     subject: player
@@ -2050,8 +2050,8 @@
     target: '*'
     context: '@absent'
   output: You can't see any {said_context} here!
-- hyper_edge_id: diagnose_10128
-  name: diagnose_10128
+- hyper_edge_id: diagnose_10137
+  name: diagnose_10137
   priority: 130
   clique:
     subject: player
@@ -2059,8 +2059,8 @@
     target: '*'
     instrument: '@absent'
   output: You can't see any {said_instrument} here!
-- hyper_edge_id: odysseus_10129
-  name: odysseus_10129
+- hyper_edge_id: odysseus_10138
+  name: odysseus_10138
   priority: 30
   clique:
     subject: player
@@ -2071,8 +2071,8 @@
     room: '@anchor'
   output: It's too dark to see!
   time_passes: false
-- hyper_edge_id: odysseus_10130
-  name: odysseus_10130
+- hyper_edge_id: odysseus_10139
+  name: odysseus_10139
   priority: 130
   clique:
     subject: player
@@ -2080,8 +2080,8 @@
     target: '*'
     context: '@absent'
   output: You can't see any {said_context} here!
-- hyper_edge_id: odysseus_10131
-  name: odysseus_10131
+- hyper_edge_id: odysseus_10140
+  name: odysseus_10140
   priority: 130
   clique:
     subject: player
@@ -2089,8 +2089,8 @@
     target: '*'
     instrument: '@absent'
   output: You can't see any {said_instrument} here!
-- hyper_edge_id: kiss_10132
-  name: kiss_10132
+- hyper_edge_id: kiss_10141
+  name: kiss_10141
   priority: 30
   clique:
     subject: player
@@ -2101,8 +2101,8 @@
     room: '@anchor'
   output: It's too dark to see!
   time_passes: false
-- hyper_edge_id: kiss_10133
-  name: kiss_10133
+- hyper_edge_id: kiss_10142
+  name: kiss_10142
   priority: 130
   clique:
     subject: player
@@ -2110,8 +2110,8 @@
     target: '*'
     context: '@absent'
   output: You can't see any {said_context} here!
-- hyper_edge_id: kiss_10134
-  name: kiss_10134
+- hyper_edge_id: kiss_10143
+  name: kiss_10143
   priority: 130
   clique:
     subject: player
@@ -2119,8 +2119,8 @@
     target: '*'
     instrument: '@absent'
   output: You can't see any {said_instrument} here!
-- hyper_edge_id: kick_10135
-  name: kick_10135
+- hyper_edge_id: kick_10144
+  name: kick_10144
   priority: 30
   clique:
     subject: player
@@ -2131,8 +2131,8 @@
     room: '@anchor'
   output: It's too dark to see!
   time_passes: false
-- hyper_edge_id: kick_10136
-  name: kick_10136
+- hyper_edge_id: kick_10145
+  name: kick_10145
   priority: 130
   clique:
     subject: player
@@ -2140,8 +2140,8 @@
     target: '*'
     context: '@absent'
   output: You can't see any {said_context} here!
-- hyper_edge_id: kick_10137
-  name: kick_10137
+- hyper_edge_id: kick_10146
+  name: kick_10146
   priority: 130
   clique:
     subject: player
@@ -2149,8 +2149,8 @@
     target: '*'
     instrument: '@absent'
   output: You can't see any {said_instrument} here!
-- hyper_edge_id: push_10138
-  name: push_10138
+- hyper_edge_id: push_10147
+  name: push_10147
   priority: 30
   clique:
     subject: player
@@ -2161,8 +2161,8 @@
     room: '@anchor'
   output: It's too dark to see!
   time_passes: false
-- hyper_edge_id: push_10139
-  name: push_10139
+- hyper_edge_id: push_10148
+  name: push_10148
   priority: 130
   clique:
     subject: player
@@ -2170,8 +2170,8 @@
     target: '*'
     context: '@absent'
   output: You can't see any {said_context} here!
-- hyper_edge_id: push_10140
-  name: push_10140
+- hyper_edge_id: push_10149
+  name: push_10149
   priority: 130
   clique:
     subject: player
@@ -2179,8 +2179,8 @@
     target: '*'
     instrument: '@absent'
   output: You can't see any {said_instrument} here!
-- hyper_edge_id: wave_10141
-  name: wave_10141
+- hyper_edge_id: wave_10150
+  name: wave_10150
   priority: 30
   clique:
     subject: player
@@ -2191,8 +2191,8 @@
     room: '@anchor'
   output: It's too dark to see!
   time_passes: false
-- hyper_edge_id: wave_10142
-  name: wave_10142
+- hyper_edge_id: wave_10151
+  name: wave_10151
   priority: 130
   clique:
     subject: player
@@ -2200,8 +2200,8 @@
     target: '*'
     context: '@absent'
   output: You can't see any {said_context} here!
-- hyper_edge_id: wave_10143
-  name: wave_10143
+- hyper_edge_id: wave_10152
+  name: wave_10152
   priority: 130
   clique:
     subject: player
@@ -2209,8 +2209,8 @@
     target: '*'
     instrument: '@absent'
   output: You can't see any {said_instrument} here!
-- hyper_edge_id: raise_10144
-  name: raise_10144
+- hyper_edge_id: raise_10153
+  name: raise_10153
   priority: 30
   clique:
     subject: player
@@ -2221,8 +2221,8 @@
     room: '@anchor'
   output: It's too dark to see!
   time_passes: false
-- hyper_edge_id: raise_10145
-  name: raise_10145
+- hyper_edge_id: raise_10154
+  name: raise_10154
   priority: 130
   clique:
     subject: player
@@ -2230,8 +2230,8 @@
     target: '*'
     context: '@absent'
   output: You can't see any {said_context} here!
-- hyper_edge_id: raise_10146
-  name: raise_10146
+- hyper_edge_id: raise_10155
+  name: raise_10155
   priority: 130
   clique:
     subject: player
@@ -2239,8 +2239,8 @@
     target: '*'
     instrument: '@absent'
   output: You can't see any {said_instrument} here!
-- hyper_edge_id: lower_10147
-  name: lower_10147
+- hyper_edge_id: lower_10156
+  name: lower_10156
   priority: 30
   clique:
     subject: player
@@ -2251,8 +2251,8 @@
     room: '@anchor'
   output: It's too dark to see!
   time_passes: false
-- hyper_edge_id: lower_10148
-  name: lower_10148
+- hyper_edge_id: lower_10157
+  name: lower_10157
   priority: 130
   clique:
     subject: player
@@ -2260,8 +2260,8 @@
     target: '*'
     context: '@absent'
   output: You can't see any {said_context} here!
-- hyper_edge_id: lower_10149
-  name: lower_10149
+- hyper_edge_id: lower_10158
+  name: lower_10158
   priority: 130
   clique:
     subject: player
@@ -2269,8 +2269,8 @@
     target: '*'
     instrument: '@absent'
   output: You can't see any {said_instrument} here!
-- hyper_edge_id: smell_10150
-  name: smell_10150
+- hyper_edge_id: smell_10159
+  name: smell_10159
   priority: 30
   clique:
     subject: player
@@ -2281,8 +2281,8 @@
     room: '@anchor'
   output: It's too dark to see!
   time_passes: false
-- hyper_edge_id: smell_10151
-  name: smell_10151
+- hyper_edge_id: smell_10160
+  name: smell_10160
   priority: 130
   clique:
     subject: player
@@ -2290,8 +2290,8 @@
     target: '*'
     context: '@absent'
   output: You can't see any {said_context} here!
-- hyper_edge_id: smell_10152
-  name: smell_10152
+- hyper_edge_id: smell_10161
+  name: smell_10161
   priority: 130
   clique:
     subject: player
@@ -2299,8 +2299,8 @@
     target: '*'
     instrument: '@absent'
   output: You can't see any {said_instrument} here!
-- hyper_edge_id: rub_10153
-  name: rub_10153
+- hyper_edge_id: rub_10162
+  name: rub_10162
   priority: 30
   clique:
     subject: player
@@ -2311,8 +2311,8 @@
     room: '@anchor'
   output: It's too dark to see!
   time_passes: false
-- hyper_edge_id: rub_10154
-  name: rub_10154
+- hyper_edge_id: rub_10163
+  name: rub_10163
   priority: 130
   clique:
     subject: player
@@ -2320,8 +2320,8 @@
     target: '*'
     context: '@absent'
   output: You can't see any {said_context} here!
-- hyper_edge_id: rub_10155
-  name: rub_10155
+- hyper_edge_id: rub_10164
+  name: rub_10164
   priority: 130
   clique:
     subject: player
@@ -2329,8 +2329,8 @@
     target: '*'
     instrument: '@absent'
   output: You can't see any {said_instrument} here!
-- hyper_edge_id: wake_10156
-  name: wake_10156
+- hyper_edge_id: wake_10165
+  name: wake_10165
   priority: 30
   clique:
     subject: player
@@ -2341,8 +2341,8 @@
     room: '@anchor'
   output: It's too dark to see!
   time_passes: false
-- hyper_edge_id: wake_10157
-  name: wake_10157
+- hyper_edge_id: wake_10166
+  name: wake_10166
   priority: 130
   clique:
     subject: player
@@ -2350,8 +2350,8 @@
     target: '*'
     context: '@absent'
   output: You can't see any {said_context} here!
-- hyper_edge_id: wake_10158
-  name: wake_10158
+- hyper_edge_id: wake_10167
+  name: wake_10167
   priority: 130
   clique:
     subject: player
@@ -2359,8 +2359,8 @@
     target: '*'
     instrument: '@absent'
   output: You can't see any {said_instrument} here!
-- hyper_edge_id: turn_on_10159
-  name: turn_on_10159
+- hyper_edge_id: turn_on_10168
+  name: turn_on_10168
   priority: 30
   clique:
     subject: player
@@ -2371,8 +2371,8 @@
     room: '@anchor'
   output: It's too dark to see!
   time_passes: false
-- hyper_edge_id: turn_on_10160
-  name: turn_on_10160
+- hyper_edge_id: turn_on_10169
+  name: turn_on_10169
   priority: 130
   clique:
     subject: player
@@ -2380,8 +2380,8 @@
     target: '*'
     context: '@absent'
   output: You can't see any {said_context} here!
-- hyper_edge_id: turn_on_10161
-  name: turn_on_10161
+- hyper_edge_id: turn_on_10170
+  name: turn_on_10170
   priority: 130
   clique:
     subject: player
@@ -2389,8 +2389,8 @@
     target: '*'
     instrument: '@absent'
   output: You can't see any {said_instrument} here!
-- hyper_edge_id: turn_off_10162
-  name: turn_off_10162
+- hyper_edge_id: turn_off_10171
+  name: turn_off_10171
   priority: 30
   clique:
     subject: player
@@ -2401,8 +2401,8 @@
     room: '@anchor'
   output: It's too dark to see!
   time_passes: false
-- hyper_edge_id: turn_off_10163
-  name: turn_off_10163
+- hyper_edge_id: turn_off_10172
+  name: turn_off_10172
   priority: 130
   clique:
     subject: player
@@ -2410,8 +2410,8 @@
     target: '*'
     context: '@absent'
   output: You can't see any {said_context} here!
-- hyper_edge_id: turn_off_10164
-  name: turn_off_10164
+- hyper_edge_id: turn_off_10173
+  name: turn_off_10173
   priority: 130
   clique:
     subject: player
@@ -2419,8 +2419,8 @@
     target: '*'
     instrument: '@absent'
   output: You can't see any {said_instrument} here!
-- hyper_edge_id: turn_10165
-  name: turn_10165
+- hyper_edge_id: turn_10174
+  name: turn_10174
   priority: 30
   clique:
     subject: player
@@ -2431,8 +2431,8 @@
     room: '@anchor'
   output: It's too dark to see!
   time_passes: false
-- hyper_edge_id: turn_10166
-  name: turn_10166
+- hyper_edge_id: turn_10175
+  name: turn_10175
   priority: 130
   clique:
     subject: player
@@ -2440,8 +2440,8 @@
     target: '*'
     context: '@absent'
   output: You can't see any {said_context} here!
-- hyper_edge_id: turn_10167
-  name: turn_10167
+- hyper_edge_id: turn_10176
+  name: turn_10176
   priority: 130
   clique:
     subject: player
@@ -2449,8 +2449,8 @@
     target: '*'
     instrument: '@absent'
   output: You can't see any {said_instrument} here!
-- hyper_edge_id: tie_10168
-  name: tie_10168
+- hyper_edge_id: tie_10177
+  name: tie_10177
   priority: 30
   clique:
     subject: player
@@ -2461,8 +2461,8 @@
     room: '@anchor'
   output: It's too dark to see!
   time_passes: false
-- hyper_edge_id: tie_10169
-  name: tie_10169
+- hyper_edge_id: tie_10178
+  name: tie_10178
   priority: 130
   clique:
     subject: player
@@ -2470,8 +2470,8 @@
     target: '*'
     context: '@absent'
   output: You can't see any {said_context} here!
-- hyper_edge_id: tie_10170
-  name: tie_10170
+- hyper_edge_id: tie_10179
+  name: tie_10179
   priority: 130
   clique:
     subject: player
@@ -2479,8 +2479,8 @@
     target: '*'
     instrument: '@absent'
   output: You can't see any {said_instrument} here!
-- hyper_edge_id: untie_10171
-  name: untie_10171
+- hyper_edge_id: untie_10180
+  name: untie_10180
   priority: 30
   clique:
     subject: player
@@ -2491,8 +2491,8 @@
     room: '@anchor'
   output: It's too dark to see!
   time_passes: false
-- hyper_edge_id: untie_10172
-  name: untie_10172
+- hyper_edge_id: untie_10181
+  name: untie_10181
   priority: 130
   clique:
     subject: player
@@ -2500,8 +2500,8 @@
     target: '*'
     context: '@absent'
   output: You can't see any {said_context} here!
-- hyper_edge_id: untie_10173
-  name: untie_10173
+- hyper_edge_id: untie_10182
+  name: untie_10182
   priority: 130
   clique:
     subject: player
@@ -2509,8 +2509,8 @@
     target: '*'
     instrument: '@absent'
   output: You can't see any {said_instrument} here!
-- hyper_edge_id: ring_10174
-  name: ring_10174
+- hyper_edge_id: ring_10183
+  name: ring_10183
   priority: 30
   clique:
     subject: player
@@ -2521,8 +2521,8 @@
     room: '@anchor'
   output: It's too dark to see!
   time_passes: false
-- hyper_edge_id: ring_10175
-  name: ring_10175
+- hyper_edge_id: ring_10184
+  name: ring_10184
   priority: 130
   clique:
     subject: player
@@ -2530,8 +2530,8 @@
     target: '*'
     context: '@absent'
   output: You can't see any {said_context} here!
-- hyper_edge_id: ring_10176
-  name: ring_10176
+- hyper_edge_id: ring_10185
+  name: ring_10185
   priority: 130
   clique:
     subject: player
@@ -2539,8 +2539,8 @@
     target: '*'
     instrument: '@absent'
   output: You can't see any {said_instrument} here!
-- hyper_edge_id: pray_10177
-  name: pray_10177
+- hyper_edge_id: pray_10186
+  name: pray_10186
   priority: 30
   clique:
     subject: player
@@ -2551,8 +2551,8 @@
     room: '@anchor'
   output: It's too dark to see!
   time_passes: false
-- hyper_edge_id: pray_10178
-  name: pray_10178
+- hyper_edge_id: pray_10187
+  name: pray_10187
   priority: 130
   clique:
     subject: player
@@ -2560,8 +2560,8 @@
     target: '*'
     context: '@absent'
   output: You can't see any {said_context} here!
-- hyper_edge_id: pray_10179
-  name: pray_10179
+- hyper_edge_id: pray_10188
+  name: pray_10188
   priority: 130
   clique:
     subject: player
@@ -2569,8 +2569,8 @@
     target: '*'
     instrument: '@absent'
   output: You can't see any {said_instrument} here!
-- hyper_edge_id: echo_10180
-  name: echo_10180
+- hyper_edge_id: echo_10189
+  name: echo_10189
   priority: 30
   clique:
     subject: player
@@ -2581,8 +2581,8 @@
     room: '@anchor'
   output: It's too dark to see!
   time_passes: false
-- hyper_edge_id: echo_10181
-  name: echo_10181
+- hyper_edge_id: echo_10190
+  name: echo_10190
   priority: 130
   clique:
     subject: player
@@ -2590,8 +2590,8 @@
     target: '*'
     context: '@absent'
   output: You can't see any {said_context} here!
-- hyper_edge_id: echo_10182
-  name: echo_10182
+- hyper_edge_id: echo_10191
+  name: echo_10191
   priority: 130
   clique:
     subject: player
@@ -2599,8 +2599,8 @@
     target: '*'
     instrument: '@absent'
   output: You can't see any {said_instrument} here!
-- hyper_edge_id: plug_10183
-  name: plug_10183
+- hyper_edge_id: plug_10192
+  name: plug_10192
   priority: 30
   clique:
     subject: player
@@ -2611,8 +2611,8 @@
     room: '@anchor'
   output: It's too dark to see!
   time_passes: false
-- hyper_edge_id: plug_10184
-  name: plug_10184
+- hyper_edge_id: plug_10193
+  name: plug_10193
   priority: 130
   clique:
     subject: player
@@ -2620,8 +2620,8 @@
     target: '*'
     context: '@absent'
   output: You can't see any {said_context} here!
-- hyper_edge_id: plug_10185
-  name: plug_10185
+- hyper_edge_id: plug_10194
+  name: plug_10194
   priority: 130
   clique:
     subject: player
@@ -2629,8 +2629,8 @@
     target: '*'
     instrument: '@absent'
   output: You can't see any {said_instrument} here!
-- hyper_edge_id: squeeze_10186
-  name: squeeze_10186
+- hyper_edge_id: squeeze_10195
+  name: squeeze_10195
   priority: 30
   clique:
     subject: player
@@ -2641,8 +2641,8 @@
     room: '@anchor'
   output: It's too dark to see!
   time_passes: false
-- hyper_edge_id: squeeze_10187
-  name: squeeze_10187
+- hyper_edge_id: squeeze_10196
+  name: squeeze_10196
   priority: 130
   clique:
     subject: player
@@ -2650,8 +2650,8 @@
     target: '*'
     context: '@absent'
   output: You can't see any {said_context} here!
-- hyper_edge_id: squeeze_10188
-  name: squeeze_10188
+- hyper_edge_id: squeeze_10197
+  name: squeeze_10197
   priority: 130
   clique:
     subject: player
@@ -2659,8 +2659,8 @@
     target: '*'
     instrument: '@absent'
   output: You can't see any {said_instrument} here!
-- hyper_edge_id: oil_10189
-  name: oil_10189
+- hyper_edge_id: oil_10198
+  name: oil_10198
   priority: 30
   clique:
     subject: player
@@ -2671,8 +2671,8 @@
     room: '@anchor'
   output: It's too dark to see!
   time_passes: false
-- hyper_edge_id: oil_10190
-  name: oil_10190
+- hyper_edge_id: oil_10199
+  name: oil_10199
   priority: 130
   clique:
     subject: player
@@ -2680,8 +2680,8 @@
     target: '*'
     context: '@absent'
   output: You can't see any {said_context} here!
-- hyper_edge_id: oil_10191
-  name: oil_10191
+- hyper_edge_id: oil_10200
+  name: oil_10200
   priority: 130
   clique:
     subject: player
@@ -2689,8 +2689,8 @@
     target: '*'
     instrument: '@absent'
   output: You can't see any {said_instrument} here!
-- hyper_edge_id: burn_10192
-  name: burn_10192
+- hyper_edge_id: burn_10201
+  name: burn_10201
   priority: 30
   clique:
     subject: player
@@ -2701,8 +2701,8 @@
     room: '@anchor'
   output: It's too dark to see!
   time_passes: false
-- hyper_edge_id: burn_10193
-  name: burn_10193
+- hyper_edge_id: burn_10202
+  name: burn_10202
   priority: 130
   clique:
     subject: player
@@ -2710,8 +2710,8 @@
     target: '*'
     context: '@absent'
   output: You can't see any {said_context} here!
-- hyper_edge_id: burn_10194
-  name: burn_10194
+- hyper_edge_id: burn_10203
+  name: burn_10203
   priority: 130
   clique:
     subject: player
@@ -2719,8 +2719,8 @@
     target: '*'
     instrument: '@absent'
   output: You can't see any {said_instrument} here!
-- hyper_edge_id: break_10195
-  name: break_10195
+- hyper_edge_id: break_10204
+  name: break_10204
   priority: 30
   clique:
     subject: player
@@ -2731,8 +2731,8 @@
     room: '@anchor'
   output: It's too dark to see!
   time_passes: false
-- hyper_edge_id: break_10196
-  name: break_10196
+- hyper_edge_id: break_10205
+  name: break_10205
   priority: 130
   clique:
     subject: player
@@ -2740,8 +2740,8 @@
     target: '*'
     context: '@absent'
   output: You can't see any {said_context} here!
-- hyper_edge_id: break_10197
-  name: break_10197
+- hyper_edge_id: break_10206
+  name: break_10206
   priority: 130
   clique:
     subject: player
@@ -2749,8 +2749,8 @@
     target: '*'
     instrument: '@absent'
   output: You can't see any {said_instrument} here!
-- hyper_edge_id: exorcise_10198
-  name: exorcise_10198
+- hyper_edge_id: exorcise_10207
+  name: exorcise_10207
   priority: 30
   clique:
     subject: player
@@ -2761,8 +2761,8 @@
     room: '@anchor'
   output: It's too dark to see!
   time_passes: false
-- hyper_edge_id: exorcise_10199
-  name: exorcise_10199
+- hyper_edge_id: exorcise_10208
+  name: exorcise_10208
   priority: 130
   clique:
     subject: player
@@ -2770,8 +2770,8 @@
     target: '*'
     context: '@absent'
   output: You can't see any {said_context} here!
-- hyper_edge_id: exorcise_10200
-  name: exorcise_10200
+- hyper_edge_id: exorcise_10209
+  name: exorcise_10209
   priority: 130
   clique:
     subject: player
@@ -2779,8 +2779,8 @@
     target: '*'
     instrument: '@absent'
   output: You can't see any {said_instrument} here!
-- hyper_edge_id: drink_10201
-  name: drink_10201
+- hyper_edge_id: drink_10210
+  name: drink_10210
   priority: 30
   clique:
     subject: player
@@ -2791,8 +2791,8 @@
     room: '@anchor'
   output: It's too dark to see!
   time_passes: false
-- hyper_edge_id: drink_10202
-  name: drink_10202
+- hyper_edge_id: drink_10211
+  name: drink_10211
   priority: 130
   clique:
     subject: player
@@ -2800,8 +2800,8 @@
     target: '*'
     context: '@absent'
   output: You can't see any {said_context} here!
-- hyper_edge_id: drink_10203
-  name: drink_10203
+- hyper_edge_id: drink_10212
+  name: drink_10212
   priority: 130
   clique:
     subject: player
@@ -2809,8 +2809,8 @@
     target: '*'
     instrument: '@absent'
   output: You can't see any {said_instrument} here!
-- hyper_edge_id: fill_10204
-  name: fill_10204
+- hyper_edge_id: fill_10213
+  name: fill_10213
   priority: 30
   clique:
     subject: player
@@ -2821,8 +2821,8 @@
     room: '@anchor'
   output: It's too dark to see!
   time_passes: false
-- hyper_edge_id: fill_10205
-  name: fill_10205
+- hyper_edge_id: fill_10214
+  name: fill_10214
   priority: 130
   clique:
     subject: player
@@ -2830,8 +2830,8 @@
     target: '*'
     context: '@absent'
   output: You can't see any {said_context} here!
-- hyper_edge_id: fill_10206
-  name: fill_10206
+- hyper_edge_id: fill_10215
+  name: fill_10215
   priority: 130
   clique:
     subject: player
@@ -2839,8 +2839,8 @@
     target: '*'
     instrument: '@absent'
   output: You can't see any {said_instrument} here!
-- hyper_edge_id: pour_10207
-  name: pour_10207
+- hyper_edge_id: pour_10216
+  name: pour_10216
   priority: 30
   clique:
     subject: player
@@ -2851,8 +2851,8 @@
     room: '@anchor'
   output: It's too dark to see!
   time_passes: false
-- hyper_edge_id: pour_10208
-  name: pour_10208
+- hyper_edge_id: pour_10217
+  name: pour_10217
   priority: 130
   clique:
     subject: player
@@ -2860,8 +2860,8 @@
     target: '*'
     context: '@absent'
   output: You can't see any {said_context} here!
-- hyper_edge_id: pour_10209
-  name: pour_10209
+- hyper_edge_id: pour_10218
+  name: pour_10218
   priority: 130
   clique:
     subject: player
@@ -2869,8 +2869,8 @@
     target: '*'
     instrument: '@absent'
   output: You can't see any {said_instrument} here!
-- hyper_edge_id: swim_10210
-  name: swim_10210
+- hyper_edge_id: swim_10219
+  name: swim_10219
   priority: 30
   clique:
     subject: player
@@ -2881,8 +2881,8 @@
     room: '@anchor'
   output: It's too dark to see!
   time_passes: false
-- hyper_edge_id: swim_10211
-  name: swim_10211
+- hyper_edge_id: swim_10220
+  name: swim_10220
   priority: 130
   clique:
     subject: player
@@ -2890,8 +2890,8 @@
     target: '*'
     context: '@absent'
   output: You can't see any {said_context} here!
-- hyper_edge_id: swim_10212
-  name: swim_10212
+- hyper_edge_id: swim_10221
+  name: swim_10221
   priority: 130
   clique:
     subject: player
@@ -2899,8 +2899,8 @@
     target: '*'
     instrument: '@absent'
   output: You can't see any {said_instrument} here!
-- hyper_edge_id: cross_10213
-  name: cross_10213
+- hyper_edge_id: cross_10222
+  name: cross_10222
   priority: 30
   clique:
     subject: player
@@ -2911,8 +2911,8 @@
     room: '@anchor'
   output: It's too dark to see!
   time_passes: false
-- hyper_edge_id: cross_10214
-  name: cross_10214
+- hyper_edge_id: cross_10223
+  name: cross_10223
   priority: 130
   clique:
     subject: player
@@ -2920,8 +2920,8 @@
     target: '*'
     context: '@absent'
   output: You can't see any {said_context} here!
-- hyper_edge_id: cross_10215
-  name: cross_10215
+- hyper_edge_id: cross_10224
+  name: cross_10224
   priority: 130
   clique:
     subject: player
@@ -2929,8 +2929,8 @@
     target: '*'
     instrument: '@absent'
   output: You can't see any {said_instrument} here!
-- hyper_edge_id: stand_10216
-  name: stand_10216
+- hyper_edge_id: stand_10225
+  name: stand_10225
   priority: 30
   clique:
     subject: player
@@ -2941,8 +2941,8 @@
     room: '@anchor'
   output: It's too dark to see!
   time_passes: false
-- hyper_edge_id: stand_10217
-  name: stand_10217
+- hyper_edge_id: stand_10226
+  name: stand_10226
   priority: 130
   clique:
     subject: player
@@ -2950,8 +2950,8 @@
     target: '*'
     context: '@absent'
   output: You can't see any {said_context} here!
-- hyper_edge_id: stand_10218
-  name: stand_10218
+- hyper_edge_id: stand_10227
+  name: stand_10227
   priority: 130
   clique:
     subject: player
@@ -2959,8 +2959,8 @@
     target: '*'
     instrument: '@absent'
   output: You can't see any {said_instrument} here!
-- hyper_edge_id: yell_10219
-  name: yell_10219
+- hyper_edge_id: yell_10228
+  name: yell_10228
   priority: 30
   clique:
     subject: player
@@ -2971,8 +2971,8 @@
     room: '@anchor'
   output: It's too dark to see!
   time_passes: false
-- hyper_edge_id: yell_10220
-  name: yell_10220
+- hyper_edge_id: yell_10229
+  name: yell_10229
   priority: 130
   clique:
     subject: player
@@ -2980,8 +2980,8 @@
     target: '*'
     context: '@absent'
   output: You can't see any {said_context} here!
-- hyper_edge_id: yell_10221
-  name: yell_10221
+- hyper_edge_id: yell_10230
+  name: yell_10230
   priority: 130
   clique:
     subject: player
@@ -2989,8 +2989,8 @@
     target: '*'
     instrument: '@absent'
   output: You can't see any {said_instrument} here!
-- hyper_edge_id: curse_10222
-  name: curse_10222
+- hyper_edge_id: curse_10231
+  name: curse_10231
   priority: 30
   clique:
     subject: player
@@ -3001,8 +3001,8 @@
     room: '@anchor'
   output: It's too dark to see!
   time_passes: false
-- hyper_edge_id: curse_10223
-  name: curse_10223
+- hyper_edge_id: curse_10232
+  name: curse_10232
   priority: 130
   clique:
     subject: player
@@ -3010,8 +3010,8 @@
     target: '*'
     context: '@absent'
   output: You can't see any {said_context} here!
-- hyper_edge_id: curse_10224
-  name: curse_10224
+- hyper_edge_id: curse_10233
+  name: curse_10233
   priority: 130
   clique:
     subject: player
@@ -3019,8 +3019,8 @@
     target: '*'
     instrument: '@absent'
   output: You can't see any {said_instrument} here!
-- hyper_edge_id: shake_10225
-  name: shake_10225
+- hyper_edge_id: shake_10234
+  name: shake_10234
   priority: 30
   clique:
     subject: player
@@ -3031,8 +3031,8 @@
     room: '@anchor'
   output: It's too dark to see!
   time_passes: false
-- hyper_edge_id: shake_10226
-  name: shake_10226
+- hyper_edge_id: shake_10235
+  name: shake_10235
   priority: 130
   clique:
     subject: player
@@ -3040,8 +3040,8 @@
     target: '*'
     context: '@absent'
   output: You can't see any {said_context} here!
-- hyper_edge_id: shake_10227
-  name: shake_10227
+- hyper_edge_id: shake_10236
+  name: shake_10236
   priority: 130
   clique:
     subject: player
@@ -3049,8 +3049,8 @@
     target: '*'
     instrument: '@absent'
   output: You can't see any {said_instrument} here!
-- hyper_edge_id: pull_10228
-  name: pull_10228
+- hyper_edge_id: pull_10237
+  name: pull_10237
   priority: 30
   clique:
     subject: player
@@ -3061,8 +3061,8 @@
     room: '@anchor'
   output: It's too dark to see!
   time_passes: false
-- hyper_edge_id: pull_10229
-  name: pull_10229
+- hyper_edge_id: pull_10238
+  name: pull_10238
   priority: 130
   clique:
     subject: player
@@ -3070,8 +3070,8 @@
     target: '*'
     context: '@absent'
   output: You can't see any {said_context} here!
-- hyper_edge_id: pull_10230
-  name: pull_10230
+- hyper_edge_id: pull_10239
+  name: pull_10239
   priority: 130
   clique:
     subject: player
@@ -3079,8 +3079,8 @@
     target: '*'
     instrument: '@absent'
   output: You can't see any {said_instrument} here!
-- hyper_edge_id: inflate_10231
-  name: inflate_10231
+- hyper_edge_id: inflate_10240
+  name: inflate_10240
   priority: 30
   clique:
     subject: player
@@ -3091,8 +3091,8 @@
     room: '@anchor'
   output: It's too dark to see!
   time_passes: false
-- hyper_edge_id: inflate_10232
-  name: inflate_10232
+- hyper_edge_id: inflate_10241
+  name: inflate_10241
   priority: 130
   clique:
     subject: player
@@ -3100,8 +3100,8 @@
     target: '*'
     context: '@absent'
   output: You can't see any {said_context} here!
-- hyper_edge_id: inflate_10233
-  name: inflate_10233
+- hyper_edge_id: inflate_10242
+  name: inflate_10242
   priority: 130
   clique:
     subject: player
@@ -3109,8 +3109,8 @@
     target: '*'
     instrument: '@absent'
   output: You can't see any {said_instrument} here!
-- hyper_edge_id: deflate_10234
-  name: deflate_10234
+- hyper_edge_id: deflate_10243
+  name: deflate_10243
   priority: 30
   clique:
     subject: player
@@ -3121,8 +3121,8 @@
     room: '@anchor'
   output: It's too dark to see!
   time_passes: false
-- hyper_edge_id: deflate_10235
-  name: deflate_10235
+- hyper_edge_id: deflate_10244
+  name: deflate_10244
   priority: 130
   clique:
     subject: player
@@ -3130,8 +3130,8 @@
     target: '*'
     context: '@absent'
   output: You can't see any {said_context} here!
-- hyper_edge_id: deflate_10236
-  name: deflate_10236
+- hyper_edge_id: deflate_10245
+  name: deflate_10245
   priority: 130
   clique:
     subject: player
@@ -3139,8 +3139,8 @@
     target: '*'
     instrument: '@absent'
   output: You can't see any {said_instrument} here!
-- hyper_edge_id: board_10237
-  name: board_10237
+- hyper_edge_id: board_10246
+  name: board_10246
   priority: 30
   clique:
     subject: player
@@ -3151,8 +3151,8 @@
     room: '@anchor'
   output: It's too dark to see!
   time_passes: false
-- hyper_edge_id: board_10238
-  name: board_10238
+- hyper_edge_id: board_10247
+  name: board_10247
   priority: 130
   clique:
     subject: player
@@ -3160,8 +3160,8 @@
     target: '*'
     context: '@absent'
   output: You can't see any {said_context} here!
-- hyper_edge_id: board_10239
-  name: board_10239
+- hyper_edge_id: board_10248
+  name: board_10248
   priority: 130
   clique:
     subject: player
@@ -3169,8 +3169,8 @@
     target: '*'
     instrument: '@absent'
   output: You can't see any {said_instrument} here!
-- hyper_edge_id: disembark_10240
-  name: disembark_10240
+- hyper_edge_id: disembark_10249
+  name: disembark_10249
   priority: 30
   clique:
     subject: player
@@ -3181,8 +3181,8 @@
     room: '@anchor'
   output: It's too dark to see!
   time_passes: false
-- hyper_edge_id: disembark_10241
-  name: disembark_10241
+- hyper_edge_id: disembark_10250
+  name: disembark_10250
   priority: 130
   clique:
     subject: player
@@ -3190,8 +3190,8 @@
     target: '*'
     context: '@absent'
   output: You can't see any {said_context} here!
-- hyper_edge_id: disembark_10242
-  name: disembark_10242
+- hyper_edge_id: disembark_10251
+  name: disembark_10251
   priority: 130
   clique:
     subject: player
@@ -3199,8 +3199,8 @@
     target: '*'
     instrument: '@absent'
   output: You can't see any {said_instrument} here!
-- hyper_edge_id: launch_10243
-  name: launch_10243
+- hyper_edge_id: launch_10252
+  name: launch_10252
   priority: 30
   clique:
     subject: player
@@ -3211,8 +3211,8 @@
     room: '@anchor'
   output: It's too dark to see!
   time_passes: false
-- hyper_edge_id: launch_10244
-  name: launch_10244
+- hyper_edge_id: launch_10253
+  name: launch_10253
   priority: 130
   clique:
     subject: player
@@ -3220,8 +3220,8 @@
     target: '*'
     context: '@absent'
   output: You can't see any {said_context} here!
-- hyper_edge_id: launch_10245
-  name: launch_10245
+- hyper_edge_id: launch_10254
+  name: launch_10254
   priority: 130
   clique:
     subject: player
@@ -3229,8 +3229,8 @@
     target: '*'
     instrument: '@absent'
   output: You can't see any {said_instrument} here!
-- hyper_edge_id: dig_10246
-  name: dig_10246
+- hyper_edge_id: dig_10255
+  name: dig_10255
   priority: 30
   clique:
     subject: player
@@ -3241,8 +3241,8 @@
     room: '@anchor'
   output: It's too dark to see!
   time_passes: false
-- hyper_edge_id: dig_10247
-  name: dig_10247
+- hyper_edge_id: dig_10256
+  name: dig_10256
   priority: 130
   clique:
     subject: player
@@ -3250,8 +3250,8 @@
     target: '*'
     context: '@absent'
   output: You can't see any {said_context} here!
-- hyper_edge_id: dig_10248
-  name: dig_10248
+- hyper_edge_id: dig_10257
+  name: dig_10257
   priority: 130
   clique:
     subject: player
@@ -3259,8 +3259,8 @@
     target: '*'
     instrument: '@absent'
   output: You can't see any {said_instrument} here!
-- hyper_edge_id: wind_10249
-  name: wind_10249
+- hyper_edge_id: wind_10258
+  name: wind_10258
   priority: 30
   clique:
     subject: player
@@ -3271,8 +3271,8 @@
     room: '@anchor'
   output: It's too dark to see!
   time_passes: false
-- hyper_edge_id: wind_10250
-  name: wind_10250
+- hyper_edge_id: wind_10259
+  name: wind_10259
   priority: 130
   clique:
     subject: player
@@ -3280,8 +3280,8 @@
     target: '*'
     context: '@absent'
   output: You can't see any {said_context} here!
-- hyper_edge_id: wind_10251
-  name: wind_10251
+- hyper_edge_id: wind_10260
+  name: wind_10260
   priority: 130
   clique:
     subject: player
@@ -3289,8 +3289,8 @@
     target: '*'
     instrument: '@absent'
   output: You can't see any {said_instrument} here!
-- hyper_edge_id: answer_10252
-  name: answer_10252
+- hyper_edge_id: answer_10261
+  name: answer_10261
   priority: 30
   clique:
     subject: player
@@ -3301,8 +3301,8 @@
     room: '@anchor'
   output: It's too dark to see!
   time_passes: false
-- hyper_edge_id: answer_10253
-  name: answer_10253
+- hyper_edge_id: answer_10262
+  name: answer_10262
   priority: 130
   clique:
     subject: player
@@ -3310,8 +3310,8 @@
     target: '*'
     context: '@absent'
   output: You can't see any {said_context} here!
-- hyper_edge_id: answer_10254
-  name: answer_10254
+- hyper_edge_id: answer_10263
+  name: answer_10263
   priority: 130
   clique:
     subject: player
@@ -3319,8 +3319,8 @@
     target: '*'
     instrument: '@absent'
   output: You can't see any {said_instrument} here!
-- hyper_edge_id: back_10255
-  name: back_10255
+- hyper_edge_id: back_10264
+  name: back_10264
   priority: 30
   clique:
     subject: player
@@ -3331,8 +3331,8 @@
     room: '@anchor'
   output: It's too dark to see!
   time_passes: false
-- hyper_edge_id: back_10256
-  name: back_10256
+- hyper_edge_id: back_10265
+  name: back_10265
   priority: 130
   clique:
     subject: player
@@ -3340,8 +3340,8 @@
     target: '*'
     context: '@absent'
   output: You can't see any {said_context} here!
-- hyper_edge_id: back_10257
-  name: back_10257
+- hyper_edge_id: back_10266
+  name: back_10266
   priority: 130
   clique:
     subject: player
@@ -3349,8 +3349,8 @@
     target: '*'
     instrument: '@absent'
   output: You can't see any {said_instrument} here!
-- hyper_edge_id: blast_10258
-  name: blast_10258
+- hyper_edge_id: blast_10267
+  name: blast_10267
   priority: 30
   clique:
     subject: player
@@ -3361,8 +3361,8 @@
     room: '@anchor'
   output: It's too dark to see!
   time_passes: false
-- hyper_edge_id: blast_10259
-  name: blast_10259
+- hyper_edge_id: blast_10268
+  name: blast_10268
   priority: 130
   clique:
     subject: player
@@ -3370,8 +3370,8 @@
     target: '*'
     context: '@absent'
   output: You can't see any {said_context} here!
-- hyper_edge_id: blast_10260
-  name: blast_10260
+- hyper_edge_id: blast_10269
+  name: blast_10269
   priority: 130
   clique:
     subject: player
@@ -3379,8 +3379,8 @@
     target: '*'
     instrument: '@absent'
   output: You can't see any {said_instrument} here!
-- hyper_edge_id: bug_10261
-  name: bug_10261
+- hyper_edge_id: bug_10270
+  name: bug_10270
   priority: 30
   clique:
     subject: player
@@ -3391,8 +3391,8 @@
     room: '@anchor'
   output: It's too dark to see!
   time_passes: false
-- hyper_edge_id: bug_10262
-  name: bug_10262
+- hyper_edge_id: bug_10271
+  name: bug_10271
   priority: 130
   clique:
     subject: player
@@ -3400,8 +3400,8 @@
     target: '*'
     context: '@absent'
   output: You can't see any {said_context} here!
-- hyper_edge_id: bug_10263
-  name: bug_10263
+- hyper_edge_id: bug_10272
+  name: bug_10272
   priority: 130
   clique:
     subject: player
@@ -3409,8 +3409,8 @@
     target: '*'
     instrument: '@absent'
   output: You can't see any {said_instrument} here!
-- hyper_edge_id: chomp_10264
-  name: chomp_10264
+- hyper_edge_id: chomp_10273
+  name: chomp_10273
   priority: 30
   clique:
     subject: player
@@ -3421,8 +3421,8 @@
     room: '@anchor'
   output: It's too dark to see!
   time_passes: false
-- hyper_edge_id: chomp_10265
-  name: chomp_10265
+- hyper_edge_id: chomp_10274
+  name: chomp_10274
   priority: 130
   clique:
     subject: player
@@ -3430,8 +3430,8 @@
     target: '*'
     context: '@absent'
   output: You can't see any {said_context} here!
-- hyper_edge_id: chomp_10266
-  name: chomp_10266
+- hyper_edge_id: chomp_10275
+  name: chomp_10275
   priority: 130
   clique:
     subject: player
@@ -3439,8 +3439,8 @@
     target: '*'
     instrument: '@absent'
   output: You can't see any {said_instrument} here!
-- hyper_edge_id: follow_10267
-  name: follow_10267
+- hyper_edge_id: follow_10276
+  name: follow_10276
   priority: 30
   clique:
     subject: player
@@ -3451,8 +3451,8 @@
     room: '@anchor'
   output: It's too dark to see!
   time_passes: false
-- hyper_edge_id: follow_10268
-  name: follow_10268
+- hyper_edge_id: follow_10277
+  name: follow_10277
   priority: 130
   clique:
     subject: player
@@ -3460,8 +3460,8 @@
     target: '*'
     context: '@absent'
   output: You can't see any {said_context} here!
-- hyper_edge_id: follow_10269
-  name: follow_10269
+- hyper_edge_id: follow_10278
+  name: follow_10278
   priority: 130
   clique:
     subject: player
@@ -3469,8 +3469,8 @@
     target: '*'
     instrument: '@absent'
   output: You can't see any {said_instrument} here!
-- hyper_edge_id: frobozz_10270
-  name: frobozz_10270
+- hyper_edge_id: frobozz_10279
+  name: frobozz_10279
   priority: 30
   clique:
     subject: player
@@ -3481,8 +3481,8 @@
     room: '@anchor'
   output: It's too dark to see!
   time_passes: false
-- hyper_edge_id: frobozz_10271
-  name: frobozz_10271
+- hyper_edge_id: frobozz_10280
+  name: frobozz_10280
   priority: 130
   clique:
     subject: player
@@ -3490,8 +3490,8 @@
     target: '*'
     context: '@absent'
   output: You can't see any {said_context} here!
-- hyper_edge_id: frobozz_10272
-  name: frobozz_10272
+- hyper_edge_id: frobozz_10281
+  name: frobozz_10281
   priority: 130
   clique:
     subject: player
@@ -3499,8 +3499,8 @@
     target: '*'
     instrument: '@absent'
   output: You can't see any {said_instrument} here!
-- hyper_edge_id: incant_10273
-  name: incant_10273
+- hyper_edge_id: incant_10282
+  name: incant_10282
   priority: 30
   clique:
     subject: player
@@ -3511,8 +3511,8 @@
     room: '@anchor'
   output: It's too dark to see!
   time_passes: false
-- hyper_edge_id: incant_10274
-  name: incant_10274
+- hyper_edge_id: incant_10283
+  name: incant_10283
   priority: 130
   clique:
     subject: player
@@ -3520,8 +3520,8 @@
     target: '*'
     context: '@absent'
   output: You can't see any {said_context} here!
-- hyper_edge_id: incant_10275
-  name: incant_10275
+- hyper_edge_id: incant_10284
+  name: incant_10284
   priority: 130
   clique:
     subject: player
@@ -3529,8 +3529,8 @@
     target: '*'
     instrument: '@absent'
   output: You can't see any {said_instrument} here!
-- hyper_edge_id: mumble_10276
-  name: mumble_10276
+- hyper_edge_id: mumble_10285
+  name: mumble_10285
   priority: 30
   clique:
     subject: player
@@ -3541,8 +3541,8 @@
     room: '@anchor'
   output: It's too dark to see!
   time_passes: false
-- hyper_edge_id: mumble_10277
-  name: mumble_10277
+- hyper_edge_id: mumble_10286
+  name: mumble_10286
   priority: 130
   clique:
     subject: player
@@ -3550,8 +3550,8 @@
     target: '*'
     context: '@absent'
   output: You can't see any {said_context} here!
-- hyper_edge_id: mumble_10278
-  name: mumble_10278
+- hyper_edge_id: mumble_10287
+  name: mumble_10287
   priority: 130
   clique:
     subject: player
@@ -3559,8 +3559,8 @@
     target: '*'
     instrument: '@absent'
   output: You can't see any {said_instrument} here!
-- hyper_edge_id: repent_10279
-  name: repent_10279
+- hyper_edge_id: repent_10288
+  name: repent_10288
   priority: 30
   clique:
     subject: player
@@ -3571,8 +3571,8 @@
     room: '@anchor'
   output: It's too dark to see!
   time_passes: false
-- hyper_edge_id: repent_10280
-  name: repent_10280
+- hyper_edge_id: repent_10289
+  name: repent_10289
   priority: 130
   clique:
     subject: player
@@ -3580,8 +3580,8 @@
     target: '*'
     context: '@absent'
   output: You can't see any {said_context} here!
-- hyper_edge_id: repent_10281
-  name: repent_10281
+- hyper_edge_id: repent_10290
+  name: repent_10290
   priority: 130
   clique:
     subject: player
@@ -3589,8 +3589,8 @@
     target: '*'
     instrument: '@absent'
   output: You can't see any {said_instrument} here!
-- hyper_edge_id: say_10282
-  name: say_10282
+- hyper_edge_id: say_10291
+  name: say_10291
   priority: 30
   clique:
     subject: player
@@ -3601,8 +3601,8 @@
     room: '@anchor'
   output: It's too dark to see!
   time_passes: false
-- hyper_edge_id: say_10283
-  name: say_10283
+- hyper_edge_id: say_10292
+  name: say_10292
   priority: 130
   clique:
     subject: player
@@ -3610,8 +3610,8 @@
     target: '*'
     context: '@absent'
   output: You can't see any {said_context} here!
-- hyper_edge_id: say_10284
-  name: say_10284
+- hyper_edge_id: say_10293
+  name: say_10293
   priority: 130
   clique:
     subject: player
@@ -3619,8 +3619,8 @@
     target: '*'
     instrument: '@absent'
   output: You can't see any {said_instrument} here!
-- hyper_edge_id: stay_10285
-  name: stay_10285
+- hyper_edge_id: stay_10294
+  name: stay_10294
   priority: 30
   clique:
     subject: player
@@ -3631,8 +3631,8 @@
     room: '@anchor'
   output: It's too dark to see!
   time_passes: false
-- hyper_edge_id: stay_10286
-  name: stay_10286
+- hyper_edge_id: stay_10295
+  name: stay_10295
   priority: 130
   clique:
     subject: player
@@ -3640,8 +3640,8 @@
     target: '*'
     context: '@absent'
   output: You can't see any {said_context} here!
-- hyper_edge_id: stay_10287
-  name: stay_10287
+- hyper_edge_id: stay_10296
+  name: stay_10296
   priority: 130
   clique:
     subject: player
@@ -3649,8 +3649,8 @@
     target: '*'
     instrument: '@absent'
   output: You can't see any {said_instrument} here!
-- hyper_edge_id: treasure_10288
-  name: treasure_10288
+- hyper_edge_id: treasure_10297
+  name: treasure_10297
   priority: 30
   clique:
     subject: player
@@ -3661,8 +3661,8 @@
     room: '@anchor'
   output: It's too dark to see!
   time_passes: false
-- hyper_edge_id: treasure_10289
-  name: treasure_10289
+- hyper_edge_id: treasure_10298
+  name: treasure_10298
   priority: 130
   clique:
     subject: player
@@ -3670,8 +3670,8 @@
     target: '*'
     context: '@absent'
   output: You can't see any {said_context} here!
-- hyper_edge_id: treasure_10290
-  name: treasure_10290
+- hyper_edge_id: treasure_10299
+  name: treasure_10299
   priority: 130
   clique:
     subject: player
@@ -3679,8 +3679,8 @@
     target: '*'
     instrument: '@absent'
   output: You can't see any {said_instrument} here!
-- hyper_edge_id: win_10291
-  name: win_10291
+- hyper_edge_id: win_10300
+  name: win_10300
   priority: 30
   clique:
     subject: player
@@ -3691,8 +3691,8 @@
     room: '@anchor'
   output: It's too dark to see!
   time_passes: false
-- hyper_edge_id: win_10292
-  name: win_10292
+- hyper_edge_id: win_10301
+  name: win_10301
   priority: 130
   clique:
     subject: player
@@ -3700,8 +3700,8 @@
     target: '*'
     context: '@absent'
   output: You can't see any {said_context} here!
-- hyper_edge_id: win_10293
-  name: win_10293
+- hyper_edge_id: win_10302
+  name: win_10302
   priority: 130
   clique:
     subject: player
@@ -3709,8 +3709,8 @@
     target: '*'
     instrument: '@absent'
   output: You can't see any {said_instrument} here!
-- hyper_edge_id: wish_10294
-  name: wish_10294
+- hyper_edge_id: wish_10303
+  name: wish_10303
   priority: 30
   clique:
     subject: player
@@ -3721,8 +3721,8 @@
     room: '@anchor'
   output: It's too dark to see!
   time_passes: false
-- hyper_edge_id: wish_10295
-  name: wish_10295
+- hyper_edge_id: wish_10304
+  name: wish_10304
   priority: 130
   clique:
     subject: player
@@ -3730,8 +3730,8 @@
     target: '*'
     context: '@absent'
   output: You can't see any {said_context} here!
-- hyper_edge_id: wish_10296
-  name: wish_10296
+- hyper_edge_id: wish_10305
+  name: wish_10305
   priority: 130
   clique:
     subject: player
@@ -3739,8 +3739,8 @@
     target: '*'
     instrument: '@absent'
   output: You can't see any {said_instrument} here!
-- hyper_edge_id: zork_10297
-  name: zork_10297
+- hyper_edge_id: zork_10306
+  name: zork_10306
   priority: 30
   clique:
     subject: player
@@ -3751,8 +3751,8 @@
     room: '@anchor'
   output: It's too dark to see!
   time_passes: false
-- hyper_edge_id: zork_10298
-  name: zork_10298
+- hyper_edge_id: zork_10307
+  name: zork_10307
   priority: 130
   clique:
     subject: player
@@ -3760,8 +3760,8 @@
     target: '*'
     context: '@absent'
   output: You can't see any {said_context} here!
-- hyper_edge_id: zork_10299
-  name: zork_10299
+- hyper_edge_id: zork_10308
+  name: zork_10308
   priority: 130
   clique:
     subject: player
@@ -3769,8 +3769,8 @@
     target: '*'
     instrument: '@absent'
   output: You can't see any {said_instrument} here!
-- hyper_edge_id: walk_around_10300
-  name: walk_around_10300
+- hyper_edge_id: walk_around_10309
+  name: walk_around_10309
   priority: 30
   clique:
     subject: player
@@ -3781,8 +3781,8 @@
     room: '@anchor'
   output: It's too dark to see!
   time_passes: false
-- hyper_edge_id: walk_around_10301
-  name: walk_around_10301
+- hyper_edge_id: walk_around_10310
+  name: walk_around_10310
   priority: 130
   clique:
     subject: player
@@ -3790,8 +3790,8 @@
     target: '*'
     context: '@absent'
   output: You can't see any {said_context} here!
-- hyper_edge_id: walk_around_10302
-  name: walk_around_10302
+- hyper_edge_id: walk_around_10311
+  name: walk_around_10311
   priority: 130
   clique:
     subject: player
@@ -3799,8 +3799,8 @@
     target: '*'
     instrument: '@absent'
   output: You can't see any {said_instrument} here!
-- hyper_edge_id: verbose_10303
-  name: verbose_10303
+- hyper_edge_id: verbose_10312
+  name: verbose_10312
   priority: 30
   clique:
     subject: player
@@ -3811,8 +3811,8 @@
     room: '@anchor'
   output: It's too dark to see!
   time_passes: false
-- hyper_edge_id: verbose_10304
-  name: verbose_10304
+- hyper_edge_id: verbose_10313
+  name: verbose_10313
   priority: 130
   clique:
     subject: player
@@ -3820,8 +3820,8 @@
     target: '*'
     context: '@absent'
   output: You can't see any {said_context} here!
-- hyper_edge_id: verbose_10305
-  name: verbose_10305
+- hyper_edge_id: verbose_10314
+  name: verbose_10314
   priority: 130
   clique:
     subject: player
@@ -3829,8 +3829,8 @@
     target: '*'
     instrument: '@absent'
   output: You can't see any {said_instrument} here!
-- hyper_edge_id: brief_10306
-  name: brief_10306
+- hyper_edge_id: brief_10315
+  name: brief_10315
   priority: 30
   clique:
     subject: player
@@ -3841,8 +3841,8 @@
     room: '@anchor'
   output: It's too dark to see!
   time_passes: false
-- hyper_edge_id: brief_10307
-  name: brief_10307
+- hyper_edge_id: brief_10316
+  name: brief_10316
   priority: 130
   clique:
     subject: player
@@ -3850,8 +3850,8 @@
     target: '*'
     context: '@absent'
   output: You can't see any {said_context} here!
-- hyper_edge_id: brief_10308
-  name: brief_10308
+- hyper_edge_id: brief_10317
+  name: brief_10317
   priority: 130
   clique:
     subject: player
@@ -3859,8 +3859,8 @@
     target: '*'
     instrument: '@absent'
   output: You can't see any {said_instrument} here!
-- hyper_edge_id: superbrief_10309
-  name: superbrief_10309
+- hyper_edge_id: superbrief_10318
+  name: superbrief_10318
   priority: 30
   clique:
     subject: player
@@ -3871,8 +3871,8 @@
     room: '@anchor'
   output: It's too dark to see!
   time_passes: false
-- hyper_edge_id: superbrief_10310
-  name: superbrief_10310
+- hyper_edge_id: superbrief_10319
+  name: superbrief_10319
   priority: 130
   clique:
     subject: player
@@ -3880,8 +3880,8 @@
     target: '*'
     context: '@absent'
   output: You can't see any {said_context} here!
-- hyper_edge_id: superbrief_10311
-  name: superbrief_10311
+- hyper_edge_id: superbrief_10320
+  name: superbrief_10320
   priority: 130
   clique:
     subject: player
@@ -3889,8 +3889,8 @@
     target: '*'
     instrument: '@absent'
   output: You can't see any {said_instrument} here!
-- hyper_edge_id: version_10312
-  name: version_10312
+- hyper_edge_id: version_10321
+  name: version_10321
   priority: 30
   clique:
     subject: player
@@ -3901,8 +3901,8 @@
     room: '@anchor'
   output: It's too dark to see!
   time_passes: false
-- hyper_edge_id: version_10313
-  name: version_10313
+- hyper_edge_id: version_10322
+  name: version_10322
   priority: 130
   clique:
     subject: player
@@ -3910,8 +3910,8 @@
     target: '*'
     context: '@absent'
   output: You can't see any {said_context} here!
-- hyper_edge_id: version_10314
-  name: version_10314
+- hyper_edge_id: version_10323
+  name: version_10323
   priority: 130
   clique:
     subject: player
@@ -3919,8 +3919,8 @@
     target: '*'
     instrument: '@absent'
   output: You can't see any {said_instrument} here!
-- hyper_edge_id: brush_10315
-  name: brush_10315
+- hyper_edge_id: brush_10324
+  name: brush_10324
   priority: 30
   clique:
     subject: player
@@ -3931,8 +3931,8 @@
     room: '@anchor'
   output: It's too dark to see!
   time_passes: false
-- hyper_edge_id: brush_10316
-  name: brush_10316
+- hyper_edge_id: brush_10325
+  name: brush_10325
   priority: 130
   clique:
     subject: player
@@ -3940,8 +3940,8 @@
     target: '*'
     context: '@absent'
   output: You can't see any {said_context} here!
-- hyper_edge_id: brush_10317
-  name: brush_10317
+- hyper_edge_id: brush_10326
+  name: brush_10326
   priority: 130
   clique:
     subject: player
@@ -3949,8 +3949,8 @@
     target: '*'
     instrument: '@absent'
   output: You can't see any {said_instrument} here!
-- hyper_edge_id: disenchant_10318
-  name: disenchant_10318
+- hyper_edge_id: disenchant_10327
+  name: disenchant_10327
   priority: 30
   clique:
     subject: player
@@ -3961,8 +3961,8 @@
     room: '@anchor'
   output: It's too dark to see!
   time_passes: false
-- hyper_edge_id: disenchant_10319
-  name: disenchant_10319
+- hyper_edge_id: disenchant_10328
+  name: disenchant_10328
   priority: 130
   clique:
     subject: player
@@ -3970,8 +3970,8 @@
     target: '*'
     context: '@absent'
   output: You can't see any {said_context} here!
-- hyper_edge_id: disenchant_10320
-  name: disenchant_10320
+- hyper_edge_id: disenchant_10329
+  name: disenchant_10329
   priority: 130
   clique:
     subject: player
@@ -3979,8 +3979,8 @@
     target: '*'
     instrument: '@absent'
   output: You can't see any {said_instrument} here!
-- hyper_edge_id: enchant_10321
-  name: enchant_10321
+- hyper_edge_id: enchant_10330
+  name: enchant_10330
   priority: 30
   clique:
     subject: player
@@ -3991,8 +3991,8 @@
     room: '@anchor'
   output: It's too dark to see!
   time_passes: false
-- hyper_edge_id: enchant_10322
-  name: enchant_10322
+- hyper_edge_id: enchant_10331
+  name: enchant_10331
   priority: 130
   clique:
     subject: player
@@ -4000,8 +4000,8 @@
     target: '*'
     context: '@absent'
   output: You can't see any {said_context} here!
-- hyper_edge_id: enchant_10323
-  name: enchant_10323
+- hyper_edge_id: enchant_10332
+  name: enchant_10332
   priority: 130
   clique:
     subject: player
@@ -4009,8 +4009,8 @@
     target: '*'
     instrument: '@absent'
   output: You can't see any {said_instrument} here!
-- hyper_edge_id: drink_from_10324
-  name: drink_from_10324
+- hyper_edge_id: drink_from_10333
+  name: drink_from_10333
   priority: 30
   clique:
     subject: player
@@ -4021,8 +4021,8 @@
     room: '@anchor'
   output: It's too dark to see!
   time_passes: false
-- hyper_edge_id: drink_from_10325
-  name: drink_from_10325
+- hyper_edge_id: drink_from_10334
+  name: drink_from_10334
   priority: 130
   clique:
     subject: player
@@ -4030,8 +4030,8 @@
     target: '*'
     context: '@absent'
   output: You can't see any {said_context} here!
-- hyper_edge_id: drink_from_10326
-  name: drink_from_10326
+- hyper_edge_id: drink_from_10335
+  name: drink_from_10335
   priority: 130
   clique:
     subject: player
@@ -4039,8 +4039,8 @@
     target: '*'
     instrument: '@absent'
   output: You can't see any {said_instrument} here!
-- hyper_edge_id: hatch_10327
-  name: hatch_10327
+- hyper_edge_id: hatch_10336
+  name: hatch_10336
   priority: 30
   clique:
     subject: player
@@ -4051,8 +4051,8 @@
     room: '@anchor'
   output: It's too dark to see!
   time_passes: false
-- hyper_edge_id: hatch_10328
-  name: hatch_10328
+- hyper_edge_id: hatch_10337
+  name: hatch_10337
   priority: 130
   clique:
     subject: player
@@ -4060,8 +4060,8 @@
     target: '*'
     context: '@absent'
   output: You can't see any {said_context} here!
-- hyper_edge_id: hatch_10329
-  name: hatch_10329
+- hyper_edge_id: hatch_10338
+  name: hatch_10338
   priority: 130
   clique:
     subject: player
@@ -4069,8 +4069,8 @@
     target: '*'
     instrument: '@absent'
   output: You can't see any {said_instrument} here!
-- hyper_edge_id: knock_10330
-  name: knock_10330
+- hyper_edge_id: knock_10339
+  name: knock_10339
   priority: 30
   clique:
     subject: player
@@ -4081,8 +4081,8 @@
     room: '@anchor'
   output: It's too dark to see!
   time_passes: false
-- hyper_edge_id: knock_10331
-  name: knock_10331
+- hyper_edge_id: knock_10340
+  name: knock_10340
   priority: 130
   clique:
     subject: player
@@ -4090,8 +4090,8 @@
     target: '*'
     context: '@absent'
   output: You can't see any {said_context} here!
-- hyper_edge_id: knock_10332
-  name: knock_10332
+- hyper_edge_id: knock_10341
+  name: knock_10341
   priority: 130
   clique:
     subject: player
@@ -4099,8 +4099,8 @@
     target: '*'
     instrument: '@absent'
   output: You can't see any {said_instrument} here!
-- hyper_edge_id: lean_on_10333
-  name: lean_on_10333
+- hyper_edge_id: lean_on_10342
+  name: lean_on_10342
   priority: 30
   clique:
     subject: player
@@ -4111,8 +4111,8 @@
     room: '@anchor'
   output: It's too dark to see!
   time_passes: false
-- hyper_edge_id: lean_on_10334
-  name: lean_on_10334
+- hyper_edge_id: lean_on_10343
+  name: lean_on_10343
   priority: 130
   clique:
     subject: player
@@ -4120,8 +4120,8 @@
     target: '*'
     context: '@absent'
   output: You can't see any {said_context} here!
-- hyper_edge_id: lean_on_10335
-  name: lean_on_10335
+- hyper_edge_id: lean_on_10344
+  name: lean_on_10344
   priority: 130
   clique:
     subject: player
@@ -4129,8 +4129,8 @@
     target: '*'
     instrument: '@absent'
   output: You can't see any {said_instrument} here!
-- hyper_edge_id: look_behind_10336
-  name: look_behind_10336
+- hyper_edge_id: look_behind_10345
+  name: look_behind_10345
   priority: 30
   clique:
     subject: player
@@ -4141,8 +4141,8 @@
     room: '@anchor'
   output: It's too dark to see!
   time_passes: false
-- hyper_edge_id: look_behind_10337
-  name: look_behind_10337
+- hyper_edge_id: look_behind_10346
+  name: look_behind_10346
   priority: 130
   clique:
     subject: player
@@ -4150,8 +4150,8 @@
     target: '*'
     context: '@absent'
   output: You can't see any {said_context} here!
-- hyper_edge_id: look_behind_10338
-  name: look_behind_10338
+- hyper_edge_id: look_behind_10347
+  name: look_behind_10347
   priority: 130
   clique:
     subject: player
@@ -4159,8 +4159,8 @@
     target: '*'
     instrument: '@absent'
   output: You can't see any {said_instrument} here!
-- hyper_edge_id: look_on_10339
-  name: look_on_10339
+- hyper_edge_id: look_on_10348
+  name: look_on_10348
   priority: 30
   clique:
     subject: player
@@ -4171,8 +4171,8 @@
     room: '@anchor'
   output: It's too dark to see!
   time_passes: false
-- hyper_edge_id: look_on_10340
-  name: look_on_10340
+- hyper_edge_id: look_on_10349
+  name: look_on_10349
   priority: 130
   clique:
     subject: player
@@ -4180,8 +4180,8 @@
     target: '*'
     context: '@absent'
   output: You can't see any {said_context} here!
-- hyper_edge_id: look_on_10341
-  name: look_on_10341
+- hyper_edge_id: look_on_10350
+  name: look_on_10350
   priority: 130
   clique:
     subject: player
@@ -4189,8 +4189,8 @@
     target: '*'
     instrument: '@absent'
   output: You can't see any {said_instrument} here!
-- hyper_edge_id: make_10342
-  name: make_10342
+- hyper_edge_id: make_10351
+  name: make_10351
   priority: 30
   clique:
     subject: player
@@ -4201,8 +4201,8 @@
     room: '@anchor'
   output: It's too dark to see!
   time_passes: false
-- hyper_edge_id: make_10343
-  name: make_10343
+- hyper_edge_id: make_10352
+  name: make_10352
   priority: 130
   clique:
     subject: player
@@ -4210,8 +4210,8 @@
     target: '*'
     context: '@absent'
   output: You can't see any {said_context} here!
-- hyper_edge_id: make_10344
-  name: make_10344
+- hyper_edge_id: make_10353
+  name: make_10353
   priority: 130
   clique:
     subject: player
@@ -4219,8 +4219,8 @@
     target: '*'
     instrument: '@absent'
   output: You can't see any {said_instrument} here!
-- hyper_edge_id: melt_10345
-  name: melt_10345
+- hyper_edge_id: melt_10354
+  name: melt_10354
   priority: 30
   clique:
     subject: player
@@ -4231,8 +4231,8 @@
     room: '@anchor'
   output: It's too dark to see!
   time_passes: false
-- hyper_edge_id: melt_10346
-  name: melt_10346
+- hyper_edge_id: melt_10355
+  name: melt_10355
   priority: 130
   clique:
     subject: player
@@ -4240,8 +4240,8 @@
     target: '*'
     context: '@absent'
   output: You can't see any {said_context} here!
-- hyper_edge_id: melt_10347
-  name: melt_10347
+- hyper_edge_id: melt_10356
+  name: melt_10356
   priority: 130
   clique:
     subject: player
@@ -4249,8 +4249,8 @@
     target: '*'
     instrument: '@absent'
   output: You can't see any {said_instrument} here!
-- hyper_edge_id: pick_10348
-  name: pick_10348
+- hyper_edge_id: pick_10357
+  name: pick_10357
   priority: 30
   clique:
     subject: player
@@ -4261,8 +4261,8 @@
     room: '@anchor'
   output: It's too dark to see!
   time_passes: false
-- hyper_edge_id: pick_10349
-  name: pick_10349
+- hyper_edge_id: pick_10358
+  name: pick_10358
   priority: 130
   clique:
     subject: player
@@ -4270,8 +4270,8 @@
     target: '*'
     context: '@absent'
   output: You can't see any {said_context} here!
-- hyper_edge_id: pick_10350
-  name: pick_10350
+- hyper_edge_id: pick_10359
+  name: pick_10359
   priority: 130
   clique:
     subject: player
@@ -4279,8 +4279,8 @@
     target: '*'
     instrument: '@absent'
   output: You can't see any {said_instrument} here!
-- hyper_edge_id: play_10351
-  name: play_10351
+- hyper_edge_id: play_10360
+  name: play_10360
   priority: 30
   clique:
     subject: player
@@ -4291,8 +4291,8 @@
     room: '@anchor'
   output: It's too dark to see!
   time_passes: false
-- hyper_edge_id: play_10352
-  name: play_10352
+- hyper_edge_id: play_10361
+  name: play_10361
   priority: 130
   clique:
     subject: player
@@ -4300,8 +4300,8 @@
     target: '*'
     context: '@absent'
   output: You can't see any {said_context} here!
-- hyper_edge_id: play_10353
-  name: play_10353
+- hyper_edge_id: play_10362
+  name: play_10362
   priority: 130
   clique:
     subject: player
@@ -4309,8 +4309,8 @@
     target: '*'
     instrument: '@absent'
   output: You can't see any {said_instrument} here!
-- hyper_edge_id: pump_10354
-  name: pump_10354
+- hyper_edge_id: pump_10363
+  name: pump_10363
   priority: 30
   clique:
     subject: player
@@ -4321,8 +4321,8 @@
     room: '@anchor'
   output: It's too dark to see!
   time_passes: false
-- hyper_edge_id: pump_10355
-  name: pump_10355
+- hyper_edge_id: pump_10364
+  name: pump_10364
   priority: 130
   clique:
     subject: player
@@ -4330,8 +4330,8 @@
     target: '*'
     context: '@absent'
   output: You can't see any {said_context} here!
-- hyper_edge_id: pump_10356
-  name: pump_10356
+- hyper_edge_id: pump_10365
+  name: pump_10365
   priority: 130
   clique:
     subject: player
@@ -4339,8 +4339,8 @@
     target: '*'
     instrument: '@absent'
   output: You can't see any {said_instrument} here!
-- hyper_edge_id: search_10357
-  name: search_10357
+- hyper_edge_id: search_10366
+  name: search_10366
   priority: 30
   clique:
     subject: player
@@ -4351,8 +4351,8 @@
     room: '@anchor'
   output: It's too dark to see!
   time_passes: false
-- hyper_edge_id: search_10358
-  name: search_10358
+- hyper_edge_id: search_10367
+  name: search_10367
   priority: 130
   clique:
     subject: player
@@ -4360,8 +4360,8 @@
     target: '*'
     context: '@absent'
   output: You can't see any {said_context} here!
-- hyper_edge_id: search_10359
-  name: search_10359
+- hyper_edge_id: search_10368
+  name: search_10368
   priority: 130
   clique:
     subject: player
@@ -4369,8 +4369,8 @@
     target: '*'
     instrument: '@absent'
   output: You can't see any {said_instrument} here!
-- hyper_edge_id: send_for_10360
-  name: send_for_10360
+- hyper_edge_id: send_for_10369
+  name: send_for_10369
   priority: 30
   clique:
     subject: player
@@ -4381,8 +4381,8 @@
     room: '@anchor'
   output: It's too dark to see!
   time_passes: false
-- hyper_edge_id: send_for_10361
-  name: send_for_10361
+- hyper_edge_id: send_for_10370
+  name: send_for_10370
   priority: 130
   clique:
     subject: player
@@ -4390,8 +4390,8 @@
     target: '*'
     context: '@absent'
   output: You can't see any {said_context} here!
-- hyper_edge_id: send_for_10362
-  name: send_for_10362
+- hyper_edge_id: send_for_10371
+  name: send_for_10371
   priority: 130
   clique:
     subject: player
@@ -4399,8 +4399,8 @@
     target: '*'
     instrument: '@absent'
   output: You can't see any {said_instrument} here!
-- hyper_edge_id: slide_10363
-  name: slide_10363
+- hyper_edge_id: slide_10372
+  name: slide_10372
   priority: 30
   clique:
     subject: player
@@ -4411,8 +4411,8 @@
     room: '@anchor'
   output: It's too dark to see!
   time_passes: false
-- hyper_edge_id: slide_10364
-  name: slide_10364
+- hyper_edge_id: slide_10373
+  name: slide_10373
   priority: 130
   clique:
     subject: player
@@ -4420,8 +4420,8 @@
     target: '*'
     context: '@absent'
   output: You can't see any {said_context} here!
-- hyper_edge_id: slide_10365
-  name: slide_10365
+- hyper_edge_id: slide_10374
+  name: slide_10374
   priority: 130
   clique:
     subject: player
@@ -4429,8 +4429,8 @@
     target: '*'
     instrument: '@absent'
   output: You can't see any {said_instrument} here!
-- hyper_edge_id: spin_10366
-  name: spin_10366
+- hyper_edge_id: spin_10375
+  name: spin_10375
   priority: 30
   clique:
     subject: player
@@ -4441,8 +4441,8 @@
     room: '@anchor'
   output: It's too dark to see!
   time_passes: false
-- hyper_edge_id: spin_10367
-  name: spin_10367
+- hyper_edge_id: spin_10376
+  name: spin_10376
   priority: 130
   clique:
     subject: player
@@ -4450,8 +4450,8 @@
     target: '*'
     context: '@absent'
   output: You can't see any {said_context} here!
-- hyper_edge_id: spin_10368
-  name: spin_10368
+- hyper_edge_id: spin_10377
+  name: spin_10377
   priority: 130
   clique:
     subject: player
@@ -4459,8 +4459,8 @@
     target: '*'
     instrument: '@absent'
   output: You can't see any {said_instrument} here!
-- hyper_edge_id: spray_10369
-  name: spray_10369
+- hyper_edge_id: spray_10378
+  name: spray_10378
   priority: 30
   clique:
     subject: player
@@ -4471,8 +4471,8 @@
     room: '@anchor'
   output: It's too dark to see!
   time_passes: false
-- hyper_edge_id: spray_10370
-  name: spray_10370
+- hyper_edge_id: spray_10379
+  name: spray_10379
   priority: 130
   clique:
     subject: player
@@ -4480,8 +4480,8 @@
     target: '*'
     context: '@absent'
   output: You can't see any {said_context} here!
-- hyper_edge_id: spray_10371
-  name: spray_10371
+- hyper_edge_id: spray_10380
+  name: spray_10380
   priority: 130
   clique:
     subject: player
@@ -4489,8 +4489,8 @@
     target: '*'
     instrument: '@absent'
   output: You can't see any {said_instrument} here!
-- hyper_edge_id: tell_10372
-  name: tell_10372
+- hyper_edge_id: tell_10381
+  name: tell_10381
   priority: 30
   clique:
     subject: player
@@ -4501,8 +4501,8 @@
     room: '@anchor'
   output: It's too dark to see!
   time_passes: false
-- hyper_edge_id: tell_10373
-  name: tell_10373
+- hyper_edge_id: tell_10382
+  name: tell_10382
   priority: 130
   clique:
     subject: player
@@ -4510,8 +4510,8 @@
     target: '*'
     context: '@absent'
   output: You can't see any {said_context} here!
-- hyper_edge_id: tell_10374
-  name: tell_10374
+- hyper_edge_id: tell_10383
+  name: tell_10383
   priority: 130
   clique:
     subject: player
@@ -4519,8 +4519,8 @@
     target: '*'
     instrument: '@absent'
   output: You can't see any {said_instrument} here!
-- hyper_edge_id: wear_10375
-  name: wear_10375
+- hyper_edge_id: wear_10384
+  name: wear_10384
   priority: 30
   clique:
     subject: player
@@ -4531,8 +4531,8 @@
     room: '@anchor'
   output: It's too dark to see!
   time_passes: false
-- hyper_edge_id: wear_10376
-  name: wear_10376
+- hyper_edge_id: wear_10385
+  name: wear_10385
   priority: 130
   clique:
     subject: player
@@ -4540,8 +4540,8 @@
     target: '*'
     context: '@absent'
   output: You can't see any {said_context} here!
-- hyper_edge_id: wear_10377
-  name: wear_10377
+- hyper_edge_id: wear_10386
+  name: wear_10386
   priority: 130
   clique:
     subject: player
@@ -4549,8 +4549,8 @@
     target: '*'
     instrument: '@absent'
   output: You can't see any {said_instrument} here!
-- hyper_edge_id: jump_over_10378
-  name: jump_over_10378
+- hyper_edge_id: jump_over_10387
+  name: jump_over_10387
   priority: 30
   clique:
     subject: player
@@ -4561,8 +4561,8 @@
     room: '@anchor'
   output: It's too dark to see!
   time_passes: false
-- hyper_edge_id: jump_over_10379
-  name: jump_over_10379
+- hyper_edge_id: jump_over_10388
+  name: jump_over_10388
   priority: 130
   clique:
     subject: player
@@ -4570,8 +4570,8 @@
     target: '*'
     context: '@absent'
   output: You can't see any {said_context} here!
-- hyper_edge_id: jump_over_10380
-  name: jump_over_10380
+- hyper_edge_id: jump_over_10389
+  name: jump_over_10389
   priority: 130
   clique:
     subject: player
@@ -4579,8 +4579,8 @@
     target: '*'
     instrument: '@absent'
   output: You can't see any {said_instrument} here!
-- hyper_edge_id: go_through_10381
-  name: go_through_10381
+- hyper_edge_id: go_through_10390
+  name: go_through_10390
   priority: 30
   clique:
     subject: player
@@ -4591,8 +4591,8 @@
     room: '@anchor'
   output: It's too dark to see!
   time_passes: false
-- hyper_edge_id: go_through_10382
-  name: go_through_10382
+- hyper_edge_id: go_through_10391
+  name: go_through_10391
   priority: 130
   clique:
     subject: player
@@ -4600,8 +4600,8 @@
     target: '*'
     context: '@absent'
   output: You can't see any {said_context} here!
-- hyper_edge_id: go_through_10383
-  name: go_through_10383
+- hyper_edge_id: go_through_10392
+  name: go_through_10392
   priority: 130
   clique:
     subject: player
@@ -4609,8 +4609,8 @@
     target: '*'
     instrument: '@absent'
   output: You can't see any {said_instrument} here!
-- hyper_edge_id: climb_on_10384
-  name: climb_on_10384
+- hyper_edge_id: climb_on_10393
+  name: climb_on_10393
   priority: 30
   clique:
     subject: player
@@ -4621,8 +4621,8 @@
     room: '@anchor'
   output: It's too dark to see!
   time_passes: false
-- hyper_edge_id: climb_on_10385
-  name: climb_on_10385
+- hyper_edge_id: climb_on_10394
+  name: climb_on_10394
   priority: 130
   clique:
     subject: player
@@ -4630,8 +4630,8 @@
     target: '*'
     context: '@absent'
   output: You can't see any {said_context} here!
-- hyper_edge_id: climb_on_10386
-  name: climb_on_10386
+- hyper_edge_id: climb_on_10395
+  name: climb_on_10395
   priority: 130
   clique:
     subject: player
@@ -4639,8 +4639,8 @@
     target: '*'
     instrument: '@absent'
   output: You can't see any {said_instrument} here!
-- hyper_edge_id: find_10387
-  name: find_10387
+- hyper_edge_id: find_10396
+  name: find_10396
   priority: 30
   clique:
     subject: player
@@ -4651,8 +4651,8 @@
     room: '@anchor'
   output: It's too dark to see!
   time_passes: false
-- hyper_edge_id: find_10388
-  name: find_10388
+- hyper_edge_id: find_10397
+  name: find_10397
   priority: 130
   clique:
     subject: player
@@ -4660,8 +4660,8 @@
     target: '*'
     context: '@absent'
   output: You can't see any {said_context} here!
-- hyper_edge_id: find_10389
-  name: find_10389
+- hyper_edge_id: find_10398
+  name: find_10398
   priority: 130
   clique:
     subject: player
@@ -4669,8 +4669,8 @@
     target: '*'
     instrument: '@absent'
   output: You can't see any {said_instrument} here!
-- hyper_edge_id: cut_10390
-  name: cut_10390
+- hyper_edge_id: cut_10399
+  name: cut_10399
   priority: 30
   clique:
     subject: player
@@ -4681,8 +4681,8 @@
     room: '@anchor'
   output: It's too dark to see!
   time_passes: false
-- hyper_edge_id: cut_10391
-  name: cut_10391
+- hyper_edge_id: cut_10400
+  name: cut_10400
   priority: 130
   clique:
     subject: player
@@ -4690,8 +4690,8 @@
     target: '*'
     context: '@absent'
   output: You can't see any {said_context} here!
-- hyper_edge_id: cut_10392
-  name: cut_10392
+- hyper_edge_id: cut_10401
+  name: cut_10401
   priority: 130
   clique:
     subject: player
@@ -4699,8 +4699,8 @@
     target: '*'
     instrument: '@absent'
   output: You can't see any {said_instrument} here!
-- hyper_edge_id: swing_10393
-  name: swing_10393
+- hyper_edge_id: swing_10402
+  name: swing_10402
   priority: 30
   clique:
     subject: player
@@ -4711,8 +4711,8 @@
     room: '@anchor'
   output: It's too dark to see!
   time_passes: false
-- hyper_edge_id: swing_10394
-  name: swing_10394
+- hyper_edge_id: swing_10403
+  name: swing_10403
   priority: 130
   clique:
     subject: player
@@ -4720,8 +4720,8 @@
     target: '*'
     context: '@absent'
   output: You can't see any {said_context} here!
-- hyper_edge_id: swing_10395
-  name: swing_10395
+- hyper_edge_id: swing_10404
+  name: swing_10404
   priority: 130
   clique:
     subject: player
@@ -4729,8 +4729,8 @@
     target: '*'
     instrument: '@absent'
   output: You can't see any {said_instrument} here!
-- hyper_edge_id: look_in_10396
-  name: look_in_10396
+- hyper_edge_id: look_in_10405
+  name: look_in_10405
   priority: 30
   clique:
     subject: player
@@ -4741,8 +4741,8 @@
     room: '@anchor'
   output: It's too dark to see!
   time_passes: false
-- hyper_edge_id: look_in_10397
-  name: look_in_10397
+- hyper_edge_id: look_in_10406
+  name: look_in_10406
   priority: 130
   clique:
     subject: player
@@ -4750,8 +4750,8 @@
     target: '*'
     context: '@absent'
   output: You can't see any {said_context} here!
-- hyper_edge_id: look_in_10398
-  name: look_in_10398
+- hyper_edge_id: look_in_10407
+  name: look_in_10407
   priority: 130
   clique:
     subject: player
@@ -4759,8 +4759,8 @@
     target: '*'
     instrument: '@absent'
   output: You can't see any {said_instrument} here!
-- hyper_edge_id: climb_in_10399
-  name: climb_in_10399
+- hyper_edge_id: climb_in_10408
+  name: climb_in_10408
   priority: 30
   clique:
     subject: player
@@ -4771,8 +4771,8 @@
     room: '@anchor'
   output: It's too dark to see!
   time_passes: false
-- hyper_edge_id: climb_in_10400
-  name: climb_in_10400
+- hyper_edge_id: climb_in_10409
+  name: climb_in_10409
   priority: 130
   clique:
     subject: player
@@ -4780,8 +4780,8 @@
     target: '*'
     context: '@absent'
   output: You can't see any {said_context} here!
-- hyper_edge_id: climb_in_10401
-  name: climb_in_10401
+- hyper_edge_id: climb_in_10410
+  name: climb_in_10410
   priority: 130
   clique:
     subject: player
@@ -4789,8 +4789,8 @@
     target: '*'
     instrument: '@absent'
   output: You can't see any {said_instrument} here!
-- hyper_edge_id: hide_10402
-  name: hide_10402
+- hyper_edge_id: hide_10411
+  name: hide_10411
   priority: 30
   clique:
     subject: player
@@ -4801,8 +4801,8 @@
     room: '@anchor'
   output: It's too dark to see!
   time_passes: false
-- hyper_edge_id: hide_10403
-  name: hide_10403
+- hyper_edge_id: hide_10412
+  name: hide_10412
   priority: 130
   clique:
     subject: player
@@ -4810,8 +4810,8 @@
     target: '*'
     context: '@absent'
   output: You can't see any {said_context} here!
-- hyper_edge_id: hide_10404
-  name: hide_10404
+- hyper_edge_id: hide_10413
+  name: hide_10413
   priority: 130
   clique:
     subject: player
@@ -4819,8 +4819,8 @@
     target: '*'
     instrument: '@absent'
   output: You can't see any {said_instrument} here!
-- hyper_edge_id: knock_down_10405
-  name: knock_down_10405
+- hyper_edge_id: knock_down_10414
+  name: knock_down_10414
   priority: 30
   clique:
     subject: player
@@ -4831,8 +4831,8 @@
     room: '@anchor'
   output: It's too dark to see!
   time_passes: false
-- hyper_edge_id: knock_down_10406
-  name: knock_down_10406
+- hyper_edge_id: knock_down_10415
+  name: knock_down_10415
   priority: 130
   clique:
     subject: player
@@ -4840,8 +4840,8 @@
     target: '*'
     context: '@absent'
   output: You can't see any {said_context} here!
-- hyper_edge_id: knock_down_10407
-  name: knock_down_10407
+- hyper_edge_id: knock_down_10416
+  name: knock_down_10416
   priority: 130
   clique:
     subject: player
@@ -4849,8 +4849,8 @@
     target: '*'
     instrument: '@absent'
   output: You can't see any {said_instrument} here!
-- hyper_edge_id: put_on_top_10408
-  name: put_on_top_10408
+- hyper_edge_id: put_on_top_10417
+  name: put_on_top_10417
   priority: 30
   clique:
     subject: player
@@ -4861,8 +4861,8 @@
     room: '@anchor'
   output: It's too dark to see!
   time_passes: false
-- hyper_edge_id: put_on_top_10409
-  name: put_on_top_10409
+- hyper_edge_id: put_on_top_10418
+  name: put_on_top_10418
   priority: 130
   clique:
     subject: player
@@ -4870,8 +4870,8 @@
     target: '*'
     context: '@absent'
   output: You can't see any {said_context} here!
-- hyper_edge_id: put_on_top_10410
-  name: put_on_top_10410
+- hyper_edge_id: put_on_top_10419
+  name: put_on_top_10419
   priority: 130
   clique:
     subject: player
@@ -4879,8 +4879,8 @@
     target: '*'
     instrument: '@absent'
   output: You can't see any {said_instrument} here!
-- hyper_edge_id: climb_up_10411
-  name: climb_up_10411
+- hyper_edge_id: climb_up_10420
+  name: climb_up_10420
   priority: 30
   clique:
     subject: player
@@ -4891,8 +4891,8 @@
     room: '@anchor'
   output: It's too dark to see!
   time_passes: false
-- hyper_edge_id: climb_up_10412
-  name: climb_up_10412
+- hyper_edge_id: climb_up_10421
+  name: climb_up_10421
   priority: 130
   clique:
     subject: player
@@ -4900,8 +4900,8 @@
     target: '*'
     context: '@absent'
   output: You can't see any {said_context} here!
-- hyper_edge_id: climb_up_10413
-  name: climb_up_10413
+- hyper_edge_id: climb_up_10422
+  name: climb_up_10422
   priority: 130
   clique:
     subject: player
@@ -4909,8 +4909,8 @@
     target: '*'
     instrument: '@absent'
   output: You can't see any {said_instrument} here!
-- hyper_edge_id: climb_down_10414
-  name: climb_down_10414
+- hyper_edge_id: climb_down_10423
+  name: climb_down_10423
   priority: 30
   clique:
     subject: player
@@ -4921,8 +4921,8 @@
     room: '@anchor'
   output: It's too dark to see!
   time_passes: false
-- hyper_edge_id: climb_down_10415
-  name: climb_down_10415
+- hyper_edge_id: climb_down_10424
+  name: climb_down_10424
   priority: 130
   clique:
     subject: player
@@ -4930,8 +4930,8 @@
     target: '*'
     context: '@absent'
   output: You can't see any {said_context} here!
-- hyper_edge_id: climb_down_10416
-  name: climb_down_10416
+- hyper_edge_id: climb_down_10425
+  name: climb_down_10425
   priority: 130
   clique:
     subject: player
@@ -4939,8 +4939,8 @@
     target: '*'
     instrument: '@absent'
   output: You can't see any {said_instrument} here!
-- hyper_edge_id: give_me_10417
-  name: give_me_10417
+- hyper_edge_id: give_me_10426
+  name: give_me_10426
   priority: 30
   clique:
     subject: player
@@ -4951,8 +4951,8 @@
     room: '@anchor'
   output: It's too dark to see!
   time_passes: false
-- hyper_edge_id: give_me_10418
-  name: give_me_10418
+- hyper_edge_id: give_me_10427
+  name: give_me_10427
   priority: 130
   clique:
     subject: player
@@ -4960,8 +4960,8 @@
     target: '*'
     context: '@absent'
   output: You can't see any {said_context} here!
-- hyper_edge_id: give_me_10419
-  name: give_me_10419
+- hyper_edge_id: give_me_10428
+  name: give_me_10428
   priority: 130
   clique:
     subject: player
@@ -4969,8 +4969,8 @@
     target: '*'
     instrument: '@absent'
   output: You can't see any {said_instrument} here!
-- hyper_edge_id: blow_up_10420
-  name: blow_up_10420
+- hyper_edge_id: blow_up_10429
+  name: blow_up_10429
   priority: 30
   clique:
     subject: player
@@ -4981,8 +4981,8 @@
     room: '@anchor'
   output: It's too dark to see!
   time_passes: false
-- hyper_edge_id: blow_up_10421
-  name: blow_up_10421
+- hyper_edge_id: blow_up_10430
+  name: blow_up_10430
   priority: 130
   clique:
     subject: player
@@ -4990,8 +4990,8 @@
     target: '*'
     context: '@absent'
   output: You can't see any {said_context} here!
-- hyper_edge_id: blow_up_10422
-  name: blow_up_10422
+- hyper_edge_id: blow_up_10431
+  name: blow_up_10431
   priority: 130
   clique:
     subject: player
@@ -4999,8 +4999,8 @@
     target: '*'
     instrument: '@absent'
   output: You can't see any {said_instrument} here!
-- hyper_edge_id: give_10423
-  name: give_10423
+- hyper_edge_id: give_10432
+  name: give_10432
   priority: 9
   clique:
     subject: player
@@ -5008,8 +5008,8 @@
     target: '@absent'
   output: You don't have that!
   time_passes: false
-- hyper_edge_id: drop_10424
-  name: drop_10424
+- hyper_edge_id: drop_10433
+  name: drop_10433
   priority: 9
   clique:
     subject: player
@@ -5017,8 +5017,8 @@
     target: '@absent'
   output: You don't have that!
   time_passes: false
-- hyper_edge_id: put_10425
-  name: put_10425
+- hyper_edge_id: put_10434
+  name: put_10434
   priority: 9
   clique:
     subject: player
@@ -5026,8 +5026,8 @@
     target: '@absent'
   output: You don't have that!
   time_passes: false
-- hyper_edge_id: throw_10426
-  name: throw_10426
+- hyper_edge_id: throw_10435
+  name: throw_10435
   priority: 9
   clique:
     subject: player
@@ -5035,8 +5035,8 @@
     target: '@absent'
   output: You don't have that!
   time_passes: false
-- hyper_edge_id: wave_10427
-  name: wave_10427
+- hyper_edge_id: wave_10436
+  name: wave_10436
   priority: 9
   clique:
     subject: player
@@ -5044,8 +5044,8 @@
     target: '@absent'
   output: You don't have that!
   time_passes: false
-- hyper_edge_id: turn_off_10428
-  name: turn_off_10428
+- hyper_edge_id: turn_off_10437
+  name: turn_off_10437
   priority: 9
   clique:
     subject: player
@@ -5053,8 +5053,8 @@
     target: '@absent'
   output: You don't have that!
   time_passes: false
-- hyper_edge_id: attack_10429
-  name: attack_10429
+- hyper_edge_id: attack_10438
+  name: attack_10438
   priority: 210
   clique:
     subject: player
@@ -5063,8 +5063,8 @@
     instrument: '@absent'
   output: You don't have that!
   time_passes: false
-- hyper_edge_id: break_10430
-  name: break_10430
+- hyper_edge_id: break_10439
+  name: break_10439
   priority: 210
   clique:
     subject: player
@@ -5073,8 +5073,8 @@
     instrument: '@absent'
   output: You don't have that!
   time_passes: false
-- hyper_edge_id: cut_10431
-  name: cut_10431
+- hyper_edge_id: cut_10440
+  name: cut_10440
   priority: 210
   clique:
     subject: player
@@ -5083,8 +5083,8 @@
     instrument: '@absent'
   output: You don't have that!
   time_passes: false
-- hyper_edge_id: dig_10432
-  name: dig_10432
+- hyper_edge_id: dig_10441
+  name: dig_10441
   priority: 210
   clique:
     subject: player
@@ -5093,8 +5093,8 @@
     instrument: '@absent'
   output: You don't have that!
   time_passes: false
-- hyper_edge_id: throw_10433
-  name: throw_10433
+- hyper_edge_id: throw_10442
+  name: throw_10442
   priority: 10
   clique:
     subject: player
@@ -5105,16 +5105,16 @@
     (at the you)
     You don't have that!
   time_passes: false
-- hyper_edge_id: go_10434
-  name: go_10434
+- hyper_edge_id: go_10443
+  name: go_10443
   priority: 0
   clique:
     subject: player
     verb: go
     target: '@absent'
   output: You can't go that way.
-- hyper_edge_id: go_10435
-  name: go_10435
+- hyper_edge_id: go_10444
+  name: go_10444
   priority: -9
   clique:
     subject: player

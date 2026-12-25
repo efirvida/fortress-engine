@@ -16,7 +16,7 @@ def test_the_whole_adventure():
     end = '(The ultimate adventure concludes in "Zork III: The Dungeon Master".)'
     assert end in " ".join(theirs.play("s").split())
     assert end in ours.play("s").split("\n")
-    assert ours.state.get_flag("won") is True
+    assert ours.state.current_episode_id == "episode-03"
 
 
 @pytest.mark.parametrize("name", SCENES)

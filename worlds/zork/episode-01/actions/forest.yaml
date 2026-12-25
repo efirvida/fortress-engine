@@ -704,7 +704,7 @@
   output: The {name} is closed.
 - hyper_edge_id: examine_231
   name: examine_231
-  priority: 3
+  priority: 4
   clique:
     subject: player
     verb: examine
@@ -735,7 +735,7 @@
     {inside:@listed|newest}
 - hyper_edge_id: examine_233
   name: examine_233
-  priority: 2
+  priority: 3
   clique:
     subject: player
     verb: examine
@@ -752,6 +752,25 @@
   output: '{inside:@fresh}'
 - hyper_edge_id: examine_234
   name: examine_234
+  priority: 2
+  clique:
+    subject: player
+    verb: examine
+    target: '*'
+  when:
+  - type: entity_has_component
+    entity: '@target'
+    component: reach_inside
+    value: true
+  - type: container_has_none
+    room: '@target'
+    component: fresh
+    value: true
+  output: |-
+    The {name} contains:
+    {inside:@listed|newest}
+- hyper_edge_id: examine_235
+  name: examine_235
   priority: 0
   clique:
     subject: player
@@ -759,48 +778,48 @@
     target: white_house
   output: The house is a beautiful colonial house which is painted white. It is clear that the owners
     must have been extremely wealthy.
-- hyper_edge_id: open_235
-  name: open_235
+- hyper_edge_id: open_236
+  name: open_236
   priority: 5
   clique:
     subject: player
     verb: open
     target: white_house
   output: I can't see how to get in from here.
-- hyper_edge_id: go_236
-  name: go_236
+- hyper_edge_id: go_237
+  name: go_237
   priority: 0
   clique:
     subject: player
     verb: go
     target: white_house
   output: I can't see how to get in from here.
-- hyper_edge_id: examine_237
-  name: examine_237
+- hyper_edge_id: examine_238
+  name: examine_238
   priority: 0
   clique:
     subject: player
     verb: examine
     target: board
   output: The boards are securely fastened.
-- hyper_edge_id: take_238
-  name: take_238
+- hyper_edge_id: take_239
+  name: take_239
   priority: 0
   clique:
     subject: player
     verb: take
     target: board
   output: The boards are securely fastened.
-- hyper_edge_id: open_239
-  name: open_239
+- hyper_edge_id: open_240
+  name: open_240
   priority: 5
   clique:
     subject: player
     verb: open
     target: boarded_window
   output: The windows are boarded and can't be opened.
-- hyper_edge_id: listen_240
-  name: listen_240
+- hyper_edge_id: listen_241
+  name: listen_241
   priority: 0
   clique:
     subject: player

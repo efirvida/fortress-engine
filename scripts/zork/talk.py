@@ -127,7 +127,7 @@ for r_ in ROOMS:
 for v_, w_ in (('put', 'in'), ('give', 'to'), ('tie', 'to')): rule(v_, f'What do you want to {v_} the {{said_target}} {w_}?', '*', p=-20, free=True, context='@none')
 silent = {r_['clique']['verb'] for r_ in rules if r_['clique'].get('target', '@none') == '@none'}
 for v_ in VERBS:
-    if v_ not in silent and v_ != 'go': rule(v_, 'What do you want to {said}?', '@none', p=-20, free=True)
+    if v_ not in silent and v_ != 'go': rule(v_, 'What do you want to {said}'+(' to' if v_ == 'listen' else '')+'?', '@none', p=-20, free=True)
 
 # Pulling a thing is moving it, unless something else was said of it.
 told_ = {(r_['clique']['verb'], r_['clique'].get('target')) for r_ in rules}
