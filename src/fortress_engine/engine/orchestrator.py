@@ -46,6 +46,7 @@ from fortress_engine.engine.state import WorldState
 from fortress_engine.entities.components import WEIGHT, inventory_capacity
 from fortress_engine.events.event_bus import EventBus
 from fortress_engine.events.event_types import (
+    SYSTEM_MESSAGE,
     ACTION_ATTEMPTED,
     ACTION_OUTPUT,
     ACTION_RESOLVED,
@@ -240,6 +241,22 @@ class TurnOrchestrator:
         if not self._episode_manager.has_hints:
             del result["hint"]
         return result
+
+    def names_command(self, kind: str) -> bool:
+        """Tell whether the world chooses the words of a system command."""
+        return (
+            self._vocabulary is not None
+            and kind in self._vocabulary.system_commands
+        )
+
+    def offer_undo(self) -> None:
+        """Tell the player which word goes back one turn, if there is one."""
+        for word in self._system_commands()["undo"][:1]:
+            self.tell("undo_offered", undo=word.upper())
+
+    def tell(self, code: str, **data: object) -> None:
+        """Say something that is not part of the game (13-event-system.md)."""
+        self._emit(SYSTEM_MESSAGE, {"code": code, "data": data})
 
     # ------------------------------------------------------------------
     # Public entry point

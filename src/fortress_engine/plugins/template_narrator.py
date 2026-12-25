@@ -78,6 +78,8 @@ DEFAULT_SPANISH_MESSAGES: dict[str, str] = {
     "error_output.unhandled_operator": "No puedes hacer eso.",
     # --- system_message codes ---
     "system_message.passage_opened": "{passage_name} se abre.",
+    "system_message.undo_offered": "(Escribe {undo} para volver atrás.)",
+    "system_message.farewell": "¡Adiós!",
     "system_message.game_saved": "Partida guardada en la ranura {slot}.",
     "system_message.game_loaded": "Partida cargada de la ranura {slot}.",
     "system_message.turn_undone": "Deshecho: «{command}».",
