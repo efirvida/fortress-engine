@@ -1,0 +1,297 @@
+- hyper_edge_id: look_1
+  name: look_1
+  priority: 9
+  clique:
+    subject: player
+    verb: look
+    target: '@none'
+  when:
+  - type: is_dark
+    room: '@anchor'
+  output: It is pitch black. You are likely to be eaten by a grue.
+- hyper_edge_id: look_2
+  name: look_2
+  priority: 0
+  clique:
+    subject: player
+    verb: look
+    target: '@none'
+  output: |-
+    {name}
+    {description}{contents:@room}
+    {contents:@fresh}
+    {contents:@scene|newest}
+- hyper_edge_id: tick_3
+  name: tick_3
+  priority: 70
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_not_in_room
+    entity: eye
+    room: '@anchor'
+  - type: is_dark
+    room: '@anchor'
+  output: You have moved into a dark place.
+- hyper_edge_id: tick_4
+  name: tick_4
+  priority: 52
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_not_in_room
+    entity: eye
+    room: '@anchor'
+  - type: is_dark
+    room: '@anchor'
+  operators:
+  - type: TRANSFER
+    entity: eye
+    to_container: '@anchor'
+  output: It is pitch black. You are likely to be eaten by a grue.
+- hyper_edge_id: tick_5
+  name: tick_5
+  priority: 51
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_not_in_room
+    entity: eye
+    room: '@anchor'
+  - type: entity_has_component
+    entity: '@anchor'
+    component: seen
+    value: false
+  operators:
+  - type: TRANSFER
+    entity: eye
+    to_container: '@anchor'
+  - type: TRANSFORM
+    entity: '@anchor'
+    component: seen
+    old_value: false
+    new_value: true
+  output: |-
+    {name}
+    {description}{contents:@room}
+    {contents:@fresh}
+    {contents:@scene|newest}
+- hyper_edge_id: tick_6
+  name: tick_6
+  priority: 50
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_not_in_room
+    entity: eye
+    room: '@anchor'
+  operators:
+  - type: TRANSFER
+    entity: eye
+    to_container: '@anchor'
+  output: |-
+    {name}
+    {contents:@fresh}
+    {contents:@scene|newest}
+- hyper_edge_id: fresh_7
+  name: fresh_7
+  priority: 1
+  clique:
+    subject: player
+    verb: '@fresh'
+    target: '*'
+  when:
+  - type: entity_has_component
+    entity: '@target'
+    component: fresh
+    value: true
+  - type: entity_has_component
+    entity: '@target'
+    component: reach_inside
+    value: true
+  output: |-
+    {first}
+    The {name} contains:
+    {inside:@held}
+- hyper_edge_id: fresh_8
+  name: fresh_8
+  priority: 2
+  clique:
+    subject: player
+    verb: '@fresh'
+    target: '*'
+  when:
+  - type: entity_has_component
+    entity: '@target'
+    component: fresh
+    value: true
+  - type: container_empty
+    room: '@target'
+  output: '{first}'
+- hyper_edge_id: fresh_9
+  name: fresh_9
+  priority: 0
+  clique:
+    subject: player
+    verb: '@fresh'
+    target: '*'
+  when:
+  - type: entity_has_component
+    entity: '@target'
+    component: fresh
+    value: true
+  output: '{first}'
+- hyper_edge_id: scene_10
+  name: scene_10
+  priority: 1
+  clique:
+    subject: player
+    verb: '@scene'
+    target: '*'
+  when:
+  - type: entity_has_component
+    entity: '@target'
+    component: reach_inside
+    value: true
+  output: |-
+    {here}
+    The {name} contains:
+    {inside:@held}
+- hyper_edge_id: scene_11
+  name: scene_11
+  priority: 2
+  clique:
+    subject: player
+    verb: '@scene'
+    target: '*'
+  when:
+  - type: container_empty
+    room: '@target'
+  output: '{here}'
+- hyper_edge_id: scene_12
+  name: scene_12
+  priority: 0
+  clique:
+    subject: player
+    verb: '@scene'
+    target: '*'
+  output: '{here}'
+- hyper_edge_id: scene_13
+  name: scene_13
+  priority: 9
+  clique:
+    subject: player
+    verb: '@scene'
+    target: '*'
+  when:
+  - type: entity_has_component
+    entity: '@target'
+    component: hidden
+    value: true
+  output: ''
+- hyper_edge_id: scene_14
+  name: scene_14
+  priority: 8
+  clique:
+    subject: player
+    verb: '@scene'
+    target: '*'
+  when:
+  - type: entity_has_component
+    entity: '@target'
+    component: fresh
+    value: true
+  output: ''
+- hyper_edge_id: scene_15
+  name: scene_15
+  priority: 10
+  clique:
+    subject: player
+    verb: '@scene'
+    target: kitchen_table
+  output: '{inside:@fresh}'
+- hyper_edge_id: scene_16
+  name: scene_16
+  priority: 10
+  clique:
+    subject: player
+    verb: '@scene'
+    target: attic_table
+  output: '{inside:@fresh}'
+- hyper_edge_id: held_17
+  name: held_17
+  priority: 1
+  clique:
+    subject: player
+    verb: '@held'
+    target: '*'
+  when:
+  - type: entity_has_component
+    entity: '@target'
+    component: reach_inside
+    value: true
+  output: |2-
+      A {name}
+      The {name} contains:
+    {inside:@held2|newest}
+- hyper_edge_id: held2_18
+  name: held2_18
+  priority: 0
+  clique:
+    subject: player
+    verb: '@held2'
+    target: '*'
+  output: '    A {name}'
+- hyper_edge_id: held_19
+  name: held_19
+  priority: 2
+  clique:
+    subject: player
+    verb: '@held'
+    target: '*'
+  when:
+  - type: container_empty
+    room: '@target'
+  output: '  A {name}'
+- hyper_edge_id: held_20
+  name: held_20
+  priority: 3
+  clique:
+    subject: player
+    verb: '@held'
+    target: '*'
+  when:
+  - type: entity_has_component
+    entity: '@target'
+    component: light
+    value: true
+  output: '  A {name} (providing light)'
+- hyper_edge_id: held_21
+  name: held_21
+  priority: 0
+  clique:
+    subject: player
+    verb: '@held'
+    target: '*'
+  output: '  A {name}'
+- hyper_edge_id: inventory_22
+  name: inventory_22
+  priority: 0
+  clique:
+    subject: player
+    verb: inventory
+    target: '@none'
+  output: |-
+    You are carrying:
+    {carried:@held|newest}
+- hyper_edge_id: inventory_23
+  name: inventory_23
+  priority: 1
+  clique:
+    subject: player
+    verb: inventory
+    target: '@none'
+  when:
+  - type: container_empty
+    room: player
+  output: You are empty-handed.

@@ -1,0 +1,138 @@
+- entity_id: west_of_house
+  type: room
+  name: West of House
+  components:
+    description: You are standing in an open field west of a white house, with a boarded front door.
+    seen: true
+  spatial_anchor: null
+- entity_id: north_of_house
+  type: room
+  name: North of House
+  components:
+    description: You are facing the north side of a white house. There is no door here, and all the windows
+      are boarded up. To the north a narrow path winds through the trees.
+    seen: false
+  spatial_anchor: null
+- entity_id: south_of_house
+  type: room
+  name: South of House
+  components:
+    description: You are facing the south side of a white house. There is no door here, and all the windows
+      are boarded.
+    seen: false
+  spatial_anchor: null
+- entity_id: east_of_house
+  type: room
+  name: Behind House
+  components:
+    description: ''
+    seen: false
+  spatial_anchor: null
+- entity_id: forest_1
+  type: room
+  name: Forest
+  components:
+    description: This is a forest, with trees in all directions. To the east, there appears to be sunlight.
+    seen: false
+  spatial_anchor: null
+- entity_id: forest_2
+  type: room
+  name: Forest
+  components:
+    description: This is a dimly lit forest, with large trees all around.
+    seen: false
+  spatial_anchor: null
+- entity_id: forest_3
+  type: room
+  name: Forest
+  components:
+    description: This is a dimly lit forest, with large trees all around.
+    seen: false
+  spatial_anchor: null
+- entity_id: mountains
+  type: room
+  name: Forest
+  components:
+    description: The forest thins out, revealing impassable mountains.
+    seen: false
+  spatial_anchor: null
+- entity_id: path
+  type: room
+  name: Forest Path
+  components:
+    description: This is a path winding through a dimly lit forest. The path heads north-south here. One
+      particularly large tree with some low branches stands at the edge of the path.
+    seen: false
+  spatial_anchor: null
+- entity_id: up_a_tree
+  type: room
+  name: Up a Tree
+  components:
+    description: You are about 10 feet above the ground nestled among some large branches. The nearest
+      branch above you is above your reach.
+    seen: false
+  spatial_anchor: null
+- entity_id: grating_clearing
+  type: room
+  name: Clearing
+  components:
+    description: You are in a clearing, with a forest surrounding you on all sides. A path leads south.
+    seen: false
+  spatial_anchor: null
+- entity_id: clearing
+  type: room
+  name: Clearing
+  components:
+    description: You are in a small clearing in a well marked forest path that extends to the east and
+      west.
+    seen: false
+  spatial_anchor: null
+- entity_id: kitchen
+  type: room
+  name: Kitchen
+  components:
+    description: ''
+    seen: false
+  spatial_anchor: null
+- entity_id: attic
+  type: room
+  name: Attic
+  components:
+    description: This is the attic. The only exit is a stairway leading down.
+    seen: false
+    dark: true
+  spatial_anchor: null
+- entity_id: living_room
+  type: room
+  name: Living Room
+  components:
+    description: ''
+    seen: false
+  spatial_anchor: null
+- entity_id: cellar
+  type: room
+  name: Cellar
+  components:
+    description: You are in a dark and damp cellar with a narrow passageway leading north, and a crawlway
+      to the south. On the west is the bottom of a steep metal ramp which is unclimbable.
+    seen: false
+    dark: true
+  spatial_anchor: null
+- entity_id: troll_room
+  type: room
+  name: The Troll Room
+  components:
+    description: This is a small room with passages to the east and south and a forbidding hole leading
+      west. Bloodstains and deep scratches (perhaps made by an axe) mar the walls.
+    seen: false
+    dark: true
+  spatial_anchor: null
+- entity_id: east_of_chasm
+  type: room
+  name: East of Chasm
+  components:
+    description: You are on the east edge of a chasm, the bottom of which cannot be seen. A narrow passage
+      goes north, and the path you are on continues to the east.
+    seen: false
+    dark: true
+  spatial_anchor: null

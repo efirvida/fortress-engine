@@ -1,0 +1,44 @@
+- hyper_edge_id: tick_84
+  name: tick_84
+  priority: 10
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_in_room
+    entity: sword
+    room: player
+  - type: entity_in_room
+    entity: player
+    room: troll_room
+  - type: flag_is_not_set
+    flag: glow_strong
+  operators:
+  - type: FLAG
+    flag: glow_strong
+    value: true
+  - type: FLAG
+    flag: glow_faint
+    value: false
+  output: Your sword has begun to glow very brightly.
+- hyper_edge_id: tick_85
+  name: tick_85
+  priority: 10
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_in_room
+    entity: sword
+    room: player
+  - type: entity_in_room
+    entity: player
+    room: cellar
+  - type: flag_is_not_set
+    flag: glow_faint
+  operators:
+  - type: FLAG
+    flag: glow_faint
+    value: true
+  - type: FLAG
+    flag: glow_strong
+    value: false
+  output: Your sword is glowing with a faint blue glow.

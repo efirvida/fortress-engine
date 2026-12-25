@@ -1,0 +1,19 @@
+world_id: zork
+name: Zork
+language: en
+description: An adaptation of Zork I, II and III, whose source code Microsoft published under the MIT
+  licence. Not an official product.
+narrator:
+  plugin: template
+  options:
+    templates:
+      entity_entered: ''
+      episode_started: |-
+        {episode_name}
+
+        {description}
+protagonists:
+- adventurer
+prompt: |2-
+
+  >

@@ -1,0 +1,13 @@
+id: episode-01
+name: 'ZORK I: The Great Underground Empire'
+order: 1
+description: |-
+  West of House
+  You are standing in an open field west of a white house, with a boarded front door.
+  There is a small mailbox here.
+start_anchor: west_of_house
+goal:
+  conditions:
+  - type: flag_is_set
+    flag: won
+carry_over: {}

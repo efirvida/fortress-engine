@@ -1,0 +1,254 @@
+- entity_id: mailbox
+  type: thing
+  name: small mailbox
+  components:
+    aliases:
+    - small mailbox box
+    takeable: false
+    here: There is a small mailbox here.
+    portable: false
+    fresh: false
+    reach_inside: false
+    opens: true
+  spatial_anchor: west_of_house
+- entity_id: advertisement
+  type: thing
+  name: leaflet
+  components:
+    aliases:
+    - small advertisement leaflet booklet mail
+    takeable: true
+    here: A small leaflet is on the ground.
+    fresh: false
+    weight: 2
+    text: |-
+      "WELCOME TO ZORK!
+
+      ZORK is a game of adventure, danger, and low cunning. In it you will explore some of the most amazing territory ever seen by mortals. No computer should be without one!"
+  spatial_anchor: mailbox
+- entity_id: kitchen_table
+  type: thing
+  name: kitchen table
+  components:
+    aliases:
+    - kitchen table
+    takeable: false
+    here: There is a kitchen table here.
+    portable: false
+    hidden: true
+    fresh: false
+    reach_inside: true
+    opens: false
+  spatial_anchor: kitchen
+- entity_id: bottle
+  type: thing
+  name: glass bottle
+  components:
+    aliases:
+    - clear glass bottle container
+    takeable: true
+    here: There is a glass bottle here.
+    first: A bottle is sitting on the table.
+    fresh: true
+    reach_inside: true
+    opens: false
+    position: 1
+  spatial_anchor: kitchen_table
+- entity_id: water
+  type: thing
+  name: quantity of water
+  components:
+    aliases:
+    - water quantity liquid h2o
+    takeable: true
+    here: There is a quantity of water here.
+    fresh: false
+    weight: 4
+  spatial_anchor: bottle
+- entity_id: sandwich_bag
+  type: thing
+  name: brown sack
+  components:
+    aliases:
+    - brown elongated smelly bag sack
+    takeable: true
+    here: There is a brown sack here.
+    first: On the table is an elongated brown sack, smelling of hot peppers.
+    fresh: true
+    weight: 9
+    reach_inside: false
+    opens: true
+    position: 2
+  spatial_anchor: kitchen_table
+- entity_id: lunch
+  type: thing
+  name: lunch
+  components:
+    aliases:
+    - hot pepper food sandwich lunch dinner
+    takeable: true
+    here: A hot pepper sandwich is here.
+    fresh: false
+    position: 1
+  spatial_anchor: sandwich_bag
+- entity_id: garlic
+  type: thing
+  name: clove of garlic
+  components:
+    aliases:
+    - garlic clove
+    takeable: true
+    here: There is a clove of garlic here.
+    fresh: false
+    weight: 4
+    position: 0
+  spatial_anchor: sandwich_bag
+- entity_id: trophy_case
+  type: thing
+  name: trophy case
+  components:
+    aliases:
+    - trophy case
+    takeable: false
+    here: There is a trophy case here.
+    portable: false
+    hidden: true
+    fresh: false
+    reach_inside: false
+    opens: true
+  spatial_anchor: living_room
+- entity_id: sword
+  type: thing
+  name: sword
+  components:
+    aliases:
+    - elvish old antique sword orcrist glamdring blade
+    takeable: true
+    here: There is a sword here.
+    first: Above the trophy case hangs an elvish sword of great antiquity.
+    fresh: true
+    weight: 30
+    position: 1
+  spatial_anchor: living_room
+- entity_id: lamp
+  type: thing
+  name: brass lantern
+  components:
+    aliases:
+    - brass lamp lantern light
+    takeable: true
+    here: There is a brass lantern (battery-powered) here.
+    first: A battery-powered brass lantern is on the trophy case.
+    fresh: true
+    weight: 15
+    light: false
+    position: 2
+  spatial_anchor: living_room
+- entity_id: rug
+  type: thing
+  name: carpet
+  components:
+    aliases:
+    - large oriental rug carpet
+    takeable: false
+    here: There is a carpet here.
+    portable: false
+    hidden: true
+    fresh: false
+  spatial_anchor: living_room
+- entity_id: trap_door
+  type: thing
+  name: trap door
+  components:
+    aliases:
+    - trap dusty door trapdoor trap-door cover
+    takeable: false
+    here: There is a trap door here.
+    portable: false
+    hidden: true
+    fresh: false
+  spatial_anchor: null
+- entity_id: attic_table
+  type: thing
+  name: table
+  components:
+    aliases:
+    - table
+    takeable: false
+    here: There is a table here.
+    portable: false
+    hidden: true
+    fresh: false
+    reach_inside: true
+    opens: false
+  spatial_anchor: attic
+- entity_id: knife
+  type: thing
+  name: nasty knife
+  components:
+    aliases:
+    - nasty unrusty knives knife blade
+    takeable: true
+    here: There is a nasty knife here.
+    first: On a table is a nasty-looking knife.
+    fresh: true
+  spatial_anchor: attic_table
+- entity_id: rope
+  type: thing
+  name: rope
+  components:
+    aliases:
+    - large rope hemp coil
+    takeable: true
+    here: There is a rope here.
+    first: A large coil of rope is lying in the corner.
+    fresh: true
+    weight: 10
+  spatial_anchor: attic
+- entity_id: troll
+  type: thing
+  name: troll
+  components:
+    aliases:
+    - nasty troll
+    takeable: false
+    here: A nasty-looking troll, brandishing a bloody axe, blocks all passages out of the room.
+    portable: false
+    fresh: false
+  spatial_anchor: troll_room
+- entity_id: trap_door_below
+  type: thing
+  name: trap door
+  components:
+    aliases:
+    - trap dusty door trapdoor trap-door cover
+    takeable: false
+    here: There is a trap door here.
+    portable: false
+    hidden: true
+    fresh: false
+  spatial_anchor: cellar
+- entity_id: window_outside
+  type: thing
+  name: kitchen window
+  components:
+    aliases:
+    - kitchen small window
+    takeable: false
+    here: There is a kitchen window here.
+    portable: false
+    hidden: true
+    fresh: false
+  spatial_anchor: east_of_house
+- entity_id: window_inside
+  type: thing
+  name: kitchen window
+  components:
+    aliases:
+    - kitchen small window
+    takeable: false
+    here: There is a kitchen window here.
+    portable: false
+    hidden: true
+    fresh: false
+  spatial_anchor: kitchen

@@ -1,0 +1,85 @@
+language: en
+verbs:
+  go:
+  - walk
+  - run
+  look:
+  - l
+  inventory:
+  - i
+  take:
+  - get
+  - carry
+  - hold
+  - pick up
+  drop: []
+  put:
+  - insert
+  - place
+  open: []
+  close: []
+  read: []
+  examine:
+  - x
+  - describe
+  move:
+  - push
+  turn on:
+  - switch on
+  - light
+  - activate
+  turn off:
+  - switch off
+  - extinguish
+  - douse
+stopwords:
+- the
+- a
+- an
+- to
+prepositions:
+  instrument:
+  - with
+  - using
+  recipient:
+  - in
+  - into
+  - inside
+  - 'on'
+  - onto
+speech_markers: []
+speech_verbs: []
+movement_verbs:
+- go
+directions:
+  north:
+  - n
+  south:
+  - s
+  east:
+  - e
+  west:
+  - w
+  ne:
+  - northeast
+  nw:
+  - northwest
+  se:
+  - southeast
+  sw:
+  - southwest
+  up:
+  - u
+  down:
+  - d
+  in:
+  - enter
+  out:
+  - exit
+  - leave
+messages:
+  error_output.not_in_scope: You can't see any {phrase} here!
+  error_output.unknown_verb: I don't know the word "{phrase}".
+  error_output.empty: I beg your pardon?
+  error_output.too_heavy: Your load is too heavy.
+  error_output.inside_itself: How can you do that?
