@@ -253,6 +253,9 @@ verbs:
   walk around:
   - go around
   verbose: []
+  brief: []
+  superbrief:
+  - super
   version: []
   brush:
   - clean
