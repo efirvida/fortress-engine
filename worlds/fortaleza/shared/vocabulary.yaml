@@ -87,6 +87,7 @@ system_commands:
   - guardar
   load:
   - cargar
+  - ejecutar
   quit:
   - terminar
   - abandonar

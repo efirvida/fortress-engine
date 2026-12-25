@@ -111,7 +111,8 @@ class WorldYAML(BaseModel):
     in ``shared/``; the first one starts active.  ``defeat_flag`` names the
     flag that means the game is lost (tdd.md §4.1, rule T4).  ``undo_levels``
     is how many turns the player can undo, 0 for none (rule T12).
-    ``prompt`` is what asks for each command.
+    ``prompt`` is what asks for each command.  ``credits`` says whose the
+    game is; whoever shows the world shows it before the first text.
     ``text_fidelity: strict`` refuses narrators that rewrite the texts
     (§4.14).  ``imports``
     lists action libraries to add to every episode (tdd.md §3.2).
@@ -123,6 +124,7 @@ class WorldYAML(BaseModel):
     defeat_flag: str = "player_dead"
     undo_levels: int = Field(default=10, ge=0)
     prompt: str = "> "
+    credits: str = ""
     text_fidelity: Literal["strict", "decorated"] = "decorated"
     imports: list[str] = []
     parser: str | PluginConfigYAML = PluginConfigYAML(plugin="classic")  # type: ignore[assignment]

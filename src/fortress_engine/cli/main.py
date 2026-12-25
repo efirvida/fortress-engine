@@ -40,8 +40,11 @@ def _build_engine(
     output: Callable[[str], None] | None = None,
     saves: Path | None = None,
     seed: int = 0,
+    show_credits: bool = False,
 ) -> GameSession:
     """Validate the world and build its session.
+
+    With *show_credits*, prints whose the game is before its first text.
 
     Raises SystemExit(1) on world/config/plugin/episode errors.
     """
@@ -51,11 +54,15 @@ def _build_engine(
         raise SystemExit(1)
 
     try:
-        problems = EntityLoader(str(path)).validate_world()
+        loader = EntityLoader(str(path))
+        problems = loader.validate_world()
         if problems:
             for problem in problems:
                 print(f"World validation error: {problem}", file=sys.stderr)
             raise SystemExit(1)
+        whose = loader.load_world_config()["credits"] if show_credits else ""
+        if whose:
+            print(f"{whose.strip()}\n")
         return build_session(
             path,
             episode_id,
@@ -207,6 +214,7 @@ def cmd_run(args: argparse.Namespace) -> None:
         output=show,
         saves=Path(args.saves),
         seed=secrets.randbits(32) if args.seed is None else args.seed,
+        show_credits=True,
     )
     if args.load is not None:
         muted = False

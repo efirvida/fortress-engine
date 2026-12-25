@@ -18,9 +18,10 @@ pulmones mueren con la Espada, el estómago con el Látigo y el corazón con la 
 1. **Una sola aventura.** El original son dos programas; aquí, al ganar la Parte I
    empieza la II. No se conserva nada de una a otra, como en el original.
 2. **Cruzar con palabras.** En el original, `ir X con <contraseña correcta>` dice que
-   X no existe, pero la abre sin avisar. Aquí dice lo mismo y no la abre.
-3. **Partidas.** `salvar` guarda la partida, no el rastro de comandos. No existe
-   `ejecutar`, ni se pregunta por el rastro al terminar. Se añaden `guardar`,
+   X no existe, pero la abre sin avisar. Aquí dice lo mismo y no la abre: es un
+   límite del motor, donde una regla no puede abrir un pasaje.
+3. **Partidas.** `salvar` guarda la partida, no el rastro de comandos, y `ejecutar` la
+   carga; no se pregunta por el rastro al terminar. Se añaden `guardar`,
    `cargar` y `partidas`; `deshacer` está apagado (`undo_levels: 0`).
 4. **Pantalla.** Sin colores, sonidos ni menú inicial; las líneas las parte la terminal.
    `consejos` muestra la pantalla de consejos del menú.

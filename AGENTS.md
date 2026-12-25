@@ -26,7 +26,7 @@ The engine is a grammar. A world defines its own words, verbs, actions, puzzles,
 - `validate` checks it; its state lives in `WorldState` (save, undo, replay); the solver and audit understand it or say they do not.
 - Test it in a tiny world that is not the game that asked for it. Update §1.3 in the same commit, removing the row from the table.
 
-**Porting a published game**: keep the original as a referee under `tests/` and compare command by command; never run the original's code inside the engine. See `docs/16-zork-port.md`.
+**Porting a published game**: keep the original as a referee under `tests/` and compare command by command; never run the original's code inside the engine. `credits` in `world.yaml` names its authors and licence, says the rights stay with them, and lists what differs from the original. See `docs/16-zork-port.md`.
 
 ## Quick commands
 

@@ -73,6 +73,7 @@ Comprobado con mundos diminutos sobre la versión 1.0.0. Al ampliar el motor se 
 | Lo que no se puede expresar | Mientras tanto | Pieza que falta |
 |---|---|---|
 | Ver lo que hay dentro de algo sin poder tocarlo (una urna de cristal) | Tenerlo al alcance y una regla que se niegue | Un componente como `reach_inside`, solo para ver |
+| Que una regla abra un pasaje cerrado | Una bandera y `requires_flag` en el pasaje | Un operador `FLAG` que acepte un pasaje, o su equivalente |
 
 **Deuda conocida.** Dos restos de Fortaleza siguen en el código y no deben imitarse: `percent_of_rest` en `progress_shown`, que es su manera particular de contar el avance, y el vocabulario por defecto del parser clásico, que es el suyo.
 
@@ -2181,7 +2182,7 @@ Este flujo describe lo que ocurre cuando el motor carga un mundo (PRD 4.8, GDD 2
 ### Paso a paso
 
 1. **Leer `world.yaml`**
-   - Cargar configuración global: `world_id`, `name`, `language`, `protagonists`, `defeat_flag`, `undo_levels`, `text_fidelity`, `imports`, `parser`, `narrator`. `world.yaml` NO contiene una lista de episodios.
+   - Cargar configuración global: `world_id`, `name`, `language`, `protagonists`, `defeat_flag`, `undo_levels`, `prompt`, `credits`, `text_fidelity`, `imports`, `parser`, `narrator`. `credits` dice de quién es el juego (autores, licencia y, en un port, en qué se diferencia del original); quien muestra el mundo lo enseña antes del primer texto. `world.yaml` NO contiene una lista de episodios.
    - Validar con Pydantic.
    - Los episodios se cargan aparte (`EntityLoader.load_episodes`, `entities/loader.py`), únicamente desde `episodes/*.yaml` (un archivo por episodio).
 

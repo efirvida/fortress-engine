@@ -4,6 +4,7 @@ These tests define the contract for the run subcommand.
 They MUST fail before the implementation exists (RED phase).
 """
 
+import shutil
 from pathlib import Path
 from unittest.mock import patch
 
@@ -13,6 +14,15 @@ from fortress_engine.cli.main import main, _build_engine
 
 
 _WORLD_PATH = Path(__file__).resolve().parent.parent.parent / "worlds" / "_test_minimal"
+
+
+def _output_of(world, saves, capsys):
+    """Return what running *world* prints when nothing is typed."""
+    order = ["fortress-engine", "run", str(world), "--saves", str(saves / "saves.db")]
+    with pytest.raises(SystemExit), patch("sys.argv", order):
+        with patch("builtins.input", side_effect=EOFError):
+            main()
+    return capsys.readouterr().out
 
 
 class TestRunCommand:
@@ -79,6 +89,18 @@ class TestRunCommand:
         saves = tmp_path / "saves" / "games.db"
         assert self._play(saves, ["mirar"]) == 0
         assert not saves.parent.exists()
+
+    @pytest.mark.parametrize(
+        "written, shown", [("credits: |\n  By Ana.\n", "By Ana.\n\n"), ("", "")]
+    )
+    def test_run_begins_with_the_credits(self, written, shown, tmp_path, capsys):
+        """Whose the game is goes before its first text, if the world says it."""
+        world = tmp_path / "world"
+        shutil.copytree(_WORLD_PATH, world)
+        with (world / "world.yaml").open("a", encoding="utf-8") as config:
+            config.write("\n" + written)
+        plain = _output_of(_WORLD_PATH, tmp_path, capsys)
+        assert _output_of(world, tmp_path, capsys) == shown + plain
 
     def test_run_quit_command_exits_0(self, capsys):
         """'quit' command must exit 0."""

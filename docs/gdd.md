@@ -1264,7 +1264,7 @@ narrator:
 ```
 
 > El cargador (`WorldYAML`) solo lee `world_id`, `name`, `language`, `protagonists`,
-> `defeat_flag`, `undo_levels`, `text_fidelity`, `imports`, `parser` y `narrator`; las demás claves (`version`, `author`, `description`) son
+> `defeat_flag`, `undo_levels`, `credits`, `text_fidelity`, `imports`, `parser` y `narrator`; las demás claves (`version`, `author`, `description`) son
 > informativas y se ignoran. Los episodios **no** van en `world.yaml`: cada uno
 > vive en `episodes/<id>.yaml` (ver Paso 9). `max_weight` se define en el
 > protagonista (`shared/player.yaml`, Paso 3), no en `world.yaml`.

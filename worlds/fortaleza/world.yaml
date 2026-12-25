@@ -42,3 +42,23 @@ undo_levels: 0
 # Su texto se reproduce tal cual.
 text_fidelity: strict
 prompt: "\n¿Qué desea hacer?\n> "
+credits: |-
+  LA FORTALEZA
+  I. En las entrañas de la Bestia  ·  II. La venganza de la Bestia
+
+  Juego original de Miguel Enrique Cepero, del grupo cubano Merchise (1995).
+  © 1992-2013 Miguel Cepero. Su código fuente se publicó con licencia GPLv3 o
+  posterior en github.com/merchise/fortaleza.
+
+  Esto es un port no oficial. La historia, los textos y los acertijos son los
+  del juego original, y todos sus derechos siguen siendo de su autor.
+
+  EN QUÉ SE DIFERENCIA DEL ORIGINAL
+
+  - Eran dos programas. Aquí la segunda parte empieza al ganar la primera.
+  - «Salvar» y «ejecutar» usan tres ranuras en vez de un fichero con sus
+    órdenes. «Guardar», «cargar» y «partidas» son palabras nuevas.
+  - Un error del original no está: al decir la contraseña a la vez que se
+    cruzaba, contestaba que la puerta no existía, pero la dejaba abierta.
+  - No está el menú inicial. La pantalla es la del programa con que se juega:
+    los paneles, mapas o imágenes que añada no son del original.
