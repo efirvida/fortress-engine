@@ -2,8 +2,9 @@
 
 ## Unreleased
 
-- Operators accept `@target` and `@context`, the things the command names, in any
-  field that holds an entity.
+- Operators accept `@target`, `@context` and `@instrument`, the things the command
+  names, in any field that holds an entity; conditions accept `@instrument` too.
+- The solver understands conditions about `@context`.
 - Nothing can be moved inside itself.
 - A thing with `reach_inside: true` lets what it holds be seen and used, and
   `{inside}` lists it.

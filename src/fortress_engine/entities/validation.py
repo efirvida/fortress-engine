@@ -12,6 +12,7 @@ from fortress_engine.engine.conditions import (
     CONDITION_PARAMS,
     CONTEXT,
     ENTITY_PARAMS,
+    INSTRUMENT,
     PLAYER,
     TARGET,
     Condition,
@@ -39,6 +40,8 @@ _ROLES: frozenset[str] = frozenset(
     {"player", "*", "@anchor", NOBODY, EVERYTHING, PASSAGE, ABSENT}
 )
 # Cliques that ask for one of these name no single entity.
+# Roles only a command fills.
+_NAMED: tuple[str, ...] = (TARGET, CONTEXT, INSTRUMENT)
 _UNNAMED: frozenset[str] = frozenset({NOBODY, EVERYTHING, PASSAGE, ABSENT})
 # Clique fields about what the command says; a rule of the turn has none.
 _SAID_BY_COMMANDS: tuple[str, ...] = (
@@ -210,7 +213,11 @@ def _action_problems(he: HyperEdge, known: set[str]) -> Iterator[str]:
         yield f"{label} is a {he.clique.verb} rule: it cannot have operators"
     named = {
         role
-        for role, who in ((TARGET, he.clique.target), (CONTEXT, he.clique.context))
+        for role, who in (
+            (TARGET, he.clique.target),
+            (CONTEXT, he.clique.context),
+            (INSTRUMENT, he.clique.instrument or (he.clique.instrument_any or None)),
+        )
         if who is not None and who not in _UNNAMED
     }
     for op in he.operators:
@@ -222,7 +229,7 @@ def _action_problems(he: HyperEdge, known: set[str]) -> Iterator[str]:
         frozenset(
             {PLAYER, ANCHOR}
             if he.clique.verb == TICK
-            else {PLAYER, ANCHOR, TARGET, CONTEXT}
+            else {PLAYER, ANCHOR, *_NAMED}
         ),
     )
 
@@ -242,7 +249,7 @@ def _operator_problems(
     refs = [(field, op.get(field)) for field in _OPERATOR_REFS]
     refs += [("input_entities", value) for value in op.get("input_entities", [])]
     for field, value in refs:
-        if value in (TARGET, CONTEXT):
+        if value in _NAMED:
             if field not in ENTITY_FIELDS or value not in named:
                 yield (
                     f"{label}: {op['type']} {field} '{value}' "
