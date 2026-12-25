@@ -24,6 +24,7 @@ from fortress_engine.engine.graph import (
     EVERYTHING,
     ABSENT,
     NOBODY,
+    NUMBER,
     PASSAGE,
     LISTING,
     ANY,
@@ -42,12 +43,14 @@ if TYPE_CHECKING:
 
 # Values that name a role resolved during play instead of an entity.
 _ROLES: frozenset[str] = frozenset(
-    {"player", "*", "@anchor", NOBODY, EVERYTHING, PASSAGE, ABSENT}
+    {"player", "*", "@anchor", NOBODY, EVERYTHING, PASSAGE, ABSENT, NUMBER}
 )
 # Cliques that ask for one of these name no single entity.
 # Roles only a command fills.
 _NAMED: tuple[str, ...] = (SUBJECT, TARGET, CONTEXT, INSTRUMENT)
-_UNNAMED: frozenset[str] = frozenset({NOBODY, EVERYTHING, PASSAGE, ABSENT})
+_UNNAMED: frozenset[str] = frozenset(
+    {NOBODY, EVERYTHING, PASSAGE, ABSENT, NUMBER}
+)
 # Clique fields about what the command says; a rule of the turn has none.
 _SAID_BY_COMMANDS: tuple[str, ...] = (
     "target",
@@ -249,6 +252,10 @@ def _action_problems(he: HyperEdge, known: set[str]) -> Iterator[str]:
     } | {SUBJECT} | ({PASSAGE} if he.clique.target == PASSAGE else set())
     if he.clique.verb == TICK:
         named = {SUBJECT_ANCHOR}
+    if he.clique.verb != TICK and NUMBER in (
+        he.clique.target, he.clique.context, he.clique.instrument
+    ):
+        named |= {NUMBER}
     for op in he.operators:
         yield from _operator_problems(label, op, known, frozenset(named))
     yield from _condition_problems(
@@ -275,6 +282,14 @@ def _operator_problems(
     except ValueError as exc:
         yield f"{label}: {exc}"
         return
+    if op.get("value") == NUMBER:
+        if NUMBER not in named:
+            yield (
+                f"{label}: FLAG '{op['flag']}' keeps the '{NUMBER}' said, "
+                "but the clique asks for none"
+            )
+    elif {"min", "max"} & set(op):
+        yield f"{label}: 'min' and 'max' only limit the '{NUMBER}' said"
     refs = [(field, op.get(field)) for field in _OPERATOR_REFS]
     refs += [("input_entities", value) for value in op.get("input_entities", [])]
     for field, value in refs:

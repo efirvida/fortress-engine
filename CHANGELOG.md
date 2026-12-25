@@ -2,12 +2,18 @@
 
 ## Unreleased
 
-- New world: `worlds/zork`, the whole of Zork I, playable and winnable.
+- New world: `worlds/zork`, the whole of Zork I and II as one adventure, playable and
+  winnable: the second starts where the first ends.
+- `@number`: a rule may ask for a number («turn the wheel to 776») and `FLAG` keep it,
+  within `min` and `max` if it says so.
+- An action, or a rule of the turn, whose text is only lists with nothing in them says
+  nothing, instead of what the narrator says when there is no text.
 - A rule of a movement verb with target `@passage` answers before the passage is crossed:
   whoever is tied, asleep or lost does not go.
 - `asks`: a rule may ask for what is missing, and the player answers with those words alone.
 - A conjunction followed by a verb starts another order: «take the lamp and go north».
 - `except_words`: «take all but the lamp».
+- `address_verbs` accept signs too: «tell the robot "go east"».
 - Orders to others: with `address_marks` and `address_verbs`, «robot, go east» is answered by the rules of the robot (`subject`), and `TELEPORT` accepts `@passage` as a destination.
 - Operators accept `@target`, `@context` and `@instrument`, the things the command
   names, in any field that holds an entity; conditions accept `@instrument` too.

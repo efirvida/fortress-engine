@@ -17,6 +17,7 @@ from typing import Any, TYPE_CHECKING
 
 from fortress_engine.engine.conditions import (
     ANCHOR,
+    NUMBER,
     CONTEXT,
     INSTRUMENT,
     PLAYER,
@@ -633,6 +634,9 @@ class DualGraphEngine:
                 parsed, subject.spatial_anchor, state
             ):
                 return _unmet("target", parsed.target)
+        elif clique_target == NUMBER:
+            if number_said(parsed, "target") is None:
+                return _unmet("target", parsed.target)
         elif clique_target == PASSAGE:
             if self.named_passage(parsed, subject.spatial_anchor, state) is None:
                 return _unmet("target", parsed.target)
@@ -677,6 +681,9 @@ class DualGraphEngine:
         if clique.context == ABSENT:
             if "context" not in missing:
                 return _unmet("context", parsed.context)
+        elif clique.context == NUMBER:
+            if number_said(parsed, "context") is None:
+                return _unmet("context", parsed.context)
         elif clique.context is not None and (
             "context" in unplaced
             or not self._names_participant(
@@ -688,6 +695,9 @@ class DualGraphEngine:
         # --- instrument -------------------------------------------------
         if clique.instrument == ABSENT:
             if "instrument" not in missing:
+                return _unmet("instrument", parsed.instrument)
+        elif clique.instrument == NUMBER:
+            if number_said(parsed, "instrument") is None:
                 return _unmet("instrument", parsed.instrument)
         elif "instrument" in unplaced and (
             clique.instrument_any or clique.instrument is not None
@@ -804,7 +814,7 @@ class DualGraphEngine:
         def options(declared: str | None) -> list[str | None]:
             if declared is None or declared == NOBODY:
                 return [None]
-            if declared == ABSENT:
+            if declared in (ABSENT, NUMBER):
                 return []  # nothing in reach fills it
             if declared == "*":
                 return [*around, *held]
@@ -1002,7 +1012,7 @@ class DualGraphEngine:
         operators (``entity: "*"``) so a generic edge can act on the
         specific item the player named.
         """
-        if clique_target in (None, NOBODY, EVERYTHING, PASSAGE, ABSENT):
+        if clique_target in (None, NOBODY, EVERYTHING, PASSAGE, ABSENT, NUMBER):
             return None
         if clique_target == "*":
             if parsed.target is None:
@@ -1039,6 +1049,21 @@ def _normalize_text(s: str) -> str:
 def _passage_words(name: str) -> list[str]:
     """Split a passage name into comparable words (``_`` is a space)."""
     return _normalize_text(name.replace("_", " ")).split()
+
+
+def number_said(parsed: ParsedCommand, role: str) -> int | None:
+    """Return the number the command says for *role*, if it says one.
+
+    A thing in reach that is called like the number is that thing.
+    """
+    for problem in parsed.problems:
+        if (
+            problem.role == role
+            and problem.code == "not_in_scope"
+            and problem.phrase.isdecimal()
+        ):
+            return int(problem.phrase)
+    return None
 
 
 def _how_specific(value: str | None) -> int:

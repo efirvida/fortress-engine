@@ -44,6 +44,7 @@ from fortress_engine.engine.graph import (
     ABSENT,
     EVERYTHING,
     NOBODY,
+    NUMBER,
     PASSAGE,
     RULE_MARK,
 )
@@ -335,13 +336,14 @@ class ActionDomain:
         """One action per grounding of the target/instrument wildcards.
 
         Actions on everything at once or on a passage have no single target
-        and stay out of the relaxed model; a wildcard context is left out of
+        and stay out of the relaxed model, like those that ask for a number;
+        a wildcard context is left out of
         the preconditions unless the operators act on it.
         """
         c = edge.clique
-        if c.target in _COLLECTIVE or ABSENT in (
+        if c.target in _COLLECTIVE or {ABSENT, NUMBER} & {
             c.target, c.context, c.instrument
-        ):
+        }:
             return
         targets = universe if c.target == "*" else [c.target]
         instruments = universe if c.instrument == "*" else [c.instrument]

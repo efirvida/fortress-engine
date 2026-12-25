@@ -160,3 +160,13 @@ def test_the_robots_do_not_try_them(museum):
     runtime = GameRuntime(museum.path, "episode-01")
     offered = runtime.graph.available_actions(runtime.state)
     assert {a.verb for a in offered} == {"mirar", "abrir", "tomar", "dejar"}
+
+
+def test_what_has_nothing_to_tell_says_nothing(museum):
+    # Neither the action nor the rule of the turn: the lists are empty.
+    museum.write("episode-01/actions/b.yaml", [
+        action("{inside:@fila}", verb="abrir", target="vela"),
+        action("{contents:@nada}", verb="@tick"),
+        show("Nunca.", verb="@nada", target="copa"),
+    ])
+    assert museum.play("abrir vela") == [""]

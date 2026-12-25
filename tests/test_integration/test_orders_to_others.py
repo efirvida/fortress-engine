@@ -65,6 +65,16 @@ def test_whoever_is_told_does_it(inn, said):
     assert inn.where("vela") == "paje"
 
 
+def test_between_quotes(inn):
+    rules(inn, told("{said_subject} toma {name}.", 1, [TAKE], verb="tomar", target="*"),
+          action("Dices «{said_target}».", verb="decir", target="@absent"))
+    inn.write("shared/vocabulary.yaml", {
+        **WORDS, "address_verbs": {"decir": ["que", "«", "»"]}})
+    assert inn.play("di paje «toma vela»", "di paje « toma pala, toma copa »",
+                    "di «hola»") == [
+        "paje toma vela.", "No puedes hacer eso con pala.", "Dices ««hola»»."]
+
+
 def test_what_starts_as_an_order_is_one(inn):
     rules(inn, action("Tomas {name}.", verb="tomar", target="*"),
           told("No.", verb="@any", target=None),

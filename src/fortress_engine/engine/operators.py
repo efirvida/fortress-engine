@@ -12,6 +12,7 @@ from collections.abc import Mapping
 from dataclasses import dataclass, field, fields
 from typing import Any, Union, TYPE_CHECKING
 
+from fortress_engine.engine.conditions import NUMBER
 from fortress_engine.engine.state import LIMBO_ROOM_ID, FlagValue, WorldState
 from fortress_engine.entities.components import WEIGHT, as_number, inventory_capacity
 
@@ -57,12 +58,17 @@ class CombineOp:
 
 @dataclass
 class FlagOp:
-    """FLAG: set a global flag, *add* to a counter, or *roll* a number."""
+    """FLAG: set a global flag, *add* to a counter, or *roll* a number.
+
+    *min* and *max* limit the number the command says (``@number``).
+    """
     type: str = "FLAG"
     flag: str = ""
     value: FlagValue = False
     add: int | float | None = None
     roll: int | None = None
+    min: int | None = None
+    max: int | None = None
 
 
 @dataclass
@@ -352,7 +358,7 @@ def execute_flag(state: WorldState, op: FlagOp) -> OperatorResult:
     With *op.roll* it takes a number by chance, from 1 to that one; the event
     carries the number and the luck left, so replaying does not roll again.
 
-    Setting always succeeds.  Adding needs a number; a flag that is not set
+    Setting succeeds, unless it is a number said out of its limits.  Adding needs a number; a flag that is not set
     counts as 0.
     """
     old_value = state.get_flag(op.flag)
@@ -364,6 +370,13 @@ def execute_flag(state: WorldState, op: FlagOp) -> OperatorResult:
                 success=False, code="not_a_number", data={"flag": op.flag}
             )
         new_value = number + op.add
+    if (op.min is not None and new_value < op.min) or (
+        op.max is not None and new_value > op.max
+    ):
+        return OperatorResult(
+            success=False, code="out_of_range",
+            data={"flag": op.flag, "number": new_value},
+        )
     luck: dict[str, str] = {}
     if op.roll is not None:
         new_value = state.roll(op.roll)
@@ -446,6 +459,13 @@ def bind_roles(
     }
 
 
+def bind_number(data: dict[str, Any], number: int | None) -> dict[str, Any]:
+    """Return *data* with the number the command says, when it keeps it."""
+    if data.get("value") != NUMBER or number is None:
+        return data
+    return {**data, "value": number}
+
+
 def operator_from_dict(data: dict[str, Any]) -> Operator:
     """Convert a plain dict to the corresponding operator dataclass.
 
@@ -480,6 +500,10 @@ def operator_from_dict(data: dict[str, Any]) -> Operator:
             raise ValueError(f"{op_type} 'roll' must be a whole number from 1")
         if {"value", "add"} & set(data):
             raise ValueError(f"{op_type} either rolls or sets a value, not both")
+
+    for limit in {"min", "max"} & set(data):
+        if type(data[limit]) is not int:
+            raise ValueError(f"{op_type} '{limit}' must be a whole number")
 
     kwargs: dict[str, Any] = {
         k: v for k, v in data.items() if k != "type"
