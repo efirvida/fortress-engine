@@ -22,6 +22,7 @@
     first: Beside you on the branch is a small bird's nest.
     fresh: true
     weight: 5
+    max_weight: 20
     readable: false
     wanted: true
     reach_inside: true
@@ -41,6 +42,7 @@
       The egg appears extremely fragile.
     fresh: true
     weight: 5
+    max_weight: 6
     readable: false
     wanted: true
     reach_inside: false
@@ -72,6 +74,7 @@
     here: There is a somewhat ruined egg here.
     fresh: false
     weight: 5
+    max_weight: 6
     readable: false
     wanted: true
     reach_inside: true
@@ -104,6 +107,7 @@
     here: There is a small mailbox here.
     portable: false
     fresh: false
+    max_weight: 10
     readable: false
     wanted: true
     reach_inside: false
@@ -137,6 +141,7 @@
     portable: false
     hidden: true
     fresh: false
+    max_weight: 50
     readable: false
     wanted: false
     reach_inside: true
@@ -153,6 +158,7 @@
     first: A bottle is sitting on the table.
     fresh: true
     weight: 5
+    max_weight: 4
     readable: false
     wanted: true
     reach_inside: true
@@ -185,6 +191,7 @@
     first: On the table is an elongated brown sack, smelling of hot peppers.
     fresh: true
     weight: 9
+    max_weight: 9
     readable: false
     wanted: true
     reach_inside: false
@@ -230,6 +237,7 @@
     portable: false
     hidden: true
     fresh: false
+    max_weight: 10000
     readable: false
     wanted: true
     reach_inside: true
@@ -305,6 +313,7 @@
     portable: false
     hidden: true
     fresh: false
+    max_weight: 40
     readable: false
     wanted: false
     reach_inside: true
@@ -465,6 +474,7 @@
     here: There is a silver chalice, intricately engraved, here.
     fresh: false
     weight: 10
+    max_weight: 5
     readable: false
     wanted: true
     reach_inside: false
@@ -787,6 +797,7 @@
     here: There is an object which looks like a tube of toothpaste here.
     fresh: false
     weight: 5
+    max_weight: 7
     text: "---> Frobozz Magic Gunk Company <---\n\t  All-Purpose Gunk"
     readable: true
     wanted: true
@@ -929,6 +940,7 @@
     portable: false
     hidden: true
     fresh: false
+    max_weight: 30
     readable: false
     wanted: false
     reach_inside: true
@@ -974,6 +986,7 @@
     portable: false
     hidden: true
     fresh: false
+    max_weight: 50
     readable: false
     wanted: false
     reach_inside: true
@@ -1007,6 +1020,7 @@
     here: The solid-gold coffin used for the burial of Ramses II is here.
     fresh: false
     weight: 55
+    max_weight: 35
     readable: false
     wanted: true
     reach_inside: false
@@ -1154,6 +1168,7 @@
     here: At the end of the chain is a basket.
     portable: false
     fresh: false
+    max_weight: 50
     readable: false
     wanted: true
     reach_inside: true
@@ -1225,6 +1240,7 @@
     portable: false
     hidden: true
     fresh: false
+    max_weight: 50
     readable: false
     wanted: true
     reach_inside: false
@@ -1293,6 +1309,7 @@
     here: There is a magic boat here.
     fresh: false
     weight: 20
+    max_weight: 100
     readable: false
     wanted: true
     reach_inside: true
@@ -1336,6 +1353,7 @@
     first: There is a red buoy here (probably a warning).
     fresh: true
     weight: 10
+    max_weight: 20
     readable: false
     wanted: true
     reach_inside: false

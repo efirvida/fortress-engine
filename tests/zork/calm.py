@@ -102,7 +102,7 @@ WALKS = {
         drop painting,d,w,d"""),
     "everything": (1, 1, """
         drop all,take sword and lamp,drop sword and lamp,take all,
-        take all,look,drop all"""),
+        look,drop all"""),
     "the bat": (1, 1, """
         drop rope,e,e,e,echo,u,e,n,n,take screwdriver,s,s,s,sw,s,s,
         s,rub mirror,n,w,read granite wall,take granite wall,examine slide,n,

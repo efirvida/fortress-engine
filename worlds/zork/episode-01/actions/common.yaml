@@ -658,22 +658,39 @@
   output: It's in the bottle. Perhaps you should take that instead.
 - hyper_edge_id: take_100
   name: take_100
-  priority: 0
+  priority: 11
   clique:
     subject: player
     verb: take
-    target: trophy_case
-  output: The trophy case is securely fastened to the wall.
+    target: water
+    context: bottle
+  when:
+  - type: entity_in_room
+    entity: water
+    room: bottle
+  - type: entity_has_component
+    entity: bottle
+    component: uncorked
+    value: true
+  output: The water slips through your fingers.
 - hyper_edge_id: take_101
   name: take_101
   priority: 0
   clique:
     subject: player
     verb: take
+    target: trophy_case
+  output: The trophy case is securely fastened to the wall.
+- hyper_edge_id: take_102
+  name: take_102
+  priority: 0
+  clique:
+    subject: player
+    verb: take
     target: rug
   output: The rug is extremely heavy and cannot be carried.
-- hyper_edge_id: drop_102
-  name: drop_102
+- hyper_edge_id: drop_103
+  name: drop_103
   priority: 0
   clique:
     subject: player
@@ -688,16 +705,16 @@
     entity: '*'
     to_container: '@anchor'
   output: Dropped.
-- hyper_edge_id: drop_103
-  name: drop_103
+- hyper_edge_id: drop_104
+  name: drop_104
   priority: -1
   clique:
     subject: player
     verb: drop
     target: '*'
   output: You don't have the {name}.
-- hyper_edge_id: put_104
-  name: put_104
+- hyper_edge_id: put_105
+  name: put_105
   priority: 0
   clique:
     subject: player
@@ -714,8 +731,9 @@
     entity: '*'
     to_container: '@context'
   output: Done.
-- hyper_edge_id: put_105
-  name: put_105
+  refusal: There's no room.
+- hyper_edge_id: put_106
+  name: put_106
   priority: -2
   clique:
     subject: player
@@ -723,8 +741,8 @@
     target: '*'
     context: '*'
   output: You can't do that.
-- hyper_edge_id: put_106
-  name: put_106
+- hyper_edge_id: put_107
+  name: put_107
   priority: -1
   clique:
     subject: player
@@ -737,8 +755,8 @@
     component: opens
     value: true
   output: The {said_context} isn't open.
-- hyper_edge_id: open_107
-  name: open_107
+- hyper_edge_id: open_108
+  name: open_108
   priority: 3
   clique:
     subject: player
@@ -754,8 +772,8 @@
     component: reach_inside
     value: true
   output: It is already open.
-- hyper_edge_id: open_108
-  name: open_108
+- hyper_edge_id: open_109
+  name: open_109
   priority: 2
   clique:
     subject: player
@@ -775,8 +793,8 @@
     old_value: false
     new_value: true
   output: Opened.
-- hyper_edge_id: open_109
-  name: open_109
+- hyper_edge_id: open_110
+  name: open_110
   priority: 6
   clique:
     subject: player
@@ -805,8 +823,8 @@
     old_value: true
     new_value: false
   output: Opened.
-- hyper_edge_id: open_110
-  name: open_110
+- hyper_edge_id: open_111
+  name: open_111
   priority: 1
   clique:
     subject: player
@@ -824,8 +842,8 @@
     old_value: false
     new_value: true
   output: Opening the {name} reveals {inside:@a}.
-- hyper_edge_id: open_111
-  name: open_111
+- hyper_edge_id: open_112
+  name: open_112
   priority: 5
   clique:
     subject: player
@@ -852,24 +870,24 @@
     old_value: true
     new_value: false
   output: Opening the {name} reveals {inside:@a}.
-- hyper_edge_id: open_112
-  name: open_112
+- hyper_edge_id: open_113
+  name: open_113
   priority: -1
   clique:
     subject: player
     verb: open
     target: '*'
   output: You must tell me how to do that to a {name}.
-- hyper_edge_id: a_113
-  name: a_113
+- hyper_edge_id: a_114
+  name: a_114
   priority: 0
   clique:
     subject: player
     verb: '@a'
     target: '*'
   output: a {name}
-- hyper_edge_id: open_114
-  name: open_114
+- hyper_edge_id: open_115
+  name: open_115
   priority: 2
   clique:
     subject: player
@@ -893,8 +911,8 @@
     old_value: false
     new_value: true
   output: Opening the brown sack reveals a clove of garlic, and a lunch.
-- hyper_edge_id: open_115
-  name: open_115
+- hyper_edge_id: open_116
+  name: open_116
   priority: 6
   clique:
     subject: player
@@ -927,8 +945,8 @@
     old_value: true
     new_value: false
   output: Opening the brown sack reveals a clove of garlic, and a lunch.
-- hyper_edge_id: put_116
-  name: put_116
+- hyper_edge_id: put_117
+  name: put_117
   priority: 3
   clique:
     subject: player
@@ -944,8 +962,8 @@
     component: reach_inside
     value: true
   output: You don't have the {name}.
-- hyper_edge_id: close_117
-  name: close_117
+- hyper_edge_id: close_118
+  name: close_118
   priority: 1
   clique:
     subject: player
@@ -967,8 +985,8 @@
     old_value: true
     new_value: false
   output: Closed.
-- hyper_edge_id: close_118
-  name: close_118
+- hyper_edge_id: close_119
+  name: close_119
   priority: 0
   clique:
     subject: player
@@ -980,40 +998,40 @@
     component: opens
     value: true
   output: It is already closed.
-- hyper_edge_id: close_119
-  name: close_119
+- hyper_edge_id: close_120
+  name: close_120
   priority: -1
   clique:
     subject: player
     verb: close
     target: '*'
   output: You must tell me how to do that to a {name}.
-- hyper_edge_id: read_120
-  name: read_120
+- hyper_edge_id: read_121
+  name: read_121
   priority: 0
   clique:
     subject: player
     verb: read
     target: advertisement
   output: '{text}'
-- hyper_edge_id: examine_121
-  name: examine_121
+- hyper_edge_id: examine_122
+  name: examine_122
   priority: 0
   clique:
     subject: player
     verb: examine
     target: advertisement
   output: '{text}'
-- hyper_edge_id: read_122
-  name: read_122
+- hyper_edge_id: read_123
+  name: read_123
   priority: -1
   clique:
     subject: player
     verb: read
     target: '*'
   output: How does one read a {name}?
-- hyper_edge_id: examine_123
-  name: examine_123
+- hyper_edge_id: examine_124
+  name: examine_124
   priority: -1
   clique:
     subject: player

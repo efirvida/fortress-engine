@@ -1,5 +1,5 @@
-- hyper_edge_id: tick_161
-  name: tick_161
+- hyper_edge_id: tick_162
+  name: tick_162
   priority: 13000
   clique:
     verb: '@tick'
@@ -7,23 +7,6 @@
   - type: FLAG
     flag: danger
     value: 0
-  output: ''
-- hyper_edge_id: tick_162
-  name: tick_162
-  priority: 12000
-  clique:
-    verb: '@tick'
-  when:
-  - type: entity_in_room
-    entity: player
-    room: cellar
-  - type: entity_in_room
-    entity: troll
-    room: troll_room
-  operators:
-  - type: FLAG
-    flag: danger
-    value: 1
   output: ''
 - hyper_edge_id: tick_163
   name: tick_163
@@ -33,7 +16,7 @@
   when:
   - type: entity_in_room
     entity: player
-    room: ew_passage
+    room: cellar
   - type: entity_in_room
     entity: troll
     room: troll_room
@@ -50,7 +33,7 @@
   when:
   - type: entity_in_room
     entity: player
-    room: maze_1
+    room: ew_passage
   - type: entity_in_room
     entity: troll
     room: troll_room
@@ -61,6 +44,23 @@
   output: ''
 - hyper_edge_id: tick_165
   name: tick_165
+  priority: 12000
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_in_room
+    entity: player
+    room: maze_1
+  - type: entity_in_room
+    entity: troll
+    room: troll_room
+  operators:
+  - type: FLAG
+    flag: danger
+    value: 1
+  output: ''
+- hyper_edge_id: tick_166
+  name: tick_166
   priority: 11000
   clique:
     verb: '@tick'
@@ -76,8 +76,8 @@
     flag: danger
     value: 2
   output: ''
-- hyper_edge_id: tick_166
-  name: tick_166
+- hyper_edge_id: tick_167
+  name: tick_167
   priority: 12000
   clique:
     verb: '@tick'
@@ -93,8 +93,8 @@
     flag: danger
     value: 1
   output: ''
-- hyper_edge_id: tick_167
-  name: tick_167
+- hyper_edge_id: tick_168
+  name: tick_168
   priority: 12000
   clique:
     verb: '@tick'
@@ -110,8 +110,8 @@
     flag: danger
     value: 1
   output: ''
-- hyper_edge_id: tick_168
-  name: tick_168
+- hyper_edge_id: tick_169
+  name: tick_169
   priority: 11000
   clique:
     verb: '@tick'
@@ -127,8 +127,8 @@
     flag: danger
     value: 2
   output: ''
-- hyper_edge_id: tick_169
-  name: tick_169
+- hyper_edge_id: tick_170
+  name: tick_170
   priority: 12000
   clique:
     verb: '@tick'
@@ -144,8 +144,8 @@
     flag: danger
     value: 1
   output: ''
-- hyper_edge_id: tick_170
-  name: tick_170
+- hyper_edge_id: tick_171
+  name: tick_171
   priority: 12000
   clique:
     verb: '@tick'
@@ -161,8 +161,8 @@
     flag: danger
     value: 1
   output: ''
-- hyper_edge_id: tick_171
-  name: tick_171
+- hyper_edge_id: tick_172
+  name: tick_172
   priority: 11000
   clique:
     verb: '@tick'
@@ -178,8 +178,8 @@
     flag: danger
     value: 2
   output: ''
-- hyper_edge_id: tick_172
-  name: tick_172
+- hyper_edge_id: tick_173
+  name: tick_173
   priority: 12000
   clique:
     verb: '@tick'
@@ -195,8 +195,8 @@
     flag: danger
     value: 1
   output: ''
-- hyper_edge_id: tick_173
-  name: tick_173
+- hyper_edge_id: tick_174
+  name: tick_174
   priority: 12000
   clique:
     verb: '@tick'
@@ -212,8 +212,8 @@
     flag: danger
     value: 1
   output: ''
-- hyper_edge_id: tick_174
-  name: tick_174
+- hyper_edge_id: tick_175
+  name: tick_175
   priority: 11000
   clique:
     verb: '@tick'
@@ -229,8 +229,8 @@
     flag: danger
     value: 2
   output: ''
-- hyper_edge_id: tick_175
-  name: tick_175
+- hyper_edge_id: tick_176
+  name: tick_176
   priority: 11000
   clique:
     verb: '@tick'
@@ -243,8 +243,8 @@
     flag: danger
     value: 2
   output: ''
-- hyper_edge_id: tick_176
-  name: tick_176
+- hyper_edge_id: tick_177
+  name: tick_177
   priority: 10000
   clique:
     verb: '@tick'
@@ -268,8 +268,8 @@
     flag: glow
     value: 2
   output: Your sword has begun to glow very brightly.
-- hyper_edge_id: tick_177
-  name: tick_177
+- hyper_edge_id: tick_178
+  name: tick_178
   priority: 10000
   clique:
     verb: '@tick'
@@ -293,8 +293,8 @@
     flag: glow
     value: 1
   output: Your sword is glowing with a faint blue glow.
-- hyper_edge_id: tick_178
-  name: tick_178
+- hyper_edge_id: tick_179
+  name: tick_179
   priority: 10000
   clique:
     verb: '@tick'
