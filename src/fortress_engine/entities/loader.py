@@ -469,11 +469,15 @@ def _macro_edge_from_model(m: MacroEdgeYAML) -> MacroEdge:
 # ---------------------------------------------------------------------------
 
 
+# The C loader reads the same several times faster; not every install has it.
+_YAML_LOADER: Any = getattr(yaml, "CSafeLoader", yaml.SafeLoader)
+
+
 def _load_yaml(path: Path) -> Any:
     """Load and parse a single YAML file."""
     try:
         with open(path, "r", encoding="utf-8") as f:
-            return yaml.safe_load(f)
+            return yaml.load(f, Loader=_YAML_LOADER)
     except yaml.YAMLError as exc:
         raise ValueError(f"Invalid YAML in {path}: {exc}") from exc
 
