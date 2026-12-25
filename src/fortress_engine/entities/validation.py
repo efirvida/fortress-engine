@@ -29,6 +29,7 @@ from fortress_engine.engine.graph import (
     RULE_MARK,
     TICK,
     order_conflict,
+    rule_order,
 )
 from fortress_engine.engine.operators import ENTITY_FIELDS, operator_from_dict
 from fortress_engine.entities.entity import Episode
@@ -159,9 +160,11 @@ def _episode_problems(
             frozenset({PLAYER, ANCHOR}),
         )
 
-    seen: dict[tuple[str, str | None], list[HyperEdge]] = {}
+    seen: dict[tuple[Any, ...], list[HyperEdge]] = {}  # only a tie may conflict
     for he in loader.load_hyper_edges(ep.id):
-        rivals = seen.setdefault((he.clique.verb, he.clique.target), [])
+        rivals = seen.setdefault(
+            (he.clique.verb, he.clique.target, rule_order(he)), []
+        )
         for rival in rivals:
             if order_conflict(rival, he):
                 yield (
@@ -172,7 +175,7 @@ def _episode_problems(
                 break
         rivals.append(he)
         yield from _action_problems(he, known)
-    verbs = {verb for verb, _ in seen}
+    verbs = {verb for verb, _, _ in seen}
     for he in loader.load_hyper_edges(ep.id):
         for _, verb, _ in LISTING.findall(f"{he.output}{he.refusal}"):
             if verb not in verbs - {TICK}:
