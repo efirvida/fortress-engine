@@ -217,10 +217,14 @@ class ActionDomain:
         self._macro = tuple(graph.iter_macro_edges())
         # Rooms are whatever the macro graph connects — never found by type.
         self._endpoints = {a for e in self._macro for a in (e.from_anchor, e.to_anchor)}
-        self._hyper = tuple(
+        ordered = [
             e for e in graph.iter_hyper_edges()
             if not e.clique.verb.startswith(RULE_MARK)
-        )
+        ]
+        # What others are told to do is not tried, only owned up to.
+        own = {PLAYER, None, *self._party}
+        self._hyper = tuple(e for e in ordered if e.clique.subject in own)
+        self._orders = tuple(e for e in ordered if e.clique.subject not in own)
         self._by_id = {e.hyper_edge_id: e for e in self._hyper}
         self._held_at_start: dict[str | None, list[str]] = {}
         for eid, entity in runtime.state.entities.items():
@@ -286,6 +290,13 @@ class ActionDomain:
             )
             pre, add = self._effects(edge, spec)
             offer(RAction(spec, frozenset(pre), frozenset(add)))
+        unrenderable += [
+            Rejected(
+                self._spec(e, e.clique.target, e.clique.context, e.clique.instrument),
+                f"it is an order to '{e.clique.subject}'",
+            )
+            for e in self._orders
+        ]
         return CandidateSet(tuple(actions), tuple(unrenderable))
 
     # ------------------------------------------------------------------

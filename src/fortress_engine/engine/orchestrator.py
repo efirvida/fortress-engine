@@ -22,6 +22,7 @@ from fortress_engine.engine.conditions import (
     ANCHOR,
     CONTEXT,
     INSTRUMENT,
+    SUBJECT,
     SUBJECT_ANCHOR,
     TARGET,
     all_hold,
@@ -33,6 +34,7 @@ from fortress_engine.engine.graph import (
     MacroGateResult,
     EACH,
     LISTING,
+    PASSAGE,
     RULE_MARK,
     TICK,
 )
@@ -425,12 +427,18 @@ class TurnOrchestrator:
         if anchor_id is None:  # pragma: no cover
             anchor_id = ""
 
+        # Passages open and are crossed for who gives the order.  Whoever else
+        # is told to has rules for it (E10).
+        own = parsed.subject in (None, protagonist_id) and all(
+            problem.role != "subject" for problem in parsed.problems
+        )
+
         # The answer to a closed passage is spoken text or, when the player
         # says "open X with Y", whatever Y is.
         said = parsed.text
         if said is None:
             said = parsed.words.get("instrument", parsed.instrument)
-        if parsed.verb in self._opening_verbs():
+        if own and parsed.verb in self._opening_verbs():
             if said is not None:
                 self._emit(
                     TEXT_SPOKEN,
@@ -443,7 +451,9 @@ class TurnOrchestrator:
 
         # Check for movement: a movement verb whose target matches a
         # passage name.
-        movement_edge = self._resolve_movement(parsed, anchor_id)
+        movement_edge = (
+            self._resolve_movement(parsed, anchor_id) if own else None
+        )
         if movement_edge is not None:
             # _handle_movement closes the turn itself on every path.
             self._handle_movement(
@@ -491,7 +501,9 @@ class TurnOrchestrator:
                 parsed.others
             ) else [parsed]
         state = self._state
-        hero = state.get_entity(state.active_protagonist_id)
+        if any(p.role == "subject" for p in parsed.problems):
+            return [parsed]
+        hero = state.get_entity(parsed.subject or state.active_protagonist_id)
         choosing = EACH + parsed.verb
         rules = self._graph.get_hyper_edges_for_verb(choosing)
         reach = [
@@ -500,7 +512,9 @@ class TurnOrchestrator:
                 *state.seen_around(hero.spatial_anchor or ""),
                 *state.within_reach(hero.entity_id),
             )
-            if rules and thing.entity_id not in state.player_controlled_entities
+            if rules and thing.entity_id not in (
+                *state.player_controlled_entities, *parsed.spared
+            )
         ]
         reach.sort(key=lambda thing: (
             -state.arrivals.index(thing) if thing in state.arrivals else 1
@@ -588,6 +602,9 @@ class TurnOrchestrator:
             refusal=selected.refusal and self._resolve_output(
                 selected.refusal, resolved_target, parsed
             ),
+            subject_id=parsed.subject,
+            passage_to=self._way_named(selected, parsed),
+            spared=parsed.spared,
         )
 
         # 10. Emit action_output if the edge has output text.  A failed action
@@ -623,6 +640,20 @@ class TurnOrchestrator:
     # Private: validation
     # ------------------------------------------------------------------
 
+    def _way_named(
+        self, selected: HyperEdge, parsed: ParsedCommand
+    ) -> str | None:
+        """Return where the passage *parsed* names leads, if it lets through."""
+        if selected.clique.target != PASSAGE:
+            return None
+        who = parsed.subject or self._state.active_protagonist_id
+        edge = self._graph.named_passage(
+            parsed, self._state.get_entity(who).spatial_anchor, self._state
+        )
+        assert edge is not None  # the rule was chosen because it names one
+        gate = self._graph.validate_macro_edge(edge, self._state)
+        return edge.to_anchor if gate.is_valid else None
+
     def _validate_clique(
         self, hyper_edge: HyperEdge, parsed: ParsedCommand, state: WorldState
     ) -> bool:
@@ -642,6 +673,9 @@ class TurnOrchestrator:
         instrument_id: str | None = None,
         report: bool = True,
         refusal: str | None = None,
+        subject_id: str | None = None,
+        passage_to: str | None = None,
+        spared: tuple[str, ...] = (),
     ) -> list[str] | None:
         """Execute a list of operator dicts, all or nothing.
 
@@ -654,19 +688,26 @@ class TurnOrchestrator:
         A wildcard operator (``entity: "*"``) is bound to *resolved_target_id*
         so a generic edge (e.g. ``dejar <item>``) acts on the specific entity
         the player named; ``@target``, ``@context`` and ``@instrument`` stand
-        for the things the command names, in any field that holds an entity.
+        for the things the command names, in any field that holds an entity;
+        ``@subject`` for who acts and ``@passage`` for *passage_to*, where
+        the passage it names leads.  Everything leaves out what is *spared*.
         """
         named = {
             TARGET: resolved_target_id,
             CONTEXT: context_id,
             INSTRUMENT: instrument_id,
+            SUBJECT: subject_id,
+            PASSAGE: passage_to,
         }
         bound_ops: list[dict[str, object]] = []
         nothing_to_move = False
         for declared in operators:
             op = bind_roles(declared, named)
             if op.get("entity") == EVERYTHING:
-                expanded = self._expand_everything(op, protagonist_id)
+                expanded = [
+                    one for one in self._expand_everything(op, protagonist_id)
+                    if one["entity"] not in spared
+                ]
                 nothing_to_move = nothing_to_move or not expanded
                 bound_ops.extend(expanded)
             else:
@@ -768,8 +809,8 @@ class TurnOrchestrator:
         anchor (the room the player is standing in), so ``{description}``
         describes the room.  A target that names a passage resolves
         ``{name}`` and ``{description}`` against it.  ``{said_target}`` is
-        the target as the player said it, like ``{said_instrument}`` and
-        ``{said_context}``, and ``{said}`` the whole order, ``{last_word}`` its
+        the target as the player said it, like ``{said_instrument}``,
+        ``{said_context}`` and ``{said_subject}``, and ``{said}`` the whole order, ``{last_word}`` its
         last word; ``{contents}`` and ``{contents_lines}`` list what
         is in sight, and ``{inside}`` what the target holds; ``{contents:@verb}``,
         ``{inside:@verb}`` and ``{carried:@verb}``, what the protagonist
@@ -845,7 +886,7 @@ class TurnOrchestrator:
         )
         values["said"] = self._said
         values["last_word"] = self._said.rpartition(" ")[2]
-        for role in ("target", "instrument", "context"):
+        for role in ("subject", "target", "instrument", "context"):
             values[f"said_{role}"] = (
                 parsed.words.get(role) or getattr(parsed, role) or ""
             )

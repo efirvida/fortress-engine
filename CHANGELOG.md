@@ -3,6 +3,8 @@
 ## Unreleased
 
 - New world: `worlds/zork`, the whole of Zork I, playable and winnable.
+- `except_words`: «take all but the lamp».
+- Orders to others: with `address_marks` and `address_verbs`, «robot, go east» is answered by the rules of the robot (`subject`), and `TELEPORT` accepts `@passage` as a destination.
 - Operators accept `@target`, `@context` and `@instrument`, the things the command
   names, in any field that holds an entity; conditions accept `@instrument` too.
 - In `@tick` rules, operators accept `@subject_anchor`: the place where whoever acts is.
