@@ -1,0 +1,1421 @@
+- entity_id: west_of_house
+  type: room
+  name: West of House
+  components:
+    description: ''
+    has_white_house: true
+    has_board: true
+    has_forest: true
+    seen: true
+    visited: true
+    dim: false
+    dull: true
+  spatial_anchor: null
+- entity_id: north_of_house
+  type: room
+  name: North of House
+  components:
+    description: You are facing the north side of a white house. There is no door here, and all the windows
+      are boarded up. To the north a narrow path winds through the trees.
+    has_boarded_window: true
+    has_board: true
+    has_white_house: true
+    has_forest: true
+    seen: false
+    visited: false
+    dim: false
+    dull: true
+  spatial_anchor: null
+- entity_id: south_of_house
+  type: room
+  name: South of House
+  components:
+    description: You are facing the south side of a white house. There is no door here, and all the windows
+      are boarded.
+    has_boarded_window: true
+    has_board: true
+    has_white_house: true
+    has_forest: true
+    seen: false
+    visited: false
+    dim: false
+    dull: true
+  spatial_anchor: null
+- entity_id: east_of_house
+  type: room
+  name: Behind House
+  components:
+    description: ''
+    has_white_house: true
+    has_kitchen_window: true
+    has_forest: true
+    seen: false
+    visited: false
+    dim: false
+    dull: true
+  spatial_anchor: null
+- entity_id: forest_1
+  type: room
+  name: Forest
+  components:
+    description: This is a forest, with trees in all directions. To the east, there appears to be sunlight.
+    has_tree: true
+    has_songbird: true
+    has_white_house: true
+    has_forest: true
+    seen: false
+    visited: false
+    dim: false
+    dull: true
+  spatial_anchor: null
+- entity_id: forest_2
+  type: room
+  name: Forest
+  components:
+    description: This is a dimly lit forest, with large trees all around.
+    has_tree: true
+    has_songbird: true
+    has_white_house: true
+    has_forest: true
+    seen: false
+    visited: false
+    dim: false
+    dull: true
+  spatial_anchor: null
+- entity_id: forest_3
+  type: room
+  name: Forest
+  components:
+    description: This is a dimly lit forest, with large trees all around.
+    has_tree: true
+    has_songbird: true
+    has_white_house: true
+    has_forest: true
+    seen: false
+    visited: false
+    dim: false
+    dull: true
+  spatial_anchor: null
+- entity_id: mountains
+  type: room
+  name: Forest
+  components:
+    description: The forest thins out, revealing impassable mountains.
+    has_tree: true
+    has_white_house: true
+    seen: false
+    visited: false
+    dim: false
+    dull: true
+  spatial_anchor: null
+- entity_id: path
+  type: room
+  name: Forest Path
+  components:
+    description: This is a path winding through a dimly lit forest. The path heads north-south here. One
+      particularly large tree with some low branches stands at the edge of the path.
+    has_tree: true
+    has_songbird: true
+    has_white_house: true
+    has_forest: true
+    seen: false
+    visited: false
+    dim: false
+    dull: true
+  spatial_anchor: null
+- entity_id: up_a_tree
+  type: room
+  name: Up a Tree
+  components:
+    description: You are about 10 feet above the ground nestled among some large branches. The nearest
+      branch above you is above your reach.
+    has_tree: true
+    has_forest: true
+    has_songbird: true
+    has_white_house: true
+    seen: false
+    visited: false
+    dim: false
+    dull: true
+  spatial_anchor: null
+- entity_id: grating_clearing
+  type: room
+  name: Clearing
+  components:
+    description: ''
+    has_white_house: true
+    seen: false
+    visited: false
+    dim: false
+    dull: true
+  spatial_anchor: null
+- entity_id: clearing
+  type: room
+  name: Clearing
+  components:
+    description: You are in a small clearing in a well marked forest path that extends to the east and
+      west.
+    has_tree: true
+    has_songbird: true
+    has_white_house: true
+    has_forest: true
+    seen: false
+    visited: false
+    dim: false
+    dull: true
+  spatial_anchor: null
+- entity_id: canyon_view
+  type: room
+  name: Canyon View
+  components:
+    description: You are at the top of the Great Canyon on its west wall. From here there is a marvelous
+      view of the canyon and parts of the Frigid River upstream. Across the canyon, the walls of the White
+      Cliffs join the mighty ramparts of the Flathead Mountains to the east. Following the Canyon upstream
+      to the north, Aragain Falls may be seen, complete with rainbow. The mighty Frigid River flows out
+      from a great dark cavern. To the west and south can be seen an immense forest, stretching for miles
+      around. A path leads northwest. It is possible to climb down into the canyon from here.
+    has_climbable_cliff: true
+    has_river: true
+    has_rainbow: true
+    seen: false
+    visited: false
+    dim: false
+    dull: true
+  spatial_anchor: null
+- entity_id: cliff_middle
+  type: room
+  name: Rocky Ledge
+  components:
+    description: You are on a ledge about halfway up the wall of the river canyon. You can see from here
+      that the main flow from Aragain Falls twists along a passage which it is impossible for you to enter.
+      Below you is the canyon bottom. Above you is more cliff, which appears climbable.
+    has_climbable_cliff: true
+    has_river: true
+    seen: false
+    visited: false
+    dim: false
+    dull: true
+  spatial_anchor: null
+- entity_id: canyon_bottom
+  type: room
+  name: Canyon Bottom
+  components:
+    description: You are beneath the walls of the river canyon which may be climbable here. The lesser
+      part of the runoff of Aragain Falls flows by below. To the north is a narrow path.
+    has_global_water: true
+    has_climbable_cliff: true
+    has_river: true
+    seen: false
+    visited: false
+    dim: false
+    dull: true
+  spatial_anchor: null
+- entity_id: kitchen
+  type: room
+  name: Kitchen
+  components:
+    description: ''
+    has_kitchen_window: true
+    has_chimney: true
+    has_stairs: true
+    seen: false
+    visited: false
+    dim: false
+    dull: true
+  spatial_anchor: null
+- entity_id: attic
+  type: room
+  name: Attic
+  components:
+    description: This is the attic. The only exit is a stairway leading down.
+    has_stairs: true
+    seen: false
+    dark: true
+    visited: false
+    dim: true
+    dull: true
+  spatial_anchor: null
+- entity_id: living_room
+  type: room
+  name: Living Room
+  components:
+    description: ''
+    has_stairs: true
+    seen: false
+    visited: false
+    dim: false
+    dull: true
+  spatial_anchor: null
+- entity_id: cellar
+  type: room
+  name: Cellar
+  components:
+    description: You are in a dark and damp cellar with a narrow passageway leading north, and a crawlway
+      to the south. On the west is the bottom of a steep metal ramp which is unclimbable.
+    has_slide: true
+    has_stairs: true
+    seen: false
+    dark: true
+    visited: false
+    dim: true
+    dull: true
+  spatial_anchor: null
+- entity_id: troll_room
+  type: room
+  name: The Troll Room
+  components:
+    description: This is a small room with passages to the east and south and a forbidding hole leading
+      west. Bloodstains and deep scratches (perhaps made by an axe) mar the walls.
+    seen: false
+    dark: true
+    visited: false
+    dim: true
+    dull: true
+  spatial_anchor: null
+- entity_id: east_of_chasm
+  type: room
+  name: East of Chasm
+  components:
+    description: You are on the east edge of a chasm, the bottom of which cannot be seen. A narrow passage
+      goes north, and the path you are on continues to the east.
+    has_chasm: true
+    seen: false
+    dark: true
+    visited: false
+    dim: true
+    dull: true
+  spatial_anchor: null
+- entity_id: ew_passage
+  type: room
+  name: East-West Passage
+  components:
+    description: This is a narrow east-west passageway. There is a narrow stairway leading down at the
+      north end of the room.
+    has_stairs: true
+    seen: false
+    dark: true
+    visited: false
+    dim: true
+    dull: true
+  spatial_anchor: null
+- entity_id: maze_1
+  type: room
+  name: Maze
+  components:
+    description: This is part of a maze of twisty little passages, all alike.
+    seen: true
+    maze: true
+    dark: true
+    visited: false
+    dim: true
+    dull: false
+  spatial_anchor: null
+- entity_id: maze_2
+  type: room
+  name: Maze
+  components:
+    description: This is part of a maze of twisty little passages, all alike.
+    seen: true
+    maze: true
+    dark: true
+    visited: false
+    dim: true
+    dull: false
+  spatial_anchor: null
+- entity_id: maze_3
+  type: room
+  name: Maze
+  components:
+    description: This is part of a maze of twisty little passages, all alike.
+    seen: true
+    maze: true
+    dark: true
+    visited: false
+    dim: true
+    dull: false
+  spatial_anchor: null
+- entity_id: maze_4
+  type: room
+  name: Maze
+  components:
+    description: This is part of a maze of twisty little passages, all alike.
+    seen: true
+    maze: true
+    dark: true
+    visited: false
+    dim: true
+    dull: false
+  spatial_anchor: null
+- entity_id: maze_5
+  type: room
+  name: Maze
+  components:
+    description: This is part of a maze of twisty little passages, all alike. A skeleton, probably the
+      remains of a luckless adventurer, lies here.
+    seen: true
+    maze: true
+    dark: true
+    visited: false
+    dim: true
+    dull: false
+  spatial_anchor: null
+- entity_id: maze_6
+  type: room
+  name: Maze
+  components:
+    description: This is part of a maze of twisty little passages, all alike.
+    seen: true
+    maze: true
+    dark: true
+    visited: false
+    dim: true
+    dull: false
+  spatial_anchor: null
+- entity_id: maze_7
+  type: room
+  name: Maze
+  components:
+    description: This is part of a maze of twisty little passages, all alike.
+    seen: true
+    maze: true
+    dark: true
+    visited: false
+    dim: true
+    dull: false
+  spatial_anchor: null
+- entity_id: maze_8
+  type: room
+  name: Maze
+  components:
+    description: This is part of a maze of twisty little passages, all alike.
+    seen: true
+    maze: true
+    dark: true
+    visited: false
+    dim: true
+    dull: false
+  spatial_anchor: null
+- entity_id: maze_9
+  type: room
+  name: Maze
+  components:
+    description: This is part of a maze of twisty little passages, all alike.
+    seen: true
+    maze: true
+    dark: true
+    visited: false
+    dim: true
+    dull: false
+  spatial_anchor: null
+- entity_id: maze_10
+  type: room
+  name: Maze
+  components:
+    description: This is part of a maze of twisty little passages, all alike.
+    seen: true
+    maze: true
+    dark: true
+    visited: false
+    dim: true
+    dull: false
+  spatial_anchor: null
+- entity_id: maze_11
+  type: room
+  name: Maze
+  components:
+    description: This is part of a maze of twisty little passages, all alike.
+    seen: true
+    maze: true
+    dark: true
+    visited: false
+    dim: true
+    dull: false
+  spatial_anchor: null
+- entity_id: maze_12
+  type: room
+  name: Maze
+  components:
+    description: This is part of a maze of twisty little passages, all alike.
+    seen: true
+    maze: true
+    dark: true
+    visited: false
+    dim: true
+    dull: false
+  spatial_anchor: null
+- entity_id: maze_13
+  type: room
+  name: Maze
+  components:
+    description: This is part of a maze of twisty little passages, all alike.
+    seen: true
+    maze: true
+    dark: true
+    visited: false
+    dim: true
+    dull: false
+  spatial_anchor: null
+- entity_id: maze_14
+  type: room
+  name: Maze
+  components:
+    description: This is part of a maze of twisty little passages, all alike.
+    seen: true
+    maze: true
+    dark: true
+    visited: false
+    dim: true
+    dull: false
+  spatial_anchor: null
+- entity_id: maze_15
+  type: room
+  name: Maze
+  components:
+    description: This is part of a maze of twisty little passages, all alike.
+    seen: true
+    maze: true
+    dark: true
+    visited: false
+    dim: true
+    dull: false
+  spatial_anchor: null
+- entity_id: dead_end_1
+  type: room
+  name: Dead End
+  components:
+    description: You have come to a dead end in the maze.
+    seen: true
+    maze: true
+    dark: true
+    visited: false
+    dim: true
+    dull: false
+  spatial_anchor: null
+- entity_id: dead_end_2
+  type: room
+  name: Dead End
+  components:
+    description: You have come to a dead end in the maze.
+    seen: true
+    maze: true
+    dark: true
+    visited: false
+    dim: true
+    dull: false
+  spatial_anchor: null
+- entity_id: dead_end_3
+  type: room
+  name: Dead End
+  components:
+    description: You have come to a dead end in the maze.
+    seen: true
+    maze: true
+    dark: true
+    visited: false
+    dim: true
+    dull: false
+  spatial_anchor: null
+- entity_id: dead_end_4
+  type: room
+  name: Dead End
+  components:
+    description: You have come to a dead end in the maze.
+    seen: true
+    maze: true
+    dark: true
+    visited: false
+    dim: true
+    dull: false
+  spatial_anchor: null
+- entity_id: grating_room
+  type: room
+  name: Grating Room
+  components:
+    description: ''
+    seen: false
+    dark: true
+    visited: false
+    dim: true
+    dull: true
+  spatial_anchor: null
+- entity_id: cyclops_room
+  type: room
+  name: Cyclops Room
+  components:
+    description: ''
+    has_stairs: true
+    seen: false
+    dark: true
+    visited: false
+    dim: true
+    dull: true
+  spatial_anchor: null
+- entity_id: strange_passage
+  type: room
+  name: Strange Passage
+  components:
+    description: This is a long passage. To the west is one entrance. On the east there is an old wooden
+      door, with a large opening in it (about cyclops sized).
+    seen: false
+    dark: true
+    visited: false
+    dim: true
+    dull: true
+  spatial_anchor: null
+- entity_id: treasure_room
+  type: room
+  name: Treasure Room
+  components:
+    description: This is a large room, whose east wall is solid granite. A number of discarded bags, which
+      crumble at your touch, are scattered about on the floor. There is an exit down a staircase.
+    has_stairs: true
+    has_granite_wall: true
+    seen: false
+    dark: true
+    visited: false
+    dim: true
+    dull: true
+  spatial_anchor: null
+- entity_id: land_of_living_dead
+  type: room
+  name: Land of the Dead
+  components:
+    description: You have entered the Land of the Living Dead. Thousands of lost souls can be heard weeping
+      and moaning. In the corner are stacked the remains of dozens of previous adventurers less fortunate
+      than yourself. A passage exits to the north.
+    has_bodies: true
+    seen: false
+    visited: false
+    dim: false
+    dull: true
+  spatial_anchor: null
+- entity_id: gallery
+  type: room
+  name: Gallery
+  components:
+    description: This is an art gallery. Most of the paintings have been stolen by vandals with exceptional
+      taste. The vandals left through either the north or west exits.
+    seen: false
+    visited: false
+    dim: false
+    dull: true
+  spatial_anchor: null
+- entity_id: studio
+  type: room
+  name: Studio
+  components:
+    description: This appears to have been an artist's studio. The walls and floors are splattered with
+      paints of 69 different colors. Strangely enough, nothing of value is hanging here. At the south
+      end of the room is an open door (also covered with paint). A dark and narrow chimney leads up from
+      a fireplace; although you might be able to get up it, it seems unlikely you could get back down.
+    has_chimney: true
+    has_paint: true
+    seen: false
+    dark: true
+    visited: false
+    dim: true
+    dull: true
+  spatial_anchor: null
+- entity_id: round_room
+  type: room
+  name: Round Room
+  components:
+    description: This is a circular stone room with passages in all directions. Several of them have unfortunately
+      been blocked by cave-ins.
+    seen: false
+    dark: true
+    visited: false
+    dim: true
+    dull: true
+  spatial_anchor: null
+- entity_id: deep_canyon
+  type: room
+  name: Deep Canyon
+  components:
+    description: ''
+    has_stairs: true
+    seen: false
+    dark: true
+    visited: false
+    dim: true
+    dull: true
+  spatial_anchor: null
+- entity_id: damp_cave
+  type: room
+  name: Damp Cave
+  components:
+    description: This cave has exits to the west and east, and narrows to a crack toward the south. The
+      earth is particularly damp here.
+    has_crack: true
+    seen: false
+    dark: true
+    visited: false
+    dim: true
+    dull: true
+  spatial_anchor: null
+- entity_id: loud_room
+  type: room
+  name: Loud Room
+  components:
+    description: ''
+    has_stairs: true
+    seen: false
+    dark: true
+    visited: false
+    dim: true
+    dull: true
+  spatial_anchor: null
+- entity_id: ns_passage
+  type: room
+  name: North-South Passage
+  components:
+    description: This is a high north-south passage, which forks to the northeast.
+    seen: false
+    dark: true
+    visited: false
+    dim: true
+    dull: true
+  spatial_anchor: null
+- entity_id: chasm_room
+  type: room
+  name: Chasm
+  components:
+    description: A chasm runs southwest to northeast and the path follows it. You are on the south side
+      of the chasm, where a crack opens into a passage.
+    has_crack: true
+    has_stairs: true
+    has_chasm: true
+    seen: false
+    dark: true
+    visited: false
+    dim: true
+    dull: true
+  spatial_anchor: null
+- entity_id: dome_room
+  type: room
+  name: Dome Room
+  components:
+    description: ''
+    seen: false
+    dark: true
+    visited: false
+    dim: true
+    dull: true
+  spatial_anchor: null
+- entity_id: torch_room
+  type: room
+  name: Torch Room
+  components:
+    description: ''
+    has_stairs: true
+    seen: false
+    dark: true
+    visited: false
+    dim: true
+    dull: true
+  spatial_anchor: null
+- entity_id: north_temple
+  type: room
+  name: Temple
+  components:
+    description: This is the north end of a large temple. On the east wall is an ancient inscription,
+      probably a prayer in a long-forgotten language. Below the prayer is a staircase leading down. The
+      west wall is solid granite. The exit to the north end of the room is through huge marble pillars.
+    has_stairs: true
+    has_granite_wall: true
+    seen: false
+    visited: false
+    dim: false
+    dull: true
+  spatial_anchor: null
+- entity_id: south_temple
+  type: room
+  name: Altar
+  components:
+    description: This is the south end of a large temple. In front of you is what appears to be an altar.
+      In one corner is a small hole in the floor which leads into darkness. You probably could not get
+      back up it.
+    seen: false
+    visited: false
+    dim: false
+    dull: true
+  spatial_anchor: null
+- entity_id: egypt_room
+  type: room
+  name: Egyptian Room
+  components:
+    description: This is a room which looks like an Egyptian tomb. There is an ascending staircase to
+      the west.
+    has_stairs: true
+    seen: false
+    dark: true
+    visited: false
+    dim: true
+    dull: true
+  spatial_anchor: null
+- entity_id: mirror_room_1
+  type: room
+  name: Mirror Room
+  components:
+    description: ''
+    seen: false
+    dark: true
+    visited: false
+    dim: true
+    dull: true
+  spatial_anchor: null
+- entity_id: mirror_room_2
+  type: room
+  name: Mirror Room
+  components:
+    description: ''
+    seen: false
+    visited: false
+    dim: false
+    dull: true
+  spatial_anchor: null
+- entity_id: small_cave
+  type: room
+  name: Cave
+  components:
+    description: This is a tiny cave with entrances west and north, and a staircase leading down.
+    has_stairs: true
+    seen: false
+    dark: true
+    visited: false
+    dim: true
+    dull: true
+  spatial_anchor: null
+- entity_id: tiny_cave
+  type: room
+  name: Cave
+  components:
+    description: This is a tiny cave with entrances west and north, and a dark, forbidding staircase leading
+      down.
+    has_stairs: true
+    seen: false
+    dark: true
+    visited: false
+    dim: true
+    dull: true
+  spatial_anchor: null
+- entity_id: cold_passage
+  type: room
+  name: Cold Passage
+  components:
+    description: This is a cold and damp corridor where a long east-west passageway turns into a southward
+      path.
+    seen: false
+    dark: true
+    visited: false
+    dim: true
+    dull: true
+  spatial_anchor: null
+- entity_id: narrow_passage
+  type: room
+  name: Narrow Passage
+  components:
+    description: This is a long and narrow corridor where a long north-south passageway briefly narrows
+      even further.
+    seen: false
+    dark: true
+    visited: false
+    dim: true
+    dull: true
+  spatial_anchor: null
+- entity_id: winding_passage
+  type: room
+  name: Winding Passage
+  components:
+    description: This is a winding passage. It seems that there are only exits on the east and north.
+    seen: false
+    dark: true
+    visited: false
+    dim: true
+    dull: true
+  spatial_anchor: null
+- entity_id: twisting_passage
+  type: room
+  name: Twisting Passage
+  components:
+    description: This is a winding passage. It seems that there are only exits on the east and north.
+    seen: false
+    dark: true
+    visited: false
+    dim: true
+    dull: true
+  spatial_anchor: null
+- entity_id: atlantis_room
+  type: room
+  name: Atlantis Room
+  components:
+    description: This is an ancient room, long under water. There is an exit to the south and a staircase
+      leading up.
+    has_stairs: true
+    seen: false
+    dark: true
+    visited: false
+    dim: true
+    dull: true
+  spatial_anchor: null
+- entity_id: entrance_to_hades
+  type: room
+  name: Entrance to Hades
+  components:
+    description: ''
+    has_bodies: true
+    has_gate: true
+    seen: false
+    visited: false
+    dim: false
+    dull: true
+  spatial_anchor: null
+- entity_id: engravings_cave
+  type: room
+  name: Engravings Cave
+  components:
+    description: You have entered a low cave with passages leading northwest and east.
+    seen: false
+    dark: true
+    visited: false
+    dim: true
+    dull: true
+  spatial_anchor: null
+- entity_id: reservoir_south
+  type: room
+  name: Reservoir South
+  components:
+    description: ''
+    has_global_water: true
+    has_lake: true
+    has_chasm: true
+    seen: false
+    dark: true
+    visited: false
+    dim: true
+    dull: true
+  spatial_anchor: null
+- entity_id: reservoir
+  type: room
+  name: Reservoir
+  components:
+    description: ''
+    has_global_water: true
+    has_stream: true
+    seen: false
+    dark: true
+    visited: false
+    dim: true
+    dull: true
+  spatial_anchor: null
+- entity_id: reservoir_north
+  type: room
+  name: Reservoir North
+  components:
+    description: ''
+    has_global_water: true
+    has_stairs: true
+    has_lake: true
+    seen: false
+    dark: true
+    visited: false
+    dim: true
+    dull: true
+  spatial_anchor: null
+- entity_id: stream_view
+  type: room
+  name: Stream View
+  components:
+    description: You are standing on a path beside a gently flowing stream. The path follows the stream,
+      which flows from west to east.
+    has_global_water: true
+    has_stream: true
+    seen: false
+    dark: true
+    visited: false
+    dim: true
+    dull: true
+  spatial_anchor: null
+- entity_id: in_stream
+  type: room
+  name: Stream
+  components:
+    description: You are on the gently flowing stream. The upstream route is too narrow to navigate, and
+      the downstream route is invisible due to twisting walls. There is a narrow beach to land on.
+    has_global_water: true
+    has_stream: true
+    seen: false
+    dark: true
+    visited: false
+    dim: true
+    dull: true
+  spatial_anchor: null
+- entity_id: dam_room
+  type: room
+  name: Dam
+  components:
+    description: ''
+    has_global_water: true
+    seen: false
+    visited: false
+    dim: false
+    dull: true
+  spatial_anchor: null
+- entity_id: dam_lobby
+  type: room
+  name: Dam Lobby
+  components:
+    description: This room appears to have been the waiting room for groups touring the dam. There are
+      open doorways here to the north and east marked "Private", and there is a path leading south over
+      the top of the dam.
+    seen: false
+    visited: false
+    dim: false
+    dull: true
+  spatial_anchor: null
+- entity_id: maintenance_room
+  type: room
+  name: Maintenance Room
+  components:
+    description: 'This is what appears to have been the maintenance room for Flood Control Dam #3. Apparently,
+      this room has been ransacked recently, for most of the valuable equipment is gone. On the wall in
+      front of you is a group of buttons colored blue, yellow, brown, and red. There are doorways to the
+      west and south.'
+    seen: false
+    dark: true
+    visited: false
+    dim: true
+    dull: true
+  spatial_anchor: null
+- entity_id: dam_base
+  type: room
+  name: Dam Base
+  components:
+    description: 'You are at the base of Flood Control Dam #3, which looms above you and to the north.
+      The river Frigid is flowing by here. Along the river are the White Cliffs which seem to form giant
+      walls stretching from north to south along the shores of the river as it winds its way downstream.'
+    has_global_water: true
+    has_river: true
+    seen: false
+    visited: false
+    dim: false
+    dull: true
+  spatial_anchor: null
+- entity_id: mine_entrance
+  type: room
+  name: Mine Entrance
+  components:
+    description: You are standing at the entrance of what might have been a coal mine. The shaft enters
+      the west wall, and there is another exit on the south end of the room.
+    seen: false
+    dark: true
+    visited: false
+    dim: true
+    dull: true
+  spatial_anchor: null
+- entity_id: squeeky_room
+  type: room
+  name: Squeaky Room
+  components:
+    description: You are in a small room. Strange squeaky sounds may be heard coming from the passage
+      at the north end. You may also escape to the east.
+    seen: false
+    dark: true
+    visited: false
+    dim: true
+    dull: true
+  spatial_anchor: null
+- entity_id: bat_room
+  type: room
+  name: Bat Room
+  components:
+    description: You are in a small room which has doors only to the east and south.
+    seen: false
+    dark: true
+    visited: false
+    dim: true
+    dull: true
+  spatial_anchor: null
+- entity_id: shaft_room
+  type: room
+  name: Shaft Room
+  components:
+    description: This is a large room, in the middle of which is a small shaft descending through the
+      floor into darkness below. To the west and the north are exits from this room. Constructed over
+      the top of the shaft is a metal framework to which a heavy iron chain is attached.
+    has_chain: true
+    seen: false
+    dark: true
+    visited: false
+    dim: true
+    dull: true
+  spatial_anchor: null
+- entity_id: smelly_room
+  type: room
+  name: Smelly Room
+  components:
+    description: This is a small nondescript room. However, from the direction of a small descending staircase
+      a foul odor can be detected. To the south is a narrow tunnel.
+    has_stairs: true
+    has_gas: true
+    seen: false
+    dark: true
+    visited: false
+    dim: true
+    dull: true
+  spatial_anchor: null
+- entity_id: gas_room
+  type: room
+  name: Gas Room
+  components:
+    description: This is a small room which smells strongly of coal gas. There is a short climb up some
+      stairs and a narrow tunnel leading east.
+    has_stairs: true
+    has_gas: true
+    seen: false
+    dark: true
+    visited: false
+    dim: true
+    dull: true
+  spatial_anchor: null
+- entity_id: ladder_top
+  type: room
+  name: Ladder Top
+  components:
+    description: This is a very small room. In the corner is a rickety wooden ladder, leading downward.
+      It might be safe to descend. There is also a staircase leading upward.
+    has_ladder: true
+    has_stairs: true
+    seen: false
+    dark: true
+    visited: false
+    dim: true
+    dull: true
+  spatial_anchor: null
+- entity_id: ladder_bottom
+  type: room
+  name: Ladder Bottom
+  components:
+    description: This is a rather wide room. On one side is the bottom of a narrow wooden ladder. To the
+      west and the south are passages leaving the room.
+    has_ladder: true
+    seen: false
+    dark: true
+    visited: false
+    dim: true
+    dull: true
+  spatial_anchor: null
+- entity_id: dead_end_5
+  type: room
+  name: Dead End
+  components:
+    description: You have come to a dead end in the mine.
+    seen: false
+    dark: true
+    visited: false
+    dim: true
+    dull: true
+  spatial_anchor: null
+- entity_id: timber_room
+  type: room
+  name: Timber Room
+  components:
+    description: This is a long and narrow passage, which is cluttered with broken timbers. A wide passage
+      comes from the east and turns at the west end of the room into a very narrow passageway. From the
+      west comes a strong draft.
+    seen: false
+    dark: true
+    visited: false
+    dim: true
+    dull: true
+  spatial_anchor: null
+- entity_id: lower_shaft
+  type: room
+  name: Drafty Room
+  components:
+    description: This is a small drafty room in which is the bottom of a long shaft. To the south is a
+      passageway and to the east a very narrow passage. In the shaft can be seen a heavy iron chain.
+    has_chain: true
+    seen: false
+    dark: true
+    visited: false
+    dim: true
+    dull: true
+  spatial_anchor: null
+- entity_id: machine_room
+  type: room
+  name: Machine Room
+  components:
+    description: ''
+    seen: false
+    dark: true
+    visited: false
+    dim: true
+    dull: true
+  spatial_anchor: null
+- entity_id: mine_1
+  type: room
+  name: Coal Mine
+  components:
+    description: This is a nondescript part of a coal mine.
+    seen: false
+    dark: true
+    visited: false
+    dim: true
+    dull: true
+  spatial_anchor: null
+- entity_id: mine_2
+  type: room
+  name: Coal Mine
+  components:
+    description: This is a nondescript part of a coal mine.
+    seen: false
+    dark: true
+    visited: false
+    dim: true
+    dull: true
+  spatial_anchor: null
+- entity_id: mine_3
+  type: room
+  name: Coal Mine
+  components:
+    description: This is a nondescript part of a coal mine.
+    seen: false
+    dark: true
+    visited: false
+    dim: true
+    dull: true
+  spatial_anchor: null
+- entity_id: mine_4
+  type: room
+  name: Coal Mine
+  components:
+    description: This is a nondescript part of a coal mine.
+    seen: false
+    dark: true
+    visited: false
+    dim: true
+    dull: true
+  spatial_anchor: null
+- entity_id: slide_room
+  type: room
+  name: Slide Room
+  components:
+    description: This is a small chamber, which appears to have been part of a coal mine. On the south
+      wall of the chamber the letters "Granite Wall" are etched in the rock. To the east is a long passage,
+      and there is a steep metal slide twisting downward. To the north is a small opening.
+    has_slide: true
+    has_granite_wall: true
+    seen: false
+    dark: true
+    visited: false
+    dim: true
+    dull: true
+  spatial_anchor: null
+- entity_id: stone_barrow
+  type: room
+  name: Stone Barrow
+  components:
+    description: You are standing in front of a massive barrow of stone. In the east face is a huge stone
+      door which is open. You cannot see into the dark of the tomb.
+    seen: false
+    visited: false
+    dim: false
+    dull: true
+  spatial_anchor: null
+- entity_id: river_1
+  type: room
+  name: Frigid River
+  components:
+    description: You are on the Frigid River in the vicinity of the Dam. The river flows quietly here.
+      There is a landing on the west shore.
+    has_global_water: true
+    has_river: true
+    seen: false
+    visited: false
+    dim: false
+    dull: true
+  spatial_anchor: null
+- entity_id: river_2
+  type: room
+  name: Frigid River
+  components:
+    description: The river turns a corner here making it impossible to see the Dam. The White Cliffs loom
+      on the east bank and large rocks prevent landing on the west.
+    has_global_water: true
+    has_river: true
+    seen: false
+    dark: true
+    visited: false
+    dim: true
+    dull: true
+  spatial_anchor: null
+- entity_id: river_3
+  type: room
+  name: Frigid River
+  components:
+    description: The river descends here into a valley. There is a narrow beach on the west shore below
+      the cliffs. In the distance a faint rumbling can be heard.
+    has_global_water: true
+    has_river: true
+    seen: false
+    dark: true
+    visited: false
+    dim: true
+    dull: true
+  spatial_anchor: null
+- entity_id: white_cliffs_north
+  type: room
+  name: White Cliffs Beach
+  components:
+    description: You are on a narrow strip of beach which runs along the base of the White Cliffs. There
+      is a narrow path heading south along the Cliffs and a tight passage leading west into the cliffs
+      themselves.
+    has_global_water: true
+    has_white_cliff: true
+    has_river: true
+    seen: false
+    dark: true
+    visited: false
+    dim: true
+    dull: true
+  spatial_anchor: null
+- entity_id: white_cliffs_south
+  type: room
+  name: White Cliffs Beach
+  components:
+    description: You are on a rocky, narrow strip of beach beside the Cliffs. A narrow path leads north
+      along the shore.
+    has_global_water: true
+    has_white_cliff: true
+    has_river: true
+    seen: false
+    dark: true
+    visited: false
+    dim: true
+    dull: true
+  spatial_anchor: null
+- entity_id: river_4
+  type: room
+  name: Frigid River
+  components:
+    description: The river is running faster here and the sound ahead appears to be that of rushing water.
+      On the east shore is a sandy beach. A small area of beach can also be seen below the cliffs on the
+      west shore.
+    has_global_water: true
+    has_river: true
+    seen: false
+    dark: true
+    visited: false
+    dim: true
+    dull: true
+  spatial_anchor: null
+- entity_id: river_5
+  type: room
+  name: Frigid River
+  components:
+    description: The sound of rushing water is nearly unbearable here. On the east shore is a large landing
+      area.
+    has_global_water: true
+    has_river: true
+    seen: false
+    visited: false
+    dim: false
+    dull: true
+  spatial_anchor: null
+- entity_id: shore
+  type: room
+  name: Shore
+  components:
+    description: You are on the east shore of the river. The water here seems somewhat treacherous. A
+      path travels from north to south here, the south end quickly turning around a sharp corner.
+    has_global_water: true
+    has_river: true
+    seen: false
+    visited: false
+    dim: false
+    dull: true
+  spatial_anchor: null
+- entity_id: sandy_beach
+  type: room
+  name: Sandy Beach
+  components:
+    description: You are on a large sandy beach on the east shore of the river, which is flowing quickly
+      by. A path runs beside the river to the south here, and a passage is partially buried in sand to
+      the northeast.
+    has_global_water: true
+    has_river: true
+    seen: false
+    dark: true
+    visited: false
+    dim: true
+    dull: true
+  spatial_anchor: null
+- entity_id: sandy_cave
+  type: room
+  name: Sandy Cave
+  components:
+    description: This is a sand-filled cave whose exit is to the southwest.
+    seen: false
+    dark: true
+    visited: false
+    dim: true
+    dull: true
+  spatial_anchor: null
+- entity_id: aragain_falls
+  type: room
+  name: Aragain Falls
+  components:
+    description: ''
+    has_global_water: true
+    has_river: true
+    has_rainbow: true
+    seen: false
+    visited: false
+    dim: false
+    dull: true
+  spatial_anchor: null
+- entity_id: on_rainbow
+  type: room
+  name: On the Rainbow
+  components:
+    description: You are on top of a rainbow (I bet you never thought you would walk on a rainbow), with
+      a magnificent view of the Falls. The rainbow travels east-west here.
+    has_rainbow: true
+    seen: false
+    visited: false
+    dim: false
+    dull: true
+  spatial_anchor: null
+- entity_id: end_of_rainbow
+  type: room
+  name: End of Rainbow
+  components:
+    description: You are on a small, rocky beach on the continuation of the Frigid River past the Falls.
+      The beach is narrow due to the presence of the White Cliffs. The river canyon opens here and sunlight
+      shines in from above. A rainbow crosses over the falls to the east and a narrow path continues to
+      the southwest.
+    has_global_water: true
+    has_rainbow: true
+    has_river: true
+    seen: false
+    visited: false
+    dim: false
+    dull: true
+  spatial_anchor: null
+- entity_id: inside_the_barrow
+  type: room
+  name: Inside the Barrow
+  components:
+    description: 'As you enter the barrow, the door closes inexorably behind you. Around you it is dark,
+      but ahead is an enormous cavern, brightly lit. Through its center runs a wide stream. Spanning the
+      stream is a small wooden footbridge, and beyond a path leads into a dark tunnel. Above the bridge,
+      floating in the air, is a large sign. It reads:  All ye who stand before this bridge have completed
+      a great and perilous adventure which has tested your wit and courage. You have mastered the first
+      part of the ZORK trilogy. Those who pass over this bridge must be prepared to undertake an even
+      greater adventure that will severely test your skill and bravery!'
+    seen: false
+    visited: false
+    dim: false
+    dull: true
+  spatial_anchor: null

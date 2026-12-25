@@ -1,0 +1,809 @@
+- hyper_edge_id: room_180
+  name: room_180
+  priority: 2
+  clique:
+    subject: player
+    verb: '@room'
+    target: eye
+    location: grating_clearing
+  when:
+  - type: flag_is_set
+    flag: grate_open
+  output: |-
+    You are in a clearing, with a forest surrounding you on all sides. A path leads south.
+    There is an open grating, descending into darkness.
+- hyper_edge_id: room_181
+  name: room_181
+  priority: 1
+  clique:
+    subject: player
+    verb: '@room'
+    target: eye
+    location: grating_clearing
+  when:
+  - type: flag_is_set
+    flag: grate_revealed
+  output: |-
+    You are in a clearing, with a forest surrounding you on all sides. A path leads south.
+    There is a grating securely fastened into the ground.
+- hyper_edge_id: room_182
+  name: room_182
+  priority: 0
+  clique:
+    subject: player
+    verb: '@room'
+    target: eye
+    location: grating_clearing
+  output: You are in a clearing, with a forest surrounding you on all sides. A path leads south.
+- hyper_edge_id: tick_183
+  name: tick_183
+  priority: 90000
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_in_room
+    entity: player
+    room: grating_room
+  operators:
+  - type: TRANSFER
+    entity: grate
+    to_container: grating_room
+  output: ''
+- hyper_edge_id: tick_184
+  name: tick_184
+  priority: 90000
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_in_room
+    entity: player
+    room: grating_clearing
+  - type: flag_is_set
+    flag: grate_revealed
+  operators:
+  - type: TRANSFER
+    entity: grate
+    to_container: grating_clearing
+  output: ''
+- hyper_edge_id: take_185
+  name: take_185
+  priority: 5
+  clique:
+    subject: player
+    verb: take
+    target: leaves
+  when:
+  - type: flag_is_not_set
+    flag: grate_revealed
+  operators:
+  - type: FLAG
+    flag: grate_revealed
+    value: true
+  - type: TRANSFER
+    entity: grate
+    to_container: grating_clearing
+  - type: TRANSFER
+    entity: leaves
+    to_container: player
+  output: |-
+    In disturbing the pile of leaves, a grating is revealed.
+    Taken.
+  refusal: Your load is too heavy.
+- hyper_edge_id: move_186
+  name: move_186
+  priority: 5
+  clique:
+    subject: player
+    verb: move
+    target: leaves
+  when:
+  - type: flag_is_not_set
+    flag: grate_revealed
+  operators:
+  - type: FLAG
+    flag: grate_revealed
+    value: true
+  - type: TRANSFER
+    entity: grate
+    to_container: grating_clearing
+  output: |-
+    Done.
+    In disturbing the pile of leaves, a grating is revealed.
+- hyper_edge_id: move_187
+  name: move_187
+  priority: 4
+  clique:
+    subject: player
+    verb: move
+    target: leaves
+  output: Done.
+- hyper_edge_id: count_188
+  name: count_188
+  priority: 0
+  clique:
+    subject: player
+    verb: count
+    target: leaves
+  output: There are 69,105 leaves here.
+- hyper_edge_id: look_under_189
+  name: look_under_189
+  priority: 5
+  clique:
+    subject: player
+    verb: look under
+    target: leaves
+  when:
+  - type: flag_is_not_set
+    flag: grate_revealed
+  output: Underneath the pile of leaves is a grating. As you release the leaves, the grating is once again
+    concealed from view.
+- hyper_edge_id: look_under_190
+  name: look_under_190
+  priority: 0
+  clique:
+    subject: player
+    verb: look under
+    target: '*'
+  output: There is nothing but dust there.
+- hyper_edge_id: open_191
+  name: open_191
+  priority: 9
+  clique:
+    subject: player
+    verb: open
+    target: grate
+  when:
+  - type: flag_is_not_set
+    flag: unlocked
+  output: The grating is locked.
+- hyper_edge_id: close_192
+  name: close_192
+  priority: 9
+  clique:
+    subject: player
+    verb: close
+    target: grate
+  when:
+  - type: flag_is_not_set
+    flag: unlocked
+  output: The grating is locked.
+- hyper_edge_id: open_193
+  name: open_193
+  priority: 8
+  clique:
+    subject: player
+    verb: open
+    target: grate
+  when:
+  - type: flag_is_set
+    flag: grate_open
+  - type: flag_compare
+    flag: quip
+    op: lte
+    value: 20
+  output: Look around.
+- hyper_edge_id: open_194
+  name: open_194
+  priority: 8
+  clique:
+    subject: player
+    verb: open
+    target: grate
+  when:
+  - type: flag_is_set
+    flag: grate_open
+  - type: flag_compare
+    flag: quip
+    op: gt
+    value: 20
+  - type: flag_compare
+    flag: quip
+    op: lte
+    value: 40
+  output: Too late for that.
+- hyper_edge_id: open_195
+  name: open_195
+  priority: 8
+  clique:
+    subject: player
+    verb: open
+    target: grate
+  when:
+  - type: flag_is_set
+    flag: grate_open
+  - type: flag_compare
+    flag: quip
+    op: gt
+    value: 40
+  output: Have your eyes checked.
+- hyper_edge_id: close_196
+  name: close_196
+  priority: 8
+  clique:
+    subject: player
+    verb: close
+    target: grate
+  when:
+  - type: flag_is_not_set
+    flag: grate_open
+  - type: flag_compare
+    flag: quip
+    op: lte
+    value: 20
+  output: Look around.
+- hyper_edge_id: close_197
+  name: close_197
+  priority: 8
+  clique:
+    subject: player
+    verb: close
+    target: grate
+  when:
+  - type: flag_is_not_set
+    flag: grate_open
+  - type: flag_compare
+    flag: quip
+    op: gt
+    value: 20
+  - type: flag_compare
+    flag: quip
+    op: lte
+    value: 40
+  output: Too late for that.
+- hyper_edge_id: close_198
+  name: close_198
+  priority: 8
+  clique:
+    subject: player
+    verb: close
+    target: grate
+  when:
+  - type: flag_is_not_set
+    flag: grate_open
+  - type: flag_compare
+    flag: quip
+    op: gt
+    value: 40
+  output: Have your eyes checked.
+- hyper_edge_id: open_199
+  name: open_199
+  priority: 7
+  clique:
+    subject: player
+    verb: open
+    target: grate
+    location: grating_room
+  when:
+  - type: flag_is_not_set
+    flag: grate_revealed
+  operators:
+  - type: FLAG
+    flag: grate_open
+    value: true
+  - type: FLAG
+    flag: grate_revealed
+    value: true
+  - type: TRANSFER
+    entity: leaves
+    to_container: grating_room
+  - type: TRANSFORM
+    entity: grating_room
+    component: dark
+    old_value: true
+    new_value: false
+  output: |-
+    The grating opens to reveal trees above you.
+    A pile of leaves falls onto your head and to the ground.
+- hyper_edge_id: open_200
+  name: open_200
+  priority: 6
+  clique:
+    subject: player
+    verb: open
+    target: grate
+  operators:
+  - type: FLAG
+    flag: grate_open
+    value: true
+  - type: TRANSFORM
+    entity: grating_room
+    component: dark
+    old_value: true
+    new_value: false
+  output: The grating opens to reveal trees above you.
+- hyper_edge_id: close_201
+  name: close_201
+  priority: 6
+  clique:
+    subject: player
+    verb: close
+    target: grate
+  operators:
+  - type: FLAG
+    flag: grate_open
+    value: false
+  - type: TRANSFORM
+    entity: grating_room
+    component: dark
+    old_value: false
+    new_value: true
+  output: The grating is closed.
+- hyper_edge_id: examine_202
+  name: examine_202
+  priority: 5
+  clique:
+    subject: player
+    verb: examine
+    target: grate
+  when:
+  - type: flag_is_set
+    flag: grate_open
+  output: The grating is open.
+- hyper_edge_id: unlock_203
+  name: unlock_203
+  priority: 5
+  clique:
+    subject: player
+    verb: unlock
+    target: grate
+    instrument: keys
+    instrument_any: true
+    location: grating_room
+  operators:
+  - type: FLAG
+    flag: unlocked
+    value: true
+  output: The grate is unlocked.
+- hyper_edge_id: unlock_204
+  name: unlock_204
+  priority: 3
+  clique:
+    subject: player
+    verb: unlock
+    target: grate
+    location: grating_room
+  when:
+  - type: entity_in_room
+    entity: keys
+    room: player
+  operators:
+  - type: FLAG
+    flag: unlocked
+    value: true
+  output: |-
+    (with the skeleton key)
+    The grate is unlocked.
+- hyper_edge_id: lock_205
+  name: lock_205
+  priority: 3
+  clique:
+    subject: player
+    verb: lock
+    target: grate
+    location: grating_room
+  when:
+  - type: entity_in_room
+    entity: keys
+    room: player
+  operators:
+  - type: FLAG
+    flag: unlocked
+    value: false
+  output: |-
+    (with the skeleton key)
+    The grate is locked.
+- hyper_edge_id: unlock_206
+  name: unlock_206
+  priority: 5
+  clique:
+    subject: player
+    verb: unlock
+    target: grate
+    instrument: keys
+    instrument_any: true
+    location: grating_clearing
+  output: You can't reach the lock from here.
+- hyper_edge_id: unlock_207
+  name: unlock_207
+  priority: 4
+  clique:
+    subject: player
+    verb: unlock
+    target: grate
+    instrument: '*'
+    instrument_any: true
+  output: Can you unlock a grating with a {said_instrument}?
+- hyper_edge_id: unlock_208
+  name: unlock_208
+  priority: -1
+  clique:
+    subject: player
+    verb: unlock
+    target: '*'
+    instrument: '*'
+    instrument_any: true
+  output: It doesn't seem to work.
+- hyper_edge_id: lock_209
+  name: lock_209
+  priority: 5
+  clique:
+    subject: player
+    verb: lock
+    target: grate
+    location: grating_room
+    instrument: keys
+    instrument_any: true
+  operators:
+  - type: FLAG
+    flag: unlocked
+    value: false
+  output: The grate is locked.
+- hyper_edge_id: lock_210
+  name: lock_210
+  priority: 5
+  clique:
+    subject: player
+    verb: lock
+    target: grate
+    location: grating_clearing
+    instrument: keys
+    instrument_any: true
+  output: You can't lock it from this side.
+- hyper_edge_id: lock_211
+  name: lock_211
+  priority: -1
+  clique:
+    subject: player
+    verb: lock
+    target: '*'
+    instrument: '*'
+    instrument_any: true
+  output: It doesn't seem to work.
+- hyper_edge_id: unlock_212
+  name: unlock_212
+  priority: -2
+  clique:
+    subject: player
+    verb: unlock
+    target: '*'
+  output: What do you want to unlock the {said_target} with?
+  asks: with
+  time_passes: false
+- hyper_edge_id: lock_213
+  name: lock_213
+  priority: -2
+  clique:
+    subject: player
+    verb: lock
+    target: '*'
+  output: What do you want to lock the {said_target} with?
+  asks: with
+  time_passes: false
+- hyper_edge_id: put_214
+  name: put_214
+  priority: 13
+  clique:
+    subject: player
+    verb: put
+    target: leaves
+    context: grate
+  when:
+  - type: entity_in_room
+    entity: leaves
+    room: player
+  output: It won't fit through the grating.
+- hyper_edge_id: put_215
+  name: put_215
+  priority: 13
+  clique:
+    subject: player
+    verb: put
+    target: sword
+    context: grate
+  when:
+  - type: entity_in_room
+    entity: sword
+    room: player
+  output: It won't fit through the grating.
+- hyper_edge_id: put_216
+  name: put_216
+  priority: 13
+  clique:
+    subject: player
+    verb: put
+    target: axe
+    context: grate
+  when:
+  - type: entity_in_room
+    entity: axe
+    room: player
+  output: It won't fit through the grating.
+- hyper_edge_id: put_217
+  name: put_217
+  priority: 13
+  clique:
+    subject: player
+    verb: put
+    target: trunk
+    context: grate
+  when:
+  - type: entity_in_room
+    entity: trunk
+    room: player
+  output: It won't fit through the grating.
+- hyper_edge_id: put_218
+  name: put_218
+  priority: 13
+  clique:
+    subject: player
+    verb: put
+    target: coffin
+    context: grate
+  when:
+  - type: entity_in_room
+    entity: coffin
+    room: player
+  output: It won't fit through the grating.
+- hyper_edge_id: put_219
+  name: put_219
+  priority: 13
+  clique:
+    subject: player
+    verb: put
+    target: timbers
+    context: grate
+  when:
+  - type: entity_in_room
+    entity: timbers
+    room: player
+  output: It won't fit through the grating.
+- hyper_edge_id: put_220
+  name: put_220
+  priority: 12
+  clique:
+    subject: player
+    verb: put
+    target: '*'
+    context: grate
+  when:
+  - type: entity_in_room
+    entity: '@target'
+    room: player
+  operators:
+  - type: TRANSFER
+    entity: '*'
+    to_container: grating_room
+  output: The {name} goes through the grating into the darkness below.
+- hyper_edge_id: examine_221
+  name: examine_221
+  priority: 5
+  clique:
+    subject: player
+    verb: examine
+    target: grate
+  when:
+  - type: flag_is_not_set
+    flag: grate_open
+  output: The grating is closed.
+- hyper_edge_id: climb_222
+  name: climb_222
+  priority: 0
+  clique:
+    subject: player
+    verb: climb
+    target: tree
+  when:
+  - type: entity_in_room
+    entity: player
+    room: path
+  operators:
+  - type: TELEPORT
+    entity: player
+    to_anchor: up_a_tree
+  output: ''
+- hyper_edge_id: jump_223
+  name: jump_223
+  priority: 5
+  clique:
+    subject: player
+    verb: jump
+    target: '@none'
+    location: up_a_tree
+  operators:
+  - type: TELEPORT
+    entity: player
+    to_anchor: path
+  output: In a feat of unaccustomed daring, you manage to land on your feet without killing yourself.
+- hyper_edge_id: drop_224
+  name: drop_224
+  priority: 6
+  clique:
+    subject: player
+    verb: drop
+    target: nest
+    location: up_a_tree
+  when:
+  - type: entity_in_room
+    entity: nest
+    room: player
+  - type: entity_in_room
+    entity: egg
+    room: nest
+  operators:
+  - type: TRANSFER
+    entity: nest
+    to_container: path
+  - type: TRANSFER
+    entity: egg
+    to_container: null
+  - type: TRANSFER
+    entity: broken_egg
+    to_container: path
+  output: The nest falls to the ground, and the egg spills out of it, seriously damaged.
+- hyper_edge_id: drop_225
+  name: drop_225
+  priority: 6
+  clique:
+    subject: player
+    verb: drop
+    target: egg
+    location: up_a_tree
+  when:
+  - type: entity_in_room
+    entity: egg
+    room: player
+  operators:
+  - type: TRANSFER
+    entity: egg
+    to_container: null
+  - type: TRANSFER
+    entity: broken_egg
+    to_container: path
+  output: The egg falls to the ground and springs open, seriously damaged. There is a golden clockwork
+    canary nestled in the egg. It seems to have recently had a bad experience. The mountings for its jewel-like
+    eyes are empty, and its silver beak is crumpled. Through a cracked crystal window below its left wing
+    you can see the remains of intricate machinery. It is not clear what result winding it would have,
+    as the mainspring seems sprung.
+- hyper_edge_id: drop_226
+  name: drop_226
+  priority: 5
+  clique:
+    subject: player
+    verb: drop
+    target: '*'
+    location: up_a_tree
+  when:
+  - type: entity_in_room
+    entity: '@target'
+    room: player
+  operators:
+  - type: TRANSFER
+    entity: '*'
+    to_container: path
+  output: The {name} falls to the ground.
+- hyper_edge_id: open_227
+  name: open_227
+  priority: 5
+  clique:
+    subject: player
+    verb: open
+    target: egg
+  output: You have neither the tools nor the expertise.
+- hyper_edge_id: examine_228
+  name: examine_228
+  priority: 1
+  clique:
+    subject: player
+    verb: examine
+    target: '*'
+  when:
+  - type: entity_has_component
+    entity: '@target'
+    component: reach_inside
+    value: false
+  output: The {name} is closed.
+- hyper_edge_id: examine_229
+  name: examine_229
+  priority: 3
+  clique:
+    subject: player
+    verb: examine
+    target: '*'
+  when:
+  - type: entity_has_component
+    entity: '@target'
+    component: reach_inside
+    value: true
+  - type: container_empty
+    room: '@target'
+  output: The {name} is empty.
+- hyper_edge_id: examine_230
+  name: examine_230
+  priority: 1
+  clique:
+    subject: player
+    verb: examine
+    target: '*'
+  when:
+  - type: entity_has_component
+    entity: '@target'
+    component: reach_inside
+    value: true
+  output: |-
+    {inside:@fresh}
+    The {name} contains:
+    {inside:@listed|newest}
+- hyper_edge_id: examine_231
+  name: examine_231
+  priority: 2
+  clique:
+    subject: player
+    verb: examine
+    target: '*'
+  when:
+  - type: entity_has_component
+    entity: '@target'
+    component: reach_inside
+    value: true
+  - type: container_has_none
+    room: '@target'
+    component: fresh
+    value: false
+  output: '{inside:@fresh}'
+- hyper_edge_id: examine_232
+  name: examine_232
+  priority: 0
+  clique:
+    subject: player
+    verb: examine
+    target: white_house
+  output: The house is a beautiful colonial house which is painted white. It is clear that the owners
+    must have been extremely wealthy.
+- hyper_edge_id: open_233
+  name: open_233
+  priority: 5
+  clique:
+    subject: player
+    verb: open
+    target: white_house
+  output: I can't see how to get in from here.
+- hyper_edge_id: go_234
+  name: go_234
+  priority: 0
+  clique:
+    subject: player
+    verb: go
+    target: white_house
+  output: I can't see how to get in from here.
+- hyper_edge_id: examine_235
+  name: examine_235
+  priority: 0
+  clique:
+    subject: player
+    verb: examine
+    target: board
+  output: The boards are securely fastened.
+- hyper_edge_id: take_236
+  name: take_236
+  priority: 0
+  clique:
+    subject: player
+    verb: take
+    target: board
+  output: The boards are securely fastened.
+- hyper_edge_id: open_237
+  name: open_237
+  priority: 5
+  clique:
+    subject: player
+    verb: open
+    target: boarded_window
+  output: The windows are boarded and can't be opened.
+- hyper_edge_id: listen_238
+  name: listen_238
+  priority: 0
+  clique:
+    subject: player
+    verb: listen
+    target: forest
+  output: The pines and the hemlocks seem to be murmuring.

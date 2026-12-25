@@ -1,0 +1,2109 @@
+- entity_id: leaves
+  type: thing
+  name: pile of leaves
+  components:
+    aliases:
+    - leaves leaf pile
+    takeable: true
+    here: On the ground is a pile of leaves.
+    fresh: false
+    weight: 25
+    readable: false
+    wanted: true
+  spatial_anchor: grating_clearing
+- entity_id: nest
+  type: thing
+  name: bird's nest
+  components:
+    aliases:
+    - birds nest
+    takeable: true
+    here: There is a bird's nest here.
+    first: Beside you on the branch is a small bird's nest.
+    fresh: true
+    weight: 5
+    max_weight: 20
+    readable: false
+    wanted: true
+    reach_inside: true
+    opens: false
+  spatial_anchor: up_a_tree
+- entity_id: egg
+  type: thing
+  name: jewel-encrusted egg
+  components:
+    aliases:
+    - birds encrusted jeweled egg treasure
+    takeable: true
+    here: There is a jewel-encrusted egg here.
+    first: In the bird's nest is a large egg encrusted with precious jewels, apparently scavenged by a
+      childless songbird. The egg is covered with fine gold inlay, and ornamented in lapis lazuli and
+      mother-of-pearl. Unlike most eggs, this one is hinged and closed with a delicate looking clasp.
+      The egg appears extremely fragile.
+    fresh: true
+    weight: 5
+    max_weight: 6
+    readable: false
+    wanted: true
+    reach_inside: false
+    opens: false
+  spatial_anchor: nest
+- entity_id: canary
+  type: thing
+  name: golden clockwork canary
+  components:
+    aliases:
+    - clockwork gold golden canary treasure
+    takeable: true
+    here: There is a golden clockwork canary here.
+    first: There is a golden clockwork canary nestled in the egg. It has ruby eyes and a silver beak.
+      Through a crystal window below its left wing you can see intricate machinery inside. It appears
+      to have wound down.
+    fresh: true
+    weight: 5
+    readable: false
+    wanted: true
+  spatial_anchor: egg
+- entity_id: broken_egg
+  type: thing
+  name: broken jewel-encrusted egg
+  components:
+    aliases:
+    - broken birds encrusted jewel egg treasure
+    takeable: true
+    here: There is a somewhat ruined egg here.
+    fresh: false
+    weight: 5
+    max_weight: 6
+    readable: false
+    wanted: true
+    reach_inside: true
+    opens: false
+  spatial_anchor: null
+- entity_id: broken_canary
+  type: thing
+  name: broken clockwork canary
+  components:
+    aliases:
+    - broken clockwork gold golden canary treasure
+    takeable: true
+    here: There is a broken clockwork canary here.
+    first: There is a golden clockwork canary nestled in the egg. It seems to have recently had a bad
+      experience. The mountings for its jewel-like eyes are empty, and its silver beak is crumpled. Through
+      a cracked crystal window below its left wing you can see the remains of intricate machinery. It
+      is not clear what result winding it would have, as the mainspring seems sprung.
+    fresh: true
+    weight: 5
+    readable: false
+    wanted: true
+  spatial_anchor: broken_egg
+- entity_id: mailbox
+  type: thing
+  name: small mailbox
+  components:
+    aliases:
+    - small mailbox box
+    takeable: false
+    here: There is a small mailbox here.
+    portable: false
+    fresh: false
+    max_weight: 10
+    readable: false
+    wanted: true
+    reach_inside: false
+    opens: true
+  spatial_anchor: west_of_house
+- entity_id: advertisement
+  type: thing
+  name: leaflet
+  components:
+    aliases:
+    - small advertisement leaflet booklet mail
+    takeable: true
+    here: A small leaflet is on the ground.
+    fresh: false
+    weight: 2
+    text: |-
+      "WELCOME TO ZORK!
+
+      ZORK is a game of adventure, danger, and low cunning. In it you will explore some of the most amazing territory ever seen by mortals. No computer should be without one!"
+    readable: true
+    wanted: true
+  spatial_anchor: mailbox
+- entity_id: kitchen_table
+  type: thing
+  name: kitchen table
+  components:
+    aliases:
+    - kitchen table
+    takeable: false
+    here: There is a kitchen table here.
+    portable: false
+    hidden: true
+    fresh: false
+    max_weight: 50
+    readable: false
+    wanted: false
+    reach_inside: true
+    opens: false
+  spatial_anchor: kitchen
+- entity_id: bottle
+  type: thing
+  name: glass bottle
+  components:
+    aliases:
+    - clear glass bottle container
+    takeable: true
+    here: There is a glass bottle here.
+    first: A bottle is sitting on the table.
+    fresh: true
+    weight: 5
+    max_weight: 4
+    readable: false
+    wanted: true
+    reach_inside: true
+    opens: false
+    position: 1
+    uncorked: false
+  spatial_anchor: kitchen_table
+- entity_id: water
+  type: thing
+  name: quantity of water
+  components:
+    aliases:
+    - water quantity liquid h2o
+    takeable: true
+    here: There is a quantity of water here.
+    fresh: false
+    weight: 4
+    readable: false
+    wanted: true
+  spatial_anchor: bottle
+- entity_id: sandwich_bag
+  type: thing
+  name: brown sack
+  components:
+    aliases:
+    - brown elongated smelly bag sack
+    - bag
+    takeable: true
+    here: There is a brown sack here.
+    first: On the table is an elongated brown sack, smelling of hot peppers.
+    fresh: true
+    weight: 9
+    max_weight: 9
+    readable: false
+    wanted: true
+    reach_inside: false
+    opens: true
+    position: 2
+  spatial_anchor: kitchen_table
+- entity_id: lunch
+  type: thing
+  name: lunch
+  components:
+    aliases:
+    - hot pepper food sandwich lunch dinner
+    takeable: true
+    here: A hot pepper sandwich is here.
+    fresh: false
+    weight: 5
+    readable: false
+    wanted: true
+    position: 1
+  spatial_anchor: sandwich_bag
+- entity_id: garlic
+  type: thing
+  name: clove of garlic
+  components:
+    aliases:
+    - garlic clove
+    takeable: true
+    here: There is a clove of garlic here.
+    fresh: false
+    weight: 4
+    readable: false
+    wanted: true
+    position: 0
+  spatial_anchor: sandwich_bag
+- entity_id: trophy_case
+  type: thing
+  name: trophy case
+  components:
+    aliases:
+    - trophy case
+    takeable: false
+    here: There is a trophy case here.
+    portable: false
+    hidden: true
+    fresh: false
+    max_weight: 10000
+    readable: false
+    wanted: true
+    reach_inside: true
+    opens: true
+  spatial_anchor: living_room
+- entity_id: sword
+  type: thing
+  name: sword
+  components:
+    aliases:
+    - elvish old antique sword orcrist glamdring blade
+    takeable: true
+    here: There is a sword here.
+    first: Above the trophy case hangs an elvish sword of great antiquity.
+    fresh: true
+    weight: 30
+    readable: false
+    wanted: true
+    position: 1
+  spatial_anchor: living_room
+- entity_id: lamp
+  type: thing
+  name: brass lantern
+  components:
+    aliases:
+    - brass lamp lantern light
+    takeable: true
+    here: There is a brass lantern (battery-powered) here.
+    first: A battery-powered brass lantern is on the trophy case.
+    fresh: true
+    weight: 15
+    readable: false
+    wanted: true
+    light: false
+    position: 2
+  spatial_anchor: living_room
+- entity_id: rug
+  type: thing
+  name: carpet
+  components:
+    aliases:
+    - large oriental rug carpet
+    takeable: false
+    here: There is a carpet here.
+    portable: false
+    hidden: true
+    fresh: false
+    readable: false
+    wanted: true
+  spatial_anchor: living_room
+- entity_id: trap_door
+  type: thing
+  name: trap door
+  components:
+    aliases:
+    - trap dusty door trapdoor trap-door cover
+    takeable: false
+    here: There is a trap door here.
+    portable: false
+    hidden: true
+    fresh: false
+    readable: false
+    wanted: false
+  spatial_anchor: null
+- entity_id: attic_table
+  type: thing
+  name: table
+  components:
+    aliases:
+    - table
+    takeable: false
+    here: There is a table here.
+    portable: false
+    hidden: true
+    fresh: false
+    max_weight: 40
+    readable: false
+    wanted: false
+    reach_inside: true
+    opens: false
+  spatial_anchor: attic
+- entity_id: knife
+  type: thing
+  name: nasty knife
+  components:
+    aliases:
+    - nasty unrusty knives knife blade
+    takeable: true
+    here: There is a nasty knife here.
+    first: On a table is a nasty-looking knife.
+    fresh: true
+    weight: 5
+    readable: false
+    wanted: true
+  spatial_anchor: attic_table
+- entity_id: rope
+  type: thing
+  name: rope
+  components:
+    aliases:
+    - large rope hemp coil
+    takeable: true
+    here: There is a rope here.
+    first: A large coil of rope is lying in the corner.
+    fresh: true
+    weight: 10
+    readable: false
+    wanted: true
+    hidden: false
+  spatial_anchor: attic
+- entity_id: troll
+  type: thing
+  name: troll
+  components:
+    aliases:
+    - nasty troll
+    takeable: false
+    here: A nasty-looking troll, brandishing a bloody axe, blocks all passages out of the room.
+    portable: false
+    fresh: false
+    readable: false
+    wanted: true
+    reach_inside: true
+    opens: false
+  spatial_anchor: troll_room
+- entity_id: axe
+  type: thing
+  name: bloody axe
+  components:
+    aliases:
+    - bloody axe ax
+    takeable: true
+    here: There is a bloody axe here.
+    hidden: false
+    fresh: false
+    weight: 25
+    readable: false
+    wanted: true
+  spatial_anchor: troll
+- entity_id: cyclops
+  type: thing
+  name: cyclops
+  components:
+    aliases:
+    - hungry giant cyclops monster eye
+    takeable: false
+    here: There is a cyclops here.
+    portable: false
+    hidden: true
+    fresh: false
+    readable: false
+    wanted: true
+  spatial_anchor: cyclops_room
+- entity_id: bones
+  type: thing
+  name: skeleton
+  components:
+    aliases:
+    - bones skeleton body
+    takeable: false
+    here: There is a skeleton here.
+    portable: false
+    hidden: true
+    fresh: false
+    readable: false
+    wanted: true
+  spatial_anchor: maze_5
+- entity_id: burned_out_lantern
+  type: thing
+  name: burned-out lantern
+  components:
+    aliases:
+    - rusty burned dead useless lantern lamp
+    takeable: true
+    here: There is a burned-out lantern here.
+    first: The deceased adventurer's useless lantern is here.
+    fresh: true
+    weight: 20
+    readable: false
+    wanted: true
+    position: 2
+  spatial_anchor: maze_5
+- entity_id: bag_of_coins
+  type: thing
+  name: leather bag of coins
+  components:
+    aliases:
+    - old leather bag coins treasure
+    - bag
+    takeable: true
+    here: An old leather bag, bulging with coins, is here.
+    fresh: false
+    weight: 15
+    readable: false
+    wanted: true
+    position: 4
+  spatial_anchor: maze_5
+- entity_id: rusty_knife
+  type: thing
+  name: rusty knife
+  components:
+    aliases:
+    - rusty knives knife
+    takeable: true
+    here: There is a rusty knife here.
+    first: Beside the skeleton is a rusty knife.
+    fresh: true
+    weight: 20
+    readable: false
+    wanted: true
+    position: 1
+  spatial_anchor: maze_5
+- entity_id: keys
+  type: thing
+  name: skeleton key
+  components:
+    aliases:
+    - skeleton key
+    takeable: true
+    here: There is a skeleton key here.
+    fresh: false
+    weight: 10
+    readable: false
+    wanted: true
+    position: 3
+  spatial_anchor: maze_5
+- entity_id: chalice
+  type: thing
+  name: chalice
+  components:
+    aliases:
+    - silver engravings chalice cup silver treasure
+    takeable: true
+    here: There is a silver chalice, intricately engraved, here.
+    fresh: false
+    weight: 10
+    max_weight: 5
+    readable: false
+    wanted: true
+    reach_inside: false
+    opens: true
+  spatial_anchor: treasure_room
+- entity_id: thief
+  type: thing
+  name: thief
+  components:
+    aliases:
+    - shady suspicious seedy thief robber man person
+    takeable: false
+    here: There is a suspicious-looking individual, holding a large bag, leaning against one wall. He
+      is armed with a deadly stiletto.
+    portable: false
+    fresh: false
+    readable: false
+    wanted: true
+    reach_inside: true
+    opens: false
+  spatial_anchor: null
+- entity_id: stiletto
+  type: thing
+  name: stiletto
+  components:
+    aliases:
+    - vicious stiletto
+    takeable: true
+    here: There is a stiletto here.
+    hidden: false
+    fresh: false
+    weight: 10
+    readable: false
+    wanted: true
+  spatial_anchor: thief
+- entity_id: large_bag
+  type: thing
+  name: large bag
+  components:
+    aliases:
+    - large thiefs bag
+    - bag
+    takeable: false
+    here: There is a large bag here.
+    portable: false
+    hidden: true
+    fresh: false
+    readable: false
+    wanted: true
+  spatial_anchor: thief
+- entity_id: bell
+  type: thing
+  name: brass bell
+  components:
+    aliases:
+    - small brass bell
+    takeable: true
+    here: There is a brass bell here.
+    fresh: false
+    weight: 5
+    readable: false
+    wanted: true
+  spatial_anchor: north_temple
+- entity_id: book
+  type: thing
+  name: black book
+  components:
+    aliases:
+    - large black book prayer page books
+    takeable: true
+    here: There is a black book here.
+    first: On the altar is a large black book, open to page 569.
+    fresh: true
+    weight: 10
+    text: |-
+      Commandment #12592
+
+      Oh ye who go about saying unto each:  "Hello sailor":
+      Dost thou know the magnitude of thy sin before the gods?
+      Yea, verily, thou shalt be ground between two stones.
+      Shall the angry gods cast thy body into the whirlpool?
+      Surely, thy eye shall be put out with a sharp stick!
+      Even unto the ends of the earth shalt thou wander and
+      Unto the land of the dead shalt thou be sent at last.
+      Surely thou shalt repent of thy cunning.
+    readable: true
+    wanted: true
+    reach_inside: false
+    opens: false
+  spatial_anchor: altar
+- entity_id: candles
+  type: thing
+  name: pair of candles
+  components:
+    aliases:
+    - burning candles pair
+    takeable: true
+    here: There is a pair of candles here.
+    first: On the two ends of the altar are burning candles.
+    fresh: true
+    weight: 10
+    readable: false
+    wanted: true
+    light: true
+  spatial_anchor: south_temple
+- entity_id: hot_bell
+  type: thing
+  name: red hot brass bell
+  components:
+    aliases:
+    - brass hot red small bell
+    takeable: false
+    here: On the ground is a red hot bell.
+    portable: false
+    fresh: false
+    readable: false
+    wanted: true
+  spatial_anchor: null
+- entity_id: ghosts
+  type: thing
+  name: number of ghosts
+  components:
+    aliases:
+    - invisible evil ghosts spirits fiends force
+    takeable: false
+    here: There is a number of ghosts here.
+    portable: false
+    hidden: true
+    fresh: false
+    readable: false
+    wanted: false
+  spatial_anchor: entrance_to_hades
+- entity_id: match
+  type: thing
+  name: matchbook
+  components:
+    aliases:
+    - match match matches matchbook
+    takeable: true
+    here: There is a matchbook whose cover says "Visit Beautiful FCD#3" here.
+    fresh: false
+    weight: 2
+    text: |2-
+
+      (Close cover before striking)
+
+      YOU too can make BIG MONEY in the exciting field of PAPER SHUFFLING!
+
+      Mr. Anderson of Muddle, Mass. says: "Before I took this course I was a lowly bit twiddler. Now with what I learned at GUE Tech I feel really important and can obfuscate and confuse with the best."
+
+      Dr. Blank had this to say: "Ten short days ago all I could look forward to was a dead-end job as a doctor. Now I have a promising future and make really big Zorkmids."
+
+      GUE Tech can't promise these fantastic results to everyone. But when you earn your degree from GUE Tech, your future will be brighter.
+    readable: true
+    wanted: true
+    light: false
+  spatial_anchor: dam_lobby
+- entity_id: guide
+  type: thing
+  name: tour guidebook
+  components:
+    aliases:
+    - tour guide guide book books guidebooks
+    takeable: true
+    here: There is a tour guidebook here.
+    first: 'Some guidebooks entitled "Flood Control Dam #3" are on the reception desk.'
+    fresh: true
+    weight: 5
+    text: "\"\tFlood Control Dam #3\n\nFCD#3 was constructed in year 783 of the Great Underground Empire\
+      \ to harness the mighty Frigid River. This work was supported by a grant of 37 million zorkmids\
+      \ from your omnipotent local tyrant Lord Dimwit Flathead the Excessive. This impressive structure\
+      \ is composed of 370,000 cubic feet of concrete, is 256 feet tall at the center, and 193 feet wide\
+      \ at the top. The lake created behind the dam has a volume of 1.7 billion cubic feet, an area of\
+      \ 12 million square feet, and a shore line of 36 thousand feet.\n\nThe construction of FCD#3 took\
+      \ 112 days from ground breaking to the dedication. It required a work force of 384 slaves, 34 slave\
+      \ drivers, 12 engineers, 2 turtle doves, and a partridge in a pear tree. The work was managed by\
+      \ a command team composed of 2345 bureaucrats, 2347 secretaries (at least two of whom could type),\
+      \ 12,256 paper shufflers, 52,469 rubber stampers, 245,193 red tape processors, and nearly one million\
+      \ dead trees.\n\nWe will now point out some of the more interesting features of FCD#3 as we conduct\
+      \ you on a guided tour of the facilities:\n\n        1) You start your tour here in the Dam Lobby.\
+      \ You will notice on your right that...."
+    readable: true
+    wanted: true
+  spatial_anchor: dam_lobby
+- entity_id: bolt
+  type: thing
+  name: bolt
+  components:
+    aliases:
+    - metal large bolt nut
+    takeable: false
+    here: There is a bolt here.
+    portable: false
+    hidden: true
+    fresh: false
+    readable: false
+    wanted: true
+  spatial_anchor: dam_room
+- entity_id: bubble
+  type: thing
+  name: green bubble
+  components:
+    aliases:
+    - small green plastic bubble
+    takeable: false
+    here: There is a green bubble here.
+    portable: false
+    hidden: true
+    fresh: false
+    readable: false
+    wanted: true
+  spatial_anchor: dam_room
+- entity_id: blue_button
+  type: thing
+  name: blue button
+  components:
+    aliases:
+    - blue button switch
+    takeable: false
+    here: There is a blue button here.
+    portable: false
+    hidden: true
+    fresh: false
+    readable: false
+    wanted: false
+  spatial_anchor: maintenance_room
+- entity_id: red_button
+  type: thing
+  name: red button
+  components:
+    aliases:
+    - red button switch
+    takeable: false
+    here: There is a red button here.
+    portable: false
+    hidden: true
+    fresh: false
+    readable: false
+    wanted: false
+  spatial_anchor: maintenance_room
+- entity_id: brown_button
+  type: thing
+  name: brown button
+  components:
+    aliases:
+    - brown button switch
+    takeable: false
+    here: There is a brown button here.
+    portable: false
+    hidden: true
+    fresh: false
+    readable: false
+    wanted: false
+  spatial_anchor: maintenance_room
+- entity_id: yellow_button
+  type: thing
+  name: yellow button
+  components:
+    aliases:
+    - yellow button switch
+    takeable: false
+    here: There is a yellow button here.
+    portable: false
+    hidden: true
+    fresh: false
+    readable: false
+    wanted: false
+  spatial_anchor: maintenance_room
+- entity_id: tool_chest
+  type: thing
+  name: group of tool chests
+  components:
+    aliases:
+    - tool chest chests group toolchests
+    takeable: false
+    here: There is a group of tool chests here.
+    portable: false
+    fresh: false
+    readable: false
+    wanted: true
+    reach_inside: true
+    opens: false
+    position: 4
+  spatial_anchor: maintenance_room
+- entity_id: screwdriver
+  type: thing
+  name: screwdriver
+  components:
+    aliases:
+    - screw screwdriver tool tools driver
+    takeable: true
+    here: There is a screwdriver here.
+    fresh: false
+    weight: 5
+    readable: false
+    wanted: true
+    position: 3
+  spatial_anchor: maintenance_room
+- entity_id: wrench
+  type: thing
+  name: wrench
+  components:
+    aliases:
+    - wrench tool tools
+    takeable: true
+    here: There is a wrench here.
+    fresh: false
+    weight: 10
+    readable: false
+    wanted: true
+    position: 1
+  spatial_anchor: maintenance_room
+- entity_id: tube
+  type: thing
+  name: tube
+  components:
+    aliases:
+    - tube tooth paste
+    takeable: true
+    here: There is an object which looks like a tube of toothpaste here.
+    fresh: false
+    weight: 5
+    max_weight: 7
+    text: "---> Frobozz Magic Gunk Company <---\n\t  All-Purpose Gunk"
+    readable: true
+    wanted: true
+    reach_inside: false
+    opens: true
+    position: 2
+  spatial_anchor: maintenance_room
+- entity_id: putty
+  type: thing
+  name: viscous material
+  components:
+    aliases:
+    - viscous material gunk
+    takeable: true
+    here: There is a viscous material here.
+    fresh: false
+    weight: 6
+    readable: false
+    wanted: true
+  spatial_anchor: tube
+- entity_id: leak
+  type: thing
+  name: leak
+  components:
+    aliases:
+    - leak drip pipe
+    takeable: false
+    here: There is a leak here.
+    portable: false
+    hidden: true
+    fresh: false
+    readable: false
+    wanted: false
+  spatial_anchor: null
+- entity_id: dam
+  type: thing
+  name: dam
+  components:
+    aliases:
+    - dam gate gates fcd\#3
+    takeable: false
+    here: There is a dam here.
+    portable: false
+    hidden: true
+    fresh: false
+    readable: false
+    wanted: true
+  spatial_anchor: dam_room
+- entity_id: control_panel
+  type: thing
+  name: control panel
+  components:
+    aliases:
+    - control panel
+    takeable: false
+    here: There is a control panel here.
+    portable: false
+    hidden: true
+    fresh: false
+    readable: false
+    wanted: false
+  spatial_anchor: dam_room
+- entity_id: trunk
+  type: thing
+  name: trunk of jewels
+  components:
+    aliases:
+    - old trunk chest jewels treasure
+    takeable: true
+    here: There is an old trunk here, bulging with assorted jewels.
+    first: Lying half buried in the mud is an old trunk, bulging with jewels.
+    fresh: true
+    weight: 35
+    readable: false
+    wanted: true
+  spatial_anchor: deep
+- entity_id: pump
+  type: thing
+  name: hand-held air pump
+  components:
+    aliases:
+    - small hand-held pump air-pump tool tools
+    takeable: true
+    here: There is a hand-held air pump here.
+    fresh: false
+    weight: 5
+    readable: false
+    wanted: true
+  spatial_anchor: reservoir_north
+- entity_id: trident
+  type: thing
+  name: crystal trident
+  components:
+    aliases:
+    - poseidon own crystal trident fork treasure
+    takeable: true
+    here: There is a crystal trident here.
+    first: On the shore lies Poseidon's own crystal trident.
+    fresh: true
+    weight: 20
+    readable: false
+    wanted: true
+  spatial_anchor: atlantis_room
+- entity_id: mirror_1
+  type: thing
+  name: mirror
+  components:
+    aliases:
+    - reflection mirror enormous
+    takeable: false
+    here: There is a mirror here.
+    portable: false
+    hidden: true
+    fresh: false
+    readable: false
+    wanted: true
+  spatial_anchor: mirror_room_1
+- entity_id: mirror_2
+  type: thing
+  name: mirror
+  components:
+    aliases:
+    - reflection mirror enormous
+    takeable: false
+    here: There is a mirror here.
+    portable: false
+    hidden: true
+    fresh: false
+    readable: false
+    wanted: true
+  spatial_anchor: mirror_room_2
+- entity_id: pedestal
+  type: thing
+  name: pedestal
+  components:
+    aliases:
+    - white marble pedestal
+    takeable: false
+    here: There is a pedestal here.
+    portable: false
+    hidden: true
+    fresh: false
+    max_weight: 30
+    readable: false
+    wanted: false
+    reach_inside: true
+    opens: false
+  spatial_anchor: torch_room
+- entity_id: torch
+  type: thing
+  name: torch
+  components:
+    aliases:
+    - flaming ivory torch ivory treasure
+    takeable: true
+    here: There is a torch here (providing light).
+    first: Sitting on the pedestal is a flaming torch, made of ivory.
+    fresh: true
+    weight: 20
+    readable: false
+    wanted: true
+    light: true
+  spatial_anchor: pedestal
+- entity_id: railing
+  type: thing
+  name: wooden railing
+  components:
+    aliases:
+    - wooden railing rail
+    takeable: false
+    here: There is a wooden railing here.
+    portable: false
+    hidden: true
+    fresh: false
+    readable: false
+    wanted: false
+  spatial_anchor: dome_room
+- entity_id: altar
+  type: thing
+  name: altar
+  components:
+    aliases:
+    - altar
+    takeable: false
+    here: There is a altar here.
+    portable: false
+    hidden: true
+    fresh: false
+    max_weight: 50
+    readable: false
+    wanted: false
+    reach_inside: true
+    opens: false
+  spatial_anchor: south_temple
+- entity_id: prayer
+  type: thing
+  name: prayer
+  components:
+    aliases:
+    - ancient old prayer inscription
+    takeable: false
+    here: There is a prayer here.
+    portable: false
+    hidden: true
+    fresh: false
+    text: The prayer is inscribed in an ancient script, rarely used today. It seems to be a philippic
+      against small insects, absent-mindedness, and the picking up and dropping of small objects. The
+      final verse consigns trespassers to the land of the dead. All evidence indicates that the beliefs
+      of the ancient Zorkers were obscure.
+    readable: true
+    wanted: false
+  spatial_anchor: north_temple
+- entity_id: coffin
+  type: thing
+  name: gold coffin
+  components:
+    aliases:
+    - solid gold coffin casket treasure
+    takeable: true
+    here: The solid-gold coffin used for the burial of Ramses II is here.
+    fresh: false
+    weight: 55
+    max_weight: 35
+    readable: false
+    wanted: true
+    reach_inside: false
+    opens: true
+  spatial_anchor: egypt_room
+- entity_id: sceptre
+  type: thing
+  name: sceptre
+  components:
+    aliases:
+    - sharp egyptian ancient enameled sceptre scepter treasure
+    takeable: true
+    here: An ornamented sceptre, tapering to a sharp point, is here.
+    first: A sceptre, possibly that of ancient Egypt itself, is in the coffin. The sceptre is ornamented
+      with colored enamel, and tapers to a sharp point.
+    fresh: true
+    weight: 3
+    readable: false
+    wanted: true
+  spatial_anchor: coffin
+- entity_id: engravings
+  type: thing
+  name: wall with engravings
+  components:
+    aliases:
+    - old ancient wall engravings inscription
+    takeable: false
+    here: There are old engravings on the walls here.
+    portable: false
+    fresh: false
+    text: The engravings were incised in the living rock of the cave wall by an unknown hand. They depict,
+      in symbolic form, the beliefs of the ancient Zorkers. Skillfully interwoven with the bas reliefs
+      are excerpts illustrating the major religious tenets of that time. Unfortunately, a later age seems
+      to have considered them blasphemous and just as skillfully excised them.
+    readable: true
+    wanted: false
+  spatial_anchor: engravings_cave
+- entity_id: bar
+  type: thing
+  name: platinum bar
+  components:
+    aliases:
+    - platinum large bar platinum treasure
+    takeable: true
+    here: On the ground is a large platinum bar.
+    fresh: false
+    weight: 20
+    readable: false
+    wanted: true
+  spatial_anchor: loud_room
+- entity_id: skull
+  type: thing
+  name: crystal skull
+  components:
+    aliases:
+    - crystal skull head treasure
+    takeable: true
+    here: There is a crystal skull here.
+    first: Lying in one corner of the room is a beautifully carved crystal skull. It appears to be grinning
+      at you rather nastily.
+    fresh: true
+    weight: 5
+    readable: false
+    wanted: true
+  spatial_anchor: land_of_living_dead
+- entity_id: inflatable_boat
+  type: thing
+  name: pile of plastic
+  components:
+    aliases:
+    - plastic inflat boat pile plastic valve
+    takeable: true
+    here: There is a folded pile of plastic here which has a small valve attached.
+    fresh: false
+    weight: 20
+    readable: false
+    wanted: true
+  spatial_anchor: dam_base
+- entity_id: broken_lamp
+  type: thing
+  name: broken lantern
+  components:
+    aliases:
+    - broken lamp lantern
+    takeable: true
+    here: There is a broken lantern here.
+    fresh: false
+    weight: 5
+    readable: false
+    wanted: true
+  spatial_anchor: null
+- entity_id: painting
+  type: thing
+  name: painting
+  components:
+    aliases:
+    - beauti painting art canvas treasure
+    takeable: true
+    here: A painting by a neglected genius is here.
+    first: Fortunately, there is still one chance for you to be a vandal, for on the far wall is a painting
+      of unparalleled beauty.
+    fresh: true
+    weight: 15
+    readable: false
+    wanted: true
+  spatial_anchor: gallery
+- entity_id: owners_manual
+  type: thing
+  name: ZORK owner's manual
+  components:
+    aliases:
+    - zork owners small manual piece paper
+    takeable: true
+    here: There is a ZORK owner's manual here.
+    first: Loosely attached to a wall is a small piece of paper.
+    fresh: true
+    weight: 5
+    text: |-
+      Congratulations!
+
+      You are the privileged owner of ZORK I: The Great Underground Empire, a self-contained and self-maintaining universe. If used and maintained in accordance with normal operating practices for small universes, ZORK will provide many months of trouble-free operation.
+    readable: true
+    wanted: true
+  spatial_anchor: studio
+- entity_id: lowered_basket
+  type: thing
+  name: basket
+  components:
+    aliases:
+    - lowered cage dumbwaiter basket
+    takeable: false
+    here: From the chain is suspended a basket.
+    portable: false
+    fresh: false
+    readable: false
+    wanted: true
+  spatial_anchor: lower_shaft
+- entity_id: raised_basket
+  type: thing
+  name: basket
+  components:
+    aliases:
+    - cage dumbwaiter basket
+    takeable: false
+    here: At the end of the chain is a basket.
+    portable: false
+    fresh: false
+    max_weight: 50
+    readable: false
+    wanted: true
+    reach_inside: true
+    opens: false
+    shut: false
+  spatial_anchor: shaft_room
+- entity_id: bat
+  type: thing
+  name: bat
+  components:
+    aliases:
+    - vampire deranged bat vampire
+    takeable: false
+    here: There is a bat here.
+    portable: false
+    fresh: false
+    readable: false
+    wanted: true
+    position: 2
+  spatial_anchor: bat_room
+- entity_id: timbers
+  type: thing
+  name: broken timber
+  components:
+    aliases:
+    - wooden broken timbers pile
+    takeable: true
+    here: There is a broken timber here.
+    fresh: false
+    weight: 50
+    readable: false
+    wanted: true
+  spatial_anchor: timber_room
+- entity_id: diamond
+  type: thing
+  name: huge diamond
+  components:
+    aliases:
+    - huge enormous diamond treasure
+    takeable: true
+    here: There is an enormous diamond (perfectly cut) here.
+    fresh: false
+    weight: 5
+    readable: false
+    wanted: true
+  spatial_anchor: null
+- entity_id: jade
+  type: thing
+  name: jade figurine
+  components:
+    aliases:
+    - exquisite jade figurine treasure
+    takeable: true
+    here: There is an exquisite jade figurine here.
+    fresh: false
+    weight: 10
+    readable: false
+    wanted: true
+    position: 1
+  spatial_anchor: bat_room
+- entity_id: machine
+  type: thing
+  name: machine
+  components:
+    aliases:
+    - machine pdp10 dryer lid
+    takeable: false
+    here: There is a machine here.
+    portable: false
+    hidden: true
+    fresh: false
+    max_weight: 50
+    readable: false
+    wanted: true
+    reach_inside: false
+    opens: true
+  spatial_anchor: machine_room
+- entity_id: gunk
+  type: thing
+  name: small piece of vitreous slag
+  components:
+    aliases:
+    - small vitreous gunk piece slag
+    takeable: true
+    here: There is a small piece of vitreous slag here.
+    fresh: false
+    weight: 10
+    readable: false
+    wanted: true
+  spatial_anchor: null
+- entity_id: bracelet
+  type: thing
+  name: sapphire-encrusted bracelet
+  components:
+    aliases:
+    - sapphire bracelet jewel sapphire treasure
+    takeable: true
+    here: There is a sapphire-encrusted bracelet here.
+    fresh: false
+    weight: 10
+    readable: false
+    wanted: true
+  spatial_anchor: gas_room
+- entity_id: coal
+  type: thing
+  name: small pile of coal
+  components:
+    aliases:
+    - small coal pile heap
+    takeable: true
+    here: There is a small pile of coal here.
+    fresh: false
+    weight: 20
+    readable: false
+    wanted: true
+  spatial_anchor: dead_end_5
+- entity_id: machine_switch
+  type: thing
+  name: switch
+  components:
+    aliases:
+    - switch
+    takeable: false
+    here: There is a switch here.
+    portable: false
+    hidden: true
+    fresh: false
+    readable: false
+    wanted: false
+  spatial_anchor: machine_room
+- entity_id: inflated_boat
+  type: thing
+  name: magic boat
+  components:
+    aliases:
+    - inflat magic plastic seaworthy boat raft
+    takeable: true
+    here: There is a magic boat here.
+    fresh: false
+    weight: 20
+    max_weight: 100
+    readable: false
+    wanted: true
+    reach_inside: true
+    opens: false
+  spatial_anchor: null
+- entity_id: punctured_boat
+  type: thing
+  name: punctured boat
+  components:
+    aliases:
+    - plastic puncture large boat pile plastic
+    takeable: true
+    here: There is a punctured boat here.
+    fresh: false
+    weight: 20
+    readable: false
+    wanted: true
+  spatial_anchor: null
+- entity_id: pot_of_gold
+  type: thing
+  name: pot of gold
+  components:
+    aliases:
+    - gold pot gold treasure
+    takeable: true
+    here: There is a pot of gold here.
+    first: At the end of the rainbow is a pot of gold.
+    fresh: true
+    weight: 15
+    readable: false
+    wanted: true
+  spatial_anchor: null
+- entity_id: buoy
+  type: thing
+  name: red buoy
+  components:
+    aliases:
+    - red buoy
+    takeable: true
+    here: There is a red buoy here.
+    first: There is a red buoy here (probably a warning).
+    fresh: true
+    weight: 10
+    max_weight: 20
+    readable: false
+    wanted: true
+    reach_inside: false
+    opens: true
+  spatial_anchor: river_4
+- entity_id: emerald
+  type: thing
+  name: large emerald
+  components:
+    aliases:
+    - large emerald treasure
+    takeable: true
+    here: There is a large emerald here.
+    fresh: false
+    weight: 5
+    readable: false
+    wanted: true
+  spatial_anchor: buoy
+- entity_id: shovel
+  type: thing
+  name: shovel
+  components:
+    aliases:
+    - shovel tool tools
+    takeable: true
+    here: There is a shovel here.
+    fresh: false
+    weight: 15
+    readable: false
+    wanted: true
+  spatial_anchor: sandy_beach
+- entity_id: sand
+  type: thing
+  name: sand
+  components:
+    aliases:
+    - sand
+    takeable: false
+    here: There is a sand here.
+    portable: false
+    hidden: true
+    fresh: false
+    readable: false
+    wanted: false
+  spatial_anchor: sandy_cave
+- entity_id: scarab
+  type: thing
+  name: beautiful jeweled scarab
+  components:
+    aliases:
+    - beauti carved jeweled scarab bug beetle treasure
+    takeable: true
+    here: There is a beautiful jeweled scarab here.
+    fresh: false
+    weight: 8
+    readable: false
+    wanted: true
+  spatial_anchor: null
+- entity_id: map
+  type: thing
+  name: ancient map
+  components:
+    aliases:
+    - antique old ancient parchment map
+    takeable: true
+    here: There is a ancient map here.
+    first: In the trophy case is an ancient parchment which appears to be a map.
+    fresh: true
+    weight: 2
+    text: The map shows a forest with three clearings. The largest clearing contains a house. Three paths
+      leave the large clearing. One of these paths, leading southwest, is marked "To Stone Barrow".
+    readable: true
+    wanted: true
+  spatial_anchor: null
+- entity_id: boat_label
+  type: thing
+  name: tan label
+  components:
+    aliases:
+    - tan fine label fineprint print
+    takeable: true
+    here: There is a tan label here.
+    fresh: false
+    weight: 2
+    text: |2-
+        !!!!FROBOZZ MAGIC BOAT COMPANY!!!!
+
+      Hello, Sailor!
+
+      Instructions for use:
+
+         To get into a body of water, say "Launch".
+         To get to shore, say "Land" or the direction in which you want to maneuver the boat.
+
+      Warranty:
+
+        This boat is guaranteed against all defects for a period of 76 milliseconds from date of purchase or until first used, whichever comes first.
+
+      Warning:
+         This boat is made of thin plastic.
+         Good Luck!
+    readable: true
+    wanted: true
+  spatial_anchor: inflated_boat
+- entity_id: bauble
+  type: thing
+  name: beautiful brass bauble
+  components:
+    aliases:
+    - brass beauti bauble treasure
+    takeable: true
+    here: There is a beautiful brass bauble here.
+    fresh: false
+    weight: 5
+    readable: false
+    wanted: true
+  spatial_anchor: null
+- entity_id: barrow
+  type: thing
+  name: stone barrow
+  components:
+    aliases:
+    - massive stone barrow tomb
+    takeable: false
+    here: There is a stone barrow here.
+    portable: false
+    hidden: true
+    fresh: false
+    readable: false
+    wanted: false
+  spatial_anchor: stone_barrow
+- entity_id: barrow_door
+  type: thing
+  name: stone door
+  components:
+    aliases:
+    - huge stone door
+    takeable: false
+    here: There is a stone door here.
+    portable: false
+    hidden: true
+    fresh: false
+    readable: false
+    wanted: false
+  spatial_anchor: stone_barrow
+- entity_id: trap_door_below
+  type: thing
+  name: trap door
+  components:
+    aliases:
+    - trap dusty door trapdoor trap-door cover
+    takeable: false
+    here: There is a trap door here.
+    portable: false
+    hidden: true
+    fresh: false
+    readable: false
+    wanted: false
+  spatial_anchor: cellar
+- entity_id: white_house
+  type: thing
+  name: white house
+  components:
+    aliases:
+    - white beauti coloni house
+    takeable: false
+    here: There is a white house here.
+    portable: false
+    hidden: true
+    fresh: false
+    readable: false
+    wanted: false
+  spatial_anchor: west_of_house
+- entity_id: board
+  type: thing
+  name: board
+  components:
+    aliases:
+    - boards board
+    takeable: false
+    here: There is a board here.
+    portable: false
+    hidden: true
+    fresh: false
+    readable: false
+    wanted: false
+  spatial_anchor: west_of_house
+- entity_id: forest
+  type: thing
+  name: forest
+  components:
+    aliases:
+    - forest trees pines hemlocks
+    takeable: false
+    here: There is a forest here.
+    portable: false
+    hidden: true
+    fresh: false
+    readable: false
+    wanted: false
+  spatial_anchor: west_of_house
+- entity_id: tree
+  type: thing
+  name: tree
+  components:
+    aliases:
+    - large storm tree branch
+    takeable: false
+    here: There is a tree here.
+    portable: false
+    hidden: true
+    fresh: false
+    readable: false
+    wanted: false
+  spatial_anchor: null
+- entity_id: boarded_window
+  type: thing
+  name: boarded window
+  components:
+    aliases:
+    - boarded window
+    takeable: false
+    here: There is a boarded window here.
+    portable: false
+    hidden: true
+    fresh: false
+    readable: false
+    wanted: false
+  spatial_anchor: null
+- entity_id: kitchen_window
+  type: thing
+  name: kitchen window
+  components:
+    aliases:
+    - kitchen small window
+    takeable: false
+    here: There is a kitchen window here.
+    portable: false
+    hidden: true
+    fresh: false
+    readable: false
+    wanted: false
+  spatial_anchor: null
+- entity_id: climbable_cliff
+  type: thing
+  name: cliff
+  components:
+    aliases:
+    - rocky sheer wall cliff walls ledge
+    takeable: false
+    here: There is a cliff here.
+    portable: false
+    hidden: true
+    fresh: false
+    readable: false
+    wanted: false
+  spatial_anchor: null
+- entity_id: bodies
+  type: thing
+  name: pile of bodies
+  components:
+    aliases:
+    - mangled bodies body remains pile
+    takeable: false
+    here: There is a pile of bodies here.
+    portable: false
+    hidden: true
+    fresh: false
+    readable: false
+    wanted: true
+  spatial_anchor: null
+- entity_id: global_water
+  type: thing
+  name: quantity of water
+  components:
+    aliases:
+    - water quantity
+    takeable: false
+    here: There is a water here.
+    portable: false
+    fresh: false
+    hidden: true
+    readable: false
+    wanted: false
+  spatial_anchor: null
+- entity_id: crack
+  type: thing
+  name: crack
+  components:
+    aliases:
+    - narrow crack
+    takeable: false
+    here: There is a crack here.
+    portable: false
+    hidden: true
+    fresh: false
+    readable: false
+    wanted: false
+  spatial_anchor: null
+- entity_id: chimney
+  type: thing
+  name: chimney
+  components:
+    aliases:
+    - dark narrow chimney
+    takeable: false
+    here: There is a chimney here.
+    portable: false
+    hidden: true
+    fresh: false
+    readable: false
+    wanted: false
+  spatial_anchor: null
+- entity_id: stairs
+  type: thing
+  name: stairs
+  components:
+    aliases:
+    - stone dark marble forbidding steep stairs steps staircase stairway
+    takeable: false
+    here: There is a stairs here.
+    portable: false
+    hidden: true
+    fresh: false
+    readable: false
+    wanted: false
+  spatial_anchor: null
+- entity_id: ladder
+  type: thing
+  name: wooden ladder
+  components:
+    aliases:
+    - wooden rickety narrow ladder
+    takeable: false
+    here: There is a wooden ladder here.
+    portable: false
+    hidden: true
+    fresh: false
+    readable: false
+    wanted: false
+  spatial_anchor: null
+- entity_id: slide
+  type: thing
+  name: chute
+  components:
+    aliases:
+    - steep metal twisting chute ramp slide
+    takeable: false
+    here: There is a chute here.
+    portable: false
+    fresh: false
+    hidden: true
+    readable: false
+    wanted: false
+  spatial_anchor: null
+- entity_id: granite_wall
+  type: thing
+  name: granite wall
+  components:
+    aliases:
+    - granite wall
+    takeable: false
+    here: There is a granite wall here.
+    portable: false
+    fresh: false
+    hidden: true
+    readable: false
+    wanted: false
+  spatial_anchor: null
+- entity_id: river
+  type: thing
+  name: river
+  components:
+    aliases:
+    - frigid river
+    takeable: false
+    here: There is a river here.
+    portable: false
+    hidden: true
+    fresh: false
+    readable: false
+    wanted: false
+  spatial_anchor: null
+- entity_id: rainbow
+  type: thing
+  name: rainbow
+  components:
+    aliases:
+    - rainbow
+    takeable: false
+    here: There is a rainbow here.
+    portable: false
+    hidden: true
+    fresh: false
+    readable: false
+    wanted: false
+  spatial_anchor: null
+- entity_id: white_cliff
+  type: thing
+  name: white cliffs
+  components:
+    aliases:
+    - white cliff cliffs
+    takeable: false
+    here: There is a white cliffs here.
+    portable: false
+    hidden: true
+    fresh: false
+    readable: false
+    wanted: false
+  spatial_anchor: null
+- entity_id: songbird
+  type: thing
+  name: songbird
+  components:
+    aliases:
+    - song bird songbird
+    takeable: false
+    here: There is a songbird here.
+    portable: false
+    hidden: true
+    fresh: false
+    readable: false
+    wanted: false
+  spatial_anchor: null
+- entity_id: grate
+  type: thing
+  name: grating
+  components:
+    aliases:
+    - grate grating
+    takeable: false
+    here: There is a grating here.
+    portable: false
+    hidden: true
+    fresh: false
+    readable: false
+    wanted: false
+  spatial_anchor: grating_room
+- entity_id: prowler
+  type: marker
+  name: (prowler)
+  components:
+    portable: false
+    hidden: true
+    takeable: false
+    fresh: false
+  spatial_anchor: round_room
+- entity_id: stash
+  type: marker
+  name: (stash)
+  components:
+    portable: false
+    hidden: true
+    takeable: false
+    fresh: false
+  spatial_anchor: null
+- entity_id: deep
+  type: marker
+  name: (deep)
+  components:
+    portable: false
+    hidden: true
+    takeable: false
+    fresh: false
+  spatial_anchor: null
+- entity_id: void
+  type: marker
+  name: (void)
+  components:
+    portable: false
+    hidden: true
+    takeable: false
+    fresh: false
+  spatial_anchor: null
+- entity_id: between
+  type: marker
+  name: (between)
+  components:
+    portable: false
+    hidden: true
+    takeable: false
+    fresh: false
+  spatial_anchor: null
+- entity_id: lake
+  type: thing
+  name: lake
+  components:
+    portable: false
+    hidden: true
+    takeable: false
+    fresh: false
+    here: ''
+    aliases:
+    - lake
+  spatial_anchor: null
+- entity_id: stream
+  type: thing
+  name: stream
+  components:
+    portable: false
+    hidden: true
+    takeable: false
+    fresh: false
+    here: ''
+    aliases:
+    - stream
+  spatial_anchor: null
+- entity_id: chasm
+  type: thing
+  name: chasm
+  components:
+    portable: false
+    hidden: true
+    takeable: false
+    fresh: false
+    here: ''
+    aliases:
+    - chasm
+  spatial_anchor: null
+- entity_id: gate
+  type: thing
+  name: gate
+  components:
+    portable: false
+    hidden: true
+    takeable: false
+    fresh: false
+    here: ''
+    aliases:
+    - gates gateway
+  spatial_anchor: null
+- entity_id: paint
+  type: thing
+  name: paint
+  components:
+    portable: false
+    hidden: true
+    takeable: false
+    fresh: false
+    here: ''
+    aliases:
+    - paint
+  spatial_anchor: null
+- entity_id: chain
+  type: thing
+  name: chain
+  components:
+    portable: false
+    hidden: true
+    takeable: false
+    fresh: false
+    here: ''
+    aliases:
+    - chain
+  spatial_anchor: null
+- entity_id: gas
+  type: thing
+  name: gas
+  components:
+    portable: false
+    hidden: true
+    takeable: false
+    fresh: false
+    here: ''
+    aliases:
+    - gas odor
+  spatial_anchor: null
+- entity_id: mountain_range
+  type: thing
+  name: mountain range
+  components:
+    aliases:
+    - impassable flathead mountain range
+    takeable: false
+    here: There is a mountain range here.
+    portable: false
+    hidden: true
+    fresh: false
+    readable: false
+    wanted: false
+  spatial_anchor: mountains
+- entity_id: front_door
+  type: thing
+  name: door
+  components:
+    aliases:
+    - front boarded door
+    takeable: false
+    here: There is a door here.
+    portable: false
+    hidden: true
+    fresh: false
+    readable: false
+    wanted: false
+  spatial_anchor: west_of_house
+- entity_id: wooden_door
+  type: thing
+  name: wooden door
+  components:
+    aliases:
+    - wooden gothic strange west door lettering writing
+    takeable: false
+    here: There is a wooden door here.
+    portable: false
+    hidden: true
+    fresh: false
+    text: The engravings translate to "This space intentionally left blank."
+    readable: true
+    wanted: false
+  spatial_anchor: living_room
+- entity_id: self
+  type: marker
+  name: (self)
+  components:
+    portable: false
+    weight: 0
+    hidden: true
+    takeable: false
+    fresh: false
+    reach_inside: true
+  spatial_anchor: adventurer
+- entity_id: me
+  type: marker
+  name: you
+  components:
+    portable: false
+    weight: 0
+    hidden: true
+    takeable: false
+    fresh: false
+    aliases:
+    - me myself self cretin
+  spatial_anchor: self
+- entity_id: hands
+  type: marker
+  name: pair of hands
+  components:
+    portable: false
+    weight: 0
+    hidden: true
+    takeable: false
+    fresh: false
+    aliases:
+    - bare pair hands hand
+  spatial_anchor: self
+- entity_id: lungs
+  type: marker
+  name: blast of air
+  components:
+    portable: false
+    weight: 0
+    hidden: true
+    takeable: false
+    fresh: false
+    aliases:
+    - lungs air mouth breath
+  spatial_anchor: self
+- entity_id: ground
+  type: marker
+  name: ground
+  components:
+    portable: false
+    weight: 0
+    hidden: true
+    takeable: false
+    fresh: false
+    aliases:
+    - ground dirt floor
+  spatial_anchor: self
+- entity_id: grue
+  type: marker
+  name: lurking grue
+  components:
+    portable: false
+    weight: 0
+    hidden: true
+    takeable: false
+    fresh: false
+    aliases:
+    - lurking sinister hungry silent grue
+  spatial_anchor: self
+- entity_id: sailor
+  type: marker
+  name: sailor
+  components:
+    portable: false
+    weight: 0
+    hidden: true
+    takeable: false
+    fresh: false
+    aliases:
+    - sailor footpad aviator
+  spatial_anchor: self
+- entity_id: blessings
+  type: marker
+  name: blessings
+  components:
+    portable: false
+    weight: 0
+    hidden: true
+    takeable: false
+    fresh: false
+    aliases:
+    - blessings graces
+  spatial_anchor: self
+- entity_id: zorkmid
+  type: marker
+  name: zorkmid
+  components:
+    portable: false
+    weight: 0
+    hidden: true
+    takeable: false
+    fresh: false
+    aliases:
+    - zorkmid
+  spatial_anchor: self
+- entity_id: teeth
+  type: marker
+  name: set of teeth
+  components:
+    portable: false
+    weight: 0
+    hidden: true
+    takeable: false
+    fresh: false
+    aliases:
+    - overboard teeth
+  spatial_anchor: self
+- entity_id: pathobj
+  type: marker
+  name: passage
+  components:
+    portable: false
+    weight: 0
+    hidden: true
+    takeable: false
+    fresh: false
+    aliases:
+    - forest narrow long winding trail path
+  spatial_anchor: self
+- entity_id: halo
+  type: marker
+  name: (halo)
+  components:
+    portable: true
+    weight: 0
+    hidden: true
+    takeable: false
+    fresh: false
+    light: true
+  spatial_anchor: null

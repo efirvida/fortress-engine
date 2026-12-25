@@ -2,7 +2,7 @@
 
 **Para qué.** Comprobar que el motor no está escrito a la medida de Fortaleza. Los tres Zork serán un mundo, `worlds/zork`, con tres episodios.
 
-**Estado.** Existen el árbitro y `scripts/import_zil.py`, que saca del código original los lugares, salidas, objetos y textos como datos. El mundo está por hacer.
+**Estado.** Zork I está completo: se termina con los 350 puntos y responde como el original en los recorridos comparados. Un jugador aislado, que solo tenía la terminal, lo terminó con 350 puntos en 956 movimientos. Zork II y III están por hacer.
 
 ## Fuentes y licencia
 
@@ -11,6 +11,27 @@
 ## El árbitro
 
 `tests/zork/zmachine.py` ejecuta los `.z3` publicados, sin cambiarlos. Con él se comparan las respuestas orden a orden. El azar lleva semilla. Vive en `tests/`: el motor no puede usarlo.
+
+## Cómo se escribe el mundo
+
+`worlds/zork` no se edita a mano: lo escribe `scripts/zork/z1/build.py`, que toma los lugares, objetos y textos del código publicado (`scripts/zork/zil/`) y añade las reglas, escritas una a una. `tests/zork/test_generated.py` comprueba que el YAML del repositorio es justo ese.
+
+Las pruebas comparan orden a orden:
+
+- `test_walkthrough.py`: la partida entera, en los dos juegos.
+- `test_calm.py`: treinta paseos por todas las zonas, sin trol ni ladrón.
+- `test_troll.py` y `test_maze.py`: peleas y laberinto, con semillas en que los dos juegos tienen la misma suerte. Si el mundo cambia cuántas veces tira los dados hay que buscarlas otra vez (`python -m tests.zork.find_fights`).
+
+## En qué difiere del original
+
+- Las frases al azar pueden repetirse seguidas.
+- Al morir, las cosas caen en sitios fijos.
+- La sala ruidosa cuenta un turno más, y lo que queda de una línea con varias órdenes no se pierde en ella.
+- El ladrón no pasea por el embalse vacío, y el espejo no le afecta.
+- `put X on Y` responde como `put X in Y`; no se entiende `give troll sword`, sin `to`.
+- El original dice que no conoce una palabra; aquí, si es el nombre de una cosa, que no se ve.
+- `verbose`, `brief` y `superbrief` responden pero no cambian nada, y no hay `restart` ni `script`. Falta también un verbo del original, a propósito: `rape`.
+- `undo`, `saves` y las tres ranuras para guardar son del motor.
 
 ## Reglas del trabajo
 
@@ -29,23 +50,26 @@ Probado en mundos diminutos con el motor 1.0.0. Los límites generales están en
 - Todos sus verbos, sinónimos, acciones, acertijos y puertas.
 - Los mensajes en inglés (`messages` y las plantillas del narrador).
 - `take all`, con `@all`.
-- Descripciones que cambian: varias reglas de `look` con `when`. Si un lugar combina muchos estados, las reglas se multiplican; se medirá al llegar a la sala de estar.
+- Descripciones que cambian: varias reglas de `look` con `when`.
 - Puntos y movimientos, con contadores y `{flag:puntos}`.
 - La batería de la lámpara y otros relojes, con `@tick`.
-- Estar dentro de algo: un `TELEPORT` a esa cosa. Que se mueva con alguien dentro está por probar.
+- Estar dentro de algo: un `TELEPORT` a esa cosa. La barca del río navega con quien va dentro.
 
 **Pide ampliar el motor** (en el orden en que aparece al jugar):
 
 1. Direcciones sueltas: `south`, `s`. **Hecho**: `directions`.
-2. Ver y coger lo que hay en el buzón abierto. **Hecho**: `reach_inside`. Queda ver sin tocar (vitrina cerrada).
+2. Ver y coger lo que hay en el buzón abierto. **Hecho**: `reach_inside`. Queda ver sin tocar: la vitrina cerrada enseña lo que tiene y una regla dice que no se alcanza.
 3. `put X in Y` para cualquier Y. **Hecho**: `@context` en los operadores.
 4. `turn on` y `turn off`; `lamp` y `lantern` para la misma cosa. **Hecho**: verbos de varias palabras y `aliases`.
 5. Oscuridad: que no se pueda tocar lo que no se ve. **Hecho**: `dark`, `light` e `is_dark`.
 6. Una frase propia por cada cosa al mirar. **Hecho**: listas con reglas (`{contents:@verbo|newest}`, porque Zork pone primero lo último que se soltó).
 7. Una frase propia en cada salida negada. **Hecho**: `refusal`.
-8. `it`, `again`, `then`. **Hecho**: `pronouns`, `repeat_words`, `order_separators`. `take lamp and sword` y `take all`, cosa por cosa: **hecho**, con `conjunctions` y `@each`. Queda `all but`.
+8. `it`, `again`, `then`. **Hecho**: `pronouns`, `repeat_words`, `order_separators`. `take lamp and sword` y `take all`, cosa por cosa: **hecho**, con `conjunctions` y `@each`. `all but`: **hecho**, con `except_words`. Contestar a «What do you want to take?»: **hecho**, con `asks`.
 9. Azar: el trol y el ladrón. **Hecho**: `FLAG` con `roll`.
-10. `robot, go east` (Zork II).
+10. Lo que cabe en un recipiente. **Hecho**: `max_weight` en cualquier cosa.
+11. Una acción que falla con su propia frase y gasta el turno. **Hecho**: `refusal` en las acciones.
+12. Reglas para cualquier orden (la sala ruidosa, estar muerto). **Hecho**: `@any`.
+13. `robot, go east` (Zork II). **Hecho** en el motor: `address_marks`.
 
 ## Tamaño
 
@@ -53,8 +77,8 @@ Cada juego tiene entre 86 y 110 lugares, entre 121 y 147 objetos y unas 200 ruti
 
 ## Orden
 
-1. **Casa blanca**: del buzón al sótano. Ampliaciones 1 a 5.
-2. **Zork I completo**: azar, trol, ladrón, tesoros, puntos y bote.
+1. **Casa blanca**: del buzón al sótano. Hecho.
+2. **Zork I completo**: azar, trol, ladrón, tesoros, puntos y bote. Hecho.
 3. **Zork II**: mago, robot, cubo y globo.
 4. **Zork III**: reglas propias y final.
 

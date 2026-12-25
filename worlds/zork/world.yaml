@@ -1,0 +1,23 @@
+world_id: zork
+name: Zork
+language: en
+defeat_flag: lost_game
+description: An adaptation of Zork I, II and III, whose source code Microsoft published under the MIT
+  licence. Not an official product.
+narrator:
+  plugin: template
+  options:
+    templates:
+      entity_entered: ''
+      episode_completed: '{victory_text}'
+      game_completed: ''
+      game_over: ''
+      episode_started: |-
+        {episode_name}
+
+        {description}
+protagonists:
+- adventurer
+prompt: |2-
+
+  >

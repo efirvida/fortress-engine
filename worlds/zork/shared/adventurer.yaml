@@ -1,0 +1,6 @@
+entity_id: adventurer
+type: person
+name: cretin
+components:
+  max_weight: 95
+spatial_anchor: null

@@ -1,0 +1,1040 @@
+- hyper_edge_id: go_63
+  name: go_63
+  priority: 0
+  clique:
+    subject: player
+    verb: go
+    target: '@absent'
+  output: You can't go that way.
+- hyper_edge_id: tick_64
+  name: tick_64
+  priority: 90000
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_has_component
+    entity: '@anchor'
+    component: has_white_house
+    value: true
+  - type: entity_not_in_room
+    entity: white_house
+    room: '@anchor'
+  operators:
+  - type: TRANSFER
+    entity: white_house
+    to_container: '@anchor'
+  output: ''
+- hyper_edge_id: tick_65
+  name: tick_65
+  priority: 90000
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_has_component
+    entity: '@anchor'
+    component: has_board
+    value: true
+  - type: entity_not_in_room
+    entity: board
+    room: '@anchor'
+  operators:
+  - type: TRANSFER
+    entity: board
+    to_container: '@anchor'
+  output: ''
+- hyper_edge_id: tick_66
+  name: tick_66
+  priority: 90000
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_has_component
+    entity: '@anchor'
+    component: has_forest
+    value: true
+  - type: entity_not_in_room
+    entity: forest
+    room: '@anchor'
+  operators:
+  - type: TRANSFER
+    entity: forest
+    to_container: '@anchor'
+  output: ''
+- hyper_edge_id: tick_67
+  name: tick_67
+  priority: 90000
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_has_component
+    entity: '@anchor'
+    component: has_tree
+    value: true
+  - type: entity_not_in_room
+    entity: tree
+    room: '@anchor'
+  operators:
+  - type: TRANSFER
+    entity: tree
+    to_container: '@anchor'
+  output: ''
+- hyper_edge_id: tick_68
+  name: tick_68
+  priority: 90000
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_has_component
+    entity: '@anchor'
+    component: has_boarded_window
+    value: true
+  - type: entity_not_in_room
+    entity: boarded_window
+    room: '@anchor'
+  operators:
+  - type: TRANSFER
+    entity: boarded_window
+    to_container: '@anchor'
+  output: ''
+- hyper_edge_id: tick_69
+  name: tick_69
+  priority: 90000
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_has_component
+    entity: '@anchor'
+    component: has_kitchen_window
+    value: true
+  - type: entity_not_in_room
+    entity: kitchen_window
+    room: '@anchor'
+  operators:
+  - type: TRANSFER
+    entity: kitchen_window
+    to_container: '@anchor'
+  output: ''
+- hyper_edge_id: tick_70
+  name: tick_70
+  priority: 90000
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_has_component
+    entity: '@anchor'
+    component: has_climbable_cliff
+    value: true
+  - type: entity_not_in_room
+    entity: climbable_cliff
+    room: '@anchor'
+  operators:
+  - type: TRANSFER
+    entity: climbable_cliff
+    to_container: '@anchor'
+  output: ''
+- hyper_edge_id: tick_71
+  name: tick_71
+  priority: 90000
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_has_component
+    entity: '@anchor'
+    component: has_bodies
+    value: true
+  - type: entity_not_in_room
+    entity: bodies
+    room: '@anchor'
+  operators:
+  - type: TRANSFER
+    entity: bodies
+    to_container: '@anchor'
+  output: ''
+- hyper_edge_id: tick_72
+  name: tick_72
+  priority: 90000
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_has_component
+    entity: '@anchor'
+    component: has_global_water
+    value: true
+  - type: entity_not_in_room
+    entity: global_water
+    room: '@anchor'
+  operators:
+  - type: TRANSFER
+    entity: global_water
+    to_container: '@anchor'
+  output: ''
+- hyper_edge_id: tick_73
+  name: tick_73
+  priority: 90000
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_has_component
+    entity: '@anchor'
+    component: has_crack
+    value: true
+  - type: entity_not_in_room
+    entity: crack
+    room: '@anchor'
+  operators:
+  - type: TRANSFER
+    entity: crack
+    to_container: '@anchor'
+  output: ''
+- hyper_edge_id: tick_74
+  name: tick_74
+  priority: 90000
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_has_component
+    entity: '@anchor'
+    component: has_chimney
+    value: true
+  - type: entity_not_in_room
+    entity: chimney
+    room: '@anchor'
+  operators:
+  - type: TRANSFER
+    entity: chimney
+    to_container: '@anchor'
+  output: ''
+- hyper_edge_id: tick_75
+  name: tick_75
+  priority: 90000
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_has_component
+    entity: '@anchor'
+    component: has_stairs
+    value: true
+  - type: entity_not_in_room
+    entity: stairs
+    room: '@anchor'
+  operators:
+  - type: TRANSFER
+    entity: stairs
+    to_container: '@anchor'
+  output: ''
+- hyper_edge_id: tick_76
+  name: tick_76
+  priority: 90000
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_has_component
+    entity: '@anchor'
+    component: has_ladder
+    value: true
+  - type: entity_not_in_room
+    entity: ladder
+    room: '@anchor'
+  operators:
+  - type: TRANSFER
+    entity: ladder
+    to_container: '@anchor'
+  output: ''
+- hyper_edge_id: tick_77
+  name: tick_77
+  priority: 90000
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_has_component
+    entity: '@anchor'
+    component: has_slide
+    value: true
+  - type: entity_not_in_room
+    entity: slide
+    room: '@anchor'
+  operators:
+  - type: TRANSFER
+    entity: slide
+    to_container: '@anchor'
+  output: ''
+- hyper_edge_id: tick_78
+  name: tick_78
+  priority: 90000
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_has_component
+    entity: '@anchor'
+    component: has_granite_wall
+    value: true
+  - type: entity_not_in_room
+    entity: granite_wall
+    room: '@anchor'
+  operators:
+  - type: TRANSFER
+    entity: granite_wall
+    to_container: '@anchor'
+  output: ''
+- hyper_edge_id: tick_79
+  name: tick_79
+  priority: 90000
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_has_component
+    entity: '@anchor'
+    component: has_river
+    value: true
+  - type: entity_not_in_room
+    entity: river
+    room: '@anchor'
+  operators:
+  - type: TRANSFER
+    entity: river
+    to_container: '@anchor'
+  output: ''
+- hyper_edge_id: tick_80
+  name: tick_80
+  priority: 90000
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_has_component
+    entity: '@anchor'
+    component: has_rainbow
+    value: true
+  - type: entity_not_in_room
+    entity: rainbow
+    room: '@anchor'
+  operators:
+  - type: TRANSFER
+    entity: rainbow
+    to_container: '@anchor'
+  output: ''
+- hyper_edge_id: tick_81
+  name: tick_81
+  priority: 90000
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_has_component
+    entity: '@anchor'
+    component: has_white_cliff
+    value: true
+  - type: entity_not_in_room
+    entity: white_cliff
+    room: '@anchor'
+  operators:
+  - type: TRANSFER
+    entity: white_cliff
+    to_container: '@anchor'
+  output: ''
+- hyper_edge_id: tick_82
+  name: tick_82
+  priority: 90000
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_has_component
+    entity: '@anchor'
+    component: has_songbird
+    value: true
+  - type: entity_not_in_room
+    entity: songbird
+    room: '@anchor'
+  operators:
+  - type: TRANSFER
+    entity: songbird
+    to_container: '@anchor'
+  output: ''
+- hyper_edge_id: tick_83
+  name: tick_83
+  priority: 90000
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_has_component
+    entity: '@anchor'
+    component: has_chain
+    value: true
+  - type: entity_not_in_room
+    entity: chain
+    room: '@anchor'
+  operators:
+  - type: TRANSFER
+    entity: chain
+    to_container: '@anchor'
+  output: ''
+- hyper_edge_id: tick_84
+  name: tick_84
+  priority: 90000
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_has_component
+    entity: '@anchor'
+    component: has_chasm
+    value: true
+  - type: entity_not_in_room
+    entity: chasm
+    room: '@anchor'
+  operators:
+  - type: TRANSFER
+    entity: chasm
+    to_container: '@anchor'
+  output: ''
+- hyper_edge_id: tick_85
+  name: tick_85
+  priority: 90000
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_has_component
+    entity: '@anchor'
+    component: has_gas
+    value: true
+  - type: entity_not_in_room
+    entity: gas
+    room: '@anchor'
+  operators:
+  - type: TRANSFER
+    entity: gas
+    to_container: '@anchor'
+  output: ''
+- hyper_edge_id: tick_86
+  name: tick_86
+  priority: 90000
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_has_component
+    entity: '@anchor'
+    component: has_gate
+    value: true
+  - type: entity_not_in_room
+    entity: gate
+    room: '@anchor'
+  operators:
+  - type: TRANSFER
+    entity: gate
+    to_container: '@anchor'
+  output: ''
+- hyper_edge_id: tick_87
+  name: tick_87
+  priority: 90000
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_has_component
+    entity: '@anchor'
+    component: has_lake
+    value: true
+  - type: entity_not_in_room
+    entity: lake
+    room: '@anchor'
+  operators:
+  - type: TRANSFER
+    entity: lake
+    to_container: '@anchor'
+  output: ''
+- hyper_edge_id: tick_88
+  name: tick_88
+  priority: 90000
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_has_component
+    entity: '@anchor'
+    component: has_paint
+    value: true
+  - type: entity_not_in_room
+    entity: paint
+    room: '@anchor'
+  operators:
+  - type: TRANSFER
+    entity: paint
+    to_container: '@anchor'
+  output: ''
+- hyper_edge_id: tick_89
+  name: tick_89
+  priority: 90000
+  clique:
+    verb: '@tick'
+  when:
+  - type: entity_has_component
+    entity: '@anchor'
+    component: has_stream
+    value: true
+  - type: entity_not_in_room
+    entity: stream
+    room: '@anchor'
+  operators:
+  - type: TRANSFER
+    entity: stream
+    to_container: '@anchor'
+  output: ''
+- hyper_edge_id: take_90
+  name: take_90
+  priority: 9
+  clique:
+    subject: player
+    verb: take
+    target: '*'
+  when:
+  - type: entity_in_room
+    entity: '@target'
+    room: player
+  output: You already have that!
+- hyper_edge_id: take_91
+  name: take_91
+  priority: 1
+  clique:
+    subject: player
+    verb: take
+    target: '*'
+  when:
+  - type: entity_has_component
+    entity: '@target'
+    component: takeable
+    value: true
+  - type: entity_has_component
+    entity: '@target'
+    component: fresh
+    value: true
+  operators:
+  - type: TRANSFER
+    entity: '*'
+    to_container: player
+  - type: TRANSFORM
+    entity: '*'
+    component: fresh
+    old_value: true
+    new_value: false
+  output: Taken.
+  refusal: Your load is too heavy.
+- hyper_edge_id: take_92
+  name: take_92
+  priority: 0
+  clique:
+    subject: player
+    verb: take
+    target: '*'
+  when:
+  - type: entity_has_component
+    entity: '@target'
+    component: takeable
+    value: true
+  operators:
+  - type: TRANSFER
+    entity: '*'
+    to_container: player
+  output: Taken.
+  refusal: Your load is too heavy.
+- hyper_edge_id: take_93
+  name: take_93
+  priority: 1
+  clique:
+    subject: player
+    verb: take
+    target: '*'
+  when:
+  - type: entity_has_component
+    entity: '@target'
+    component: takeable
+    value: true
+  - type: entity_has_component
+    entity: '@target'
+    component: fresh
+    value: true
+  - type: flag_compare
+    flag: wounds
+    op: gte
+    value: 1
+  operators:
+  - type: TRANSFER
+    entity: '*'
+    to_container: player
+  - type: TRANSFORM
+    entity: '*'
+    component: fresh
+    old_value: true
+    new_value: false
+  output: Taken.
+  refusal: Your load is too heavy, especially in light of your condition.
+- hyper_edge_id: take_94
+  name: take_94
+  priority: 0
+  clique:
+    subject: player
+    verb: take
+    target: '*'
+  when:
+  - type: entity_has_component
+    entity: '@target'
+    component: takeable
+    value: true
+  - type: flag_compare
+    flag: wounds
+    op: gte
+    value: 1
+  operators:
+  - type: TRANSFER
+    entity: '*'
+    to_container: player
+  output: Taken.
+  refusal: Your load is too heavy, especially in light of your condition.
+- hyper_edge_id: take_95
+  name: take_95
+  priority: -1
+  clique:
+    subject: player
+    verb: take
+    target: '*'
+  when:
+  - type: flag_compare
+    flag: quip
+    op: lte
+    value: 15
+  output: A valiant attempt.
+- hyper_edge_id: take_96
+  name: take_96
+  priority: -1
+  clique:
+    subject: player
+    verb: take
+    target: '*'
+  when:
+  - type: flag_compare
+    flag: quip
+    op: gt
+    value: 15
+  - type: flag_compare
+    flag: quip
+    op: lte
+    value: 30
+  output: You can't be serious.
+- hyper_edge_id: take_97
+  name: take_97
+  priority: -1
+  clique:
+    subject: player
+    verb: take
+    target: '*'
+  when:
+  - type: flag_compare
+    flag: quip
+    op: gt
+    value: 30
+  - type: flag_compare
+    flag: quip
+    op: lte
+    value: 45
+  output: An interesting idea...
+- hyper_edge_id: take_98
+  name: take_98
+  priority: -1
+  clique:
+    subject: player
+    verb: take
+    target: '*'
+  when:
+  - type: flag_compare
+    flag: quip
+    op: gt
+    value: 45
+  output: What a concept!
+- hyper_edge_id: take_99
+  name: take_99
+  priority: 10
+  clique:
+    subject: player
+    verb: take
+    target: water
+  when:
+  - type: entity_in_room
+    entity: water
+    room: bottle
+  output: It's in the bottle. Perhaps you should take that instead.
+- hyper_edge_id: take_100
+  name: take_100
+  priority: 11
+  clique:
+    subject: player
+    verb: take
+    target: water
+    context: bottle
+  when:
+  - type: entity_in_room
+    entity: water
+    room: bottle
+  - type: entity_has_component
+    entity: bottle
+    component: uncorked
+    value: true
+  output: The water slips through your fingers.
+- hyper_edge_id: take_101
+  name: take_101
+  priority: 0
+  clique:
+    subject: player
+    verb: take
+    target: trophy_case
+  output: The trophy case is securely fastened to the wall.
+- hyper_edge_id: take_102
+  name: take_102
+  priority: 0
+  clique:
+    subject: player
+    verb: take
+    target: rug
+  output: The rug is extremely heavy and cannot be carried.
+- hyper_edge_id: drop_103
+  name: drop_103
+  priority: 0
+  clique:
+    subject: player
+    verb: drop
+    target: '*'
+  when:
+  - type: entity_in_room
+    entity: '@target'
+    room: player
+  operators:
+  - type: TRANSFER
+    entity: '*'
+    to_container: '@anchor'
+  output: Dropped.
+- hyper_edge_id: drop_104
+  name: drop_104
+  priority: -1
+  clique:
+    subject: player
+    verb: drop
+    target: '*'
+  output: You don't have the {name}.
+- hyper_edge_id: put_105
+  name: put_105
+  priority: 0
+  clique:
+    subject: player
+    verb: put
+    target: '*'
+    context: '*'
+  when:
+  - type: entity_has_component
+    entity: '@context'
+    component: reach_inside
+    value: true
+  operators:
+  - type: TRANSFER
+    entity: '*'
+    to_container: '@context'
+  output: Done.
+  refusal: There's no room.
+- hyper_edge_id: put_106
+  name: put_106
+  priority: -2
+  clique:
+    subject: player
+    verb: put
+    target: '*'
+    context: '*'
+  output: You can't do that.
+- hyper_edge_id: put_107
+  name: put_107
+  priority: -1
+  clique:
+    subject: player
+    verb: put
+    target: '*'
+    context: '*'
+  when:
+  - type: entity_has_component
+    entity: '@context'
+    component: opens
+    value: true
+  output: The {said_context} isn't open.
+- hyper_edge_id: open_108
+  name: open_108
+  priority: 3
+  clique:
+    subject: player
+    verb: open
+    target: '*'
+  when:
+  - type: entity_has_component
+    entity: '@target'
+    component: opens
+    value: true
+  - type: entity_has_component
+    entity: '@target'
+    component: reach_inside
+    value: true
+  output: It is already open.
+- hyper_edge_id: open_109
+  name: open_109
+  priority: 2
+  clique:
+    subject: player
+    verb: open
+    target: '*'
+  when:
+  - type: entity_has_component
+    entity: '@target'
+    component: opens
+    value: true
+  - type: container_empty
+    room: '@target'
+  operators:
+  - type: TRANSFORM
+    entity: '*'
+    component: reach_inside
+    old_value: false
+    new_value: true
+  output: Opened.
+- hyper_edge_id: open_110
+  name: open_110
+  priority: 6
+  clique:
+    subject: player
+    verb: open
+    target: '*'
+  when:
+  - type: entity_has_component
+    entity: '@target'
+    component: opens
+    value: true
+  - type: container_empty
+    room: '@target'
+  - type: entity_has_component
+    entity: '@target'
+    component: fresh
+    value: true
+  operators:
+  - type: TRANSFORM
+    entity: '*'
+    component: reach_inside
+    old_value: false
+    new_value: true
+  - type: TRANSFORM
+    entity: '*'
+    component: fresh
+    old_value: true
+    new_value: false
+  output: Opened.
+- hyper_edge_id: open_111
+  name: open_111
+  priority: 1
+  clique:
+    subject: player
+    verb: open
+    target: '*'
+  when:
+  - type: entity_has_component
+    entity: '@target'
+    component: opens
+    value: true
+  operators:
+  - type: TRANSFORM
+    entity: '*'
+    component: reach_inside
+    old_value: false
+    new_value: true
+  output: Opening the {name} reveals {inside:@a}.
+- hyper_edge_id: open_112
+  name: open_112
+  priority: 5
+  clique:
+    subject: player
+    verb: open
+    target: '*'
+  when:
+  - type: entity_has_component
+    entity: '@target'
+    component: opens
+    value: true
+  - type: entity_has_component
+    entity: '@target'
+    component: fresh
+    value: true
+  operators:
+  - type: TRANSFORM
+    entity: '*'
+    component: reach_inside
+    old_value: false
+    new_value: true
+  - type: TRANSFORM
+    entity: '*'
+    component: fresh
+    old_value: true
+    new_value: false
+  output: Opening the {name} reveals {inside:@a}.
+- hyper_edge_id: open_113
+  name: open_113
+  priority: -1
+  clique:
+    subject: player
+    verb: open
+    target: '*'
+  output: You must tell me how to do that to a {name}.
+- hyper_edge_id: a_114
+  name: a_114
+  priority: 0
+  clique:
+    subject: player
+    verb: '@a'
+    target: '*'
+  output: a {name}
+- hyper_edge_id: open_115
+  name: open_115
+  priority: 2
+  clique:
+    subject: player
+    verb: open
+    target: sandwich_bag
+  when:
+  - type: entity_has_component
+    entity: sandwich_bag
+    component: reach_inside
+    value: false
+  - type: entity_in_room
+    entity: garlic
+    room: sandwich_bag
+  - type: entity_in_room
+    entity: lunch
+    room: sandwich_bag
+  operators:
+  - type: TRANSFORM
+    entity: '*'
+    component: reach_inside
+    old_value: false
+    new_value: true
+  output: Opening the brown sack reveals a clove of garlic, and a lunch.
+- hyper_edge_id: open_116
+  name: open_116
+  priority: 6
+  clique:
+    subject: player
+    verb: open
+    target: sandwich_bag
+  when:
+  - type: entity_has_component
+    entity: sandwich_bag
+    component: reach_inside
+    value: false
+  - type: entity_in_room
+    entity: garlic
+    room: sandwich_bag
+  - type: entity_in_room
+    entity: lunch
+    room: sandwich_bag
+  - type: entity_has_component
+    entity: '@target'
+    component: fresh
+    value: true
+  operators:
+  - type: TRANSFORM
+    entity: '*'
+    component: reach_inside
+    old_value: false
+    new_value: true
+  - type: TRANSFORM
+    entity: '*'
+    component: fresh
+    old_value: true
+    new_value: false
+  output: Opening the brown sack reveals a clove of garlic, and a lunch.
+- hyper_edge_id: put_117
+  name: put_117
+  priority: 3
+  clique:
+    subject: player
+    verb: put
+    target: '*'
+    context: '*'
+  when:
+  - type: entity_not_in_room
+    entity: '@target'
+    room: player
+  - type: entity_has_component
+    entity: '@context'
+    component: reach_inside
+    value: true
+  output: You don't have the {name}.
+- hyper_edge_id: close_118
+  name: close_118
+  priority: 1
+  clique:
+    subject: player
+    verb: close
+    target: '*'
+  when:
+  - type: entity_has_component
+    entity: '@target'
+    component: opens
+    value: true
+  - type: entity_has_component
+    entity: '@target'
+    component: reach_inside
+    value: true
+  operators:
+  - type: TRANSFORM
+    entity: '*'
+    component: reach_inside
+    old_value: true
+    new_value: false
+  output: Closed.
+- hyper_edge_id: close_119
+  name: close_119
+  priority: 0
+  clique:
+    subject: player
+    verb: close
+    target: '*'
+  when:
+  - type: entity_has_component
+    entity: '@target'
+    component: opens
+    value: true
+  output: It is already closed.
+- hyper_edge_id: close_120
+  name: close_120
+  priority: -1
+  clique:
+    subject: player
+    verb: close
+    target: '*'
+  output: You must tell me how to do that to a {name}.
+- hyper_edge_id: read_121
+  name: read_121
+  priority: 0
+  clique:
+    subject: player
+    verb: read
+    target: advertisement
+  output: '{text}'
+- hyper_edge_id: examine_122
+  name: examine_122
+  priority: 0
+  clique:
+    subject: player
+    verb: examine
+    target: advertisement
+  output: '{text}'
+- hyper_edge_id: read_123
+  name: read_123
+  priority: -1
+  clique:
+    subject: player
+    verb: read
+    target: '*'
+  output: How does one read a {name}?
+- hyper_edge_id: examine_124
+  name: examine_124
+  priority: -1
+  clique:
+    subject: player
+    verb: examine
+    target: '*'
+  output: There's nothing special about the {name}.
