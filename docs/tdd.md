@@ -72,8 +72,7 @@ Comprobado con mundos diminutos sobre la versión 1.0.0. Al ampliar el motor se 
 
 | Lo que no se puede expresar | Mientras tanto | Pieza que falta |
 |---|---|---|
-| Ver lo que hay dentro de algo sin poder tocarlo (una urna de cristal) | Nada | Un componente como `reach_inside`, solo para ver |
-| Excluir cosas de «todo» (`take all but sack`) | Nombrar las que sí | Palabras de excepción en el parser |
+| Ver lo que hay dentro de algo sin poder tocarlo (una urna de cristal) | Tenerlo al alcance y una regla que se niegue | Un componente como `reach_inside`, solo para ver |
 
 **Deuda conocida.** Dos restos de Fortaleza siguen en el código y no deben imitarse: `percent_of_rest` en `progress_shown`, que es su manera particular de contar el avance, y el vocabulario por defecto del parser clásico, que es el suyo.
 
@@ -1883,6 +1882,7 @@ class ClassicParser(ParserInterface):
 - `repeat_words` (`[otra vez]`), solas, dan otra vez la última orden.
 - `pronouns` (`[lo, la]`) son la última cosa que fue objeto de un comando (`PerceptionView.mentioned`), si sigue al alcance. Ni ella ni la última orden se guardan en la partida.
 - `conjunctions` (`[y, ","]`) unen varias cosas para un verbo: «toma la vela y la pala». El parser da un comando por cosa (`ParsedCommand.others`) y el motor los resuelve de uno en uno **en un solo turno**: cada uno con su regla y su respuesta (`vela: Tomada.`, plantilla `about_each`), aunque otro falle; las reglas `@tick` y la meta van una vez, al final. Una cosa cuyo nombre contiene la conjunción sigue siendo una. Solo une objetivos, y no pasajes.
+- `except_words` (`[menos]`) dejan cosas fuera de «todo»: «toma todo menos la vela y la pala» (`ParsedCommand.spared`). Lo que no está al alcance no hace falta excluirlo.
 - `address_marks` (`[","]`) y `address_verbs` (`{decir: [que]}`) parten a quién se habla de lo que debe hacer (E10): «robot, sal» o «di al robot que salga». Lo que empieza por otro verbo o una dirección es una orden normal, así que la coma puede ser también conjunción.
 - **«Todo», cosa por cosa.** Si el mundo escribe reglas del verbo `@each <verbo>`, «todo» con ese verbo son las cosas al alcance que alguna acepta, primero lo último que se movió, y cada una se resuelve como arriba. Si no acepta ninguna, o no hay reglas, responde la regla con `@all`.
 - `directions`: `{norte: [n]}` hace que «norte» o «n», solos o tras un verbo de movimiento, sean cruzar el pasaje de ese nombre, con sus condiciones. Si no lo hay, la orden no nombra a nadie y una regla con `@absent` puede contestar.
